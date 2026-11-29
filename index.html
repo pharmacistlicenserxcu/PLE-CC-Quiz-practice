@@ -1038,12 +1038,12 @@
 
 
     .lobby-greeting {
-      background: linear-gradient(135deg, #fffdf9 0%, #fff7ed 100%);
-      border: 1.5px solid #fed7aa;
-      border-radius: 20px;
-      padding: 18px 20px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 18px rgba(234, 88, 12, 0.06);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(28, 35, 32, 0.05);
     }
 
     .lobby-greeting-header {
@@ -1064,19 +1064,18 @@
     .lobby-greeting-accent {
       width: 4px;
       border-radius: 4px;
-      background: linear-gradient(180deg, #ea580c 0%, #f97316 100%);
+      background: #C2410C;
       flex-shrink: 0;
     }
 
-    .lobby-greeting h2 { font-size: 19px; font-weight: 800; color: var(--ink); margin-bottom: 3px; line-height: 1.25; }
+    .lobby-greeting h2 { font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 4px; line-height: 1.3; }
 
-    .lobby-greeting p { font-size: 13px; color: var(--ink-soft); margin: 0; }
+    .lobby-greeting p { font-size: 13px; color: var(--ink-soft); margin: 0; font-weight: 400; }
 
     .lobby-streak-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: #ffffff; border: 1px solid #fed7aa; color: #c2410c;
-      font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 20px;
-      box-shadow: 0 1px 4px rgba(234, 88, 12, 0.08);
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--ink-soft);
+      font-size: 12px; font-weight: 500; padding: 4px 12px; border-radius: 8px;
       flex-shrink: 0;
     }
 
@@ -5981,13 +5980,13 @@
 
 
   
-    /* ─── DAILY COUNTDOWN MASCOT WIDGET (2-COLUMN HERO) ─── */
+    /* ─── DAILY COUNTDOWN MASCOT WIDGET (UNSLOPPED 2-COLUMN HERO) ─── */
     .lobby-countdown-card {
       display: grid;
-      grid-template-columns: minmax(210px, 240px) 1fr;
+      grid-template-columns: minmax(200px, 232px) 1fr;
       gap: 16px;
       align-items: stretch;
-      margin-top: 14px;
+      margin-top: 16px;
       background: transparent;
       border: none;
       padding: 0;
@@ -5995,34 +5994,32 @@
     }
     .countdown-mascot-frame {
       position: relative;
-      border-radius: 18px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1.5px solid #fed7aa;
-      background: linear-gradient(145deg, #fff7ed 0%, #ffedd5 100%);
-      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.08);
+      border: 1px solid var(--border);
+      background: var(--bg);
       padding: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 220px;
+      min-height: 216px;
     }
     .countdown-mascot-img {
       width: 100%;
       height: 100%;
-      max-height: 250px;
+      max-height: 240px;
       object-fit: contain;
-      border-radius: 12px;
+      border-radius: 8px;
       display: block;
     }
     .countdown-mascot-badge {
       display: none;
     }
     .countdown-info-panel {
-      background: #ffffff;
-      border: 1.5px solid #fed7aa;
-      border-radius: 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 16px 20px;
-      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.06);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -6033,26 +6030,31 @@
     }
     .countdown-clock-header {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 7px;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 12px;
     }
     .countdown-title-pill {
-      background: linear-gradient(90deg, #ea580c 0%, #f97316 100%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #C2410C;
       color: #ffffff;
       font-size: 12px;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 20px;
-      letter-spacing: 0.2px;
-      box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 6px;
     }
     .countdown-dday-target {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #9a3412;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
     }
     .countdown-big-timer {
       display: flex;
@@ -6061,46 +6063,41 @@
       gap: 8px;
     }
     .countdown-time-unit {
-      background: #fffdfb;
-      border: 1.5px solid #fed7aa;
-      border-radius: 14px;
-      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
       min-width: 68px;
-      box-shadow: 0 3px 8px rgba(234, 88, 12, 0.07);
+      box-shadow: 0 1px 2px rgba(28, 35, 32, 0.04);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s;
+      transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .countdown-time-unit .time-val {
       font-family: 'IBM Plex Mono', monospace, system-ui;
-      font-size: 30px;
-      font-weight: 800;
-      color: #ea580c;
+      font-variant-numeric: tabular-nums;
+      font-size: 28px;
+      font-weight: 600;
+      color: #C2410C;
       line-height: 1.05;
-      letter-spacing: -0.5px;
     }
     .countdown-time-unit .time-lbl {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #7c2d12;
-      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-top: 4px;
     }
     .countdown-big-timer .time-colon {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 24px;
-      font-weight: 800;
-      color: #f97316;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink-faint);
       margin-top: -12px;
-      animation: blinkColon 1s infinite;
-    }
-    @keyframes blinkColon {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
     }
     .countdown-mascot-info {
-      border-top: 1px solid #ffedd5;
+      border-top: 1px solid var(--border);
       padding-top: 12px;
       margin-top: 12px;
       min-width: 0;
@@ -6108,38 +6105,38 @@
     .countdown-mascot-title-line {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 5px;
-    }
-    .mascot-name-tag {
-      font-size: 14px;
-      font-weight: 800;
-      color: #c2410c;
-    }
-    .mascot-mission-tag {
-      background: #ffedd5;
-      border: 1px solid #fed7aa;
-      color: #9a3412;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 10px;
-    }
-    .countdown-daily-quote {
-      font-size: 12.5px;
-      color: #7c2d12;
-      line-height: 1.45;
-      font-style: italic;
       margin-bottom: 4px;
     }
-    .countdown-mystery-hint {
-      font-size: 11px;
-      font-weight: 600;
-      color: #ea580c;
-      display: flex;
+    .mascot-name-tag {
+      display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .mascot-mission-tag {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      font-size: 11.5px;
+      font-weight: 500;
+      font-family: 'IBM Plex Mono', 'Bai Jamjuree', sans-serif;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .countdown-daily-quote {
+      font-size: 13px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      font-weight: 400;
+    }
+    .countdown-mystery-hint {
+      display: none;
     }
 
     /* Top Nav Countdown Pill */
@@ -6147,11 +6144,10 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-      border: 1px solid #fdba74;
-      padding: 3px 9px;
-      border-radius: 20px;
-      box-shadow: 0 1px 4px rgba(234, 88, 12, 0.08);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
     }
 
     @media (max-width: 720px) {
@@ -6167,17 +6163,17 @@
         max-height: 180px;
       }
       .countdown-info-panel {
-        padding: 14px 12px;
+        padding: 12px;
       }
       .countdown-time-unit {
         min-width: 52px;
-        padding: 6px 8px;
+        padding: 8px;
       }
       .countdown-time-unit .time-val {
         font-size: 22px;
       }
       .countdown-big-timer .time-colon {
-        font-size: 18px;
+        font-size: 16px;
       }
     }
     /* ─── QUIZ QUICK NAVIGATOR & SEARCH MODAL ─── */
@@ -6813,14 +6809,17 @@
             <div class="lobby-greeting-title-wrap">
               <div class="lobby-greeting-accent"></div>
               <div>
-                <h2>สวัสดี, <span id="lobbyGreetingName">ผู้ใช้งาน</span> 👋</h2>
-                <p id="lobbyGreetingTrackDesc">เลือกหมวดโรคด้านล่างเพื่อเริ่มทำข้อสอบ หรือเลือกโหมด <b>สุ่มทำข้อสอบ</b> เพื่อจำลองสถานการณ์จริง</p>
+                <h2>สวัสดี, <span id="lobbyGreetingName">ผู้ใช้งาน</span></h2>
+                <p id="lobbyGreetingTrackDesc">เลือกหมวดโรคด้านล่างเพื่อเริ่มทำข้อสอบ หรือเลือกโหมดสุ่มทำข้อสอบเพื่อจำลองสถานการณ์จริง</p>
               </div>
             </div>
-            <div class="lobby-streak-badge" id="lobbyStreakBadge">📚 วันนี้ยังไม่ได้เริ่มทำข้อสอบ มาลุยกัน!</div>
+            <div class="lobby-streak-badge" id="lobbyStreakBadge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              <span>วันนี้ยังไม่ได้เริ่มทำข้อสอบ</span>
+            </div>
           </div>
 
-          <!-- 🐶 Daily Countdown Mascot Card (2-Column Hero Layout) -->
+          <!-- Daily Countdown Mascot Card (2-Column Hero Layout) -->
           <div id="lobbyCountdownCard" class="lobby-countdown-card">
             <!-- Left Column: Full Mascot Artwork -->
             <div class="countdown-mascot-frame">
@@ -6832,8 +6831,14 @@
             <div class="countdown-info-panel">
               <div class="countdown-clock-wrapper">
                 <div class="countdown-clock-header">
-                  <span class="countdown-title-pill">⏳ นับถอยหลังสอบใบประกอบวิชาชีพเภสัชกรรม (PLE-CC1)</span>
-                  <span class="countdown-dday-target">📅 D-DAY: 11 ธันวาคม 2569 (08:30 น.)</span>
+                  <span class="countdown-title-pill">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>นับถอยหลังสอบใบประกอบวิชาชีพเภสัชกรรม (PLE-CC1)</span>
+                  </span>
+                  <span class="countdown-dday-target">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>D-DAY: 11 ธันวาคม 2569 (08:30 น.)</span>
+                  </span>
                 </div>
                 <div class="countdown-big-timer">
                   <div class="countdown-time-unit">
@@ -6860,35 +6865,42 @@
 
               <div class="countdown-mascot-info">
                 <div class="countdown-mascot-title-line">
-                  <span class="mascot-name-tag">📣 ไข่ตุ๋นชวนติว</span>
+                  <span class="mascot-name-tag">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>ไข่ตุ๋นชวนติว</span>
+                  </span>
                   <span id="countdownDailyMission" class="mascot-mission-tag">ภารกิจวันนี้: T-24 (17 พ.ย. 2569)</span>
                 </div>
-                <div id="countdownDailyQuote" class="countdown-daily-quote">"ลุยค้นคว้าบนแล็ปท็อป หาข้อมูลสรุปประเด็น สู้ไปด้วยกันนะว่าที่เภสัชกร! 💻✨"</div>
-                <div class="countdown-mystery-hint">
-                  <span>🔒 รอดูวันพรุ่งนี้ว่าไข่ตุ๋นจะมาในร่างไหนนะ! 🐶🤫</span>
-                </div>
+                <div id="countdownDailyQuote" class="countdown-daily-quote">"ลุยค้นคว้าบนแล็ปท็อป หาข้อมูลสรุปประเด็น สู้ไปด้วยกันนะว่าที่เภสัชกร"</div>
+                <div class="countdown-mystery-hint"></div>
               </div>
             </div>
           </div>
 
-          <!-- ⚠️ Lobby Notice Banner (Compact 2-Line Blue Banner) -->
-          <div id="lobbyDisclaimerBanner" style="display:flex; align-items:center; gap:10px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:14px; padding:10px 14px; margin-top:14px; font-size:12px; line-height:1.5; color:#1e3a8a;">
-            <div style="font-size:18px; line-height:1; flex-shrink:0;">✅</div>
+          <!-- Lobby Notice Banner (Quiet Neutral 2-Line Banner) -->
+          <div id="lobbyDisclaimerBanner" style="display:flex; align-items:center; gap:12px; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin-top:16px; font-size:12px; line-height:1.5; color:var(--ink-soft);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="flex-shrink:0; color:var(--ink-faint);"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
             <div style="flex:1; min-width:0;">
               <div>
-                <b>ข่าวสาร/แจ้งเตือน :</b> <i>"ร่วมด้วยช่วยกันตรวจทาน เพื่อส่งข้อสอบที่มีคุณภาพสำหรับทุกคนครับ"</i> ระบบนี้อยู่ในช่วงทดสอบใช้งาน ทีมงานกำลังทยอยตรวจสอบ ปรับปรุง และแก้ไขข้อผิดพลาดอย่างต่อเนื่อง
+                <span style="font-weight:600; color:var(--ink);">ข่าวสาร/แจ้งเตือน:</span> ร่วมด้วยช่วยกันตรวจทานเพื่อคลังข้อสอบที่มีคุณภาพ ทีมงานกำลังทยอยตรวจสอบและแก้ไขข้อสอบอย่างต่อเนื่อง
               </div>
               <div style="margin-top:4px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:11.5px;">
-                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <span style="background:#0284c7; color:#fff; font-size:10px; font-weight:700; padding:1px 7px; border-radius:6px;">VERSION ทดลอง</span>
-                  <span id="bannerDbTimestampBadge" style="background:#047857; color:#fff; font-size:10px; font-weight:700; padding:1px 7px; border-radius:6px;">ข้อสอบล่าสุด: กำลังโหลด...</span>
-                </div>
-                <div style="color:#475569;">
-                  | <b style="color:#047857;">✅ ข้อสอบถูกต้อง</b> | <b style="color:#b91c1c;">🚩 แจ้งปัญหา</b> ได้ตลอดเวลาครับ
+                <span id="bannerDbTimestampBadge" style="color:var(--ink-faint); font-family:'IBM Plex Mono', 'Bai Jamjuree', sans-serif; font-variant-numeric:tabular-nums;">ข้อสอบล่าสุด: กำลังโหลด...</span>
+                <div style="display:inline-flex; align-items:center; gap:12px; color:var(--ink-soft);">
+                  <span style="display:inline-flex; align-items:center; gap:4px; color:#16A34A; font-weight:500;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>ข้อสอบถูกต้อง</span>
+                  </span>
+                  <span style="display:inline-flex; align-items:center; gap:4px; color:#DC2626; font-weight:500;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                    <span>แจ้งปัญหา</span>
+                  </span>
                 </div>
               </div>
             </div>
-            <button type="button" onclick="document.getElementById('lobbyDisclaimerBanner').style.display='none'" style="background:none; border:none; color:#64748b; cursor:pointer; font-size:15px; font-weight:700; padding:2px 6px; flex-shrink:0;" title="ปิดการแจ้งเตือนนี้">✕</button>
+            <button type="button" onclick="document.getElementById('lobbyDisclaimerBanner').style.display='none'" style="background:none; border:none; color:var(--ink-faint); cursor:pointer; padding:4px; display:inline-flex; align-items:center; flex-shrink:0;" title="ปิดการแจ้งเตือนนี้">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
           </div>
         </div>
 
