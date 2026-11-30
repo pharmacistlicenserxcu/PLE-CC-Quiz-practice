@@ -119,49 +119,49 @@ CANONICAL_BLUEPRINT = {
         ],
     },
     "Product": {
-        "Product Group 1: Titrations": [
+        "1. Titrations": [
             "1.1 Acid-base titration",
             "1.2 Redox titration",
             "1.3 Precipitation titration",
             "1.4 Complexometric titration",
             "1.5 Equilibrium & Stoichiometry",
         ],
-        "Product Group 2: Chromatography": [
+        "2. Chromatography": [
             "2.1 TLC (Thin Layer)",
             "2.2 HPLC (Liquid Chromatography)",
             "2.3 GC (Gas Chromatography)",
             "2.4 System Suitability Testing",
             "2.5 Chromatographic QA",
         ],
-        "Product Group 3: Spectroscopy & Optics": [
+        "3. Spectroscopy & Optics": [
             "3.1 UV-Vis Spectroscopy",
             "3.2 Infrared (IR) Spectroscopy",
             "3.3 NMR & Mass Spectrometry",
             "3.4 Polarimetry",
             "3.5 Refractometry",
         ],
-        "Product Group 4: Preformulation & GMP": [
+        "4. Preformulation & GMP": [
             "4.1 Excipients classification",
             "4.2 Container & Closure Systems",
             "4.3 Stability testing",
             "4.4 Good Manufacturing Practice",
             "4.5 Cross-contamination control",
         ],
-        "Product Group 5: Pharmaceutical Calc": [
+        "5. Pharmaceutical Calc": [
             "5.1 Compounding adjustments",
             "5.2 Assay & Concentration",
             "5.3 Dissolution & Release profile",
             "5.4 Uniformity of Dosage Units",
             "5.5 Beyond-Use Date (BUD)",
         ],
-        "Product Group 6: Solid Dosage Forms": [
+        "6. Solid Dosage Forms": [
             "6.1 Tablet Manufacturing",
             "6.2 Tablet Defects",
             "6.3 Tablet Coating",
             "6.4 Hard & Soft Gelatin Capsules",
             "6.5 Powders & Granules",
         ],
-        "Product Group 7: Liquid & Semisolids": [
+        "7. Liquid & Semisolids": [
             "7.1 Solutions, Syrups & Elixirs",
             "7.2 Suspensions",
             "7.3 Emulsions",
@@ -169,35 +169,35 @@ CANONICAL_BLUEPRINT = {
             "7.5 Creams & Ointments",
             "7.6 Suppositories",
         ],
-        "Product Group 8: Biopharm & Drug Release": [
+        "8. Biopharm & Drug Release": [
             "8.1 Diffusion & Fick's laws",
             "8.2 BCS Classification",
             "8.3 Dissolution testing",
             "8.4 Modified-Release DDS",
             "8.5 Transdermal Delivery (TDS)",
         ],
-        "Product Group 9: Sterile & Special Forms": [
+        "9. Sterile & Special Forms": [
             "9.1 Sterile Cleanroom specs",
             "9.2 Autoclave & Sterilization",
             "9.3 Sterility & Pyrogen testing",
             "9.4 Parenterals & Ophthalmic",
             "9.5 Inhalation devices",
         ],
-        "Product Group 10: Biotech Products": [
+        "10. Biotech Products": [
             "10.1 Recombinant DNA",
             "10.2 Cell culture & fermentation",
             "10.3 Downstream processing",
             "10.4 Pharmacokinetics of proteins",
             "10.5 Biosimilars & Quality Control",
         ],
-        "Product Group 11: Herbal Products": [
+        "11. Herbal Products": [
             "11.1 Herb classification & Law",
             "11.2 Traditional Medicine",
             "11.3 Herbal Extraction methods",
             "11.4 Quality Control of Herbs",
             "11.5 Herbal specifications",
         ],
-        "Product Group 12: Food Products & QA": [
+        "12. Food Products & QA": [
             "12.1 Food classification & Law",
             "12.2 Proximate Analysis of food",
             "12.3 Nutrition Labeling & GDA",
@@ -261,19 +261,19 @@ def _match_topic_hint(topic_raw, category_raw, track_raw):
     if "toxic" in t or "poison" in t: return ("Clinic", "20. Toxicology & Poisoning")
     if "herbal" in t:
         if "product" in str(track_raw).lower():
-            return ("Product", "Product Group 11: Herbal Products")
+            return ("Product", "11. Herbal Products")
         return ("Clinic", "19. Herbal Medicine")
-    if "titration" in t: return ("Product", "Product Group 1: Titrations")
-    if "chromat" in t: return ("Product", "Product Group 2: Chromatography")
-    if "spectro" in t or "optic" in t: return ("Product", "Product Group 3: Spectroscopy & Optics")
-    if "preform" in t or "gmp" in t: return ("Product", "Product Group 4: Preformulation & GMP")
-    if "calc" in t: return ("Product", "Product Group 5: Pharmaceutical Calc")
-    if "solid" in t: return ("Product", "Product Group 6: Solid Dosage Forms")
-    if "liquid" in t or "semisolid" in t: return ("Product", "Product Group 7: Liquid & Semisolids")
-    if "biopharm" in t or "drug release" in t: return ("Product", "Product Group 8: Biopharm & Drug Release")
-    if "sterile" in t or "special form" in t: return ("Product", "Product Group 9: Sterile & Special Forms")
-    if "biotech" in t: return ("Product", "Product Group 10: Biotech Products")
-    if "food" in t: return ("Product", "Product Group 12: Food Products & QA")
+    if "titration" in t: return ("Product", "1. Titrations")
+    if "chromat" in t: return ("Product", "2. Chromatography")
+    if "spectro" in t or "optic" in t: return ("Product", "3. Spectroscopy & Optics")
+    if "preform" in t or "gmp" in t: return ("Product", "4. Preformulation & GMP")
+    if "calc" in t: return ("Product", "5. Pharmaceutical Calc")
+    if "solid" in t: return ("Product", "6. Solid Dosage Forms")
+    if "liquid" in t or "semisolid" in t: return ("Product", "7. Liquid & Semisolids")
+    if "biopharm" in t or "drug release" in t: return ("Product", "8. Biopharm & Drug Release")
+    if "sterile" in t or "special form" in t: return ("Product", "9. Sterile & Special Forms")
+    if "biotech" in t: return ("Product", "10. Biotech Products")
+    if "food" in t: return ("Product", "12. Food Products & QA")
     if "law" in t or "ethic" in t or "social" in t: return ("SAP", "1. Law & Regulations Ethics")
     if "health sys" in t or "admin" in t or "policy" in t: return ("SAP", "2. Health Systems & Policy")
     if "econ" in t: return ("SAP", "3. Pharmacoeconomics")
@@ -317,7 +317,7 @@ def normalize_taxonomy(topic_raw="", subtopic_raw="", track_raw="", category_raw
         return "SAP", "1. Law & Regulations Ethics", "1.5 ข้อบังคับสภาเภสัชกรรม"
     if any(k in combo for k in ["วิชาชีพเภสัชกรรม", "2537", "ใบประกอบ"]):
         return "SAP", "1. Law & Regulations Ethics", "1.4 พ.ร.บ. วิชาชีพเภสัชกรรม 2537"
-    if any(k in combo for k in ["เครื่องสำอาง", "สมุนไพร & เครื่องสำอาง", "พ.ร.บ. ผลิตภัณฑ์สมุนไพร"]) and "product group 11" not in t_low:
+    if any(k in combo for k in ["เครื่องสำอาง", "สมุนไพร & เครื่องสำอาง", "พ.ร.บ. ผลิตภัณฑ์สมุนไพร"]) and "11. herbal products" not in t_low:
         return "SAP", "1. Law & Regulations Ethics", "1.3 พ.ร.บ. ผลิตภัณฑ์สมุนไพร & เครื่องสำอาง"
     if any(k in combo for k in ["ยาเสพติด", "วัตถุออกฤทธิ์"]):
         return "SAP", "1. Law & Regulations Ethics", "1.2 พ.ร.บ. ยาเสพติดให้โทษ & วัตถุออกฤทธิ์"
@@ -344,94 +344,94 @@ def normalize_taxonomy(topic_raw="", subtopic_raw="", track_raw="", category_raw
     if "herb" in combo or "สมุนไพร" in combo or "traditional" in combo:
         if any(k in s_low for k in ["quality control", "thp", "pharmacopoeia", "specification", "extraction", "สกัด", "การควบคุมคุณภาพ"]):
             if "extract" in s_low or "สกัด" in s_low:
-                return "Product", "Product Group 11: Herbal Products", "11.3 Herbal Extraction methods"
+                return "Product", "11. Herbal Products", "11.3 Herbal Extraction methods"
             if "spec" in s_low:
-                return "Product", "Product Group 11: Herbal Products", "11.5 Herbal specifications"
-            return "Product", "Product Group 11: Herbal Products", "11.4 Quality Control of Herbs"
+                return "Product", "11. Herbal Products", "11.5 Herbal specifications"
+            return "Product", "11. Herbal Products", "11.4 Quality Control of Herbs"
         if any(k in s_low for k in ["classification & law", "กฎหมายสมุนไพร"]):
-            return "Product", "Product Group 11: Herbal Products", "11.1 Herb classification & Law"
+            return "Product", "11. Herbal Products", "11.1 Herb classification & Law"
         if "traditional" in s_low:
-            return "Product", "Product Group 11: Herbal Products", "11.2 Traditional Medicine"
-        if "product group 11" in t_low:
-            return "Product", "Product Group 11: Herbal Products", "11.4 Quality Control of Herbs"
+            return "Product", "11. Herbal Products", "11.2 Traditional Medicine"
+        if "11. herbal products" in t_low:
+            return "Product", "11. Herbal Products", "11.4 Quality Control of Herbs"
         return "Clinic", "19. Herbal Medicine", "19.1 Herbal Medicine (Clinical Use)"
 
     # --- Product Groups 1-12 ---
-    if "acid-base" in s_low: return "Product", "Product Group 1: Titrations", "1.1 Acid-base titration"
-    if "redox" in s_low: return "Product", "Product Group 1: Titrations", "1.2 Redox titration"
-    if "precipitation" in s_low: return "Product", "Product Group 1: Titrations", "1.3 Precipitation titration"
-    if "complexometric" in s_low: return "Product", "Product Group 1: Titrations", "1.4 Complexometric titration"
+    if "acid-base" in s_low: return "Product", "1. Titrations", "1.1 Acid-base titration"
+    if "redox" in s_low: return "Product", "1. Titrations", "1.2 Redox titration"
+    if "precipitation" in s_low: return "Product", "1. Titrations", "1.3 Precipitation titration"
+    if "complexometric" in s_low: return "Product", "1. Titrations", "1.4 Complexometric titration"
     if "equilibrium" in s_low or "stoichiometry" in s_low or "titration" in t_low:
-        return "Product", "Product Group 1: Titrations", "1.5 Equilibrium & Stoichiometry"
+        return "Product", "1. Titrations", "1.5 Equilibrium & Stoichiometry"
 
-    if "tlc" in s_low or "thin layer" in s_low: return "Product", "Product Group 2: Chromatography", "2.1 TLC (Thin Layer)"
-    if "hplc" in s_low: return "Product", "Product Group 2: Chromatography", "2.2 HPLC (Liquid Chromatography)"
-    if "gc" in s_low or "gas chromat" in s_low: return "Product", "Product Group 2: Chromatography", "2.3 GC (Gas Chromatography)"
-    if "system suitability" in s_low: return "Product", "Product Group 2: Chromatography", "2.4 System Suitability Testing"
-    if "chromat" in combo: return "Product", "Product Group 2: Chromatography", "2.5 Chromatographic QA"
+    if "tlc" in s_low or "thin layer" in s_low: return "Product", "2. Chromatography", "2.1 TLC (Thin Layer)"
+    if "hplc" in s_low: return "Product", "2. Chromatography", "2.2 HPLC (Liquid Chromatography)"
+    if "gc" in s_low or "gas chromat" in s_low: return "Product", "2. Chromatography", "2.3 GC (Gas Chromatography)"
+    if "system suitability" in s_low: return "Product", "2. Chromatography", "2.4 System Suitability Testing"
+    if "chromat" in combo: return "Product", "2. Chromatography", "2.5 Chromatographic QA"
 
-    if "uv" in s_low: return "Product", "Product Group 3: Spectroscopy & Optics", "3.1 UV-Vis Spectroscopy"
-    if "infrared" in s_low or "ir " in s_low or "(ir)" in s_low: return "Product", "Product Group 3: Spectroscopy & Optics", "3.2 Infrared (IR) Spectroscopy"
-    if "nmr" in s_low or "mass spec" in s_low: return "Product", "Product Group 3: Spectroscopy & Optics", "3.3 NMR & Mass Spectrometry"
-    if "polarimet" in s_low: return "Product", "Product Group 3: Spectroscopy & Optics", "3.4 Polarimetry"
-    if "refract" in s_low: return "Product", "Product Group 3: Spectroscopy & Optics", "3.5 Refractometry"
+    if "uv" in s_low: return "Product", "3. Spectroscopy & Optics", "3.1 UV-Vis Spectroscopy"
+    if "infrared" in s_low or "ir " in s_low or "(ir)" in s_low: return "Product", "3. Spectroscopy & Optics", "3.2 Infrared (IR) Spectroscopy"
+    if "nmr" in s_low or "mass spec" in s_low: return "Product", "3. Spectroscopy & Optics", "3.3 NMR & Mass Spectrometry"
+    if "polarimet" in s_low: return "Product", "3. Spectroscopy & Optics", "3.4 Polarimetry"
+    if "refract" in s_low: return "Product", "3. Spectroscopy & Optics", "3.5 Refractometry"
 
-    if "excipient" in s_low: return "Product", "Product Group 4: Preformulation & GMP", "4.1 Excipients classification"
-    if "container" in s_low or "closure" in s_low: return "Product", "Product Group 4: Preformulation & GMP", "4.2 Container & Closure Systems"
-    if "stability" in s_low: return "Product", "Product Group 4: Preformulation & GMP", "4.3 Stability testing"
-    if "cross-contamination" in s_low: return "Product", "Product Group 4: Preformulation & GMP", "4.5 Cross-contamination control"
+    if "excipient" in s_low: return "Product", "4. Preformulation & GMP", "4.1 Excipients classification"
+    if "container" in s_low or "closure" in s_low: return "Product", "4. Preformulation & GMP", "4.2 Container & Closure Systems"
+    if "stability" in s_low: return "Product", "4. Preformulation & GMP", "4.3 Stability testing"
+    if "cross-contamination" in s_low: return "Product", "4. Preformulation & GMP", "4.5 Cross-contamination control"
     if "gmp" in combo or "good manufacturing" in s_low or "preformulation" in t_low:
-        return "Product", "Product Group 4: Preformulation & GMP", "4.4 Good Manufacturing Practice"
+        return "Product", "4. Preformulation & GMP", "4.4 Good Manufacturing Practice"
 
-    if "compounding" in s_low or "alligation" in s_low: return "Product", "Product Group 5: Pharmaceutical Calc", "5.1 Compounding adjustments"
-    if "assay" in s_low or "concentration" in s_low: return "Product", "Product Group 5: Pharmaceutical Calc", "5.2 Assay & Concentration"
+    if "compounding" in s_low or "alligation" in s_low: return "Product", "5. Pharmaceutical Calc", "5.1 Compounding adjustments"
+    if "assay" in s_low or "concentration" in s_low: return "Product", "5. Pharmaceutical Calc", "5.2 Assay & Concentration"
     if "release profile" in s_low or ("dissolution" in s_low and "calc" in t_low):
-        return "Product", "Product Group 5: Pharmaceutical Calc", "5.3 Dissolution & Release profile"
-    if "uniformity" in s_low: return "Product", "Product Group 5: Pharmaceutical Calc", "5.4 Uniformity of Dosage Units"
-    if "bud" in s_low or "beyond-use" in s_low: return "Product", "Product Group 5: Pharmaceutical Calc", "5.5 Beyond-Use Date (BUD)"
-    if "pharmaceutical calc" in combo: return "Product", "Product Group 5: Pharmaceutical Calc", "5.1 Compounding adjustments"
+        return "Product", "5. Pharmaceutical Calc", "5.3 Dissolution & Release profile"
+    if "uniformity" in s_low: return "Product", "5. Pharmaceutical Calc", "5.4 Uniformity of Dosage Units"
+    if "bud" in s_low or "beyond-use" in s_low: return "Product", "5. Pharmaceutical Calc", "5.5 Beyond-Use Date (BUD)"
+    if "pharmaceutical calc" in combo: return "Product", "5. Pharmaceutical Calc", "5.1 Compounding adjustments"
 
-    if "tablet defect" in s_low or "capping" in s_low or "sticking" in s_low: return "Product", "Product Group 6: Solid Dosage Forms", "6.2 Tablet Defects"
-    if "coating" in s_low: return "Product", "Product Group 6: Solid Dosage Forms", "6.3 Tablet Coating"
-    if "capsule" in s_low: return "Product", "Product Group 6: Solid Dosage Forms", "6.4 Hard & Soft Gelatin Capsules"
-    if "powder" in s_low or "granule" in s_low: return "Product", "Product Group 6: Solid Dosage Forms", "6.5 Powders & Granules"
-    if "tablet" in s_low or "solid dosage" in t_low: return "Product", "Product Group 6: Solid Dosage Forms", "6.1 Tablet Manufacturing"
+    if "tablet defect" in s_low or "capping" in s_low or "sticking" in s_low: return "Product", "6. Solid Dosage Forms", "6.2 Tablet Defects"
+    if "coating" in s_low: return "Product", "6. Solid Dosage Forms", "6.3 Tablet Coating"
+    if "capsule" in s_low: return "Product", "6. Solid Dosage Forms", "6.4 Hard & Soft Gelatin Capsules"
+    if "powder" in s_low or "granule" in s_low: return "Product", "6. Solid Dosage Forms", "6.5 Powders & Granules"
+    if "tablet" in s_low or "solid dosage" in t_low: return "Product", "6. Solid Dosage Forms", "6.1 Tablet Manufacturing"
 
-    if "solution" in s_low or "syrup" in s_low or "elixir" in s_low: return "Product", "Product Group 7: Liquid & Semisolids", "7.1 Solutions, Syrups & Elixirs"
-    if "suspension" in s_low: return "Product", "Product Group 7: Liquid & Semisolids", "7.2 Suspensions"
-    if "emulsion" in s_low: return "Product", "Product Group 7: Liquid & Semisolids", "7.3 Emulsions"
-    if "gel" in s_low and "gelatin" not in s_low: return "Product", "Product Group 7: Liquid & Semisolids", "7.4 Gels"
-    if "cream" in s_low or "ointment" in s_low: return "Product", "Product Group 7: Liquid & Semisolids", "7.5 Creams & Ointments"
-    if "suppositor" in s_low: return "Product", "Product Group 7: Liquid & Semisolids", "7.6 Suppositories"
+    if "solution" in s_low or "syrup" in s_low or "elixir" in s_low: return "Product", "7. Liquid & Semisolids", "7.1 Solutions, Syrups & Elixirs"
+    if "suspension" in s_low: return "Product", "7. Liquid & Semisolids", "7.2 Suspensions"
+    if "emulsion" in s_low: return "Product", "7. Liquid & Semisolids", "7.3 Emulsions"
+    if "gel" in s_low and "gelatin" not in s_low: return "Product", "7. Liquid & Semisolids", "7.4 Gels"
+    if "cream" in s_low or "ointment" in s_low: return "Product", "7. Liquid & Semisolids", "7.5 Creams & Ointments"
+    if "suppositor" in s_low: return "Product", "7. Liquid & Semisolids", "7.6 Suppositories"
 
-    if "diffusion" in s_low or "fick" in s_low: return "Product", "Product Group 8: Biopharm & Drug Release", "8.1 Diffusion & Fick's laws"
-    if "bcs" in s_low: return "Product", "Product Group 8: Biopharm & Drug Release", "8.2 BCS Classification"
-    if "dissolution" in s_low: return "Product", "Product Group 8: Biopharm & Drug Release", "8.3 Dissolution testing"
-    if "modified-release" in s_low or "sustained" in s_low: return "Product", "Product Group 8: Biopharm & Drug Release", "8.4 Modified-Release DDS"
-    if "transdermal" in s_low or "tds" in s_low: return "Product", "Product Group 8: Biopharm & Drug Release", "8.5 Transdermal Delivery (TDS)"
+    if "diffusion" in s_low or "fick" in s_low: return "Product", "8. Biopharm & Drug Release", "8.1 Diffusion & Fick's laws"
+    if "bcs" in s_low: return "Product", "8. Biopharm & Drug Release", "8.2 BCS Classification"
+    if "dissolution" in s_low: return "Product", "8. Biopharm & Drug Release", "8.3 Dissolution testing"
+    if "modified-release" in s_low or "sustained" in s_low: return "Product", "8. Biopharm & Drug Release", "8.4 Modified-Release DDS"
+    if "transdermal" in s_low or "tds" in s_low: return "Product", "8. Biopharm & Drug Release", "8.5 Transdermal Delivery (TDS)"
 
-    if "cleanroom" in s_low: return "Product", "Product Group 9: Sterile & Special Forms", "9.1 Sterile Cleanroom specs"
-    if "autoclave" in s_low or "steriliz" in s_low: return "Product", "Product Group 9: Sterile & Special Forms", "9.2 Autoclave & Sterilization"
-    if "sterility" in s_low or "pyrogen" in s_low or "lal" in s_low: return "Product", "Product Group 9: Sterile & Special Forms", "9.3 Sterility & Pyrogen testing"
+    if "cleanroom" in s_low: return "Product", "9. Sterile & Special Forms", "9.1 Sterile Cleanroom specs"
+    if "autoclave" in s_low or "steriliz" in s_low: return "Product", "9. Sterile & Special Forms", "9.2 Autoclave & Sterilization"
+    if "sterility" in s_low or "pyrogen" in s_low or "lal" in s_low: return "Product", "9. Sterile & Special Forms", "9.3 Sterility & Pyrogen testing"
     if "parenteral" in s_low or ("ophthalmic" in s_low and "product" in f"{track_raw} {t_low}".lower()):
-        return "Product", "Product Group 9: Sterile & Special Forms", "9.4 Parenterals & Ophthalmic"
+        return "Product", "9. Sterile & Special Forms", "9.4 Parenterals & Ophthalmic"
     if "inhalation" in s_low and ("product" in f"{track_raw} {t_low}".lower() or "device" in s_low):
         if "pulmonary" in t_low or "asthma" in q_low or "copd" in q_low:
             return "Clinic", "11. Pulmonary", "11.1 Asthma"
-        return "Product", "Product Group 9: Sterile & Special Forms", "9.5 Inhalation devices"
+        return "Product", "9. Sterile & Special Forms", "9.5 Inhalation devices"
 
-    if "recombinant" in s_low: return "Product", "Product Group 10: Biotech Products", "10.1 Recombinant DNA"
-    if "cell culture" in s_low or "fermentation" in s_low: return "Product", "Product Group 10: Biotech Products", "10.2 Cell culture & fermentation"
-    if "downstream" in s_low: return "Product", "Product Group 10: Biotech Products", "10.3 Downstream processing"
-    if "protein" in s_low: return "Product", "Product Group 10: Biotech Products", "10.4 Pharmacokinetics of proteins"
-    if "biosimilar" in s_low or "biotech" in t_low: return "Product", "Product Group 10: Biotech Products", "10.5 Biosimilars & Quality Control"
+    if "recombinant" in s_low: return "Product", "10. Biotech Products", "10.1 Recombinant DNA"
+    if "cell culture" in s_low or "fermentation" in s_low: return "Product", "10. Biotech Products", "10.2 Cell culture & fermentation"
+    if "downstream" in s_low: return "Product", "10. Biotech Products", "10.3 Downstream processing"
+    if "protein" in s_low: return "Product", "10. Biotech Products", "10.4 Pharmacokinetics of proteins"
+    if "biosimilar" in s_low or "biotech" in t_low: return "Product", "10. Biotech Products", "10.5 Biosimilars & Quality Control"
 
     if "food" in combo:
-        if "proximate" in s_low: return "Product", "Product Group 12: Food Products & QA", "12.2 Proximate Analysis of food"
-        if "labeling" in s_low or "gda" in s_low: return "Product", "Product Group 12: Food Products & QA", "12.3 Nutrition Labeling & GDA"
-        if "safety" in s_low or "adulterant" in s_low: return "Product", "Product Group 12: Food Products & QA", "12.4 Food safety & Adulterants"
-        if "qa" in s_low: return "Product", "Product Group 12: Food Products & QA", "12.5 Food manufacturing QA"
-        return "Product", "Product Group 12: Food Products & QA", "12.1 Food classification & Law"
+        if "proximate" in s_low: return "Product", "12. Food Products & QA", "12.2 Proximate Analysis of food"
+        if "labeling" in s_low or "gda" in s_low: return "Product", "12. Food Products & QA", "12.3 Nutrition Labeling & GDA"
+        if "safety" in s_low or "adulterant" in s_low: return "Product", "12. Food Products & QA", "12.4 Food safety & Adulterants"
+        if "qa" in s_low: return "Product", "12. Food Products & QA", "12.5 Food manufacturing QA"
+        return "Product", "12. Food Products & QA", "12.1 Food classification & Law"
 
     # --- Clinic Groups 1-15 ---
     if "osteoarthritis" in s_low or "ข้อเสื่อม" in s_low: return "Clinic", "1. Musculoskeletal", "1.1 Osteoarthritis"

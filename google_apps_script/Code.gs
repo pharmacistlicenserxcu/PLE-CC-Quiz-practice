@@ -1899,18 +1899,18 @@ function callGeminiQuizResolver(category, questionId, originalQ, studentReport) 
    - 19. Herbal Medicine: 19.1 Herbal Medicine (Clinical Use)
    - 20. Toxicology & Poisoning: 20.1 Toxicology & Poisoning
    [Product]
-   - Product Group 1: Titrations: 1.1 Acid-base titration | 1.2 Redox titration | 1.3 Precipitation titration | 1.4 Complexometric titration | 1.5 Equilibrium & Stoichiometry
-   - Product Group 2: Chromatography: 2.1 TLC (Thin Layer) | 2.2 HPLC (Liquid Chromatography) | 2.3 GC (Gas Chromatography) | 2.4 System Suitability Testing | 2.5 Chromatographic QA
-   - Product Group 3: Spectroscopy & Optics: 3.1 UV-Vis Spectroscopy | 3.2 Infrared (IR) Spectroscopy | 3.3 NMR & Mass Spectrometry | 3.4 Polarimetry | 3.5 Refractometry
-   - Product Group 4: Preformulation & GMP: 4.1 Excipients classification | 4.2 Container & Closure Systems | 4.3 Stability testing | 4.4 Good Manufacturing Practice | 4.5 Cross-contamination control
-   - Product Group 5: Pharmaceutical Calc: 5.1 Compounding adjustments | 5.2 Assay & Concentration | 5.3 Dissolution & Release profile | 5.4 Uniformity of Dosage Units | 5.5 Beyond-Use Date (BUD)
-   - Product Group 6: Solid Dosage Forms: 6.1 Tablet Manufacturing | 6.2 Tablet Defects | 6.3 Tablet Coating | 6.4 Hard & Soft Gelatin Capsules | 6.5 Powders & Granules
-   - Product Group 7: Liquid & Semisolids: 7.1 Solutions, Syrups & Elixirs | 7.2 Suspensions | 7.3 Emulsions | 7.4 Gels | 7.5 Creams & Ointments | 7.6 Suppositories
-   - Product Group 8: Biopharm & Drug Release: 8.1 Diffusion & Fick's laws | 8.2 BCS Classification | 8.3 Dissolution testing | 8.4 Modified-Release DDS | 8.5 Transdermal Delivery (TDS)
-   - Product Group 9: Sterile & Special Forms: 9.1 Sterile Cleanroom specs | 9.2 Autoclave & Sterilization | 9.3 Sterility & Pyrogen testing | 9.4 Parenterals & Ophthalmic | 9.5 Inhalation devices
-   - Product Group 10: Biotech Products: 10.1 Recombinant DNA | 10.2 Cell culture & fermentation | 10.3 Downstream processing | 10.4 Pharmacokinetics of proteins | 10.5 Biosimilars & Quality Control
-   - Product Group 11: Herbal Products: 11.1 Herb classification & Law | 11.2 Traditional Medicine | 11.3 Herbal Extraction methods | 11.4 Quality Control of Herbs | 11.5 Herbal specifications
-   - Product Group 12: Food Products & QA: 12.1 Food classification & Law | 12.2 Proximate Analysis of food | 12.3 Nutrition Labeling & GDA | 12.4 Food safety & Adulterants | 12.5 Food manufacturing QA
+   - 1. Titrations: 1.1 Acid-base titration | 1.2 Redox titration | 1.3 Precipitation titration | 1.4 Complexometric titration | 1.5 Equilibrium & Stoichiometry
+   - 2. Chromatography: 2.1 TLC (Thin Layer) | 2.2 HPLC (Liquid Chromatography) | 2.3 GC (Gas Chromatography) | 2.4 System Suitability Testing | 2.5 Chromatographic QA
+   - 3. Spectroscopy & Optics: 3.1 UV-Vis Spectroscopy | 3.2 Infrared (IR) Spectroscopy | 3.3 NMR & Mass Spectrometry | 3.4 Polarimetry | 3.5 Refractometry
+   - 4. Preformulation & GMP: 4.1 Excipients classification | 4.2 Container & Closure Systems | 4.3 Stability testing | 4.4 Good Manufacturing Practice | 4.5 Cross-contamination control
+   - 5. Pharmaceutical Calc: 5.1 Compounding adjustments | 5.2 Assay & Concentration | 5.3 Dissolution & Release profile | 5.4 Uniformity of Dosage Units | 5.5 Beyond-Use Date (BUD)
+   - 6. Solid Dosage Forms: 6.1 Tablet Manufacturing | 6.2 Tablet Defects | 6.3 Tablet Coating | 6.4 Hard & Soft Gelatin Capsules | 6.5 Powders & Granules
+   - 7. Liquid & Semisolids: 7.1 Solutions, Syrups & Elixirs | 7.2 Suspensions | 7.3 Emulsions | 7.4 Gels | 7.5 Creams & Ointments | 7.6 Suppositories
+   - 8. Biopharm & Drug Release: 8.1 Diffusion & Fick's laws | 8.2 BCS Classification | 8.3 Dissolution testing | 8.4 Modified-Release DDS | 8.5 Transdermal Delivery (TDS)
+   - 9. Sterile & Special Forms: 9.1 Sterile Cleanroom specs | 9.2 Autoclave & Sterilization | 9.3 Sterility & Pyrogen testing | 9.4 Parenterals & Ophthalmic | 9.5 Inhalation devices
+   - 10. Biotech Products: 10.1 Recombinant DNA | 10.2 Cell culture & fermentation | 10.3 Downstream processing | 10.4 Pharmacokinetics of proteins | 10.5 Biosimilars & Quality Control
+   - 11. Herbal Products: 11.1 Herb classification & Law | 11.2 Traditional Medicine | 11.3 Herbal Extraction methods | 11.4 Quality Control of Herbs | 11.5 Herbal specifications
+   - 12. Food Products & QA: 12.1 Food classification & Law | 12.2 Proximate Analysis of food | 12.3 Nutrition Labeling & GDA | 12.4 Food safety & Adulterants | 12.5 Food manufacturing QA
    [SAP]
    - 1. Law & Regulations Ethics: 1.1 พ.ร.บ. ยา พ.ศ. 2510 | 1.2 พ.ร.บ. ยาเสพติดให้โทษ & วัตถุออกฤทธิ์ | 1.3 พ.ร.บ. ผลิตภัณฑ์สมุนไพร & เครื่องสำอาง | 1.4 พ.ร.บ. วิชาชีพเภสัชกรรม 2537 | 1.5 ข้อบังคับสภาเภสัชกรรม | 1.6 คำประกาศสิทธิผู้ป่วย & Informed Consent
    - 2. Health Systems & Policy: 2.1 ระบบประกันสุขภาพ | 2.2 นโยบายการใช้ยาอย่างสมเหตุผล
