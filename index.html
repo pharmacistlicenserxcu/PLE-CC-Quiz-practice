@@ -8531,6 +8531,32 @@
 
 
 
+        <!-- Order chips -->
+
+        <div>
+
+          <div class="sim-section-label">ลำดับข้อสอบ</div>
+
+          <div style="display:flex; gap:6px;">
+
+            <button type="button" class="setup-chip-btn active" id="simOrderShuffle" onclick="selectSimOrder('shuffle',this)" style="flex:1; padding:7px 6px; font-size:12px;">🔀 สุ่มลำดับ (คละเรื่อง)</button>
+
+            <button type="button" class="setup-chip-btn" id="simOrderOriginal" onclick="selectSimOrder('original',this)" style="flex:1; padding:7px 6px; font-size:12px;">📋 เรียงตามต้นฉบับ (1 → N)</button>
+
+          </div>
+
+          <select id="simOrderSelect" style="display:none;">
+
+            <option value="shuffle">shuffle</option>
+
+            <option value="original">original</option>
+
+          </select>
+
+        </div>
+
+
+
         <!-- Timer chips -->
 
         <div>
@@ -14385,6 +14411,34 @@ function selectSimMode(val, el) {
 
 
 
+// Order chip selector
+
+function selectSimOrder(val, el) {
+
+  document.querySelectorAll('#simOrderShuffle, #simOrderOriginal').forEach(b => b.classList.remove('active'));
+
+  if (el) el.classList.add('active');
+
+  const sel = document.getElementById('simOrderSelect');
+
+  if (sel) sel.value = val;
+
+}
+
+
+
+function getOriginalQuestionOrder(q) {
+
+  if (q && q.sourceOrder) return Number(q.sourceOrder);
+
+  const m = String((q && q.note) || '').match(/ข้อ\s*(\d+)/);
+
+  return m ? parseInt(m[1], 10) : 999999;
+
+}
+
+
+
 // Timer chip selector
 
 function selectSimTimer(val, el) {
@@ -16058,6 +16112,7 @@ function sampleStratifiedFromTrack(targetTrack, targetCount, examTypeFilter, all
 function executeSimulatedExam() {
   const totalCount = parseInt(document.getElementById('simTotalCount').value, 10) || 120;
   const chosenMode = document.getElementById('simModeSelect').value;
+  const orderOption = document.getElementById('simOrderSelect')?.value || 'shuffle';
   const timerOption = document.getElementById('simTimerSelect').value;
 
   const allowed = (selectedSimSubtopics && selectedSimSubtopics.size > 0) ? selectedSimSubtopics : null;
@@ -16208,13 +16263,26 @@ function executeSimulatedExam() {
     }
   }
 
-  // Shuffle clusters (keeping subquestions inside each cluster strictly consecutive!)
-  for (let i = finalClusters.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [finalClusters[i], finalClusters[j]] = [finalClusters[j], finalClusters[i]];
+  let combined = [];
+  if (orderOption === 'original') {
+    combined = finalClusters.flatMap(c => c.questions).sort((a, b) => {
+      const ordA = getOriginalQuestionOrder(a);
+      const ordB = getOriginalQuestionOrder(b);
+      if (ordA !== ordB) return ordA - ordB;
+      const cgA = String(a.caseGroupId || '');
+      const cgB = String(b.caseGroupId || '');
+      if (cgA !== cgB) return cgA.localeCompare(cgB);
+      if ((a.caseOrder || 0) !== (b.caseOrder || 0)) return (a.caseOrder || 0) - (b.caseOrder || 0);
+      return (a.itemNo || 0) - (b.itemNo || 0);
+    });
+  } else {
+    // Shuffle clusters (keeping subquestions inside each cluster strictly consecutive!)
+    for (let i = finalClusters.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [finalClusters[i], finalClusters[j]] = [finalClusters[j], finalClusters[i]];
+    }
+    combined = finalClusters.flatMap(c => c.questions);
   }
-
-  let combined = finalClusters.flatMap(c => c.questions);
   if (combined.length > totalCount) {
     combined = combined.slice(0, totalCount);
   }
