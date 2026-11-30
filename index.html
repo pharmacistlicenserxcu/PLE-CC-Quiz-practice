@@ -11848,7 +11848,15 @@ function getQuestionSubtopics(qOrSub) {
 
   if (!raw) return [];
 
-  return String(raw).split(/\s*[\/,;]\s*/).map(s => s.trim()).filter(Boolean);
+  const trimmed = String(raw).trim();
+
+  if (/^\d+\.\d+\s/.test(trimmed)) {
+
+    return [trimmed];
+
+  }
+
+  return trimmed.split(/\s*;\s*/).map(s => s.trim()).filter(Boolean);
 
 }
 
@@ -12895,6 +12903,7 @@ function handleDeckCardClick(catName, track) {
 
 
 let practiceExamTypeFilter = 'all';
+let practiceExamYearFilter = 'all';
 
 
 
@@ -12950,77 +12959,6 @@ function enterQuizCategoryDirectly(catName, track) {
   startQuizWithQuestions(qs, catName);
 
   showToast(`📖 เข้าสู่โหมดฝึกฝน: ${catName} (${qs.length} ข้อ)`);
-
-
-
-  // Background Live Sync: ดึงข้อมูลล่าสุดจากชีตสด (รวมรูปภาพที่เพิ่งแทรกในเซลล์) แบบไม่ค้างหน้าจอ
-
-  fetchLiveSheetQuestions(catName).then(liveQs => {
-    if (liveQs && liveQs.length > 0 && currentCategory === catName && currentAppMode === 'quiz') {
-      const currentQs = allQuestionsMap[catName] || [];
-      // Safety guard: Reject live sync if question count drops significantly (> 20% loss)
-      if (currentQs.length > 0 && liveQs.length < currentQs.length * 0.8) {
-        console.warn(`Live sync rejected for ${catName}: question count dropped significantly from ${currentQs.length} to ${liveQs.length}`);
-        return;
-      }
-      // Safety guard: Reject if choices are invalid
-      const sampleValid = liveQs[0] && Array.isArray(liveQs[0].choices) && liveQs[0].choices.length >= 3;
-      if (!sampleValid) {
-        console.warn('Live sync rejected: invalid choices format in live data');
-        return;
-      }
-
-      // สงวนรักษาข้อสอบที่มาจากแท็บ "📥 รวมข้อสอบด่วน" ไม่ให้ถูกข้อมูลชีตหลักเขียนทับจนหายไป
-      const existingIngested = (allQuestionsMap[catName] || []).filter(q => q.fromIngestion || (q.id && (q.id.includes('📥') || q.id.includes('QI_'))));
-      const liveIds = new Set(liveQs.map(q => q.id));
-      const preserved = existingIngested.filter(q => !liveIds.has(q.id));
-
-      allQuestionsMap[catName] = liveQs.concat(preserved);
-
-      // อัปเดต Dropdown หัวข้อย่อยและประเภทข้อสอบให้ครอบคลุมข้อที่มาจาก Ingestion ด้วย
-      populatePracticeSubtopicDropdowns(allQuestionsMap[catName]);
-      populatePracticeExamTypeDropdowns(allQuestionsMap[catName]);
-      populatePracticeExamYearDropdowns(allQuestionsMap[catName]);
-
-      const filtered = applyPracticeFilters();
-      // Preserve existing order (including saved shuffled order) & current index during background live sync
-      if (activeQuizQuestions && activeQuizQuestions.length > 0 && appQuizMode !== 'exam') {
-        const filteredById = new Map(filtered.map(q => [q.id, q]));
-        const refreshed = [];
-        const seen = new Set();
-        activeQuizQuestions.forEach(oldQ => {
-          const fresh = filteredById.get(oldQ.id);
-          if (fresh) {
-            refreshed.push(fresh);
-            seen.add(fresh.id);
-          }
-        });
-        filtered.forEach(q => {
-          if (!seen.has(q.id)) refreshed.push(q);
-        });
-        activeQuizQuestions = refreshed;
-      } else {
-        activeQuizQuestions = filtered.slice();
-      }
-
-      // Synchronize category subtitle count with updated active question count
-      const catSub = document.getElementById('quizCategorySub');
-      if (catSub) {
-        const modeBadge = appQuizMode === 'exam' ? '⏱️ โหมดสอบจริง' : (appQuizMode === 'scroll' ? '📜 เลื่อนอ่านโหมด' : '📖 โหมดฝึกฝน');
-        catSub.textContent = `${modeBadge} (${activeQuizQuestions.length} ข้อ)`;
-      }
-
-      if (practiceViewStyle === 'scroll') {
-        renderScrollPractice();
-        updateScrollPracticeStats();
-      } else {
-        // Only re-render if the user is still at question 1 and hasn't answered yet
-        if (currentQuestionIndex === 0 && !userAnswers[currentQuestionIndex]) {
-          renderCurrentQuestion();
-        }
-      }
-    }
-  }).catch(() => {});
 
 }
 
@@ -24678,8 +24616,8 @@ function getCurrentPracticeStateKey() {
   const cat = (currentCategory || document.getElementById('quizCategoryTitle')?.textContent || '').trim();
   if (!cat) return '';
   const sub = currentSubtopic || '__all__';
-  const et = practiceExamTypeFilter || 'all';
-  const ey = practiceExamYearFilter || 'all';
+  const et = (typeof practiceExamTypeFilter !== 'undefined' ? practiceExamTypeFilter : 'all') || 'all';
+  const ey = (typeof practiceExamYearFilter !== 'undefined' ? practiceExamYearFilter : 'all') || 'all';
   return `${cat}::${sub}::${et}::${ey}`;
 }
 

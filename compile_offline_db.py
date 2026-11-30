@@ -399,7 +399,7 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
                 return s
             if re.search(r'\.(png|jpg|jpeg|webp|gif|svg)$', s, re.IGNORECASE):
                 return 'images/' + s.lstrip('/')
-            return s
+            return ''
         return ''
 
     all_records = []
