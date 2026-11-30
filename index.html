@@ -1255,7 +1255,7 @@
 
       display: grid;
 
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
 
       gap: 10px;
 
@@ -1335,9 +1335,9 @@
 
     .tools-secondary-row {
 
-      display: grid;
+      display: flex;
 
-      grid-template-columns: repeat(4, 1fr);
+      flex-wrap: wrap;
 
       gap: 8px;
 
@@ -1345,9 +1345,9 @@
 
     @media (max-width: 640px) {
 
-      .tools-secondary-row {
+      .tools-secondary-row .tools-btn-sub {
 
-        grid-template-columns: repeat(2, 1fr);
+        flex: 1 1 calc(50% - 4px);
 
       }
 
@@ -1358,6 +1358,12 @@
     .tools-btn-sub {
 
       display: flex;
+
+      flex: 1 1 115px;
+
+      min-width: 0;
+
+      white-space: nowrap;
 
       align-items: center;
 
@@ -14351,21 +14357,35 @@ function openSimExamPanel() {
 
   if (!panel) return;
 
-  document.getElementById('lobbyView')  && (document.getElementById('lobbyView').style.display  = 'none');
+  document.querySelectorAll('.modal-overlay.show, .paper-modal-overlay.show').forEach(m => m.classList.remove('show'));
 
-  document.getElementById('quizView')   && (document.getElementById('quizView').style.display   = 'none');
+  document.getElementById('lobbyView')      && (document.getElementById('lobbyView').style.display      = 'none');
 
-  document.getElementById('browseView') && (document.getElementById('browseView').style.display = 'none');
+  document.getElementById('quizView')       && (document.getElementById('quizView').style.display       = 'none');
+
+  document.getElementById('browseView')     && (document.getElementById('browseView').style.display     = 'none');
+
+  document.getElementById('resultView')     && (document.getElementById('resultView').style.display     = 'none');
+
+  document.getElementById('examReviewView') && (document.getElementById('examReviewView').style.display = 'none');
 
   panel.classList.add('show');
 
   window.scrollTo(0, 0);
 
-  recalcSimProportions();
+  try {
 
-  renderSimSourceChips();
+    recalcSimProportions();
 
-  initSimSubtopicPicker();
+    renderSimSourceChips();
+
+    initSimSubtopicPicker();
+
+  } catch (e) {
+
+    console.error('openSimExamPanel init error:', e);
+
+  }
 
 }
 
@@ -16110,6 +16130,7 @@ function sampleStratifiedFromTrack(targetTrack, targetCount, examTypeFilter, all
   return selectedClusters;
 }
 function executeSimulatedExam() {
+  try {
   const totalCount = parseInt(document.getElementById('simTotalCount').value, 10) || 120;
   const chosenMode = document.getElementById('simModeSelect').value;
   const orderOption = document.getElementById('simOrderSelect')?.value || 'shuffle';
@@ -16306,6 +16327,10 @@ function executeSimulatedExam() {
     startQuizCountdownTimer(totalSeconds);
   } else {
     stopQuizCountdownTimer();
+  }
+  } catch (err) {
+    console.error('executeSimulatedExam error:', err);
+    if (typeof showToast === 'function') showToast('⚠️ เกิดข้อผิดพลาดในการสร้างชุดข้อสอบ กรุณาลองใหม่');
   }
 }
 function enterQuizCategory(catName) {
