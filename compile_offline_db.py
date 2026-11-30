@@ -490,7 +490,7 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
             img_a = extract_image_ref(ws.cell(row=r, column=img_a_col).value, ws_f.cell(row=r, column=img_a_col).value)
             note = str(ws.cell(row=r, column=note_col).value or '').strip()
             exam_type = str(ws.cell(row=r, column=type_col).value or '').strip()
-            exam_year = str(ws.cell(row=r, column=year_col).value or '').strip()
+            exam_year = re.sub(r'\.0$', '', str(ws.cell(row=r, column=year_col).value or '').strip())
             case_id = str(ws.cell(row=r, column=case_col).value or '').strip()
 
             if exam_type in ['ข้อสอบเก่า', '2567']:
@@ -817,7 +817,7 @@ def main():
             track_raw = str(r[col_map['track']] or '').strip()
             note_raw = str(r[col_map['note']] or '').strip()
             exam_type = str(r[col_map['exam_type']] or '').strip()
-            exam_year = str(r[col_map['exam_year']] or '').strip()
+            exam_year = re.sub(r'\.0$', '', str(r[col_map['exam_year']] or '').strip())
             case_id_raw = str(r[col_map['case_id']] or '').strip()
             
             category_tag = ''

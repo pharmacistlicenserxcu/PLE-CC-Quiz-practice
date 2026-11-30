@@ -10538,7 +10538,7 @@ function sanitizeExamMeta(rawType, rawYear) {
 
   let type = (rawType || '').trim();
 
-  let year = (rawYear || '').trim();
+  let year = (rawYear || '').trim().replace(/\.0$/, '');
 
   // Normalize legacy types into unified categories
   if (type === 'ข้อสอบเก่า' || /^\d{4}$/.test(type)) {
