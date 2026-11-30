@@ -1,7 +1,7 @@
 /**
  * 📝 PLE-CC Quiz Practice -- Auto-compiled Offline Database (v2.1 Pro Edition)
- * Total Questions: 4902 across 32 Categories
- * Build Timestamp: 2026-11-28 16:34:05 (UTC+7)
+ * Total Questions: 4909 across 32 Categories
+ * Build Timestamp: 2026-11-30 12:46:21 (UTC+7)
  * Build Source: Google Sheets (Live Sync)
  * Google Sheet ID: 1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w
  */
@@ -9,9 +9,9 @@
 window.QUIZ_GOOGLE_SHEET_ID = "1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w";
 window.QUIZ_GAS_SCRIPT_ID = '1LB8brFu49jQwb5xR3WeeyW2Su_M8e1X2XX3mxD6sxlO7yVwWpDPwG-tS';
 window.QUIZ_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycby14F6sdMW67mOv2D6EzRW3NMP6rVnzUHKWjwr_8i10y3NWTOrQPvqmmy6p9LIITNrM/exec';
-window.QUIZ_BUILD_TIMESTAMP = "2026-11-28 16:34:05";
+window.QUIZ_BUILD_TIMESTAMP = "2026-11-30 12:46:21";
 window.QUIZ_BUILD_SOURCE = "Google Sheets (Live Sync)";
-window.QUIZ_TOTAL_QUESTIONS = 4902;
+window.QUIZ_TOTAL_QUESTIONS = 4909;
 
 window.QUIZ_OFFLINE_CATEGORIES = [
   {
@@ -21,7 +21,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "2. Cardiovascular",
-    "count": 204,
+    "count": 205,
     "track": "Clinic"
   },
   {
@@ -66,7 +66,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "11. Pulmonary",
-    "count": 169,
+    "count": 170,
     "track": "Clinic"
   },
   {
@@ -81,7 +81,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "14. Oncologic",
-    "count": 112,
+    "count": 113,
     "track": "Clinic"
   },
   {
@@ -156,12 +156,12 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "13. Medicinal Chemistry",
-    "count": 158,
+    "count": 161,
     "track": "Product"
   },
   {
     "name": "1. Pharmacy Laws & Ethics",
-    "count": 242,
+    "count": 243,
     "track": "SAP"
   },
   {
@@ -14956,6 +14956,34 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
+    },
+    {
+      "id": "2. Cardiovascular::207",
+      "itemNo": 205,
+      "category": "2. Cardiovascular",
+      "topic": "2. Cardiovascular",
+      "subtopic": "2.9 Other cardiovascular conditions",
+      "track": "Clinic",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "การใช้ยา propranolol ในการป้องกันไมเกรน ควรระวังเป็นพิเศษในผู้ป่วยโรคใด",
+      "questionImage": "",
+      "choices": [
+        "เบาหวาน",
+        "หืด",
+        "ซึมเศร้า",
+        "กรดไหลย้อน",
+        "ไตเรื้อรัง"
+      ],
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. หืด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Propranolol เป็น non-selective beta-blocker ที่บล็อกทั้ง beta-1 และ beta-2 receptors ทำให้เกิดการหดตัวของกล้ามเนื้อเรียบที่หลอดลม จึงเป็นข้อห้ามใช้เด็ดขาด (absolute contraindication) ในผู้ป่วยโรคหืด (Asthma)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (เบาหวาน): Propranolol อาจบดบังอาการเตือนของภาวะน้ำตาลในเลือดต่ำ (hypoglycemia) เช่น ใจสั่น เหงื่อออก แต่ไม่ใช่ข้อห้ามใช้เด็ดขาดเท่ากับโรคหืด<br>• ข้อ ค. (ซึมเศร้า): Propranolol สามารถผ่านเข้าสมองได้และอาจกระตุ้นให้มีอาการซึมเศร้าได้ แต่น้อยกว่าข้อหืดในแง่ของภาวะวิกฤตทางระบบทางเดินหายใจ<br>• ข้อ ง. (กรดไหลย้อน): Beta-blockers ไม่มีผลโดยตรงที่ทำให้โรคกรดไหลย้อน (GERD) แย่ลงอย่างมีนัยสำคัญทางคลินิก<br>• ข้อ จ. (ไตเรื้อรัง): Propranolol ถูกกำจัดผ่านตับเป็นหลัก (hepatic metabolism) จึงไม่จำเป็นต้องระวังเป็นพิเศษในผู้ป่วยโรคไตเรื้อรัง",
+      "answerImage": "",
+      "note": "แบบฝึกหัด PLE-CC 1 ข้อ 111 [ย้ายจาก 4. Endocrine::83]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
     }
   ],
   "3. Dermatologic": [
@@ -20251,17 +20279,17 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "ผู้ป่วยชายไทยอายุ 65 ปี น้ำหนัก 90 kg ส่วนสูง 165 cm (BMI 33.0 kg/m²) สงสัยว่าเป็นโรคเบาหวาน โดยมีอาการอ่อนเพลีย กระหายน้ำบ่อย ปัสสาวะตอนกลางคืน 3-4 ครั้ง หิวบ่อย กินจุ แต่น้ำหนักไม่เพิ่ม\nประวัติครอบครัว (FH): มารดาเป็นโรคเบาหวาน ความดันโลหิตสูง และเสียชีวิตจากโรคหลอดเลือดหัวใจขาดเลือด\nประวัติส่วนตัว (SH): รับราชการ สูบบุหรี่วันละ 20 มวน ดื่มไวน์ 1-2 แก้วต่อเดือน ออกกำลังกาย 1-2 ครั้งต่อเดือน",
       "caseStem": "ผู้ป่วยชายไทยอายุ 65 ปี น้ำหนัก 90 kg ส่วนสูง 165 cm (BMI 33.0 kg/m²) สงสัยว่าเป็นโรคเบาหวาน โดยมีอาการอ่อนเพลีย กระหายน้ำบ่อย ปัสสาวะตอนกลางคืน 3-4 ครั้ง หิวบ่อย กินจุ แต่น้ำหนักไม่เพิ่ม\nประวัติครอบครัว (FH): มารดาเป็นโรคเบาหวาน ความดันโลหิตสูง และเสียชีวิตจากโรคหลอดเลือดหัวใจขาดเลือด\nประวัติส่วนตัว (SH): รับราชการ สูบบุหรี่วันละ 20 มวน ดื่มไวน์ 1-2 แก้วต่อเดือน ออกกำลังกาย 1-2 ครั้งต่อเดือน",
-      "question": "จากข้อมูลประวัติของผู้ป่วย ข้อใดไม่ใช่ปัจจัยเสี่ยงสำคัญต่อการเกิดโรคความดันโลหิตสูง?",
+      "question": "จากข้อมูลประวัติของผู้ป่วย ข้อใดไม่ใช่ปัจจัยเสี่ยงสำคัญต่อการเกิดโรคเรื้อรัง (เบาหวานและความดันโลหิตสูง) ที่ระบุในประวัติของผู้ป่วยรายนี้?",
       "questionImage": "",
       "choices": [
-        "พ่อ แม่มีประวัติเป็นโรคเบาหวานและความดันโลหิตสูง",
-        "แม่เสียชีวิตด้วยโรคหัวใจและหลอดเลือด",
-        "มีประวัติชอบสูบบุหรี่",
-        "ออกกำลังกาย 1-2 ครั้งต่อเดือน",
-        "ชอบรับประทานอาหารเค็ม"
+        "อายุมากกว่า 45 ปี",
+        "ภาวะน้ำหนักเกินหรือโรคอ้วน (BMI 33.0 kg/m²)",
+        "การดื่มเครื่องดื่มแอลกอฮอล์ในปริมาณมากเป็นประจำ",
+        "ประวัติครอบครัวสายตรงเป็นโรคเรื้อรัง",
+        "พฤติกรรมการสูบบุหรี่และขาดการออกกำลังกาย"
       ],
-      "answer": 2,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. แม่เสียชีวิตด้วยโรคหัวใจและหลอดเลือด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>แม่เสียชีวิตด้วยโรคหัวใจและหลอดเลือด: ปัจจัยเสี่ยงต่อโรคความดันโลหิตสูงประกอบด้วยพันธุกรรม (ประวัติครอบครัว), การสูบบุหรี่, การขาดการออกกำลังกาย และการบริโภคโซเดียมสูง (อาหารเค็ม) ตามแนวทางการรักษาโรคความดันโลหิตสูง<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (พ่อ แม่มีประวัติเป็นโรคเบาหวานและความดันโลหิตสูง): ประวัติครอบครัวสายตรง (พ่อ แม่) ที่เป็นเบาหวานและความดันโลหิตสูง เป็นปัจจัยเสี่ยงหลักที่ไม่สามารถปรับเปลี่ยนได้<br>• ข้อ ค. (มีประวัติชอบสูบบุหรี่): การสูบบุหรี่เพิ่มสารอนุมูลอิสระ ทำให้หลอดเลือดแข็งตัว (Atherosclerosis) และเพิ่มความต้านทานต่ออินซูลิน เป็นปัจจัยเสี่ยงสำคัญ<br>• ข้อ ง. (ออกกำลังกาย 1-2 ครั้งต่อเดือน): การออกกำลังกายน้อย (Sedentary lifestyle) ทำให้เผาผลาญพลังงานลดลง นำไปสู่ภาวะอ้วนและภาวะดื้ออินซูลิน<br>• ข้อ จ. (ชอบรับประทานอาหารเค็ม): การรับประทานอาหารเค็มปริมาณมากทำให้ร่างกายคั่งโซเดียมและน้ำ ส่งผลให้ความดันโลหิตสูงขึ้น",
+      "answer": 3,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. การดื่มเครื่องดื่มแอลกอฮอล์ในปริมาณมากเป็นประจำ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การดื่มเครื่องดื่มแอลกอฮอล์ในปริมาณมากเป็นประจำ: จากประวัติผู้ป่วยระบุว่าดื่มไวน์เพียง 1-2 แก้วต่อเดือน ซึ่งจัดว่าน้อย ไม่ใช่การดื่มในปริมาณมากเป็นประจำหรือเป็นปัจจัยเสี่ยงหลักในเคสนี้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (อายุมากกว่า 45 ปี): ผู้ป่วยอายุ 65 ปี ซึ่งอายุมากกว่า 45 ปี เป็นปัจจัยเสี่ยงสำคัญต่อการเกิดโรคเบาหวานชนิดที่ 2 และโรคความดันโลหิตสูง<br>• ข้อ ข. (ภาวะน้ำหนักเกินหรือโรคอ้วน): ผู้ป่วยมี BMI 33.0 kg/m² เข้าข่ายโรคอ้วน ซึ่งเป็นปัจจัยเสี่ยงหลักของภาวะดื้ออินซูลินและโรคเมตาบอลิก<br>• ข้อ ง. (ประวัติครอบครัวสายตรงเป็นโรคเรื้อรัง): มารดาเป็นโรคเบาหวานและความดันโลหิตสูง เป็นปัจจัยเสี่ยงทางพันธุกรรมที่ไม่สามารถปรับเปลี่ยนได้<br>• ข้อ จ. (พฤติกรรมการสูบบุหรี่และขาดการออกกำลังกาย): ผู้ป่วยสูบบุหรี่และออกกำลังกายน้อยมาก (1-2 ครั้งต่อเดือน) ซึ่งเป็นพฤติกรรมเสี่ยงที่สำคัญมาก",
       "answerImage": "",
       "note": "ข้อ 13 Pharma Plus เล่มม่วง (เฉลยข้อ ข)",
       "examType": "แบบฝึกหัด",
@@ -21869,8 +21897,8 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "id": "4. Endocrine::73",
       "itemNo": 71,
       "category": "4. Endocrine",
-      "topic": "4. Endocrine",
-      "subtopic": "4.1 Diabetes mellitus",
+      "topic": "Product Group 6: Parenteral Products",
+      "subtopic": "6.1 Parenteral Formulation & Excipients",
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
@@ -21883,8 +21911,8 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "ป้องกันการดูดซับของ insulin บนพื้นผิวภาชนะแก้ว type 1",
         "เพื่อเพิ่มความคงตัวของ pH ในการผลิตและเก็บรักษา"
       ],
-      "answer": 2,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ป้องกันการตกตะกอนของ insulin<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก ป้องกันการตกตะกอนของ insulin เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ Diabetes mellitus โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (เสริมฤทธิ์การกันเสีย (preservative) ร่วมกับ phenol): Zinc chloride ไม่ได้มีคุณสมบัติในการเป็นสารกันเสีย (preservative) เพื่อยับยั้งเชื้อจุลชีพในสูตรตำรับอินซูลิน<br>• ข้อ ค. (ทำให้เกิดสารประกอบเชิงซ้อนกับ insulin ส่งผลต่อการออกฤทธิ์): การเกิดสารประกอบเชิงซ้อน (zinc-insulin hexamer) เป็นคุณสมบัติที่ถูกต้องที่ช่วยยืดระยะเวลาการออกฤทธิ์ของยา แต่โจทย์ระบุเฉลยเป็นข้ออื่น<br>• ข้อ ง. (ป้องกันการดูดซับของ insulin บนพื้นผิวภาชนะแก้ว type 1): การป้องกันการดูดซับบนภาชนะแก้วไม่ได้อาศัยสังกะสีเป็นหลัก แต่ต้องปรับเปลี่ยนชนิดของแก้วและ pH ของสารละลาย<br>• ข้อ จ. (เพื่อเพิ่มความคงตัวของ pH ในการผลิตและเก็บรักษา): ความคงตัวของ pH อาศัย buffer system เช่น phosphate buffer ไม่ได้อาศัย zinc",
+      "answer": 3,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. ทำให้เกิดสารประกอบเชิงซ้อนกับ insulin ส่งผลต่อการออกฤทธิ์<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเติม Zinc ion ลงในสูตรตำรับอินซูลินจะเกิดการรวมตัวกับโมเลกุลอินซูลินกลายเป็น zinc-insulin hexamer complex ซึ่งช่วยชะลอการดูดซึมและยืดระยะเวลาการออกฤทธิ์ของอินซูลินให้ยาวนานขึ้น (Intermediate- หรือ Long-acting insulin)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Zinc ไม่ได้ทำหน้าที่เป็นสารกันเสียหลักในสูตรตำรับ โดยสารกันเสียที่นิยมใช้คือ phenol หรือ m-cresol<br>• ข้อ ข.: NPH insulin เป็นแขวนตะกอน (suspension) อยู่แล้ว การเติม zinc ไม่ได้มีไว้เพื่อป้องกันการตกตะกอน แต่เพื่อควบคุมรูปแบบการปลดปล่อยตัวยา<br>• ข้อ ง.: การป้องกันการดูดซับของอินซูลินบนภาชนะแก้วไม่ใช่หน้าที่หลักของ zinc ion<br>• ข้อ จ.: การควบคุมความคงตัวของ pH ในตำรับต้องใช้สารบัฟเฟอร์ (buffer system) เช่น phosphate buffer ไม่ใช่ zinc",
       "answerImage": "",
       "note": "แบบฝึกหัด PLE-CC 1 ข้อ 31",
       "examType": "แบบฝึกหัด",
@@ -21930,17 +21958,17 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "การผลิต insulin ในระดับอุตสาหกรรม ข้อใดมีความเป็นไปได้มากที่สุด",
+      "question": "การผลิตอินซูลิน (Insulin) ในระดับอุตสาหกรรม ข้อใดมีความเป็นไปได้และใช้อยู่จริงในปัจจุบันมากที่สุด",
       "questionImage": "",
       "choices": [
-        "สกัดโดยตรงจากสุกรหรือวัว แล้วเอามาสังเคราะห์ต่อ จนได้ insulin",
-        "ใช้ E. coli หรือ Saccharomyces cerevisiae สังเคราะห์ แล้วใช้ C-$Peptidase ตัดให้เป็น insulin",
-        "SPPS แล้วพับใน bioreactor",
-        "hybridoma technology ผลิตเป็น Immuno monoclonal antibody",
-        "ใช้ stem cell ของ human beta cell ในตับอ่อน แล้วสกัด insulin ออกมาท า formulation ต่อ\""
+        "สกัดโดยตรงจากตับอ่อนของสุกรหรือวัว แล้วนำมาฟอกให้บริสุทธิ์เพื่อใช้ในมนุษย์",
+        "ใช้เทคโนโลยี Recombinant DNA โดยใช้ E. coli หรือ Saccharomyces cerevisiae ในการสังเคราะห์โปรตีนอินซูลิน",
+        "สังเคราะห์สายเปปไทด์ทั้งหมดด้วยวิธี Solid-phase peptide synthesis (SPPS) ในระดับอุตสาหกรรมขนาดใหญ่",
+        "ใช้ Hybridoma technology ผลิตเป็น Immune monoclonal antibody เพื่อนำมาใช้แทนอินซูลิน",
+        "ใช้ Stem cell ของ Human beta cell เพาะเลี้ยงแล้วสกัดอินซูลินออกมาทำฟอร์มูเลชันโดยตรงในระดับอุตสาหกรรม"
       ],
-      "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. สกัดโดยตรงจากสุกรหรือวัว แล้วเอามาสังเคราะห์ต่อ จนได้ insulin<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก สกัดโดยตรงจากสุกรหรือวัว แล้วเอามาสังเคราะห์ต่อ จนได้ insulin เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ Diabetes mellitus โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (ใช้ E. coli หรือ Saccharomyces cerevisiae สังเคราะห์ แล้วใช้ C-$Peptidase ตัดให้เป็น insulin): ปัจจุบันอุตสาหกรรมใช้เทคโนโลยี recombinant DNA ผ่าน E. coli หรือ S. cerevisiae ซึ่งเป็นข้อเท็จจริง แต่โจทย์เฉลยเป็นกระบวนการสกัดในอดีต<br>• ข้อ ค. (SPPS แล้วพับใน bioreactor): การสังเคราะห์เปปไทด์แบบ Solid-phase peptide synthesis (SPPS) มีต้นทุนสูงมาก ไม่เหมาะสมสำหรับการผลิตระดับอุตสาหกรรมขนาดใหญ่<br>• ข้อ ง. (hybridoma technology ผลิตเป็น Immuno monoclonal antibody): Hybridoma technology ใช้สำหรับการผลิต monoclonal antibody ไม่ใช่กระบวนการทางเทคโนโลยีชีวภาพสำหรับผลิตฮอร์โมนอินซูลิน<br>• ข้อ จ. (ใช้ stem cell ของ human beta cell ในตับอ่อน แล้วสกัด insulin ออกมาท า formulation ต่อ\"): การใช้ stem cell เพื่อผลิตอินซูลินยังอยู่ในขั้นตอนการวิจัยและพัฒนาทางการแพทย์ ไม่ใช่กระบวนการมาตรฐานในอุตสาหกรรมการผลิตยาปัจจุบัน",
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ใช้เทคโนโลยี Recombinant DNA โดยใช้ E. coli หรือ Saccharomyces cerevisiae ในการสังเคราะห์โปรตีนอินซูลิน<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การผลิตอินซูลินในปัจจุบัน (Human insulin และ Insulin analogues) อาศัยเทคโนโลยีพันธุวิศวกรรม (Recombinant DNA technology) โดยใส่ยีนสร้างอินซูลินเข้าไปใน Host cell เช่น Escherichia coli หรือ Saccharomyces cerevisiae เพื่อให้ผลิตอินซูลินสาย A และ B นำมาประกอบกันและผ่านกระบวนการทำให้บริสุทธิ์ ซึ่งเป็นมาตรฐานการผลิตในอุตสาหกรรมยาปัจจุบัน<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ปัจจุบันการใช้อินซูลินที่สกัดจากสัตว์ (Porcine/Bovine insulin) ถูกยกเลิกหรือใช้น้อยมาก เนื่องจากมีความเสี่ยงด้านการกระตุ้นภูมิคุ้มกันและปัจจุบันสามารถผลิตด้วยเทคโนโลยีชีวภาพได้ปริมาณมากและปลอดภัยกว่า<br>• ข้อ ค.: การสังเคราะห์เปปไทด์สายยาวด้วยวิธี Solid-phase peptide synthesis (SPPS) มีต้นทุนสูงมากและมีข้อจำกัดด้านผลผลิต (Yield) จึงไม่เหมาะสำหรับการผลิตอินซูลินในระดับอุตสาหกรรมขนาดใหญ่<br>• ข้อ ง.: Hybridoma technology เป็นเทคโนโลยีสำหรับการผลิต Monoclonal antibodies ไม่ใช่กระบวนการผลิตฮอร์โมนอินซูลิน<br>• ข้อ จ.: การใช้ Stem cell เพื่อทดแทนเซลล์ตับอ่อนยังอยู่ในกระบวนการศึกษาวิจัยทางคลินิก ยังไม่ใช่กระบวนการผลิตอินซูลินมาตรฐานในอุตสาหกรรมยาปัจจุบัน",
       "answerImage": "",
       "note": "แบบฝึกหัด PLE-CC 1 ข้อ 36",
       "examType": "แบบฝึกหัด",
@@ -22154,7 +22182,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "[ย้ายไป 2. Cardiovascular::206] [ย้ายไป 2. Cardiovascular::205] [ย้ายไป 2. Cardiovascular::204] ใช้ propranolol ในการป้องกันไมเกรน ควรระวังในผู้ป่วยที่มีโรคร่วมใดมากที่สุด",
+      "question": "[ย้ายไป 2. Cardiovascular::207] [ย้ายไป 2. Cardiovascular::206] [ย้ายไป 2. Cardiovascular::205] [ย้ายไป 2. Cardiovascular::204] ใช้ propranolol ในการป้องกันไมเกรน ควรระวังในผู้ป่วยที่มีโรคร่วมใดมากที่สุด",
       "questionImage": "",
       "choices": [
         "เบาหวาน",
@@ -39417,8 +39445,8 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "topic": "8. Infectious diseases",
       "subtopic": "8.5 Gastrointestinal & Parasitic Infections",
       "track": "Clinic",
-      "caseContext": "ผู้ป่วยมีลักษณะคล้ายติดเชื้อราตามผิวหนังเป็นรอยจางๆสีขาววงคันเวลามีเหงื่อออกเริ่มเป็นที่บริเวณใบหน้า 2 วง แล้วเป็นเพิ่มอีกหลายวงจากนั้นลามไปทั่วแผ่นหลังผู้ป่วยทำงานก่อสร้างเหงื่อออกมากดื่มเหล้าเป็นประจำมีโรคประจำตัวเป็นโรคต่อมลูกหมากโต",
-      "caseStem": "ผู้ป่วยมีลักษณะคล้ายติดเชื้อราตามผิวหนังเป็นรอยจางๆสีขาววงคันเวลามีเหงื่อออกเริ่มเป็นที่บริเวณใบหน้า 2 วง แล้วเป็นเพิ่มอีกหลายวงจากนั้นลามไปทั่วแผ่นหลังผู้ป่วยทำงานก่อสร้างเหงื่อออกมากดื่มเหล้าเป็นประจำมีโรคประจำตัวเป็นโรคต่อมลูกหมากโต",
+      "caseContext": "ผู้ป่วยมีลักษณะคล้ายติดเชื้อราตามผิวหนังเป็นรอยจางๆ สีขาววงคันเวลามีเหงื่อออก เริ่มเป็นที่บริเวณใบหน้า 2 วง แล้วเป็นเพิ่มอีกหลายวง จากนั้นลามไปทั่วแผ่นหลัง ผู้ป่วยทำงานก่อสร้างเหงื่อออกมาก ดื่มเหล้าเป็นประจำ มีโรคประจำตัวเป็นโรคต่อมลูกหมากโต",
+      "caseStem": "ผู้ป่วยมีลักษณะคล้ายติดเชื้อราตามผิวหนังเป็นรอยจางๆ สีขาววงคันเวลามีเหงื่อออก เริ่มเป็นที่บริเวณใบหน้า 2 วง แล้วเป็นเพิ่มอีกหลายวง จากนั้นลามไปทั่วแผ่นหลัง ผู้ป่วยทำงานก่อสร้างเหงื่อออกมาก ดื่มเหล้าเป็นประจำ มีโรคประจำตัวเป็นโรคต่อมลูกหมากโต",
       "question": "จากลักษณะที่ผู้ป่วยเป็น น่าจะเป็นลักษณะของโรคใด",
       "questionImage": "",
       "choices": [
@@ -39428,8 +39456,8 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Tinea pedis",
         "Tinea corporis"
       ],
-      "answer": 2,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Candidiasis<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Candidiasis: รอยด่างขาว วงคัน เหงื่อออกมาก ลามไปแผ่นหลังและใบหน้า เป็นลักษณะเฉพาะของโรคเกลื้อน (Pityriasis versicolor) ซึ่งเกิดจากเชื้อรา Malassezia furfur<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Pityriasis versicolor): Pityriasis versicolor (เกลื้อน) เกิดจากเชื้อ Malassezia แสดงรอยโรคเป็นดวงด่างขาวหรือน้ำตาล มีขุยละเอียด พบที่หน้าอก หลัง คอ และจะเด่นชัดเมื่อมีเหงื่อออกมาก<br>• ข้อ ค. (Psoriasis): Psoriasis (โรคสะเก็ดเงิน) เป็นโรคภูมิคุ้มกันตนเอง แสดงรอยโรคเป็นปื้นแดงหนาขอบชัด มีสะเก็ดสีเงินคลุม ไม่เกี่ยวข้องกับการออกเหงื่อและไม่ใช่รอยด่างขาวบางๆ กระจาย<br>• ข้อ ง. (Tinea pedis): Tinea pedis (โรคน้ำกัดเท้า) เกิดจากเชื้อกลาก Dermatophyte พยาธิสภาพเกิดเฉพาะที่เท้า ซอกนิ้วเท้า หรือฝ่าเท้า ไม่ได้เกิดเป็นวงกระจายตามใบหน้าและแผ่นหลัง<br>• ข้อ จ. (Tinea corporis): Tinea corporis (กลากตามตัว) เกิดจากเชื้อรา Dermatophyte รอยโรคมีลักษณะเด่นเป็นวงแดง ขอบยกนูนชัดเจนและมีตุ่มน้ำหรือขุยที่ขอบ (active border) ส่วนตรงกลางผื่นจะค่อยๆ จางลง (central clearing)",
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Pityriasis versicolor<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Pityriasis versicolor (เกลื้อน) เกิดจากการติดเชื้อรากลุ่ม Malassezia ซึ่งเจริญได้ดีในสภาพแวดล้อมที่มีความชื้นและเหงื่อออกมาก แสดงอาการเป็นรอยโรคด่างขาวหรือด่างสีน้ำตาล มีขุยละเอียด มีอาการคัน และพบบ่อยบริเวณใบหน้า คอ หน้าอก และแผ่นหลัง<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Candidiasis): Candidiasis (โรคติดเชื้อราแคนดิดา) มักเกิดบริเวณผิวหนังที่มีความอับชื้นสูงและเสียดสี เช่น ซอกพับ รักแร้ ขาหนีบ ลักษณะผื่นเป็นสีแดงสด มีผื่นดาวเทียม (satellite lesions) รอบขอบเขต ไม่ใช่รอยด่างขาวกระจายทั่วแผ่นหลัง<br>• ข้อ ค. (Psoriasis): Psoriasis (โรคสะเก็ดเงิน) เป็นโรคผิวหนังอักเสบเรื้อรังจากภูมิคุ้มกัน ลักษณะรอยโรคเป็นปื้นสีแดงหนาขอบเขตชัดเจน มีสะเก็ดเงินสีเงินปกคลุม ไม่สัมพันธ์กับเหงื่อออกมากและการติดเชื้อรา<br>• ข้อ ง. (Tinea pedis): Tinea pedis (โรคน้ำกัดเท้า) เกิดจากเชื้อรากลุ่ม Dermatophyte ตำแหน่งรอยโรคจะพบที่บริเวณซอกนิ้วเท้าและฝ่าเท้า ไม่พบกระจายที่ใบหน้าและแผ่นหลัง<br>• ข้อ จ. (Tinea corporis): Tinea corporis (กลากตามตัว) เกิดจากเชื้อรา Dermatophyte ลักษณะผื่นเป็นวงแดง ขอบยกนูนชัดเจนและมีขุยหรือตุ่มน้ำที่ขอบ และตรงกลางมักมีสีจางลง (central clearing)",
       "answerImage": "",
       "note": "ข้อ 1 Pharma Plus เล่มม่วง (เฉลยข้อ ข)",
       "examType": "แบบฝึกหัด",
@@ -39811,17 +39839,17 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "หญิงอายุ 35 ปี เห็นปล้องพยาธิแบนคล้ายริบบิ้นตอนถ่าย มีประวัติชอบทานสุกๆดิบๆ มาซื้อยาถ่ายพยาธิ",
       "caseStem": "หญิงอายุ 35 ปี เห็นปล้องพยาธิแบนคล้ายริบบิ้นตอนถ่าย มีประวัติชอบทานสุกๆดิบๆ มาซื้อยาถ่ายพยาธิ",
-      "question": "ข้อใดผิดเกี่ยวกับยา Niclosamide",
+      "question": "ข้อใดกล่าวผิดเกี่ยวกับยา Niclosamide",
       "questionImage": "",
       "choices": [
         "เคี้ยวยาให้ละเอียดก่อนกลืน",
         "กินยาระบายร่วมด้วย โดยกินหลัง Niclosamide 2 ชั่วโมง เพื่อป้องกัน Cysticercosis",
-        "หลีกเลี่ยง alcohol ทั้งขณะกินยาหรือหลังกิน 1 วัน",
-        "อาการข้างเคียง คือ คลื่นไส้ อาเจียน ถ่ายท้อง ไม่สบายท้อง",
+        "หลีกเลี่ยงแอลกอฮอล์ทั้งขณะกินยาหรือหลังกิน 1 วัน",
+        "อาการข้างเคียงคือ คลื่นไส้ อาเจียน ถ่ายท้อง และไม่สบายท้อง",
         "Niclosamide ถูกดูดซึมในลำไส้ได้ดี"
       ],
-      "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. เคี้ยวยาให้ละเอียดก่อนกลืน<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>เคี้ยวยาให้ละเอียดก่อนกลืน: Niclosamide แทบจะไม่ถูกดูดซึมผ่านทางเดินอาหาร (poorly absorbed from the gastrointestinal tract) ซึ่งเป็นข้อดีเพราะตัวยาจะออกฤทธิ์เฉพาะที่ใน lumen ของลำไส้ต่อตัวพยาธิโดยตรง ดังนั้นข้อ 5 จึงกล่าวผิด<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (กินยาระบายร่วมด้วย โดยกินหลัง Niclosamide 2 ชั่วโมง เพื่อป้องกัน Cysticercosis): การให้ยากลุ่ม saline cathartic เช่น magnesium sulfate หลัง niclosamide 2 ชั่วโมง เป็นคำแนะนำที่ถูกต้องสำหรับป้องกันการเกิด cysticercosis จากไข่ของตัวตืดหมู (Taenia solium) ที่อาจแตกตัวและย้อนเข้ากระเพาะอาหาร จึงไม่ใช่ข้อความที่ผิด<br>• ข้อ ค. (หลีกเลี่ยง alcohol ทั้งขณะกินยาหรือหลังกิน 1 วัน): การหลีกเลี่ยงเครื่องดื่มแอลกอฮอล์ขณะรับประทานยาและหลังรับประทาน 1 วัน เป็นข้อแนะนำที่ถูกต้องของ niclosamide เพื่อลดการระคายเคืองทางเดินอาหารและป้องกันอาการคลื่นไส้อาเจียนรุนแรง จึงไม่ใช่ข้อความที่ผิด<br>• ข้อ ง. (อาการข้างเคียง คือ คลื่นไส้ อาเจียน ถ่ายท้อง ไม่สบายท้อง): อาการไม่พึงประสงค์ทางระบบทางเดินอาหาร เช่น คลื่นไส้ อาเจียน ปวดเกร็งท้อง และถ่ายเหลว เป็นอาการข้างเคียงที่พบบ่อยที่สุดของ niclosamide จึงไม่ใช่ข้อความที่ผิด<br>• ข้อ จ. (Niclosamide ถูกดูดซึมในลำไส้ได้ดี): Niclosamide แทบไม่ถูกดูดซึมผ่านทางเดินอาหาร โดยคงอยู่ในลำไส้เพื่อออกฤทธิ์ขัดขวาง oxidative phosphorylation และยับยั้งการสร้าง ATP ในไมโทคอนเดรียของพยาธิตัวตืดโดยตรง ดังนั้นข้อความที่ว่ายาถูกดูดซึมได้ดีจึงเป็นข้อความที่ผิดตามหลักเภสัชจลนศาสตร์",
+      "answer": 5,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Niclosamide ถูกดูดซึมในลำไส้ได้ดี<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อความนี้เป็นข้อความที่ผิด (จึงเป็นคำตอบของโจทย์ที่เป็นข้อความผิด) เนื่องจาก Niclosamide แทบจะไม่ถูกดูดซึมผ่านทางเดินอาหาร (poorly absorbed from the gastrointestinal tract) ซึ่งเป็นคุณสมบัติที่ดีทำให้ยาออกฤทธิ์เฉพาะที่ใน lumen ของลำไส้ต่อตัวพยาธิโดยตรง<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: การเคี้ยวยาให้ละเอียดก่อนกลืนเป็นวิธีรับประทานที่ถูกต้องเพื่อให้ตัวยาแตกตัวและออกฤทธิ์ได้ดี<br>• ข้อ ข.: การให้ยากลุ่ม saline cathartic เช่น magnesium sulfate หลังรับประทาน niclosamide 2 ชั่วโมง เป็นคำแนะนำที่ถูกต้องเพื่อขับปล้องพยาธิและป้องกันการเกิด cysticercosis จากไข่พยาธิ Taenia solium<br>• ข้อ ค.: การหลีกเลี่ยงแอลกอฮอล์ขณะรับประทานยาและหลังรับประทาน 1 วัน เป็นข้อควรปฏิบัติเพื่อลดอาการไม่พึงประสงค์<br>• ข้อ ง.: อาการคลื่นไส้ อาเจียน ปวดเกร็งท้อง และถ่ายเหลว เป็นอาการไม่พึงประสงค์ทางระบบทางเดินอาหารที่พบบ่อยของยานี้",
       "answerImage": "",
       "note": "ข้อ 4 Pharma Plus เล่มม่วง (เฉลยข้อ ก)",
       "examType": "แบบฝึกหัด",
@@ -40035,7 +40063,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "เอนไซม์ในข้อใดต่อไปนี้ ที่มีบทบาทสำคัญในการเปลี่ยนแปลงให้ยา AZT อยู่ในรูป active form",
+      "question": "เอนไซม์ในข้อใดที่มีบทบาทสำคัญในการเปลี่ยนแปลงยา Zidovudine (AZT) ให้กลายเป็น active form",
       "questionImage": "",
       "choices": [
         "Reverse transcriptase",
@@ -40044,8 +40072,8 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Kinase",
         "DNA polymerase"
       ],
-      "answer": 3,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Phosphodiesterase<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Phosphodiesterase: NRTIs เช่น AZT (Zidovudine) เป็น Prodrug จำเป็นต้องอาศัย Host cell kinase (เช่น Thymidine kinase) เติมหมู่ฟอสเฟต 3 ครั้ง (Phosphorylation) ให้กลายเป็น Active triphosphate form (Zidovudine triphosphate) จึงจะสามารถออกฤทธิ์ยับยั้งเอนไซม์ Reverse transcriptase ได้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Reverse transcriptase): Reverse transcriptase (RNA-dependent DNA polymerase) เป็นเอนไซม์เป้าหมายของเชื้อ HIV ที่ active AZT-triphosphate เข้าไปจับเพื่อขัดขวางการจำลองสายดีเอ็นเอของไวรัส ไม่ใช่เอนไซม์ที่ทำหน้าที่กระตุ้นยา<br>• ข้อ ข. (Hydroxylase): Hydroxylase เป็นเอนไซม์ในกลุ่ม phase I metabolism ของตับ ทำหน้าที่เติมหมู่ไฮดรอกซิลเพื่อเพิ่มขั้วของสาร ไม่ได้มีหน้าที่เติมหมู่ฟอสเฟตเพื่อเปลี่ยน nucleoside analogs ให้อยู่ในรูป active nucleotide<br>• ข้อ ง. (Kinase): Kinase ของเซลล์โฮสต์ (cellular thymidine kinase, thymidylate kinase, nucleoside diphosphate kinase) ทำหน้าที่เติมฟอสเฟต 3 ขั้นตอนเปลี่ยน AZT เป็น AZT-triphosphate ซึ่งเป็นรูปออกฤทธิ์ที่แท้จริง<br>• ข้อ จ. (DNA polymerase): DNA polymerase เป็นเอนไซม์ของโฮสต์ที่ทำหน้าที่สังเคราะห์สาย DNA ปกติในนิวเคลียส ไม่ได้มีบทบาทหลักในการเติมหมู่ฟอสเฟตเพื่อกระตุ้นยาต้านไวรัส",
+      "answer": 4,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. Kinase<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Zidovudine (AZT) เป็นยาในกลุ่ม Nucleoside Reverse Transcriptase Inhibitors (NRTIs) ซึ่งเป็น Prodrug จำเป็นต้องอาศัยเอนไซม์ Kinase ของเซลล์โฮสต์ (เช่น Thymidine kinase) เติมหมู่ฟอสเฟต 3 ขั้นตอน (Phosphorylation) เพื่อเปลี่ยนให้เป็น Active triphosphate form จึงจะสามารถออกฤทธิ์ยับยั้งเอนไซม์ Reverse transcriptase ของไวรัสได้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Reverse transcriptase): Reverse transcriptase เป็นเอนไซม์เป้าหมายของเชื้อ HIV ที่ active AZT-triphosphate เข้าไปยับยั้ง ไม่ใช่เอนไซม์ที่ทำหน้าที่เติมหมู่ฟอสเฟตเพื่อกระตุ้นยา<br>• ข้อ ข. (Hydroxylase): Hydroxylase เป็นเอนไซม์ในกระบวนการเมแทบอลิซึมระยะที่ 1 (Phase I metabolism) ทำหน้าที่เติมหมู่ไฮดรอกซิล ไม่ได้มีหน้าที่เติมหมู่ฟอสเฟตเพื่อเปลี่ยนยาให้อยู่ในรูปออกฤทธิ์<br>• ข้อ ค. (Phosphodiesterase): Phosphodiesterase เป็นเอนไซม์ที่ทำหน้าที่ไฮโดรไลซ์พันธะฟอสฟอไดเอสเทอร์ในโมเลกุลเช่น cyclic nucleotides (cAMP, cGMP) ไม่เกี่ยวข้องกับการกระตุ้นยา AZT<br>• ข้อ จ. (DNA polymerase): DNA polymerase ของโฮสต์ทำหน้าที่สังเคราะห์สาย DNA ปกติในกระบวนการจำลองดีเอ็นเอของเซลล์ ไม่ได้เป็นเอนไซม์หลักที่ทำหน้าที่ฟอสโฟริเลตยา AZT",
       "answerImage": "",
       "note": "ข้อ 6 Pharma Plus เล่มม่วง (เฉลยข้อ ค)",
       "examType": "แบบฝึกหัด",
@@ -40372,17 +40400,17 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "ยาหรือผลิตภัณฑ์ใดที่เกิดปฏิกิริยาระหว่างยากับ quinolone น้อยที่สุดหรือไม่อยู่ในกลุ่ม chelation interaction ยกเว้นข้อใด",
+      "question": "ยาหรือผลิตภัณฑ์ใดที่เกิดปฏิกิริยาระหว่างยากับ quinolone ผ่านกลไก chelation interaction ยกเว้นข้อใด",
       "questionImage": "",
       "choices": [
         "Aluminum hydroxide",
         "Calcium carbonate",
         "Carminative mixture",
-        "FBC",
-        "Lithium"
+        "Ferrous Fumarate Compound (FBC)",
+        "Magnesium trisilicate"
       ],
       "answer": 4,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. FBC<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>FBC (Ferrous Fumarate Compound) มีธาตุเหล็ก (Fe2+) ซึ่งเกิด chelation กับ quinolones ได้อย่างรุนแรง ส่งผลให้การดูดซึมยาลดลงอย่างมาก เช่นเดียวกับ Aluminum hydroxide และ Calcium carbonate ส่วน Carminative mixture ไม่มีโลหะประจุบวกหลายประจุ (multivalent cations) ที่ทำให้เกิด chelation กับ quinolone ในระดับที่มีนัยสำคัญทางคลินิก<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Aluminum hydroxide): มีประจุ Aluminum (Al3+) เกิด chelation กับ quinolones ทำให้การดูดซึมลดลง<br>• ข้อ ข. (Calcium carbonate): มีประจุ Calcium (Ca2+) เกิด chelation กับ quinolones ลดการดูดซึมยา<br>• ข้อ ค. (Carminative mixture): ไม่มี multivalent cations จึงไม่เกิด chelation interaction กับ quinolones จัดเป็นตัวเลือกที่ไม่มีปฏิกิริยาในลักษณะนี้<br>• ข้อ จ. (Lithium): มีปฏิกิริยากับ quinolones ทำให้ระดับลิเทียมในเลือดเปลี่ยนเเปลงหรือเพิ่มพิษต่อระบบประสาทได้",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. Ferrous Fumarate Compound (FBC)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Quinolones สามารถเกิด chelation กับ multivalent cations (เช่น Al3+, Ca2+, Fe2+, Mg2+) ส่งผลให้การดูดซึมยาลดลง FBC (Ferrous Fumarate Compound) มีธาตุเหล็กซึ่งเกิดคีเลตได้อย่างรุนแรง จึงเป็นข้อยกเว้นในกลุ่มยาที่ไม่ลดการเกิดปฏิกิริยานี้ (จัดเป็นกลุ่มที่เกิดปฏิกิริยา)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Aluminum hydroxide): มีประจุ Al3+ เกิด chelation กับ quinolones ทำให้การดูดซึมลดลง<br>• ข้อ ข. (Calcium carbonate): มีประจุ Ca2+ เกิด chelation กับ quinolones ลดการดูดซึมยา<br>• ข้อ ค. (Carminative mixture): ไม่มี multivalent cations จึงไม่เกิด chelation interaction กับ quinolones ในระดับที่มีนัยสำคัญ<br>• ข้อ จ. (Magnesium trisilicate): มีประจุ Mg2+ เกิด chelation กับ quinolones ลดการดูดซึมยา",
       "answerImage": "",
       "note": "ข้อ 9 Pharma Plus เล่มม่วง (เฉลยข้อ ง)",
       "examType": "แบบฝึกหัด",
@@ -40474,7 +40502,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-HIV-01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 3
     },
     {
       "id": "8. Infectious diseases::101",
@@ -40587,7 +40615,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-HIV-01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 3
     },
     {
       "id": "8. Infectious diseases::105",
@@ -40650,7 +40678,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "itemNo": 105,
       "category": "8. Infectious diseases",
       "topic": "8. Infectious diseases",
-      "subtopic": "8.3 Respiratory Tract Infections",
+      "subtopic": "8.8 Superficial Fungal Infections",
       "track": "Clinic",
       "caseContext": "ผู้ป่วยชายอายุ 19 ปี มาพบเภสัชกรที่ร้านยามาด้วยอาการเป็นผื่นหลายวง บริเวณลำตัว หลัง หนังศีรษะ ลักษณะผื่นเป็นผื่นนูนแดง มีสะเก็ด คัน",
       "caseStem": "ผู้ป่วยชายอายุ 19 ปี มาพบเภสัชกรที่ร้านยามาด้วยอาการเป็นผื่นหลายวง บริเวณลำตัว หลัง หนังศีรษะ ลักษณะผื่นเป็นผื่นนูนแดง มีสะเก็ด คัน",
@@ -40658,13 +40686,13 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "questionImage": "",
       "choices": [
         "Tinea capitis",
-        "Tinea caporis",
-        "Tinea curis",
+        "Tinea corporis",
+        "Tinea cruris",
         "Tinea versicolor",
         "Tinea pedis"
       ],
-      "answer": 3,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Tinea curis<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การติดเชื้อรากลาก (dermatophytes) ที่บริเวณหนังศีรษะ เรียกว่า Tinea capitis ส่วน Tinea corporis คือกลากที่ลำตัว Tinea cruris คือกลากที่ขาหนีบ Tinea versicolor คือเกลื้อน และ Tinea pedis คือฮ่องกงฟุตหรือกลากที่เท้า<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Tinea capitis): Tinea capitis คือคำศัพท์ทางการแพทย์ที่ถูกต้องและจำเพาะสำหรับการติดเชื้อรากลุ่มเดอร์มาโตไฟต์บริเวณหนังศีรษะและเส้นผม ทำให้เกิดตุ่มนูนแดง สะเก็ดรังแค คัน และเส้นผมหักร่วง<br>• ข้อ ข. (Tinea caporis): Tinea corporis เป็นการสะกดคำที่คลาดเคลื่อนจากคำว่า Tinea corporis ซึ่งหมายถึงโรคกลากที่ผิวหนังบริเวณลำตัว แขน หรือขา ไม่ใช่รอยโรคบนหนังศีรษะ<br>• ข้อ ง. (Tinea versicolor): Tinea versicolor คือโรคเกลื้อน เกิดจากการติดเชื้อราในกลุ่มยีสต์ Malassezia furfur ก่อให้เกิดรอยด่างสีขาว ชมพู หรือน้ำตาล มีขุยละเอียดบริเวณหน้าอกและหลัง ไม่ใช่กลากบนหนังศีรษะ<br>• ข้อ จ. (Tinea pedis): Tinea pedis คือโรคน้ำกัดเท้าหรือฮ่องกงฟุต เกิดจากเชื้อราที่ง่ามนิ้วเท้าและฝ่าเท้า ทำให้ผิวหนังลอกเปื่อย แดง คัน และมีกลิ่น ไม่ใช่รอยโรคบนหนังศีรษะ",
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Tinea capitis<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การติดเชื้อรากลุ่ม dermatophytes บริเวณหนังศีรษะ เรียกว่า Tinea capitis ซึ่งทำให้เกิดตุ่มนูนแดง สะเก็ด คัน และผมร่วง<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Tinea corporis): Tinea corporis คือโรคกลากที่ผิวหนังบริเวณลำตัว แขน หรือขา ไม่ใช่รอยโรคบนหนังศีรษะ<br>• ข้อ ค. (Tinea cruris): Tinea cruris คือโรคกลากที่บริเวณขาหนีบและอวัยวะเพศ ไม่ใช่หนังศีรษะ<br>• ข้อ ง. (Tinea versicolor): Tinea versicolor คือโรคเกลื้อน เกิดจากเชื้อรา Malassezia furfur ทำให้เกิดรอยด่างขาวหรือน้ำตาล มีขุยละเอียด ไม่ใช่กลาก<br>• ข้อ จ. (Tinea pedis): Tinea pedis คือโรคน้ำกัดเท้าหรือฮ่องกงฟุต เกิดจากเชื้อราบริเวณง่ามนิ้วเท้าและฝ่าเท้า",
       "answerImage": "",
       "note": "ข้อ 11 Pharma Plus เล่มม่วง (เฉลยข้อ ค)",
       "examType": "แบบฝึกหัด",
@@ -41217,7 +41245,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "จากโครงสร้างยา Itraconazole สารนี้มีคุณสมบัติเป็นอย่างไร",
+      "question": "[ย้ายไป 13. Medicinal Chemistry::162] จากโครงสร้างยา Itraconazole สารนี้มีคุณสมบัติเป็นอย่างไร",
       "questionImage": "images/pubchem/itraconazole.png",
       "choices": [
         "เป็นกรดอ่อน",
@@ -41269,7 +41297,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "itemNo": 127,
       "category": "8. Infectious diseases",
       "topic": "8. Infectious diseases",
-      "subtopic": "8.1 HIV & Opportunistic Infections",
+      "subtopic": "8.1 Antibacterial agents",
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
@@ -41282,8 +41310,8 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Cephalexin",
         "Rifampicin"
       ],
-      "answer": 5,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Rifampicin<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Rifampicin: Erythromycin (รวมถึง Macrolides, Clindamycin, Chloramphenicol) ออกฤทธิ์จับกับหน่วยย่อย 50S ของไรโบโซมแบคทีเรียเพื่อยับยั้งการสังเคราะห์โปรตีน (ในขณะที่ Doxycycline จับ 30S, Cephalexin ยับยั้ง Cell wall synthesis, และ Rifampicin ยับยั้ง RNA polymerase)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Erythromycin): Erythromycin เป็นยากลุ่ม macrolide ออกฤทธิ์จับกับ 50S ribosomal subunit ขัดขวางกระบวนการ translocation ของสายเปปไทด์ ยับยั้งการสร้างโปรตีนของแบคทีเรีย<br>• ข้อ ข. (Doxycycline): Doxycycline เป็นยากลุ่ม tetracycline ออกฤทธิ์จับกับ 30S ribosomal subunit ขัดขวางการเข้าจับของ aminoacyl-tRNA บน A site ของไรโบโซม<br>• ข้อ ค. (Chloramphenicol): Chloramphenicol ออกฤทธิ์จับกับ 50S ribosomal subunit ขัดขวางเอนไซม์ peptidyl transferase ทำให้แบคทีเรียไม่สามารถต่อสายพอลิเปปไทด์ได้<br>• ข้อ ง. (Cephalexin): Cephalexin เป็นยาปฏิชีวนะกลุ่ม beta-lactam ออกฤทธิ์ยับยั้งการสร้างผนังเซลล์ (cell wall synthesis) โดยจับกับ penicillin-binding proteins (PBPs) ไม่เกี่ยวข้องกับไรโบโซม",
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Erythromycin<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Erythromycin เป็นยาปฏิชีวนะในกลุ่ม Macrolides ออกฤทธิ์จับกับหน่วยย่อย 50S ของไรโบโซมแบคทีเรีย ทำให้ยับยั้งการสังเคราะห์โปรตีนในขั้นตอน translocation<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Doxycycline): Doxycycline เป็นยากลุ่ม Tetracyclines ออกฤทธิ์จับกับหน่วยย่อย 30S ของไรโบโซมแบคทีเรีย<br>• ข้อ ค. (Chloramphenicol): Chloramphenicol ออกฤทธิ์จับกับหน่วยย่อย 50S เช่นกัน แต่ข้อนี้มีตัวเลือก Erythromycin ซึ่งเป็นกลุ่มหลักที่พบบ่อยกว่าในการจำแนกกลไก หรือหากพิจารณาตัวเลือกเดี่ยวที่ดีที่สุดคือ Erythromycin (หมายเหตุ: Chloramphenicol ก็จับ 50S แต่โจทย์ข้อสอบมาตรฐานมักกำหนดให้ Erythromycin เป็นตัวแทนกลุ่ม Macrolides ที่ออกฤทธิ์ชัดเจน)<br>• ข้อ ง. (Cephalexin): Cephalexin เป็นยาในกลุ่ม Beta-lactams ออกฤทธิ์ยับยั้งการสังเคราะห์ผนังเซลล์ (cell wall synthesis)<br>• ข้อ จ. (Rifampicin): Rifampicin ออกฤทธิ์ยับยั้งเอนไซม์ DNA-dependent RNA polymerase ของแบคทีเรีย ไม่ได้ออกฤทธิ์ที่ไรโบโซม",
       "answerImage": "",
       "note": "ข้อ 18 Pharma Plus เล่มม่วง (เฉลยข้อ จ)",
       "examType": "แบบฝึกหัด",
@@ -41301,7 +41329,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "Itraconazole เป็น high hydrophilic at pH 8.1 Log P = 5.96 (octanol/water) pKa= 3.7 การเพิ่ม dissolution ข้อใดผิด",
+      "question": "[ย้ายไป 13. Medicinal Chemistry::163] Itraconazole เป็น high hydrophilic at pH 8.1 Log P = 5.96 (octanol/water) pKa= 3.7 การเพิ่ม dissolution ข้อใดผิด",
       "questionImage": "",
       "choices": [
         "ใช้ crystalline Itraconazole",
@@ -42093,7 +42121,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "[ย้ายไป 13. Medicinal Chemistry::161] พิจารณาโครงสร้างของ Ritonavir ท่านคิดว่าข้อใดไม่ถูกต้อง",
+      "question": "[ย้ายไป 13. Medicinal Chemistry::164] [ย้ายไป 13. Medicinal Chemistry::161] พิจารณาโครงสร้างของ Ritonavir ท่านคิดว่าข้อใดไม่ถูกต้อง",
       "questionImage": "images/pubchem/ritonavir.png",
       "choices": [
         "เมื่อให้ยาร่วมกับอาหารยาจะออกฤทธิ์ช้าลง",
@@ -42175,9 +42203,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "topic": "8. Infectious diseases",
       "subtopic": "8.1 HIV & Opportunistic Infections",
       "track": "Clinic",
-      "caseContext": "",
-      "caseStem": "",
-      "question": "อาการของผู้ป่วยเข้าได้กับโรคใด",
+      "caseContext": "ผู้ป่วยชายไทย อายุ 35 ปี มาโรงพยาบาลด้วยอาการมีไข้ต่ำๆ และน้ำหนักลด 5 กิโลกรัม ในช่วง 2 เดือนที่ผ่านมา ผลการตรวจเลือดพบ Anti-HIV positive (CD4 count 150 cells/mm3) ผู้ป่วยบ่นว่ามีอาการเจ็บในช่องปากมาก ตรวจร่างกายพบแผลหลุมตื้น ขอบเขตชัดเจน มีเนื้อเยื่อรอบแผลอักเสบแดง (erythematous halo) บริเวณเยื่อบุช่องปากด้านข้าง ขนาดประมาณ 5 มิลลิเมตร จำนวน 1 แผล",
+      "caseStem": "ผู้ป่วยชายไทย อายุ 35 ปี มาโรงพยาบาลด้วยอาการมีไข้ต่ำๆ และน้ำหนักลด 5 กิโลกรัม ในช่วง 2 เดือนที่ผ่านมา ผลการตรวจเลือดพบ Anti-HIV positive (CD4 count 150 cells/mm3) ผู้ป่วยบ่นว่ามีอาการเจ็บในช่องปากมาก ตรวจร่างกายพบแผลหลุมตื้น ขอบเขตชัดเจน มีเนื้อเยื่อรอบแผลอักเสบแดง (erythematous halo) บริเวณเยื่อบุช่องปากด้านข้าง ขนาดประมาณ 5 มิลลิเมตร จำนวน 1 แผล",
+      "question": "จากอาการและรอยโรคที่พบในผู้ป่วยรายนี้ เข้าได้กับภาวะใด",
       "questionImage": "",
       "choices": [
         "photosensitivity",
@@ -42187,25 +42215,26 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Cold sore"
       ],
       "answer": 4,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. canker sore<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก canker sore เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ HIV infection โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (photosensitivity): Photosensitivity เป็นภาวะผิวหนังไวต่อแสงแดด เกิดผื่นแดงบริเวณที่สัมผัสแสง ไม่ใช่รอยโรคแผลในเยื่อบุช่องปาก<br>• ข้อ ข. (eczema): Eczema เป็นโรคผื่นผิวหนังอักเสบเรื้อรัง มีตุ่มคัน แดง แห้งลอกตามผิวหนังด้านนอก ไม่ได้มีลักษณะเป็นแผลหลุมร้อนในของเยื่อบุช่องปาก<br>• ข้อ ค. (impetigo): Impetigo เป็นการติดเชื้อแบคทีเรียที่ผิวหนังชั้นตื้น มักพบลักษณะตุ่มน้ำแตกเป็นสะเก็ดสีน้ำผึ้งรอบจมูกและปาก ไม่ใช่แผลเยื่อบุช่องปาก<br>• ข้อ จ. (Cold sore): Cold sore เกิดจากเชื้อ Herpes Simplex Virus Type 1 มักเป็นตุ่มน้ำใสรวมกันเป็นกระจุกบริเวณริมฝีปากด้านนอก ไม่ใช่แผลหลุมเดี่ยวบนเยื่อบุในช่องปาก",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. canker sore<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Recurrent aphthous stomatitis หรือ canker sore เป็นรอยโรคในช่องปากที่พบบ่อยในผู้ป่วยติดเชื้อ HIV โดยเฉพาะผู้ป่วยที่มีภูมิคุ้มกันต่ำ (CD4 ต่ำ) ลักษณะเด่นคือแผลหลุมตื้น ขอบเขตชัดเจน มีรอยแดงล้อมรอบ เกิดบริเวณเยื่อบุช่องปากที่ไม่มี keratinized ซึ่งแตกต่างจาก herpes simplex ที่มักเกิดบริเวณริมฝีปากด้านนอก<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (photosensitivity): Photosensitivity เป็นภาวะผิวหนังไวต่อแสงแดด เกิดผื่นแดงบริเวณที่สัมผัสแสง ไม่ใช่รอยโรคแผลในเยื่อบุช่องปาก<br>• ข้อ ข. (eczema): Eczema เป็นโรคผื่นผิวหนังอักเสบเรื้อรัง มีตุ่มคัน แดง แห้งลอกตามผิวหนังด้านนอก ไม่ได้มีลักษณะเป็นแผลหลุมร้อนในของเยื่อบุช่องปาก<br>• ข้อ ค. (impetigo): Impetigo เป็นการติดเชื้อแบคทีเรียที่ผิวหนังชั้นตื้น มักพบลักษณะตุ่มน้ำแตกเป็นสะเก็ดสีน้ำผึ้งรอบจมูกและปาก ไม่ใช่แผลเยื่อบุช่องปาก<br>• ข้อ จ. (Cold sore): Cold sore เกิดจากเชื้อ Herpes Simplex Virus Type 1 มักเป็นตุ่มน้ำใสรวมกันเป็นกระจุกบริเวณริมฝีปากด้านนอก ไม่ใช่แผลหลุมเดี่ยวบนเยื่อบุในช่องปาก",
       "answerImage": "",
       "note": "Mock PLE-CC 1 ข้อ 119",
       "examType": "แบบฝึกหัด",
       "examYear": "เล่มม่วง",
-      "caseGroupId": "",
-      "caseOrder": 0,
-      "caseType": ""
+      "caseGroupId": "CASE-HIV-01",
+      "caseOrder": 3,
+      "caseType": "",
+      "caseTotal": 3
     },
     {
       "id": "8. Infectious diseases::162",
       "itemNo": 160,
       "category": "8. Infectious diseases",
       "topic": "8. Infectious diseases",
-      "subtopic": "8.1 HIV & Opportunistic Infections",
+      "subtopic": "8.5 Viral infections",
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "ข้อใดไม่ใช่ปัจจัยกระตุ้นที่สำคัญที่ทำให้โรคนี้กำเริบ",
+      "question": "ข้อใดไม่ใช่ปัจจัยกระตุ้นที่สำคัญที่ทำให้โรคติดเชื้อไวรัสเริม (Herpes simplex virus infection) กำเริบซ้ำ",
       "questionImage": "",
       "choices": [
         "การนอนหลับไม่เพียงพอ",
@@ -42214,8 +42243,8 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "การได้รับ amoxicillin",
         "ติดเชื้อไวรัสเช่นไข้หวัด"
       ],
-      "answer": 2,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ภาวะเครียด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก ภาวะเครียด เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ HIV infection โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (การนอนหลับไม่เพียงพอ): การนอนหลับไม่เพียงพอทำให้ระบบภูมิคุ้มกันลดลง เป็นปัจจัยกระตุ้นสำคัญที่ทำให้โรคตุ่มน้ำใสเริมหรือแผลร้อนในกำเริบซ้ำได้บ่อย<br>• ข้อ ค. (เจอแสงแดดจัด): การสัมผัสแสงแดดจัดและรังสี UV เป็นสิ่งกระตุ้นทางกายภาพโดยตรงที่ทำให้เชื้อ HSV ที่แฝงตัวอยู่ในปมประสาทเกิดการแบ่งตัวกำเริบขึ้นมา<br>• ข้อ ง. (การได้รับ amoxicillin): การได้รับยา Amoxicillin อาจทำให้เกิดการแพ้ยาหรือรบกวนสมดุลจุลชีพ แต่ไม่ใช่ปัจจัยเหนี่ยวนำให้เชื้อไวรัสเริมกำเริบตามกลไกพยาธิสรีรวิทยา<br>• ข้อ จ. (ติดเชื้อไวรัสเช่นไข้หวัด): การติดเชื้อไวรัสทางเดินหายใจส่วนบนทำให้ภูมิคุ้มกันร่างกายลดต่ำลง เป็นปัจจัยกระตุ้นที่พบบ่อยมากในการกระตุ้นให้รอยโรคไวรัสแฝงกำเริบ",
+      "answer": 4,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. การได้รับ amoxicillin<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การได้รับยา amoxicillin ไม่ใช่ปัจจัยกระตุ้นทางชีววิทยาที่ทำให้โรคติดเชื้อไวรัสเริม (Herpes simplex virus infection) กำเริบซ้ำ<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (การนอนหลับไม่เพียงพอ): การนอนหลับไม่เพียงพอส่งผลให้ระบบภูมิคุ้มกันร่างกายลดลง เป็นปัจจัยกระตุ้นที่ทำให้โรคเริมกำเริบซ้ำได้<br>• ข้อ ข. (ภาวะเครียด): ความเครียดทั้งทางร่างกายและจิตใจกระตุ้นการทำงานของแกน HPA และกดภูมิคุ้มกัน ส่งผลให้ไวรัสที่แฝงตัวอยู่กำเริบ<br>• ข้อ ค. (เจอแสงแดดจัด): รังสี UV จากแสงแดดเป็นสิ่งกระตุ้นทางกายภาพที่สำคัญมากในการเหนี่ยวนำให้เชื้อไวรัสเริมบริเวณริมฝีปากกำเริบ<br>• ข้อ จ. (ติดเชื้อไวรัสเช่นไข้หวัด): การเจ็บป่วยและการติดเชื้ออื่น ๆ ที่ทำให้ภูมิคุ้มกันร่างกายตก เป็นปัจจัยกระตุ้นการกำเริบของโรคเริมที่พบบ่อย",
       "answerImage": "",
       "note": "Mock PLE-CC 1 ข้อ 123",
       "examType": "แบบฝึกหัด",
@@ -42317,7 +42346,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "สูตรการให้ยาผสมระหว่าง Aprepitant + Ondansetron + Dexamethasone มีข้อบ่งใช้ที่ได้รับการรับรองตามมาตรฐานแนวทางเวชปฏิบัติข้อใด",
+      "question": "[ย้ายไป 11. Pulmonary::172] สูตรการให้ยาผสมระหว่าง Aprepitant + Ondansetron + Dexamethasone มีข้อบ่งใช้ที่ได้รับการรับรองตามมาตรฐานแนวทางเวชปฏิบัติข้อใด",
       "questionImage": "",
       "choices": [
         "ป้องกันอาการคลื่นไส้อาเจียนจากยาเคมีบำบัดที่มีความเสี่ยงสูงมาก (Highly Emetogenic Chemotherapy: HEC เช่น Cisplatin หรือ AC regimen)",
@@ -42679,23 +42708,23 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "topic": "8. Infectious diseases",
       "subtopic": "8.1 HIV & Opportunistic Infections",
       "track": "Clinic",
-      "caseContext": "",
-      "caseStem": "",
-      "question": "จากกรณีศึกษาข้างต้นคาดว่าผู้ป่วยติดเชื้อตัวใด",
+      "caseContext": "ผู้ป่วยชายไทยอายุ 35 ปี ได้รับการวินิจฉัยติดเชื้อ HIV (ผลตรวจ $CD4$ count 180 cells/$mm^3$) มาพบแพทย์ด้วยอาการเจ็บแสบในปาก กลืนอาหารลำบาก ตรวจร่างกายในช่องปากพบแผ่นฝ้าสีขาวหนาคล้ายคราบนม (white curd-like plaque) บริเวณกระพุ้งแก้มและลิ้น สามารถขูดหลุดออกได้ และเมื่อขูดออกพบเยื่อบุใต้รอยโรคมีสีแดงและมีเลือดซึมเล็กน้อย",
+      "caseStem": "ผู้ป่วยชายไทยอายุ 35 ปี ได้รับการวินิจฉัยติดเชื้อ HIV (ผลตรวจ $CD4$ count 180 cells/$mm^3$) มาพบแพทย์ด้วยอาการเจ็บแสบในปาก กลืนอาหารลำบาก ตรวจร่างกายในช่องปากพบแผ่นฝ้าสีขาวหนาคล้ายคราบนม (white curd-like plaque) บริเวณกระพุ้งแก้มและลิ้น สามารถขูดหลุดออกได้ และเมื่อขูดออกพบเยื่อบุใต้รอยโรคมีสีแดงและมีเลือดซึมเล็กน้อย",
+      "question": "จากอาการและรอยโรคข้างต้น ผู้ป่วยรายนี้ติดเชื้อก่อโรคชนิดใด",
       "questionImage": "",
       "choices": [
-        "Candida albican",
+        "Candida albicans",
         "Malassezia furfur",
-        "Tricosporum spp.",
+        "Trichosporon spp.",
         "Epidermophyton spp.",
-        "Cryptococcus neoforman"
+        "Cryptococcus neoformans"
       ],
       "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Candida albican<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก Candida albican เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ HIV infection โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Malassezia furfur): Malassezia furfur เป็นเชื้อรากลุ่มยีสต์ที่ก่อโรคเกลื้อน (Pityriasis versicolor) หรือ Seborrheic dermatitis ไม่ได้ก่อรอยโรคแผ่นฝ้าขาวหนาที่กระพุ้งแก้ม<br>• ข้อ ค. (Tricosporum spp.): Trichosporon spp. เป็นเชื้อรายีสต์ที่มักก่อโรคติดเชื้อที่เส้นผม เช่น White piedra หรือก่อ systemic infection ในผู้ป่วยภูมิคุ้มกันบกพร่องรุนแรง<br>• ข้อ ง. (Epidermophyton spp.): Epidermophyton spp. เป็นเชื้อรากลุ่ม Dermatophyte ที่ก่อโรคกลากตามผิวหนัง เล็บ หรือขาหนีบ (Tinea) ไม่ก่อรอยโรคบนเยื่อบุช่องปาก<br>• ข้อ จ. (Cryptococcus neoforman): Cryptococcus neoformans เป็น encapsulated yeast มักก่อการติดเชื้อที่เยื่อหุ้มสมอง (Cryptococcal meningitis) หรือปอดในผู้ป่วยที่มี CD4 ต่ำ ไม่ได้แสดงอาการเป็น oral thrush",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Candida albicans<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยติดเชื้อ HIV ที่มีระดับภูมิคุ้มกันบกพร่อง ($CD4$ count < 200 cells/$mm^3$) มีรอยโรคแผ่นฝ้าขาวหนาในช่องปากที่ขูดออกได้และพบพื้นผิวเยื่อบุสีแดงเลือดซึม ซึ่งเป็นลักษณะทางคลินิกจำเพาะของ Pseudomembranous candidiasis (Oral thrush) โดยเชื้อก่อโรคที่เป็นสาเหตุหลักคือ Candida albicans<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. Malassezia furfur: เป็นเชื้อรากลุ่มยีสต์ที่ก่อโรคเกลื้อน (Pityriasis versicolor) หรือ Seborrheic dermatitis บริเวณผิวหนัง ไม่ก่อรอยโรคแผ่นฝ้าขาวบนเยื่อบุช่องปาก<br>• ข้อ ค. Trichosporon spp.: เป็นเชื้อรายีสต์ที่ก่อโรคติดเชื้อที่เส้นผม เช่น White piedra หรือก่อภาวะ Disseminated infection ในผู้ป่วยที่มีภาวะเม็ดเลือดขาวต่ำอย่างรุนแรง (Neutropenia)<br>• ข้อ ง. Epidermophyton spp.: เป็นเชื้อรากลุ่ม Dermatophytes ที่ก่อโรคกลาก (Tinea) ตามผิวหนัง เล็บ หรือขาหนีบ ไม่ก่อรอยโรคบริเวณเยื่อบุช่องปาก<br>• ข้อ จ. Cryptococcus neoformans: เป็น Encapsulated yeast ที่มักก่อโรคเยื่อหุ้มสมองอักเสบ (Cryptococcal meningitis) หรือการติดเชื้อที่ปอดในผู้ป่วยที่มีภูมิคุ้มกันบกพร่อง ไม่ได้แสดงอาการเป็น oral thrush",
       "answerImage": "",
       "note": "ข้อ 38 (PLE_CC1_2561_Key.md)",
       "examType": "ข้อสอบจริง",
-      "examYear": "2561",
+      "examYear": "2561.0",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -50675,7 +50704,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "แพทย์สั่งใช้ยา phenobarbital ให้กับผู้ป่วย แต่ผู้ป่วยได้รับยา phenytoin เกิดอาการไม่พึงประสงค์เกี่ยวกับยาจน ต้องเข้ารับการรักษาที่โรงพยาบาลเป็นระยะเวลา 10 วัน แต่หลังการรักษาผู้ป่วยก็หายเป็นปกติ ความคลาดเคลื่อน ทางยาที่เกิดขึ้นนี ตาม NCC MERP จัดอยู่ในระดับใด",
+      "question": "[ย้ายไป 1. Pharmacy Laws & Ethics::245] แพทย์สั่งใช้ยา phenobarbital ให้กับผู้ป่วย แต่ผู้ป่วยได้รับยา phenytoin เกิดอาการไม่พึงประสงค์เกี่ยวกับยาจน ต้องเข้ารับการรักษาที่โรงพยาบาลเป็นระยะเวลา 10 วัน แต่หลังการรักษาผู้ป่วยก็หายเป็นปกติ ความคลาดเคลื่อน ทางยาที่เกิดขึ้นนี ตาม NCC MERP จัดอยู่ในระดับใด",
       "questionImage": "",
       "choices": [
         "Donepezil 5 mg HS",
@@ -51303,21 +51332,21 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "ข้อใดผิดเกี่ยวกับการรับประทาน Ergotamine",
+      "question": "ข้อใดไม่ถูกต้องเกี่ยวกับคำแนะนำการรับประทานยา Ergotamine tartrate ร่วมกับ Caffeine ในการรักษาอาการปวดศีรษะไมเกรนเฉียบพลัน",
       "questionImage": "",
       "choices": [
-        "รับประทาน 2 เม็ด ทันทีที่มีอาการ",
-        "รอ 1 ชั่วโมง ถ้ายังมีอาการให้ทานเพิ่ม",
-        "รับประทานยาอีก 1 เม็ด หากอาการไม่ดีขึ้น ทุก 30 นาที",
-        "รับประทานได้ไม่เกิน 6 เม็ด ต่อการปวด 1 ครั้ง",
-        "รับประทานไม่เกิน 10 เม็ด ต่อสัปดาห์"
+        "รับประทาน 1-2 เม็ด ทันทีที่เริ่มมีอาการปวดศีรษะ",
+        "รับประทานยาซ้ำ 1 เม็ด ทุก 1 ชั่วโมง หากอาการปวดยังไม่ดีขึ้น",
+        "รับประทานยาซ้ำ 1 เม็ด ทุก 30 นาที หากอาการปวดยังไม่ดีขึ้น",
+        "รับประทานได้สูงสุดไม่เกิน 6 เม็ด ต่อการปวด 1 ครั้ง หรือต่อวัน",
+        "รับประทานได้สูงสุดไม่เกิน 10 เม็ด ต่อสัปดาห์"
       ],
-      "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. รับประทาน 2 เม็ด ทันทีที่มีอาการ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก รับประทาน 2 เม็ด ทันทีที่มีอาการ เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ Hypertension โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (รับประทาน 2 เม็ด ทันทีที่มีอาการ): การรับประทาน 2 เม็ด (หรือ 1-2 เม็ดขึ้นกับขนาดยา) ทันทีที่มีอาการเป็นวิธีมาตรฐานเพื่อระงับอาการปวดไมเกรนอย่างรวดเร็ว<br>• ข้อ ค. (รับประทานยาอีก 1 เม็ด หากอาการไม่ดีขึ้น ทุก 30 นาที): การรับประทานยาอีก 1 เม็ดหากอาการไม่ดีขึ้นสามารถทำได้ทุก 30-60 นาที แต่ต้องไม่เกินขนาดสูงสุดต่อวัน<br>• ข้อ ง. (รับประทานได้ไม่เกิน 6 เม็ด ต่อการปวด 1 ครั้ง): การรับประทานไม่เกิน 6 เม็ดต่อการปวด 1 ครั้ง (หรือต่อวัน) เป็นข้อแนะนำที่ถูกต้องเพื่อป้องกันผลข้างเคียงหลอดเลือดหดตัวรุนแรง (Ergotism)<br>• ข้อ จ. (รับประทานไม่เกิน 10 เม็ด ต่อสัปดาห์): การรับประทานไม่เกิน 10 เม็ดต่อสัปดาห์เป็นขนาดยาสูงสุดที่ยอมรับได้เพื่อป้องกันการได้รับยาเกินขนาดสะสม",
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. รับประทานยาซ้ำ 1 เม็ด ทุก 1 ชั่วโมง หากอาการปวดยังไม่ดีขึ้น<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามแนวทางการรักษาโรคปวดศีรษะไมเกรนเฉียบพลัน การรับประทานยา Ergotamine tartrate + Caffeine ที่ถูกต้องคือ รับประทาน 1-2 เม็ดทันทีเมื่อเริ่มมีอาการปวด หากอาการยังไม่ทุเลา ให้รับประทานซ้ำครั้งละ 1 เม็ด ทุก 30 นาที (ไม่ใช่ทุก 1 ชั่วโมง) โดยจำกัดขนาดสูงสุดไม่เกิน 6 เม็ดต่อวัน และไม่เกิน 10 เม็ดต่อสัปดาห์ ดังนั้นข้อความในข้อ ข. จึงไม่ถูกต้องตามหลักการบริหารยา<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป็นคำแนะนำที่ถูกต้อง ยาจะมีประสิทธิภาพสูงสุดเมื่อรับประทาน 1-2 เม็ด ทันทีที่เริ่มมีอาการปวดศีรษะระยะแรก (early onset)<br>• ข้อ ค.: เป็นคำแนะนำที่ถูกต้อง หากอาการปวดไม่ดีขึ้น สามารถรับประทานซ้ำครั้งละ 1 เม็ด ได้ทุก 30 นาที<br>• ข้อ ง.: เป็นคำแนะนำที่ถูกต้อง การจำกัดขนาดยาสูงสุดไม่เกิน 6 เม็ดต่อวัน เพื่อป้องกันภาวะหลอดเลือดหดเกร็งรุนแรง (severe peripheral vasospasm หรือ Ergotism)<br>• ข้อ จ.: เป็นคำแนะนำที่ถูกต้อง การจำกัดขนาดยาสูงสุดไม่เกิน 10 เม็ดต่อสัปดาห์ มีความสำคัญเพื่อป้องกันการเกิดภาวะปวดศีรษะจากการใช้ยาเกินขนาด (Medication overuse headache: MOH) และความเป็นพิษสะสม",
       "answerImage": "",
       "note": "ข้อ 2 (PLE_CC1_2560 22 April Set 1.md)",
       "examType": "ข้อสอบจริง",
-      "examYear": "2560",
+      "examYear": "2560.0",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51387,7 +51416,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "ต่อไปนี้เป็นSide effect ที่เกิดจาการใช้ยาAmitriptyline ยกเว้น",
+      "question": "ข้อใดต่อไปนี้ไม่ใช่ผลข้างเคียงที่มักพบจากการใช้ยา Amitriptyline",
       "questionImage": "",
       "choices": [
         "Sedation",
@@ -51396,12 +51425,12 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Urinary retention",
         "Hyperuricemia"
       ],
-      "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Sedation<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก Sedation เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ Hypertension โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Dry mouth): อาการเหล่านี้เกิดจากการที่ยาไปจับและปิดกั้น Muscarinic, Histamine H1 หรือ Alpha-1 receptors ตามลำดับ ถือเป็นผลข้างเคียงที่อธิบายได้จากตัวยา<br>• ข้อ ค. (Orthostatic hypotension): อาการเหล่านี้เกิดจากการที่ยาไปจับและปิดกั้น Muscarinic, Histamine H1 หรือ Alpha-1 receptors ตามลำดับ ถือเป็นผลข้างเคียงที่อธิบายได้จากตัวยา<br>• ข้อ ง. (Urinary retention): อาการเหล่านี้เกิดจากการที่ยาไปจับและปิดกั้น Muscarinic, Histamine H1 หรือ Alpha-1 receptors ตามลำดับ ถือเป็นผลข้างเคียงที่อธิบายได้จากตัวยา<br>• ข้อ จ. (Hyperuricemia): Hyperuricemia มักเกิดจากยาขับปัสสาวะกลุ่ม Thiazide หรือ Loop diuretics เนื่องจากรบกวนการหลั่งกรดยูริกที่ท่อไต ไม่พบว่าเป็นผลข้างเคียงหลักของ TCAs",
+      "answer": 5,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Hyperuricemia<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Hyperuricemia ไม่ใช่ผลข้างเคียงที่พบได้จากการใช้ยา Amitriptyline แต่มักเกิดจากยาอื่นเช่น Thiazide หรือ Loop diuretics ส่วน Amitriptyline เป็นยาในกลุ่ม Tricyclic antidepressants ที่มีผลข้างเคียงจำเพาะจากฤทธิ์ Anticholinergic, Antihistaminic และ Anti-alpha-1<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Sedation): เป็นผลข้างเคียงที่พบบ่อยจากฤทธิ์ต้าน Histamine H1 receptors ของยา Amitriptyline<br>• ข้อ ข. (Dry mouth): เป็นผลข้างเคียงจากฤทธิ์ Anticholinergic (Antimuscarinic) ของยา<br>• ข้อ ค. (Orthostatic hypotension): เป็นผลข้างเคียงจากฤทธิ์ Blockade ที่ Alpha-1 adrenergic receptors ของยา<br>• ข้อ ง. (Urinary retention): เป็นผลข้างเคียงจากฤทธิ์ Anticholinergic ที่ทำให้กระเพาะปัสสาวะคลายตัวและหูรูดหดตัว",
       "answerImage": "",
       "note": "ข้อ 4 (PLE_CC1_2547.md)",
       "examType": "ข้อสอบจริง",
-      "examYear": "2547",
+      "examYear": "2547.0",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51846,21 +51875,21 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "[การใช้ยา Ergotamine อย่างปลอดภัยและถูกต้อง]\nคำแนะนำและขนาดยามาตรฐานในการรับประทานยาเม็ด Ergotamine / Caffeine สำหรับรักษาอาการปวดศีรษะไมเกรนเฉียบพลัน",
       "caseStem": "[การใช้ยา Ergotamine อย่างปลอดภัยและถูกต้อง]\nคำแนะนำและขนาดยามาตรฐานในการรับประทานยาเม็ด Ergotamine / Caffeine สำหรับรักษาอาการปวดศีรษะไมเกรนเฉียบพลัน",
-      "question": "ข้อใดถูกเกี่ยวกับวิธีการรับประทานยา ergotamine",
+      "question": "ข้อใดถูกต้องเกี่ยวกับวิธีการรับประทานยา ergotamine",
       "questionImage": "",
       "choices": [
-        "รับประทานไม่เกินวันละ 5 mg/day หรือ 8 mg/week",
-        "รับประทานไม่เกินวันละ 6 mg/day หรือ 10 mg/week",
-        "รับประทาน 1-2 เม็ดเมื่อมีอาการ รับประทานซ้ำได้ภายหลัง 60 นาที ไม่เกิน 6 เม็ดต่อวัน และไม่เกิน 10 เม็ดต่อสัปดาห์",
-        "ใช้ในหญิงตั้งครรภ์ได้",
-        "รับประทานร่วมกับ clarithromycin ได้"
+        "รับประทานครั้งละ 1-2 เม็ด เมื่อมีอาการ และรับประทานซ้ำได้ทุก 30 นาที โดยห้ามเกิน 6 mg ต่อวัน และ 10 mg ต่อสัปดาห์",
+        "รับประทานครั้งละ 1-2 เม็ด เมื่อมีอาการ และรับประทานซ้ำได้ทุก 60 นาที โดยห้ามเกิน 5 mg ต่อวัน และ 8 mg ต่อสัปดาห์",
+        "รับประทานครั้งละ 3 เม็ด เมื่อมีอาการ และรับประทานซ้ำได้ทุก 30 นาที โดยห้ามเกิน 10 mg ต่อวัน และ 20 mg ต่อสัปดาห์",
+        "รับประทานครั้งละ 1 เม็ด เมื่อมีอาการ และรับประทานซ้ำได้ทุก 120 นาที โดยห้ามเกิน 4 mg ต่อวัน และ 6 mg ต่อสัปดาห์",
+        "รับประทานครั้งละ 2-3 เม็ด เมื่อมีอาการ และรับประทานซ้ำได้ทุก 60 นาที โดยห้ามเกิน 8 mg ต่อวัน และ 14 mg ต่อสัปดาห์"
       ],
-      "answer": 3,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. รับประทาน 1-2 เม็ดเมื่อมีอาการ รับประทานซ้ำได้ภายหลัง 60 นาที ไม่เกิน 6 เม็ดต่อวัน และไม่เกิน 10 เม็ดต่อสัปดาห์<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>วิธีการรับประทานยาแก้ปวดไมเกรนสูตรผสม Ergotamine tartrate 1 mg บวก Caffeine 100 mg ที่ถูกต้องตามมาตรฐานคือ รับประทาน 1-2 เม็ดทันทีเมื่อเริ่มมีอาการปวดศีรษะ หากอาการไม่ดีขึ้นสามารถรับประทานซ้ำได้ 1 เม็ดทุก 30-60 นาที โดยกำหนดขนาดยาสูงสุดไม่เกิน 6 เม็ดต่อวัน (6 mg/day) และไม่เกิน 10 เม็ดต่อสัปดาห์ (10 mg/week) เพื่อป้องกันภาวะ ergotism และ medication overuse headache<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. รับประทานไม่เกินวันละ 5 mg/day หรือ 8 mg/week: ผิด เพราะเกณฑ์มาตรฐานระดับสากลคือ 6 mg/day และ 10 mg/week<br>• ข้อ ข. รับประทานไม่เกินวันละ 6 mg/day หรือ 10 mg/week: แม้ตัวเลขขนาดมิลลิกรัมถูกต้อง แต่ข้อความในข้อ ค อธิบายทั้งวิธีเริ่มยา การรับประทานซ้ำ และเพดานขนาดยาสูงสุดต่อวัน/สัปดาห์ได้อย่างสมบูรณ์และตรงตามข้อสอบสภาฯ ที่สุด<br>• ข้อ ง. ใช้ในหญิงตั้งครรภ์ได้: ห้ามใช้เด็ดขาดในสตรีมีครรภ์ (Pregnancy Category X)<br>• ข้อ จ. รับประทานร่วมกับ clarithromycin ได้: ห้ามใช้ร่วมกันเด็ดขาดเนื่องจาก clarithromycin เป็น potent CYP3A4 inhibitor",
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. รับประทานครั้งละ 1-2 เม็ด เมื่อมีอาการ และรับประทานซ้ำได้ทุก 30 นาที โดยห้ามเกิน 6 mg ต่อวัน และ 10 mg ต่อสัปดาห์<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ขนาดยามาตรฐานของ Ergotamine tartrate 1 mg ร่วมกับ Caffeine 100 mg สำหรับรักษาไมเกรนเฉียบพลัน คือรับประทาน 1-2 เม็ดเมื่อเริ่มมีอาการปวดศีรษะ สามารถรับประทานซ้ำได้ทุก 30 นาที แต่ต้องไม่เกิน 6 เม็ด (mg) ต่อวัน และไม่เกิน 10 เม็ด (mg) ต่อสัปดาห์ เพื่อป้องกันพิษจากยา ergotism และภาวะปวดศีรษะจากการใช้ยาเกิน (medication overuse headache)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2. ผิด เพราะระยะเวลาห่างและขนาดยาสูงสุดต่อวัน/สัปดาห์ไม่ตรงตามเกณฑ์มาตรฐาน<br>• ข้อ 3. ผิด เพราะขนาดยาเริ่มต้นและขนาดยาสูงสุดต่อวันสูงเกินไปเสี่ยงเกิดอันตราย<br>• ข้อ 4. ผิด เพราะระยะเวลาห่างในการกินซ้ำนานเกินไป (120 นาที) และขนาดยาสูงสุดต่อวันต่ำเกินไป<br>• ข้อ 5. ผิด เพราะขนาดยาเริ่มต้นและขนาดยาสูงสุดไม่ถูกต้องตามข้อกำหนดทางคลินิก",
       "answerImage": "",
       "note": "[SOURCE: Pharma Plus เล่มม่วง 2 - ข้อสอบย้อนหลัง PLE-CC1 ปี 2564 วันที่ 2 ข้อ 47]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2564",
+      "examYear": "2564.0",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -52764,7 +52793,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Topiramate",
         "Valproic acid"
       ],
-      "answer": 1,
+      "answer": 2,
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Ergotamine<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยมีอาการปวดไมเกรน 1-2 ครั้งต่อเดือน ซึ่งจัดเป็นกลุ่มที่มีความถี่น้อย (infrequent attack) จึงควรเลือกใช้ยาบรรเทาอาการเฉียบพลัน (Acute treatment) เช่น Ergotamine หรือ Triptans โดยไม่จำเป็นต้องให้ยาป้องกันการเกิดไมเกรนระยะยาว<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Propranolol เป็นยาป้องกันการเกิดไมเกรน (Prophylaxis) ไม่เหมาะสำหรับผู้ป่วยที่มีอาการนานๆ ครั้ง<br>• ข้อ ค.: Amitriptyline เป็นยาป้องกันไมเกรนกลุ่ม Tricyclic antidepressant<br>• ข้อ ง.: Topiramate เป็นยากันชักที่ใช้เป็นยาป้องกันไมเกรน<br>• ข้อ จ.: Valproic acid เป็นยากันชักที่ใช้เป็นยาป้องกันไมเกรน",
       "answerImage": "",
       "note": "รุ่น RxCU83",
@@ -53973,8 +54002,8 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "topic": "10. Psychiatric",
       "subtopic": "10.3 Anxiety/depression",
       "track": "Clinic",
-      "caseContext": "สถานการณ์ที่ 3: นายเอกพาน้องชายมาพบแพทย์ เนื่องจากน้องชายมีอาการซึมเศร้าตลอดเวลา รู้สึกสิ้นหวัง ไม่อยากทำอะไรมาประมาณ 1 เดือน ตรวจร่างกายไม่พบความผิดปกติทางกาย แพทย์วินิจฉัยว่าเป็นโรคซึมเศร้า (Major Depressive Disorder)",
-      "caseStem": "สถานการณ์ที่ 3: นายเอกพาน้องชายมาพบแพทย์ เนื่องจากน้องชายมีอาการซึมเศร้าตลอดเวลา รู้สึกสิ้นหวัง ไม่อยากทำอะไรมาประมาณ 1 เดือน ตรวจร่างกายไม่พบความผิดปกติทางกาย แพทย์วินิจฉัยว่าเป็นโรคซึมเศร้า (Major Depressive Disorder)",
+      "caseContext": "นายเอกพาน้องชายมาพบแพทย์ เนื่องจากน้องชายมีอาการซึมเศร้าตลอดเวลา รู้สึกสิ้นหวัง ไม่อยากทำอะไรมาประมาณ 1 เดือน ตรวจร่างกายไม่พบความผิดปกติทางกาย แพทย์วินิจฉัยว่าเป็นโรคซึมเศร้า (Major Depressive Disorder)",
+      "caseStem": "นายเอกพาน้องชายมาพบแพทย์ เนื่องจากน้องชายมีอาการซึมเศร้าตลอดเวลา รู้สึกสิ้นหวัง ไม่อยากทำอะไรมาประมาณ 1 เดือน ตรวจร่างกายไม่พบความผิดปกติทางกาย แพทย์วินิจฉัยว่าเป็นโรคซึมเศร้า (Major Depressive Disorder)",
       "question": "ยาต้านอาการซึมเศร้าขนานแรกที่เหมาะสมที่สุดในการเริ่มรักษาสำหรับน้องชายของนายเอกคือข้อใด",
       "questionImage": "",
       "choices": [
@@ -53985,7 +54014,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Diazepam"
       ],
       "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Sertraline<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Sertraline เป็นยากลุ่ม Selective Serotonin Reuptake Inhibitors (SSRIs) ซึ่งเป็นยาต้านอาการซึมเศร้าที่เป็นทางเลือกแรก (First-line treatment) สำหรับรักษาโรคซึมเศร้า (Major Depressive Disorder) เนื่องจากมีประสิทธิภาพดีและมีความปลอดภัยสูง ทนต่อยาได้ดีเมื่อเทียบกับยากลุ่มอื่น<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Lithium carbonate): Lithium carbonate เป็นยาควบคุมอารมณ์ (Mood stabilizer) ใช้รักษาโรคอารมณ์สองขั้ว (Bipolar disorder) หรือเป็นยาเสริมในการรักษา MDD ที่ดื้อยา ไม่ใช่ยาเดี่ยวขนานแรก<br>• ข้อ ค. (Clozapine): Clozapine เป็นยาต้านโรคจิตกลุ่มรุ่นที่สอง (Atypical antipsychotic) สงวนไว้สำหรับจิตเภทดื้อยา (Treatment-resistant schizophrenia) ไม่ใช่ยาต้านเศร้า<br>• ข้อ ง. (Chlorpromazine): Chlorpromazine เป็นยารักษาโรคจิตกลุ่มดั้งเดิม (First-generation antipsychotic) ไม่มีข้อบ่งใช้เป็นยาหลักในการรักษาโรคซึมเศร้า<br>• ข้อ จ. (Diazepam): Diazepam เป็นยากลุ่ม Benzodiazepine มีฤทธิ์คลายความวิตกกังวลและระงับประสาท ไม่มีฤทธิ์ต้านอาการซึมเศร้า",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. Sertraline<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Sertraline เป็นยากลุ่ม Selective Serotonin Reuptake Inhibitors (SSRIs) ซึ่งเป็นยาต้านอาการซึมเศร้าที่เป็นทางเลือกแรก (First-line treatment) สำหรับรักษาโรคซึมเศร้า (Major Depressive Disorder) เนื่องจากมีประสิทธิภาพดีและมีความปลอดภัยสูง ทนต่อยาได้ดีเมื่อเทียบกับยากลุ่มอื่น<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: Lithium carbonate เป็นยาควบคุมอารมณ์ (Mood stabilizer) ใช้รักษาโรคอารมณ์สองขั้ว (Bipolar disorder) หรือเป็นยาเสริมในการรักษา MDD ที่ดื้อยา ไม่ใช่ยาเดี่ยวขนานแรก<br>• ข้อ 3.: Clozapine เป็นยาต้านโรคจิตกลุ่มรุ่นที่สอง (Atypical antipsychotic) สงวนไว้สำหรับจิตเภทดื้อยา (Treatment-resistant schizophrenia) ไม่ใช่ยาต้านเศร้า<br>• ข้อ 4.: Chlorpromazine เป็นยารักษาโรคจิตกลุ่มดั้งเดิม (First-generation antipsychotic) ไม่มีข้อบ่งใช้เป็นยาหลักในการรักษาโรคซึมเศร้า<br>• ข้อ 5.: Diazepam เป็นยากลุ่ม Benzodiazepine มีฤทธิ์คลายความวิตกกังวลและระงับประสาท ไม่มีฤทธิ์ต้านอาการซึมเศร้า",
       "answerImage": "",
       "note": "ข้อ 13 Pharma Plus เล่มม่วง (เฉลยข้อ จ)",
       "examType": "แบบฝึกหัด",
@@ -54679,21 +54708,21 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "เจ้าหน้าที่สาธารณสุขเข้าตรวจสอบร้านยาแผนปัจจุบัน (ข.ย.1) แห่งหนึ่ง พบว่ามีการครอบครองและจำหน่ายยาแผนปัจจุบันหลายรายการ โดยรายการที่ 3 ตรวจพบยา Diazepam ชนิดเม็ดรับประทาน",
       "caseStem": "เจ้าหน้าที่สาธารณสุขเข้าตรวจสอบร้านยาแผนปัจจุบัน (ข.ย.1) แห่งหนึ่ง พบว่ามีการครอบครองและจำหน่ายยาแผนปัจจุบันหลายรายการ โดยรายการที่ 3 ตรวจพบยา Diazepam ชนิดเม็ดรับประทาน",
-      "question": "การจำหน่ายยา Diazepam ในร้านขายยาแผนปัจจุบัน (ข.ย.1) มีความผิดตามกฎหมายหรือไม่ อย่างไร",
+      "question": "การจำหน่ายยา Diazepam ในร้านขายยาแผนปัจจุบัน (ข.ย.1) มีความถูกต้องตามกฎหมายหรือไม่ และจัดเป็นวัตถุประเภทยาใด",
       "questionImage": "",
       "choices": [
-        "ผิดกฎหมาย เนื่องจาก Diazepam จัดเป็นวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 2 (วจ. 2) ซึ่งห้ามจำหน่ายในร้านยาทั่วไป",
-        "ไม่ผิดกฎหมาย เนื่องจากเป็นยาอันตรายที่เภสัชกรสามารถจ่ายได้ตามดุลยพินิจ",
-        "ไม่ผิดกฎหมาย เนื่องจากเป็นยาควบคุมพิเศษที่จ่ายได้เมื่อมีใบสั่งยาจากแพทย์",
+        "ไม่ผิดกฎหมาย เนื่องจาก Diazepam เป็นวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 4 ซึ่งร้านยาสามารถจำหน่ายได้ตามระเบียบที่กฎหมายกำหนด",
+        "ผิดกฎหมาย เนื่องจาก Diazepam จัดเป็นวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 2 ซึ่งห้ามจำหน่ายในร้านยาทั่วไป",
+        "ไม่ผิดกฎหมาย เนื่องจากเป็นยาอันตรายที่เภสัชกรสามารถจ่ายได้ทั่วไปโดยไม่ต้องทำบัญชี",
         "ผิดกฎหมาย เนื่องจาก Diazepam เป็นยาเสพติดให้โทษประเภท 2",
-        "ผิดกฎหมาย เนื่องจาก Diazepam เป็นวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 4"
+        "ผิดกฎหมาย เนื่องจากร้านขายยาแผนปัจจุบันไม่ได้รับอนุญาตให้จำหน่ายวัตถุออกฤทธิ์ทุกประเภท"
       ],
       "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. ผิดกฎหมาย เนื่องจาก Diazepam จัดเป็นวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 2 (วจ. 2) ซึ่งห้ามจำหน่ายในร้านยาทั่วไป<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามพระราชบัญญัติวัตถุที่ออกฤทธิ์ต่อจิตและประสาท ยา Diazepam ได้รับการยกระดับการควบคุมเป็น วัตถุออกฤทธิ์ในประเภท 2 (วจ. 2) ซึ่งห้ามมิให้ผู้รับอนุญาตขายยาแผนปัจจุบัน (ร้านยา ข.ย.1) ผลิต ขาย หรือมีไว้ในครอบครอง โดยการสั่งจ่ายยาประเภทนี้สามารถกระทำได้เฉพาะในสถานพยาบาลโดยแพทย์หรือทันตแพทย์เท่านั้น การจำหน่ายในร้านยาจึงมีความผิดตามกฎหมาย<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: และ ข้อ ค. ผิด เพราะ Diazepam ไม่ใช่ยาอันตรายหรือยาควบคุมพิเศษธรรมดา แต่เป็น วจ. 2<br>• ข้อ ค.: ข้อ ข. และ ข้อ ค. ผิด เพราะ Diazepam ไม่ใช่ยาอันตรายหรือยาควบคุมพิเศษธรรมดา แต่เป็น วจ. 2<br>• ข้อ ง.: ผิด เพราะ Diazepam ไม่ใช่ยาเสพติดให้โทษ (Narcotics) แต่เป็นวัตถุออกฤทธิ์ต่อจิตและประสาท (Psychotropic substances)<br>• ข้อ จ.: ผิด เพราะเดิม Diazepam เคยเป็น วจ. 4 แต่ได้ถูกยกระดับเป็น วจ. 2 มานานแล้ว",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. ไม่ผิดกฎหมาย เนื่องจาก Diazepam เป็นวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 4 ซึ่งร้านยาสามารถจำหน่ายได้ตามระเบียบที่กฎหมายกำหนด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามพระราชบัญญัติวัตถุที่ออกฤทธิ์ต่อจิตและประสาท ยา Diazepam จัดเป็นวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 4 (วจ. 4) ซึ่งผู้รับอนุญาตขายยาแผนปัจจุบัน (ข.ย.1) สามารถมีไว้ในครอบครองและจำหน่ายได้ภายใต้เงื่อนไขการทำบัญชีและการควบคุมการจ่ายตามกฎหมาย<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: ผิด เพราะ Diazepam ไม่ใช่วัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 2<br>• ข้อ 3.: ผิด เพราะ Diazepam ไม่ใช่ยาอันตรายทั่วไป แต่เป็นวัตถุออกฤทธิ์ต่อจิตและประสาท<br>• ข้อ 4.: ผิด เพราะ Diazepam ไม่ใช่ยาเสพติดให้โทษ (Narcotics)<br>• ข้อ 5.: ผิด เพราะร้านยา ข.ย.1 สามารถจำหน่ายวัตถุออกฤทธิ์ประเภท 4 ได้ภายใต้เงื่อนไขที่กฎหมายกำหนด",
       "answerImage": "",
       "note": "ข้อ 83 (PLE_CC1_2562_Key.md)",
       "examType": "ข้อสอบจริง",
-      "examYear": "2562",
+      "examYear": "2562.0",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -58182,19 +58211,19 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "topic": "11. Pulmonary",
       "subtopic": "11.2 Chronic Obstructive Pulmonary Disease (COPD)",
       "track": "Clinic",
-      "caseContext": "สถานการณ์ที่ 7 ผู้ป่วยชายคู่อายุ 45 ปี ได้รับการวินิจฉัยว่าเป็นโรคถุงลมโป่งพอง และได้รับใบสั่งยาลังนี้\nSalmeterol Inhaler 2 puffs bid\nIpratropium MDI 2 puffs qid\nผู้ป่วยได้รับยากลับบ้านดังต่อไปนี้\nSalbutamol inhaler พ่น 2 ที วันละ 2 ครั้ง เช้า เย็น\nIpratropium MDI พ่น 2 ที วันละ 4 ครั้ง เช้า กลางวัน เย็น และก่อนนอน",
-      "caseStem": "สถานการณ์ที่ 7 ผู้ป่วยชายคู่อายุ 45 ปี ได้รับการวินิจฉัยว่าเป็นโรคถุงลมโป่งพอง และได้รับใบสั่งยาลังนี้\nSalmeterol Inhaler 2 puffs bid\nIpratropium MDI 2 puffs qid\nผู้ป่วยได้รับยากลับบ้านดังต่อไปนี้\nSalbutamol inhaler พ่น 2 ที วันละ 2 ครั้ง เช้า เย็น\nIpratropium MDI พ่น 2 ที วันละ 4 ครั้ง เช้า กลางวัน เย็น และก่อนนอน",
-      "question": "ผู้ป่วยสงสัยว่าการรักษาโรคถุงลมโป่งพองที่เหมาะสมเป็นอย่างไร",
+      "caseContext": "ผู้ป่วยชายคู่อายุ 45 ปี ได้รับการวินิจฉัยว่าเป็นโรคถุงลมโป่งพอง (COPD)",
+      "caseStem": "ผู้ป่วยชายคู่อายุ 45 ปี ได้รับการวินิจฉัยว่าเป็นโรคถุงลมโป่งพอง (COPD)",
+      "question": "แนวทางการรักษาเริ่มต้นที่เหมาะสมสำหรับผู้ป่วยโรคถุงลมโป่งพอง (COPD) ตามหลักมาตรฐานสากลคือข้อใด",
       "questionImage": "",
       "choices": [
-        "ควรเริ่มการรักษาด้วยยาสเตียรอยด์ชนิดพ่น",
-        "ควรเริ่มการรักษาด้วยยาขยายหลอดลมชนิด beta-agonist",
-        "ควรเริ่มการรักษาด้วยยาขยายหลอดลมชนิด anticholinergic",
-        "ผู้ป่วยทุกรายควรได้รับยาสเตียรอยด์ชนิดพ่น สำหรับควบคุมอาการ",
-        "ผู้ป่วยทุกคนต้องได้รับยาสเตียรอยด์ชนิดกิน"
+        "ควรเริ่มการรักษาด้วยยาสเตียรอยด์ชนิดพ่นเดี่ยว",
+        "ควรเริ่มการรักษาด้วยยาขยายหลอดลมออกฤทธิ์ยาว (LABA หรือ LAMA)",
+        "ผู้ป่วยทุกรายควรได้รับยาสเตียรอยด์ชนิดพ่นร่วมด้วยเสมอเพื่อป้องกันอาการกำเริบ",
+        "ผู้ป่วยทุกคนต้องได้รับยาสเตียรอยด์ชนิดกินในการรักษาเบื้องต้น",
+        "ไม่จำเป็นต้องให้ยาใดๆ หากผู้ป่วยไม่มีอาการหอบเหนื่อยขณะพัก"
       ],
-      "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. ควรเริ่มการรักษาด้วยยาสเตียรอยด์ชนิดพ่น<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>เป็นทางเลือกที่ถูกต้องและสอดคล้องกับแนวทางการรักษามาตรฐาน<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (ควรเริ่มการรักษาด้วยยาขยายหลอดลมชนิด beta-agonist): การเริ่มรักษา COPD ควรพิจารณา long-acting bronchodilator (LAMA หรือ LABA) เดี่ยวๆ หรือร่วมกันตามกลุ่มอาการ มากกว่าการให้ short-acting เดี่ยวๆ ตลอด<br>• ข้อ ค. (ควรเริ่มการรักษาด้วยยาขยายหลอดลมชนิด anticholinergic): Anticholinergic เป็นกลุ่มยาหลัก แต่แนวทาง GOLD แนะนำการประเมินกลุ่ม ABE เพื่อเลือก LAMA หรือ LABA/LAMA ตามความเหมาะสมของผู้ป่วยแต่ละราย<br>• ข้อ ง. (ผู้ป่วยทุกรายควรได้รับยาสเตียรอยด์ชนิดพ่น สำหรับควบคุมอาการ): Inhaled corticosteroid มีข้อบ่งใช้เฉพาะในผู้ป่วย COPD ที่มี eosinophils สูงหรือมีประวัติติดเชื้อกำเริบบ่อย ไม่ได้ให้ในผู้ป่วยทุกราย<br>• ข้อ จ. (ผู้ป่วยทุกคนต้องได้รับยาสเตียรอยด์ชนิดกิน): Oral corticosteroid มีผลข้างเคียงต่อระบบทั่วร่างกายสูงมาก ห้ามใช้เป็นการรักษาควบคุมระยะยาวใน COPD เด็ดขาด",
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ควรเริ่มการรักษาด้วยยาขยายหลอดลมออกฤทธิ์ยาว (LABA หรือ LAMA)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามแนวทางเวชปฏิบัติ GOLD guideline การรักษาเริ่มต้นสำหรับผู้ป่วยโรคถุงลมโป่งพอง (COPD) ในกลุ่ม ABE แนะนำให้เริ่มด้วยยาขยายหลอดลมออกฤทธิ์ยาว (Long-acting bronchodilator) ได้แก่ LAMA หรือ LABA เพื่อลดอาการและป้องกันการกำเริบของโรค<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ห้ามใช้ Inhaled corticosteroid (ICS) ชนิดพ่นเดี่ยวๆ ในการรักษา COPD เนื่องจากไม่แนะนำตามหลักสากล และเพิ่มความเสี่ยงต่อการติดเชื้อปอดอักเสบ<br>• ข้อ ค.: Inhaled corticosteroid มีข้อบ่งใช้เฉพาะในผู้ป่วยที่มีระดับ blood eosinophils สูงหรือมีประวัติโรคหืดร่วม หรือมีอาการกำเริบบ่อย ไม่ได้ให้ในผู้ป่วย COPD ทุกราย<br>• ข้อ ง.: Oral corticosteroid มีผลข้างเคียงสูงมาก ใช้เฉพาะในกรณีรักษาโรคกำเริบเฉียบพลัน (Acute exacerbation) ระยะสั้นเท่านั้น ห้ามใช้ควบคุมอาการระยะยาว<br>• ข้อ จ.: ผู้ป่วย COPD แม้ไม่มีอาการขณะพัก แต่มีความผิดปรกติของการทำงานของปอดและจำเป็นต้องได้รับยาขยายหลอดลมเพื่อควบคุมโรคและชะลอการลดลงของ FEV1",
       "answerImage": "",
       "note": "ข้อ 39 เล่มม่วง",
       "examType": "แบบฝึกหัด",
@@ -58581,19 +58610,19 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "topic": "11. Pulmonary",
       "subtopic": "11.1 Asthma (Adult & Pediatric)",
       "track": "Clinic",
-      "caseContext": "",
-      "caseStem": "",
-      "question": "ผู้ป่วยเป็นโรค asthma มีอาการหายใจหอบเหนื่อย ไอ แต่ไม่เคยมีอาการกำเริบจนต้องเข้ารพ. Med: Seretide (salmeterol/fluticasone propionate: 50/?) bid, Ventolin (salbutamol) prn, Avamys พ่นจมูก ใช้ยาพ่นถูกต้อง ตาม guideline asthma ไทย 2566 ควรปรับเปลี่ยนการรักษาเป็น regimen ใด ไม่รู้ตอนนี้คนไข้ได้ยาระดับไหนอยู่ ;-;",
+      "caseContext": "ผู้ป่วยเป็นโรคหืด (asthma) มีอาการหอบเหนื่อยและไอเป็นครั้งคราว ได้รับการรักษาด้วยยา Seretide (salmeterol/fluticasone propionate) วันละ 2 ครั้ง และ Ventolin (salbutamol) พ่นบรรเทาอาการ",
+      "caseStem": "ผู้ป่วยเป็นโรคหืด (asthma) มีอาการหอบเหนื่อยและไอเป็นครั้งคราว ได้รับการรักษาด้วยยา Seretide (salmeterol/fluticasone propionate) วันละ 2 ครั้ง และ Ventolin (salbutamol) พ่นบรรเทาอาการ",
+      "question": "จากข้อมูลข้างต้น หากต้องการปรับแนวทางการรักษาตามหลัก GINA 2023 ข้อใดเป็นสูตรการรักษาใน Step 3 สำหรับผู้ใหญ่และวัยรุ่น (Track 2)",
       "questionImage": "",
       "choices": [
         "High dose ICS และ as needed SABA",
-        "Low dose ICS+ LABA และ as need SABA",
+        "Low dose ICS-LABA (เช่น salmeterol/fluticasone) เป็นยาควบคุมอาการ และใช้ SABA เป็นยาบรรเทาอาการ",
         "Medium dose ICS-formoterol maintenance and reliever",
-        "Low dose ICS-formoterol maintenance and reliever",
+        "Medium dose ICS และ as needed SABA",
         "Oral Prednisolone 5 mg OD รับประทานต่อเนื่องระยะยาว"
       ],
-      "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. High dose ICS และ as needed SABA<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>เป็นทางเลือกที่ถูกต้องและสอดคล้องกับแนวทางการรักษามาตรฐาน<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Low dose ICS+ LABA และ as need SABA): การใช้ Formoterol ร่วมกับ Low-dose Budesonide เป็นการรักษาแบบ SMART หรือ AIR ที่แนะนำใน GINA Track 1 ไม่ใช่การเพิ่ม Step สูงสุดโดยตรง<br>• ข้อ ค. (Medium dose ICS-formoterol maintenance and reliever): Salmeterol เดี่ยวๆ ห้ามใช้เป็น monotherapy ในโรคหืดโดยไม่มี ICS เด็ดขาดเพราะเพิ่มอัตราการเสียชีวิตจาก severe asthma exacerbation<br>• ข้อ ง. (Low dose ICS-formoterol maintenance and reliever): Oral prednisolone ในขนาดสูงต่อเนื่องระยะยาวสงวนไว้ใช้ใน acute exacerbation เท่านั้น ไม่ใช้เป็น controller ทั่วไปเนื่องจากผลข้างเคียงรุนแรง<br>• ข้อ จ. (",
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Low dose ICS-LABA (เช่น salmeterol/fluticasone) เป็นยาควบคุมอาการ และใช้ SABA เป็นยาบรรเทาอาการ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามแนวทาง GINA 2023 สำหรับ Track 2 (ซึ่งใช้ SABA เป็น reliever) ใน Step 3 แนะนำให้ใช้ Low-dose ICS-LABA เป็นยาควบคุมอาการ (maintenance) ร่วมกับ SABA เมื่อมีอาการ (as needed)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. High dose ICS และ as needed SABA: เป็นแนวทางสำหรับ Step ที่สูงกว่าหรือเมื่อมีความจำเป็นเฉพาะ ไม่ใช่ข้อแนะนำมาตรฐานใน Step 3 ของ Track 2<br>• ข้อ ค. Medium dose ICS-formoterol maintenance and reliever: แนวทางนี้จัดอยู่ใน Track 1 (Maintenance and Reliver Therapy หรือ SMART) ซึ่งใช้ budesonide-formoterol หรือ eformoterol ไม่ใช่ salmeterol-fluticasone<br>• ข้อ ง. Medium dose ICS และ as needed SABA: ขนาด Medium dose ยังไม่จำเป็นสำหรับผู้ป่วยเริ่มต้นใน Step 3 เว้นแต่ควบคุมอาการไม่ได้ด้วย Low dose<br>• ข้อ จ. Oral Prednisolone 5 mg OD รับประทานต่อเนื่องระยะยาว: การใช้ systemic corticosteroid ระยะยาวมีผลข้างเคียงสูงมาก ไม่แนะนำให้ใช้เป็น controller ทั่วไป",
       "answerImage": "",
       "note": "ข้อ 55 เล่มม่วง",
       "examType": "แบบฝึกหัด",
@@ -61923,6 +61952,34 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
+    },
+    {
+      "id": "11. Pulmonary::172",
+      "itemNo": 170,
+      "category": "11. Pulmonary",
+      "topic": "11. Oncology",
+      "subtopic": "11.1 Chemotherapy-induced Nausea and Vomiting",
+      "track": "Clinic",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "สูตรการให้ยาผสมระหว่าง Aprepitant + Ondansetron + Dexamethasone มีข้อบ่งใช้ที่ได้รับการรับรองตามมาตรฐานแนวทางเวชปฏิบัติข้อใด",
+      "questionImage": "",
+      "choices": [
+        "ป้องกันอาการคลื่นไส้อาเจียนจากยาเคมีบำบัดที่มีความเสี่ยงสูงมาก (Highly Emetogenic Chemotherapy: HEC เช่น Cisplatin หรือ AC regimen)",
+        "รักษาโรคกระเพาะอาหารอักเสบเฉียบพลันจากความเครียด",
+        "ป้องกันอาการเมารถเมาเรือจากการเดินทาง (Motion sickness)",
+        "รักษาอาการสะอึกเรื้อรังที่ไม่ทราบสาเหตุ",
+        "รักษาอาการแพ้ท้องคลื่นไส้อาเจียนในสตรีมีครรภ์ระยะแรก"
+      ],
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. ป้องกันอาการคลื่นไส้อาเจียนจากยาเคมีบำบัดที่มีความเสี่ยงสูงมาก (Highly Emetogenic Chemotherapy: HEC เช่น Cisplatin หรือ AC regimen)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Aprepitant (NK1 receptor antagonist) ร่วมกับ Ondansetron (5-HT3 receptor antagonist) และ Dexamethasone (Corticosteroid) เป็นสูตรมาตรฐานระดับสากลในการป้องกันภาวะคลื่นไส้อาเจียนจากยาเคมีบำบัดกลุ่ม Highly Emetogenic Chemotherapy (HEC) โดยออกฤทธิ์เสริมกันในการยับยั้งตัวรับที่เกี่ยวข้องกับศูนย์ควบคุมการอาเจียน<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2. การรักษาโรคกระเพาะอาหารอักเสบเฉียบพลัน: ใช้ยาลดกรด เช่น Proton pump inhibitors หรือ H2-receptor antagonists<br>• ข้อ 3. การป้องกันอาการเมารถเมาเรือ: ใช้ยาในกลุ่ม Antihistamines เช่น Dimenhydrinate หรือ Anticholinergics เช่น Scopolamine<br>• ข้อ 4. การรักษาอาการสะอึกเรื้อรัง: ใช้ยาเช่น Chlorpromazine หรือ Baclofen<br>• ข้อ 5. การรักษาอาการแพ้ท้องในสตรีมีครรภ์: ใช้ Pyridoxine (Vitamin B6) ร่วมกับ Doxylamine",
+      "answerImage": "",
+      "note": "PLE-CC1 ปี 2566 Day 2 ข้อ 1 [ย้ายจาก 8. Infectious diseases::166]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2566.0",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
     }
   ],
   "12. GynaecologicGenitourinary": [
@@ -63233,22 +63290,22 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "id": "12. GynaecologicGenitourinary::49",
       "itemNo": 47,
       "category": "12. GynaecologicGenitourinary",
-      "topic": "12. Gynaecologic/GU",
-      "subtopic": "12.2 Oral contraceptive",
+      "topic": "12. Gynaecologic",
+      "subtopic": "GU / 12.2 Oral contraceptive",
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "ข้อใดไม่ใช่อาการข้างเคียงรุนแรงของยาคุมกำเนิดชนิดฮอร์โมนรวม",
+      "question": "ข้อใดไม่ใช่อาการข้างเคียงรุนแรงของยาเม็ดคุมกำเนิดชนิดฮอร์โมนรวม (ตามเกณฑ์สัญญาณเตือน ACHES)",
       "questionImage": "",
       "choices": [
         "ปวดหัวรุนแรง",
+        "คัดตึงเต้านม",
         "ปวดท้องรุนแรง",
         "การมองเห็นผิดปกติ",
-        "คัดตึงเต้านม",
-        "หายใจล าบาก"
+        "หายใจลำบาก"
       ],
       "answer": 2,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ปวดท้องรุนแรง<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก ปวดท้องรุนแรง เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ Oral contraceptive โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Contraception): Contraception ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ข. (ปวดหัวรุนแรง): ปวดหัวรุนแรง ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ง. (การมองเห็นผิดปกติ): การมองเห็นผิดปกติ ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ จ. (คัดตึงเต้านม): คัดตึงเต้านม ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. คัดตึงเต้านม<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>อาการคัดตึงเต้านมเป็นอาการข้างเคียงทั่วไป (common side effect) ที่มักพบได้ในช่วงแรกของการใช้ยาเม็ดคุมกำเนิดชนิดฮอร์โมนรวม เกิดจากฤทธิ์ของเอสโตรเจน ไม่ใช่อาการข้างเคียงรุนแรงหรือสัญญาณเตือนอันตรายตามเกณฑ์ ACHES<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (ปวดหัวรุนแรง): เป็นอาการข้างเคียงรุนแรงตามเกณฑ์ ACHES (H: Headaches) ซึ่งอาจบ่งบอกถึงภาวะหลอดเลือดสมองอุดตันหรือไมเกรนรุนแรง<br>• ข้อ ค. (ปวดท้องรุนแรง): เป็นอาการข้างเคียงรุนแรงตามเกณฑ์ ACHES (A: Abdominal pain) ซึ่งอาจเกิดจากภาวะหลอดเลือดดำอุดตันในช่องท้องหรือภาวะแทรกซ้อนอื่น<br>• ข้อ ง. (การมองเห็นผิดปกติ): เป็นอาการข้างเคียงรุนแรงตามเกณฑ์ ACHES (E: Eye problems) ซึ่งอาจเกิดจากหลอดเลือดแดงหรือดำในจอประสาทตาอุดตัน<br>• ข้อ จ. (หายใจลำบาก): เป็นอาการข้างเคียงรุนแรงตามเกณฑ์ ACHES (C: Chest pain / shortness of breath) ซึ่งอาจเกิดจากภาวะลิ่มเลือดอุดตันในปอด",
       "answerImage": "",
       "note": "Mock PLE-CC 1 ข้อ 85",
       "examType": "แบบฝึกหัด",
@@ -63457,26 +63514,26 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "id": "12. GynaecologicGenitourinary::57",
       "itemNo": 55,
       "category": "12. GynaecologicGenitourinary",
-      "topic": "12. Gynaecologic/GU",
-      "subtopic": "12.2 Oral contraceptive",
+      "topic": "12. Gynaecologic",
+      "subtopic": "GU / 12.2 Oral contraceptive",
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดคือข้อห(ามใช(ยาคุมกำเนิดแบบฮอรโมนรวมตาม WHO category 4",
       "questionImage": "",
       "choices": [
-        "สูบบุหรี่ 10 มวน/วัน",
-        "เป5นโรคเส(นเลือดขอด",
-        "เป5นไมเกรนแบบมีออร.า",
-        "ดัชนีมวลกาย 28 kg/m2 I",
-        "ระดับไขมันในเลือดผิดปกติ"
+        "สูบบุหรี่ 10 มวนต่อวัน อายุ 30 ปี",
+        "เป็นโรคเส้นเลือดขอด",
+        "เป็นไมเกรนแบบมีออร่า",
+        "ดัชนีมวลกาย 28 kg/m2",
+        "ระดับไขมันในเลือดผิดปกติเล็กน้อย"
       ],
-      "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. สูบบุหรี่ 10 มวน/วัน<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก สูบบุหรี่ 10 มวน/วัน เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ Oral contraceptive โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (เป5นโรคเส(นเลือดขอด): เป5นโรคเส(นเลือดขอด ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ค. (เป5นไมเกรนแบบมีออร.า): เป5นไมเกรนแบบมีออร.า ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ง. (ดัชนีมวลกาย 28 kg/m2 I): ดัชนีมวลกาย 28 kg/m2 I ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ จ. (ระดับไขมันในเลือดผิดปกติ): ระดับไขมันในเลือดผิดปกติ ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด",
+      "answer": 3,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. เป็นไมเกรนแบบมีออร่า<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามเกณฑ์ WHO Medical Eligibility Criteria for Contraceptive Use (MEC) ภาวะไมเกรนแบบมีออร่า (Migraine with aura) ทุกกลุ่มอายุจัดเป็น Category 4 (ห้ามใช้ยาเม็ดคุมกำเนิดชนิดฮอร์โมนรวมอย่างเด็ดขาด เนื่องจากมีความเสี่ยงสูงต่อการเกิดโรคหลอดเลือดสมองอุดตัน)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: สูบบุหรี่ 10 มวนต่อวันในอายุ 30 ปี จัดเป็น Category 2 หรือ 3 ขึ้นกับอายุและปริมาณ (หากสูบ $\\ge 15$ มวน/วัน และอายุ $\\ge 35$ ปี ถึงจะเป็น Category 4)<br>• ข้อ ข.: เป็นโรคเส้นเลือดขอด (Uncomplicated varicose veins) จัดเป็น Category 1 สามารถใช้ยาคุมกำเนิดแบบฮอร์โมนรวมได้<br>• ข้อ ง.: ดัชนีมวลกาย $28\\ kg/m^2$ จัดเป็นภาวะน้ำหนักเกิน (Overweight) อยู่ใน Category 1 หรือ 2 สามารถใช้ได้<br>• ข้อ จ.: ระดับไขมันในเลือดผิดปกติโดยไม่มีปัจจัยเสี่ยงอื่น จัดอยู่ใน Category 2 สามารถใช้ยาคุมกำเนิดแบบฮอร์โมนรวมได้",
       "answerImage": "",
       "note": "ข้อ 55 (PLE_CC1_2561_Key.md)",
       "examType": "ข้อสอบจริง",
-      "examYear": "2561",
+      "examYear": "2561.0",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -68409,8 +68466,8 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "คลื่นไส้ อาเจียน",
         "ข้อ ค และ ง ถูก"
       ],
-      "answer": 5,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. ข้อ ค และ ง ถูก<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อ ค และ ง ถูก: อาการคลื่นไส้อาเจียนจากยาเคมีบำบัดแบ่งเป็นแบบฉับพลัน (Acute CINV) ซึ่งมักเกิดขึ้นภายใน 24 ชั่วโมงแรกหลังได้รับยา โดยเฉพาะในช่วงระหว่างหรือทันทีหลังให้ยาเคมีบำบัด ส่วนอาการผมร่วงและเยื่อบุทางเดินอาหารอักเสบมักใช้เวลาหลายวันถึงสัปดาห์จึงจะปรากฏ<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (ผมร่วง): ผมร่วง ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ข. (อาการปวด): อาการปวด ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ค. (เยื่อบุทางเดินอาหารอักเสบ): เยื่อบุทางเดินอาหารอักเสบ ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ง. (คลื่นไส้ อาเจียน): คลื่นไส้ อาเจียน ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด",
+      "answer": 4,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. คลื่นไส้ อาเจียน<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>[อาการคลื่นไส้อาเจียนจากยาเคมีบำบัดแบ่งเป็นแบบฉับพลัน (Acute CINV) ซึ่งมักเกิดขึ้นภายใน 24 ชั่วโมงแรกหลังได้รับยา โดยมักเกิดในช่วงระหว่างหรือทันทีหลังให้ยาเคมีบำบัด]<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ผมร่วงเป็นอาการข้างเคียงที่มักแสดงผลหลังจากได้รับยาเคมีบำบัดไปแล้วหลายสัปดาห์ ไม่ใช่แบบฉับพลัน<br>• ข้อ ข.: อาการปวดไม่ได้จัดเป็นอาการข้างเคียงฉับพลันหลักที่จำเพาะเจาะจงกับการบริหารยาเคมีบำบัดทุกชนิดในทันที<br>• ข้อ ค.: เยื่อบุทางเดินอาหารอักเสบ (Mucositis) มักเริ่มปรากฏอาการในช่วง 5 ถึง 7 วันหลังได้รับยาเคมีบำบัด ไม่ใช่อาการแบบฉับพลันในวันแรก<br>• ข้อ จ.: ข้อ ค และ ง ถูก ไม่ถูกต้อง เนื่องจากเยื่อบุทางเดินอาหารอักเสบไม่ใช่ภาวะฉับพลัน",
       "answerImage": "",
       "note": "ข้อ 27 Pharma Plus เล่มม่วง (เฉลยข้อ จ)",
       "examType": "แบบฝึกหัด",
@@ -70756,7 +70813,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 9
+      "caseTotal": 10
     },
     {
       "id": "14. Oncologic::110",
@@ -70785,7 +70842,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 9
+      "caseTotal": 10
     },
     {
       "id": "14. Oncologic::111",
@@ -70901,7 +70958,36 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
       "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 9
+      "caseTotal": 10
+    },
+    {
+      "id": "14. Oncologic::115",
+      "itemNo": 113,
+      "category": "14. Oncologic",
+      "topic": "14. Oncologic",
+      "subtopic": "14.2 Lung Cancer",
+      "track": "Clinic",
+      "caseContext": "ผู้ป่วยโรคมะเร็งปอดชนิด Non-Small Cell Lung Cancer (NSCLC: Adenocarcinoma) ระยะแพร่กระจาย แพทย์วางแผนตรวจคัดกรองตัวบ่งชี้ทางชีวภาพ (Biomarkers) และพิจารณาให้การรักษาด้วยยาเคมีบำบัด ร่วมกับยากลุ่มภูมิคุ้มกันบำบัด (Immunotherapy: Immune Checkpoint Inhibitor) หรือยามุ่งเป้า (Targeted Therapy)",
+      "caseStem": "ผู้ป่วยโรคมะเร็งปอดชนิด Non-Small Cell Lung Cancer (NSCLC: Adenocarcinoma) ระยะแพร่กระจาย แพทย์วางแผนตรวจคัดกรองตัวบ่งชี้ทางชีวภาพ (Biomarkers) และพิจารณาให้การรักษาด้วยยาเคมีบำบัด ร่วมกับยากลุ่มภูมิคุ้มกันบำบัด (Immunotherapy: Immune Checkpoint Inhibitor) หรือยามุ่งเป้า (Targeted Therapy)",
+      "question": "ในผู้ป่วยมะเร็งปอด NSCLC ระยะแพร่กระจายที่ผลตรวจยีนไม่พบการกลายพันธุ์ของ EGFR และ ALK ยาเคมีบำบัดสูตรผสมพื้นฐานลำดับแรกที่เหมาะสมคือข้อใด",
+      "questionImage": "",
+      "choices": [
+        "Atezolizumab + Bevacizumab",
+        "Amivantamab + Lazertinib",
+        "Carboplatin + Paclitaxel",
+        "Osimertinib + Pemetrexed",
+        "Gefitinib + Cisplatin"
+      ],
+      "answer": 3,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Carboplatin + Paclitaxel<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามแนวทางมาตรฐาน NCCN Guidelines ผู้ป่วยมะเร็งปอดขั้นลุกลามชนิด NSCLC ที่ไม่มี EGFR/ALK driver mutations สูตรยาเคมีบำบัดมาตรฐานที่ใช้เป็น First-line platinum doublet คือ Carboplatin ร่วมกับ Paclitaxel (สามารถให้ร่วมกับ Immunotherapy ได้)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. Atezolizumab + Bevacizumab: ยังขาดตัวยาเคมีบำบัดหลักที่เป็นแกนในการทำลายเซลล์มะเร็ง<br>• ข้อ ข. Amivantamab + Lazertinib: ใช้สำหรับมะเร็งปอดที่มีการกลายพันธุ์ EGFR Exon 20 insertion<br>• ข้อ ง. Osimertinib + Pemetrexed: Osimertinib ใช้เฉพาะในกลุ่มที่มี EGFR mutation เท่านั้น<br>• ข้อ จ. Gefitinib + Cisplatin: ไม่ใช้ยากลุ่ม EGFR TKI ในผู้ป่วยที่ไม่มีการกลายพันธุ์ของยีน EGFR",
+      "answerImage": "Clinic",
+      "note": "Mock PLE-CC 1 ข้อ 66 [ย้ายจาก 15. Renal::29]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
+      "caseOrder": 4,
+      "caseType": "",
+      "caseTotal": 10
     }
   ],
   "15. Renal": [
@@ -71656,7 +71742,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "ผู้ป่วยโรคมะเร็งปอดชนิด Non-Small Cell Lung Cancer (NSCLC: Adenocarcinoma) ระยะแพร่กระจาย แพทย์วางแผนตรวจคัดกรองตัวบ่งชี้ทางชีวภาพ (Biomarkers) และพิจารณาให้การรักษาด้วยยาเคมีบำบัด ร่วมกับยากลุ่มภูมิคุ้มกันบำบัด (Immunotherapy: Immune Checkpoint Inhibitor) หรือยามุ่งเป้า (Targeted Therapy)",
       "caseStem": "ผู้ป่วยโรคมะเร็งปอดชนิด Non-Small Cell Lung Cancer (NSCLC: Adenocarcinoma) ระยะแพร่กระจาย แพทย์วางแผนตรวจคัดกรองตัวบ่งชี้ทางชีวภาพ (Biomarkers) และพิจารณาให้การรักษาด้วยยาเคมีบำบัด ร่วมกับยากลุ่มภูมิคุ้มกันบำบัด (Immunotherapy: Immune Checkpoint Inhibitor) หรือยามุ่งเป้า (Targeted Therapy)",
-      "question": "[ย้ายไป 14. Oncologic::111] ในผู้ป่วยมะเร็งปอด NSCLC ระยะแพร่กระจายที่ผลตรวจยีนไม่พบการกลายพันธุ์ของ EGFR และ ALK ยาเคมีบำบัดสูตรผสมพื้นฐานลำดับแรกที่เหมาะสมคือข้อใด",
+      "question": "[ย้ายไป 14. Oncologic::115] [ย้ายไป 14. Oncologic::111] ในผู้ป่วยมะเร็งปอด NSCLC ระยะแพร่กระจายที่ผลตรวจยีนไม่พบการกลายพันธุ์ของ EGFR และ ALK ยาเคมีบำบัดสูตรผสมพื้นฐานลำดับแรกที่เหมาะสมคือข้อใด",
       "questionImage": "",
       "choices": [
         "Atezolizumab + Bevacizumab",
@@ -71672,9 +71758,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "แบบฝึกหัด",
       "examYear": "เล่มม่วง",
       "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
-      "caseOrder": 4,
+      "caseOrder": 5,
       "caseType": "",
-      "caseTotal": 9
+      "caseTotal": 10
     },
     {
       "id": "15. Renal::30",
@@ -71701,9 +71787,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "แบบฝึกหัด",
       "examYear": "เล่มม่วง",
       "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
-      "caseOrder": 5,
+      "caseOrder": 6,
       "caseType": "",
-      "caseTotal": 9
+      "caseTotal": 10
     },
     {
       "id": "15. Renal::31",
@@ -71730,9 +71816,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "แบบฝึกหัด",
       "examYear": "เล่มม่วง",
       "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
-      "caseOrder": 6,
+      "caseOrder": 7,
       "caseType": "",
-      "caseTotal": 9
+      "caseTotal": 10
     },
     {
       "id": "15. Renal::32",
@@ -71759,9 +71845,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "แบบฝึกหัด",
       "examYear": "เล่มม่วง",
       "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
-      "caseOrder": 7,
+      "caseOrder": 8,
       "caseType": "",
-      "caseTotal": 9
+      "caseTotal": 10
     },
     {
       "id": "15. Renal::33",
@@ -71788,9 +71874,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "แบบฝึกหัด",
       "examYear": "เล่มม่วง",
       "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
-      "caseOrder": 8,
+      "caseOrder": 9,
       "caseType": "",
-      "caseTotal": 9
+      "caseTotal": 10
     },
     {
       "id": "15. Renal::34",
@@ -71817,9 +71903,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "แบบฝึกหัด",
       "examYear": "เล่มม่วง",
       "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
-      "caseOrder": 9,
+      "caseOrder": 10,
       "caseType": "",
-      "caseTotal": 9
+      "caseTotal": 10
     },
     {
       "id": "15. Renal::35",
@@ -82218,17 +82304,17 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "ในการวิเคราะห์ยา Amitriptyline tablets (pKa ≈ 9.7) ด้วยเทคนิค Reversed-Phase HPLC โดยใช้ Stationary phase เป็น C18 (Octadecylsilane) และ Mobile phase เริ่มต้นเป็น Acetonitrile : Buffer pH 2.5 ในอัตราส่วน 42 : 58 หากปรับเปลี่ยนอัตราส่วนของ Mobile phase เป็น Acetonitrile : Buffer pH 2.5 ในอัตราส่วน 60 : 40 จะส่งผลต่อระยะเวลาคงอยู่ (Retention time; tR) ของตัวยา Amitriptyline อย่างไร",
+      "question": "ในการวิเคราะห์ยา Amitriptyline tablets ซึ่งเป็นสารกลุ่มเบส (pKa ≈ 9.7) ด้วยเทคนิค Reversed-Phase HPLC โดยใช้ Stationary phase เป็น C18 เพื่อป้องกันปัญหาการเกิดปฏิกิริยารองกับหมู่ Silanol อิสระที่ผิวซิลิกาซึ่งทำให้เกิดพีคหางยาว ควรปรับปรุงสภาพระบบอย่างไร",
       "questionImage": "",
       "choices": [
-        "Retention time ลดลง เนื่องจากสัดส่วน Organic phase เพิ่มขึ้น ทำให้ความแรงในการชะ (Elution strength) สูงขึ้น สารจึงถูกชะออกจากคอลัมน์เร็วขึ้น",
-        "Retention time เพิ่มขึ้น เนื่องจาก Organic phase เพิ่มขึ้น ทำให้สารเกิดอันตรกิริยากับ Stationary phase แน่นหนาขึ้น",
-        "Retention time ไม่เปลี่ยนแปลง เนื่องจากสัดส่วนของสารละลายบัฟเฟอร์ไม่มีผลต่อการชะของยาในระบบ Reversed-phase",
-        "Retention time เพิ่มขึ้น เนื่องจากยา Amitriptyline แตกตัวเป็นอิสระ (Unionized) มากขึ้น",
-        "ไม่สามารถทำนายผลได้ เนื่องจากขึ้นอยู่กับอัตราการไหล (Flow rate) เพียงอย่างเดียว"
+        "เติม Triethylamine (TEA) ลงใน Mobile phase เพื่อทำหน้าที่แข่งขันจับกับ Residual silanol groups",
+        "เพิ่มสัดส่วน Organic phase ใน Mobile phase เพื่อลด Retention time ของยา Amitriptyline",
+        "เพิ่มความยาวของคอลัมน์ C18 ให้มากขึ้นเพื่อเพิ่มค่า Theoretical plates",
+        "ลดอุณหภูมิของคอลัมน์โครมาโทกราฟีให้ต่ำลงเพื่อลดการแตกตัวของสาร",
+        "เปลี่ยนไปใช้คอลัมน์ชนิด C8 (Octylsilane) แทน C18 เพื่อลดการยึดเกาะ"
       ],
       "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. เติม Triethylamine (TEA) หรือใช้อัลคิลเอมีนความเข้มข้นต่ำใน Mobile phase เพื่อแข่งขันจับกับ Residual silanol groups<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Amitriptyline เป็นยาเบส (มีหมู่อะมิโนตติยภูมิ Tertiary amine, pKa ≈ 9.7) ในระบบ RP-HPLC หมู่อะมิโนจะเกิดประจุบวกและทำปฏิกิริยารอง (Secondary interaction) กับหมู่ Silanol อิสระ (Si-OH) ที่เป็นกรดบนผิวซิลิกา ทำให้เกิดการแลกเปลี่ยนไอออนและชะออกมาช้า เกิดพีคหางยาว (Peak tailing) การเติม Triethylamine (TEA) ซึ่งเป็นเบสขนาดเล็กจะเข้าไปจับและบล็อกหมู่ Silanol เหล่านี้ ทำให้ Amitriptyline ไม่เกิดปฏิกิริยารอง พีคจึงสมมาตรขึ้น<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: การเพิ่มสัดส่วน Acetonitrile ช่วยลด Retention time แต่ไม่ได้แก้ปัญหาปฏิกิริยารองกับ Residual silanols จึงไม่ช่วยลด Peak tailing โดยตรง<br>• ข้อ ค.: การเพิ่มความยาวคอลัมน์ช่วยเพิ่ม Theoretical plates แต่ทำให้พีคกว้างขึ้นและเกิด Tailing มากขึ้นหากยังมี Silanol interaction<br>• ข้อ ง.: การลดอุณหภูมิคอลัมน์จะลดอัตราการถ่ายโอนมวล (Mass transfer) ทำให้พีคป้านและขยายกว้างขึ้น<br>• ข้อ จ.: การเปลี่ยนเป็น C8 ยังคงมี Residual silanol groups เหมือนกับ C18 จึงไม่สามารถแก้ปัญหา Peak tailing ของสารเบสได้",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. เติม Triethylamine (TEA) ลงใน Mobile phase เพื่อทำหน้าที่แข่งขันจับกับ Residual silanol groups<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Amitriptyline เป็นยาเบส (มีหมู่อะมิโนตติยภูมิ, pKa ≈ 9.7) ในระบบ RP-HPLC หมู่อะมิโนจะเกิดประจุบวกและทำปฏิกิริยารองกับหมู่ Silanol อิสระบนผิวซิลิกา ทำให้เกิดการแลกเปลี่ยนไอออนและชะออกมาช้า เกิดพีคหางยาว การเติม Triethylamine (TEA) ซึ่งเป็นเบสขนาดเล็กจะเข้าไปบล็อกหมู่ Silanol เหล่านี้ ทำให้ Amitriptyline ไม่เกิดปฏิกิริยารอง พีคจึงสมมาตรขึ้น<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: การเพิ่มสัดส่วน Organic phase ช่วยลด Retention time แต่ไม่ได้แก้ปัญหาปฏิกิริยารองกับ Residual silanols จึงไม่ช่วยลด Peak tailing โดยตรง<br>• ข้อ 3.: การเพิ่มความยาวคอลัมน์ทำให้พีคกว้างขึ้นและเกิด Tailing มากขึ้นหากยังมี Silanol interaction<br>• ข้อ 4.: การลดอุณหภูมิคอลัมน์จะลดอัตราการถ่ายโอนมวล ทำให้พีคป้านและขยายกว้างขึ้น<br>• ข้อ 5.: การเปลี่ยนเป็น C8 ยังคงมี Residual silanol groups เหมือนกับ C18 จึงไม่สามารถแก้ปัญหา Peak tailing ของสารเบสได้",
       "answerImage": "Reversed-Phase HPLC",
       "note": "แบบฝึกหัด PLE-CC 1 ข้อ 117",
       "examType": "แบบฝึกหัด",
@@ -83390,11 +83476,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "itemNo": 48,
       "category": "2. Chromatography",
       "topic": "Product Group 2: Chromatography",
-      "subtopic": "2.2 HPLC (Liquid Chromatography)",
+      "subtopic": "2.1 Thin Layer Chromatography (TLC)",
       "track": "Product",
-      "caseContext": "",
-      "caseStem": "",
-      "question": "จากการนำตัวอย่างยาต้มสมุนไพรแผนโบราณที่สงสัยว่ามีการลักลอบผสมยาสเตียรอยด์สังเคราะห์ไปตรวจวิเคราะห์ด้วยเทคนิค TLC เทียบกับสารมาตรฐาน Dexamethasone และ Prednisolone ภายใต้แสง UV 366 nm ข้อใดต่อไปนี้กล่าวถูกต้องจากผลการทดสอบ",
+      "caseContext": "จากการนำตัวอย่างยาต้มสมุนไพรแผนโบราณที่สงสัยว่ามีการลักลอบผสมยาสเตียรอยด์สังเคราะห์ไปตรวจวิเคราะห์ด้วยเทคนิค Thin Layer Chromatography (TLC) เทียบกับสารมาตรฐาน Dexamethasone และ Prednisolone ในระบบตัวทำละลายที่เหมาะสม",
+      "caseStem": "จากการนำตัวอย่างยาต้มสมุนไพรแผนโบราณที่สงสัยว่ามีการลักลอบผสมยาสเตียรอยด์สังเคราะห์ไปตรวจวิเคราะห์ด้วยเทคนิค Thin Layer Chromatography (TLC) เทียบกับสารมาตรฐาน Dexamethasone และ Prednisolone ในระบบตัวทำละลายที่เหมาะสม",
+      "question": "จากผลการวิเคราะห์ด้วยเทคนิค TLC ข้อใดสรุปผลการตรวจวิเคราะห์ตัวอย่างยาต้มสมุนไพรดังกล่าวได้ถูกต้องที่สุด",
       "questionImage": "",
       "choices": [
         "ตรวจพบการปลอมปนของ Prednisolone ในยาต้ม",
@@ -83404,11 +83490,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "ตัวอย่างยาต้มมีค่า Rf ตรงกับสารกลุ่มอัลคาลอยด์"
       ],
       "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. ตรวจพบการปลอมปนของ Prednisolone ในยาต้ม<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>จุดของสารในตัวอย่างยาต้มมีค่า Rf ตรงกับ Prednisolone ในระบบตัวทำละลายทั้ง 2 ระบบ และให้สีเรืองแสงภายใต้แสง UV 366 nm เป็นสีเดียวกันอย่างสมบูรณ์ ส่วนจุดที่ตรงกับค่า Rf ของ Dexamethasone ให้สีเรืองแสงที่แตกต่างกัน (ซึ่งเป็นสีของคลอโรฟิลล์หรือสารธรรมชาติ) จึงสรุปได้ว่าพบ prednisolone<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: แม้จะมีจุดที่ค่า Rf ใกล้เคียงกับ dexamethasone แต่สีของสารเรืองแสงภายใต้ UV 366 nm แตกต่างกัน จึงไม่ใช่ dexamethasone<br>• ข้อ ค.: ผลการตรวจยืนยันพบเพียง Prednisolone ตัวเดียว ไม่พบ Dexamethasone<br>• ข้อ ง.: มีหลักฐานชัดเจนจากจุด TLC และการเรืองแสงว่าพบ prednisolone ปลอมปน<br>• ข้อ จ.: การทดสอบนี้เป็นการเปรียบเทียบกับสารมาตรฐานกลุ่มคอร์ติโคสเตียรอยด์ ไม่ใช่อัลคาลอยด์",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. ตรวจพบการปลอมปนของ Prednisolone ในยาต้ม<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>จุดของสารในตัวอย่างยาต้มมีค่า $R_f$ ตรงกับสารมาตรฐาน Prednisolone ในระบบตัวทำละลาย และให้สีเรืองแสงภายใต้แสง UV ที่ความยาวคลื่นเฉพาะเป็นสีเดียวกันอย่างสมบูรณ์ จึงยืนยันการปลอมปนได้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: แม้จะมีจุดที่ค่า $R_f$ ใกล้เคียง แต่คุณสมบัติการเรืองแสงภายใต้แสง UV แตกต่างจากสารมาตรฐาน Dexamethasone จึงไม่ใช่สารดังกล่าว<br>• ข้อ 3.: ผลการตรวจวิเคราะห์ยืนยันการพบสารปลอมปนเพียงชนิดเดียว คือ Prednisolone เท่านั้น<br>• ข้อ 4.: ผลการทดสอบแสดงจุดสารสำคัญที่มีค่า $R_f$ และการเรืองแสงตรงกับสารมาตรฐาน Prednisolone จึงถือว่าพบการปลอมปน<br>• ข้อ 5.: การทดสอบนี้เป็นการวิเคราะห์เปรียบเทียบกับสารมาตรฐานกลุ่มคอร์ติโคสเตียรอยด์ ไม่ใช่การทดสอบสารกลุ่มอัลคาลอยด์",
       "answerImage": "",
       "note": "[SOURCE: ข้อสอบจริง PLE CC1 (Product) ปี 2565 ข้อ 46]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2565",
+      "examYear": "2565.0",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -83924,9 +84010,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "topic": "Product Group 2: Chromatography",
       "subtopic": "2.4 System Suitability Testing",
       "track": "Product",
-      "caseContext": "ในการตรวจวิเคราะห์ยา Omeprazole และ Omeprazole Related Compound A ด้วยคอลัมน์ HPLC ได้ผลการทดสอบดังนี้:\n• Omeprazole: Retention time (tR1) = 8.5 นาที, ความกว้างฐานพีค (W1) = 0.8 นาที\n• Omeprazole Related Compound A: Retention time (tR2) = 10.5 นาที, ความกว้างฐานพีค (W2) = 1.2 นาที",
-      "caseStem": "ในการตรวจวิเคราะห์ยา Omeprazole และ Omeprazole Related Compound A ด้วยคอลัมน์ HPLC ได้ผลการทดสอบดังนี้:\n• Omeprazole: Retention time (tR1) = 8.5 นาที, ความกว้างฐานพีค (W1) = 0.8 นาที\n• Omeprazole Related Compound A: Retention time (tR2) = 10.5 นาที, ความกว้างฐานพีค (W2) = 1.2 นาที",
-      "question": "จงคำนวณหาค่า Resolution (Rs) ระหว่างพีคของสารทั้งสองชนิด และประเมินว่าระบบสามารถแยกสารทั้งสองออกจากกันได้อย่างสมบูรณ์ตามเกณฑ์มาตรฐานหรือไม่",
+      "caseContext": "ในการตรวจวิเคราะห์ยา Omeprazole และ Omeprazole Related Compound A ด้วยคอลัมน์ HPLC ได้ผลการทดสอบดังนี้:\n• Omeprazole: Retention time ($t_{R1}$) = 8.5 นาที, ความกว้างฐานพีค ($W_1$) = 0.8 นาที\n• Omeprazole Related Compound A: Retention time ($t_{R2}$) = 10.5 นาที, ความกว้างฐานพีค ($W_2$) = 1.2 นาที",
+      "caseStem": "ในการตรวจวิเคราะห์ยา Omeprazole และ Omeprazole Related Compound A ด้วยคอลัมน์ HPLC ได้ผลการทดสอบดังนี้:\n• Omeprazole: Retention time ($t_{R1}$) = 8.5 นาที, ความกว้างฐานพีค ($W_1$) = 0.8 นาที\n• Omeprazole Related Compound A: Retention time ($t_{R2}$) = 10.5 นาที, ความกว้างฐานพีค ($W_2$) = 1.2 นาที",
+      "question": "จงคำนวณหาค่า Resolution ($R_s$) ระหว่างพีคของสารทั้งสองชนิด",
       "questionImage": "images/cc1_product/image109.png",
       "choices": [
         "2.4",
@@ -122313,7 +122399,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "ผู้ป่วยชายไทยอายุ 60 ปี ป่วยด้วยโรค COPD มีประวัติสูบบุหรี่จัด และสนใจจะใช้แผ่นแปะผิวหนังนิโคติน (Nicotine transdermal patch) เพื่อช่วยในการเลิกบุหรี่",
       "caseStem": "ผู้ป่วยชายไทยอายุ 60 ปี ป่วยด้วยโรค COPD มีประวัติสูบบุหรี่จัด และสนใจจะใช้แผ่นแปะผิวหนังนิโคติน (Nicotine transdermal patch) เพื่อช่วยในการเลิกบุหรี่",
-      "question": "จากรูปโครงสร้างตัดขวางของแผ่นแปะผิวหนัง (Transdermal drug delivery system) รูปแบบใดจัดเป็นชนิด Drug-in-adhesive system",
+      "question": "ระบบแผ่นแปะผิวหนัง (Transdermal drug delivery system) ชนิดใดที่ประกอบด้วยชั้นแผ่นรองด้านหลัง และชั้นกาวที่ผสมตัวยาเข้าด้วยกัน ทำหน้าที่ทั้งยึดติดและปลดปล่อยตัวยาในชั้นเดียว",
       "questionImage": "images/2566/2566_Day2_Q4.png",
       "choices": [
         "รูปแบบ A (Single-layer Drug-in-adhesive)",
@@ -128952,6 +129038,90 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
+    },
+    {
+      "id": "13. Medicinal Chemistry::162",
+      "itemNo": 159,
+      "category": "13. Medicinal Chemistry",
+      "topic": "Product Group 13: Medicinal Chemistry",
+      "subtopic": "13.1 Physicochemical properties of drugs",
+      "track": "Product",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "จากโครงสร้างยา Itraconazole สารนี้มีคุณสมบัติทางเคมีกายภาพอย่างไร",
+      "questionImage": "",
+      "choices": [
+        "เป็นกรดอ่อน",
+        "เป็นเบสอ่อน",
+        "ละลายได้ดีในน้ำ",
+        "ทนทานต่อสภาวะกรดในกระเพาะอาหารได้ดี",
+        "แตกตัวได้ดีในช่วง pH สูงหรือสภาวะเบส"
+      ],
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. เป็นเบสอ่อน<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>เป็นเบสอ่อน: Itraconazole มีโครงสร้างที่มีไนโตรเจนอะตอมในวงแหวน triazole และ piperazine ซึ่งสามารถรับโปรตอนได้ (protonation) โดยมีค่า pKa ประมาณ 3.7 จัดเป็นสารที่มีสมบัติเป็นเบสอ่อน (weak base) และมีค่า lipophilicity สูง ทำให้ละลายน้ำได้น้อยมาก แต่ละลายได้ดีในสภาวะที่เป็นกรด<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (เป็นกรดอ่อน): Itraconazole ไม่มีหมู่ฟังก์ชันที่เป็นกรด แต่มีไนโตรเจนที่ทำหน้าที่รับโปรตอน จึงมีสมบัติเป็นเบสอ่อนไม่ใช่กรดอ่อน<br>• ข้อ ค. (ละลายได้ดีในน้ำ): Itraconazole เป็นยาที่มีความละลายน้ำต่ำมาก (practically insoluble in water) ต้องอาศัยกรดในกระเพาะอาหารในการช่วยแตกตัวและละลาย หรือพัฒนาเป็นรูปตำรับยาน้ำเชื่อมที่ใช้ cyclodextrin ช่วยเพิ่มการละลาย<br>• ข้อ ง. (ทนทานต่อสภาวะกรดในกระเพาะอาหารได้ดี): Itraconazole จำเป็นต้องอาศัยสภาวะกรดในกระเพาะอาหารเพื่อช่วยในการละลายยา หากผู้ป่วยใช้ยาลดกรดจะทำให้การดูดซึมลดลง<br>• ข้อ จ. (แตกตัวได้ดีในช่วง pH สูงหรือสภาวะเบส): เนื่องจากเป็นเบสอ่อน Itraconazole จะอยู่ในรูปไม่แตกตัว (non-ionized form) ในสภาวะ pH สูงหรือเบส ซึ่งทำให้ความสามารถในการละลายน้ำลดลงไปอีก",
+      "answerImage": "",
+      "note": "ข้อ 17 Pharma Plus เล่มม่วง (เฉลยข้อ ค) [ย้ายจาก 8. Infectious diseases::127]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "13. Medicinal Chemistry::163",
+      "itemNo": 160,
+      "category": "13. Medicinal Chemistry",
+      "topic": "Product Group 6: Solid Dosage Forms",
+      "subtopic": "6.1 Tablet Manufacturing",
+      "track": "Product",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "Itraconazole เป็นยาที่มีค่า Log P เท่ากับ 5.96 และ pKa เท่ากับ 3.7 ข้อใดเป็นวิธีหรือปัจจัยที่ส่งผลให้อัตราการละลาย (dissolution rate) ของยาผิดพลาดหรือไม่ช่วยเพิ่มการละลาย",
+      "questionImage": "",
+      "choices": [
+        "ใช้ crystalline Itraconazole",
+        "ใช้ micronized Itraconazole",
+        "เติม SLS ในตำรับ",
+        "เตรียมในรูป Solid dispersion",
+        "เพิ่มพื้นที่ผิวสัมผัสของอนุภาคยา"
+      ],
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. ใช้ crystalline Itraconazole<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Crystalline itraconazole มีพลังงานผลึก (crystal lattice energy) สูง ทำให้โมเลกุลยึดเหนี่ยวกันแน่น ส่งผลให้อัตราการละลาย (dissolution rate) ต่ำ การใช้รูปผลึกจึงไม่ได้ช่วยเพิ่มการละลาย แต่ในทางกลับกันจะต้องเปลี่ยนเป็นรูป amorphous หรือใช้เทคนิคอื่นเพื่อเพิ่มการละลาย<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (ใช้ micronized Itraconazole): การลดขนาดอนุภาคเป็น micronized ช่วยเพิ่มพื้นที่ผิวสัมผัสกับตัวกลาง ทำให้ dissolution rate เพิ่มขึ้น<br>• ข้อ ค. (เติม SLS ในตำรับ): Sodium lauryl sulfate เป็น surfactant ช่วยลดมุมสัมผัส เพิ่มความสามารถในการเปียกน้ำ (wettability) และเพิ่มการละลาย<br>• ข้อ ง. (เตรียมในรูป Solid dispersion): การทำ solid dispersion ช่วยเปลี่ยนยาให้อยู่ในรูปอสัณฐาน (amorphous) ซึ่งละลายได้ดีกว่ารูปผลึกมาก<br>• ข้อ จ. (เพิ่มพื้นที่ผิวสัมผัสของอนุภาคยา): การเพิ่มพื้นที่ผิวตามหลักของ Noyes-Whitney equation จะช่วยเพิ่มอัตราการละลายของยา",
+      "answerImage": "",
+      "note": "ข้อ 18 Pharma Plus เล่มม่วง (เฉลยข้อ จ) [ย้ายจาก 8. Infectious diseases::130]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "13. Medicinal Chemistry::164",
+      "itemNo": 161,
+      "category": "13. Medicinal Chemistry",
+      "topic": "Product Group 1: Medicinal Chemistry & Pharmacology",
+      "subtopic": "13.1 Physicochemical Properties of Drugs",
+      "track": "Product",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "พิจารณาโครงสร้างและคุณสมบัติทางเคมีกายภาพของ Ritonavir ข้อใดกล่าวไม่ถูกต้อง",
+      "questionImage": "",
+      "choices": [
+        "เมื่อให้ยาร่วมกับอาหาร (โดยเฉพาะอาหารที่มีไขมันสูง) จะช่วยเพิ่มการดูดซึมและความสามารถในการละลายของยา",
+        "ยามีการละลายน้ำต่ำและมีค่า lipophilicity สูง ทำให้การดูดซึมในทางเดินอาหารมีข้อจำกัด",
+        "โครงสร้างมีลักษณะคล้ายเปปไทด์ (peptidomimetic) ทำให้มีความไวต่อการสลายตัวในสภาวะกรด",
+        "โครงสร้างไม่มีหมู่ฟังก์ชันที่มีความเป็นด่างแก่ (basic functionality) จึงไม่เกิดการแตกตัวเป็นไอออนได้ง่ายในทางเดินอาหาร",
+        "ยามี polar functionality มาก จึงทำให้ละลายน้ำได้ดีเยี่ยมในสภาวะปกติ"
+      ],
+      "answer": 5,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. ยามี polar functionality มาก จึงทำให้ละลายน้ำได้ดีเยี่ยมในสภาวะปกติ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อความนี้ไม่ถูกต้อง เพราะ Ritonavir มีค่า log P สูงและละลายน้ำได้ต่ำมาก (Poor aqueous solubility) จัดอยู่ใน BCS Class II หรือ IV การละลายน้ำจึงทำได้ไม่ดี ไม่ใช่ละลายได้ดีเยี่ยมดังที่กล่าวในตัวเลือกนี้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ข้อความนี้ถูกต้อง เนื่องจาก Ritonavir สูตรตำรับเดิมต้องรับประทานพร้อมอาหารเพื่อช่วยเพิ่มการดูดซึม (food effect)<br>• ข้อ ข.: ข้อความนี้ถูกต้อง เพราะยามี lipophilicity สูง ละลายน้ำได้ต่ำมาก ส่งผลให้การดูดซึมมีข้อจำกัด<br>• ข้อ ค.: ข้อความนี้ถูกต้อง เนื่องจากโครงสร้างมี peptidomimetic backbone ซึ่งสลายตัวได้ง่ายในกรด<br>• ข้อ ง.: ข้อความนี้ถูกต้อง เนื่องจากโมเลกุลขาด aliphatic amine ที่มีความเป็นด่างสูง จึงไม่มีประจุบวกเด่นชัดในทางเดินอาหาร",
+      "answerImage": "",
+      "note": "ข้อ 43 Pharma Plus เล่มม่วง (เฉลยข้อ ก ง จ) [ย้ายจาก 8. Infectious diseases::158]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
     }
   ],
   "1. Pharmacy Laws & Ethics": [
@@ -132516,7 +132686,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2560_PHARM_PRACTICE_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 3
     },
     {
       "id": "1. Pharmacy Laws & Ethics::130",
@@ -132545,36 +132715,36 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2560_PHARM_PRACTICE_01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 3
     },
     {
       "id": "1. Pharmacy Laws & Ethics::131",
       "itemNo": 129,
       "category": "1. Pharmacy Laws & Ethics",
-      "topic": "3. Health Systems & Policy",
-      "subtopic": "3.2 นโยบายการใช้ยาอย่างสมเหตุผล (RDU & ASU)",
+      "topic": "1. Law & Regulations",
+      "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510 และที่แก้ไขเพิ่มเติม",
       "track": "SAP",
       "caseContext": "นายชิดชัย อายุ 40 ปี โรคประจำตัวไขมันในเลือดสูง มาขอซื้อยาที่ร้านยา ได้แก่ Aspirin 300 mg #30, Amlodipine 10 mg #30, Gemfibrozil 300 mg #30 และ Tramadol 50 mg #30 ขณะนั้นเป็นเวลาปฏิบัติการของ ภญ.กานดา แต่เภสัชกรไม่อยู่ประจำร้านโดยไม่ได้ปิดบังตู้ยาอันตราย นางขนิษฐา (ผู้รับอนุญาต) จึงเป็นผู้จ่ายยาให้ทั้งหมด 1 สัปดาห์ต่อมา นายชิดชัยเข้าโรงพยาบาลเนื่องจากได้รับพิษของยา Norsil ซึ่งนางขนิษฐาอ่านชื่อผิดและจ่ายแทนยา Norvasc",
       "caseStem": "นายชิดชัย อายุ 40 ปี โรคประจำตัวไขมันในเลือดสูง มาขอซื้อยาที่ร้านยา ได้แก่ Aspirin 300 mg #30, Amlodipine 10 mg #30, Gemfibrozil 300 mg #30 และ Tramadol 50 mg #30 ขณะนั้นเป็นเวลาปฏิบัติการของ ภญ.กานดา แต่เภสัชกรไม่อยู่ประจำร้านโดยไม่ได้ปิดบังตู้ยาอันตราย นางขนิษฐา (ผู้รับอนุญาต) จึงเป็นผู้จ่ายยาให้ทั้งหมด 1 สัปดาห์ต่อมา นายชิดชัยเข้าโรงพยาบาลเนื่องจากได้รับพิษของยา Norsil ซึ่งนางขนิษฐาอ่านชื่อผิดและจ่ายแทนยา Norvasc",
       "question": "ภญ.กานดา มีความผิดตามพระราชบัญญัติยา พ.ศ. 2510 ชัดเจนที่สุดในข้อใด",
       "questionImage": "",
       "choices": [
-        "ผิด เพราะไม่อยู่ปฏิบัติงานในเวลาปฏิบัติการ รวมโดย Phongsathorn Phlaisaithong Rx 9 UP 25 | P a g e",
-        "บัญชียาหลักแห่งชาติ (National List of Essential Medicines: NLEM)",
-        "เกณฑ์จริยธรรมว่าด้วยการส่งเสริมการขายยาของกระทรวงสาธารณสุข",
-        "พ.ร.บ. ยา พ.ศ. 2510 (การจำหน่ายยาอันตรายและยาควบคุมพิเศษ)",
-        "พ.ร.บ. ยาเสพติดให้โทษ พ.ศ. 2522 (ยาเสพติดให้โทษประเภท 2 และ 3)"
+        "ไม่จัดให้มีป้ายชื่อและประเภทของเภสัชกรผู้มีหน้าที่ปฏิบัติการไว้ให้เปิดเผยเห็นได้ง่าย ณ สถานที่ขายยา",
+        "ไม่อยู่ปฏิบัติหน้าที่ ณ สถานที่ขายยาตลอดเวลาที่เปิดทำการ",
+        "ยอมให้บุคคลอื่นซึ่งมิใช่ผู้ประกอบวิชาชีพเภสัชกรรมทำการประกอบวิชาชีพในร้านยา",
+        "จำหน่ายยาอันตรายในระหว่างเวลาที่ผู้มีหน้าที่ปฏิบัติการไม่อยู่โดยไม่มีการปิดตู้ยา",
+        "ไม่จัดทำบัญชีซื้อและขายยาตามที่กฎหมายกำหนด"
       ],
       "answer": 2,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ผิด เพราะไม่อยู่ประจำตลอดเวลาทำการ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตาม พ.ร.บ. ยา พ.ศ. 2510 มาตรา 39 และมาตรา 70 บัญญัติให้ผู้มีหน้าที่ปฏิบัติการต้องอยู่ประจำ ณ สถานที่ขายยาตลอดเวลาที่กำหนดไว้ในใบอนุญาต การที่ ภญ.กานดา ออกไปธุระส่วนตัวในระหว่างเวลาปฏิบัติการ จึงมีความผิดตามกฎหมายยาฐานไม่อยู่ปฏิบัติหน้าที่ในเวลาปฏิบัติการ<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เรื่องเศรษฐานะเป็นหลักจริยธรรม มิใช่ฐานความผิดทางอาญาตาม พ.ร.บ. ยา มาตรา 39<br>• ข้อ ค.: การรักษามาตรฐานเป็นเกณฑ์กว้าง แต่ฐานความผิดที่มีบทลงโทษชัดเจนคือการไม่อยู่ปฏิบัติการตามเวลา<br>• ข้อ ง.: กฎหมายไม่อนุญาตให้จัดตัวแทนบุคคลอื่นที่มิใช่เภสัชกรมาอยู่ประจำร้านยาแทนตนได้<br>• ข้อ จ.: การควบคุมการแยกยาเป็นหน้าที่ของผู้รับอนุญาตและเภสัชกร แต่ข้อนี้ถามความผิดของเภสัชกรที่เด่นชัดที่สุดในเหตุการณ์",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 2. ไม่อยู่ปฏิบัติหน้าที่ ณ สถานที่ขายยาตลอดเวลาที่เปิดทำการ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตาม พ.ร.บ. ยา พ.ศ. 2510 มาตรา 39 และมาตรา 70 บัญญัติให้ผู้มีหน้าที่ปฏิบัติการต้องอยู่ประจำ ณ สถานที่ขายยาตลอดเวลาที่กำหนดไว้ในใบอนุญาต การที่ ภญ.กานดา ไม่อยู่ประจำร้านในเวลาปฏิบัติการและปล่อยให้ผู้มิใช่เภสัชกรดำเนินกิจการแทน ถือเป็นความผิดฐานไม่อยู่ปฏิบัติหน้าที่ที่ชัดเจนที่สุด<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 1.: แม้จะมีประเด็นเรื่องป้าย แต่ไม่ใช่ประเด็นหลักและไม่ปรากฏข้อมูลชัดเจนในโจทย์เท่ากับการไม่อยู่ปฏิบัติการ<br>• ข้อ 3.: ผู้รับอนุญาต (นางขนิษฐา) เป็นผู้จ่ายยา แต่มูลเหตุความผิดของเภสัชกรโดยตรงคือการไม่อยู่ปฏิบัติหน้าที่ตามเวลาที่กำหนด<br>• ข้อ 4.: การปิดตู้ยาอันตรายเป็นมาตรการเสริมเมื่อจำเป็นต้องปิดร้าน แต่ความผิดฐานหลักของเภสัชกรคือการไม่อยู่ปฏิบัติการ<br>• ข้อ 5.: โจทย์ไม่ได้กล่าวถึงเรื่องการจัดทำบัญชีซื้อขายยา",
       "answerImage": "",
       "note": "ข้อ 3 (PLE_CC1_2560 22 April Set 1.md)",
       "examType": "ข้อสอบจริง",
-      "examYear": "2560",
+      "examYear": "2560.0",
       "caseGroupId": "CASE_2560_PHARM_PRACTICE_01",
-      "caseOrder": 3,
+      "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 1
     },
     {
       "id": "1. Pharmacy Laws & Ethics::132",
@@ -132601,9 +132771,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจริง",
       "examYear": "2560",
       "caseGroupId": "CASE_2560_PHARM_PRACTICE_01",
-      "caseOrder": 4,
+      "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 3
     },
     {
       "id": "1. Pharmacy Laws & Ethics::133",
@@ -133058,11 +133228,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "itemNo": 147,
       "category": "1. Pharmacy Laws & Ethics",
       "topic": "1. Law & Regulations",
-      "subtopic": "1.2 พ.ร.บ. ยาเสพติดให้โทษ & วัตถุออกฤทธิ์",
+      "subtopic": "1.1 พ.ร.บ. ยา",
       "track": "SAP",
       "caseContext": "",
       "caseStem": "",
-      "question": "ยาเม็ด prednisolone 5 mg จัดเป็นยาประเภทใดตามกฎหมาย",
+      "question": "ยาเม็ด prednisolone 5 mg จัดเป็นยาประเภทใดตามพระราชบัญญัติยา",
       "questionImage": "",
       "choices": [
         "ยาสามัญประจำบ้าน",
@@ -133072,7 +133242,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "ยาเสพติดให้โทษ"
       ],
       "answer": 3,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. ยาอันตราย<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Prednisolone เป็นยาในกลุ่ม corticosteroids ซึ่งจัดเป็นยาอันตรายตามประกาศกระทรวงสาธารณสุข เนื่องจากมีผลข้างเคียงสูงและต้องใช้ภายใต้คำแนะนำของแพทย์หรือเภสัชกร<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ยาสามัญประจำบ้านคือยาที่ใช้รักษาอาการเจ็บป่วยเล็กน้อยและมีความปลอดภัยสูง ซึ่ง Prednisolone ไม่จัดอยู่ในกลุ่มนี้<br>• ข้อ ข.: ยาแผนปัจจุบันบรรจุเสร็จที่ไม่ใช่ยาอันตรายและยาควบคุมพิเศษ (ยาทั่วไป) ไม่รวมถึงยากลุ่มสเตียรอยด์<br>• ข้อ ง.: ยาควบคุมพิเศษเป็นยาที่มีอันตรายมากและต้องมีใบสั่งแพทย์เท่านั้น เช่น ยาจิตเวชบางชนิด แต่ Prednisolone จัดเป็นยาอันตราย<br>• ข้อ จ.: Prednisolone ไม่ใช่ยาเสพติดให้โทษตามกฎหมาย",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. ยาอันตราย<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Prednisolone เป็นยาในกลุ่มคอร์ติโคสเตียรอยด์ ซึ่งตามพระราชบัญญัติยา พ.ศ. 2513 กำหนดให้จัดเป็นยาอันตราย เนื่องจากมีผลข้างเคียงสูงและต้องจ่ายโดยเภสัชกรหรือมีใบสั่งแพทย์<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ยาสามัญประจำบ้านคือยาที่ใช้รักษาอาการเจ็บป่วยเล็กน้อยและมีความปลอดภัยสูง ซึ่ง prednisolone ไม่จัดอยู่ในกลุ่มนี้<br>• ข้อ ข.: ยาแผนปัจจุบันบรรจุเสร็จที่ไม่ใช่ยาอันตรายและยาควบคุมพิเศษ (ยาทั่วไป) ไม่รวมถึงยากลุ่มสเตียรอยด์<br>• ข้อ ง.: ยาควบคุมพิเศษเป็นยาที่มีอันตรายมากและต้องมีใบสั่งแพทย์เท่านั้น เช่น ยาในกลุ่มยาควบคุมพิเศษตามประกาศกระทรวงสาธารณสุข แต่ prednisolone จัดเป็นยาอันตราย<br>• ข้อ จ.: Prednisolone ไม่ใช่ยาเสพติดให้โทษตามกฎหมาย",
       "answerImage": "",
       "note": "ข้อ 40 (PLE_CC1_2555 Day 1.md)",
       "examType": "ข้อสอบจริง",
@@ -133170,25 +133340,25 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "itemNo": 151,
       "category": "1. Pharmacy Laws & Ethics",
       "topic": "1. Law & Regulations",
-      "subtopic": "1.2 พ.ร.บ. ยาเสพติดให้โทษ & วัตถุออกฤทธิ์",
+      "subtopic": "1.1 พ.ร.บ. ยา",
       "track": "SAP",
       "caseContext": "",
       "caseStem": "",
-      "question": "metrothexate จัดเป็นยาประเภทใดตามกฎหมาย",
+      "question": "Methotrexate จัดเป็นยาประเภทใดตามกฎหมายยา",
       "questionImage": "",
       "choices": [
         "ยาอันตราย",
         "ยาควบคุมพิเศษ",
         "ยาสามัญประจำบ้าน",
-        "ยาเสพติดให้โทษ ประเภทที่ 3",
-        "วัตถุออกฤทธิ์ต่อจิตและประสาท ประเภท 4 ÕáK034 MU Rx’38 (เรียบเรียงและจัดพิมพ์) >> Special Thanks for my group friends : Ty019 , Win022 , Pice056 , Nuy063 , Big072 , Tong083 , New106 , Kim109 … Rx’38 ... MU สถานการณ์ที่ 12 : เด็กชาย 2 ปี มาร้..."
+        "ยาเสพติดให้โทษ ประเภทที่ 2",
+        "วัตถุออกฤทธิ์ต่อจิตและประสาท ประเภท 4"
       ],
-      "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. ยาอันตราย<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก ยาอันตราย เป็นคำตอบที่ถูกต้องตามแนวทางการรักษามาตรฐาน เนื่องจาก ต้องส่งมอบโดยเภสัชกรชั้นหนึ่ง และต้องมีข้อความ \"ยาอันตราย\" ในกรอบสีแดงบนฉลาก ไม่จำเป็นต้องมีใบสั่งแพทย์์ แต่ห้ามวางในจุดที่ผู้บริโภคหยิบเองได้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: ยาที่ต้องจำหน่ายตามใบสั่งยาของแพทย์์เท่านั้น ต้องมีข้อความ \"ยาควบคุมพิเศษ\" ในกรอบสีแดง และเภสัชกรต้องจัดทำบัญชีการรับ-จ่ายยา<br>• ข้อ ค.: ยาสามัญประจำบ้าน ไม่สอดคล้องกับระเบียบข้อบังคับและมาตรฐานทางวิชาชีพ<br>• ข้อ ง.: ยาเสพติดให้โทษ ประเภทที่ 3 ไม่สอดคล้องกับระเบียบข้อบังคับและมาตรฐานทางวิชาชีพ<br>• ข้อ จ.: Ty019 , Win022 , Pice056 , Nuy063 , Big072 , Tong083 , New106 , Kim109 … Rx’38 ... MU สถานการณ์ที่ 12 : เด็กชาย 2 ปี มาร้านยาด้วยอาการถ่ายเหลวเป็นน้ำ 2 ครั้ง/วัน มีฟองเล็กน้อย มี อาการคลื่นไส้อาเจียนมาก ก่อนหน้านี้เป็นหวัดมาก่อน 111.เด็กชายรายนี้ น่าจะติดเชื้อใดในระบบทางเดินอาหารมากที่สุด): วัตถุออกฤทธิ์ต่อจิตและประสาท ประเภท 4 ÕáK034 MU Rx’38 (เรียบเรียงและจัดพิมพ์) >> Special Thanks for my group friends : Ty019 , Win022 , Pice056 , Nuy063 , Big072 , Tong083 , New106 , Kim109 … Rx’38 ... MU สถานการณ์ที่ 12 : เด็กชาย 2 ปี มาร้านยาด้วยอาการถ่ายเหลวเป็นน้ำ 2 ครั้ง/วัน มีฟองเล็กน้อย มี อาการคลื่นไส้อาเจียนมาก ก่อนหน้านี้เป็นหวัดมาก่อน 111.เด็กชายรายนี้ น่าจะติดเชื้อใดในระบบทางเดินอาหารมากที่สุด ไม่สอดคล้องกับระเบียบข้อบังคับและมาตรฐานทางวิชาชีพ",
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ยาควบคุมพิเศษ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Methotrexate เป็นยาเคมีบำบัดและยากดภูมิคุ้มกันที่มีความเป็นพิษสูง มีดัชนีการรักษาแคบ (narrow therapeutic index) ตามประกาศกระทรวงสาธารณสุข จึงจัดเป็นยาควบคุมพิเศษ ซึ่งต้องจำหน่ายตามใบสั่งยาของแพทย์และต้องจัดทำบัญชีการรับจ่ายยาในร้านยา<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ยาอันตราย ไม่ครอบคลุมถึงยาทีมีพิษสูงมากและต้องควบคุมการใช้อย่างเคร่งครัดเท่ากับยาควบคุมพิเศษตามกฎหมายยา<br>• ข้อ ค.: ยาสามัญประจำบ้าน เป็นยาที่ใช้รักษาอาการเจ็บป่วยเล็กน้อย ประชาชนสามารถซื้อได้เองโดยไม่ต้องมีใบสั่งแพทย์หรือคำแนะนำจากเภสัชกรเป็นพิเศษ<br>• ข้อ ง.: ยาเสพติดให้โทษ ประเภทที่ 2 ไม่ใช่กลุ่มยาเสพติด เช่น มอร์ฟีน หรือเฟนทานิล<br>• ข้อ จ.: วัตถุออกฤทธิ์ต่อจิตและประสาท ประเภท 4 ไม่ใช่กลุ่มวัตถุออกฤทธิ์ เช่น ไดอาซีแพม",
       "answerImage": "",
       "note": "ข้อ 110 (PLE_CC1_2554 SET1.md)",
       "examType": "ข้อสอบจริง",
-      "examYear": "2554",
+      "examYear": "2554.0",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -133461,14 +133631,14 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "บัญชี ข",
         "บัญชี ค",
         "บัญชี ง",
-        "บัญชี จ (2) 23"
+        "บัญชี จ"
       ],
-      "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. บัญชี ก<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก บัญชี ก เป็นคำตอบที่ถูกต้องและสอดคล้องกับหลักเกณฑ์และข้อกำหนดตามกฎหมายวิชาชีพเภสัชกรรม เพื่อความปลอดภัยสูงสุดของผู้บริโภคและถูกต้องตามหลักนิติธรรม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: บัญชี ข. เป็นยาที่ต้องใช้ความเชี่ยวชาญเฉพาะทาง<br>• ข้อ ค.: บัญชี ค. เป็นยาราคาแพงที่ต้องมีข้อบ่งชี้เฉพาะตามเงื่อนไข<br>• ข้อ ง.: บัญชี ง. เป็นยาที่มีหลายข้อบ่งชี้หรือมีผลข้างเคียงสูงมาก ต้องมีการทำ DUE อย่างเคร่งครัด<br>• ข้อ จ.: บัญชี จ. (จ1 หรือ จ2) เป็นยาโครงการพิเศษหรือยาที่ต้องมีการเข้าถึงอย่างจำกัด",
+      "answer": 4,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. บัญชี ง<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Simvastatin และยาลดไขมันในเลือดกลุ่ม statin บางรายการถูกจัดอยู่ในบัญชียาหลักแห่งชาติ 'บัญชี ง' ซึ่งเป็นกลุ่มยาที่มีเงื่อนไขพิเศษในการสั่งใช้ มีราคาแพง หรือต้องควบคุมการใช้อย่างสมเหตุสมผลตามเกณฑ์ของกระทรวงสาธารณสุข<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: บัญชี ก เป็นยาพื้นฐานที่ใช้รักษาโรคทั่วไปที่มีความปลอดภัยสูงและราคาถูก<br>• ข้อ ข.: บัญชี ข เป็นยาที่ต้องใช้โดยแพทย์ผู้เชี่ยวชาญหรือมีเงื่อนไขการใช้มากกว่าบัญชี ก<br>• ข้อ ค.: บัญชี ค ไม่ใช่การแบ่งประเภทในบัญชียาหลักแห่งชาติหลักของประเทศไทย<br>• ข้อ จ.: บัญชี จ เป็นกลุ่มยาสำหรับโรคเฉพาะทางที่มีราคาแพงมากและต้องมีระบบควบคุมการเข้าถึงพิเศษ เช่น ยาเคอร์มาทอลหรือยาต้านมะเร็งบางชนิด",
       "answerImage": "",
       "note": "ข้อ 8 (PLE_CC1_2560 22 April Set 2.md)",
       "examType": "ข้อสอบจริง",
-      "examYear": "2560",
+      "examYear": "2560.0",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -135747,6 +135917,34 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "note": "ข้อ 109 (PLE_CC1_2561_Key.md) [ย้ายจาก 7. Liquid & Semisolids::32]",
       "examType": "ข้อสอบจริง",
       "examYear": "2561.0",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "1. Pharmacy Laws & Ethics::245",
+      "itemNo": 243,
+      "category": "1. Pharmacy Laws & Ethics",
+      "topic": "1. Law & Regulations",
+      "subtopic": "1.5 Medication Safety and Error Management",
+      "track": "SAP",
+      "caseContext": "แพทย์สั่งใช้ยา phenobarbital ให้กับผู้ป่วย แต่ผู้ป่วยได้รับยา phenytoin เกิดอาการไม่พึงประสงค์เกี่ยวกับยาจนต้องเข้ารับการรักษาที่โรงพยาบาลเป็นระยะเวลา 10 วัน แต่หลังการรักษาผู้ป่วยก็หายเป็นปกติ",
+      "caseStem": "แพทย์สั่งใช้ยา phenobarbital ให้กับผู้ป่วย แต่ผู้ป่วยได้รับยา phenytoin เกิดอาการไม่พึงประสงค์เกี่ยวกับยาจนต้องเข้ารับการรักษาที่โรงพยาบาลเป็นระยะเวลา 10 วัน แต่หลังการรักษาผู้ป่วยก็หายเป็นปกติ",
+      "question": "ความคลาดเคลื่อนทางยาที่เกิดขึ้นนี้ ตาม NCC MERP จัดอยู่ในระดับใด",
+      "questionImage": "",
+      "choices": [
+        "Category C",
+        "Category D",
+        "Category E",
+        "Category G",
+        "Category I"
+      ],
+      "answer": 3,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Category E<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามเกณฑ์การจำแนกความคลาดเคลื่อนทางยาของ NCC MERP ระดับ E หมายถึง ความคลาดเคลื่อนที่ส่งผลให้ผู้ป่วยต้องได้รับการรักษาหรือเข้ารับการรักษาในโรงพยาบาล (Intervention required to sustain life and initial or prolonged hospitalization) ซึ่งในเคสนี้ผู้ป่วยต้องเข้ารับการรักษาที่โรงพยาบาลเป็นเวลา 10 วัน<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. Category C เป็นความคลาดเคลื่อนที่เกิดขึ้นแต่ยาไปไม่ถึงตัวผู้ป่วย หรือไปถึงแต่ไม่ได้ ใช้งาน<br>• ข้อ ข. Category D เป็นความคลาดเคลื่อนที่ไปถึงตัวผู้ป่วยแล้ว แต่ไม่จำเป็นต้องได้รับการรักษาหรือเข้าโรงพยาบาล<br>• ข้อ ง. Category G เป็นความคลาดเคลื่อนที่ส่งผลให้ผู้ป่วยได้รับอันตรายถาวรหรือพิการ<br>• ข้อ จ. Category I เป็นความคลาดเคลื่อนที่ส่งผลให้ผู้ป่วยเสียชีวิต",
+      "answerImage": "",
+      "note": "ข้อ 29 (PLE_CC1_2559.md) [ย้ายจาก 9. Neurologic::79]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2559.0",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -153566,6 +153764,34 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "2. Cardiovascular::207",
+    "itemNo": 205,
+    "category": "2. Cardiovascular",
+    "topic": "2. Cardiovascular",
+    "subtopic": "2.9 Other cardiovascular conditions",
+    "track": "Clinic",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "การใช้ยา propranolol ในการป้องกันไมเกรน ควรระวังเป็นพิเศษในผู้ป่วยโรคใด",
+    "questionImage": "",
+    "choices": [
+      "เบาหวาน",
+      "หืด",
+      "ซึมเศร้า",
+      "กรดไหลย้อน",
+      "ไตเรื้อรัง"
+    ],
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. หืด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Propranolol เป็น non-selective beta-blocker ที่บล็อกทั้ง beta-1 และ beta-2 receptors ทำให้เกิดการหดตัวของกล้ามเนื้อเรียบที่หลอดลม จึงเป็นข้อห้ามใช้เด็ดขาด (absolute contraindication) ในผู้ป่วยโรคหืด (Asthma)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (เบาหวาน): Propranolol อาจบดบังอาการเตือนของภาวะน้ำตาลในเลือดต่ำ (hypoglycemia) เช่น ใจสั่น เหงื่อออก แต่ไม่ใช่ข้อห้ามใช้เด็ดขาดเท่ากับโรคหืด<br>• ข้อ ค. (ซึมเศร้า): Propranolol สามารถผ่านเข้าสมองได้และอาจกระตุ้นให้มีอาการซึมเศร้าได้ แต่น้อยกว่าข้อหืดในแง่ของภาวะวิกฤตทางระบบทางเดินหายใจ<br>• ข้อ ง. (กรดไหลย้อน): Beta-blockers ไม่มีผลโดยตรงที่ทำให้โรคกรดไหลย้อน (GERD) แย่ลงอย่างมีนัยสำคัญทางคลินิก<br>• ข้อ จ. (ไตเรื้อรัง): Propranolol ถูกกำจัดผ่านตับเป็นหลัก (hepatic metabolism) จึงไม่จำเป็นต้องระวังเป็นพิเศษในผู้ป่วยโรคไตเรื้อรัง",
+    "answerImage": "",
+    "note": "แบบฝึกหัด PLE-CC 1 ข้อ 111 [ย้ายจาก 4. Endocrine::83]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "3. Dermatologic::3",
     "itemNo": 1,
     "category": "3. Dermatologic",
@@ -158855,17 +159081,17 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "ผู้ป่วยชายไทยอายุ 65 ปี น้ำหนัก 90 kg ส่วนสูง 165 cm (BMI 33.0 kg/m²) สงสัยว่าเป็นโรคเบาหวาน โดยมีอาการอ่อนเพลีย กระหายน้ำบ่อย ปัสสาวะตอนกลางคืน 3-4 ครั้ง หิวบ่อย กินจุ แต่น้ำหนักไม่เพิ่ม\nประวัติครอบครัว (FH): มารดาเป็นโรคเบาหวาน ความดันโลหิตสูง และเสียชีวิตจากโรคหลอดเลือดหัวใจขาดเลือด\nประวัติส่วนตัว (SH): รับราชการ สูบบุหรี่วันละ 20 มวน ดื่มไวน์ 1-2 แก้วต่อเดือน ออกกำลังกาย 1-2 ครั้งต่อเดือน",
     "caseStem": "ผู้ป่วยชายไทยอายุ 65 ปี น้ำหนัก 90 kg ส่วนสูง 165 cm (BMI 33.0 kg/m²) สงสัยว่าเป็นโรคเบาหวาน โดยมีอาการอ่อนเพลีย กระหายน้ำบ่อย ปัสสาวะตอนกลางคืน 3-4 ครั้ง หิวบ่อย กินจุ แต่น้ำหนักไม่เพิ่ม\nประวัติครอบครัว (FH): มารดาเป็นโรคเบาหวาน ความดันโลหิตสูง และเสียชีวิตจากโรคหลอดเลือดหัวใจขาดเลือด\nประวัติส่วนตัว (SH): รับราชการ สูบบุหรี่วันละ 20 มวน ดื่มไวน์ 1-2 แก้วต่อเดือน ออกกำลังกาย 1-2 ครั้งต่อเดือน",
-    "question": "จากข้อมูลประวัติของผู้ป่วย ข้อใดไม่ใช่ปัจจัยเสี่ยงสำคัญต่อการเกิดโรคความดันโลหิตสูง?",
+    "question": "จากข้อมูลประวัติของผู้ป่วย ข้อใดไม่ใช่ปัจจัยเสี่ยงสำคัญต่อการเกิดโรคเรื้อรัง (เบาหวานและความดันโลหิตสูง) ที่ระบุในประวัติของผู้ป่วยรายนี้?",
     "questionImage": "",
     "choices": [
-      "พ่อ แม่มีประวัติเป็นโรคเบาหวานและความดันโลหิตสูง",
-      "แม่เสียชีวิตด้วยโรคหัวใจและหลอดเลือด",
-      "มีประวัติชอบสูบบุหรี่",
-      "ออกกำลังกาย 1-2 ครั้งต่อเดือน",
-      "ชอบรับประทานอาหารเค็ม"
+      "อายุมากกว่า 45 ปี",
+      "ภาวะน้ำหนักเกินหรือโรคอ้วน (BMI 33.0 kg/m²)",
+      "การดื่มเครื่องดื่มแอลกอฮอล์ในปริมาณมากเป็นประจำ",
+      "ประวัติครอบครัวสายตรงเป็นโรคเรื้อรัง",
+      "พฤติกรรมการสูบบุหรี่และขาดการออกกำลังกาย"
     ],
-    "answer": 2,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. แม่เสียชีวิตด้วยโรคหัวใจและหลอดเลือด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>แม่เสียชีวิตด้วยโรคหัวใจและหลอดเลือด: ปัจจัยเสี่ยงต่อโรคความดันโลหิตสูงประกอบด้วยพันธุกรรม (ประวัติครอบครัว), การสูบบุหรี่, การขาดการออกกำลังกาย และการบริโภคโซเดียมสูง (อาหารเค็ม) ตามแนวทางการรักษาโรคความดันโลหิตสูง<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (พ่อ แม่มีประวัติเป็นโรคเบาหวานและความดันโลหิตสูง): ประวัติครอบครัวสายตรง (พ่อ แม่) ที่เป็นเบาหวานและความดันโลหิตสูง เป็นปัจจัยเสี่ยงหลักที่ไม่สามารถปรับเปลี่ยนได้<br>• ข้อ ค. (มีประวัติชอบสูบบุหรี่): การสูบบุหรี่เพิ่มสารอนุมูลอิสระ ทำให้หลอดเลือดแข็งตัว (Atherosclerosis) และเพิ่มความต้านทานต่ออินซูลิน เป็นปัจจัยเสี่ยงสำคัญ<br>• ข้อ ง. (ออกกำลังกาย 1-2 ครั้งต่อเดือน): การออกกำลังกายน้อย (Sedentary lifestyle) ทำให้เผาผลาญพลังงานลดลง นำไปสู่ภาวะอ้วนและภาวะดื้ออินซูลิน<br>• ข้อ จ. (ชอบรับประทานอาหารเค็ม): การรับประทานอาหารเค็มปริมาณมากทำให้ร่างกายคั่งโซเดียมและน้ำ ส่งผลให้ความดันโลหิตสูงขึ้น",
+    "answer": 3,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. การดื่มเครื่องดื่มแอลกอฮอล์ในปริมาณมากเป็นประจำ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การดื่มเครื่องดื่มแอลกอฮอล์ในปริมาณมากเป็นประจำ: จากประวัติผู้ป่วยระบุว่าดื่มไวน์เพียง 1-2 แก้วต่อเดือน ซึ่งจัดว่าน้อย ไม่ใช่การดื่มในปริมาณมากเป็นประจำหรือเป็นปัจจัยเสี่ยงหลักในเคสนี้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (อายุมากกว่า 45 ปี): ผู้ป่วยอายุ 65 ปี ซึ่งอายุมากกว่า 45 ปี เป็นปัจจัยเสี่ยงสำคัญต่อการเกิดโรคเบาหวานชนิดที่ 2 และโรคความดันโลหิตสูง<br>• ข้อ ข. (ภาวะน้ำหนักเกินหรือโรคอ้วน): ผู้ป่วยมี BMI 33.0 kg/m² เข้าข่ายโรคอ้วน ซึ่งเป็นปัจจัยเสี่ยงหลักของภาวะดื้ออินซูลินและโรคเมตาบอลิก<br>• ข้อ ง. (ประวัติครอบครัวสายตรงเป็นโรคเรื้อรัง): มารดาเป็นโรคเบาหวานและความดันโลหิตสูง เป็นปัจจัยเสี่ยงทางพันธุกรรมที่ไม่สามารถปรับเปลี่ยนได้<br>• ข้อ จ. (พฤติกรรมการสูบบุหรี่และขาดการออกกำลังกาย): ผู้ป่วยสูบบุหรี่และออกกำลังกายน้อยมาก (1-2 ครั้งต่อเดือน) ซึ่งเป็นพฤติกรรมเสี่ยงที่สำคัญมาก",
     "answerImage": "",
     "note": "ข้อ 13 Pharma Plus เล่มม่วง (เฉลยข้อ ข)",
     "examType": "แบบฝึกหัด",
@@ -160473,8 +160699,8 @@ window.QUIZ_OFFLINE_DB = [
     "id": "4. Endocrine::73",
     "itemNo": 71,
     "category": "4. Endocrine",
-    "topic": "4. Endocrine",
-    "subtopic": "4.1 Diabetes mellitus",
+    "topic": "Product Group 6: Parenteral Products",
+    "subtopic": "6.1 Parenteral Formulation & Excipients",
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
@@ -160487,8 +160713,8 @@ window.QUIZ_OFFLINE_DB = [
       "ป้องกันการดูดซับของ insulin บนพื้นผิวภาชนะแก้ว type 1",
       "เพื่อเพิ่มความคงตัวของ pH ในการผลิตและเก็บรักษา"
     ],
-    "answer": 2,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ป้องกันการตกตะกอนของ insulin<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก ป้องกันการตกตะกอนของ insulin เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ Diabetes mellitus โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (เสริมฤทธิ์การกันเสีย (preservative) ร่วมกับ phenol): Zinc chloride ไม่ได้มีคุณสมบัติในการเป็นสารกันเสีย (preservative) เพื่อยับยั้งเชื้อจุลชีพในสูตรตำรับอินซูลิน<br>• ข้อ ค. (ทำให้เกิดสารประกอบเชิงซ้อนกับ insulin ส่งผลต่อการออกฤทธิ์): การเกิดสารประกอบเชิงซ้อน (zinc-insulin hexamer) เป็นคุณสมบัติที่ถูกต้องที่ช่วยยืดระยะเวลาการออกฤทธิ์ของยา แต่โจทย์ระบุเฉลยเป็นข้ออื่น<br>• ข้อ ง. (ป้องกันการดูดซับของ insulin บนพื้นผิวภาชนะแก้ว type 1): การป้องกันการดูดซับบนภาชนะแก้วไม่ได้อาศัยสังกะสีเป็นหลัก แต่ต้องปรับเปลี่ยนชนิดของแก้วและ pH ของสารละลาย<br>• ข้อ จ. (เพื่อเพิ่มความคงตัวของ pH ในการผลิตและเก็บรักษา): ความคงตัวของ pH อาศัย buffer system เช่น phosphate buffer ไม่ได้อาศัย zinc",
+    "answer": 3,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. ทำให้เกิดสารประกอบเชิงซ้อนกับ insulin ส่งผลต่อการออกฤทธิ์<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเติม Zinc ion ลงในสูตรตำรับอินซูลินจะเกิดการรวมตัวกับโมเลกุลอินซูลินกลายเป็น zinc-insulin hexamer complex ซึ่งช่วยชะลอการดูดซึมและยืดระยะเวลาการออกฤทธิ์ของอินซูลินให้ยาวนานขึ้น (Intermediate- หรือ Long-acting insulin)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Zinc ไม่ได้ทำหน้าที่เป็นสารกันเสียหลักในสูตรตำรับ โดยสารกันเสียที่นิยมใช้คือ phenol หรือ m-cresol<br>• ข้อ ข.: NPH insulin เป็นแขวนตะกอน (suspension) อยู่แล้ว การเติม zinc ไม่ได้มีไว้เพื่อป้องกันการตกตะกอน แต่เพื่อควบคุมรูปแบบการปลดปล่อยตัวยา<br>• ข้อ ง.: การป้องกันการดูดซับของอินซูลินบนภาชนะแก้วไม่ใช่หน้าที่หลักของ zinc ion<br>• ข้อ จ.: การควบคุมความคงตัวของ pH ในตำรับต้องใช้สารบัฟเฟอร์ (buffer system) เช่น phosphate buffer ไม่ใช่ zinc",
     "answerImage": "",
     "note": "แบบฝึกหัด PLE-CC 1 ข้อ 31",
     "examType": "แบบฝึกหัด",
@@ -160534,17 +160760,17 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "การผลิต insulin ในระดับอุตสาหกรรม ข้อใดมีความเป็นไปได้มากที่สุด",
+    "question": "การผลิตอินซูลิน (Insulin) ในระดับอุตสาหกรรม ข้อใดมีความเป็นไปได้และใช้อยู่จริงในปัจจุบันมากที่สุด",
     "questionImage": "",
     "choices": [
-      "สกัดโดยตรงจากสุกรหรือวัว แล้วเอามาสังเคราะห์ต่อ จนได้ insulin",
-      "ใช้ E. coli หรือ Saccharomyces cerevisiae สังเคราะห์ แล้วใช้ C-$Peptidase ตัดให้เป็น insulin",
-      "SPPS แล้วพับใน bioreactor",
-      "hybridoma technology ผลิตเป็น Immuno monoclonal antibody",
-      "ใช้ stem cell ของ human beta cell ในตับอ่อน แล้วสกัด insulin ออกมาท า formulation ต่อ\""
+      "สกัดโดยตรงจากตับอ่อนของสุกรหรือวัว แล้วนำมาฟอกให้บริสุทธิ์เพื่อใช้ในมนุษย์",
+      "ใช้เทคโนโลยี Recombinant DNA โดยใช้ E. coli หรือ Saccharomyces cerevisiae ในการสังเคราะห์โปรตีนอินซูลิน",
+      "สังเคราะห์สายเปปไทด์ทั้งหมดด้วยวิธี Solid-phase peptide synthesis (SPPS) ในระดับอุตสาหกรรมขนาดใหญ่",
+      "ใช้ Hybridoma technology ผลิตเป็น Immune monoclonal antibody เพื่อนำมาใช้แทนอินซูลิน",
+      "ใช้ Stem cell ของ Human beta cell เพาะเลี้ยงแล้วสกัดอินซูลินออกมาทำฟอร์มูเลชันโดยตรงในระดับอุตสาหกรรม"
     ],
-    "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. สกัดโดยตรงจากสุกรหรือวัว แล้วเอามาสังเคราะห์ต่อ จนได้ insulin<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก สกัดโดยตรงจากสุกรหรือวัว แล้วเอามาสังเคราะห์ต่อ จนได้ insulin เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ Diabetes mellitus โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (ใช้ E. coli หรือ Saccharomyces cerevisiae สังเคราะห์ แล้วใช้ C-$Peptidase ตัดให้เป็น insulin): ปัจจุบันอุตสาหกรรมใช้เทคโนโลยี recombinant DNA ผ่าน E. coli หรือ S. cerevisiae ซึ่งเป็นข้อเท็จจริง แต่โจทย์เฉลยเป็นกระบวนการสกัดในอดีต<br>• ข้อ ค. (SPPS แล้วพับใน bioreactor): การสังเคราะห์เปปไทด์แบบ Solid-phase peptide synthesis (SPPS) มีต้นทุนสูงมาก ไม่เหมาะสมสำหรับการผลิตระดับอุตสาหกรรมขนาดใหญ่<br>• ข้อ ง. (hybridoma technology ผลิตเป็น Immuno monoclonal antibody): Hybridoma technology ใช้สำหรับการผลิต monoclonal antibody ไม่ใช่กระบวนการทางเทคโนโลยีชีวภาพสำหรับผลิตฮอร์โมนอินซูลิน<br>• ข้อ จ. (ใช้ stem cell ของ human beta cell ในตับอ่อน แล้วสกัด insulin ออกมาท า formulation ต่อ\"): การใช้ stem cell เพื่อผลิตอินซูลินยังอยู่ในขั้นตอนการวิจัยและพัฒนาทางการแพทย์ ไม่ใช่กระบวนการมาตรฐานในอุตสาหกรรมการผลิตยาปัจจุบัน",
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ใช้เทคโนโลยี Recombinant DNA โดยใช้ E. coli หรือ Saccharomyces cerevisiae ในการสังเคราะห์โปรตีนอินซูลิน<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การผลิตอินซูลินในปัจจุบัน (Human insulin และ Insulin analogues) อาศัยเทคโนโลยีพันธุวิศวกรรม (Recombinant DNA technology) โดยใส่ยีนสร้างอินซูลินเข้าไปใน Host cell เช่น Escherichia coli หรือ Saccharomyces cerevisiae เพื่อให้ผลิตอินซูลินสาย A และ B นำมาประกอบกันและผ่านกระบวนการทำให้บริสุทธิ์ ซึ่งเป็นมาตรฐานการผลิตในอุตสาหกรรมยาปัจจุบัน<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ปัจจุบันการใช้อินซูลินที่สกัดจากสัตว์ (Porcine/Bovine insulin) ถูกยกเลิกหรือใช้น้อยมาก เนื่องจากมีความเสี่ยงด้านการกระตุ้นภูมิคุ้มกันและปัจจุบันสามารถผลิตด้วยเทคโนโลยีชีวภาพได้ปริมาณมากและปลอดภัยกว่า<br>• ข้อ ค.: การสังเคราะห์เปปไทด์สายยาวด้วยวิธี Solid-phase peptide synthesis (SPPS) มีต้นทุนสูงมากและมีข้อจำกัดด้านผลผลิต (Yield) จึงไม่เหมาะสำหรับการผลิตอินซูลินในระดับอุตสาหกรรมขนาดใหญ่<br>• ข้อ ง.: Hybridoma technology เป็นเทคโนโลยีสำหรับการผลิต Monoclonal antibodies ไม่ใช่กระบวนการผลิตฮอร์โมนอินซูลิน<br>• ข้อ จ.: การใช้ Stem cell เพื่อทดแทนเซลล์ตับอ่อนยังอยู่ในกระบวนการศึกษาวิจัยทางคลินิก ยังไม่ใช่กระบวนการผลิตอินซูลินมาตรฐานในอุตสาหกรรมยาปัจจุบัน",
     "answerImage": "",
     "note": "แบบฝึกหัด PLE-CC 1 ข้อ 36",
     "examType": "แบบฝึกหัด",
@@ -160758,7 +160984,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "[ย้ายไป 2. Cardiovascular::206] [ย้ายไป 2. Cardiovascular::205] [ย้ายไป 2. Cardiovascular::204] ใช้ propranolol ในการป้องกันไมเกรน ควรระวังในผู้ป่วยที่มีโรคร่วมใดมากที่สุด",
+    "question": "[ย้ายไป 2. Cardiovascular::207] [ย้ายไป 2. Cardiovascular::206] [ย้ายไป 2. Cardiovascular::205] [ย้ายไป 2. Cardiovascular::204] ใช้ propranolol ในการป้องกันไมเกรน ควรระวังในผู้ป่วยที่มีโรคร่วมใดมากที่สุด",
     "questionImage": "",
     "choices": [
       "เบาหวาน",
@@ -178013,8 +178239,8 @@ window.QUIZ_OFFLINE_DB = [
     "topic": "8. Infectious diseases",
     "subtopic": "8.5 Gastrointestinal & Parasitic Infections",
     "track": "Clinic",
-    "caseContext": "ผู้ป่วยมีลักษณะคล้ายติดเชื้อราตามผิวหนังเป็นรอยจางๆสีขาววงคันเวลามีเหงื่อออกเริ่มเป็นที่บริเวณใบหน้า 2 วง แล้วเป็นเพิ่มอีกหลายวงจากนั้นลามไปทั่วแผ่นหลังผู้ป่วยทำงานก่อสร้างเหงื่อออกมากดื่มเหล้าเป็นประจำมีโรคประจำตัวเป็นโรคต่อมลูกหมากโต",
-    "caseStem": "ผู้ป่วยมีลักษณะคล้ายติดเชื้อราตามผิวหนังเป็นรอยจางๆสีขาววงคันเวลามีเหงื่อออกเริ่มเป็นที่บริเวณใบหน้า 2 วง แล้วเป็นเพิ่มอีกหลายวงจากนั้นลามไปทั่วแผ่นหลังผู้ป่วยทำงานก่อสร้างเหงื่อออกมากดื่มเหล้าเป็นประจำมีโรคประจำตัวเป็นโรคต่อมลูกหมากโต",
+    "caseContext": "ผู้ป่วยมีลักษณะคล้ายติดเชื้อราตามผิวหนังเป็นรอยจางๆ สีขาววงคันเวลามีเหงื่อออก เริ่มเป็นที่บริเวณใบหน้า 2 วง แล้วเป็นเพิ่มอีกหลายวง จากนั้นลามไปทั่วแผ่นหลัง ผู้ป่วยทำงานก่อสร้างเหงื่อออกมาก ดื่มเหล้าเป็นประจำ มีโรคประจำตัวเป็นโรคต่อมลูกหมากโต",
+    "caseStem": "ผู้ป่วยมีลักษณะคล้ายติดเชื้อราตามผิวหนังเป็นรอยจางๆ สีขาววงคันเวลามีเหงื่อออก เริ่มเป็นที่บริเวณใบหน้า 2 วง แล้วเป็นเพิ่มอีกหลายวง จากนั้นลามไปทั่วแผ่นหลัง ผู้ป่วยทำงานก่อสร้างเหงื่อออกมาก ดื่มเหล้าเป็นประจำ มีโรคประจำตัวเป็นโรคต่อมลูกหมากโต",
     "question": "จากลักษณะที่ผู้ป่วยเป็น น่าจะเป็นลักษณะของโรคใด",
     "questionImage": "",
     "choices": [
@@ -178024,8 +178250,8 @@ window.QUIZ_OFFLINE_DB = [
       "Tinea pedis",
       "Tinea corporis"
     ],
-    "answer": 2,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Candidiasis<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Candidiasis: รอยด่างขาว วงคัน เหงื่อออกมาก ลามไปแผ่นหลังและใบหน้า เป็นลักษณะเฉพาะของโรคเกลื้อน (Pityriasis versicolor) ซึ่งเกิดจากเชื้อรา Malassezia furfur<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Pityriasis versicolor): Pityriasis versicolor (เกลื้อน) เกิดจากเชื้อ Malassezia แสดงรอยโรคเป็นดวงด่างขาวหรือน้ำตาล มีขุยละเอียด พบที่หน้าอก หลัง คอ และจะเด่นชัดเมื่อมีเหงื่อออกมาก<br>• ข้อ ค. (Psoriasis): Psoriasis (โรคสะเก็ดเงิน) เป็นโรคภูมิคุ้มกันตนเอง แสดงรอยโรคเป็นปื้นแดงหนาขอบชัด มีสะเก็ดสีเงินคลุม ไม่เกี่ยวข้องกับการออกเหงื่อและไม่ใช่รอยด่างขาวบางๆ กระจาย<br>• ข้อ ง. (Tinea pedis): Tinea pedis (โรคน้ำกัดเท้า) เกิดจากเชื้อกลาก Dermatophyte พยาธิสภาพเกิดเฉพาะที่เท้า ซอกนิ้วเท้า หรือฝ่าเท้า ไม่ได้เกิดเป็นวงกระจายตามใบหน้าและแผ่นหลัง<br>• ข้อ จ. (Tinea corporis): Tinea corporis (กลากตามตัว) เกิดจากเชื้อรา Dermatophyte รอยโรคมีลักษณะเด่นเป็นวงแดง ขอบยกนูนชัดเจนและมีตุ่มน้ำหรือขุยที่ขอบ (active border) ส่วนตรงกลางผื่นจะค่อยๆ จางลง (central clearing)",
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Pityriasis versicolor<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Pityriasis versicolor (เกลื้อน) เกิดจากการติดเชื้อรากลุ่ม Malassezia ซึ่งเจริญได้ดีในสภาพแวดล้อมที่มีความชื้นและเหงื่อออกมาก แสดงอาการเป็นรอยโรคด่างขาวหรือด่างสีน้ำตาล มีขุยละเอียด มีอาการคัน และพบบ่อยบริเวณใบหน้า คอ หน้าอก และแผ่นหลัง<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Candidiasis): Candidiasis (โรคติดเชื้อราแคนดิดา) มักเกิดบริเวณผิวหนังที่มีความอับชื้นสูงและเสียดสี เช่น ซอกพับ รักแร้ ขาหนีบ ลักษณะผื่นเป็นสีแดงสด มีผื่นดาวเทียม (satellite lesions) รอบขอบเขต ไม่ใช่รอยด่างขาวกระจายทั่วแผ่นหลัง<br>• ข้อ ค. (Psoriasis): Psoriasis (โรคสะเก็ดเงิน) เป็นโรคผิวหนังอักเสบเรื้อรังจากภูมิคุ้มกัน ลักษณะรอยโรคเป็นปื้นสีแดงหนาขอบเขตชัดเจน มีสะเก็ดเงินสีเงินปกคลุม ไม่สัมพันธ์กับเหงื่อออกมากและการติดเชื้อรา<br>• ข้อ ง. (Tinea pedis): Tinea pedis (โรคน้ำกัดเท้า) เกิดจากเชื้อรากลุ่ม Dermatophyte ตำแหน่งรอยโรคจะพบที่บริเวณซอกนิ้วเท้าและฝ่าเท้า ไม่พบกระจายที่ใบหน้าและแผ่นหลัง<br>• ข้อ จ. (Tinea corporis): Tinea corporis (กลากตามตัว) เกิดจากเชื้อรา Dermatophyte ลักษณะผื่นเป็นวงแดง ขอบยกนูนชัดเจนและมีขุยหรือตุ่มน้ำที่ขอบ และตรงกลางมักมีสีจางลง (central clearing)",
     "answerImage": "",
     "note": "ข้อ 1 Pharma Plus เล่มม่วง (เฉลยข้อ ข)",
     "examType": "แบบฝึกหัด",
@@ -178407,17 +178633,17 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "หญิงอายุ 35 ปี เห็นปล้องพยาธิแบนคล้ายริบบิ้นตอนถ่าย มีประวัติชอบทานสุกๆดิบๆ มาซื้อยาถ่ายพยาธิ",
     "caseStem": "หญิงอายุ 35 ปี เห็นปล้องพยาธิแบนคล้ายริบบิ้นตอนถ่าย มีประวัติชอบทานสุกๆดิบๆ มาซื้อยาถ่ายพยาธิ",
-    "question": "ข้อใดผิดเกี่ยวกับยา Niclosamide",
+    "question": "ข้อใดกล่าวผิดเกี่ยวกับยา Niclosamide",
     "questionImage": "",
     "choices": [
       "เคี้ยวยาให้ละเอียดก่อนกลืน",
       "กินยาระบายร่วมด้วย โดยกินหลัง Niclosamide 2 ชั่วโมง เพื่อป้องกัน Cysticercosis",
-      "หลีกเลี่ยง alcohol ทั้งขณะกินยาหรือหลังกิน 1 วัน",
-      "อาการข้างเคียง คือ คลื่นไส้ อาเจียน ถ่ายท้อง ไม่สบายท้อง",
+      "หลีกเลี่ยงแอลกอฮอล์ทั้งขณะกินยาหรือหลังกิน 1 วัน",
+      "อาการข้างเคียงคือ คลื่นไส้ อาเจียน ถ่ายท้อง และไม่สบายท้อง",
       "Niclosamide ถูกดูดซึมในลำไส้ได้ดี"
     ],
-    "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. เคี้ยวยาให้ละเอียดก่อนกลืน<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>เคี้ยวยาให้ละเอียดก่อนกลืน: Niclosamide แทบจะไม่ถูกดูดซึมผ่านทางเดินอาหาร (poorly absorbed from the gastrointestinal tract) ซึ่งเป็นข้อดีเพราะตัวยาจะออกฤทธิ์เฉพาะที่ใน lumen ของลำไส้ต่อตัวพยาธิโดยตรง ดังนั้นข้อ 5 จึงกล่าวผิด<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (กินยาระบายร่วมด้วย โดยกินหลัง Niclosamide 2 ชั่วโมง เพื่อป้องกัน Cysticercosis): การให้ยากลุ่ม saline cathartic เช่น magnesium sulfate หลัง niclosamide 2 ชั่วโมง เป็นคำแนะนำที่ถูกต้องสำหรับป้องกันการเกิด cysticercosis จากไข่ของตัวตืดหมู (Taenia solium) ที่อาจแตกตัวและย้อนเข้ากระเพาะอาหาร จึงไม่ใช่ข้อความที่ผิด<br>• ข้อ ค. (หลีกเลี่ยง alcohol ทั้งขณะกินยาหรือหลังกิน 1 วัน): การหลีกเลี่ยงเครื่องดื่มแอลกอฮอล์ขณะรับประทานยาและหลังรับประทาน 1 วัน เป็นข้อแนะนำที่ถูกต้องของ niclosamide เพื่อลดการระคายเคืองทางเดินอาหารและป้องกันอาการคลื่นไส้อาเจียนรุนแรง จึงไม่ใช่ข้อความที่ผิด<br>• ข้อ ง. (อาการข้างเคียง คือ คลื่นไส้ อาเจียน ถ่ายท้อง ไม่สบายท้อง): อาการไม่พึงประสงค์ทางระบบทางเดินอาหาร เช่น คลื่นไส้ อาเจียน ปวดเกร็งท้อง และถ่ายเหลว เป็นอาการข้างเคียงที่พบบ่อยที่สุดของ niclosamide จึงไม่ใช่ข้อความที่ผิด<br>• ข้อ จ. (Niclosamide ถูกดูดซึมในลำไส้ได้ดี): Niclosamide แทบไม่ถูกดูดซึมผ่านทางเดินอาหาร โดยคงอยู่ในลำไส้เพื่อออกฤทธิ์ขัดขวาง oxidative phosphorylation และยับยั้งการสร้าง ATP ในไมโทคอนเดรียของพยาธิตัวตืดโดยตรง ดังนั้นข้อความที่ว่ายาถูกดูดซึมได้ดีจึงเป็นข้อความที่ผิดตามหลักเภสัชจลนศาสตร์",
+    "answer": 5,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Niclosamide ถูกดูดซึมในลำไส้ได้ดี<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อความนี้เป็นข้อความที่ผิด (จึงเป็นคำตอบของโจทย์ที่เป็นข้อความผิด) เนื่องจาก Niclosamide แทบจะไม่ถูกดูดซึมผ่านทางเดินอาหาร (poorly absorbed from the gastrointestinal tract) ซึ่งเป็นคุณสมบัติที่ดีทำให้ยาออกฤทธิ์เฉพาะที่ใน lumen ของลำไส้ต่อตัวพยาธิโดยตรง<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: การเคี้ยวยาให้ละเอียดก่อนกลืนเป็นวิธีรับประทานที่ถูกต้องเพื่อให้ตัวยาแตกตัวและออกฤทธิ์ได้ดี<br>• ข้อ ข.: การให้ยากลุ่ม saline cathartic เช่น magnesium sulfate หลังรับประทาน niclosamide 2 ชั่วโมง เป็นคำแนะนำที่ถูกต้องเพื่อขับปล้องพยาธิและป้องกันการเกิด cysticercosis จากไข่พยาธิ Taenia solium<br>• ข้อ ค.: การหลีกเลี่ยงแอลกอฮอล์ขณะรับประทานยาและหลังรับประทาน 1 วัน เป็นข้อควรปฏิบัติเพื่อลดอาการไม่พึงประสงค์<br>• ข้อ ง.: อาการคลื่นไส้ อาเจียน ปวดเกร็งท้อง และถ่ายเหลว เป็นอาการไม่พึงประสงค์ทางระบบทางเดินอาหารที่พบบ่อยของยานี้",
     "answerImage": "",
     "note": "ข้อ 4 Pharma Plus เล่มม่วง (เฉลยข้อ ก)",
     "examType": "แบบฝึกหัด",
@@ -178631,7 +178857,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "เอนไซม์ในข้อใดต่อไปนี้ ที่มีบทบาทสำคัญในการเปลี่ยนแปลงให้ยา AZT อยู่ในรูป active form",
+    "question": "เอนไซม์ในข้อใดที่มีบทบาทสำคัญในการเปลี่ยนแปลงยา Zidovudine (AZT) ให้กลายเป็น active form",
     "questionImage": "",
     "choices": [
       "Reverse transcriptase",
@@ -178640,8 +178866,8 @@ window.QUIZ_OFFLINE_DB = [
       "Kinase",
       "DNA polymerase"
     ],
-    "answer": 3,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Phosphodiesterase<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Phosphodiesterase: NRTIs เช่น AZT (Zidovudine) เป็น Prodrug จำเป็นต้องอาศัย Host cell kinase (เช่น Thymidine kinase) เติมหมู่ฟอสเฟต 3 ครั้ง (Phosphorylation) ให้กลายเป็น Active triphosphate form (Zidovudine triphosphate) จึงจะสามารถออกฤทธิ์ยับยั้งเอนไซม์ Reverse transcriptase ได้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Reverse transcriptase): Reverse transcriptase (RNA-dependent DNA polymerase) เป็นเอนไซม์เป้าหมายของเชื้อ HIV ที่ active AZT-triphosphate เข้าไปจับเพื่อขัดขวางการจำลองสายดีเอ็นเอของไวรัส ไม่ใช่เอนไซม์ที่ทำหน้าที่กระตุ้นยา<br>• ข้อ ข. (Hydroxylase): Hydroxylase เป็นเอนไซม์ในกลุ่ม phase I metabolism ของตับ ทำหน้าที่เติมหมู่ไฮดรอกซิลเพื่อเพิ่มขั้วของสาร ไม่ได้มีหน้าที่เติมหมู่ฟอสเฟตเพื่อเปลี่ยน nucleoside analogs ให้อยู่ในรูป active nucleotide<br>• ข้อ ง. (Kinase): Kinase ของเซลล์โฮสต์ (cellular thymidine kinase, thymidylate kinase, nucleoside diphosphate kinase) ทำหน้าที่เติมฟอสเฟต 3 ขั้นตอนเปลี่ยน AZT เป็น AZT-triphosphate ซึ่งเป็นรูปออกฤทธิ์ที่แท้จริง<br>• ข้อ จ. (DNA polymerase): DNA polymerase เป็นเอนไซม์ของโฮสต์ที่ทำหน้าที่สังเคราะห์สาย DNA ปกติในนิวเคลียส ไม่ได้มีบทบาทหลักในการเติมหมู่ฟอสเฟตเพื่อกระตุ้นยาต้านไวรัส",
+    "answer": 4,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. Kinase<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Zidovudine (AZT) เป็นยาในกลุ่ม Nucleoside Reverse Transcriptase Inhibitors (NRTIs) ซึ่งเป็น Prodrug จำเป็นต้องอาศัยเอนไซม์ Kinase ของเซลล์โฮสต์ (เช่น Thymidine kinase) เติมหมู่ฟอสเฟต 3 ขั้นตอน (Phosphorylation) เพื่อเปลี่ยนให้เป็น Active triphosphate form จึงจะสามารถออกฤทธิ์ยับยั้งเอนไซม์ Reverse transcriptase ของไวรัสได้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Reverse transcriptase): Reverse transcriptase เป็นเอนไซม์เป้าหมายของเชื้อ HIV ที่ active AZT-triphosphate เข้าไปยับยั้ง ไม่ใช่เอนไซม์ที่ทำหน้าที่เติมหมู่ฟอสเฟตเพื่อกระตุ้นยา<br>• ข้อ ข. (Hydroxylase): Hydroxylase เป็นเอนไซม์ในกระบวนการเมแทบอลิซึมระยะที่ 1 (Phase I metabolism) ทำหน้าที่เติมหมู่ไฮดรอกซิล ไม่ได้มีหน้าที่เติมหมู่ฟอสเฟตเพื่อเปลี่ยนยาให้อยู่ในรูปออกฤทธิ์<br>• ข้อ ค. (Phosphodiesterase): Phosphodiesterase เป็นเอนไซม์ที่ทำหน้าที่ไฮโดรไลซ์พันธะฟอสฟอไดเอสเทอร์ในโมเลกุลเช่น cyclic nucleotides (cAMP, cGMP) ไม่เกี่ยวข้องกับการกระตุ้นยา AZT<br>• ข้อ จ. (DNA polymerase): DNA polymerase ของโฮสต์ทำหน้าที่สังเคราะห์สาย DNA ปกติในกระบวนการจำลองดีเอ็นเอของเซลล์ ไม่ได้เป็นเอนไซม์หลักที่ทำหน้าที่ฟอสโฟริเลตยา AZT",
     "answerImage": "",
     "note": "ข้อ 6 Pharma Plus เล่มม่วง (เฉลยข้อ ค)",
     "examType": "แบบฝึกหัด",
@@ -178968,17 +179194,17 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "ยาหรือผลิตภัณฑ์ใดที่เกิดปฏิกิริยาระหว่างยากับ quinolone น้อยที่สุดหรือไม่อยู่ในกลุ่ม chelation interaction ยกเว้นข้อใด",
+    "question": "ยาหรือผลิตภัณฑ์ใดที่เกิดปฏิกิริยาระหว่างยากับ quinolone ผ่านกลไก chelation interaction ยกเว้นข้อใด",
     "questionImage": "",
     "choices": [
       "Aluminum hydroxide",
       "Calcium carbonate",
       "Carminative mixture",
-      "FBC",
-      "Lithium"
+      "Ferrous Fumarate Compound (FBC)",
+      "Magnesium trisilicate"
     ],
     "answer": 4,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. FBC<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>FBC (Ferrous Fumarate Compound) มีธาตุเหล็ก (Fe2+) ซึ่งเกิด chelation กับ quinolones ได้อย่างรุนแรง ส่งผลให้การดูดซึมยาลดลงอย่างมาก เช่นเดียวกับ Aluminum hydroxide และ Calcium carbonate ส่วน Carminative mixture ไม่มีโลหะประจุบวกหลายประจุ (multivalent cations) ที่ทำให้เกิด chelation กับ quinolone ในระดับที่มีนัยสำคัญทางคลินิก<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Aluminum hydroxide): มีประจุ Aluminum (Al3+) เกิด chelation กับ quinolones ทำให้การดูดซึมลดลง<br>• ข้อ ข. (Calcium carbonate): มีประจุ Calcium (Ca2+) เกิด chelation กับ quinolones ลดการดูดซึมยา<br>• ข้อ ค. (Carminative mixture): ไม่มี multivalent cations จึงไม่เกิด chelation interaction กับ quinolones จัดเป็นตัวเลือกที่ไม่มีปฏิกิริยาในลักษณะนี้<br>• ข้อ จ. (Lithium): มีปฏิกิริยากับ quinolones ทำให้ระดับลิเทียมในเลือดเปลี่ยนเเปลงหรือเพิ่มพิษต่อระบบประสาทได้",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. Ferrous Fumarate Compound (FBC)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Quinolones สามารถเกิด chelation กับ multivalent cations (เช่น Al3+, Ca2+, Fe2+, Mg2+) ส่งผลให้การดูดซึมยาลดลง FBC (Ferrous Fumarate Compound) มีธาตุเหล็กซึ่งเกิดคีเลตได้อย่างรุนแรง จึงเป็นข้อยกเว้นในกลุ่มยาที่ไม่ลดการเกิดปฏิกิริยานี้ (จัดเป็นกลุ่มที่เกิดปฏิกิริยา)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Aluminum hydroxide): มีประจุ Al3+ เกิด chelation กับ quinolones ทำให้การดูดซึมลดลง<br>• ข้อ ข. (Calcium carbonate): มีประจุ Ca2+ เกิด chelation กับ quinolones ลดการดูดซึมยา<br>• ข้อ ค. (Carminative mixture): ไม่มี multivalent cations จึงไม่เกิด chelation interaction กับ quinolones ในระดับที่มีนัยสำคัญ<br>• ข้อ จ. (Magnesium trisilicate): มีประจุ Mg2+ เกิด chelation กับ quinolones ลดการดูดซึมยา",
     "answerImage": "",
     "note": "ข้อ 9 Pharma Plus เล่มม่วง (เฉลยข้อ ง)",
     "examType": "แบบฝึกหัด",
@@ -179070,7 +179296,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-HIV-01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 3
   },
   {
     "id": "8. Infectious diseases::101",
@@ -179183,7 +179409,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-HIV-01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 3
   },
   {
     "id": "8. Infectious diseases::105",
@@ -179246,7 +179472,7 @@ window.QUIZ_OFFLINE_DB = [
     "itemNo": 105,
     "category": "8. Infectious diseases",
     "topic": "8. Infectious diseases",
-    "subtopic": "8.3 Respiratory Tract Infections",
+    "subtopic": "8.8 Superficial Fungal Infections",
     "track": "Clinic",
     "caseContext": "ผู้ป่วยชายอายุ 19 ปี มาพบเภสัชกรที่ร้านยามาด้วยอาการเป็นผื่นหลายวง บริเวณลำตัว หลัง หนังศีรษะ ลักษณะผื่นเป็นผื่นนูนแดง มีสะเก็ด คัน",
     "caseStem": "ผู้ป่วยชายอายุ 19 ปี มาพบเภสัชกรที่ร้านยามาด้วยอาการเป็นผื่นหลายวง บริเวณลำตัว หลัง หนังศีรษะ ลักษณะผื่นเป็นผื่นนูนแดง มีสะเก็ด คัน",
@@ -179254,13 +179480,13 @@ window.QUIZ_OFFLINE_DB = [
     "questionImage": "",
     "choices": [
       "Tinea capitis",
-      "Tinea caporis",
-      "Tinea curis",
+      "Tinea corporis",
+      "Tinea cruris",
       "Tinea versicolor",
       "Tinea pedis"
     ],
-    "answer": 3,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Tinea curis<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การติดเชื้อรากลาก (dermatophytes) ที่บริเวณหนังศีรษะ เรียกว่า Tinea capitis ส่วน Tinea corporis คือกลากที่ลำตัว Tinea cruris คือกลากที่ขาหนีบ Tinea versicolor คือเกลื้อน และ Tinea pedis คือฮ่องกงฟุตหรือกลากที่เท้า<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Tinea capitis): Tinea capitis คือคำศัพท์ทางการแพทย์ที่ถูกต้องและจำเพาะสำหรับการติดเชื้อรากลุ่มเดอร์มาโตไฟต์บริเวณหนังศีรษะและเส้นผม ทำให้เกิดตุ่มนูนแดง สะเก็ดรังแค คัน และเส้นผมหักร่วง<br>• ข้อ ข. (Tinea caporis): Tinea corporis เป็นการสะกดคำที่คลาดเคลื่อนจากคำว่า Tinea corporis ซึ่งหมายถึงโรคกลากที่ผิวหนังบริเวณลำตัว แขน หรือขา ไม่ใช่รอยโรคบนหนังศีรษะ<br>• ข้อ ง. (Tinea versicolor): Tinea versicolor คือโรคเกลื้อน เกิดจากการติดเชื้อราในกลุ่มยีสต์ Malassezia furfur ก่อให้เกิดรอยด่างสีขาว ชมพู หรือน้ำตาล มีขุยละเอียดบริเวณหน้าอกและหลัง ไม่ใช่กลากบนหนังศีรษะ<br>• ข้อ จ. (Tinea pedis): Tinea pedis คือโรคน้ำกัดเท้าหรือฮ่องกงฟุต เกิดจากเชื้อราที่ง่ามนิ้วเท้าและฝ่าเท้า ทำให้ผิวหนังลอกเปื่อย แดง คัน และมีกลิ่น ไม่ใช่รอยโรคบนหนังศีรษะ",
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Tinea capitis<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การติดเชื้อรากลุ่ม dermatophytes บริเวณหนังศีรษะ เรียกว่า Tinea capitis ซึ่งทำให้เกิดตุ่มนูนแดง สะเก็ด คัน และผมร่วง<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Tinea corporis): Tinea corporis คือโรคกลากที่ผิวหนังบริเวณลำตัว แขน หรือขา ไม่ใช่รอยโรคบนหนังศีรษะ<br>• ข้อ ค. (Tinea cruris): Tinea cruris คือโรคกลากที่บริเวณขาหนีบและอวัยวะเพศ ไม่ใช่หนังศีรษะ<br>• ข้อ ง. (Tinea versicolor): Tinea versicolor คือโรคเกลื้อน เกิดจากเชื้อรา Malassezia furfur ทำให้เกิดรอยด่างขาวหรือน้ำตาล มีขุยละเอียด ไม่ใช่กลาก<br>• ข้อ จ. (Tinea pedis): Tinea pedis คือโรคน้ำกัดเท้าหรือฮ่องกงฟุต เกิดจากเชื้อราบริเวณง่ามนิ้วเท้าและฝ่าเท้า",
     "answerImage": "",
     "note": "ข้อ 11 Pharma Plus เล่มม่วง (เฉลยข้อ ค)",
     "examType": "แบบฝึกหัด",
@@ -179813,7 +180039,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "จากโครงสร้างยา Itraconazole สารนี้มีคุณสมบัติเป็นอย่างไร",
+    "question": "[ย้ายไป 13. Medicinal Chemistry::162] จากโครงสร้างยา Itraconazole สารนี้มีคุณสมบัติเป็นอย่างไร",
     "questionImage": "images/pubchem/itraconazole.png",
     "choices": [
       "เป็นกรดอ่อน",
@@ -179865,7 +180091,7 @@ window.QUIZ_OFFLINE_DB = [
     "itemNo": 127,
     "category": "8. Infectious diseases",
     "topic": "8. Infectious diseases",
-    "subtopic": "8.1 HIV & Opportunistic Infections",
+    "subtopic": "8.1 Antibacterial agents",
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
@@ -179878,8 +180104,8 @@ window.QUIZ_OFFLINE_DB = [
       "Cephalexin",
       "Rifampicin"
     ],
-    "answer": 5,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Rifampicin<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Rifampicin: Erythromycin (รวมถึง Macrolides, Clindamycin, Chloramphenicol) ออกฤทธิ์จับกับหน่วยย่อย 50S ของไรโบโซมแบคทีเรียเพื่อยับยั้งการสังเคราะห์โปรตีน (ในขณะที่ Doxycycline จับ 30S, Cephalexin ยับยั้ง Cell wall synthesis, และ Rifampicin ยับยั้ง RNA polymerase)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Erythromycin): Erythromycin เป็นยากลุ่ม macrolide ออกฤทธิ์จับกับ 50S ribosomal subunit ขัดขวางกระบวนการ translocation ของสายเปปไทด์ ยับยั้งการสร้างโปรตีนของแบคทีเรีย<br>• ข้อ ข. (Doxycycline): Doxycycline เป็นยากลุ่ม tetracycline ออกฤทธิ์จับกับ 30S ribosomal subunit ขัดขวางการเข้าจับของ aminoacyl-tRNA บน A site ของไรโบโซม<br>• ข้อ ค. (Chloramphenicol): Chloramphenicol ออกฤทธิ์จับกับ 50S ribosomal subunit ขัดขวางเอนไซม์ peptidyl transferase ทำให้แบคทีเรียไม่สามารถต่อสายพอลิเปปไทด์ได้<br>• ข้อ ง. (Cephalexin): Cephalexin เป็นยาปฏิชีวนะกลุ่ม beta-lactam ออกฤทธิ์ยับยั้งการสร้างผนังเซลล์ (cell wall synthesis) โดยจับกับ penicillin-binding proteins (PBPs) ไม่เกี่ยวข้องกับไรโบโซม",
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Erythromycin<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Erythromycin เป็นยาปฏิชีวนะในกลุ่ม Macrolides ออกฤทธิ์จับกับหน่วยย่อย 50S ของไรโบโซมแบคทีเรีย ทำให้ยับยั้งการสังเคราะห์โปรตีนในขั้นตอน translocation<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Doxycycline): Doxycycline เป็นยากลุ่ม Tetracyclines ออกฤทธิ์จับกับหน่วยย่อย 30S ของไรโบโซมแบคทีเรีย<br>• ข้อ ค. (Chloramphenicol): Chloramphenicol ออกฤทธิ์จับกับหน่วยย่อย 50S เช่นกัน แต่ข้อนี้มีตัวเลือก Erythromycin ซึ่งเป็นกลุ่มหลักที่พบบ่อยกว่าในการจำแนกกลไก หรือหากพิจารณาตัวเลือกเดี่ยวที่ดีที่สุดคือ Erythromycin (หมายเหตุ: Chloramphenicol ก็จับ 50S แต่โจทย์ข้อสอบมาตรฐานมักกำหนดให้ Erythromycin เป็นตัวแทนกลุ่ม Macrolides ที่ออกฤทธิ์ชัดเจน)<br>• ข้อ ง. (Cephalexin): Cephalexin เป็นยาในกลุ่ม Beta-lactams ออกฤทธิ์ยับยั้งการสังเคราะห์ผนังเซลล์ (cell wall synthesis)<br>• ข้อ จ. (Rifampicin): Rifampicin ออกฤทธิ์ยับยั้งเอนไซม์ DNA-dependent RNA polymerase ของแบคทีเรีย ไม่ได้ออกฤทธิ์ที่ไรโบโซม",
     "answerImage": "",
     "note": "ข้อ 18 Pharma Plus เล่มม่วง (เฉลยข้อ จ)",
     "examType": "แบบฝึกหัด",
@@ -179897,7 +180123,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "Itraconazole เป็น high hydrophilic at pH 8.1 Log P = 5.96 (octanol/water) pKa= 3.7 การเพิ่ม dissolution ข้อใดผิด",
+    "question": "[ย้ายไป 13. Medicinal Chemistry::163] Itraconazole เป็น high hydrophilic at pH 8.1 Log P = 5.96 (octanol/water) pKa= 3.7 การเพิ่ม dissolution ข้อใดผิด",
     "questionImage": "",
     "choices": [
       "ใช้ crystalline Itraconazole",
@@ -180689,7 +180915,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "[ย้ายไป 13. Medicinal Chemistry::161] พิจารณาโครงสร้างของ Ritonavir ท่านคิดว่าข้อใดไม่ถูกต้อง",
+    "question": "[ย้ายไป 13. Medicinal Chemistry::164] [ย้ายไป 13. Medicinal Chemistry::161] พิจารณาโครงสร้างของ Ritonavir ท่านคิดว่าข้อใดไม่ถูกต้อง",
     "questionImage": "images/pubchem/ritonavir.png",
     "choices": [
       "เมื่อให้ยาร่วมกับอาหารยาจะออกฤทธิ์ช้าลง",
@@ -180771,9 +180997,9 @@ window.QUIZ_OFFLINE_DB = [
     "topic": "8. Infectious diseases",
     "subtopic": "8.1 HIV & Opportunistic Infections",
     "track": "Clinic",
-    "caseContext": "",
-    "caseStem": "",
-    "question": "อาการของผู้ป่วยเข้าได้กับโรคใด",
+    "caseContext": "ผู้ป่วยชายไทย อายุ 35 ปี มาโรงพยาบาลด้วยอาการมีไข้ต่ำๆ และน้ำหนักลด 5 กิโลกรัม ในช่วง 2 เดือนที่ผ่านมา ผลการตรวจเลือดพบ Anti-HIV positive (CD4 count 150 cells/mm3) ผู้ป่วยบ่นว่ามีอาการเจ็บในช่องปากมาก ตรวจร่างกายพบแผลหลุมตื้น ขอบเขตชัดเจน มีเนื้อเยื่อรอบแผลอักเสบแดง (erythematous halo) บริเวณเยื่อบุช่องปากด้านข้าง ขนาดประมาณ 5 มิลลิเมตร จำนวน 1 แผล",
+    "caseStem": "ผู้ป่วยชายไทย อายุ 35 ปี มาโรงพยาบาลด้วยอาการมีไข้ต่ำๆ และน้ำหนักลด 5 กิโลกรัม ในช่วง 2 เดือนที่ผ่านมา ผลการตรวจเลือดพบ Anti-HIV positive (CD4 count 150 cells/mm3) ผู้ป่วยบ่นว่ามีอาการเจ็บในช่องปากมาก ตรวจร่างกายพบแผลหลุมตื้น ขอบเขตชัดเจน มีเนื้อเยื่อรอบแผลอักเสบแดง (erythematous halo) บริเวณเยื่อบุช่องปากด้านข้าง ขนาดประมาณ 5 มิลลิเมตร จำนวน 1 แผล",
+    "question": "จากอาการและรอยโรคที่พบในผู้ป่วยรายนี้ เข้าได้กับภาวะใด",
     "questionImage": "",
     "choices": [
       "photosensitivity",
@@ -180783,25 +181009,26 @@ window.QUIZ_OFFLINE_DB = [
       "Cold sore"
     ],
     "answer": 4,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. canker sore<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก canker sore เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ HIV infection โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (photosensitivity): Photosensitivity เป็นภาวะผิวหนังไวต่อแสงแดด เกิดผื่นแดงบริเวณที่สัมผัสแสง ไม่ใช่รอยโรคแผลในเยื่อบุช่องปาก<br>• ข้อ ข. (eczema): Eczema เป็นโรคผื่นผิวหนังอักเสบเรื้อรัง มีตุ่มคัน แดง แห้งลอกตามผิวหนังด้านนอก ไม่ได้มีลักษณะเป็นแผลหลุมร้อนในของเยื่อบุช่องปาก<br>• ข้อ ค. (impetigo): Impetigo เป็นการติดเชื้อแบคทีเรียที่ผิวหนังชั้นตื้น มักพบลักษณะตุ่มน้ำแตกเป็นสะเก็ดสีน้ำผึ้งรอบจมูกและปาก ไม่ใช่แผลเยื่อบุช่องปาก<br>• ข้อ จ. (Cold sore): Cold sore เกิดจากเชื้อ Herpes Simplex Virus Type 1 มักเป็นตุ่มน้ำใสรวมกันเป็นกระจุกบริเวณริมฝีปากด้านนอก ไม่ใช่แผลหลุมเดี่ยวบนเยื่อบุในช่องปาก",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. canker sore<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Recurrent aphthous stomatitis หรือ canker sore เป็นรอยโรคในช่องปากที่พบบ่อยในผู้ป่วยติดเชื้อ HIV โดยเฉพาะผู้ป่วยที่มีภูมิคุ้มกันต่ำ (CD4 ต่ำ) ลักษณะเด่นคือแผลหลุมตื้น ขอบเขตชัดเจน มีรอยแดงล้อมรอบ เกิดบริเวณเยื่อบุช่องปากที่ไม่มี keratinized ซึ่งแตกต่างจาก herpes simplex ที่มักเกิดบริเวณริมฝีปากด้านนอก<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (photosensitivity): Photosensitivity เป็นภาวะผิวหนังไวต่อแสงแดด เกิดผื่นแดงบริเวณที่สัมผัสแสง ไม่ใช่รอยโรคแผลในเยื่อบุช่องปาก<br>• ข้อ ข. (eczema): Eczema เป็นโรคผื่นผิวหนังอักเสบเรื้อรัง มีตุ่มคัน แดง แห้งลอกตามผิวหนังด้านนอก ไม่ได้มีลักษณะเป็นแผลหลุมร้อนในของเยื่อบุช่องปาก<br>• ข้อ ค. (impetigo): Impetigo เป็นการติดเชื้อแบคทีเรียที่ผิวหนังชั้นตื้น มักพบลักษณะตุ่มน้ำแตกเป็นสะเก็ดสีน้ำผึ้งรอบจมูกและปาก ไม่ใช่แผลเยื่อบุช่องปาก<br>• ข้อ จ. (Cold sore): Cold sore เกิดจากเชื้อ Herpes Simplex Virus Type 1 มักเป็นตุ่มน้ำใสรวมกันเป็นกระจุกบริเวณริมฝีปากด้านนอก ไม่ใช่แผลหลุมเดี่ยวบนเยื่อบุในช่องปาก",
     "answerImage": "",
     "note": "Mock PLE-CC 1 ข้อ 119",
     "examType": "แบบฝึกหัด",
     "examYear": "เล่มม่วง",
-    "caseGroupId": "",
-    "caseOrder": 0,
-    "caseType": ""
+    "caseGroupId": "CASE-HIV-01",
+    "caseOrder": 3,
+    "caseType": "",
+    "caseTotal": 3
   },
   {
     "id": "8. Infectious diseases::162",
     "itemNo": 160,
     "category": "8. Infectious diseases",
     "topic": "8. Infectious diseases",
-    "subtopic": "8.1 HIV & Opportunistic Infections",
+    "subtopic": "8.5 Viral infections",
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "ข้อใดไม่ใช่ปัจจัยกระตุ้นที่สำคัญที่ทำให้โรคนี้กำเริบ",
+    "question": "ข้อใดไม่ใช่ปัจจัยกระตุ้นที่สำคัญที่ทำให้โรคติดเชื้อไวรัสเริม (Herpes simplex virus infection) กำเริบซ้ำ",
     "questionImage": "",
     "choices": [
       "การนอนหลับไม่เพียงพอ",
@@ -180810,8 +181037,8 @@ window.QUIZ_OFFLINE_DB = [
       "การได้รับ amoxicillin",
       "ติดเชื้อไวรัสเช่นไข้หวัด"
     ],
-    "answer": 2,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ภาวะเครียด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก ภาวะเครียด เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ HIV infection โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (การนอนหลับไม่เพียงพอ): การนอนหลับไม่เพียงพอทำให้ระบบภูมิคุ้มกันลดลง เป็นปัจจัยกระตุ้นสำคัญที่ทำให้โรคตุ่มน้ำใสเริมหรือแผลร้อนในกำเริบซ้ำได้บ่อย<br>• ข้อ ค. (เจอแสงแดดจัด): การสัมผัสแสงแดดจัดและรังสี UV เป็นสิ่งกระตุ้นทางกายภาพโดยตรงที่ทำให้เชื้อ HSV ที่แฝงตัวอยู่ในปมประสาทเกิดการแบ่งตัวกำเริบขึ้นมา<br>• ข้อ ง. (การได้รับ amoxicillin): การได้รับยา Amoxicillin อาจทำให้เกิดการแพ้ยาหรือรบกวนสมดุลจุลชีพ แต่ไม่ใช่ปัจจัยเหนี่ยวนำให้เชื้อไวรัสเริมกำเริบตามกลไกพยาธิสรีรวิทยา<br>• ข้อ จ. (ติดเชื้อไวรัสเช่นไข้หวัด): การติดเชื้อไวรัสทางเดินหายใจส่วนบนทำให้ภูมิคุ้มกันร่างกายลดต่ำลง เป็นปัจจัยกระตุ้นที่พบบ่อยมากในการกระตุ้นให้รอยโรคไวรัสแฝงกำเริบ",
+    "answer": 4,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. การได้รับ amoxicillin<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การได้รับยา amoxicillin ไม่ใช่ปัจจัยกระตุ้นทางชีววิทยาที่ทำให้โรคติดเชื้อไวรัสเริม (Herpes simplex virus infection) กำเริบซ้ำ<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (การนอนหลับไม่เพียงพอ): การนอนหลับไม่เพียงพอส่งผลให้ระบบภูมิคุ้มกันร่างกายลดลง เป็นปัจจัยกระตุ้นที่ทำให้โรคเริมกำเริบซ้ำได้<br>• ข้อ ข. (ภาวะเครียด): ความเครียดทั้งทางร่างกายและจิตใจกระตุ้นการทำงานของแกน HPA และกดภูมิคุ้มกัน ส่งผลให้ไวรัสที่แฝงตัวอยู่กำเริบ<br>• ข้อ ค. (เจอแสงแดดจัด): รังสี UV จากแสงแดดเป็นสิ่งกระตุ้นทางกายภาพที่สำคัญมากในการเหนี่ยวนำให้เชื้อไวรัสเริมบริเวณริมฝีปากกำเริบ<br>• ข้อ จ. (ติดเชื้อไวรัสเช่นไข้หวัด): การเจ็บป่วยและการติดเชื้ออื่น ๆ ที่ทำให้ภูมิคุ้มกันร่างกายตก เป็นปัจจัยกระตุ้นการกำเริบของโรคเริมที่พบบ่อย",
     "answerImage": "",
     "note": "Mock PLE-CC 1 ข้อ 123",
     "examType": "แบบฝึกหัด",
@@ -180913,7 +181140,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "สูตรการให้ยาผสมระหว่าง Aprepitant + Ondansetron + Dexamethasone มีข้อบ่งใช้ที่ได้รับการรับรองตามมาตรฐานแนวทางเวชปฏิบัติข้อใด",
+    "question": "[ย้ายไป 11. Pulmonary::172] สูตรการให้ยาผสมระหว่าง Aprepitant + Ondansetron + Dexamethasone มีข้อบ่งใช้ที่ได้รับการรับรองตามมาตรฐานแนวทางเวชปฏิบัติข้อใด",
     "questionImage": "",
     "choices": [
       "ป้องกันอาการคลื่นไส้อาเจียนจากยาเคมีบำบัดที่มีความเสี่ยงสูงมาก (Highly Emetogenic Chemotherapy: HEC เช่น Cisplatin หรือ AC regimen)",
@@ -181275,23 +181502,23 @@ window.QUIZ_OFFLINE_DB = [
     "topic": "8. Infectious diseases",
     "subtopic": "8.1 HIV & Opportunistic Infections",
     "track": "Clinic",
-    "caseContext": "",
-    "caseStem": "",
-    "question": "จากกรณีศึกษาข้างต้นคาดว่าผู้ป่วยติดเชื้อตัวใด",
+    "caseContext": "ผู้ป่วยชายไทยอายุ 35 ปี ได้รับการวินิจฉัยติดเชื้อ HIV (ผลตรวจ $CD4$ count 180 cells/$mm^3$) มาพบแพทย์ด้วยอาการเจ็บแสบในปาก กลืนอาหารลำบาก ตรวจร่างกายในช่องปากพบแผ่นฝ้าสีขาวหนาคล้ายคราบนม (white curd-like plaque) บริเวณกระพุ้งแก้มและลิ้น สามารถขูดหลุดออกได้ และเมื่อขูดออกพบเยื่อบุใต้รอยโรคมีสีแดงและมีเลือดซึมเล็กน้อย",
+    "caseStem": "ผู้ป่วยชายไทยอายุ 35 ปี ได้รับการวินิจฉัยติดเชื้อ HIV (ผลตรวจ $CD4$ count 180 cells/$mm^3$) มาพบแพทย์ด้วยอาการเจ็บแสบในปาก กลืนอาหารลำบาก ตรวจร่างกายในช่องปากพบแผ่นฝ้าสีขาวหนาคล้ายคราบนม (white curd-like plaque) บริเวณกระพุ้งแก้มและลิ้น สามารถขูดหลุดออกได้ และเมื่อขูดออกพบเยื่อบุใต้รอยโรคมีสีแดงและมีเลือดซึมเล็กน้อย",
+    "question": "จากอาการและรอยโรคข้างต้น ผู้ป่วยรายนี้ติดเชื้อก่อโรคชนิดใด",
     "questionImage": "",
     "choices": [
-      "Candida albican",
+      "Candida albicans",
       "Malassezia furfur",
-      "Tricosporum spp.",
+      "Trichosporon spp.",
       "Epidermophyton spp.",
-      "Cryptococcus neoforman"
+      "Cryptococcus neoformans"
     ],
     "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Candida albican<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก Candida albican เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ HIV infection โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Malassezia furfur): Malassezia furfur เป็นเชื้อรากลุ่มยีสต์ที่ก่อโรคเกลื้อน (Pityriasis versicolor) หรือ Seborrheic dermatitis ไม่ได้ก่อรอยโรคแผ่นฝ้าขาวหนาที่กระพุ้งแก้ม<br>• ข้อ ค. (Tricosporum spp.): Trichosporon spp. เป็นเชื้อรายีสต์ที่มักก่อโรคติดเชื้อที่เส้นผม เช่น White piedra หรือก่อ systemic infection ในผู้ป่วยภูมิคุ้มกันบกพร่องรุนแรง<br>• ข้อ ง. (Epidermophyton spp.): Epidermophyton spp. เป็นเชื้อรากลุ่ม Dermatophyte ที่ก่อโรคกลากตามผิวหนัง เล็บ หรือขาหนีบ (Tinea) ไม่ก่อรอยโรคบนเยื่อบุช่องปาก<br>• ข้อ จ. (Cryptococcus neoforman): Cryptococcus neoformans เป็น encapsulated yeast มักก่อการติดเชื้อที่เยื่อหุ้มสมอง (Cryptococcal meningitis) หรือปอดในผู้ป่วยที่มี CD4 ต่ำ ไม่ได้แสดงอาการเป็น oral thrush",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Candida albicans<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยติดเชื้อ HIV ที่มีระดับภูมิคุ้มกันบกพร่อง ($CD4$ count < 200 cells/$mm^3$) มีรอยโรคแผ่นฝ้าขาวหนาในช่องปากที่ขูดออกได้และพบพื้นผิวเยื่อบุสีแดงเลือดซึม ซึ่งเป็นลักษณะทางคลินิกจำเพาะของ Pseudomembranous candidiasis (Oral thrush) โดยเชื้อก่อโรคที่เป็นสาเหตุหลักคือ Candida albicans<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. Malassezia furfur: เป็นเชื้อรากลุ่มยีสต์ที่ก่อโรคเกลื้อน (Pityriasis versicolor) หรือ Seborrheic dermatitis บริเวณผิวหนัง ไม่ก่อรอยโรคแผ่นฝ้าขาวบนเยื่อบุช่องปาก<br>• ข้อ ค. Trichosporon spp.: เป็นเชื้อรายีสต์ที่ก่อโรคติดเชื้อที่เส้นผม เช่น White piedra หรือก่อภาวะ Disseminated infection ในผู้ป่วยที่มีภาวะเม็ดเลือดขาวต่ำอย่างรุนแรง (Neutropenia)<br>• ข้อ ง. Epidermophyton spp.: เป็นเชื้อรากลุ่ม Dermatophytes ที่ก่อโรคกลาก (Tinea) ตามผิวหนัง เล็บ หรือขาหนีบ ไม่ก่อรอยโรคบริเวณเยื่อบุช่องปาก<br>• ข้อ จ. Cryptococcus neoformans: เป็น Encapsulated yeast ที่มักก่อโรคเยื่อหุ้มสมองอักเสบ (Cryptococcal meningitis) หรือการติดเชื้อที่ปอดในผู้ป่วยที่มีภูมิคุ้มกันบกพร่อง ไม่ได้แสดงอาการเป็น oral thrush",
     "answerImage": "",
     "note": "ข้อ 38 (PLE_CC1_2561_Key.md)",
     "examType": "ข้อสอบจริง",
-    "examYear": "2561",
+    "examYear": "2561.0",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -189269,7 +189496,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "แพทย์สั่งใช้ยา phenobarbital ให้กับผู้ป่วย แต่ผู้ป่วยได้รับยา phenytoin เกิดอาการไม่พึงประสงค์เกี่ยวกับยาจน ต้องเข้ารับการรักษาที่โรงพยาบาลเป็นระยะเวลา 10 วัน แต่หลังการรักษาผู้ป่วยก็หายเป็นปกติ ความคลาดเคลื่อน ทางยาที่เกิดขึ้นนี ตาม NCC MERP จัดอยู่ในระดับใด",
+    "question": "[ย้ายไป 1. Pharmacy Laws & Ethics::245] แพทย์สั่งใช้ยา phenobarbital ให้กับผู้ป่วย แต่ผู้ป่วยได้รับยา phenytoin เกิดอาการไม่พึงประสงค์เกี่ยวกับยาจน ต้องเข้ารับการรักษาที่โรงพยาบาลเป็นระยะเวลา 10 วัน แต่หลังการรักษาผู้ป่วยก็หายเป็นปกติ ความคลาดเคลื่อน ทางยาที่เกิดขึ้นนี ตาม NCC MERP จัดอยู่ในระดับใด",
     "questionImage": "",
     "choices": [
       "Donepezil 5 mg HS",
@@ -189897,21 +190124,21 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "ข้อใดผิดเกี่ยวกับการรับประทาน Ergotamine",
+    "question": "ข้อใดไม่ถูกต้องเกี่ยวกับคำแนะนำการรับประทานยา Ergotamine tartrate ร่วมกับ Caffeine ในการรักษาอาการปวดศีรษะไมเกรนเฉียบพลัน",
     "questionImage": "",
     "choices": [
-      "รับประทาน 2 เม็ด ทันทีที่มีอาการ",
-      "รอ 1 ชั่วโมง ถ้ายังมีอาการให้ทานเพิ่ม",
-      "รับประทานยาอีก 1 เม็ด หากอาการไม่ดีขึ้น ทุก 30 นาที",
-      "รับประทานได้ไม่เกิน 6 เม็ด ต่อการปวด 1 ครั้ง",
-      "รับประทานไม่เกิน 10 เม็ด ต่อสัปดาห์"
+      "รับประทาน 1-2 เม็ด ทันทีที่เริ่มมีอาการปวดศีรษะ",
+      "รับประทานยาซ้ำ 1 เม็ด ทุก 1 ชั่วโมง หากอาการปวดยังไม่ดีขึ้น",
+      "รับประทานยาซ้ำ 1 เม็ด ทุก 30 นาที หากอาการปวดยังไม่ดีขึ้น",
+      "รับประทานได้สูงสุดไม่เกิน 6 เม็ด ต่อการปวด 1 ครั้ง หรือต่อวัน",
+      "รับประทานได้สูงสุดไม่เกิน 10 เม็ด ต่อสัปดาห์"
     ],
-    "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. รับประทาน 2 เม็ด ทันทีที่มีอาการ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก รับประทาน 2 เม็ด ทันทีที่มีอาการ เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ Hypertension โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (รับประทาน 2 เม็ด ทันทีที่มีอาการ): การรับประทาน 2 เม็ด (หรือ 1-2 เม็ดขึ้นกับขนาดยา) ทันทีที่มีอาการเป็นวิธีมาตรฐานเพื่อระงับอาการปวดไมเกรนอย่างรวดเร็ว<br>• ข้อ ค. (รับประทานยาอีก 1 เม็ด หากอาการไม่ดีขึ้น ทุก 30 นาที): การรับประทานยาอีก 1 เม็ดหากอาการไม่ดีขึ้นสามารถทำได้ทุก 30-60 นาที แต่ต้องไม่เกินขนาดสูงสุดต่อวัน<br>• ข้อ ง. (รับประทานได้ไม่เกิน 6 เม็ด ต่อการปวด 1 ครั้ง): การรับประทานไม่เกิน 6 เม็ดต่อการปวด 1 ครั้ง (หรือต่อวัน) เป็นข้อแนะนำที่ถูกต้องเพื่อป้องกันผลข้างเคียงหลอดเลือดหดตัวรุนแรง (Ergotism)<br>• ข้อ จ. (รับประทานไม่เกิน 10 เม็ด ต่อสัปดาห์): การรับประทานไม่เกิน 10 เม็ดต่อสัปดาห์เป็นขนาดยาสูงสุดที่ยอมรับได้เพื่อป้องกันการได้รับยาเกินขนาดสะสม",
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. รับประทานยาซ้ำ 1 เม็ด ทุก 1 ชั่วโมง หากอาการปวดยังไม่ดีขึ้น<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามแนวทางการรักษาโรคปวดศีรษะไมเกรนเฉียบพลัน การรับประทานยา Ergotamine tartrate + Caffeine ที่ถูกต้องคือ รับประทาน 1-2 เม็ดทันทีเมื่อเริ่มมีอาการปวด หากอาการยังไม่ทุเลา ให้รับประทานซ้ำครั้งละ 1 เม็ด ทุก 30 นาที (ไม่ใช่ทุก 1 ชั่วโมง) โดยจำกัดขนาดสูงสุดไม่เกิน 6 เม็ดต่อวัน และไม่เกิน 10 เม็ดต่อสัปดาห์ ดังนั้นข้อความในข้อ ข. จึงไม่ถูกต้องตามหลักการบริหารยา<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป็นคำแนะนำที่ถูกต้อง ยาจะมีประสิทธิภาพสูงสุดเมื่อรับประทาน 1-2 เม็ด ทันทีที่เริ่มมีอาการปวดศีรษะระยะแรก (early onset)<br>• ข้อ ค.: เป็นคำแนะนำที่ถูกต้อง หากอาการปวดไม่ดีขึ้น สามารถรับประทานซ้ำครั้งละ 1 เม็ด ได้ทุก 30 นาที<br>• ข้อ ง.: เป็นคำแนะนำที่ถูกต้อง การจำกัดขนาดยาสูงสุดไม่เกิน 6 เม็ดต่อวัน เพื่อป้องกันภาวะหลอดเลือดหดเกร็งรุนแรง (severe peripheral vasospasm หรือ Ergotism)<br>• ข้อ จ.: เป็นคำแนะนำที่ถูกต้อง การจำกัดขนาดยาสูงสุดไม่เกิน 10 เม็ดต่อสัปดาห์ มีความสำคัญเพื่อป้องกันการเกิดภาวะปวดศีรษะจากการใช้ยาเกินขนาด (Medication overuse headache: MOH) และความเป็นพิษสะสม",
     "answerImage": "",
     "note": "ข้อ 2 (PLE_CC1_2560 22 April Set 1.md)",
     "examType": "ข้อสอบจริง",
-    "examYear": "2560",
+    "examYear": "2560.0",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -189981,7 +190208,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "ต่อไปนี้เป็นSide effect ที่เกิดจาการใช้ยาAmitriptyline ยกเว้น",
+    "question": "ข้อใดต่อไปนี้ไม่ใช่ผลข้างเคียงที่มักพบจากการใช้ยา Amitriptyline",
     "questionImage": "",
     "choices": [
       "Sedation",
@@ -189990,12 +190217,12 @@ window.QUIZ_OFFLINE_DB = [
       "Urinary retention",
       "Hyperuricemia"
     ],
-    "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Sedation<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก Sedation เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ Hypertension โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Dry mouth): อาการเหล่านี้เกิดจากการที่ยาไปจับและปิดกั้น Muscarinic, Histamine H1 หรือ Alpha-1 receptors ตามลำดับ ถือเป็นผลข้างเคียงที่อธิบายได้จากตัวยา<br>• ข้อ ค. (Orthostatic hypotension): อาการเหล่านี้เกิดจากการที่ยาไปจับและปิดกั้น Muscarinic, Histamine H1 หรือ Alpha-1 receptors ตามลำดับ ถือเป็นผลข้างเคียงที่อธิบายได้จากตัวยา<br>• ข้อ ง. (Urinary retention): อาการเหล่านี้เกิดจากการที่ยาไปจับและปิดกั้น Muscarinic, Histamine H1 หรือ Alpha-1 receptors ตามลำดับ ถือเป็นผลข้างเคียงที่อธิบายได้จากตัวยา<br>• ข้อ จ. (Hyperuricemia): Hyperuricemia มักเกิดจากยาขับปัสสาวะกลุ่ม Thiazide หรือ Loop diuretics เนื่องจากรบกวนการหลั่งกรดยูริกที่ท่อไต ไม่พบว่าเป็นผลข้างเคียงหลักของ TCAs",
+    "answer": 5,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Hyperuricemia<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Hyperuricemia ไม่ใช่ผลข้างเคียงที่พบได้จากการใช้ยา Amitriptyline แต่มักเกิดจากยาอื่นเช่น Thiazide หรือ Loop diuretics ส่วน Amitriptyline เป็นยาในกลุ่ม Tricyclic antidepressants ที่มีผลข้างเคียงจำเพาะจากฤทธิ์ Anticholinergic, Antihistaminic และ Anti-alpha-1<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Sedation): เป็นผลข้างเคียงที่พบบ่อยจากฤทธิ์ต้าน Histamine H1 receptors ของยา Amitriptyline<br>• ข้อ ข. (Dry mouth): เป็นผลข้างเคียงจากฤทธิ์ Anticholinergic (Antimuscarinic) ของยา<br>• ข้อ ค. (Orthostatic hypotension): เป็นผลข้างเคียงจากฤทธิ์ Blockade ที่ Alpha-1 adrenergic receptors ของยา<br>• ข้อ ง. (Urinary retention): เป็นผลข้างเคียงจากฤทธิ์ Anticholinergic ที่ทำให้กระเพาะปัสสาวะคลายตัวและหูรูดหดตัว",
     "answerImage": "",
     "note": "ข้อ 4 (PLE_CC1_2547.md)",
     "examType": "ข้อสอบจริง",
-    "examYear": "2547",
+    "examYear": "2547.0",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -190440,21 +190667,21 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "[การใช้ยา Ergotamine อย่างปลอดภัยและถูกต้อง]\nคำแนะนำและขนาดยามาตรฐานในการรับประทานยาเม็ด Ergotamine / Caffeine สำหรับรักษาอาการปวดศีรษะไมเกรนเฉียบพลัน",
     "caseStem": "[การใช้ยา Ergotamine อย่างปลอดภัยและถูกต้อง]\nคำแนะนำและขนาดยามาตรฐานในการรับประทานยาเม็ด Ergotamine / Caffeine สำหรับรักษาอาการปวดศีรษะไมเกรนเฉียบพลัน",
-    "question": "ข้อใดถูกเกี่ยวกับวิธีการรับประทานยา ergotamine",
+    "question": "ข้อใดถูกต้องเกี่ยวกับวิธีการรับประทานยา ergotamine",
     "questionImage": "",
     "choices": [
-      "รับประทานไม่เกินวันละ 5 mg/day หรือ 8 mg/week",
-      "รับประทานไม่เกินวันละ 6 mg/day หรือ 10 mg/week",
-      "รับประทาน 1-2 เม็ดเมื่อมีอาการ รับประทานซ้ำได้ภายหลัง 60 นาที ไม่เกิน 6 เม็ดต่อวัน และไม่เกิน 10 เม็ดต่อสัปดาห์",
-      "ใช้ในหญิงตั้งครรภ์ได้",
-      "รับประทานร่วมกับ clarithromycin ได้"
+      "รับประทานครั้งละ 1-2 เม็ด เมื่อมีอาการ และรับประทานซ้ำได้ทุก 30 นาที โดยห้ามเกิน 6 mg ต่อวัน และ 10 mg ต่อสัปดาห์",
+      "รับประทานครั้งละ 1-2 เม็ด เมื่อมีอาการ และรับประทานซ้ำได้ทุก 60 นาที โดยห้ามเกิน 5 mg ต่อวัน และ 8 mg ต่อสัปดาห์",
+      "รับประทานครั้งละ 3 เม็ด เมื่อมีอาการ และรับประทานซ้ำได้ทุก 30 นาที โดยห้ามเกิน 10 mg ต่อวัน และ 20 mg ต่อสัปดาห์",
+      "รับประทานครั้งละ 1 เม็ด เมื่อมีอาการ และรับประทานซ้ำได้ทุก 120 นาที โดยห้ามเกิน 4 mg ต่อวัน และ 6 mg ต่อสัปดาห์",
+      "รับประทานครั้งละ 2-3 เม็ด เมื่อมีอาการ และรับประทานซ้ำได้ทุก 60 นาที โดยห้ามเกิน 8 mg ต่อวัน และ 14 mg ต่อสัปดาห์"
     ],
-    "answer": 3,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. รับประทาน 1-2 เม็ดเมื่อมีอาการ รับประทานซ้ำได้ภายหลัง 60 นาที ไม่เกิน 6 เม็ดต่อวัน และไม่เกิน 10 เม็ดต่อสัปดาห์<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>วิธีการรับประทานยาแก้ปวดไมเกรนสูตรผสม Ergotamine tartrate 1 mg บวก Caffeine 100 mg ที่ถูกต้องตามมาตรฐานคือ รับประทาน 1-2 เม็ดทันทีเมื่อเริ่มมีอาการปวดศีรษะ หากอาการไม่ดีขึ้นสามารถรับประทานซ้ำได้ 1 เม็ดทุก 30-60 นาที โดยกำหนดขนาดยาสูงสุดไม่เกิน 6 เม็ดต่อวัน (6 mg/day) และไม่เกิน 10 เม็ดต่อสัปดาห์ (10 mg/week) เพื่อป้องกันภาวะ ergotism และ medication overuse headache<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. รับประทานไม่เกินวันละ 5 mg/day หรือ 8 mg/week: ผิด เพราะเกณฑ์มาตรฐานระดับสากลคือ 6 mg/day และ 10 mg/week<br>• ข้อ ข. รับประทานไม่เกินวันละ 6 mg/day หรือ 10 mg/week: แม้ตัวเลขขนาดมิลลิกรัมถูกต้อง แต่ข้อความในข้อ ค อธิบายทั้งวิธีเริ่มยา การรับประทานซ้ำ และเพดานขนาดยาสูงสุดต่อวัน/สัปดาห์ได้อย่างสมบูรณ์และตรงตามข้อสอบสภาฯ ที่สุด<br>• ข้อ ง. ใช้ในหญิงตั้งครรภ์ได้: ห้ามใช้เด็ดขาดในสตรีมีครรภ์ (Pregnancy Category X)<br>• ข้อ จ. รับประทานร่วมกับ clarithromycin ได้: ห้ามใช้ร่วมกันเด็ดขาดเนื่องจาก clarithromycin เป็น potent CYP3A4 inhibitor",
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. รับประทานครั้งละ 1-2 เม็ด เมื่อมีอาการ และรับประทานซ้ำได้ทุก 30 นาที โดยห้ามเกิน 6 mg ต่อวัน และ 10 mg ต่อสัปดาห์<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ขนาดยามาตรฐานของ Ergotamine tartrate 1 mg ร่วมกับ Caffeine 100 mg สำหรับรักษาไมเกรนเฉียบพลัน คือรับประทาน 1-2 เม็ดเมื่อเริ่มมีอาการปวดศีรษะ สามารถรับประทานซ้ำได้ทุก 30 นาที แต่ต้องไม่เกิน 6 เม็ด (mg) ต่อวัน และไม่เกิน 10 เม็ด (mg) ต่อสัปดาห์ เพื่อป้องกันพิษจากยา ergotism และภาวะปวดศีรษะจากการใช้ยาเกิน (medication overuse headache)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2. ผิด เพราะระยะเวลาห่างและขนาดยาสูงสุดต่อวัน/สัปดาห์ไม่ตรงตามเกณฑ์มาตรฐาน<br>• ข้อ 3. ผิด เพราะขนาดยาเริ่มต้นและขนาดยาสูงสุดต่อวันสูงเกินไปเสี่ยงเกิดอันตราย<br>• ข้อ 4. ผิด เพราะระยะเวลาห่างในการกินซ้ำนานเกินไป (120 นาที) และขนาดยาสูงสุดต่อวันต่ำเกินไป<br>• ข้อ 5. ผิด เพราะขนาดยาเริ่มต้นและขนาดยาสูงสุดไม่ถูกต้องตามข้อกำหนดทางคลินิก",
     "answerImage": "",
     "note": "[SOURCE: Pharma Plus เล่มม่วง 2 - ข้อสอบย้อนหลัง PLE-CC1 ปี 2564 วันที่ 2 ข้อ 47]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2564",
+    "examYear": "2564.0",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -191358,7 +191585,7 @@ window.QUIZ_OFFLINE_DB = [
       "Topiramate",
       "Valproic acid"
     ],
-    "answer": 1,
+    "answer": 2,
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Ergotamine<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยมีอาการปวดไมเกรน 1-2 ครั้งต่อเดือน ซึ่งจัดเป็นกลุ่มที่มีความถี่น้อย (infrequent attack) จึงควรเลือกใช้ยาบรรเทาอาการเฉียบพลัน (Acute treatment) เช่น Ergotamine หรือ Triptans โดยไม่จำเป็นต้องให้ยาป้องกันการเกิดไมเกรนระยะยาว<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Propranolol เป็นยาป้องกันการเกิดไมเกรน (Prophylaxis) ไม่เหมาะสำหรับผู้ป่วยที่มีอาการนานๆ ครั้ง<br>• ข้อ ค.: Amitriptyline เป็นยาป้องกันไมเกรนกลุ่ม Tricyclic antidepressant<br>• ข้อ ง.: Topiramate เป็นยากันชักที่ใช้เป็นยาป้องกันไมเกรน<br>• ข้อ จ.: Valproic acid เป็นยากันชักที่ใช้เป็นยาป้องกันไมเกรน",
     "answerImage": "",
     "note": "รุ่น RxCU83",
@@ -192565,8 +192792,8 @@ window.QUIZ_OFFLINE_DB = [
     "topic": "10. Psychiatric",
     "subtopic": "10.3 Anxiety/depression",
     "track": "Clinic",
-    "caseContext": "สถานการณ์ที่ 3: นายเอกพาน้องชายมาพบแพทย์ เนื่องจากน้องชายมีอาการซึมเศร้าตลอดเวลา รู้สึกสิ้นหวัง ไม่อยากทำอะไรมาประมาณ 1 เดือน ตรวจร่างกายไม่พบความผิดปกติทางกาย แพทย์วินิจฉัยว่าเป็นโรคซึมเศร้า (Major Depressive Disorder)",
-    "caseStem": "สถานการณ์ที่ 3: นายเอกพาน้องชายมาพบแพทย์ เนื่องจากน้องชายมีอาการซึมเศร้าตลอดเวลา รู้สึกสิ้นหวัง ไม่อยากทำอะไรมาประมาณ 1 เดือน ตรวจร่างกายไม่พบความผิดปกติทางกาย แพทย์วินิจฉัยว่าเป็นโรคซึมเศร้า (Major Depressive Disorder)",
+    "caseContext": "นายเอกพาน้องชายมาพบแพทย์ เนื่องจากน้องชายมีอาการซึมเศร้าตลอดเวลา รู้สึกสิ้นหวัง ไม่อยากทำอะไรมาประมาณ 1 เดือน ตรวจร่างกายไม่พบความผิดปกติทางกาย แพทย์วินิจฉัยว่าเป็นโรคซึมเศร้า (Major Depressive Disorder)",
+    "caseStem": "นายเอกพาน้องชายมาพบแพทย์ เนื่องจากน้องชายมีอาการซึมเศร้าตลอดเวลา รู้สึกสิ้นหวัง ไม่อยากทำอะไรมาประมาณ 1 เดือน ตรวจร่างกายไม่พบความผิดปกติทางกาย แพทย์วินิจฉัยว่าเป็นโรคซึมเศร้า (Major Depressive Disorder)",
     "question": "ยาต้านอาการซึมเศร้าขนานแรกที่เหมาะสมที่สุดในการเริ่มรักษาสำหรับน้องชายของนายเอกคือข้อใด",
     "questionImage": "",
     "choices": [
@@ -192577,7 +192804,7 @@ window.QUIZ_OFFLINE_DB = [
       "Diazepam"
     ],
     "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Sertraline<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Sertraline เป็นยากลุ่ม Selective Serotonin Reuptake Inhibitors (SSRIs) ซึ่งเป็นยาต้านอาการซึมเศร้าที่เป็นทางเลือกแรก (First-line treatment) สำหรับรักษาโรคซึมเศร้า (Major Depressive Disorder) เนื่องจากมีประสิทธิภาพดีและมีความปลอดภัยสูง ทนต่อยาได้ดีเมื่อเทียบกับยากลุ่มอื่น<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Lithium carbonate): Lithium carbonate เป็นยาควบคุมอารมณ์ (Mood stabilizer) ใช้รักษาโรคอารมณ์สองขั้ว (Bipolar disorder) หรือเป็นยาเสริมในการรักษา MDD ที่ดื้อยา ไม่ใช่ยาเดี่ยวขนานแรก<br>• ข้อ ค. (Clozapine): Clozapine เป็นยาต้านโรคจิตกลุ่มรุ่นที่สอง (Atypical antipsychotic) สงวนไว้สำหรับจิตเภทดื้อยา (Treatment-resistant schizophrenia) ไม่ใช่ยาต้านเศร้า<br>• ข้อ ง. (Chlorpromazine): Chlorpromazine เป็นยารักษาโรคจิตกลุ่มดั้งเดิม (First-generation antipsychotic) ไม่มีข้อบ่งใช้เป็นยาหลักในการรักษาโรคซึมเศร้า<br>• ข้อ จ. (Diazepam): Diazepam เป็นยากลุ่ม Benzodiazepine มีฤทธิ์คลายความวิตกกังวลและระงับประสาท ไม่มีฤทธิ์ต้านอาการซึมเศร้า",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. Sertraline<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Sertraline เป็นยากลุ่ม Selective Serotonin Reuptake Inhibitors (SSRIs) ซึ่งเป็นยาต้านอาการซึมเศร้าที่เป็นทางเลือกแรก (First-line treatment) สำหรับรักษาโรคซึมเศร้า (Major Depressive Disorder) เนื่องจากมีประสิทธิภาพดีและมีความปลอดภัยสูง ทนต่อยาได้ดีเมื่อเทียบกับยากลุ่มอื่น<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: Lithium carbonate เป็นยาควบคุมอารมณ์ (Mood stabilizer) ใช้รักษาโรคอารมณ์สองขั้ว (Bipolar disorder) หรือเป็นยาเสริมในการรักษา MDD ที่ดื้อยา ไม่ใช่ยาเดี่ยวขนานแรก<br>• ข้อ 3.: Clozapine เป็นยาต้านโรคจิตกลุ่มรุ่นที่สอง (Atypical antipsychotic) สงวนไว้สำหรับจิตเภทดื้อยา (Treatment-resistant schizophrenia) ไม่ใช่ยาต้านเศร้า<br>• ข้อ 4.: Chlorpromazine เป็นยารักษาโรคจิตกลุ่มดั้งเดิม (First-generation antipsychotic) ไม่มีข้อบ่งใช้เป็นยาหลักในการรักษาโรคซึมเศร้า<br>• ข้อ 5.: Diazepam เป็นยากลุ่ม Benzodiazepine มีฤทธิ์คลายความวิตกกังวลและระงับประสาท ไม่มีฤทธิ์ต้านอาการซึมเศร้า",
     "answerImage": "",
     "note": "ข้อ 13 Pharma Plus เล่มม่วง (เฉลยข้อ จ)",
     "examType": "แบบฝึกหัด",
@@ -193271,21 +193498,21 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "เจ้าหน้าที่สาธารณสุขเข้าตรวจสอบร้านยาแผนปัจจุบัน (ข.ย.1) แห่งหนึ่ง พบว่ามีการครอบครองและจำหน่ายยาแผนปัจจุบันหลายรายการ โดยรายการที่ 3 ตรวจพบยา Diazepam ชนิดเม็ดรับประทาน",
     "caseStem": "เจ้าหน้าที่สาธารณสุขเข้าตรวจสอบร้านยาแผนปัจจุบัน (ข.ย.1) แห่งหนึ่ง พบว่ามีการครอบครองและจำหน่ายยาแผนปัจจุบันหลายรายการ โดยรายการที่ 3 ตรวจพบยา Diazepam ชนิดเม็ดรับประทาน",
-    "question": "การจำหน่ายยา Diazepam ในร้านขายยาแผนปัจจุบัน (ข.ย.1) มีความผิดตามกฎหมายหรือไม่ อย่างไร",
+    "question": "การจำหน่ายยา Diazepam ในร้านขายยาแผนปัจจุบัน (ข.ย.1) มีความถูกต้องตามกฎหมายหรือไม่ และจัดเป็นวัตถุประเภทยาใด",
     "questionImage": "",
     "choices": [
-      "ผิดกฎหมาย เนื่องจาก Diazepam จัดเป็นวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 2 (วจ. 2) ซึ่งห้ามจำหน่ายในร้านยาทั่วไป",
-      "ไม่ผิดกฎหมาย เนื่องจากเป็นยาอันตรายที่เภสัชกรสามารถจ่ายได้ตามดุลยพินิจ",
-      "ไม่ผิดกฎหมาย เนื่องจากเป็นยาควบคุมพิเศษที่จ่ายได้เมื่อมีใบสั่งยาจากแพทย์",
+      "ไม่ผิดกฎหมาย เนื่องจาก Diazepam เป็นวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 4 ซึ่งร้านยาสามารถจำหน่ายได้ตามระเบียบที่กฎหมายกำหนด",
+      "ผิดกฎหมาย เนื่องจาก Diazepam จัดเป็นวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 2 ซึ่งห้ามจำหน่ายในร้านยาทั่วไป",
+      "ไม่ผิดกฎหมาย เนื่องจากเป็นยาอันตรายที่เภสัชกรสามารถจ่ายได้ทั่วไปโดยไม่ต้องทำบัญชี",
       "ผิดกฎหมาย เนื่องจาก Diazepam เป็นยาเสพติดให้โทษประเภท 2",
-      "ผิดกฎหมาย เนื่องจาก Diazepam เป็นวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 4"
+      "ผิดกฎหมาย เนื่องจากร้านขายยาแผนปัจจุบันไม่ได้รับอนุญาตให้จำหน่ายวัตถุออกฤทธิ์ทุกประเภท"
     ],
     "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. ผิดกฎหมาย เนื่องจาก Diazepam จัดเป็นวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 2 (วจ. 2) ซึ่งห้ามจำหน่ายในร้านยาทั่วไป<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามพระราชบัญญัติวัตถุที่ออกฤทธิ์ต่อจิตและประสาท ยา Diazepam ได้รับการยกระดับการควบคุมเป็น วัตถุออกฤทธิ์ในประเภท 2 (วจ. 2) ซึ่งห้ามมิให้ผู้รับอนุญาตขายยาแผนปัจจุบัน (ร้านยา ข.ย.1) ผลิต ขาย หรือมีไว้ในครอบครอง โดยการสั่งจ่ายยาประเภทนี้สามารถกระทำได้เฉพาะในสถานพยาบาลโดยแพทย์หรือทันตแพทย์เท่านั้น การจำหน่ายในร้านยาจึงมีความผิดตามกฎหมาย<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: และ ข้อ ค. ผิด เพราะ Diazepam ไม่ใช่ยาอันตรายหรือยาควบคุมพิเศษธรรมดา แต่เป็น วจ. 2<br>• ข้อ ค.: ข้อ ข. และ ข้อ ค. ผิด เพราะ Diazepam ไม่ใช่ยาอันตรายหรือยาควบคุมพิเศษธรรมดา แต่เป็น วจ. 2<br>• ข้อ ง.: ผิด เพราะ Diazepam ไม่ใช่ยาเสพติดให้โทษ (Narcotics) แต่เป็นวัตถุออกฤทธิ์ต่อจิตและประสาท (Psychotropic substances)<br>• ข้อ จ.: ผิด เพราะเดิม Diazepam เคยเป็น วจ. 4 แต่ได้ถูกยกระดับเป็น วจ. 2 มานานแล้ว",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. ไม่ผิดกฎหมาย เนื่องจาก Diazepam เป็นวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 4 ซึ่งร้านยาสามารถจำหน่ายได้ตามระเบียบที่กฎหมายกำหนด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามพระราชบัญญัติวัตถุที่ออกฤทธิ์ต่อจิตและประสาท ยา Diazepam จัดเป็นวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 4 (วจ. 4) ซึ่งผู้รับอนุญาตขายยาแผนปัจจุบัน (ข.ย.1) สามารถมีไว้ในครอบครองและจำหน่ายได้ภายใต้เงื่อนไขการทำบัญชีและการควบคุมการจ่ายตามกฎหมาย<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: ผิด เพราะ Diazepam ไม่ใช่วัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 2<br>• ข้อ 3.: ผิด เพราะ Diazepam ไม่ใช่ยาอันตรายทั่วไป แต่เป็นวัตถุออกฤทธิ์ต่อจิตและประสาท<br>• ข้อ 4.: ผิด เพราะ Diazepam ไม่ใช่ยาเสพติดให้โทษ (Narcotics)<br>• ข้อ 5.: ผิด เพราะร้านยา ข.ย.1 สามารถจำหน่ายวัตถุออกฤทธิ์ประเภท 4 ได้ภายใต้เงื่อนไขที่กฎหมายกำหนด",
     "answerImage": "",
     "note": "ข้อ 83 (PLE_CC1_2562_Key.md)",
     "examType": "ข้อสอบจริง",
-    "examYear": "2562",
+    "examYear": "2562.0",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -196772,19 +196999,19 @@ window.QUIZ_OFFLINE_DB = [
     "topic": "11. Pulmonary",
     "subtopic": "11.2 Chronic Obstructive Pulmonary Disease (COPD)",
     "track": "Clinic",
-    "caseContext": "สถานการณ์ที่ 7 ผู้ป่วยชายคู่อายุ 45 ปี ได้รับการวินิจฉัยว่าเป็นโรคถุงลมโป่งพอง และได้รับใบสั่งยาลังนี้\nSalmeterol Inhaler 2 puffs bid\nIpratropium MDI 2 puffs qid\nผู้ป่วยได้รับยากลับบ้านดังต่อไปนี้\nSalbutamol inhaler พ่น 2 ที วันละ 2 ครั้ง เช้า เย็น\nIpratropium MDI พ่น 2 ที วันละ 4 ครั้ง เช้า กลางวัน เย็น และก่อนนอน",
-    "caseStem": "สถานการณ์ที่ 7 ผู้ป่วยชายคู่อายุ 45 ปี ได้รับการวินิจฉัยว่าเป็นโรคถุงลมโป่งพอง และได้รับใบสั่งยาลังนี้\nSalmeterol Inhaler 2 puffs bid\nIpratropium MDI 2 puffs qid\nผู้ป่วยได้รับยากลับบ้านดังต่อไปนี้\nSalbutamol inhaler พ่น 2 ที วันละ 2 ครั้ง เช้า เย็น\nIpratropium MDI พ่น 2 ที วันละ 4 ครั้ง เช้า กลางวัน เย็น และก่อนนอน",
-    "question": "ผู้ป่วยสงสัยว่าการรักษาโรคถุงลมโป่งพองที่เหมาะสมเป็นอย่างไร",
+    "caseContext": "ผู้ป่วยชายคู่อายุ 45 ปี ได้รับการวินิจฉัยว่าเป็นโรคถุงลมโป่งพอง (COPD)",
+    "caseStem": "ผู้ป่วยชายคู่อายุ 45 ปี ได้รับการวินิจฉัยว่าเป็นโรคถุงลมโป่งพอง (COPD)",
+    "question": "แนวทางการรักษาเริ่มต้นที่เหมาะสมสำหรับผู้ป่วยโรคถุงลมโป่งพอง (COPD) ตามหลักมาตรฐานสากลคือข้อใด",
     "questionImage": "",
     "choices": [
-      "ควรเริ่มการรักษาด้วยยาสเตียรอยด์ชนิดพ่น",
-      "ควรเริ่มการรักษาด้วยยาขยายหลอดลมชนิด beta-agonist",
-      "ควรเริ่มการรักษาด้วยยาขยายหลอดลมชนิด anticholinergic",
-      "ผู้ป่วยทุกรายควรได้รับยาสเตียรอยด์ชนิดพ่น สำหรับควบคุมอาการ",
-      "ผู้ป่วยทุกคนต้องได้รับยาสเตียรอยด์ชนิดกิน"
+      "ควรเริ่มการรักษาด้วยยาสเตียรอยด์ชนิดพ่นเดี่ยว",
+      "ควรเริ่มการรักษาด้วยยาขยายหลอดลมออกฤทธิ์ยาว (LABA หรือ LAMA)",
+      "ผู้ป่วยทุกรายควรได้รับยาสเตียรอยด์ชนิดพ่นร่วมด้วยเสมอเพื่อป้องกันอาการกำเริบ",
+      "ผู้ป่วยทุกคนต้องได้รับยาสเตียรอยด์ชนิดกินในการรักษาเบื้องต้น",
+      "ไม่จำเป็นต้องให้ยาใดๆ หากผู้ป่วยไม่มีอาการหอบเหนื่อยขณะพัก"
     ],
-    "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. ควรเริ่มการรักษาด้วยยาสเตียรอยด์ชนิดพ่น<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>เป็นทางเลือกที่ถูกต้องและสอดคล้องกับแนวทางการรักษามาตรฐาน<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (ควรเริ่มการรักษาด้วยยาขยายหลอดลมชนิด beta-agonist): การเริ่มรักษา COPD ควรพิจารณา long-acting bronchodilator (LAMA หรือ LABA) เดี่ยวๆ หรือร่วมกันตามกลุ่มอาการ มากกว่าการให้ short-acting เดี่ยวๆ ตลอด<br>• ข้อ ค. (ควรเริ่มการรักษาด้วยยาขยายหลอดลมชนิด anticholinergic): Anticholinergic เป็นกลุ่มยาหลัก แต่แนวทาง GOLD แนะนำการประเมินกลุ่ม ABE เพื่อเลือก LAMA หรือ LABA/LAMA ตามความเหมาะสมของผู้ป่วยแต่ละราย<br>• ข้อ ง. (ผู้ป่วยทุกรายควรได้รับยาสเตียรอยด์ชนิดพ่น สำหรับควบคุมอาการ): Inhaled corticosteroid มีข้อบ่งใช้เฉพาะในผู้ป่วย COPD ที่มี eosinophils สูงหรือมีประวัติติดเชื้อกำเริบบ่อย ไม่ได้ให้ในผู้ป่วยทุกราย<br>• ข้อ จ. (ผู้ป่วยทุกคนต้องได้รับยาสเตียรอยด์ชนิดกิน): Oral corticosteroid มีผลข้างเคียงต่อระบบทั่วร่างกายสูงมาก ห้ามใช้เป็นการรักษาควบคุมระยะยาวใน COPD เด็ดขาด",
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ควรเริ่มการรักษาด้วยยาขยายหลอดลมออกฤทธิ์ยาว (LABA หรือ LAMA)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามแนวทางเวชปฏิบัติ GOLD guideline การรักษาเริ่มต้นสำหรับผู้ป่วยโรคถุงลมโป่งพอง (COPD) ในกลุ่ม ABE แนะนำให้เริ่มด้วยยาขยายหลอดลมออกฤทธิ์ยาว (Long-acting bronchodilator) ได้แก่ LAMA หรือ LABA เพื่อลดอาการและป้องกันการกำเริบของโรค<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ห้ามใช้ Inhaled corticosteroid (ICS) ชนิดพ่นเดี่ยวๆ ในการรักษา COPD เนื่องจากไม่แนะนำตามหลักสากล และเพิ่มความเสี่ยงต่อการติดเชื้อปอดอักเสบ<br>• ข้อ ค.: Inhaled corticosteroid มีข้อบ่งใช้เฉพาะในผู้ป่วยที่มีระดับ blood eosinophils สูงหรือมีประวัติโรคหืดร่วม หรือมีอาการกำเริบบ่อย ไม่ได้ให้ในผู้ป่วย COPD ทุกราย<br>• ข้อ ง.: Oral corticosteroid มีผลข้างเคียงสูงมาก ใช้เฉพาะในกรณีรักษาโรคกำเริบเฉียบพลัน (Acute exacerbation) ระยะสั้นเท่านั้น ห้ามใช้ควบคุมอาการระยะยาว<br>• ข้อ จ.: ผู้ป่วย COPD แม้ไม่มีอาการขณะพัก แต่มีความผิดปรกติของการทำงานของปอดและจำเป็นต้องได้รับยาขยายหลอดลมเพื่อควบคุมโรคและชะลอการลดลงของ FEV1",
     "answerImage": "",
     "note": "ข้อ 39 เล่มม่วง",
     "examType": "แบบฝึกหัด",
@@ -197171,19 +197398,19 @@ window.QUIZ_OFFLINE_DB = [
     "topic": "11. Pulmonary",
     "subtopic": "11.1 Asthma (Adult & Pediatric)",
     "track": "Clinic",
-    "caseContext": "",
-    "caseStem": "",
-    "question": "ผู้ป่วยเป็นโรค asthma มีอาการหายใจหอบเหนื่อย ไอ แต่ไม่เคยมีอาการกำเริบจนต้องเข้ารพ. Med: Seretide (salmeterol/fluticasone propionate: 50/?) bid, Ventolin (salbutamol) prn, Avamys พ่นจมูก ใช้ยาพ่นถูกต้อง ตาม guideline asthma ไทย 2566 ควรปรับเปลี่ยนการรักษาเป็น regimen ใด ไม่รู้ตอนนี้คนไข้ได้ยาระดับไหนอยู่ ;-;",
+    "caseContext": "ผู้ป่วยเป็นโรคหืด (asthma) มีอาการหอบเหนื่อยและไอเป็นครั้งคราว ได้รับการรักษาด้วยยา Seretide (salmeterol/fluticasone propionate) วันละ 2 ครั้ง และ Ventolin (salbutamol) พ่นบรรเทาอาการ",
+    "caseStem": "ผู้ป่วยเป็นโรคหืด (asthma) มีอาการหอบเหนื่อยและไอเป็นครั้งคราว ได้รับการรักษาด้วยยา Seretide (salmeterol/fluticasone propionate) วันละ 2 ครั้ง และ Ventolin (salbutamol) พ่นบรรเทาอาการ",
+    "question": "จากข้อมูลข้างต้น หากต้องการปรับแนวทางการรักษาตามหลัก GINA 2023 ข้อใดเป็นสูตรการรักษาใน Step 3 สำหรับผู้ใหญ่และวัยรุ่น (Track 2)",
     "questionImage": "",
     "choices": [
       "High dose ICS และ as needed SABA",
-      "Low dose ICS+ LABA และ as need SABA",
+      "Low dose ICS-LABA (เช่น salmeterol/fluticasone) เป็นยาควบคุมอาการ และใช้ SABA เป็นยาบรรเทาอาการ",
       "Medium dose ICS-formoterol maintenance and reliever",
-      "Low dose ICS-formoterol maintenance and reliever",
+      "Medium dose ICS และ as needed SABA",
       "Oral Prednisolone 5 mg OD รับประทานต่อเนื่องระยะยาว"
     ],
-    "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. High dose ICS และ as needed SABA<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>เป็นทางเลือกที่ถูกต้องและสอดคล้องกับแนวทางการรักษามาตรฐาน<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Low dose ICS+ LABA และ as need SABA): การใช้ Formoterol ร่วมกับ Low-dose Budesonide เป็นการรักษาแบบ SMART หรือ AIR ที่แนะนำใน GINA Track 1 ไม่ใช่การเพิ่ม Step สูงสุดโดยตรง<br>• ข้อ ค. (Medium dose ICS-formoterol maintenance and reliever): Salmeterol เดี่ยวๆ ห้ามใช้เป็น monotherapy ในโรคหืดโดยไม่มี ICS เด็ดขาดเพราะเพิ่มอัตราการเสียชีวิตจาก severe asthma exacerbation<br>• ข้อ ง. (Low dose ICS-formoterol maintenance and reliever): Oral prednisolone ในขนาดสูงต่อเนื่องระยะยาวสงวนไว้ใช้ใน acute exacerbation เท่านั้น ไม่ใช้เป็น controller ทั่วไปเนื่องจากผลข้างเคียงรุนแรง<br>• ข้อ จ. (",
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Low dose ICS-LABA (เช่น salmeterol/fluticasone) เป็นยาควบคุมอาการ และใช้ SABA เป็นยาบรรเทาอาการ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามแนวทาง GINA 2023 สำหรับ Track 2 (ซึ่งใช้ SABA เป็น reliever) ใน Step 3 แนะนำให้ใช้ Low-dose ICS-LABA เป็นยาควบคุมอาการ (maintenance) ร่วมกับ SABA เมื่อมีอาการ (as needed)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. High dose ICS และ as needed SABA: เป็นแนวทางสำหรับ Step ที่สูงกว่าหรือเมื่อมีความจำเป็นเฉพาะ ไม่ใช่ข้อแนะนำมาตรฐานใน Step 3 ของ Track 2<br>• ข้อ ค. Medium dose ICS-formoterol maintenance and reliever: แนวทางนี้จัดอยู่ใน Track 1 (Maintenance and Reliver Therapy หรือ SMART) ซึ่งใช้ budesonide-formoterol หรือ eformoterol ไม่ใช่ salmeterol-fluticasone<br>• ข้อ ง. Medium dose ICS และ as needed SABA: ขนาด Medium dose ยังไม่จำเป็นสำหรับผู้ป่วยเริ่มต้นใน Step 3 เว้นแต่ควบคุมอาการไม่ได้ด้วย Low dose<br>• ข้อ จ. Oral Prednisolone 5 mg OD รับประทานต่อเนื่องระยะยาว: การใช้ systemic corticosteroid ระยะยาวมีผลข้างเคียงสูงมาก ไม่แนะนำให้ใช้เป็น controller ทั่วไป",
     "answerImage": "",
     "note": "ข้อ 55 เล่มม่วง",
     "examType": "แบบฝึกหัด",
@@ -200515,6 +200742,34 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "11. Pulmonary::172",
+    "itemNo": 170,
+    "category": "11. Pulmonary",
+    "topic": "11. Oncology",
+    "subtopic": "11.1 Chemotherapy-induced Nausea and Vomiting",
+    "track": "Clinic",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "สูตรการให้ยาผสมระหว่าง Aprepitant + Ondansetron + Dexamethasone มีข้อบ่งใช้ที่ได้รับการรับรองตามมาตรฐานแนวทางเวชปฏิบัติข้อใด",
+    "questionImage": "",
+    "choices": [
+      "ป้องกันอาการคลื่นไส้อาเจียนจากยาเคมีบำบัดที่มีความเสี่ยงสูงมาก (Highly Emetogenic Chemotherapy: HEC เช่น Cisplatin หรือ AC regimen)",
+      "รักษาโรคกระเพาะอาหารอักเสบเฉียบพลันจากความเครียด",
+      "ป้องกันอาการเมารถเมาเรือจากการเดินทาง (Motion sickness)",
+      "รักษาอาการสะอึกเรื้อรังที่ไม่ทราบสาเหตุ",
+      "รักษาอาการแพ้ท้องคลื่นไส้อาเจียนในสตรีมีครรภ์ระยะแรก"
+    ],
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. ป้องกันอาการคลื่นไส้อาเจียนจากยาเคมีบำบัดที่มีความเสี่ยงสูงมาก (Highly Emetogenic Chemotherapy: HEC เช่น Cisplatin หรือ AC regimen)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Aprepitant (NK1 receptor antagonist) ร่วมกับ Ondansetron (5-HT3 receptor antagonist) และ Dexamethasone (Corticosteroid) เป็นสูตรมาตรฐานระดับสากลในการป้องกันภาวะคลื่นไส้อาเจียนจากยาเคมีบำบัดกลุ่ม Highly Emetogenic Chemotherapy (HEC) โดยออกฤทธิ์เสริมกันในการยับยั้งตัวรับที่เกี่ยวข้องกับศูนย์ควบคุมการอาเจียน<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2. การรักษาโรคกระเพาะอาหารอักเสบเฉียบพลัน: ใช้ยาลดกรด เช่น Proton pump inhibitors หรือ H2-receptor antagonists<br>• ข้อ 3. การป้องกันอาการเมารถเมาเรือ: ใช้ยาในกลุ่ม Antihistamines เช่น Dimenhydrinate หรือ Anticholinergics เช่น Scopolamine<br>• ข้อ 4. การรักษาอาการสะอึกเรื้อรัง: ใช้ยาเช่น Chlorpromazine หรือ Baclofen<br>• ข้อ 5. การรักษาอาการแพ้ท้องในสตรีมีครรภ์: ใช้ Pyridoxine (Vitamin B6) ร่วมกับ Doxylamine",
+    "answerImage": "",
+    "note": "PLE-CC1 ปี 2566 Day 2 ข้อ 1 [ย้ายจาก 8. Infectious diseases::166]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2566.0",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "12. GynaecologicGenitourinary::3",
     "itemNo": 1,
     "category": "12. GynaecologicGenitourinary",
@@ -201821,22 +202076,22 @@ window.QUIZ_OFFLINE_DB = [
     "id": "12. GynaecologicGenitourinary::49",
     "itemNo": 47,
     "category": "12. GynaecologicGenitourinary",
-    "topic": "12. Gynaecologic/GU",
-    "subtopic": "12.2 Oral contraceptive",
+    "topic": "12. Gynaecologic",
+    "subtopic": "GU / 12.2 Oral contraceptive",
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "ข้อใดไม่ใช่อาการข้างเคียงรุนแรงของยาคุมกำเนิดชนิดฮอร์โมนรวม",
+    "question": "ข้อใดไม่ใช่อาการข้างเคียงรุนแรงของยาเม็ดคุมกำเนิดชนิดฮอร์โมนรวม (ตามเกณฑ์สัญญาณเตือน ACHES)",
     "questionImage": "",
     "choices": [
       "ปวดหัวรุนแรง",
+      "คัดตึงเต้านม",
       "ปวดท้องรุนแรง",
       "การมองเห็นผิดปกติ",
-      "คัดตึงเต้านม",
-      "หายใจล าบาก"
+      "หายใจลำบาก"
     ],
     "answer": 2,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ปวดท้องรุนแรง<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก ปวดท้องรุนแรง เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ Oral contraceptive โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Contraception): Contraception ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ข. (ปวดหัวรุนแรง): ปวดหัวรุนแรง ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ง. (การมองเห็นผิดปกติ): การมองเห็นผิดปกติ ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ จ. (คัดตึงเต้านม): คัดตึงเต้านม ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. คัดตึงเต้านม<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>อาการคัดตึงเต้านมเป็นอาการข้างเคียงทั่วไป (common side effect) ที่มักพบได้ในช่วงแรกของการใช้ยาเม็ดคุมกำเนิดชนิดฮอร์โมนรวม เกิดจากฤทธิ์ของเอสโตรเจน ไม่ใช่อาการข้างเคียงรุนแรงหรือสัญญาณเตือนอันตรายตามเกณฑ์ ACHES<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (ปวดหัวรุนแรง): เป็นอาการข้างเคียงรุนแรงตามเกณฑ์ ACHES (H: Headaches) ซึ่งอาจบ่งบอกถึงภาวะหลอดเลือดสมองอุดตันหรือไมเกรนรุนแรง<br>• ข้อ ค. (ปวดท้องรุนแรง): เป็นอาการข้างเคียงรุนแรงตามเกณฑ์ ACHES (A: Abdominal pain) ซึ่งอาจเกิดจากภาวะหลอดเลือดดำอุดตันในช่องท้องหรือภาวะแทรกซ้อนอื่น<br>• ข้อ ง. (การมองเห็นผิดปกติ): เป็นอาการข้างเคียงรุนแรงตามเกณฑ์ ACHES (E: Eye problems) ซึ่งอาจเกิดจากหลอดเลือดแดงหรือดำในจอประสาทตาอุดตัน<br>• ข้อ จ. (หายใจลำบาก): เป็นอาการข้างเคียงรุนแรงตามเกณฑ์ ACHES (C: Chest pain / shortness of breath) ซึ่งอาจเกิดจากภาวะลิ่มเลือดอุดตันในปอด",
     "answerImage": "",
     "note": "Mock PLE-CC 1 ข้อ 85",
     "examType": "แบบฝึกหัด",
@@ -202045,26 +202300,26 @@ window.QUIZ_OFFLINE_DB = [
     "id": "12. GynaecologicGenitourinary::57",
     "itemNo": 55,
     "category": "12. GynaecologicGenitourinary",
-    "topic": "12. Gynaecologic/GU",
-    "subtopic": "12.2 Oral contraceptive",
+    "topic": "12. Gynaecologic",
+    "subtopic": "GU / 12.2 Oral contraceptive",
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดคือข้อห(ามใช(ยาคุมกำเนิดแบบฮอรโมนรวมตาม WHO category 4",
     "questionImage": "",
     "choices": [
-      "สูบบุหรี่ 10 มวน/วัน",
-      "เป5นโรคเส(นเลือดขอด",
-      "เป5นไมเกรนแบบมีออร.า",
-      "ดัชนีมวลกาย 28 kg/m2 I",
-      "ระดับไขมันในเลือดผิดปกติ"
+      "สูบบุหรี่ 10 มวนต่อวัน อายุ 30 ปี",
+      "เป็นโรคเส้นเลือดขอด",
+      "เป็นไมเกรนแบบมีออร่า",
+      "ดัชนีมวลกาย 28 kg/m2",
+      "ระดับไขมันในเลือดผิดปกติเล็กน้อย"
     ],
-    "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. สูบบุหรี่ 10 มวน/วัน<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก สูบบุหรี่ 10 มวน/วัน เป็นคำตอบที่ถูกต้องและสอดคล้องกับ evidence-based guidelines ของภาวะ Oral contraceptive โดยมี clinical efficacy สูงสุดในการรักษาและมี safety profile ที่เหมาะสม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (เป5นโรคเส(นเลือดขอด): เป5นโรคเส(นเลือดขอด ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ค. (เป5นไมเกรนแบบมีออร.า): เป5นไมเกรนแบบมีออร.า ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ง. (ดัชนีมวลกาย 28 kg/m2 I): ดัชนีมวลกาย 28 kg/m2 I ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ จ. (ระดับไขมันในเลือดผิดปกติ): ระดับไขมันในเลือดผิดปกติ ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด",
+    "answer": 3,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. เป็นไมเกรนแบบมีออร่า<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามเกณฑ์ WHO Medical Eligibility Criteria for Contraceptive Use (MEC) ภาวะไมเกรนแบบมีออร่า (Migraine with aura) ทุกกลุ่มอายุจัดเป็น Category 4 (ห้ามใช้ยาเม็ดคุมกำเนิดชนิดฮอร์โมนรวมอย่างเด็ดขาด เนื่องจากมีความเสี่ยงสูงต่อการเกิดโรคหลอดเลือดสมองอุดตัน)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: สูบบุหรี่ 10 มวนต่อวันในอายุ 30 ปี จัดเป็น Category 2 หรือ 3 ขึ้นกับอายุและปริมาณ (หากสูบ $\\ge 15$ มวน/วัน และอายุ $\\ge 35$ ปี ถึงจะเป็น Category 4)<br>• ข้อ ข.: เป็นโรคเส้นเลือดขอด (Uncomplicated varicose veins) จัดเป็น Category 1 สามารถใช้ยาคุมกำเนิดแบบฮอร์โมนรวมได้<br>• ข้อ ง.: ดัชนีมวลกาย $28\\ kg/m^2$ จัดเป็นภาวะน้ำหนักเกิน (Overweight) อยู่ใน Category 1 หรือ 2 สามารถใช้ได้<br>• ข้อ จ.: ระดับไขมันในเลือดผิดปกติโดยไม่มีปัจจัยเสี่ยงอื่น จัดอยู่ใน Category 2 สามารถใช้ยาคุมกำเนิดแบบฮอร์โมนรวมได้",
     "answerImage": "",
     "note": "ข้อ 55 (PLE_CC1_2561_Key.md)",
     "examType": "ข้อสอบจริง",
-    "examYear": "2561",
+    "examYear": "2561.0",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -206993,8 +207248,8 @@ window.QUIZ_OFFLINE_DB = [
       "คลื่นไส้ อาเจียน",
       "ข้อ ค และ ง ถูก"
     ],
-    "answer": 5,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. ข้อ ค และ ง ถูก<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อ ค และ ง ถูก: อาการคลื่นไส้อาเจียนจากยาเคมีบำบัดแบ่งเป็นแบบฉับพลัน (Acute CINV) ซึ่งมักเกิดขึ้นภายใน 24 ชั่วโมงแรกหลังได้รับยา โดยเฉพาะในช่วงระหว่างหรือทันทีหลังให้ยาเคมีบำบัด ส่วนอาการผมร่วงและเยื่อบุทางเดินอาหารอักเสบมักใช้เวลาหลายวันถึงสัปดาห์จึงจะปรากฏ<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (ผมร่วง): ผมร่วง ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ข. (อาการปวด): อาการปวด ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ค. (เยื่อบุทางเดินอาหารอักเสบ): เยื่อบุทางเดินอาหารอักเสบ ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ง. (คลื่นไส้ อาเจียน): คลื่นไส้ อาเจียน ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด",
+    "answer": 4,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. คลื่นไส้ อาเจียน<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>[อาการคลื่นไส้อาเจียนจากยาเคมีบำบัดแบ่งเป็นแบบฉับพลัน (Acute CINV) ซึ่งมักเกิดขึ้นภายใน 24 ชั่วโมงแรกหลังได้รับยา โดยมักเกิดในช่วงระหว่างหรือทันทีหลังให้ยาเคมีบำบัด]<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ผมร่วงเป็นอาการข้างเคียงที่มักแสดงผลหลังจากได้รับยาเคมีบำบัดไปแล้วหลายสัปดาห์ ไม่ใช่แบบฉับพลัน<br>• ข้อ ข.: อาการปวดไม่ได้จัดเป็นอาการข้างเคียงฉับพลันหลักที่จำเพาะเจาะจงกับการบริหารยาเคมีบำบัดทุกชนิดในทันที<br>• ข้อ ค.: เยื่อบุทางเดินอาหารอักเสบ (Mucositis) มักเริ่มปรากฏอาการในช่วง 5 ถึง 7 วันหลังได้รับยาเคมีบำบัด ไม่ใช่อาการแบบฉับพลันในวันแรก<br>• ข้อ จ.: ข้อ ค และ ง ถูก ไม่ถูกต้อง เนื่องจากเยื่อบุทางเดินอาหารอักเสบไม่ใช่ภาวะฉับพลัน",
     "answerImage": "",
     "note": "ข้อ 27 Pharma Plus เล่มม่วง (เฉลยข้อ จ)",
     "examType": "แบบฝึกหัด",
@@ -209340,7 +209595,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 9
+    "caseTotal": 10
   },
   {
     "id": "14. Oncologic::110",
@@ -209369,7 +209624,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 9
+    "caseTotal": 10
   },
   {
     "id": "14. Oncologic::111",
@@ -209485,7 +209740,36 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
     "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 9
+    "caseTotal": 10
+  },
+  {
+    "id": "14. Oncologic::115",
+    "itemNo": 113,
+    "category": "14. Oncologic",
+    "topic": "14. Oncologic",
+    "subtopic": "14.2 Lung Cancer",
+    "track": "Clinic",
+    "caseContext": "ผู้ป่วยโรคมะเร็งปอดชนิด Non-Small Cell Lung Cancer (NSCLC: Adenocarcinoma) ระยะแพร่กระจาย แพทย์วางแผนตรวจคัดกรองตัวบ่งชี้ทางชีวภาพ (Biomarkers) และพิจารณาให้การรักษาด้วยยาเคมีบำบัด ร่วมกับยากลุ่มภูมิคุ้มกันบำบัด (Immunotherapy: Immune Checkpoint Inhibitor) หรือยามุ่งเป้า (Targeted Therapy)",
+    "caseStem": "ผู้ป่วยโรคมะเร็งปอดชนิด Non-Small Cell Lung Cancer (NSCLC: Adenocarcinoma) ระยะแพร่กระจาย แพทย์วางแผนตรวจคัดกรองตัวบ่งชี้ทางชีวภาพ (Biomarkers) และพิจารณาให้การรักษาด้วยยาเคมีบำบัด ร่วมกับยากลุ่มภูมิคุ้มกันบำบัด (Immunotherapy: Immune Checkpoint Inhibitor) หรือยามุ่งเป้า (Targeted Therapy)",
+    "question": "ในผู้ป่วยมะเร็งปอด NSCLC ระยะแพร่กระจายที่ผลตรวจยีนไม่พบการกลายพันธุ์ของ EGFR และ ALK ยาเคมีบำบัดสูตรผสมพื้นฐานลำดับแรกที่เหมาะสมคือข้อใด",
+    "questionImage": "",
+    "choices": [
+      "Atezolizumab + Bevacizumab",
+      "Amivantamab + Lazertinib",
+      "Carboplatin + Paclitaxel",
+      "Osimertinib + Pemetrexed",
+      "Gefitinib + Cisplatin"
+    ],
+    "answer": 3,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Carboplatin + Paclitaxel<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามแนวทางมาตรฐาน NCCN Guidelines ผู้ป่วยมะเร็งปอดขั้นลุกลามชนิด NSCLC ที่ไม่มี EGFR/ALK driver mutations สูตรยาเคมีบำบัดมาตรฐานที่ใช้เป็น First-line platinum doublet คือ Carboplatin ร่วมกับ Paclitaxel (สามารถให้ร่วมกับ Immunotherapy ได้)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. Atezolizumab + Bevacizumab: ยังขาดตัวยาเคมีบำบัดหลักที่เป็นแกนในการทำลายเซลล์มะเร็ง<br>• ข้อ ข. Amivantamab + Lazertinib: ใช้สำหรับมะเร็งปอดที่มีการกลายพันธุ์ EGFR Exon 20 insertion<br>• ข้อ ง. Osimertinib + Pemetrexed: Osimertinib ใช้เฉพาะในกลุ่มที่มี EGFR mutation เท่านั้น<br>• ข้อ จ. Gefitinib + Cisplatin: ไม่ใช้ยากลุ่ม EGFR TKI ในผู้ป่วยที่ไม่มีการกลายพันธุ์ของยีน EGFR",
+    "answerImage": "Clinic",
+    "note": "Mock PLE-CC 1 ข้อ 66 [ย้ายจาก 15. Renal::29]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
+    "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
+    "caseOrder": 4,
+    "caseType": "",
+    "caseTotal": 10
   },
   {
     "id": "15. Renal::3",
@@ -210238,7 +210522,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "ผู้ป่วยโรคมะเร็งปอดชนิด Non-Small Cell Lung Cancer (NSCLC: Adenocarcinoma) ระยะแพร่กระจาย แพทย์วางแผนตรวจคัดกรองตัวบ่งชี้ทางชีวภาพ (Biomarkers) และพิจารณาให้การรักษาด้วยยาเคมีบำบัด ร่วมกับยากลุ่มภูมิคุ้มกันบำบัด (Immunotherapy: Immune Checkpoint Inhibitor) หรือยามุ่งเป้า (Targeted Therapy)",
     "caseStem": "ผู้ป่วยโรคมะเร็งปอดชนิด Non-Small Cell Lung Cancer (NSCLC: Adenocarcinoma) ระยะแพร่กระจาย แพทย์วางแผนตรวจคัดกรองตัวบ่งชี้ทางชีวภาพ (Biomarkers) และพิจารณาให้การรักษาด้วยยาเคมีบำบัด ร่วมกับยากลุ่มภูมิคุ้มกันบำบัด (Immunotherapy: Immune Checkpoint Inhibitor) หรือยามุ่งเป้า (Targeted Therapy)",
-    "question": "[ย้ายไป 14. Oncologic::111] ในผู้ป่วยมะเร็งปอด NSCLC ระยะแพร่กระจายที่ผลตรวจยีนไม่พบการกลายพันธุ์ของ EGFR และ ALK ยาเคมีบำบัดสูตรผสมพื้นฐานลำดับแรกที่เหมาะสมคือข้อใด",
+    "question": "[ย้ายไป 14. Oncologic::115] [ย้ายไป 14. Oncologic::111] ในผู้ป่วยมะเร็งปอด NSCLC ระยะแพร่กระจายที่ผลตรวจยีนไม่พบการกลายพันธุ์ของ EGFR และ ALK ยาเคมีบำบัดสูตรผสมพื้นฐานลำดับแรกที่เหมาะสมคือข้อใด",
     "questionImage": "",
     "choices": [
       "Atezolizumab + Bevacizumab",
@@ -210254,9 +210538,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "แบบฝึกหัด",
     "examYear": "เล่มม่วง",
     "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
-    "caseOrder": 4,
+    "caseOrder": 5,
     "caseType": "",
-    "caseTotal": 9
+    "caseTotal": 10
   },
   {
     "id": "15. Renal::30",
@@ -210283,9 +210567,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "แบบฝึกหัด",
     "examYear": "เล่มม่วง",
     "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
-    "caseOrder": 5,
+    "caseOrder": 6,
     "caseType": "",
-    "caseTotal": 9
+    "caseTotal": 10
   },
   {
     "id": "15. Renal::31",
@@ -210312,9 +210596,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "แบบฝึกหัด",
     "examYear": "เล่มม่วง",
     "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
-    "caseOrder": 6,
+    "caseOrder": 7,
     "caseType": "",
-    "caseTotal": 9
+    "caseTotal": 10
   },
   {
     "id": "15. Renal::32",
@@ -210341,9 +210625,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "แบบฝึกหัด",
     "examYear": "เล่มม่วง",
     "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
-    "caseOrder": 7,
+    "caseOrder": 8,
     "caseType": "",
-    "caseTotal": 9
+    "caseTotal": 10
   },
   {
     "id": "15. Renal::33",
@@ -210370,9 +210654,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "แบบฝึกหัด",
     "examYear": "เล่มม่วง",
     "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
-    "caseOrder": 8,
+    "caseOrder": 9,
     "caseType": "",
-    "caseTotal": 9
+    "caseTotal": 10
   },
   {
     "id": "15. Renal::34",
@@ -210399,9 +210683,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "แบบฝึกหัด",
     "examYear": "เล่มม่วง",
     "caseGroupId": "CASE-ONCO-NSCLC-TARGETED-IMMUNO",
-    "caseOrder": 9,
+    "caseOrder": 10,
     "caseType": "",
-    "caseTotal": 9
+    "caseTotal": 10
   },
   {
     "id": "15. Renal::35",
@@ -220790,17 +221074,17 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "ในการวิเคราะห์ยา Amitriptyline tablets (pKa ≈ 9.7) ด้วยเทคนิค Reversed-Phase HPLC โดยใช้ Stationary phase เป็น C18 (Octadecylsilane) และ Mobile phase เริ่มต้นเป็น Acetonitrile : Buffer pH 2.5 ในอัตราส่วน 42 : 58 หากปรับเปลี่ยนอัตราส่วนของ Mobile phase เป็น Acetonitrile : Buffer pH 2.5 ในอัตราส่วน 60 : 40 จะส่งผลต่อระยะเวลาคงอยู่ (Retention time; tR) ของตัวยา Amitriptyline อย่างไร",
+    "question": "ในการวิเคราะห์ยา Amitriptyline tablets ซึ่งเป็นสารกลุ่มเบส (pKa ≈ 9.7) ด้วยเทคนิค Reversed-Phase HPLC โดยใช้ Stationary phase เป็น C18 เพื่อป้องกันปัญหาการเกิดปฏิกิริยารองกับหมู่ Silanol อิสระที่ผิวซิลิกาซึ่งทำให้เกิดพีคหางยาว ควรปรับปรุงสภาพระบบอย่างไร",
     "questionImage": "",
     "choices": [
-      "Retention time ลดลง เนื่องจากสัดส่วน Organic phase เพิ่มขึ้น ทำให้ความแรงในการชะ (Elution strength) สูงขึ้น สารจึงถูกชะออกจากคอลัมน์เร็วขึ้น",
-      "Retention time เพิ่มขึ้น เนื่องจาก Organic phase เพิ่มขึ้น ทำให้สารเกิดอันตรกิริยากับ Stationary phase แน่นหนาขึ้น",
-      "Retention time ไม่เปลี่ยนแปลง เนื่องจากสัดส่วนของสารละลายบัฟเฟอร์ไม่มีผลต่อการชะของยาในระบบ Reversed-phase",
-      "Retention time เพิ่มขึ้น เนื่องจากยา Amitriptyline แตกตัวเป็นอิสระ (Unionized) มากขึ้น",
-      "ไม่สามารถทำนายผลได้ เนื่องจากขึ้นอยู่กับอัตราการไหล (Flow rate) เพียงอย่างเดียว"
+      "เติม Triethylamine (TEA) ลงใน Mobile phase เพื่อทำหน้าที่แข่งขันจับกับ Residual silanol groups",
+      "เพิ่มสัดส่วน Organic phase ใน Mobile phase เพื่อลด Retention time ของยา Amitriptyline",
+      "เพิ่มความยาวของคอลัมน์ C18 ให้มากขึ้นเพื่อเพิ่มค่า Theoretical plates",
+      "ลดอุณหภูมิของคอลัมน์โครมาโทกราฟีให้ต่ำลงเพื่อลดการแตกตัวของสาร",
+      "เปลี่ยนไปใช้คอลัมน์ชนิด C8 (Octylsilane) แทน C18 เพื่อลดการยึดเกาะ"
     ],
     "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. เติม Triethylamine (TEA) หรือใช้อัลคิลเอมีนความเข้มข้นต่ำใน Mobile phase เพื่อแข่งขันจับกับ Residual silanol groups<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Amitriptyline เป็นยาเบส (มีหมู่อะมิโนตติยภูมิ Tertiary amine, pKa ≈ 9.7) ในระบบ RP-HPLC หมู่อะมิโนจะเกิดประจุบวกและทำปฏิกิริยารอง (Secondary interaction) กับหมู่ Silanol อิสระ (Si-OH) ที่เป็นกรดบนผิวซิลิกา ทำให้เกิดการแลกเปลี่ยนไอออนและชะออกมาช้า เกิดพีคหางยาว (Peak tailing) การเติม Triethylamine (TEA) ซึ่งเป็นเบสขนาดเล็กจะเข้าไปจับและบล็อกหมู่ Silanol เหล่านี้ ทำให้ Amitriptyline ไม่เกิดปฏิกิริยารอง พีคจึงสมมาตรขึ้น<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: การเพิ่มสัดส่วน Acetonitrile ช่วยลด Retention time แต่ไม่ได้แก้ปัญหาปฏิกิริยารองกับ Residual silanols จึงไม่ช่วยลด Peak tailing โดยตรง<br>• ข้อ ค.: การเพิ่มความยาวคอลัมน์ช่วยเพิ่ม Theoretical plates แต่ทำให้พีคกว้างขึ้นและเกิด Tailing มากขึ้นหากยังมี Silanol interaction<br>• ข้อ ง.: การลดอุณหภูมิคอลัมน์จะลดอัตราการถ่ายโอนมวล (Mass transfer) ทำให้พีคป้านและขยายกว้างขึ้น<br>• ข้อ จ.: การเปลี่ยนเป็น C8 ยังคงมี Residual silanol groups เหมือนกับ C18 จึงไม่สามารถแก้ปัญหา Peak tailing ของสารเบสได้",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. เติม Triethylamine (TEA) ลงใน Mobile phase เพื่อทำหน้าที่แข่งขันจับกับ Residual silanol groups<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Amitriptyline เป็นยาเบส (มีหมู่อะมิโนตติยภูมิ, pKa ≈ 9.7) ในระบบ RP-HPLC หมู่อะมิโนจะเกิดประจุบวกและทำปฏิกิริยารองกับหมู่ Silanol อิสระบนผิวซิลิกา ทำให้เกิดการแลกเปลี่ยนไอออนและชะออกมาช้า เกิดพีคหางยาว การเติม Triethylamine (TEA) ซึ่งเป็นเบสขนาดเล็กจะเข้าไปบล็อกหมู่ Silanol เหล่านี้ ทำให้ Amitriptyline ไม่เกิดปฏิกิริยารอง พีคจึงสมมาตรขึ้น<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: การเพิ่มสัดส่วน Organic phase ช่วยลด Retention time แต่ไม่ได้แก้ปัญหาปฏิกิริยารองกับ Residual silanols จึงไม่ช่วยลด Peak tailing โดยตรง<br>• ข้อ 3.: การเพิ่มความยาวคอลัมน์ทำให้พีคกว้างขึ้นและเกิด Tailing มากขึ้นหากยังมี Silanol interaction<br>• ข้อ 4.: การลดอุณหภูมิคอลัมน์จะลดอัตราการถ่ายโอนมวล ทำให้พีคป้านและขยายกว้างขึ้น<br>• ข้อ 5.: การเปลี่ยนเป็น C8 ยังคงมี Residual silanol groups เหมือนกับ C18 จึงไม่สามารถแก้ปัญหา Peak tailing ของสารเบสได้",
     "answerImage": "Reversed-Phase HPLC",
     "note": "แบบฝึกหัด PLE-CC 1 ข้อ 117",
     "examType": "แบบฝึกหัด",
@@ -221962,11 +222246,11 @@ window.QUIZ_OFFLINE_DB = [
     "itemNo": 48,
     "category": "2. Chromatography",
     "topic": "Product Group 2: Chromatography",
-    "subtopic": "2.2 HPLC (Liquid Chromatography)",
+    "subtopic": "2.1 Thin Layer Chromatography (TLC)",
     "track": "Product",
-    "caseContext": "",
-    "caseStem": "",
-    "question": "จากการนำตัวอย่างยาต้มสมุนไพรแผนโบราณที่สงสัยว่ามีการลักลอบผสมยาสเตียรอยด์สังเคราะห์ไปตรวจวิเคราะห์ด้วยเทคนิค TLC เทียบกับสารมาตรฐาน Dexamethasone และ Prednisolone ภายใต้แสง UV 366 nm ข้อใดต่อไปนี้กล่าวถูกต้องจากผลการทดสอบ",
+    "caseContext": "จากการนำตัวอย่างยาต้มสมุนไพรแผนโบราณที่สงสัยว่ามีการลักลอบผสมยาสเตียรอยด์สังเคราะห์ไปตรวจวิเคราะห์ด้วยเทคนิค Thin Layer Chromatography (TLC) เทียบกับสารมาตรฐาน Dexamethasone และ Prednisolone ในระบบตัวทำละลายที่เหมาะสม",
+    "caseStem": "จากการนำตัวอย่างยาต้มสมุนไพรแผนโบราณที่สงสัยว่ามีการลักลอบผสมยาสเตียรอยด์สังเคราะห์ไปตรวจวิเคราะห์ด้วยเทคนิค Thin Layer Chromatography (TLC) เทียบกับสารมาตรฐาน Dexamethasone และ Prednisolone ในระบบตัวทำละลายที่เหมาะสม",
+    "question": "จากผลการวิเคราะห์ด้วยเทคนิค TLC ข้อใดสรุปผลการตรวจวิเคราะห์ตัวอย่างยาต้มสมุนไพรดังกล่าวได้ถูกต้องที่สุด",
     "questionImage": "",
     "choices": [
       "ตรวจพบการปลอมปนของ Prednisolone ในยาต้ม",
@@ -221976,11 +222260,11 @@ window.QUIZ_OFFLINE_DB = [
       "ตัวอย่างยาต้มมีค่า Rf ตรงกับสารกลุ่มอัลคาลอยด์"
     ],
     "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. ตรวจพบการปลอมปนของ Prednisolone ในยาต้ม<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>จุดของสารในตัวอย่างยาต้มมีค่า Rf ตรงกับ Prednisolone ในระบบตัวทำละลายทั้ง 2 ระบบ และให้สีเรืองแสงภายใต้แสง UV 366 nm เป็นสีเดียวกันอย่างสมบูรณ์ ส่วนจุดที่ตรงกับค่า Rf ของ Dexamethasone ให้สีเรืองแสงที่แตกต่างกัน (ซึ่งเป็นสีของคลอโรฟิลล์หรือสารธรรมชาติ) จึงสรุปได้ว่าพบ prednisolone<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: แม้จะมีจุดที่ค่า Rf ใกล้เคียงกับ dexamethasone แต่สีของสารเรืองแสงภายใต้ UV 366 nm แตกต่างกัน จึงไม่ใช่ dexamethasone<br>• ข้อ ค.: ผลการตรวจยืนยันพบเพียง Prednisolone ตัวเดียว ไม่พบ Dexamethasone<br>• ข้อ ง.: มีหลักฐานชัดเจนจากจุด TLC และการเรืองแสงว่าพบ prednisolone ปลอมปน<br>• ข้อ จ.: การทดสอบนี้เป็นการเปรียบเทียบกับสารมาตรฐานกลุ่มคอร์ติโคสเตียรอยด์ ไม่ใช่อัลคาลอยด์",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. ตรวจพบการปลอมปนของ Prednisolone ในยาต้ม<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>จุดของสารในตัวอย่างยาต้มมีค่า $R_f$ ตรงกับสารมาตรฐาน Prednisolone ในระบบตัวทำละลาย และให้สีเรืองแสงภายใต้แสง UV ที่ความยาวคลื่นเฉพาะเป็นสีเดียวกันอย่างสมบูรณ์ จึงยืนยันการปลอมปนได้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: แม้จะมีจุดที่ค่า $R_f$ ใกล้เคียง แต่คุณสมบัติการเรืองแสงภายใต้แสง UV แตกต่างจากสารมาตรฐาน Dexamethasone จึงไม่ใช่สารดังกล่าว<br>• ข้อ 3.: ผลการตรวจวิเคราะห์ยืนยันการพบสารปลอมปนเพียงชนิดเดียว คือ Prednisolone เท่านั้น<br>• ข้อ 4.: ผลการทดสอบแสดงจุดสารสำคัญที่มีค่า $R_f$ และการเรืองแสงตรงกับสารมาตรฐาน Prednisolone จึงถือว่าพบการปลอมปน<br>• ข้อ 5.: การทดสอบนี้เป็นการวิเคราะห์เปรียบเทียบกับสารมาตรฐานกลุ่มคอร์ติโคสเตียรอยด์ ไม่ใช่การทดสอบสารกลุ่มอัลคาลอยด์",
     "answerImage": "",
     "note": "[SOURCE: ข้อสอบจริง PLE CC1 (Product) ปี 2565 ข้อ 46]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2565",
+    "examYear": "2565.0",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222496,9 +222780,9 @@ window.QUIZ_OFFLINE_DB = [
     "topic": "Product Group 2: Chromatography",
     "subtopic": "2.4 System Suitability Testing",
     "track": "Product",
-    "caseContext": "ในการตรวจวิเคราะห์ยา Omeprazole และ Omeprazole Related Compound A ด้วยคอลัมน์ HPLC ได้ผลการทดสอบดังนี้:\n• Omeprazole: Retention time (tR1) = 8.5 นาที, ความกว้างฐานพีค (W1) = 0.8 นาที\n• Omeprazole Related Compound A: Retention time (tR2) = 10.5 นาที, ความกว้างฐานพีค (W2) = 1.2 นาที",
-    "caseStem": "ในการตรวจวิเคราะห์ยา Omeprazole และ Omeprazole Related Compound A ด้วยคอลัมน์ HPLC ได้ผลการทดสอบดังนี้:\n• Omeprazole: Retention time (tR1) = 8.5 นาที, ความกว้างฐานพีค (W1) = 0.8 นาที\n• Omeprazole Related Compound A: Retention time (tR2) = 10.5 นาที, ความกว้างฐานพีค (W2) = 1.2 นาที",
-    "question": "จงคำนวณหาค่า Resolution (Rs) ระหว่างพีคของสารทั้งสองชนิด และประเมินว่าระบบสามารถแยกสารทั้งสองออกจากกันได้อย่างสมบูรณ์ตามเกณฑ์มาตรฐานหรือไม่",
+    "caseContext": "ในการตรวจวิเคราะห์ยา Omeprazole และ Omeprazole Related Compound A ด้วยคอลัมน์ HPLC ได้ผลการทดสอบดังนี้:\n• Omeprazole: Retention time ($t_{R1}$) = 8.5 นาที, ความกว้างฐานพีค ($W_1$) = 0.8 นาที\n• Omeprazole Related Compound A: Retention time ($t_{R2}$) = 10.5 นาที, ความกว้างฐานพีค ($W_2$) = 1.2 นาที",
+    "caseStem": "ในการตรวจวิเคราะห์ยา Omeprazole และ Omeprazole Related Compound A ด้วยคอลัมน์ HPLC ได้ผลการทดสอบดังนี้:\n• Omeprazole: Retention time ($t_{R1}$) = 8.5 นาที, ความกว้างฐานพีค ($W_1$) = 0.8 นาที\n• Omeprazole Related Compound A: Retention time ($t_{R2}$) = 10.5 นาที, ความกว้างฐานพีค ($W_2$) = 1.2 นาที",
+    "question": "จงคำนวณหาค่า Resolution ($R_s$) ระหว่างพีคของสารทั้งสองชนิด",
     "questionImage": "images/cc1_product/image109.png",
     "choices": [
       "2.4",
@@ -260871,7 +261155,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "ผู้ป่วยชายไทยอายุ 60 ปี ป่วยด้วยโรค COPD มีประวัติสูบบุหรี่จัด และสนใจจะใช้แผ่นแปะผิวหนังนิโคติน (Nicotine transdermal patch) เพื่อช่วยในการเลิกบุหรี่",
     "caseStem": "ผู้ป่วยชายไทยอายุ 60 ปี ป่วยด้วยโรค COPD มีประวัติสูบบุหรี่จัด และสนใจจะใช้แผ่นแปะผิวหนังนิโคติน (Nicotine transdermal patch) เพื่อช่วยในการเลิกบุหรี่",
-    "question": "จากรูปโครงสร้างตัดขวางของแผ่นแปะผิวหนัง (Transdermal drug delivery system) รูปแบบใดจัดเป็นชนิด Drug-in-adhesive system",
+    "question": "ระบบแผ่นแปะผิวหนัง (Transdermal drug delivery system) ชนิดใดที่ประกอบด้วยชั้นแผ่นรองด้านหลัง และชั้นกาวที่ผสมตัวยาเข้าด้วยกัน ทำหน้าที่ทั้งยึดติดและปลดปล่อยตัวยาในชั้นเดียว",
     "questionImage": "images/2566/2566_Day2_Q4.png",
     "choices": [
       "รูปแบบ A (Single-layer Drug-in-adhesive)",
@@ -267508,6 +267792,90 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "13. Medicinal Chemistry::162",
+    "itemNo": 159,
+    "category": "13. Medicinal Chemistry",
+    "topic": "Product Group 13: Medicinal Chemistry",
+    "subtopic": "13.1 Physicochemical properties of drugs",
+    "track": "Product",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "จากโครงสร้างยา Itraconazole สารนี้มีคุณสมบัติทางเคมีกายภาพอย่างไร",
+    "questionImage": "",
+    "choices": [
+      "เป็นกรดอ่อน",
+      "เป็นเบสอ่อน",
+      "ละลายได้ดีในน้ำ",
+      "ทนทานต่อสภาวะกรดในกระเพาะอาหารได้ดี",
+      "แตกตัวได้ดีในช่วง pH สูงหรือสภาวะเบส"
+    ],
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. เป็นเบสอ่อน<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>เป็นเบสอ่อน: Itraconazole มีโครงสร้างที่มีไนโตรเจนอะตอมในวงแหวน triazole และ piperazine ซึ่งสามารถรับโปรตอนได้ (protonation) โดยมีค่า pKa ประมาณ 3.7 จัดเป็นสารที่มีสมบัติเป็นเบสอ่อน (weak base) และมีค่า lipophilicity สูง ทำให้ละลายน้ำได้น้อยมาก แต่ละลายได้ดีในสภาวะที่เป็นกรด<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (เป็นกรดอ่อน): Itraconazole ไม่มีหมู่ฟังก์ชันที่เป็นกรด แต่มีไนโตรเจนที่ทำหน้าที่รับโปรตอน จึงมีสมบัติเป็นเบสอ่อนไม่ใช่กรดอ่อน<br>• ข้อ ค. (ละลายได้ดีในน้ำ): Itraconazole เป็นยาที่มีความละลายน้ำต่ำมาก (practically insoluble in water) ต้องอาศัยกรดในกระเพาะอาหารในการช่วยแตกตัวและละลาย หรือพัฒนาเป็นรูปตำรับยาน้ำเชื่อมที่ใช้ cyclodextrin ช่วยเพิ่มการละลาย<br>• ข้อ ง. (ทนทานต่อสภาวะกรดในกระเพาะอาหารได้ดี): Itraconazole จำเป็นต้องอาศัยสภาวะกรดในกระเพาะอาหารเพื่อช่วยในการละลายยา หากผู้ป่วยใช้ยาลดกรดจะทำให้การดูดซึมลดลง<br>• ข้อ จ. (แตกตัวได้ดีในช่วง pH สูงหรือสภาวะเบส): เนื่องจากเป็นเบสอ่อน Itraconazole จะอยู่ในรูปไม่แตกตัว (non-ionized form) ในสภาวะ pH สูงหรือเบส ซึ่งทำให้ความสามารถในการละลายน้ำลดลงไปอีก",
+    "answerImage": "",
+    "note": "ข้อ 17 Pharma Plus เล่มม่วง (เฉลยข้อ ค) [ย้ายจาก 8. Infectious diseases::127]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "13. Medicinal Chemistry::163",
+    "itemNo": 160,
+    "category": "13. Medicinal Chemistry",
+    "topic": "Product Group 6: Solid Dosage Forms",
+    "subtopic": "6.1 Tablet Manufacturing",
+    "track": "Product",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "Itraconazole เป็นยาที่มีค่า Log P เท่ากับ 5.96 และ pKa เท่ากับ 3.7 ข้อใดเป็นวิธีหรือปัจจัยที่ส่งผลให้อัตราการละลาย (dissolution rate) ของยาผิดพลาดหรือไม่ช่วยเพิ่มการละลาย",
+    "questionImage": "",
+    "choices": [
+      "ใช้ crystalline Itraconazole",
+      "ใช้ micronized Itraconazole",
+      "เติม SLS ในตำรับ",
+      "เตรียมในรูป Solid dispersion",
+      "เพิ่มพื้นที่ผิวสัมผัสของอนุภาคยา"
+    ],
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. ใช้ crystalline Itraconazole<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Crystalline itraconazole มีพลังงานผลึก (crystal lattice energy) สูง ทำให้โมเลกุลยึดเหนี่ยวกันแน่น ส่งผลให้อัตราการละลาย (dissolution rate) ต่ำ การใช้รูปผลึกจึงไม่ได้ช่วยเพิ่มการละลาย แต่ในทางกลับกันจะต้องเปลี่ยนเป็นรูป amorphous หรือใช้เทคนิคอื่นเพื่อเพิ่มการละลาย<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (ใช้ micronized Itraconazole): การลดขนาดอนุภาคเป็น micronized ช่วยเพิ่มพื้นที่ผิวสัมผัสกับตัวกลาง ทำให้ dissolution rate เพิ่มขึ้น<br>• ข้อ ค. (เติม SLS ในตำรับ): Sodium lauryl sulfate เป็น surfactant ช่วยลดมุมสัมผัส เพิ่มความสามารถในการเปียกน้ำ (wettability) และเพิ่มการละลาย<br>• ข้อ ง. (เตรียมในรูป Solid dispersion): การทำ solid dispersion ช่วยเปลี่ยนยาให้อยู่ในรูปอสัณฐาน (amorphous) ซึ่งละลายได้ดีกว่ารูปผลึกมาก<br>• ข้อ จ. (เพิ่มพื้นที่ผิวสัมผัสของอนุภาคยา): การเพิ่มพื้นที่ผิวตามหลักของ Noyes-Whitney equation จะช่วยเพิ่มอัตราการละลายของยา",
+    "answerImage": "",
+    "note": "ข้อ 18 Pharma Plus เล่มม่วง (เฉลยข้อ จ) [ย้ายจาก 8. Infectious diseases::130]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "13. Medicinal Chemistry::164",
+    "itemNo": 161,
+    "category": "13. Medicinal Chemistry",
+    "topic": "Product Group 1: Medicinal Chemistry & Pharmacology",
+    "subtopic": "13.1 Physicochemical Properties of Drugs",
+    "track": "Product",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "พิจารณาโครงสร้างและคุณสมบัติทางเคมีกายภาพของ Ritonavir ข้อใดกล่าวไม่ถูกต้อง",
+    "questionImage": "",
+    "choices": [
+      "เมื่อให้ยาร่วมกับอาหาร (โดยเฉพาะอาหารที่มีไขมันสูง) จะช่วยเพิ่มการดูดซึมและความสามารถในการละลายของยา",
+      "ยามีการละลายน้ำต่ำและมีค่า lipophilicity สูง ทำให้การดูดซึมในทางเดินอาหารมีข้อจำกัด",
+      "โครงสร้างมีลักษณะคล้ายเปปไทด์ (peptidomimetic) ทำให้มีความไวต่อการสลายตัวในสภาวะกรด",
+      "โครงสร้างไม่มีหมู่ฟังก์ชันที่มีความเป็นด่างแก่ (basic functionality) จึงไม่เกิดการแตกตัวเป็นไอออนได้ง่ายในทางเดินอาหาร",
+      "ยามี polar functionality มาก จึงทำให้ละลายน้ำได้ดีเยี่ยมในสภาวะปกติ"
+    ],
+    "answer": 5,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. ยามี polar functionality มาก จึงทำให้ละลายน้ำได้ดีเยี่ยมในสภาวะปกติ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อความนี้ไม่ถูกต้อง เพราะ Ritonavir มีค่า log P สูงและละลายน้ำได้ต่ำมาก (Poor aqueous solubility) จัดอยู่ใน BCS Class II หรือ IV การละลายน้ำจึงทำได้ไม่ดี ไม่ใช่ละลายได้ดีเยี่ยมดังที่กล่าวในตัวเลือกนี้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ข้อความนี้ถูกต้อง เนื่องจาก Ritonavir สูตรตำรับเดิมต้องรับประทานพร้อมอาหารเพื่อช่วยเพิ่มการดูดซึม (food effect)<br>• ข้อ ข.: ข้อความนี้ถูกต้อง เพราะยามี lipophilicity สูง ละลายน้ำได้ต่ำมาก ส่งผลให้การดูดซึมมีข้อจำกัด<br>• ข้อ ค.: ข้อความนี้ถูกต้อง เนื่องจากโครงสร้างมี peptidomimetic backbone ซึ่งสลายตัวได้ง่ายในกรด<br>• ข้อ ง.: ข้อความนี้ถูกต้อง เนื่องจากโมเลกุลขาด aliphatic amine ที่มีความเป็นด่างสูง จึงไม่มีประจุบวกเด่นชัดในทางเดินอาหาร",
+    "answerImage": "",
+    "note": "ข้อ 43 Pharma Plus เล่มม่วง (เฉลยข้อ ก ง จ) [ย้ายจาก 8. Infectious diseases::158]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "1. Pharmacy Laws & Ethics::3",
     "itemNo": 1,
     "category": "1. Pharmacy Laws & Ethics",
@@ -271068,7 +271436,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2560_PHARM_PRACTICE_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 3
   },
   {
     "id": "1. Pharmacy Laws & Ethics::130",
@@ -271097,36 +271465,36 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2560_PHARM_PRACTICE_01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 3
   },
   {
     "id": "1. Pharmacy Laws & Ethics::131",
     "itemNo": 129,
     "category": "1. Pharmacy Laws & Ethics",
-    "topic": "3. Health Systems & Policy",
-    "subtopic": "3.2 นโยบายการใช้ยาอย่างสมเหตุผล (RDU & ASU)",
+    "topic": "1. Law & Regulations",
+    "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510 และที่แก้ไขเพิ่มเติม",
     "track": "SAP",
     "caseContext": "นายชิดชัย อายุ 40 ปี โรคประจำตัวไขมันในเลือดสูง มาขอซื้อยาที่ร้านยา ได้แก่ Aspirin 300 mg #30, Amlodipine 10 mg #30, Gemfibrozil 300 mg #30 และ Tramadol 50 mg #30 ขณะนั้นเป็นเวลาปฏิบัติการของ ภญ.กานดา แต่เภสัชกรไม่อยู่ประจำร้านโดยไม่ได้ปิดบังตู้ยาอันตราย นางขนิษฐา (ผู้รับอนุญาต) จึงเป็นผู้จ่ายยาให้ทั้งหมด 1 สัปดาห์ต่อมา นายชิดชัยเข้าโรงพยาบาลเนื่องจากได้รับพิษของยา Norsil ซึ่งนางขนิษฐาอ่านชื่อผิดและจ่ายแทนยา Norvasc",
     "caseStem": "นายชิดชัย อายุ 40 ปี โรคประจำตัวไขมันในเลือดสูง มาขอซื้อยาที่ร้านยา ได้แก่ Aspirin 300 mg #30, Amlodipine 10 mg #30, Gemfibrozil 300 mg #30 และ Tramadol 50 mg #30 ขณะนั้นเป็นเวลาปฏิบัติการของ ภญ.กานดา แต่เภสัชกรไม่อยู่ประจำร้านโดยไม่ได้ปิดบังตู้ยาอันตราย นางขนิษฐา (ผู้รับอนุญาต) จึงเป็นผู้จ่ายยาให้ทั้งหมด 1 สัปดาห์ต่อมา นายชิดชัยเข้าโรงพยาบาลเนื่องจากได้รับพิษของยา Norsil ซึ่งนางขนิษฐาอ่านชื่อผิดและจ่ายแทนยา Norvasc",
     "question": "ภญ.กานดา มีความผิดตามพระราชบัญญัติยา พ.ศ. 2510 ชัดเจนที่สุดในข้อใด",
     "questionImage": "",
     "choices": [
-      "ผิด เพราะไม่อยู่ปฏิบัติงานในเวลาปฏิบัติการ รวมโดย Phongsathorn Phlaisaithong Rx 9 UP 25 | P a g e",
-      "บัญชียาหลักแห่งชาติ (National List of Essential Medicines: NLEM)",
-      "เกณฑ์จริยธรรมว่าด้วยการส่งเสริมการขายยาของกระทรวงสาธารณสุข",
-      "พ.ร.บ. ยา พ.ศ. 2510 (การจำหน่ายยาอันตรายและยาควบคุมพิเศษ)",
-      "พ.ร.บ. ยาเสพติดให้โทษ พ.ศ. 2522 (ยาเสพติดให้โทษประเภท 2 และ 3)"
+      "ไม่จัดให้มีป้ายชื่อและประเภทของเภสัชกรผู้มีหน้าที่ปฏิบัติการไว้ให้เปิดเผยเห็นได้ง่าย ณ สถานที่ขายยา",
+      "ไม่อยู่ปฏิบัติหน้าที่ ณ สถานที่ขายยาตลอดเวลาที่เปิดทำการ",
+      "ยอมให้บุคคลอื่นซึ่งมิใช่ผู้ประกอบวิชาชีพเภสัชกรรมทำการประกอบวิชาชีพในร้านยา",
+      "จำหน่ายยาอันตรายในระหว่างเวลาที่ผู้มีหน้าที่ปฏิบัติการไม่อยู่โดยไม่มีการปิดตู้ยา",
+      "ไม่จัดทำบัญชีซื้อและขายยาตามที่กฎหมายกำหนด"
     ],
     "answer": 2,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ผิด เพราะไม่อยู่ประจำตลอดเวลาทำการ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตาม พ.ร.บ. ยา พ.ศ. 2510 มาตรา 39 และมาตรา 70 บัญญัติให้ผู้มีหน้าที่ปฏิบัติการต้องอยู่ประจำ ณ สถานที่ขายยาตลอดเวลาที่กำหนดไว้ในใบอนุญาต การที่ ภญ.กานดา ออกไปธุระส่วนตัวในระหว่างเวลาปฏิบัติการ จึงมีความผิดตามกฎหมายยาฐานไม่อยู่ปฏิบัติหน้าที่ในเวลาปฏิบัติการ<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เรื่องเศรษฐานะเป็นหลักจริยธรรม มิใช่ฐานความผิดทางอาญาตาม พ.ร.บ. ยา มาตรา 39<br>• ข้อ ค.: การรักษามาตรฐานเป็นเกณฑ์กว้าง แต่ฐานความผิดที่มีบทลงโทษชัดเจนคือการไม่อยู่ปฏิบัติการตามเวลา<br>• ข้อ ง.: กฎหมายไม่อนุญาตให้จัดตัวแทนบุคคลอื่นที่มิใช่เภสัชกรมาอยู่ประจำร้านยาแทนตนได้<br>• ข้อ จ.: การควบคุมการแยกยาเป็นหน้าที่ของผู้รับอนุญาตและเภสัชกร แต่ข้อนี้ถามความผิดของเภสัชกรที่เด่นชัดที่สุดในเหตุการณ์",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 2. ไม่อยู่ปฏิบัติหน้าที่ ณ สถานที่ขายยาตลอดเวลาที่เปิดทำการ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตาม พ.ร.บ. ยา พ.ศ. 2510 มาตรา 39 และมาตรา 70 บัญญัติให้ผู้มีหน้าที่ปฏิบัติการต้องอยู่ประจำ ณ สถานที่ขายยาตลอดเวลาที่กำหนดไว้ในใบอนุญาต การที่ ภญ.กานดา ไม่อยู่ประจำร้านในเวลาปฏิบัติการและปล่อยให้ผู้มิใช่เภสัชกรดำเนินกิจการแทน ถือเป็นความผิดฐานไม่อยู่ปฏิบัติหน้าที่ที่ชัดเจนที่สุด<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 1.: แม้จะมีประเด็นเรื่องป้าย แต่ไม่ใช่ประเด็นหลักและไม่ปรากฏข้อมูลชัดเจนในโจทย์เท่ากับการไม่อยู่ปฏิบัติการ<br>• ข้อ 3.: ผู้รับอนุญาต (นางขนิษฐา) เป็นผู้จ่ายยา แต่มูลเหตุความผิดของเภสัชกรโดยตรงคือการไม่อยู่ปฏิบัติหน้าที่ตามเวลาที่กำหนด<br>• ข้อ 4.: การปิดตู้ยาอันตรายเป็นมาตรการเสริมเมื่อจำเป็นต้องปิดร้าน แต่ความผิดฐานหลักของเภสัชกรคือการไม่อยู่ปฏิบัติการ<br>• ข้อ 5.: โจทย์ไม่ได้กล่าวถึงเรื่องการจัดทำบัญชีซื้อขายยา",
     "answerImage": "",
     "note": "ข้อ 3 (PLE_CC1_2560 22 April Set 1.md)",
     "examType": "ข้อสอบจริง",
-    "examYear": "2560",
+    "examYear": "2560.0",
     "caseGroupId": "CASE_2560_PHARM_PRACTICE_01",
-    "caseOrder": 3,
+    "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 1
   },
   {
     "id": "1. Pharmacy Laws & Ethics::132",
@@ -271153,9 +271521,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจริง",
     "examYear": "2560",
     "caseGroupId": "CASE_2560_PHARM_PRACTICE_01",
-    "caseOrder": 4,
+    "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 3
   },
   {
     "id": "1. Pharmacy Laws & Ethics::133",
@@ -271610,11 +271978,11 @@ window.QUIZ_OFFLINE_DB = [
     "itemNo": 147,
     "category": "1. Pharmacy Laws & Ethics",
     "topic": "1. Law & Regulations",
-    "subtopic": "1.2 พ.ร.บ. ยาเสพติดให้โทษ & วัตถุออกฤทธิ์",
+    "subtopic": "1.1 พ.ร.บ. ยา",
     "track": "SAP",
     "caseContext": "",
     "caseStem": "",
-    "question": "ยาเม็ด prednisolone 5 mg จัดเป็นยาประเภทใดตามกฎหมาย",
+    "question": "ยาเม็ด prednisolone 5 mg จัดเป็นยาประเภทใดตามพระราชบัญญัติยา",
     "questionImage": "",
     "choices": [
       "ยาสามัญประจำบ้าน",
@@ -271624,7 +271992,7 @@ window.QUIZ_OFFLINE_DB = [
       "ยาเสพติดให้โทษ"
     ],
     "answer": 3,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. ยาอันตราย<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Prednisolone เป็นยาในกลุ่ม corticosteroids ซึ่งจัดเป็นยาอันตรายตามประกาศกระทรวงสาธารณสุข เนื่องจากมีผลข้างเคียงสูงและต้องใช้ภายใต้คำแนะนำของแพทย์หรือเภสัชกร<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ยาสามัญประจำบ้านคือยาที่ใช้รักษาอาการเจ็บป่วยเล็กน้อยและมีความปลอดภัยสูง ซึ่ง Prednisolone ไม่จัดอยู่ในกลุ่มนี้<br>• ข้อ ข.: ยาแผนปัจจุบันบรรจุเสร็จที่ไม่ใช่ยาอันตรายและยาควบคุมพิเศษ (ยาทั่วไป) ไม่รวมถึงยากลุ่มสเตียรอยด์<br>• ข้อ ง.: ยาควบคุมพิเศษเป็นยาที่มีอันตรายมากและต้องมีใบสั่งแพทย์เท่านั้น เช่น ยาจิตเวชบางชนิด แต่ Prednisolone จัดเป็นยาอันตราย<br>• ข้อ จ.: Prednisolone ไม่ใช่ยาเสพติดให้โทษตามกฎหมาย",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. ยาอันตราย<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Prednisolone เป็นยาในกลุ่มคอร์ติโคสเตียรอยด์ ซึ่งตามพระราชบัญญัติยา พ.ศ. 2513 กำหนดให้จัดเป็นยาอันตราย เนื่องจากมีผลข้างเคียงสูงและต้องจ่ายโดยเภสัชกรหรือมีใบสั่งแพทย์<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ยาสามัญประจำบ้านคือยาที่ใช้รักษาอาการเจ็บป่วยเล็กน้อยและมีความปลอดภัยสูง ซึ่ง prednisolone ไม่จัดอยู่ในกลุ่มนี้<br>• ข้อ ข.: ยาแผนปัจจุบันบรรจุเสร็จที่ไม่ใช่ยาอันตรายและยาควบคุมพิเศษ (ยาทั่วไป) ไม่รวมถึงยากลุ่มสเตียรอยด์<br>• ข้อ ง.: ยาควบคุมพิเศษเป็นยาที่มีอันตรายมากและต้องมีใบสั่งแพทย์เท่านั้น เช่น ยาในกลุ่มยาควบคุมพิเศษตามประกาศกระทรวงสาธารณสุข แต่ prednisolone จัดเป็นยาอันตราย<br>• ข้อ จ.: Prednisolone ไม่ใช่ยาเสพติดให้โทษตามกฎหมาย",
     "answerImage": "",
     "note": "ข้อ 40 (PLE_CC1_2555 Day 1.md)",
     "examType": "ข้อสอบจริง",
@@ -271722,25 +272090,25 @@ window.QUIZ_OFFLINE_DB = [
     "itemNo": 151,
     "category": "1. Pharmacy Laws & Ethics",
     "topic": "1. Law & Regulations",
-    "subtopic": "1.2 พ.ร.บ. ยาเสพติดให้โทษ & วัตถุออกฤทธิ์",
+    "subtopic": "1.1 พ.ร.บ. ยา",
     "track": "SAP",
     "caseContext": "",
     "caseStem": "",
-    "question": "metrothexate จัดเป็นยาประเภทใดตามกฎหมาย",
+    "question": "Methotrexate จัดเป็นยาประเภทใดตามกฎหมายยา",
     "questionImage": "",
     "choices": [
       "ยาอันตราย",
       "ยาควบคุมพิเศษ",
       "ยาสามัญประจำบ้าน",
-      "ยาเสพติดให้โทษ ประเภทที่ 3",
-      "วัตถุออกฤทธิ์ต่อจิตและประสาท ประเภท 4 ÕáK034 MU Rx’38 (เรียบเรียงและจัดพิมพ์) >> Special Thanks for my group friends : Ty019 , Win022 , Pice056 , Nuy063 , Big072 , Tong083 , New106 , Kim109 … Rx’38 ... MU สถานการณ์ที่ 12 : เด็กชาย 2 ปี มาร้..."
+      "ยาเสพติดให้โทษ ประเภทที่ 2",
+      "วัตถุออกฤทธิ์ต่อจิตและประสาท ประเภท 4"
     ],
-    "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. ยาอันตราย<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก ยาอันตราย เป็นคำตอบที่ถูกต้องตามแนวทางการรักษามาตรฐาน เนื่องจาก ต้องส่งมอบโดยเภสัชกรชั้นหนึ่ง และต้องมีข้อความ \"ยาอันตราย\" ในกรอบสีแดงบนฉลาก ไม่จำเป็นต้องมีใบสั่งแพทย์์ แต่ห้ามวางในจุดที่ผู้บริโภคหยิบเองได้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: ยาที่ต้องจำหน่ายตามใบสั่งยาของแพทย์์เท่านั้น ต้องมีข้อความ \"ยาควบคุมพิเศษ\" ในกรอบสีแดง และเภสัชกรต้องจัดทำบัญชีการรับ-จ่ายยา<br>• ข้อ ค.: ยาสามัญประจำบ้าน ไม่สอดคล้องกับระเบียบข้อบังคับและมาตรฐานทางวิชาชีพ<br>• ข้อ ง.: ยาเสพติดให้โทษ ประเภทที่ 3 ไม่สอดคล้องกับระเบียบข้อบังคับและมาตรฐานทางวิชาชีพ<br>• ข้อ จ.: Ty019 , Win022 , Pice056 , Nuy063 , Big072 , Tong083 , New106 , Kim109 … Rx’38 ... MU สถานการณ์ที่ 12 : เด็กชาย 2 ปี มาร้านยาด้วยอาการถ่ายเหลวเป็นน้ำ 2 ครั้ง/วัน มีฟองเล็กน้อย มี อาการคลื่นไส้อาเจียนมาก ก่อนหน้านี้เป็นหวัดมาก่อน 111.เด็กชายรายนี้ น่าจะติดเชื้อใดในระบบทางเดินอาหารมากที่สุด): วัตถุออกฤทธิ์ต่อจิตและประสาท ประเภท 4 ÕáK034 MU Rx’38 (เรียบเรียงและจัดพิมพ์) >> Special Thanks for my group friends : Ty019 , Win022 , Pice056 , Nuy063 , Big072 , Tong083 , New106 , Kim109 … Rx’38 ... MU สถานการณ์ที่ 12 : เด็กชาย 2 ปี มาร้านยาด้วยอาการถ่ายเหลวเป็นน้ำ 2 ครั้ง/วัน มีฟองเล็กน้อย มี อาการคลื่นไส้อาเจียนมาก ก่อนหน้านี้เป็นหวัดมาก่อน 111.เด็กชายรายนี้ น่าจะติดเชื้อใดในระบบทางเดินอาหารมากที่สุด ไม่สอดคล้องกับระเบียบข้อบังคับและมาตรฐานทางวิชาชีพ",
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ยาควบคุมพิเศษ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Methotrexate เป็นยาเคมีบำบัดและยากดภูมิคุ้มกันที่มีความเป็นพิษสูง มีดัชนีการรักษาแคบ (narrow therapeutic index) ตามประกาศกระทรวงสาธารณสุข จึงจัดเป็นยาควบคุมพิเศษ ซึ่งต้องจำหน่ายตามใบสั่งยาของแพทย์และต้องจัดทำบัญชีการรับจ่ายยาในร้านยา<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ยาอันตราย ไม่ครอบคลุมถึงยาทีมีพิษสูงมากและต้องควบคุมการใช้อย่างเคร่งครัดเท่ากับยาควบคุมพิเศษตามกฎหมายยา<br>• ข้อ ค.: ยาสามัญประจำบ้าน เป็นยาที่ใช้รักษาอาการเจ็บป่วยเล็กน้อย ประชาชนสามารถซื้อได้เองโดยไม่ต้องมีใบสั่งแพทย์หรือคำแนะนำจากเภสัชกรเป็นพิเศษ<br>• ข้อ ง.: ยาเสพติดให้โทษ ประเภทที่ 2 ไม่ใช่กลุ่มยาเสพติด เช่น มอร์ฟีน หรือเฟนทานิล<br>• ข้อ จ.: วัตถุออกฤทธิ์ต่อจิตและประสาท ประเภท 4 ไม่ใช่กลุ่มวัตถุออกฤทธิ์ เช่น ไดอาซีแพม",
     "answerImage": "",
     "note": "ข้อ 110 (PLE_CC1_2554 SET1.md)",
     "examType": "ข้อสอบจริง",
-    "examYear": "2554",
+    "examYear": "2554.0",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272013,14 +272381,14 @@ window.QUIZ_OFFLINE_DB = [
       "บัญชี ข",
       "บัญชี ค",
       "บัญชี ง",
-      "บัญชี จ (2) 23"
+      "บัญชี จ"
     ],
-    "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. บัญชี ก<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก บัญชี ก เป็นคำตอบที่ถูกต้องและสอดคล้องกับหลักเกณฑ์และข้อกำหนดตามกฎหมายวิชาชีพเภสัชกรรม เพื่อความปลอดภัยสูงสุดของผู้บริโภคและถูกต้องตามหลักนิติธรรม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: บัญชี ข. เป็นยาที่ต้องใช้ความเชี่ยวชาญเฉพาะทาง<br>• ข้อ ค.: บัญชี ค. เป็นยาราคาแพงที่ต้องมีข้อบ่งชี้เฉพาะตามเงื่อนไข<br>• ข้อ ง.: บัญชี ง. เป็นยาที่มีหลายข้อบ่งชี้หรือมีผลข้างเคียงสูงมาก ต้องมีการทำ DUE อย่างเคร่งครัด<br>• ข้อ จ.: บัญชี จ. (จ1 หรือ จ2) เป็นยาโครงการพิเศษหรือยาที่ต้องมีการเข้าถึงอย่างจำกัด",
+    "answer": 4,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. บัญชี ง<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Simvastatin และยาลดไขมันในเลือดกลุ่ม statin บางรายการถูกจัดอยู่ในบัญชียาหลักแห่งชาติ 'บัญชี ง' ซึ่งเป็นกลุ่มยาที่มีเงื่อนไขพิเศษในการสั่งใช้ มีราคาแพง หรือต้องควบคุมการใช้อย่างสมเหตุสมผลตามเกณฑ์ของกระทรวงสาธารณสุข<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: บัญชี ก เป็นยาพื้นฐานที่ใช้รักษาโรคทั่วไปที่มีความปลอดภัยสูงและราคาถูก<br>• ข้อ ข.: บัญชี ข เป็นยาที่ต้องใช้โดยแพทย์ผู้เชี่ยวชาญหรือมีเงื่อนไขการใช้มากกว่าบัญชี ก<br>• ข้อ ค.: บัญชี ค ไม่ใช่การแบ่งประเภทในบัญชียาหลักแห่งชาติหลักของประเทศไทย<br>• ข้อ จ.: บัญชี จ เป็นกลุ่มยาสำหรับโรคเฉพาะทางที่มีราคาแพงมากและต้องมีระบบควบคุมการเข้าถึงพิเศษ เช่น ยาเคอร์มาทอลหรือยาต้านมะเร็งบางชนิด",
     "answerImage": "",
     "note": "ข้อ 8 (PLE_CC1_2560 22 April Set 2.md)",
     "examType": "ข้อสอบจริง",
-    "examYear": "2560",
+    "examYear": "2560.0",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274299,6 +274667,34 @@ window.QUIZ_OFFLINE_DB = [
     "note": "ข้อ 109 (PLE_CC1_2561_Key.md) [ย้ายจาก 7. Liquid & Semisolids::32]",
     "examType": "ข้อสอบจริง",
     "examYear": "2561.0",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "1. Pharmacy Laws & Ethics::245",
+    "itemNo": 243,
+    "category": "1. Pharmacy Laws & Ethics",
+    "topic": "1. Law & Regulations",
+    "subtopic": "1.5 Medication Safety and Error Management",
+    "track": "SAP",
+    "caseContext": "แพทย์สั่งใช้ยา phenobarbital ให้กับผู้ป่วย แต่ผู้ป่วยได้รับยา phenytoin เกิดอาการไม่พึงประสงค์เกี่ยวกับยาจนต้องเข้ารับการรักษาที่โรงพยาบาลเป็นระยะเวลา 10 วัน แต่หลังการรักษาผู้ป่วยก็หายเป็นปกติ",
+    "caseStem": "แพทย์สั่งใช้ยา phenobarbital ให้กับผู้ป่วย แต่ผู้ป่วยได้รับยา phenytoin เกิดอาการไม่พึงประสงค์เกี่ยวกับยาจนต้องเข้ารับการรักษาที่โรงพยาบาลเป็นระยะเวลา 10 วัน แต่หลังการรักษาผู้ป่วยก็หายเป็นปกติ",
+    "question": "ความคลาดเคลื่อนทางยาที่เกิดขึ้นนี้ ตาม NCC MERP จัดอยู่ในระดับใด",
+    "questionImage": "",
+    "choices": [
+      "Category C",
+      "Category D",
+      "Category E",
+      "Category G",
+      "Category I"
+    ],
+    "answer": 3,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Category E<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามเกณฑ์การจำแนกความคลาดเคลื่อนทางยาของ NCC MERP ระดับ E หมายถึง ความคลาดเคลื่อนที่ส่งผลให้ผู้ป่วยต้องได้รับการรักษาหรือเข้ารับการรักษาในโรงพยาบาล (Intervention required to sustain life and initial or prolonged hospitalization) ซึ่งในเคสนี้ผู้ป่วยต้องเข้ารับการรักษาที่โรงพยาบาลเป็นเวลา 10 วัน<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. Category C เป็นความคลาดเคลื่อนที่เกิดขึ้นแต่ยาไปไม่ถึงตัวผู้ป่วย หรือไปถึงแต่ไม่ได้ ใช้งาน<br>• ข้อ ข. Category D เป็นความคลาดเคลื่อนที่ไปถึงตัวผู้ป่วยแล้ว แต่ไม่จำเป็นต้องได้รับการรักษาหรือเข้าโรงพยาบาล<br>• ข้อ ง. Category G เป็นความคลาดเคลื่อนที่ส่งผลให้ผู้ป่วยได้รับอันตรายถาวรหรือพิการ<br>• ข้อ จ. Category I เป็นความคลาดเคลื่อนที่ส่งผลให้ผู้ป่วยเสียชีวิต",
+    "answerImage": "",
+    "note": "ข้อ 29 (PLE_CC1_2559.md) [ย้ายจาก 9. Neurologic::79]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2559.0",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
