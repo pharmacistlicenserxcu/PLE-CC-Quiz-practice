@@ -1184,8 +1184,11 @@ function doPost(e) {
       const aiProposedAns = aiResult ? (aiResult.proposedAnswer || '') : '';
       const aiProposedExp = aiResult ? (aiResult.proposedExplanation || '') : '';
       const aiProposedTargetSheet = aiResult ? (aiResult.proposedTargetSheet || targetSheetName) : targetSheetName;
-      const aiProposedTopicSubtopic = aiResult ? ((aiResult.proposedTopic || '') + (aiResult.proposedSubtopic ? ' / ' + aiResult.proposedSubtopic : '')) : '';
+      const aiProposedTopicSubtopic = aiResult ? ((aiResult.proposedTopic || '') + (aiResult.proposedSubtopic ? ' | ' + aiResult.proposedSubtopic : '')) : '';
       const aiProposedTrack = aiResult ? (aiResult.proposedTrack || '') : '';
+      const aiLogMsg = aiResult
+        ? 'AI วิเคราะห์ครบทุกฟิลด์สำเร็จ พร้อมให้ประธานตรวจสอบ'
+        : '⏳ รอประมวลผล AI (ยังไม่สำเร็จในรอบแรก กดเมนู ⚡ ประมวลผล AI ย้อนหลัง)';
 
       const newRow = [
         thaiTimestamp,           // Col 1
@@ -1205,7 +1208,7 @@ function doPost(e) {
         aiProposedTopicSubtopic, // Col 15 -> AI Proposed Topic & Subtopic
         aiProposedTrack,         // Col 16 -> AI Proposed Track
         '⏳ รอประธานอนุมัติ (Pending)', // Col 17 -> Status
-        'AI วิเคราะห์ครบทุกฟิลด์สำเร็จ พร้อมให้ประธานตรวจสอบ', // Col 18 -> Log
+        aiLogMsg,                // Col 18 -> Log
         JSON.stringify(aiResult || {}) // Col 19 -> Full AI JSON
       ];
 
@@ -1963,6 +1966,7 @@ function callGeminiQuizResolver(category, questionId, originalQ, studentReport) 
       },
       generationConfig: {
         temperature: 0.1,
+        maxOutputTokens: 4096,
         responseMimeType: 'application/json'
       }
     };
@@ -1986,6 +1990,9 @@ function callGeminiQuizResolver(category, questionId, originalQ, studentReport) 
         }
       } else {
         Logger.log('Model ' + model + ' failed with status ' + status + ': ' + resp.getContentText());
+        if (status === 429 || status >= 500) {
+          Utilities.sleep(1200);
+        }
       }
     } catch (err) {
       Logger.log('Model ' + model + ' fetch error: ' + err.toString());
@@ -2065,10 +2072,14 @@ function applyReportIssueApproved(rowNum) {
   let proposedTopic = '';
   let proposedSubtopic = '';
   if (cellTopicSubtopic) {
-    if (cellTopicSubtopic.includes('/')) {
-      const parts = cellTopicSubtopic.split('/');
+    if (cellTopicSubtopic.includes(' | ')) {
+      const parts = cellTopicSubtopic.split(' | ');
       proposedTopic = parts[0].trim();
-      proposedSubtopic = parts.slice(1).join('/').trim();
+      proposedSubtopic = parts.slice(1).join(' | ').trim();
+    } else if (cellTopicSubtopic.includes(' / ')) {
+      const parts = cellTopicSubtopic.split(' / ');
+      proposedTopic = parts[0].trim();
+      proposedSubtopic = parts.slice(1).join(' / ').trim();
     } else {
       proposedTopic = cellTopicSubtopic;
     }
@@ -2470,7 +2481,7 @@ function processPendingReportsInternal_() {
     const ai = callGeminiQuizResolver(targetSheetName, qId, originalQ, { issueType, detail });
     if (ai) {
       const choicesStr = Array.isArray(ai.proposedChoices) ? ai.proposedChoices.map((c, cIdx) => `${cIdx + 1}. ${c}`).join('\n') : '';
-      const topicSubStr = (ai.proposedTopic || '') + (ai.proposedSubtopic ? ' / ' + ai.proposedSubtopic : '');
+      const topicSubStr = (ai.proposedTopic || '') + (ai.proposedSubtopic ? ' | ' + ai.proposedSubtopic : '');
       const rowUpdate = [[
         '[' + (ai.verdict || 'AGREE') + '] ' + (ai.diagnosis || ''),
         ai.proposedCaseContext || '',
