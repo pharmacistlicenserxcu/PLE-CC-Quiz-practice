@@ -1873,10 +1873,47 @@ function callGeminiQuizResolver(category, questionId, originalQ, studentReport) 
 4. ตรวจสอบการจัดหมวดวิชาและชีต (Target Sheet Reclassification):
    - หากข้อสอบอยู่ผิดหมวดวิชา เช่น คำถามเป็นการคำนวณไทเทรต/เคมีวิเคราะห์ แต่อยู่ในหมวดคลินิก หรือคำถามเป็นกฎหมายยา แต่อยู่ในหมวดโรค ให้ระบุชื่อชีตที่ถูกต้องใน proposedTargetSheet (เช่น 1. Titrations, 13. Medicinal Chemistry, 1. Pharmacy Laws & Ethics, 2. Cardiovascular, 5. Research & Biostats)
    - หากข้อสอบอยู่ถูกหมวดแล้ว ให้ proposedTargetSheet เท่ากับหมวดเดิม
-5. หัวข้อโรคสภาฯ (Topic), หัวข้อย่อย (Subtopic) และสายวิชา (Track):
-   - proposedTopic: ระบุกลุ่มโรค/หัวข้อหลักตามหลักสูตรสภาเภสัชกรรม เช่น 2. Cardiovascular, 4. Endocrine, 8. Infectious diseases, Product Group 6: Solid Dosage Forms, 1. Law & Regulations
-   - proposedSubtopic: ระบุรหัสและชื่อหัวข้อย่อยมาตรฐาน เช่น 2.1 Hypertension, 4.1 Diabetes mellitus, 8.7 Pneumonia, 6.1 Tablet Manufacturing, 5.2 สถิติวิเคราะห์ (RR, OR)
-   - proposedTrack: Clinic หรือ Product หรือ SAP
+5. หัวข้อโรคสภาฯ (Topic - Col M), หัวข้อย่อย (Subtopic - Col N) และสายวิชา (Track - Col O):
+   - บังคับใช้เฉพาะชื่อมาตรฐานจาก Course Syllabus Blueprint ด้านล่างนี้เท่านั้น (ห้ามตั้งชื่อใหม่หรือใช้ชื่อพ้อง):
+   [Clinic]
+   - 1. Musculoskeletal: 1.1 Osteoarthritis | 1.2 Osteoporosis | 1.3 Rheumatoid arthritis | 1.4 Gout
+   - 2. Cardiovascular: 2.1 Hypertension | 2.2 Stable Heart Failure | 2.3 Coronary artery disease | 2.4 Dyslipidemias | 2.5 Venous thromboembolism
+   - 3. Dermatologic: 3.1 Urticaria & Angioedema | 3.2 Superficial fungal | 3.3 Acne | 3.4 Eczema & Dermatitis | 3.5 Herpes & Zoster | 3.6 Wound | 3.7 Seborrheic dermatitis | 3.8 Psoriasis
+   - 4. Endocrine: 4.1 Diabetes mellitus | 4.2 Hypo/Hyperthyroidism | 4.3 Obesity
+   - 5. Gastrointestinal: 5.1 GERD | 5.2 Nausea and vomiting | 5.3 Dyspepsia & PUD | 5.4 Diarrhea & Constipation | 5.5 Stress ulcer disease | 5.6 Hepatitis B virus | 5.7 Inflammatory bowel
+   - 6. Hematologic: 6.1 Anemia | 6.2 Hemolytic anemia
+   - 7. Immunologic: 7.1 Allergic rhinitis | 7.2 Hypersensitivity | 7.3 Systemic lupus | 7.4 EPI Vaccines
+   - 8. Infectious diseases: 8.1 HIV infection | 8.2 Parasitic infections | 8.3 STDs & vaginitis | 8.4 Tuberculosis | 8.5 URTI | 8.6 Cystitis | 8.7 Pneumonia
+   - 9. Neurologic: 9.1 Headache (migraine, tension) | 9.2 Epilepsy | 9.3 Pain management | 9.4 Stroke | 9.5 Peripheral neuropathy | 9.6 Parkinson disease | 9.7 Dementia, Alzheimer's
+   - 10. Psychiatric: 10.1 Drug & alcohol abuse | 10.2 Tobacco dependence | 10.3 Anxiety/depression | 10.4 Insomnia
+   - 11. Pulmonary: 11.1 Asthma | 11.2 COPD
+   - 12. Gynaecologic/GU: 12.1 Dysmenorrhea | 12.2 Oral contraceptive | 12.3 Hormonal replacement | 12.4 Urinary incontinence
+   - 13. Eye disorder: 13.1 Conjunctivitis | 13.2 Hordeolum | 13.3 Contact Lens | 13.4 Glaucoma, Cataract
+   - 14. Oncologic: 14.1 CINV & Supportive Care
+   - 15. Renal: 15.1 Acute kidney injury | 15.2 Chronic kidney diseases | 15.3 Fluid & Electrolyte
+   - 17. Medicinal Chemistry: 17.1 Physicochemical properties | 17.2 Stereochemistry | 17.3 Prodrug & Drug Metabolism | 17.4 SAR & Drug Design
+   - 18. Clinical Nutrition: 18.1 Clinical Nutrition
+   - 19. Herbal Medicine: 19.1 Herbal Medicine (Clinical Use)
+   - 20. Toxicology & Poisoning: 20.1 Toxicology & Poisoning
+   [Product]
+   - Product Group 1: Titrations: 1.1 Acid-base titration | 1.2 Redox titration | 1.3 Precipitation titration | 1.4 Complexometric titration | 1.5 Equilibrium & Stoichiometry
+   - Product Group 2: Chromatography: 2.1 TLC (Thin Layer) | 2.2 HPLC (Liquid Chromatography) | 2.3 GC (Gas Chromatography) | 2.4 System Suitability Testing | 2.5 Chromatographic QA
+   - Product Group 3: Spectroscopy & Optics: 3.1 UV-Vis Spectroscopy | 3.2 Infrared (IR) Spectroscopy | 3.3 NMR & Mass Spectrometry | 3.4 Polarimetry | 3.5 Refractometry
+   - Product Group 4: Preformulation & GMP: 4.1 Excipients classification | 4.2 Container & Closure Systems | 4.3 Stability testing | 4.4 Good Manufacturing Practice | 4.5 Cross-contamination control
+   - Product Group 5: Pharmaceutical Calc: 5.1 Compounding adjustments | 5.2 Assay & Concentration | 5.3 Dissolution & Release profile | 5.4 Uniformity of Dosage Units | 5.5 Beyond-Use Date (BUD)
+   - Product Group 6: Solid Dosage Forms: 6.1 Tablet Manufacturing | 6.2 Tablet Defects | 6.3 Tablet Coating | 6.4 Hard & Soft Gelatin Capsules | 6.5 Powders & Granules
+   - Product Group 7: Liquid & Semisolids: 7.1 Solutions, Syrups & Elixirs | 7.2 Suspensions | 7.3 Emulsions | 7.4 Gels | 7.5 Creams & Ointments | 7.6 Suppositories
+   - Product Group 8: Biopharm & Drug Release: 8.1 Diffusion & Fick's laws | 8.2 BCS Classification | 8.3 Dissolution testing | 8.4 Modified-Release DDS | 8.5 Transdermal Delivery (TDS)
+   - Product Group 9: Sterile & Special Forms: 9.1 Sterile Cleanroom specs | 9.2 Autoclave & Sterilization | 9.3 Sterility & Pyrogen testing | 9.4 Parenterals & Ophthalmic | 9.5 Inhalation devices
+   - Product Group 10: Biotech Products: 10.1 Recombinant DNA | 10.2 Cell culture & fermentation | 10.3 Downstream processing | 10.4 Pharmacokinetics of proteins | 10.5 Biosimilars & Quality Control
+   - Product Group 11: Herbal Products: 11.1 Herb classification & Law | 11.2 Traditional Medicine | 11.3 Herbal Extraction methods | 11.4 Quality Control of Herbs | 11.5 Herbal specifications
+   - Product Group 12: Food Products & QA: 12.1 Food classification & Law | 12.2 Proximate Analysis of food | 12.3 Nutrition Labeling & GDA | 12.4 Food safety & Adulterants | 12.5 Food manufacturing QA
+   [SAP]
+   - 1. Law & Regulations Ethics: 1.1 พ.ร.บ. ยา พ.ศ. 2510 | 1.2 พ.ร.บ. ยาเสพติดให้โทษ & วัตถุออกฤทธิ์ | 1.3 พ.ร.บ. ผลิตภัณฑ์สมุนไพร & เครื่องสำอาง | 1.4 พ.ร.บ. วิชาชีพเภสัชกรรม 2537 | 1.5 ข้อบังคับสภาเภสัชกรรม | 1.6 คำประกาศสิทธิผู้ป่วย & Informed Consent
+   - 2. Health Systems & Policy: 2.1 ระบบประกันสุขภาพ | 2.2 นโยบายการใช้ยาอย่างสมเหตุผล
+   - 3. Pharmacoeconomics: 3.1 วิธีประเมินต้นทุนและประสิทธิผล | 3.2 การคำนวณคุณค่า
+   - 4. Research & Biostats: 4.1 รูปแบบการวิจัยทางคลินิก | 4.2 สถิติวิเคราะห์
+   - proposedTrack: Clinic หรือ Product หรือ SAP (ตรงตามหมวดด้านบน)
    - proposedCaseId: ระบุรหัสเคสร่วม เช่น CASE-CVD-01 (ถ้าเป็นข้อสอบเคสต่อเนื่อง)
 6. ภาษาและสมการ KaTeX:
    - ภาษาไทยสละสลวย คงคำศัพท์ทางการแพทย์และชื่อยาเป็นภาษาอังกฤษตรงตัว (hydrolyze, prodrug, active metabolite)

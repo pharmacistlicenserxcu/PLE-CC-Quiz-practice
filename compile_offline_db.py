@@ -34,10 +34,12 @@ try:
     from utils.master_cleaner import clean_text_advanced, clean_image_field, clean_explanation_field, classify_question_precise
     from utils.distractor_engine import DISTRACTOR_POOLS
     from utils.subtopic_classifier import determine_standard_subtopic
+    from utils.canonical_taxonomy import normalize_taxonomy, CANONICAL_BLUEPRINT
 except ImportError:
     from scratch.master_cleaner import clean_text_advanced, clean_image_field, clean_explanation_field, classify_question_precise
     from scratch.quality_overhaul_engine import DISTRACTOR_POOLS
     from scratch.subtopic_classifier import determine_standard_subtopic
+    from utils.canonical_taxonomy import normalize_taxonomy, CANONICAL_BLUEPRINT
 
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
@@ -499,13 +501,16 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
             elif exam_type.lower() == 'mock':
                 exam_type = 'ข้อสอบจำลอง'
 
+            norm_track, norm_topic, norm_sub = normalize_taxonomy(topic, subtopic, sheet_track, sname, q_text)
+
             rec = {
                 'id': f"{sname}::{r}",
+                'sheetName': sname,
                 'itemNo': sheet_count + 1,
-                'category': sname,
-                'topic': topic or sname,
-                'subtopic': subtopic or topic or sname,
-                'track': sheet_track,
+                'category': norm_topic,
+                'topic': norm_topic,
+                'subtopic': norm_sub,
+                'track': norm_track,
                 'caseContext': case_ctx,
                 'caseStem': case_ctx,
                 'question': q_text,
@@ -526,16 +531,34 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
             sheet_count += 1
 
         print(f"  [OK] {sname:<35} : {sheet_count:>4} questions ({sheet_track})")
-        if sheet_count > 0:
-            categories_meta.append({
-                'name': sname,
-                'count': sheet_count,
-                'track': sheet_track
-            })
-            offline_questions[sname] = sheet_records
+
+    # Group by Column M (Canonical Topic) regardless of source tab
+    grouped_by_topic = {}
+    for rec in all_records:
+        grouped_by_topic.setdefault(rec['category'], []).append(rec)
+
+    ordered_topics = []
+    for trk in ['Clinic', 'Product', 'SAP']:
+        for grp in CANONICAL_BLUEPRINT.get(trk, {}):
+            if grp in grouped_by_topic:
+                ordered_topics.append((trk, grp))
+    for grp, recs in grouped_by_topic.items():
+        if not any(g == grp for _, g in ordered_topics):
+            ordered_topics.append((recs[0].get('track', 'Clinic'), grp))
+
+    categories_meta = []
+    offline_questions = {}
+    for trk, grp in ordered_topics:
+        recs = grouped_by_topic[grp]
+        categories_meta.append({
+            'name': grp,
+            'count': len(recs),
+            'track': trk
+        })
+        offline_questions[grp] = recs
 
     print("-" * 65)
-    print(f"  Grand Total: {len(all_records)} questions across {len(categories_meta)} categories.")
+    print(f"  Grand Total: {len(all_records)} questions across {len(categories_meta)} canonical categories.")
 
     post_process_cases(offline_questions)
 
@@ -989,13 +1012,15 @@ def main():
 
             case_ctx_clean = normalize_math_and_entities(clean_text_advanced(case_ctx_raw, is_choice=False))
             q_clean = normalize_math_and_entities(q_clean)
+            norm_track, norm_topic, norm_sub = normalize_taxonomy(target_topic, target_sub, target_track, target_sheet, q_clean)
             q_obj = {
                 'id': f"{s_name}::{row_num}",
+                'sheetName': s_name,
                 'itemNo': item_no,
-                'category': target_sheet,
-                'topic': target_topic,
-                'subtopic': target_sub,
-                'track': target_track,
+                'category': norm_topic,
+                'topic': norm_topic,
+                'subtopic': norm_sub,
+                'track': norm_track,
                 'caseContext': case_ctx_clean,
                 'caseStem': case_ctx_clean,
                 'question': q_clean,
@@ -1012,9 +1037,9 @@ def main():
                 'caseType': case_type
             }
 
-            if target_sheet not in offline_questions:
-                offline_questions[target_sheet] = []
-            offline_questions[target_sheet].append(q_obj)
+            if norm_topic not in offline_questions:
+                offline_questions[norm_topic] = []
+            offline_questions[norm_topic].append(q_obj)
 
     # 6. Post-process Cases
     post_process_cases(offline_questions)
