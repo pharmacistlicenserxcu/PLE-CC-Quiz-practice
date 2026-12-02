@@ -532,6 +532,25 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
 
         print(f"  [OK] {sname:<35} : {sheet_count:>4} questions ({sheet_track})")
 
+    # Deduplicate exact duplicate questions (keep richest/canonical copy without mutating Sheet rows)
+    seen_sigs = {}
+    deduped_records = []
+    dup_skipped = 0
+    for rec in all_records:
+        sig_q = re.sub(r'\s+', ' ', str(rec.get('question') or '')).strip()
+        sig_c = re.sub(r'\s+', ' ', str(rec.get('caseContext') or '')).strip()
+        sig_ch = tuple(re.sub(r'\s+', ' ', str(c)).strip() for c in (rec.get('choices') or []))
+        sig = (sig_c, sig_q, sig_ch)
+        if len(sig_q) >= 20 and sig in seen_sigs:
+            dup_skipped += 1
+            continue
+        if len(sig_q) >= 20:
+            seen_sigs[sig] = rec['id']
+        deduped_records.append(rec)
+    if dup_skipped:
+        print(f"  🧹 Deduplicated {dup_skipped} exact duplicate question copies.")
+    all_records = deduped_records
+
     # Group by Column M (Canonical Topic) regardless of source tab
     grouped_by_topic = {}
     for rec in all_records:

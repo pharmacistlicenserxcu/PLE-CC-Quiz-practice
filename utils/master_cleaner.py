@@ -31,16 +31,19 @@ def clean_text_advanced(text, is_choice=False):
     t = t.replace('-&gt;', '→').replace('->', '→').replace('&rarr;', '→')
     t = t.replace('&gt;', '>').replace('&lt;', '<')
     
-    # 3. Strip HTML tags like <br>, <span ...>, <mark>, <b>, </b>, <div>, etc.
+    # 3. Strip HTML tags like <br>, <span ...>, <mark>, <b>, </b>, <div>, etc. (preserve < / > inequalities)
     t = re.sub(r'<\s*br\s*/?\s*>', '\n' if not is_choice else ' ', t, flags=re.IGNORECASE)
     t = re.sub(r'&lt;\s*br\s*/?\s*&gt;', '\n' if not is_choice else ' ', t, flags=re.IGNORECASE)
-    t = re.sub(r'<[^>]+>', '', t)
-    t = re.sub(r'&lt;[^&gt;]+&gt;', '', t)
+    _HTML_TAG_NAMES = r'(?:div|span|b|i|u|strong|em|p|mark|font|table|tr|td|th|ul|ol|li|img|a|svg|path|br)'
+    t = re.sub(rf'</?{_HTML_TAG_NAMES}\b[^>]*>', '', t, flags=re.IGNORECASE)
+    t = re.sub(rf'&lt;/?{_HTML_TAG_NAMES}\b.*?&gt;', '', t, flags=re.IGNORECASE)
     
-    # 4. Remove Markdown headers and asterisks
+    # 4. Remove Markdown headers and asterisks (preserve bullet • \u2022)
     t = re.sub(r'#{1,6}\s*(?:ข้อที่\s*\d+\s*[:\.]?)?', '', t)
+    t = t.replace('HLA-B*15:02', 'HLA_B_1502').replace('HLA-B*58:01', 'HLA_B_5801')
     t = re.sub(r'\*{1,3}', '', t)
-    t = re.sub(r'[\uf0d8\u25ba\u25cf\u2022\u25aa]', '', t)
+    t = t.replace('HLA_B_1502', 'HLA-B*15:02').replace('HLA_B_5801', 'HLA-B*58:01')
+    t = re.sub(r'[\uf0d8\u25ba\u25cf\u25aa]', '', t)
     t = re.sub(r'^-{3,}', '', t, flags=re.MULTILINE)
     
     # 5. Remove leaked line headers, case banners, and 'ใช้ตอบคำถามข้อ ...'
@@ -50,14 +53,20 @@ def clean_text_advanced(text, is_choice=False):
     t = re.sub(r'^(?:📌\s*)?ข้อที่\s*\d+\s*[:\.]\s*', '', t, flags=re.MULTILINE)
     t = re.sub(r'^\s*▶\s*', '', t, flags=re.MULTILINE)
 
-    # 6. Remove student recollection / author tags
-    t = re.sub(r'\(\s*[ก-๙a-zA-Z\s\./]*\d{2,3}[ก-๙a-zA-Z\s\./]*\s*\)', '', t)
+    # 6. Remove student recollection / author tags (never delete valid dosages/excipients like (PEG 400), (20 mg))
+    t = re.sub(
+        r'\(\s*(?:ไอซ์|ice|ปอย|ตอง|มีมี่|หมีพูห์|จุ๊บ|ปุ๋ย|กวาง|ปาม|จิ๊บ|ฮุ|พี่[^\)]{0,15}|น้อง[^\)]{0,15})\s*\d{2,3}[^\)]*\)',
+        '',
+        t,
+        flags=re.IGNORECASE,
+    )
+    t = re.sub(r'\(\s*(?:MCQ|OSPE)\s*[ก-๙\.]*\s*\d{2,4}[^\)]*\)', '', t, flags=re.IGNORECASE)
     t = re.sub(r'\(\s*(?:จำ|คนจำ|ข้อจำ|เพื่อนจำ|พี่ชม|พี่|น้อง|ไอซ์|ปอย|ตอง|มีมี่|หมีพูห์|จุ๊บ|ปุ๋ย|กวาง|ปาม|จิ๊บ|ฮุ|นี่ตอบ|ซ้ำกับ|credit)[^\)]*\)', '', t, flags=re.IGNORECASE)
     t = re.sub(r'\(จำโจทย์ไม่ได้[^\)]*\)', '', t)
     t = re.sub(r'\(จำคำตอบไม่ได้[^\)]*\)', '', t)
     t = re.sub(r'\(จำตัวเลือกไม่ได้[^\)]*\)', '', t)
     t = re.sub(r'\(ข้อ\s*\d+\s*[-–]\s*\d+\)', '', t)
-    t = re.sub(r'\[NEED_REVIEW\]\s*', '', t)
+    t = re.sub(r'\[(?:RECONSTRUCTED|NEED_REVIEW|ย้ายไป|ย้ายจาก|RESOLVED)[^\]]*\]\s*', '', t, flags=re.IGNORECASE)
     t = re.sub(r'\[ปี\s*\d{4}\]', '', t)
     t = re.sub(r'\[กลุ่มวิชา:\s*[^\]]+\]', '', t)
     t = re.sub(r'\[หมวดหมู่:\s*[^\]]+\]', '', t)
@@ -82,7 +91,6 @@ def clean_text_advanced(text, is_choice=False):
     t = re.sub(r'Pharma\s*Plus(?:\s*Fight\s*for\s*Pharmacy\s*License)?', '', t, flags=re.IGNORECASE)
     t = re.sub(r'Fight\s*for\s*Pharmacy\s*License', '', t, flags=re.IGNORECASE)
     t = re.sub(r'[\s,;:·\.\-\|]+(?:aas|contest|mounter|consumer|ÉÉ?|v\s*X)+\b.*$', '', t, flags=re.IGNORECASE)
-    t = re.sub(r'\s+[vXx]\b.*$', '', t)
 
     # 7. Normalize whitespace
     if is_choice:
