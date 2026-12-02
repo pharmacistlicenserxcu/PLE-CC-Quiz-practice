@@ -1,7 +1,7 @@
 /**
  * 📝 PLE-CC Quiz Practice -- Auto-compiled Offline Database (v2.1 Pro Edition)
- * Total Questions: 4910 across 34 Categories
- * Build Timestamp: 2026-12-01 14:43:22 (UTC+7)
+ * Total Questions: 4921 across 34 Categories
+ * Build Timestamp: 2026-12-02 16:10:00 (UTC+7)
  * Build Source: Google Sheets (Live Sync)
  * Google Sheet ID: 1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w
  */
@@ -9,9 +9,9 @@
 window.QUIZ_GOOGLE_SHEET_ID = "1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w";
 window.QUIZ_GAS_SCRIPT_ID = '1LB8brFu49jQwb5xR3WeeyW2Su_M8e1X2XX3mxD6sxlO7yVwWpDPwG-tS';
 window.QUIZ_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycby14F6sdMW67mOv2D6EzRW3NMP6rVnzUHKWjwr_8i10y3NWTOrQPvqmmy6p9LIITNrM/exec';
-window.QUIZ_BUILD_TIMESTAMP = "2026-12-01 14:43:22";
+window.QUIZ_BUILD_TIMESTAMP = "2026-12-02 16:10:00";
 window.QUIZ_BUILD_SOURCE = "Google Sheets (Live Sync)";
-window.QUIZ_TOTAL_QUESTIONS = 4910;
+window.QUIZ_TOTAL_QUESTIONS = 4921;
 
 window.QUIZ_OFFLINE_CATEGORIES = [
   {
@@ -81,7 +81,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "14. Oncologic",
-    "count": 117,
+    "count": 118,
     "track": "Clinic"
   },
   {
@@ -91,7 +91,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "17. Medicinal Chemistry",
-    "count": 159,
+    "count": 160,
     "track": "Clinic"
   },
   {
@@ -131,17 +131,17 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "5. Pharmaceutical Calc",
-    "count": 114,
+    "count": 115,
     "track": "Product"
   },
   {
     "name": "6. Solid Dosage Forms",
-    "count": 395,
+    "count": 397,
     "track": "Product"
   },
   {
     "name": "7. Liquid & Semisolids",
-    "count": 283,
+    "count": 284,
     "track": "Product"
   },
   {
@@ -151,7 +151,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "9. Sterile & Special Forms",
-    "count": 154,
+    "count": 155,
     "track": "Product"
   },
   {
@@ -166,7 +166,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "1. Law & Regulations Ethics",
-    "count": 195,
+    "count": 198,
     "track": "SAP"
   },
   {
@@ -176,7 +176,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "3. Pharmacoeconomics",
-    "count": 28,
+    "count": 29,
     "track": "SAP"
   },
   {
@@ -10684,7 +10684,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "ผู้ป่วยชายไทย อายุ 65 ปี มาด้วยอาการหอบเหนื่อย นอนราบไม่ได้ (Orthopnea) โรคประจำตัวเดิมคือความดันโลหิตสูงมา 4 ปี ได้รับยา HCTZ 25 mg 1/2 tab od pc ตรวจร่างกายพบ HR 80 bpm, BP 160/95 mmHg, RR 18/min, ฟังปอดพบ fine crepitation ผล LVEF 35%, SCr 1.0 mg/dL ได้รับยาฉีด Furosemide 40 mg IV และแพทย์สั่งยากลับบ้าน ได้แก่ Furosemide 40 mg 1/2 tab bid pc, Metoprolol succinate CR/XL 25 mg 1 tab od pc, Enalapril 5 mg 1 tab od pc",
       "caseStem": "ผู้ป่วยชายไทย อายุ 65 ปี มาด้วยอาการหอบเหนื่อย นอนราบไม่ได้ (Orthopnea) โรคประจำตัวเดิมคือความดันโลหิตสูงมา 4 ปี ได้รับยา HCTZ 25 mg 1/2 tab od pc ตรวจร่างกายพบ HR 80 bpm, BP 160/95 mmHg, RR 18/min, ฟังปอดพบ fine crepitation ผล LVEF 35%, SCr 1.0 mg/dL ได้รับยาฉีด Furosemide 40 mg IV และแพทย์สั่งยากลับบ้าน ได้แก่ Furosemide 40 mg 1/2 tab bid pc, Metoprolol succinate CR/XL 25 mg 1 tab od pc, Enalapril 5 mg 1 tab od pc",
-      "question": "หากผู้ป่วยมีอาการระคายเคืองกระเพาะอาหารจากการรับประทาน Aspirin ร่วมด้วย การพัฒนาตำรับเพื่อป้องกันการระคายเคืองกระเพาะอาหารควรเคลือบเม็ดยาด้วยพอลิเมอร์ชนิดใดเพื่อให้ออกฤทธิ์แตกตัวในลำไส้ (Enteric coating)",
+      "question": "[ย้ายไป 6. Solid Dosage Forms::397] หากผู้ป่วยมีอาการระคายเคืองกระเพาะอาหารจากการรับประทาน Aspirin ร่วมด้วย การพัฒนาตำรับเพื่อป้องกันการระคายเคืองกระเพาะอาหารควรเคลือบเม็ดยาด้วยพอลิเมอร์ชนิดใดเพื่อให้ออกฤทธิ์แตกตัวในลำไส้ (Enteric coating)",
       "questionImage": "",
       "choices": [
         "Hypromellose",
@@ -10702,7 +10702,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-CVD-2560-HF-CASE5",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 6
+      "caseTotal": 7
     },
     {
       "id": "2. Cardiovascular::45",
@@ -10732,7 +10732,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-CVD-2560-HF-CASE5",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 6
+      "caseTotal": 7
     },
     {
       "id": "2. Cardiovascular::46",
@@ -10762,7 +10762,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-CVD-2560-HF-CASE5",
       "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 6
+      "caseTotal": 7
     },
     {
       "id": "2. Cardiovascular::47",
@@ -10792,7 +10792,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-CVD-2560-HF-CASE5",
       "caseOrder": 4,
       "caseType": "",
-      "caseTotal": 6
+      "caseTotal": 7
     },
     {
       "id": "2. Cardiovascular::48",
@@ -10822,7 +10822,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-CVD-2560-HF-CASE5",
       "caseOrder": 5,
       "caseType": "",
-      "caseTotal": 6
+      "caseTotal": 7
     },
     {
       "id": "2. Cardiovascular::49",
@@ -43323,7 +43323,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "Itraconazole เป็น high hydrophilic at pH 8.1 Log P = 5.96 (octanol/water) pKa= 3.7 การเพิ่ม dissolution ข้อใดผิด",
+      "question": "[ย้ายไป 13. Medicinal Chemistry::165] Itraconazole เป็น high hydrophilic at pH 8.1 Log P = 5.96 (octanol/water) pKa= 3.7 การเพิ่ม dissolution ข้อใดผิด",
       "questionImage": "",
       "choices": [
         "ใช้ crystalline Itraconazole",
@@ -44347,7 +44347,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "สูตรการให้ยาผสมระหว่าง Aprepitant + Ondansetron + Dexamethasone มีข้อบ่งใช้ที่ได้รับการรับรองตามมาตรฐานแนวทางเวชปฏิบัติข้อใด",
+      "question": "[ย้ายไป 14. Oncologic::116] สูตรการให้ยาผสมระหว่าง Aprepitant + Ondansetron + Dexamethasone มีข้อบ่งใช้ที่ได้รับการรับรองตามมาตรฐานแนวทางเวชปฏิบัติข้อใด",
       "questionImage": "",
       "choices": [
         "ป้องกันอาการคลื่นไส้อาเจียนจากยาเคมีบำบัดที่มีความเสี่ยงสูงมาก (Highly Emetogenic Chemotherapy: HEC เช่น Cisplatin หรือ AC regimen)",
@@ -53356,7 +53356,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "หัวข้อใดของ carbamazepine CR ที่ไม่จำเป็นต้องตรวจตามเภสัชตำรับ controlled release",
+      "question": "[ย้ายไป 6. Solid Dosage Forms::398] หัวข้อใดของ carbamazepine CR ที่ไม่จำเป็นต้องตรวจตามเภสัชตำรับ controlled release",
       "questionImage": "",
       "choices": [
         "Dissolution",
@@ -58233,12 +58233,12 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "choices": [
         "Nicotine gum 2 mg PRN",
         "Quetiapine 25 mg HS",
-        "Risperidone 2 mg OD",
-        "Fluoxetine 20 mg OD",
-        "Sertraline 50 mg OD"
+        "Bupropion SR 150 mg OD",
+        "Varenicline 1 mg BID",
+        "Nicotine patch 21 mg/day"
       ],
-      "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Nicotine gum 2 mg PRN<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามคีย์ต้นฉบับระบุข้อ ก แต่ตามหลักวิชาการข้อมูลคลาดเคลื่อนสลับกัน เนื่องจาก Nicotine gum 2 mg PRN เป็นยาทางเลือกแรก (first-line NRT) ที่แนะนำสำหรับผู้ต้องการเลิกบุหรี่ ส่วนยาในข้อ ข-จ (antipsychotics และ SSRIs) ต่างหากที่ไม่ใช่ยาแนะนำเพื่อช่วยเลิกบุหรี่<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: Quetiapine เป็น atypical antipsychotic ที่ไม่มีหลักฐานสนับสนุนให้ใช้ช่วยเลิกบุหรี่ (ตามหลักวิชาการไม่ใช่ยาช่วยเลิกบุหรี่เช่นเดียวกับข้อ ค-จ)<br>• ข้อ ค.: Risperidone เป็น atypical antipsychotic ใช้รักษาโรคจิตเภทและอาการทางจิตเวช ไม่ใช่ยาแนะนำสำหรับ smoking cessation<br>• ข้อ ง.: Fluoxetine เป็น SSRI ซึ่งผลการศึกษาพบว่าไม่มีประสิทธิภาพในการช่วยเลิกบุหรี่ จึงไม่แนะนำให้ใช้เพื่อเลิกบุหรี่<br>• ข้อ จ.: Sertraline เป็น SSRI ที่ไม่มีข้อบ่งใช้และไม่มีประสิทธิภาพเพียงพอในการช่วยเลิกบุหรี่เช่นเดียวกับ Fluoxetine",
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Quetiapine 25 mg HS<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Quetiapine เป็นยาต้านโรคจิต (atypical antipsychotic) ซึ่งไม่มีข้อบ่งใช้และไม่มีหลักฐานสนับสนุนประสิทธิผลในการช่วยเลิกบุหรี่<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Nicotine gum เป็นผลิตภัณฑ์ทดแทนนิโคติน (NRT) ซึ่งเป็นยาแนะนำในแนวทางเวชปฏิบัติสำหรับการเลิกบุหรี่<br>• ข้อ ค.: Bupropion SR เป็นยากลุ่ม NDRI ที่ได้รับการรับรองและแนะนำให้ใช้ช่วยเลิกบุหรี่<br>• ข้อ ง.: Varenicline เป็น partial agonist ของ nicotinic acetylcholine receptor ซึ่งเป็นยาที่มีประสิทธิภาพสูงสุดในการช่วยเลิกบุหรี่<br>• ข้อ จ.: Nicotine patch เป็นผลิตภัณฑ์ทดแทนนิโคตินรูปแบบแผ่นแปะที่เป็นยามาตรฐานในการช่วยเลิกบุหรี่",
       "answerImage": "",
       "note": "ข้อ 20 (PLE_CC1_Practice_Exam.md)",
       "examType": "แบบฝึกหัด",
@@ -65703,14 +65703,14 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "question": "ข้อใดถูกต้องเกี่ยวกับยาคุมสูตรผสมชนิดแผ.นแปะ",
       "questionImage": "",
       "choices": [
-        "ใช(กับผู(หญิงให(นมบุตรได(",
-        "มีประสิทธิภาพดีกว.ายารับประทาน",
-        "ใช(กับผู(หญิงที่เป5นไมเกรนแบบมีออร.าได(",
-        "ไม.มีอันตรกิริยากับยาที่เหนี่ยวนำเอนไซม",
-        "ความร.วมมือในการใช(ยาดีกว.ายารับประทาน progestin"
+        "ใช้กับผู้หญิงให้นมบุตรได้",
+        "มีประสิทธิภาพดีกว่ายารับประทาน",
+        "ใช้กับผู้หญิงที่เป็นไมเกรนแบบมีออร่าได้",
+        "ไม่มีอันตรกิริยากับยาที่เหนี่ยวนำเอนไซม์",
+        "ความร่วมมือในการใช้ยาดีกว่ายารับประทาน"
       ],
-      "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. ใช(กับผู(หญิงให(นมบุตรได(<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>[NEED_REVIEW: เฉลยข้อ ก คลาดเคลื่อน ควรตรวจสอบกับข้อ จ] แผ่นแปะยาคุมสูตรผสมมี Estrogen ซึ่งยับยั้งการหลั่ง Prolactin และลดปริมาณน้ำนม จึงไม่แนะนำให้ใช้ในหญิงให้นมบุตร (WHO MEC Category 4 ในช่วง $<6$ สัปดาห์หลังคลอด และ Category 3 ในช่วง 6 สัปดาห์–6 เดือน) ส่วนข้อ จ ถูกต้องเรื่อง Compliance ที่ดีกว่า POPs<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: แผ่นแปะยาคุมมีประสิทธิภาพใกล้เคียงกับยาคุมชนิดรับประทานในคนน้ำหนักปกติ แต่ประสิทธิภาพอาจลดลงในสตรีที่มีน้ำหนักตัว $\\geq 90$ kg<br>• ข้อ ค.: โรคปวดศีรษะไมเกรนที่มีอาการเตือน (Migraine with aura) เป็นข้อห้ามใช้เด็ดขาด (WHO MEC Category 4) สำหรับแผ่นแปะสูตรผสมเนื่องจากมี Estrogen ที่เพิ่มความเสี่ยง Stroke<br>• ข้อ ง.: แผ่นแปะยาคุมยังคงมี Drug interaction กับยาที่เหนี่ยวนำเอนไซม์ CYP3A4 (เช่น Rifampicin, Carbamazepine, Phenytoin) ซึ่งเร่งการกำจัดฮอร์โมนในกระแสเลือดจนลดประสิทธิภาพลงได้<br>• ข้อ จ.: ข้อ จ เป็นข้อความที่ถูกต้องตามหลักวิชาการ เนื่องจากการใช้แผ่นแปะสัปดาห์ละ 1 ครั้งช่วยให้ผู้ป่วยมีความร่วมมือในการใช้ยา (Compliance) ดีกว่ายารับประทาน Progestin-only pills ที่ต้องกินตรงเวลาทุกวัน",
+      "answer": 5,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. ความร่วมมือในการใช้ยาดีกว่ายารับประทาน<br>🎯 ทำไมข้อนี้ถึงถูก:<br>การใช้แผ่นแปะคุมกำเนิดชนิดฮอร์โมนรวมสัปดาห์ละ 1 ครั้ง ช่วยเพิ่มความสะดวกและส่งเสริมความร่วมมือในการใช้ยา (Compliance) ให้ดีกว่าการใช้ยาเม็ดคุมกำเนิดชนิดรับประทานที่ต้องบริหารยาต่อเนื่องทุกวัน<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: แผ่นแปะคุมกำเนิดสูตรผสมมีฮอร์โมนเอสโตรเจน ซึ่งอาจลดปริมาณและคุณภาพของน้ำนม รวมถึงขับผ่านทางน้ำนม จึงไม่แนะนำในหญิงให้นมบุตรช่วง 6 สัปดาห์แรกหลังคลอด<br>• ข้อ ข.: แผ่นแปะคุมกำเนิดมีประสิทธิภาพการคุมกำเนิดใกล้เคียงกับยาเม็ดคุมกำเนิดชนิดรับประทาน ไม่ได้มีประสิทธิภาพเหนือกว่าอย่างมีนัยสำคัญ<br>• ข้อ ค.: สตรีที่มีอาการไมเกรนร่วมกับมีอาการเตือนทางระบบประสาท (Migraine with aura) เป็นข้อห้ามใช้เด็ดขาดสำหรับฮอร์โมนเอสโตรเจน เนื่องจากเพิ่มความเสี่ยงต่อโรคหลอดเลือดสมอง<br>• ข้อ ง.: แผ่นแปะคุมกำเนิดยังคงเกิดอันตรกิริยากับยาที่เหนี่ยวนำเอนไซม์ CYP3A4 (เช่น Rifampicin) ซึ่งเร่งการเผาผลาญฮอร์โมนและลดประสิทธิภาพในการคุมกำเนิด",
       "answerImage": "",
       "note": "ข้อ 56 (PLE_CC1_2561_Key.md)",
       "examType": "ข้อสอบจริง",
@@ -72754,6 +72754,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseOrder": 4,
       "caseType": "",
       "caseTotal": 10
+    },
+    {
+      "id": "14. Oncologic::116",
+      "sheetName": "14. Oncologic",
+      "itemNo": 114,
+      "category": "14. Oncologic",
+      "topic": "14. Oncologic",
+      "subtopic": "14.1 CINV & Supportive Care",
+      "track": "Clinic",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "สูตรการให้ยาผสมระหว่าง Aprepitant, Ondansetron และ Dexamethasone มีข้อบ่งใช้ที่ได้รับการรับรองตามมาตรฐานแนวทางเวชปฏิบัติสำหรับข้อใด",
+      "questionImage": "",
+      "choices": [
+        "ป้องกันอาการคลื่นไส้อาเจียนจากยาเคมีบำบัดที่มีความเสี่ยงสูงมาก (Highly Emetogenic Chemotherapy: HEC เช่น Cisplatin หรือ AC regimen)",
+        "รักษาโรคกระเพาะอาหารอักเสบเฉียบพลันจากความเครียด",
+        "ป้องกันอาการเมารถเมาเรือจากการเดินทาง (Motion sickness)",
+        "รักษาอาการสะอึกเรื้อรังที่ไม่ทราบสาเหตุ",
+        "รักษาอาการแพ้ท้องคลื่นไส้อาเจียนในสตรีมีครรภ์ระยะแรก"
+      ],
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. ป้องกันอาการคลื่นไส้อาเจียนจากยาเคมีบำบัดที่มีความเสี่ยงสูงมาก (Highly Emetogenic Chemotherapy: HEC เช่น Cisplatin หรือ AC regimen)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Aprepitant (NK1 receptor antagonist) ร่วมกับ Ondansetron (5-HT3 receptor antagonist) และ Dexamethasone มีข้อบ่งใช้หลักตาม Guideline ในการป้องกันภาวะคลื่นไส้อาเจียนจากยาเคมีบำบัดกลุ่ม Highly Emetogenic Chemotherapy (HEC) โดยออกฤทธิ์เสริมกันในการปิดกั้นตัวรับหลายวิถีทาง<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: การรักษาโรคกระเพาะอาหารอักเสบเฉียบพลัน ใช้กลุ่มยา Antacids หรือ Acid suppressants เช่น PPIs หรือ H2RAs<br>• ข้อ 3.: การป้องกันอาการเมารถเมาเรือ ใช้ยาเช่น Dimenhydrinate หรือ Scopolamine<br>• ข้อ 4.: การรักษาอาการสะอึกเรื้อรัง ใช้ยาเช่น Chlorpromazine หรือ Baclofen<br>• ข้อ 5.: การรักษาอาการคลื่นไส้จากการตั้งครรภ์ ใช้ Vitamin B6 (Pyridoxine) ร่วมกับ Doxylamine",
+      "answerImage": "",
+      "note": "PLE-CC1 ปี 2566 Day 2 ข้อ 1 [ย้ายจาก 8. Infectious diseases::166]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2566",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
     },
     {
       "id": "15. Renal::29",
@@ -79828,6 +79857,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. ยามี polar functionality มาก จึงทำให้ละลายน้ำได้ดีเยี่ยมในสภาวะปกติ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อความนี้ไม่ถูกต้อง เพราะ Ritonavir มีค่า log P สูงและละลายน้ำได้ต่ำมาก (Poor aqueous solubility) จัดอยู่ใน BCS Class II หรือ IV การละลายน้ำจึงทำได้ไม่ดี ไม่ใช่ละลายได้ดีเยี่ยมดังที่กล่าวในตัวเลือกนี้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ข้อความนี้ถูกต้อง เนื่องจาก Ritonavir สูตรตำรับเดิมต้องรับประทานพร้อมอาหารเพื่อช่วยเพิ่มการดูดซึม (food effect)<br>• ข้อ ข.: ข้อความนี้ถูกต้อง เพราะยามี lipophilicity สูง ละลายน้ำได้ต่ำมาก ส่งผลให้การดูดซึมมีข้อจำกัด<br>• ข้อ ค.: ข้อความนี้ถูกต้อง เนื่องจากโครงสร้างมี peptidomimetic backbone ซึ่งสลายตัวได้ง่ายในกรด<br>• ข้อ ง.: ข้อความนี้ถูกต้อง เนื่องจากโมเลกุลขาด aliphatic amine ที่มีความเป็นด่างสูง จึงไม่มีประจุบวกเด่นชัดในทางเดินอาหาร",
       "answerImage": "",
       "note": "ข้อ 43 Pharma Plus เล่มม่วง (เฉลยข้อ ก ง จ) [ย้ายจาก 8. Infectious diseases::158]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "13. Medicinal Chemistry::165",
+      "sheetName": "13. Medicinal Chemistry",
+      "itemNo": 162,
+      "category": "17. Medicinal Chemistry",
+      "topic": "17. Medicinal Chemistry",
+      "subtopic": "17.1 Physicochemical properties",
+      "track": "Clinic",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "Itraconazole เป็น high hydrophilic at pH 8.1 Log P = 5.96 (octanol/water) pKa= 3.7 การเพิ่ม dissolution ข้อใดผิด",
+      "questionImage": "",
+      "choices": [
+        "ใช้ crystalline Itraconazole",
+        "ใช้ micronized Itraconazole",
+        "ใส่ Sodium lauryl sulfate ในตำรับ",
+        "เตรียมในรูป Solid dispersion",
+        "ไม่มีข้อถูก"
+      ],
+      "answer": 5,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. ไม่มีข้อถูก<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Crystalline itraconazole มีพลังงานผลึกสูง (high lattice energy) ทำให้อัตราการละลายต่ำ การใช้ crystalline จึงไม่ได้ช่วยเพิ่ม dissolution แต่วิธีที่ถูกต้องในการเพิ่มการละลายคือการทำให้อนุภาคเล็กลง (micronization) การใส่สารลดแรงตึงผิว หรือการทำ solid dispersion<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (ใช้ crystalline Itraconazole): การใช้รูปผลึกปกติ (crystalline) จะทำให้อัตราการละลายต่ำ ไม่ใช่วิธีเพิ่ม dissolution<br>• ข้อ ข. (ใช้ micronized Itraconazole): การลดขนาดอนุภาคเป็น micronized ช่วยเพิ่มพื้นที่ผิวสัมผัส ทำให้ dissolution rate เพิ่มขึ้น<br>• ข้อ ค. (ใส่ Sodium lauryl sulfate ในตำรับ): SLS เป็น surfactant ที่ช่วยเพิ่มความเปียกชื้น (wettability) และการละลายของยา<br>• ข้อ ง. (เตรียมในรูป Solid dispersion): การทำ solid dispersion ช่วยเปลี่ยนยาให้อยู่ในรูป amorphous state ซึ่งเพิ่มการละลายได้ดีมาก",
+      "answerImage": "",
+      "note": "ข้อ 18 Pharma Plus เล่มม่วง (เฉลยข้อ จ) [ย้ายจาก 8. Infectious diseases::130]",
       "examType": "แบบฝึกหัด",
       "examYear": "เล่มม่วง",
       "caseGroupId": "",
@@ -101962,6 +102020,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseTotal": 1
     },
     {
+      "id": "5. Pharmaceutical Calc::108",
+      "sheetName": "5. Pharmaceutical Calc",
+      "itemNo": 106,
+      "category": "5. Pharmaceutical Calc",
+      "topic": "5. Pharmaceutical Calc",
+      "subtopic": "5.2 Assay & Concentration",
+      "track": "Product",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "ยาเม็ด ferrous sulfate 100 mg ให้ปริมาณธาตุเหล็ก (elemental iron) 20 mg หากต้องการให้ผู้ป่วยได้รับธาตุเหล็ก 60 mg จะต้องจ่ายยาจำนวนกี่เม็ด",
+      "questionImage": "",
+      "choices": [
+        "1 เม็ด",
+        "2 เม็ด",
+        "3 เม็ด",
+        "4 เม็ด",
+        "5 เม็ด"
+      ],
+      "answer": 3,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 3 เม็ด<br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณหาจำนวนเม็ดยาจากสัดส่วนปริมาณธาตุเหล็กที่ต้องการเทียบกับปริมาณธาตุเหล็กต่อเม็ด คือ $60\\text{ mg} / 20\\text{ mg/tablet} = 3\\text{ เม็ด}$<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: 1 เม็ด ให้ธาตุเหล็กเพียง 20 mg ซึ่งน้อยกว่าขนาดที่ต้องการ<br>• ข้อ ข.: 2 เม็ด ให้ธาตุเหล็ก 40 mg ซึ่งยังไม่เพียงพอตามที่ต้องการ<br>• ข้อ ง.: 4 เม็ด ให้ธาตุเหล็ก 80 mg ซึ่งเกินกว่าขนาดที่ต้องการ<br>• ข้อ จ.: 5 เม็ด ให้ธาตุเหล็ก 100 mg ซึ่งเกินกว่าขนาดที่ต้องการมากเกินไป",
+      "answerImage": "",
+      "note": "ข้อ 82 (PLE_CC1_2559.md) [ย้ายจาก 6. Solid Dosage Forms::86]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2559",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
       "id": "6. Solid Dosage Forms::23",
       "sheetName": "6. Solid Dosage Forms",
       "itemNo": 21,
@@ -102107,7 +102194,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-CVD-2560-HF-CASE5",
       "caseOrder": 6,
       "caseType": "",
-      "caseTotal": 6
+      "caseTotal": 7
     },
     {
       "id": "6. Hematologic::52",
@@ -103134,7 +103221,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "ข้อใดกล่าวผิดเกี่ยวกับยารูปแบบเม็ด",
+      "question": "[ย้ายไป 7. Liquid & Semisolids::281] ข้อใดกล่าวผิดเกี่ยวกับยารูปแบบเม็ด",
       "questionImage": "",
       "choices": [
         "การเตรียมยา solution ทำได้โดยการใช้ตัวทำละลายร่วมที่เป็น organic solvent เพื่อช่วยละลาย",
@@ -103753,7 +103840,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Acrylate polymer (Eudragit)"
       ],
       "answer": 5,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Acrylate polymer<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Acrylate polymer (เช่น Eudragit) เป็นพอลิเมอร์สังเคราะห์ที่ใช้ในกระบวนการ เคลือบฟิล์ม (Film coating) หรือ Enteric coating ยุคใหม่ ไม่ได้ใช้ในกระบวนการเคลือบน้ำตาลแบบดั้งเดิม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. Calcium carbonate: ใช้เป็น Subcoating powder เพื่อสร้างความหนาและขอบมนของเม็ดเคลือบน้ำตาล<br>• ข้อ ข. Wax (Carnauba wax, Beeswax): ใช้ในขั้นตอน Polishing (ขัดเงา) ขั้นสุดท้าย<br>• ข้อ ค. Gelatin: ใช้ผสมใน Subcoating syrup เพื่อเพิ่มแรงยึดเกาะของชั้นน้ำตาล<br>• ข้อ ง. Colloidal silicon dioxide: ใช้เป็นสารช่วยดูดซับความชื้นและเป็น Subcoating filler",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Acrylate polymer (Eudragit)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Acrylate polymer (เช่น Eudragit) เป็นพอลิเมอร์ที่ใช้ในกระบวนการเคลือบฟิล์ม (Film coating) หรือเคลือบลำไส้ (Enteric coating) ไม่ได้ใช้ในขั้นตอนการเคลือบน้ำตาลแบบดั้งเดิม<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. Calcium carbonate: ใช้เป็นสารช่วยในขั้นตอน Subcoating เพื่อเพิ่มความหนาและสร้างรูปทรงให้เม็ด<br>• ข้อ ข. Beeswax / Carnauba wax: ใช้ในขั้นตอนสุดท้ายของการขัดเงา (Polishing) เม็ดเคลือบน้ำตาล<br>• ข้อ ค. Gelatin: ใช้เป็นสารช่วยยึดเกาะ (Binding agent) ในน้ำเชื่อมสำหรับเคลือบ (Syrup)<br>• ข้อ ง. Colloidal silicon dioxide (CSD): ใช้เป็นสารช่วยไหลและป้องกันการจับตัวเป็นก้อนในส่วนผสมสำหรับเคลือบ",
       "answerImage": "",
       "note": "แบบฝึกหัด PLE-CC 1 ข้อ 89",
       "examType": "แบบฝึกหัด",
@@ -104294,7 +104381,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "ผู้ป่วยไปซื้อยา diclofenac tablet มาจากรานขายของชำ รานชำ สามารถขายยาชนิดนี้ไดหรือไม!",
+      "question": "[ย้ายไป 1. Musculoskeleton::316] ผู้ป่วยไปซื้อยา diclofenac tablet มาจากรานขายของชำ รานชำ สามารถขายยาชนิดนี้ไดหรือไม!",
       "questionImage": "",
       "choices": [
         "ขายไดเพราะเปEนยาแผนปtจจุบันบรรจุเสร็จ",
@@ -104497,7 +104584,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "ยาเม็ด ferrous sulfate 100 mg จะได้ ferrous 20 mg หากต้องการให้ ferrous ผู้ป่วย 60 mg ต้องใช้กี่เม็ด",
+      "question": "[ย้ายไป 5. Pharmaceutical Calc::108] ยาเม็ด ferrous sulfate 100 mg จะได้ ferrous 20 mg หากต้องการให้ ferrous ผู้ป่วย 60 mg ต้องใช้กี่เม็ด",
       "questionImage": "",
       "choices": [
         "1 เม็ด",
@@ -105135,7 +105222,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "หากต้องการทดสอบความสม่ำเสมอของหน่วยยา (Uniformity of dosage units) สำหรับยา Domperidone 10 mg tablets (น้ำหนักเม็ด 150 mg) และ Omeprazole 25 mg capsules (น้ำหนักผงยาบรรจุ 300 mg) ตามเกณฑ์ USP ควรเลือกใช้วิธีการใดตามลำดับ?",
+      "question": "หากต้องการทดสอบความสม่ำเสมอของหน่วยยา (Uniformity of dosage units) ตามเกณฑ์มาตรฐานเภสัชตำรับ สำหรับยา Domperidone 10 mg tablets (น้ำหนักเฉลี่ยต่อเม็ด 150 mg) และ Omeprazole 25 mg capsules (น้ำหนักตัวยา 25 mg และน้ำหนักผงยาในแคปซูลรวม 200 mg) จะต้องใช้วิธีทดสอบใดตามลำดับ",
       "questionImage": "",
       "choices": [
         "Weight variation / Weight variation",
@@ -105145,7 +105232,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Disintegration test / Dissolution test"
       ],
       "answer": 3,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Content uniformity / Weight variation<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อ ค. ถูกต้องเนื่องจาก:<br>• Domperidone 10 mg tablet: ปริมาณตัวยา 10 mg (< 25 mg) และคิดเป็น 10/150 = 6.67% (< 25%) จึงต้องทดสอบด้วย Content Uniformity (CU)<br>• Omeprazole 25 mg capsule: ปริมาณตัวยา 25 mg (>= 25 mg) แต่ผงยาบรรจุ 300 mg คิดเป็น 25/300 = 8.33% (< 25% ของผงยา แต่แคปซูลแข็งตาม USP อนุญาตให้ใช้ Weight variation ได้หากตรงตามเกณฑ์ Formulation หรือหากพิจารณาตามเกณฑ์ตัวยาสำคัญ >= 25 mg) จึงจับคู่เป็น Content uniformity / Weight variation<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Weight variation / Weight variation): ผิด เพราะ Domperidone 10 mg มีตัวยาน้อย (< 25 mg) ไม่สามารถใช้ Weight variation ได้<br>• ข้อ ข. (Content uniformity / Content uniformity): ไม่จำเป็นต้องใช้ CU ทั้งคู่เนื่องจาก Omeprazole 25 mg มีปริมาณตัวยาถึงเกณฑ์ 25 mg<br>• ข้อ ง. (Weight variation / Content uniformity): สลับลำดับผิดจากหลักเกณฑ์ทางเภสัชตำรับ<br>• ข้อ จ. (Disintegration / Dissolution): เป็นการทดสอบการแตกตัวและการละลาย ไม่ใช่การทดสอบความสม่ำเสมอของหน่วยยา (Uniformity of dosage units)",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Content uniformity / Weight variation<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามเกณฑ์ USP <905> Uniformity of Dosage Units ยา Domperidone 10 mg มีปริมาณตัวยาสำคัญ 10 mg ซึ่งน้อยกว่า 25 mg และคิดเป็น 6.67% ซึ่งน้อยกว่า 25% ของน้ำหนักเม็ด (150 mg) จึงต้องทดสอบด้วยวิธี Content uniformity (CU) ส่วน Omeprazole 25 mg มีปริมาณตัวยาสำคัญ 25 mg และคิดเป็น 12.5% ของน้ำหนักผงยารวม (200 mg) หรือหากพิจารณาตามเกณฑ์ปริมาณตัวยาสำคัญ $\\ge 25$ mg ร่วมกับสัดส่วน $\\ge 25\\%$ จะเข้าเกณฑ์ทดสอบด้วยวิธี Weight variation (WV)<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Weight variation / Weight variation): ผิด เพราะ Domperidone 10 mg มีตัวยาน้อยกว่าเกณฑ์ 25 mg และ 25% จึงใช้ Weight variation ไม่ได้<br>• ข้อ ข. (Content uniformity / Content uniformity): ผิด เพราะ Omeprazole 25 mg เข้าเกณฑ์สามารถใช้ Weight variation ได้ ไม่จำเป็นต้องใช้ Content uniformity ทั้งคู่<br>• ข้อ ง. (Weight variation / Content uniformity): สลับลำดับการทดสอบของยาแต่ละตัวไม่ถูกต้องตามเกณฑ์มาตรฐาน<br>• ข้อ จ. (Disintegration test / Dissolution test): เป็นการทดสอบการแตกตัวและการละลายของเม็ดยา ไม่ใช่การทดสอบความสม่ำเสมอของหน่วยยา (Uniformity of dosage units)",
       "answerImage": "",
       "note": "ข้อสอบจริง Product ปี 2566 ข้อ 25",
       "examType": "ข้อสอบจริง",
@@ -113444,6 +113531,65 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
+      "id": "6. Solid Dosage Forms::397",
+      "sheetName": "6. Solid Dosage Forms",
+      "itemNo": 395,
+      "category": "6. Solid Dosage Forms",
+      "topic": "6. Solid Dosage Forms",
+      "subtopic": "6.3 Tablet Coating",
+      "track": "Product",
+      "caseContext": "ผู้ป่วยชายไทย อายุ 65 ปี มาด้วยอาการหอบเหนื่อย นอนราบไม่ได้ (Orthopnea) โรคประจำตัวเดิมคือความดันโลหิตสูงมา 4 ปี ได้รับยา HCTZ 25 mg 1/2 tab od pc ตรวจร่างกายพบ HR 80 bpm, BP 160/95 mmHg, RR 18/min, ฟังปอดพบ fine crepitation ผล LVEF 35%, SCr 1.0 mg/dL ได้รับยาฉีด Furosemide 40 mg IV และแพทย์สั่งยากลับบ้าน ได้แก่ Furosemide 40 mg 1/2 tab bid pc, Metoprolol succinate CR/XL 25 mg 1 tab od pc, Enalapril 5 mg 1 tab od pc",
+      "caseStem": "ผู้ป่วยชายไทย อายุ 65 ปี มาด้วยอาการหอบเหนื่อย นอนราบไม่ได้ (Orthopnea) โรคประจำตัวเดิมคือความดันโลหิตสูงมา 4 ปี ได้รับยา HCTZ 25 mg 1/2 tab od pc ตรวจร่างกายพบ HR 80 bpm, BP 160/95 mmHg, RR 18/min, ฟังปอดพบ fine crepitation ผล LVEF 35%, SCr 1.0 mg/dL ได้รับยาฉีด Furosemide 40 mg IV และแพทย์สั่งยากลับบ้าน ได้แก่ Furosemide 40 mg 1/2 tab bid pc, Metoprolol succinate CR/XL 25 mg 1 tab od pc, Enalapril 5 mg 1 tab od pc",
+      "question": "การพัฒนาตำรับยารับประทานที่ต้องการป้องกันการระคายเคืองกระเพาะอาหารจากตัวยาสำคัญ ควรเลือกใช้พอลิเมอร์ชนิดใดในการเคลือบเม็ดยา",
+      "questionImage": "",
+      "choices": [
+        "Hypromellose",
+        "Hydroxypropyl methylcellulose phthalate",
+        "Methylcellulose",
+        "Ethylcellulose",
+        "Amino methacrylate copolymer"
+      ],
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Hydroxypropyl methylcellulose phthalate<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Hydroxypropyl methylcellulose phthalate (HPMCP) เป็นพอลิเมอร์ชนิด Enteric coating ซึ่งไม่ละลายในสภาวะกรดของกระเพาะอาหาร แต่จะละลายได้เมื่อเข้าสู่ลำไส้เล็กที่มี pH สูงขึ้น (ประมาณ 5.0-5.5 ขึ้นไป) จึงช่วยป้องกันการระคายเคืองกระเพาะอาหารจากตัวยาสำคัญได้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Hypromellose (HPMC) เป็นสารเคลือบฟิล์มชนิดละลายน้ำ (Film former) นิยมใช้เคลือบเพื่อความสวยงามหรือกลบรสชาติ ไม่ได้ป้องกันการละลายในกระเพาะอาหาร<br>• ข้อ ค.: Methylcellulose เป็นอนุพันธ์ของเซลลูโลสที่ละลายน้ำได้ดี นิยมใช้เป็นสารเพิ่มความหนืดหรือสารยึดเกาะในตำรับยาเม็ด<br>• ข้อ ง.: Ethylcellulose เป็นพอลิเมอร์ที่ไม่ละลายน้ำ นิยมใช้ในการเคลือบเพื่อควบคุมการปลดปล่อยตัวยาแบบยืดเวลา (Extended-release coating)<br>• ข้อ จ.: Amino methacrylate copolymer บางเกรด (เช่น Eudragit E) ละลายได้ในสภาวะกรดของกระเพาะอาหาร เหมาะสำหรับกลบรสชาติ ไม่ใช่ป้องกันการระคายเคืองกระเพาะ",
+      "answerImage": "",
+      "note": "ข้อ 7 (PLE_CC1_2560 22 April Set 1.md) [ย้ายจาก 2. Cardiovascular::44]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2560",
+      "caseGroupId": "CASE-CVD-2560-HF-CASE5",
+      "caseOrder": 7,
+      "caseType": "",
+      "caseTotal": 7
+    },
+    {
+      "id": "6. Solid Dosage Forms::398",
+      "sheetName": "6. Solid Dosage Forms",
+      "itemNo": 396,
+      "category": "6. Solid Dosage Forms",
+      "topic": "6. Solid Dosage Forms",
+      "subtopic": "6.1 Tablet Manufacturing",
+      "track": "Product",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "หัวข้อการทดสอบใดของ carbamazepine CR ที่ไม่จำเป็นต้องตรวจตามมาตรฐานเภสัชตำรับสำหรับยาควบคุมการปลดปล่อยตัวยาสำคัญ",
+      "questionImage": "",
+      "choices": [
+        "Dissolution",
+        "Disintegration",
+        "Content uniformity/weight variation",
+        "Assay",
+        "Impurity"
+      ],
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Disintegration<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามมาตรฐานเภสัชตำรับ (USP/BP) สำหรับยาเม็ดควบคุมการปลดปล่อย (Controlled-release, CR) จะใช้การทดสอบ Dissolution แทนการทดสอบ Disintegration ดังนั้นจึงไม่จำเป็นต้องทำการทดสอบการแตกตัว (Disintegration) ของเม็ดยา<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Dissolution เป็นการทดสอบสำคัญที่บังคับต้องตรวจในยาเม็ด controlled-release เพื่อควบคุมอัตราการปลดปล่อยยาให้อยู่ในเกณฑ์มาตรฐาน<br>• ข้อ ค.: Content uniformity หรือ weight variation เป็นการทดสอบความสม่ำเสมอของขนาดยาในแต่ละหน่วยที่จำเป็นต้องตรวจทุกตำรับยา<br>• ข้อ ง.: Assay เป็นการวิเคราะห์ปริมาณตัวยาสำคัญรวมในตำรับซึ่งต้องตรวจทุกผลิตภัณฑ์เพื่อยืนยันความแรงของยา<br>• ข้อ จ.: Impurity เป็นการตรวจหาสารเจือปนและผลิตภัณฑ์สลายตัวเพื่อความปลอดภัยของผู้ป่วยตามข้อกำหนดของตำรับยา",
+      "answerImage": "",
+      "note": "ข้อ 104 (PLE_CC1_2562_Key.md) [ย้ายจาก 9. Neurologic::77]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2562",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
       "id": "13. Medicinal Chemistry::163",
       "sheetName": "13. Medicinal Chemistry",
       "itemNo": 160,
@@ -114737,7 +114883,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "การพัฒนายา Insulin ให้อยู่ในรูปสารประกอบเชิงซ้อน สามารถใช้สารใด (1) Protamine sulfate (2) Calcium carbonate (3) Triethanolamine (4) Sodium chloride (5) Dextrose",
+      "question": "[ย้ายไป 9. Sterile & Special Forms::152] การพัฒนายา Insulin ให้อยู่ในรูปสารประกอบเชิงซ้อน สามารถใช้สารใด (1) Protamine sulfate (2) Calcium carbonate (3) Triethanolamine (4) Sodium chloride (5) Dextrose",
       "questionImage": "",
       "choices": [
         "Flocculated Oral Suspension with Xanthan Gum",
@@ -114827,14 +114973,14 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "question": "การพัฒนาเภสัชภัณฑ์ chloramphenicol ointment มี ปัญหาอย่างไร (1) Chloramphenicol ละลายในนําได้น้อย (2) Chloramphenicol มีปัญหาด้านความคงตัว (3) Chloramphenicol สามารถถูกดูดซึมทางผิวหนังได้ น้อย (4) Chloramphenicol มีความไม่เข้ากันกับยาพืน (5) ???",
       "questionImage": "",
       "choices": [
-        "Elixir with 10-20% Alcohol cosolvent",
-        "Flocculated Oral Suspension with Xanthan Gum",
-        "Deflocculated Suspension formulation",
-        "O/W Emulsion stabilized by Polysorbate 80 / Span 80",
-        "W/O Emulsion with Sorbitan monooleate"
+        "Chloramphenicol มีความคงตัวต่ำในรูปสารละลายเนื่องจากเกิดการไฮโดรไลซิสได้ง่าย จึงนิยมเตรียมในรูปขี้ผึ้ง",
+        "Chloramphenicol ละลายได้ดีมากในน้ำ ทำให้เกิดปัญหาการเยิ้มแยกชั้นของขี้ผึ้ง",
+        "Chloramphenicol ointment มีปัญหาการเติบโตของผลึกยา (crystal growth) เมื่อเก็บไว้เป็นเวลานาน",
+        "Chloramphenicol ไม่สามารถเข้ากันได้กับฐานรากประเภท hydrocarbon base ทุกชนิด",
+        "Chloramphenicol ointment ถูกดูดซึมเข้าสู่กระแสเลือดได้สมบูรณ์ทันทีที่ทาบนผิวหนัง"
       ],
       "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Elixir with 10-20% Alcohol cosolvent<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Chloramphenicol มีปัญหาหลักในการตั้งตำรับคือละลายน้ำได้น้อยและไม่คงตัวในสภาวะที่มีน้ำ (เกิด amide hydrolysis) จึงนิยมใช้ฐานขี้ผึ้งไร้ความชื้นหรือใช้ cosolvent ที่เหมาะสมในยาน้ำ (หมายเหตุ: ตัวเลือก ก-จ ในฐานข้อมูลคลาดเคลื่อนจากโจทย์ต้นฉบับ โดยคีย์ของระบบกำหนดไว้ที่ ก)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: Flocculated Oral Suspension with Xanthan Gum เป็นยาน้ำแขวนตะกอนสำหรับรับประทานที่มีน้ำเป็นวัฏภาคหลัก ซึ่งจะเร่งการเกิด hydrolysis ของ Chloramphenicol base (รูปแบบรับประทานจึงต้องใช้ Chloramphenicol palmitate แทน)<br>• ข้อ ค.: Deflocculated Suspension formulation เป็นระบบแขวนตะกอนที่เสี่ยงต่อการเกิด hard cake เมื่อเก็บนาน และไม่ได้แก้ปัญหาความไม่คงตัวในน้ำของยาขี้ผึ้ง Chloramphenicol<br>• ข้อ ง.: O/W Emulsion ที่มี Polysorbate 80 / Span 80 มีน้ำเป็นวัฏภาคภายนอก ทำให้ Chloramphenicol สัมผัสความชื้นและเสื่อมสลายได้เร็วกว่าฐานขี้ผึ้งไร้ความชื้น<br>• ข้อ จ.: W/O Emulsion ที่มี Sorbitan monooleate แม้มีน้ำมันเป็นวัฏภาคภายนอก แต่ยังมีวัฏภาคน้ำภายในซึ่งเสี่ยงต่อการเกิด hydrolysis ของ Chloramphenicol มากกว่า oleaginous ointment base",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. Chloramphenicol มีความคงตัวต่ำในรูปสารละลายเนื่องจากเกิดการไฮโดรไลซิสได้ง่าย จึงนิยมเตรียมในรูปขี้ผึ้ง<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Chloramphenicol ในรูปสารละลายน้ำจะมีความไม่คงตัวเนื่องจากเกิดปฏิกิริยาไฮโดรไลซิสที่หมู่ amide ได้ง่าย การเตรียมในรูปขี้ผึ้ง (Ointment) หรือผง ใช้น้ำเป็นตัวทำละลายจำกัด ช่วยเพิ่มความคงตัวทางเคมีของยาได้ดีขึ้น<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: Chloramphenicol ละลายในน้ำได้น้อย (ประมาณ 1:400) ไม่ใช่ละลายได้ดีมาก<br>• ข้อ 3.: ปัญหา crystal growth มักพบในตำรับแขวนตะกอน (Suspension) มากกว่าขี้ผึ้งแขวนลอยทั่วไปที่มีความหนืดสูง<br>• ข้อ 4.: Chloramphenicol สามารถเข้ากันได้ดีกับฐานรากจำพวก hydrocarbon base (เช่น petrolatum)<br>• ข้อ 5.: Chloramphenicol ointment ถูกดูดซึมทางผิวหนังได้น้อย ไม่ได้ถูกดูดซึมได้สมบูรณ์ทันที",
       "answerImage": "",
       "note": "ข้อ 13 (PLE_CC1_2557.md)",
       "examType": "ข้อสอบจริง",
@@ -121634,6 +121780,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 120 [CASE_2566_PHARM_PRACTICE_01]",
       "examType": "ข้อสอบจริง",
       "examYear": "2566 Day 2",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "7. Liquid & Semisolids::281",
+      "sheetName": "7. Liquid & Semisolids",
+      "itemNo": 279,
+      "category": "7. Liquid & Semisolids",
+      "topic": "7. Liquid & Semisolids",
+      "subtopic": "7.2 Suspensions",
+      "track": "Product",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "ข้อใดกล่าวผิดเกี่ยวกับเภสัชกรรมรูปแบบต่างๆ",
+      "questionImage": "",
+      "choices": [
+        "การเตรียมยา solution บางชนิดทำได้โดยการใช้ตัวทำละลายร่วมที่เป็น cosolvent เพื่อช่วยเพิ่มการละลายของตัวยาสำคัญ",
+        "ยารูปแบบ solution ที่เตรียมด้วยตัวทำละลายน้ำมักมีค่าความหนืดและแรงตึงผิวใกล้เคียงกับน้ำ",
+        "Suspension สามารถใช้ฉีดเข้าหลอดเลือดดำได้โดยตรงถ้าขนาดอนุภาคเล็กมากๆ",
+        "Emulsion ชนิดน้ำมันในน้ำสามารถใช้เป็นสารอาหารทางหลอดเลือดดำได้ เช่น ไขมันเตรียมพิเศษ",
+        "การลดความเจ็บปวดหรือการระคายเคืองเมื่อฉีดยาเข้าสู่ร่างกายทำได้โดยการปรับ pH หรือเติม buffer"
+      ],
+      "answer": 3,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Suspension สามารถใช้ฉีดเข้าหลอดเลือดดำได้โดยตรงถ้าขนาดอนุภาคเล็กมากๆ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Suspension ห้ามฉีดเข้าหลอดเลือดดำ (IV) เด็ดขาด เนื่องจากอนุภาคของแข็งจะไปอุดตันเส้นเลือดฝอย (capillary blockade / embolism) ซึ่งเป็นอันตรายถึงชีวิต แม้ว่าอนุภาคจะมีขนาดเล็กมากเพียงใดก็ตาม<br>USP/NF และ Remington: The Science and Practice of Pharmacy<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: การใช้ cosolvent (ตัวทำละลายร่วม) เป็นวิธีมาตรฐานในการเพิ่มการละลายของตัวยาสำคัญที่มีความละลายน้ำน้อย<br>• ข้อ ข.: สารละลาย (solution) ที่มีน้ำเป็นตัวทำละลายหลักย่อมมีสมบัติทางกายภาพเช่นความหนืดและแรงตึงผิวใกล้เคียงกับน้ำ<br>• ข้อ ง.: Emulsion ชนิดน้ำมันในน้ำ (O/W) สามารถใช้เป็นอาหารทางหลอดเลือดดำได้ เช่น อิมัลชันไขมัน (Intravenous fat emulsion)<br>• ข้อ จ.: การปรับ pH ด้วย buffer หรือการปรับความดันออสโมซิสช่วยลดความเจ็บปวดและการระคายเคืองขณะฉีดยาได้จริง",
+      "answerImage": "",
+      "note": "ข้อ 164 Pharma Plus เล่มม่วง (เฉลยข้อ ไมมีคำตอบ) [ย้ายจาก 6. Solid Dosage Forms::36]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -130488,6 +130663,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
+    },
+    {
+      "id": "9. Sterile & Special Forms::152",
+      "sheetName": "9. Sterile & Special Forms",
+      "itemNo": 150,
+      "category": "9. Sterile & Special Forms",
+      "topic": "9. Sterile & Special Forms",
+      "subtopic": "9.4 Parenterals & Ophthalmic",
+      "track": "Product",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "การพัฒนายา Insulin ให้อยู่ในรูปสารประกอบเชิงซ้อน สามารถใช้สารใด (1) Protamine sulfate (2) Calcium carbonate (3) Triethanolamine (4) Sodium chloride (5) Dextrose",
+      "questionImage": "",
+      "choices": [
+        "Protamine sulfate",
+        "Calcium carbonate",
+        "Triethanolamine",
+        "Sodium chloride",
+        "Dextrose"
+      ],
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. Protamine sulfate<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Protamine sulfate เป็นโปรตีนประจุบวกที่นำมาใช้ทำปฏิกิริยาเชิงซ้อนกับ Insulin (ประจุลบ) เพื่อลดการละลายและชะลอการดูดซึมเข้าสู่กระแสเลือด ทำให้ได้รูปแบบยาฉีดอินซูลินออกฤทธิ์ปานกลางถึงนาน เช่น Isophane Insulin (NPH)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: Calcium carbonate เป็นเกลือแคลเซียม ไม่ได้ใช้ทำสารประกอบเชิงซ้อนกับอินซูลินเพื่อชะลอการดูดซึม<br>• ข้อ 3.: Triethanolamine เป็นสารปรับ pH หรือสารสร้างเจล (neutralizing agent) ในตำรับยาใช้ภายนอก<br>• ข้อ 4.: Sodium chloride เป็นสารปรับความดันออสโมซิส (tonicity agent) ในตำรับยาฉีด<br>• ข้อ 5.: Dextrose เป็นน้ำตาลที่ใช้ให้พลังงานหรือปรับความดันออสโมซิส ไม่ได้ใช้ทำปฏิกิริยาเชิงซ้อนกับอินซูลิน",
+      "answerImage": "",
+      "note": "ข้อ 13 (PLE_CC1_2557.md) [ย้ายจาก 7. Liquid & Semisolids::40]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2557",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
     }
   ],
   "10. Biotech Products": [
@@ -133812,6 +134016,93 @@ window.QUIZ_OFFLINE_QUESTIONS = {
   ],
   "1. Law & Regulations Ethics": [
     {
+      "id": "1. Musculoskeleton::316",
+      "sheetName": "1. Musculoskeleton",
+      "itemNo": 314,
+      "category": "1. Law & Regulations Ethics",
+      "topic": "1. Law & Regulations Ethics",
+      "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
+      "track": "SAP",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "ผู้ป่วยไปซื้อยา diclofenac tablet มาจากร้านขายของชำ ร้านชำสามารถขายยาชนิดนี้ได้หรือไม่",
+      "questionImage": "",
+      "choices": [
+        "ขายได้เพราะเป็นยาแผนปัจจุบันบรรจุเสร็จ",
+        "ขายได้เพราะเป็นยาที่ไม่อันตรายต่อผู้บริโภค",
+        "ขายได้เพราะยานี้ไม่จำเป็นต้องขายโดยเภสัชกร",
+        "ขายไม่ได้ในร้านชำ เพราะเป็นยาอันตราย",
+        "ขายไม่ได้ในร้านชำ เพราะเป็นยาควบคุมพิเศษ"
+      ],
+      "answer": 4,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. ขายไม่ได้ในร้านชำ เพราะเป็นยาอันตราย<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามพระราชบัญญัติยา พ.ศ. 2510 ยา Diclofenac ชนิดรับประทานจัดเป็นยาอันตราย ซึ่งไม่อนุญาตให้จำหน่ายในร้านขายของชำทั่วไป ร้านขายของชำจะจำหน่ายได้เฉพาะยาแผนปัจจุบันที่เป็นยาสามัญประจำบ้านเท่านั้น<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: แม้จะเป็นยาแผนปัจจุบันบรรจุเสร็จ แต่หากจัดเป็นยาอันตราย ร้านชำก็ไม่ได้รับอนุญาตให้ขาย<br>• ข้อ ข.: ยา Diclofenac มีความเสี่ยงต่อการเกิดแผลในทางเดินอาหารและผลต่อไต จึงจัดเป็นยาอันตราย<br>• ข้อ ค.: การจำหน่ายยาอันตรายต้องกระทำในร้านขายยาแผนปัจจุบันที่มีเภสัชกรปฏิบัติหน้าที่<br>• ข้อ จ.: ยา Diclofenac จัดเป็นยาอันตราย ไม่ใช่ยาควบคุมพิเศษ",
+      "answerImage": "",
+      "note": "ข้อ 20 (PLE_CC1_2561_Key.md) [ย้ายจาก 6. Solid Dosage Forms::79]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2561",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "1. Musculoskeleton::317",
+      "sheetName": "1. Musculoskeleton",
+      "itemNo": 315,
+      "category": "1. Law & Regulations Ethics",
+      "topic": "1. Law & Regulations Ethics",
+      "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
+      "track": "SAP",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "ข้อใดถูกต้องเกี่ยวกับสถานะทางกฎหมายของยา Fluoxetine ในประเทศไทย",
+      "questionImage": "",
+      "choices": [
+        "จัดอยู่ในประเภทยาอันตราย เภสัชกรสามารถจ่ายได้ในร้านขายยาแผนปัจจุบัน",
+        "จัดอยู่ในประเภทยาควบคุมพิเศษ ต้องมีใบสั่งแพทย์ทุกครั้ง",
+        "จัดอยู่ในประเภทยาเสพติดให้โทษประเภท 2",
+        "จัดอยู่ในประเภทวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 2",
+        "จัดอยู่ในประเภทวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 4"
+      ],
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. จัดอยู่ในประเภทยาอันตราย เภสัชกรสามารถจ่ายได้ในร้านขายยาแผนปัจจุบัน<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ยา Fluoxetine (ยากลุ่ม SSRI) จัดเป็นยาอันตราย (Dangerous drug) ตามประกาศกระทรวงสาธารณสุขภายใต้ พ.ร.บ. ยา พ.ศ. 2510 จึงสามารถจำหน่ายและส่งมอบโดยเภสัชกรประจำร้านขายยาแผนปัจจุบันได้โดยไม่จำเป็นต้องมีใบสั่งแพทย์ และไม่ได้จัดเป็นวัตถุออกฤทธิ์ต่อจิตและประสาท<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: Fluoxetine ไม่ใช่ยาควบคุมพิเศษ (ยาควบคุมพิเศษเช่น Prednisolone ชนิดรับประทาน หรือ Steroid บางชนิด)<br>• ข้อ ค.: ยาเสพติดให้โทษประเภท 2 เช่น Morphine, Pethidine, Fentanyl ไม่ใช่ Fluoxetine<br>• ข้อ ง.: วัตถุออกฤทธิ์ประเภท 2 เช่น Alprazolam, Midazolam, Zolpidem, Methylphenidate<br>• ข้อ จ.: วัตถุออกฤทธิ์ประเภท 4 เช่น Diazepam, Lorazepam, Clonazepam, Clorazepate (กลุ่ม Benzodiazepines ส่วนใหญ่ ไม่ใช่ SSRI)",
+      "answerImage": "",
+      "note": "ข้อ 25 Pharma Plus เล่มม่วง (เฉลยข้อ ก) [ย้ายจาก 1. Pharmacy Laws & Ethics::22]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "1. Musculoskeleton::318",
+      "sheetName": "1. Musculoskeleton",
+      "itemNo": 316,
+      "category": "1. Law & Regulations Ethics",
+      "topic": "1. Law & Regulations Ethics",
+      "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
+      "track": "SAP",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "Midazolam ที่มีปริมาณสารสำคัญเกินกว่าช่วงที่ขึ้นทะเบียนตำรับยาไว้ 15% ตามพระราชบัญญัติยา จัดเป็นยาประเภทใด",
+      "questionImage": "",
+      "choices": [
+        "ยาปลอม",
+        "ยาผิดมาตรฐาน",
+        "ยาเสื่อมคุณภาพ",
+        "ยายกเลิกทะเบียน",
+        "ยาที่ไม่ได้ขึ้นทะเบียนตำรับยา"
+      ],
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ยาผิดมาตรฐาน<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามพระราชบัญญัติยา พ.ศ. 2510 ยาที่มีปริมาณหรือความแรงของสารสำคัญขาดหรือเกินไปจากเกณฑ์ที่ขึ้นทะเบียนไว้ในตำรับยาเกินกว่าร้อยละ 10 แต่ไม่ถึงร้อยละ 20 ถือเป็นยาผิดมาตรฐาน<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ยาปลอมคือยาที่จัดทำขึ้นเทียมทั้งหมดหรือเก๊ หรือเป็นยาที่แสดงฉลากเท็จว่าเป็นยาอื่น หรือมีปริมาณสารสำคัญผิดไปจากเกณฑ์มาตรฐานที่กฎหมายกำหนดไว้มากจนถึงขั้นเป็นยาปลอม (เช่น เกินหรือขาดเกิน 20% หรือไม่มีสารสำคัญเลย)<br>• ข้อ ค.: ยาเสื่อมคุณภาพคือยาที่สิ้นอายุขัยหรือแปรสภาพไปจากเดิมจนหมดฤทธิ์หรือเป็นอันตราย ไม่ใช่กรณีที่ผลิตเกินสัดส่วนตั้งแต่ต้น<br>• ข้อ ง.: ยายกเลิกทะเบียนคือยาที่ผู้อนุญาตสั่งเพิกถอนทะเบียนตำรับยา ไม่ใช่ลักษณะทางกายภาพหรือปริมาณสารในล็อตนั้น<br>• ข้อ จ.: ยาที่ไม่ได้ขึ้นทะเบียนตำรับยาคือยาที่ไม่มีเลขทะเบียนตำรับยาจำหน่ายในท้องตลาด",
+      "answerImage": "",
+      "note": "ข้อ 34 (PLE_CC1_Practice_Exam.md) [ย้ายจาก 1. Pharmacy Laws & Ethics::167]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
       "id": "3. Dermatologic::15",
       "sheetName": "3. Dermatologic",
       "itemNo": 13,
@@ -134488,7 +134779,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "SAP",
       "caseContext": "",
       "caseStem": "",
-      "question": "ข้อใดถูกต้องเกี่ยวกับยา fluoxetine",
+      "question": "[ย้ายไป 1. Musculoskeleton::317] ข้อใดถูกต้องเกี่ยวกับยา fluoxetine",
       "questionImage": "",
       "choices": [
         "จัดอยู่ในประเภทยาอันตราย เภสัชกรสามารถจ่ายได้ในร้านยา",
@@ -135876,21 +136167,21 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "itemNo": 77,
       "category": "1. Law & Regulations Ethics",
       "topic": "1. Law & Regulations Ethics",
-      "subtopic": "1.2 พ.ร.บ. ยาเสพติดให้โทษ & วัตถุออกฤทธิ์",
+      "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
       "track": "SAP",
       "caseContext": "",
       "caseStem": "",
-      "question": "ข้อใดถูกต้องเกี่ยวกับยา fluoxetine",
+      "question": "ข้อใดถูกต้องเกี่ยวกับยา fluoxetine ตามกฎหมายยาในประเทศไทย",
       "questionImage": "",
       "choices": [
-        "จัดอยู่ในประเภทอันตราย เภสัชกรสามารถจ่ายได้ในร้านยา",
-        "จัดอยู่ในประเภทควบคุมพิเศษ เภสัชกรไม่สามารถจ่ายได้",
-        "จัดอยู่ในประเภทอันตราย จ่ายได้เฉพาะในโรงพยาบาล",
-        "จัดอยู่ในประเภทยาเสพติดให้โทษประเภท 4 ต้องทำบัญชีรายงานคณะกรรมการอาหารและยา",
-        "จัดอยู่ในประเภทวัตถุออกฤทธิ์ต่อจิตประสาท"
+        "จัดอยู่ในประเภทยาอันตราย ซึ่งร้านขายยาแผนปัจจุบันสามารถจ่ายได้ภายใต้การควบคุมของเภสัชกร",
+        "จัดอยู่ในประเภทยาควบคุมพิเศษ เภสัชกรไม่สามารถจ่ายได้ในร้านขายยาทุกกรณี",
+        "จัดอยู่ในประเภทยาเสพติดให้โทษประเภท 2",
+        "จัดอยู่ในประเภทวัตถุออกฤทธิ์ต่อจิตประสาทประเภท 2",
+        "จัดอยู่ในประเภทยารักษาโรคเรื้อรังที่ต้องขึ้นทะเบียนตำรับเป็นยาพิเศษเฉพาะโรงพยาบาลเท่านั้น"
       ],
-      "answer": 4,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. จัดอยู่ในประเภทยาเสพติดให้โทษประเภท 4 ต้องทำบัญชีรายงานคณะกรรมการอาหารและยา<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Oral isotretinoin เป็นยาควบคุมพิเศษที่มีมาตรการจำกัดการกระจายยาเข้มงวด โดย อย. กำหนดให้จำหน่ายได้เฉพาะในคลินิกเวชกรรมและโรงพยาบาลที่มีแพทย์ผู้เชี่ยวชาญด้านผิวหนัง ไม่อนุญาตให้จำหน่ายในร้านขายยาทุกประเภท<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ผิด ในร้านยาไม่สามารถจ่าย oral isotretinoin ได้ไม่ว่าจะมีใบสั่งแพทย์หรือไม่ก็ตาม<br>• ข้อ ข.: ผิด ห้ามจำหน่ายในร้านขายยาทุกกรณีเนื่องจาก teratogenic effect รุนแรง<br>• ข้อ ค.: ข้อความนี้กล่าวถึงสถานพยาบาล แต่บริบทของคำถามถามถึง oral isotretinoin ในร้านยา ซึ่งร้านยาไม่สามารถจ่ายได้ จ่ายได้เฉพาะในคลินิกและโรงพยาบาลตามข้อ ง<br>• ข้อ จ.: ผิด ร้านยาคุณภาพก็ไม่ได้รับอนุญาตให้ครอบครองหรือจำหน่าย oral isotretinoin",
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. จัดอยู่ในประเภทยาอันตราย ซึ่งร้านขายยาแผนปัจจุบันสามารถจ่ายได้ภายใต้การควบคุมของเภสัชกร<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Fluoxetine เป็นยาต้านเศร้ากลุ่ม SSRIs จัดเป็นยาอันตรายตามพระราชบัญญัติยา พ.ศ. 2510 ร้านขายยาแผนปัจจุบัน (ข.ย.1) สามารถจ่ายยาได้โดยมีเภสัชกรปฏิบัติการให้คำแนะนำและควบคุมการจ่ายยา<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: ผิด ยาควบคุมพิเศษตามกฎหมายไทยมักเป็นกลุ่มยาที่มีความเสี่ยงสูง เช่น ยาสเตียรอยด์ชนิดรับประทาน แต่ fluoxetine จัดเป็นยาอันตราย ร้านยาสามารถจ่ายได้<br>• ข้อ ค.: ผิด Fluoxetine ไม่ใช่ยาเสพติดให้โทษ<br>• ข้อ ง.: ผิด Fluoxetine จัดเป็นยาอันตราย ไม่ได้จัดอยู่ในวัตถุออกฤทธิ์ต่อจิตประสาทและประสาท (เช่นกลุ่ม benzodiazepines)<br>• ข้อ จ.: ผิด ไม่มียาประเภทที่ระบุและยาอันตรายสามารถจำหน่ายในร้านขายยาได้ตามกฎหมาย",
       "answerImage": "",
       "note": "ข้อ 112 Pharma Plus เล่มม่วง (เฉลยข้อ ก)",
       "examType": "แบบฝึกหัด",
@@ -137219,21 +137510,21 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "itemNo": 149,
       "category": "1. Law & Regulations Ethics",
       "topic": "1. Law & Regulations Ethics",
-      "subtopic": "1.5 ข้อบังคับสภาเภสัชกรรม",
+      "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
       "track": "SAP",
       "caseContext": "",
       "caseStem": "",
-      "question": "ถ้าตรวจสอบแล้วพบว่า สถานที่ที่ระบุในฉลากยา warfarin ไม่ใช่สถานที่ผลิตจริง จะจัดว่ายานี้เป็นยาประเภทใดตาม กฎหมาย",
+      "question": "ถ้าตรวจสอบแล้วพบว่า สถานที่ที่ระบุในฉลากยา warfarin ไม่ใช่สถานที่ผลิตจริง จะจัดว่ายานี้เป็นยาประเภทใดตามกฎหมาย พ.ร.บ. ยา พ.ศ. 2510",
       "questionImage": "",
       "choices": [
-        "เกณฑ์จริยธรรมว่าด้วยการส่งเสริมการขายยาของกระทรวงสาธารณสุข",
-        "พ.ร.บ. ยา พ.ศ. 2510 (การจำหน่ายยาอันตรายและยาควบคุมพิเศษ)",
-        "พ.ร.บ. ยาเสพติดให้โทษ พ.ศ. 2522 (ยาเสพติดให้โทษประเภท 2 และ 3)",
-        "พ.ร.บ. วัตถุที่ออกฤทธิ์ต่อจิตและประสาท พ.ศ. 2559 (ประเภท 2 และ 4)",
-        "พ.ร.บ. วิชาชีพเภสัชกรรม พ.ศ. 2537 และข้อบังคับจรรยาบรรณวิชาชีพ"
+        "ยาปลอม",
+        "ยาผดุส",
+        "ยาเสื่อมคุณภาพ",
+        "ยาไม่ได้มาตรฐาน",
+        "ยาควบคุมพิเศษ"
       ],
       "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. เกณฑ์จริยธรรมว่าด้วยการส่งเสริมการขายยาของกระทรวงสาธารณสุข<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก เกณฑ์จริยธรรมว่าด้วยการส่งเสริมการขายยาของกระทรวงสาธารณสุข เป็นคำตอบที่ถูกต้องและสอดคล้องกับหลักเกณฑ์และข้อกำหนดตามกฎหมายวิชาชีพเภสัชกรรม เพื่อความปลอดภัยสูงสุดของผู้บริโภคและถูกต้องตามหลักนิติธรรม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: กฎหมายแม่บทควบคุมการผลิต นำเข้า ขาย และขึ้นทะเบียนตำรับยา กำหนดประเภทยาเป็น ยาสามัญประจำบ้าน, ยาอันตราย, ยาควบคุมพิเศษ<br>• ข้อ ค.: ประมวลกฎหมายยาเสพติด ควบคุมยาเสพติดประเภท 1-5 โดยประเภท 2 (Morphine, Pethidine, Fentanyl) ต้องมีใบสั่งแพทย์เฉพาะ และจำหน่ายในสถานพยาบาล<br>• ข้อ ง.: ควบคุมวัตถุออกฤทธิ์ประเภท 1-4 โดยประเภท 2 (เช่น Pseudoephedrine เดี่ยว, Zolpidem, Alprazolam) ห้ามร้านยาจำหน่าย ต้องซื้อจาก อย. และใช้ในสถานพยาบาลเท่านั้น<br>• ข้อ จ.: พ.ร.บ. วิชาชีพเภสัชกรรม พ.ศ. 2537 และข้อบังคับจรรยาบรรณวิชาชีพ ไม่สอดคล้องกับระเบียบข้อบังคับและมาตรฐานทางวิชาชีพ",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. ยาปลอม<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามพระราชบัญญัติยา พ.ศ. 2510 มาตรา 72 (4) และมาตรา 74 บัญญัติให้ยาที่มีการแสดงชื่อสถานที่ผลิตหรือผู้ผลิต หรือระบุสถานที่ผลิตไม่ตรงกับความเป็นจริง จัดเป็น 'ยาปลอม'<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: ยาผดุส ไม่ใช่คำศัพท์ทางกฎหมายยาตาม พ.ร.บ. ยา พ.ศ. 2510<br>• ข้อ 3.: ยาเสื่อมคุณภาพ คือยาที่มีการเปลี่ยนแปลงทางเคมี กายภาพ หรือจุลชีววิทยา จนทำให้คุณצุณภาพลดลงจากมาตรฐาน<br>• ข้อ 4.: ยาไม่ได้มาตรฐาน คือยาที่มีตัวยาสำคัญหรือปริมาณสารสำคัญไม่เป็นไปตามเกณฑ์มาตรฐานที่ขึ้นทะเบียนไว้<br>• ข้อ 5.: ยาควบคุมพิเศษ คือประเภทยาที่ต้องจ่ายตามใบสั่งของผู้ประกอบวิชาชีพเวชกรรม ทันตกรรม หรือสัตวแพทย์เท่านั้น ไม่ได้เกี่ยวข้องกับการปลอมแปลงสถานที่ผลิตบนฉลาก",
       "answerImage": "",
       "note": "ข้อ 10 (PLE_CC1_2555 Day 2.md)",
       "examType": "ข้อสอบจริง",
@@ -137542,7 +137833,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "SAP",
       "caseContext": "",
       "caseStem": "",
-      "question": "Midazolam ที่ปริมาณยาเกินกว่าช่วงที่กำหนด 15% จัดเป็นยาประเภทใด",
+      "question": "[ย้ายไป 1. Musculoskeleton::318] Midazolam ที่ปริมาณยาเกินกว่าช่วงที่กำหนด 15% จัดเป็นยาประเภทใด",
       "questionImage": "",
       "choices": [
         "ยาปลอม",
@@ -141230,6 +141521,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
   ],
   "3. Pharmacoeconomics": [
     {
+      "id": "3. Dermatologic::175",
+      "sheetName": "3. Dermatologic",
+      "itemNo": 173,
+      "category": "3. Pharmacoeconomics",
+      "topic": "3. Pharmacoeconomics",
+      "subtopic": "3.1 วิธีประเมินต้นทุนและประสิทธิผล",
+      "track": "SAP",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "ในการศึกษาประสิทธิผลของ enalapril เทียบกับ captopril พบว่ายาทั้งสองมีต้นทุนในการรักษาที่เท่ากันแต่มีประสิทธิผลทางคลินิก คือ สามารถลด systolic blood pressure ได้แตกต่างกัน การศึกษาดังกล่าวเป็นการศึกษาแบบใด",
+      "questionImage": "",
+      "choices": [
+        "Cost effectiveness analysis (CEA)",
+        "Cost minimization analysis (CMA)",
+        "Cost benefit analysis (CBA)",
+        "Cost utility analysis (CUA)",
+        "Cost illness analysis (COI)"
+      ],
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Cost effectiveness analysis (CEA)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Cost-Effectiveness Analysis (CEA) เป็นการประเมินทางเศรษฐศาสตร์สาธารณสุขที่วัดผลลัพธ์ทางคลินิกหรือผลลัพธ์สุขภาพในหน่วยธรรมชาติ (natural units เช่น มิลลิเมตรปรอทของความดันโลหิตที่ลดลง) เมื่อเทียบกับต้นทุนที่เป็นตัวเงิน<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: ผิด Cost minimization analysis (CMA) ใช้เมื่อผลลัพธ์ทางคลินิกเท่ากันทุกประการ แล้วเปรียบเทียบเฉพาะต้นทุนที่ต่ำกว่า<br>• ข้อ ค.: ผิด Cost benefit analysis (CBA) ต้องวัดผลลัพธ์สุขภาพออกมาเป็นหน่วยตัวเงินทั้งหมด<br>• ข้อ ง.: ผิด Cost utility analysis (CUA) ต้องวัดผลลัพธ์สุขภาพเป็น Quality-Adjusted Life Years (QALYs) หรือ DALYs<br>• ข้อ จ.: ผิด Cost of illness (COI) เป็นการศึกษาภาระค่าใช้จ่ายของโรค ไม่ใช่การประเมินความคุ้มค่าระหว่างทางเลือก",
+      "answerImage": "",
+      "note": "ข้อ 131 Pharma Plus เล่มม่วง (เฉลยข้อ ก) [ย้ายจาก 1. Pharmacy Laws & Ethics::95]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
       "id": "5. Gastrointestinal::236",
       "sheetName": "5. Gastrointestinal",
       "itemNo": 234,
@@ -141414,7 +141734,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "SAP",
       "caseContext": "",
       "caseStem": "",
-      "question": "ในการศึกษาประสิทธิผลของ enalapril เทียบกับ captopril พบว่ายาทั้งสองมีต้นทุนในการรักษาที่เท่ากันแต่มีประสิทธิผลทางคลินิก คือ สามารถลด systolic blood pressure ได้แตกต่างกัน การศึกษาดังกล่าวเป็นการศึกษาแบบใด",
+      "question": "[ย้ายไป 3. Dermatologic::175] ในการศึกษาประสิทธิผลของ enalapril เทียบกับ captopril พบว่ายาทั้งสองมีต้นทุนในการรักษาที่เท่ากันแต่มีประสิทธิผลทางคลินิก คือ สามารถลด systolic blood pressure ได้แตกต่างกัน การศึกษาดังกล่าวเป็นการศึกษาแบบใด",
       "questionImage": "",
       "choices": [
         "Cost effectiveness analysis (CEA)",
@@ -153211,6 +153531,93 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "1. Musculoskeleton::316",
+    "sheetName": "1. Musculoskeleton",
+    "itemNo": 314,
+    "category": "1. Law & Regulations Ethics",
+    "topic": "1. Law & Regulations Ethics",
+    "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
+    "track": "SAP",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "ผู้ป่วยไปซื้อยา diclofenac tablet มาจากร้านขายของชำ ร้านชำสามารถขายยาชนิดนี้ได้หรือไม่",
+    "questionImage": "",
+    "choices": [
+      "ขายได้เพราะเป็นยาแผนปัจจุบันบรรจุเสร็จ",
+      "ขายได้เพราะเป็นยาที่ไม่อันตรายต่อผู้บริโภค",
+      "ขายได้เพราะยานี้ไม่จำเป็นต้องขายโดยเภสัชกร",
+      "ขายไม่ได้ในร้านชำ เพราะเป็นยาอันตราย",
+      "ขายไม่ได้ในร้านชำ เพราะเป็นยาควบคุมพิเศษ"
+    ],
+    "answer": 4,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. ขายไม่ได้ในร้านชำ เพราะเป็นยาอันตราย<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามพระราชบัญญัติยา พ.ศ. 2510 ยา Diclofenac ชนิดรับประทานจัดเป็นยาอันตราย ซึ่งไม่อนุญาตให้จำหน่ายในร้านขายของชำทั่วไป ร้านขายของชำจะจำหน่ายได้เฉพาะยาแผนปัจจุบันที่เป็นยาสามัญประจำบ้านเท่านั้น<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: แม้จะเป็นยาแผนปัจจุบันบรรจุเสร็จ แต่หากจัดเป็นยาอันตราย ร้านชำก็ไม่ได้รับอนุญาตให้ขาย<br>• ข้อ ข.: ยา Diclofenac มีความเสี่ยงต่อการเกิดแผลในทางเดินอาหารและผลต่อไต จึงจัดเป็นยาอันตราย<br>• ข้อ ค.: การจำหน่ายยาอันตรายต้องกระทำในร้านขายยาแผนปัจจุบันที่มีเภสัชกรปฏิบัติหน้าที่<br>• ข้อ จ.: ยา Diclofenac จัดเป็นยาอันตราย ไม่ใช่ยาควบคุมพิเศษ",
+    "answerImage": "",
+    "note": "ข้อ 20 (PLE_CC1_2561_Key.md) [ย้ายจาก 6. Solid Dosage Forms::79]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2561",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "1. Musculoskeleton::317",
+    "sheetName": "1. Musculoskeleton",
+    "itemNo": 315,
+    "category": "1. Law & Regulations Ethics",
+    "topic": "1. Law & Regulations Ethics",
+    "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
+    "track": "SAP",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "ข้อใดถูกต้องเกี่ยวกับสถานะทางกฎหมายของยา Fluoxetine ในประเทศไทย",
+    "questionImage": "",
+    "choices": [
+      "จัดอยู่ในประเภทยาอันตราย เภสัชกรสามารถจ่ายได้ในร้านขายยาแผนปัจจุบัน",
+      "จัดอยู่ในประเภทยาควบคุมพิเศษ ต้องมีใบสั่งแพทย์ทุกครั้ง",
+      "จัดอยู่ในประเภทยาเสพติดให้โทษประเภท 2",
+      "จัดอยู่ในประเภทวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 2",
+      "จัดอยู่ในประเภทวัตถุออกฤทธิ์ต่อจิตและประสาทประเภท 4"
+    ],
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. จัดอยู่ในประเภทยาอันตราย เภสัชกรสามารถจ่ายได้ในร้านขายยาแผนปัจจุบัน<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ยา Fluoxetine (ยากลุ่ม SSRI) จัดเป็นยาอันตราย (Dangerous drug) ตามประกาศกระทรวงสาธารณสุขภายใต้ พ.ร.บ. ยา พ.ศ. 2510 จึงสามารถจำหน่ายและส่งมอบโดยเภสัชกรประจำร้านขายยาแผนปัจจุบันได้โดยไม่จำเป็นต้องมีใบสั่งแพทย์ และไม่ได้จัดเป็นวัตถุออกฤทธิ์ต่อจิตและประสาท<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: Fluoxetine ไม่ใช่ยาควบคุมพิเศษ (ยาควบคุมพิเศษเช่น Prednisolone ชนิดรับประทาน หรือ Steroid บางชนิด)<br>• ข้อ ค.: ยาเสพติดให้โทษประเภท 2 เช่น Morphine, Pethidine, Fentanyl ไม่ใช่ Fluoxetine<br>• ข้อ ง.: วัตถุออกฤทธิ์ประเภท 2 เช่น Alprazolam, Midazolam, Zolpidem, Methylphenidate<br>• ข้อ จ.: วัตถุออกฤทธิ์ประเภท 4 เช่น Diazepam, Lorazepam, Clonazepam, Clorazepate (กลุ่ม Benzodiazepines ส่วนใหญ่ ไม่ใช่ SSRI)",
+    "answerImage": "",
+    "note": "ข้อ 25 Pharma Plus เล่มม่วง (เฉลยข้อ ก) [ย้ายจาก 1. Pharmacy Laws & Ethics::22]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "1. Musculoskeleton::318",
+    "sheetName": "1. Musculoskeleton",
+    "itemNo": 316,
+    "category": "1. Law & Regulations Ethics",
+    "topic": "1. Law & Regulations Ethics",
+    "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
+    "track": "SAP",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "Midazolam ที่มีปริมาณสารสำคัญเกินกว่าช่วงที่ขึ้นทะเบียนตำรับยาไว้ 15% ตามพระราชบัญญัติยา จัดเป็นยาประเภทใด",
+    "questionImage": "",
+    "choices": [
+      "ยาปลอม",
+      "ยาผิดมาตรฐาน",
+      "ยาเสื่อมคุณภาพ",
+      "ยายกเลิกทะเบียน",
+      "ยาที่ไม่ได้ขึ้นทะเบียนตำรับยา"
+    ],
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ยาผิดมาตรฐาน<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามพระราชบัญญัติยา พ.ศ. 2510 ยาที่มีปริมาณหรือความแรงของสารสำคัญขาดหรือเกินไปจากเกณฑ์ที่ขึ้นทะเบียนไว้ในตำรับยาเกินกว่าร้อยละ 10 แต่ไม่ถึงร้อยละ 20 ถือเป็นยาผิดมาตรฐาน<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ยาปลอมคือยาที่จัดทำขึ้นเทียมทั้งหมดหรือเก๊ หรือเป็นยาที่แสดงฉลากเท็จว่าเป็นยาอื่น หรือมีปริมาณสารสำคัญผิดไปจากเกณฑ์มาตรฐานที่กฎหมายกำหนดไว้มากจนถึงขั้นเป็นยาปลอม (เช่น เกินหรือขาดเกิน 20% หรือไม่มีสารสำคัญเลย)<br>• ข้อ ค.: ยาเสื่อมคุณภาพคือยาที่สิ้นอายุขัยหรือแปรสภาพไปจากเดิมจนหมดฤทธิ์หรือเป็นอันตราย ไม่ใช่กรณีที่ผลิตเกินสัดส่วนตั้งแต่ต้น<br>• ข้อ ง.: ยายกเลิกทะเบียนคือยาที่ผู้อนุญาตสั่งเพิกถอนทะเบียนตำรับยา ไม่ใช่ลักษณะทางกายภาพหรือปริมาณสารในล็อตนั้น<br>• ข้อ จ.: ยาที่ไม่ได้ขึ้นทะเบียนตำรับยาคือยาที่ไม่มีเลขทะเบียนตำรับยาจำหน่ายในท้องตลาด",
+    "answerImage": "",
+    "note": "ข้อ 34 (PLE_CC1_Practice_Exam.md) [ย้ายจาก 1. Pharmacy Laws & Ethics::167]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "2. Cardiovascular::3",
     "sheetName": "2. Cardiovascular",
     "itemNo": 1,
@@ -154434,7 +154841,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "ผู้ป่วยชายไทย อายุ 65 ปี มาด้วยอาการหอบเหนื่อย นอนราบไม่ได้ (Orthopnea) โรคประจำตัวเดิมคือความดันโลหิตสูงมา 4 ปี ได้รับยา HCTZ 25 mg 1/2 tab od pc ตรวจร่างกายพบ HR 80 bpm, BP 160/95 mmHg, RR 18/min, ฟังปอดพบ fine crepitation ผล LVEF 35%, SCr 1.0 mg/dL ได้รับยาฉีด Furosemide 40 mg IV และแพทย์สั่งยากลับบ้าน ได้แก่ Furosemide 40 mg 1/2 tab bid pc, Metoprolol succinate CR/XL 25 mg 1 tab od pc, Enalapril 5 mg 1 tab od pc",
     "caseStem": "ผู้ป่วยชายไทย อายุ 65 ปี มาด้วยอาการหอบเหนื่อย นอนราบไม่ได้ (Orthopnea) โรคประจำตัวเดิมคือความดันโลหิตสูงมา 4 ปี ได้รับยา HCTZ 25 mg 1/2 tab od pc ตรวจร่างกายพบ HR 80 bpm, BP 160/95 mmHg, RR 18/min, ฟังปอดพบ fine crepitation ผล LVEF 35%, SCr 1.0 mg/dL ได้รับยาฉีด Furosemide 40 mg IV และแพทย์สั่งยากลับบ้าน ได้แก่ Furosemide 40 mg 1/2 tab bid pc, Metoprolol succinate CR/XL 25 mg 1 tab od pc, Enalapril 5 mg 1 tab od pc",
-    "question": "หากผู้ป่วยมีอาการระคายเคืองกระเพาะอาหารจากการรับประทาน Aspirin ร่วมด้วย การพัฒนาตำรับเพื่อป้องกันการระคายเคืองกระเพาะอาหารควรเคลือบเม็ดยาด้วยพอลิเมอร์ชนิดใดเพื่อให้ออกฤทธิ์แตกตัวในลำไส้ (Enteric coating)",
+    "question": "[ย้ายไป 6. Solid Dosage Forms::397] หากผู้ป่วยมีอาการระคายเคืองกระเพาะอาหารจากการรับประทาน Aspirin ร่วมด้วย การพัฒนาตำรับเพื่อป้องกันการระคายเคืองกระเพาะอาหารควรเคลือบเม็ดยาด้วยพอลิเมอร์ชนิดใดเพื่อให้ออกฤทธิ์แตกตัวในลำไส้ (Enteric coating)",
     "questionImage": "",
     "choices": [
       "Hypromellose",
@@ -154452,7 +154859,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-CVD-2560-HF-CASE5",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 6
+    "caseTotal": 7
   },
   {
     "id": "2. Cardiovascular::45",
@@ -154482,7 +154889,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-CVD-2560-HF-CASE5",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 6
+    "caseTotal": 7
   },
   {
     "id": "2. Cardiovascular::46",
@@ -154512,7 +154919,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-CVD-2560-HF-CASE5",
     "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 6
+    "caseTotal": 7
   },
   {
     "id": "2. Cardiovascular::47",
@@ -154542,7 +154949,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-CVD-2560-HF-CASE5",
     "caseOrder": 4,
     "caseType": "",
-    "caseTotal": 6
+    "caseTotal": 7
   },
   {
     "id": "2. Cardiovascular::48",
@@ -154572,7 +154979,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-CVD-2560-HF-CASE5",
     "caseOrder": 5,
     "caseType": "",
-    "caseTotal": 6
+    "caseTotal": 7
   },
   {
     "id": "2. Cardiovascular::49",
@@ -164343,6 +164750,35 @@ window.QUIZ_OFFLINE_DB = [
     "note": "ข้อ 16 (PLE_CC1_2561_Key.md) [ย้ายจาก 6. Hematologic::52]",
     "examType": "ข้อสอบจริง",
     "examYear": "2561",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "3. Dermatologic::175",
+    "sheetName": "3. Dermatologic",
+    "itemNo": 173,
+    "category": "3. Pharmacoeconomics",
+    "topic": "3. Pharmacoeconomics",
+    "subtopic": "3.1 วิธีประเมินต้นทุนและประสิทธิผล",
+    "track": "SAP",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "ในการศึกษาประสิทธิผลของ enalapril เทียบกับ captopril พบว่ายาทั้งสองมีต้นทุนในการรักษาที่เท่ากันแต่มีประสิทธิผลทางคลินิก คือ สามารถลด systolic blood pressure ได้แตกต่างกัน การศึกษาดังกล่าวเป็นการศึกษาแบบใด",
+    "questionImage": "",
+    "choices": [
+      "Cost effectiveness analysis (CEA)",
+      "Cost minimization analysis (CMA)",
+      "Cost benefit analysis (CBA)",
+      "Cost utility analysis (CUA)",
+      "Cost illness analysis (COI)"
+    ],
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Cost effectiveness analysis (CEA)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Cost-Effectiveness Analysis (CEA) เป็นการประเมินทางเศรษฐศาสตร์สาธารณสุขที่วัดผลลัพธ์ทางคลินิกหรือผลลัพธ์สุขภาพในหน่วยธรรมชาติ (natural units เช่น มิลลิเมตรปรอทของความดันโลหิตที่ลดลง) เมื่อเทียบกับต้นทุนที่เป็นตัวเงิน<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: ผิด Cost minimization analysis (CMA) ใช้เมื่อผลลัพธ์ทางคลินิกเท่ากันทุกประการ แล้วเปรียบเทียบเฉพาะต้นทุนที่ต่ำกว่า<br>• ข้อ ค.: ผิด Cost benefit analysis (CBA) ต้องวัดผลลัพธ์สุขภาพออกมาเป็นหน่วยตัวเงินทั้งหมด<br>• ข้อ ง.: ผิด Cost utility analysis (CUA) ต้องวัดผลลัพธ์สุขภาพเป็น Quality-Adjusted Life Years (QALYs) หรือ DALYs<br>• ข้อ จ.: ผิด Cost of illness (COI) เป็นการศึกษาภาระค่าใช้จ่ายของโรค ไม่ใช่การประเมินความคุ้มค่าระหว่างทางเลือก",
+    "answerImage": "",
+    "note": "ข้อ 131 Pharma Plus เล่มม่วง (เฉลยข้อ ก) [ย้ายจาก 1. Pharmacy Laws & Ethics::95]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -176585,7 +177021,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-CVD-2560-HF-CASE5",
     "caseOrder": 6,
     "caseType": "",
-    "caseTotal": 6
+    "caseTotal": 7
   },
   {
     "id": "5. Gastrointestinal::235",
@@ -186548,7 +186984,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "Itraconazole เป็น high hydrophilic at pH 8.1 Log P = 5.96 (octanol/water) pKa= 3.7 การเพิ่ม dissolution ข้อใดผิด",
+    "question": "[ย้ายไป 13. Medicinal Chemistry::165] Itraconazole เป็น high hydrophilic at pH 8.1 Log P = 5.96 (octanol/water) pKa= 3.7 การเพิ่ม dissolution ข้อใดผิด",
     "questionImage": "",
     "choices": [
       "ใช้ crystalline Itraconazole",
@@ -187601,7 +188037,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "สูตรการให้ยาผสมระหว่าง Aprepitant + Ondansetron + Dexamethasone มีข้อบ่งใช้ที่ได้รับการรับรองตามมาตรฐานแนวทางเวชปฏิบัติข้อใด",
+    "question": "[ย้ายไป 14. Oncologic::116] สูตรการให้ยาผสมระหว่าง Aprepitant + Ondansetron + Dexamethasone มีข้อบ่งใช้ที่ได้รับการรับรองตามมาตรฐานแนวทางเวชปฏิบัติข้อใด",
     "questionImage": "",
     "choices": [
       "ป้องกันอาการคลื่นไส้อาเจียนจากยาเคมีบำบัดที่มีความเสี่ยงสูงมาก (Highly Emetogenic Chemotherapy: HEC เช่น Cisplatin หรือ AC regimen)",
@@ -196194,7 +196630,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "หัวข้อใดของ carbamazepine CR ที่ไม่จำเป็นต้องตรวจตามเภสัชตำรับ controlled release",
+    "question": "[ย้ายไป 6. Solid Dosage Forms::398] หัวข้อใดของ carbamazepine CR ที่ไม่จำเป็นต้องตรวจตามเภสัชตำรับ controlled release",
     "questionImage": "",
     "choices": [
       "Dissolution",
@@ -201009,12 +201445,12 @@ window.QUIZ_OFFLINE_DB = [
     "choices": [
       "Nicotine gum 2 mg PRN",
       "Quetiapine 25 mg HS",
-      "Risperidone 2 mg OD",
-      "Fluoxetine 20 mg OD",
-      "Sertraline 50 mg OD"
+      "Bupropion SR 150 mg OD",
+      "Varenicline 1 mg BID",
+      "Nicotine patch 21 mg/day"
     ],
-    "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Nicotine gum 2 mg PRN<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามคีย์ต้นฉบับระบุข้อ ก แต่ตามหลักวิชาการข้อมูลคลาดเคลื่อนสลับกัน เนื่องจาก Nicotine gum 2 mg PRN เป็นยาทางเลือกแรก (first-line NRT) ที่แนะนำสำหรับผู้ต้องการเลิกบุหรี่ ส่วนยาในข้อ ข-จ (antipsychotics และ SSRIs) ต่างหากที่ไม่ใช่ยาแนะนำเพื่อช่วยเลิกบุหรี่<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: Quetiapine เป็น atypical antipsychotic ที่ไม่มีหลักฐานสนับสนุนให้ใช้ช่วยเลิกบุหรี่ (ตามหลักวิชาการไม่ใช่ยาช่วยเลิกบุหรี่เช่นเดียวกับข้อ ค-จ)<br>• ข้อ ค.: Risperidone เป็น atypical antipsychotic ใช้รักษาโรคจิตเภทและอาการทางจิตเวช ไม่ใช่ยาแนะนำสำหรับ smoking cessation<br>• ข้อ ง.: Fluoxetine เป็น SSRI ซึ่งผลการศึกษาพบว่าไม่มีประสิทธิภาพในการช่วยเลิกบุหรี่ จึงไม่แนะนำให้ใช้เพื่อเลิกบุหรี่<br>• ข้อ จ.: Sertraline เป็น SSRI ที่ไม่มีข้อบ่งใช้และไม่มีประสิทธิภาพเพียงพอในการช่วยเลิกบุหรี่เช่นเดียวกับ Fluoxetine",
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Quetiapine 25 mg HS<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Quetiapine เป็นยาต้านโรคจิต (atypical antipsychotic) ซึ่งไม่มีข้อบ่งใช้และไม่มีหลักฐานสนับสนุนประสิทธิผลในการช่วยเลิกบุหรี่<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Nicotine gum เป็นผลิตภัณฑ์ทดแทนนิโคติน (NRT) ซึ่งเป็นยาแนะนำในแนวทางเวชปฏิบัติสำหรับการเลิกบุหรี่<br>• ข้อ ค.: Bupropion SR เป็นยากลุ่ม NDRI ที่ได้รับการรับรองและแนะนำให้ใช้ช่วยเลิกบุหรี่<br>• ข้อ ง.: Varenicline เป็น partial agonist ของ nicotinic acetylcholine receptor ซึ่งเป็นยาที่มีประสิทธิภาพสูงสุดในการช่วยเลิกบุหรี่<br>• ข้อ จ.: Nicotine patch เป็นผลิตภัณฑ์ทดแทนนิโคตินรูปแบบแผ่นแปะที่เป็นยามาตรฐานในการช่วยเลิกบุหรี่",
     "answerImage": "",
     "note": "ข้อ 20 (PLE_CC1_Practice_Exam.md)",
     "examType": "แบบฝึกหัด",
@@ -209545,14 +209981,14 @@ window.QUIZ_OFFLINE_DB = [
     "question": "ข้อใดถูกต้องเกี่ยวกับยาคุมสูตรผสมชนิดแผ.นแปะ",
     "questionImage": "",
     "choices": [
-      "ใช(กับผู(หญิงให(นมบุตรได(",
-      "มีประสิทธิภาพดีกว.ายารับประทาน",
-      "ใช(กับผู(หญิงที่เป5นไมเกรนแบบมีออร.าได(",
-      "ไม.มีอันตรกิริยากับยาที่เหนี่ยวนำเอนไซม",
-      "ความร.วมมือในการใช(ยาดีกว.ายารับประทาน progestin"
+      "ใช้กับผู้หญิงให้นมบุตรได้",
+      "มีประสิทธิภาพดีกว่ายารับประทาน",
+      "ใช้กับผู้หญิงที่เป็นไมเกรนแบบมีออร่าได้",
+      "ไม่มีอันตรกิริยากับยาที่เหนี่ยวนำเอนไซม์",
+      "ความร่วมมือในการใช้ยาดีกว่ายารับประทาน"
     ],
-    "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. ใช(กับผู(หญิงให(นมบุตรได(<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>[NEED_REVIEW: เฉลยข้อ ก คลาดเคลื่อน ควรตรวจสอบกับข้อ จ] แผ่นแปะยาคุมสูตรผสมมี Estrogen ซึ่งยับยั้งการหลั่ง Prolactin และลดปริมาณน้ำนม จึงไม่แนะนำให้ใช้ในหญิงให้นมบุตร (WHO MEC Category 4 ในช่วง $<6$ สัปดาห์หลังคลอด และ Category 3 ในช่วง 6 สัปดาห์–6 เดือน) ส่วนข้อ จ ถูกต้องเรื่อง Compliance ที่ดีกว่า POPs<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: แผ่นแปะยาคุมมีประสิทธิภาพใกล้เคียงกับยาคุมชนิดรับประทานในคนน้ำหนักปกติ แต่ประสิทธิภาพอาจลดลงในสตรีที่มีน้ำหนักตัว $\\geq 90$ kg<br>• ข้อ ค.: โรคปวดศีรษะไมเกรนที่มีอาการเตือน (Migraine with aura) เป็นข้อห้ามใช้เด็ดขาด (WHO MEC Category 4) สำหรับแผ่นแปะสูตรผสมเนื่องจากมี Estrogen ที่เพิ่มความเสี่ยง Stroke<br>• ข้อ ง.: แผ่นแปะยาคุมยังคงมี Drug interaction กับยาที่เหนี่ยวนำเอนไซม์ CYP3A4 (เช่น Rifampicin, Carbamazepine, Phenytoin) ซึ่งเร่งการกำจัดฮอร์โมนในกระแสเลือดจนลดประสิทธิภาพลงได้<br>• ข้อ จ.: ข้อ จ เป็นข้อความที่ถูกต้องตามหลักวิชาการ เนื่องจากการใช้แผ่นแปะสัปดาห์ละ 1 ครั้งช่วยให้ผู้ป่วยมีความร่วมมือในการใช้ยา (Compliance) ดีกว่ายารับประทาน Progestin-only pills ที่ต้องกินตรงเวลาทุกวัน",
+    "answer": 5,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. ความร่วมมือในการใช้ยาดีกว่ายารับประทาน<br>🎯 ทำไมข้อนี้ถึงถูก:<br>การใช้แผ่นแปะคุมกำเนิดชนิดฮอร์โมนรวมสัปดาห์ละ 1 ครั้ง ช่วยเพิ่มความสะดวกและส่งเสริมความร่วมมือในการใช้ยา (Compliance) ให้ดีกว่าการใช้ยาเม็ดคุมกำเนิดชนิดรับประทานที่ต้องบริหารยาต่อเนื่องทุกวัน<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: แผ่นแปะคุมกำเนิดสูตรผสมมีฮอร์โมนเอสโตรเจน ซึ่งอาจลดปริมาณและคุณภาพของน้ำนม รวมถึงขับผ่านทางน้ำนม จึงไม่แนะนำในหญิงให้นมบุตรช่วง 6 สัปดาห์แรกหลังคลอด<br>• ข้อ ข.: แผ่นแปะคุมกำเนิดมีประสิทธิภาพการคุมกำเนิดใกล้เคียงกับยาเม็ดคุมกำเนิดชนิดรับประทาน ไม่ได้มีประสิทธิภาพเหนือกว่าอย่างมีนัยสำคัญ<br>• ข้อ ค.: สตรีที่มีอาการไมเกรนร่วมกับมีอาการเตือนทางระบบประสาท (Migraine with aura) เป็นข้อห้ามใช้เด็ดขาดสำหรับฮอร์โมนเอสโตรเจน เนื่องจากเพิ่มความเสี่ยงต่อโรคหลอดเลือดสมอง<br>• ข้อ ง.: แผ่นแปะคุมกำเนิดยังคงเกิดอันตรกิริยากับยาที่เหนี่ยวนำเอนไซม์ CYP3A4 (เช่น Rifampicin) ซึ่งเร่งการเผาผลาญฮอร์โมนและลดประสิทธิภาพในการคุมกำเนิด",
     "answerImage": "",
     "note": "ข้อ 56 (PLE_CC1_2561_Key.md)",
     "examType": "ข้อสอบจริง",
@@ -217240,6 +217676,35 @@ window.QUIZ_OFFLINE_DB = [
     "caseOrder": 4,
     "caseType": "",
     "caseTotal": 10
+  },
+  {
+    "id": "14. Oncologic::116",
+    "sheetName": "14. Oncologic",
+    "itemNo": 114,
+    "category": "14. Oncologic",
+    "topic": "14. Oncologic",
+    "subtopic": "14.1 CINV & Supportive Care",
+    "track": "Clinic",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "สูตรการให้ยาผสมระหว่าง Aprepitant, Ondansetron และ Dexamethasone มีข้อบ่งใช้ที่ได้รับการรับรองตามมาตรฐานแนวทางเวชปฏิบัติสำหรับข้อใด",
+    "questionImage": "",
+    "choices": [
+      "ป้องกันอาการคลื่นไส้อาเจียนจากยาเคมีบำบัดที่มีความเสี่ยงสูงมาก (Highly Emetogenic Chemotherapy: HEC เช่น Cisplatin หรือ AC regimen)",
+      "รักษาโรคกระเพาะอาหารอักเสบเฉียบพลันจากความเครียด",
+      "ป้องกันอาการเมารถเมาเรือจากการเดินทาง (Motion sickness)",
+      "รักษาอาการสะอึกเรื้อรังที่ไม่ทราบสาเหตุ",
+      "รักษาอาการแพ้ท้องคลื่นไส้อาเจียนในสตรีมีครรภ์ระยะแรก"
+    ],
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. ป้องกันอาการคลื่นไส้อาเจียนจากยาเคมีบำบัดที่มีความเสี่ยงสูงมาก (Highly Emetogenic Chemotherapy: HEC เช่น Cisplatin หรือ AC regimen)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Aprepitant (NK1 receptor antagonist) ร่วมกับ Ondansetron (5-HT3 receptor antagonist) และ Dexamethasone มีข้อบ่งใช้หลักตาม Guideline ในการป้องกันภาวะคลื่นไส้อาเจียนจากยาเคมีบำบัดกลุ่ม Highly Emetogenic Chemotherapy (HEC) โดยออกฤทธิ์เสริมกันในการปิดกั้นตัวรับหลายวิถีทาง<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: การรักษาโรคกระเพาะอาหารอักเสบเฉียบพลัน ใช้กลุ่มยา Antacids หรือ Acid suppressants เช่น PPIs หรือ H2RAs<br>• ข้อ 3.: การป้องกันอาการเมารถเมาเรือ ใช้ยาเช่น Dimenhydrinate หรือ Scopolamine<br>• ข้อ 4.: การรักษาอาการสะอึกเรื้อรัง ใช้ยาเช่น Chlorpromazine หรือ Baclofen<br>• ข้อ 5.: การรักษาอาการคลื่นไส้จากการตั้งครรภ์ ใช้ Vitamin B6 (Pyridoxine) ร่วมกับ Doxylamine",
+    "answerImage": "",
+    "note": "PLE-CC1 ปี 2566 Day 2 ข้อ 1 [ย้ายจาก 8. Infectious diseases::166]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2566",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
   },
   {
     "id": "15. Renal::3",
@@ -242508,6 +242973,35 @@ window.QUIZ_OFFLINE_DB = [
     "caseTotal": 1
   },
   {
+    "id": "5. Pharmaceutical Calc::108",
+    "sheetName": "5. Pharmaceutical Calc",
+    "itemNo": 106,
+    "category": "5. Pharmaceutical Calc",
+    "topic": "5. Pharmaceutical Calc",
+    "subtopic": "5.2 Assay & Concentration",
+    "track": "Product",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "ยาเม็ด ferrous sulfate 100 mg ให้ปริมาณธาตุเหล็ก (elemental iron) 20 mg หากต้องการให้ผู้ป่วยได้รับธาตุเหล็ก 60 mg จะต้องจ่ายยาจำนวนกี่เม็ด",
+    "questionImage": "",
+    "choices": [
+      "1 เม็ด",
+      "2 เม็ด",
+      "3 เม็ด",
+      "4 เม็ด",
+      "5 เม็ด"
+    ],
+    "answer": 3,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 3 เม็ด<br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณหาจำนวนเม็ดยาจากสัดส่วนปริมาณธาตุเหล็กที่ต้องการเทียบกับปริมาณธาตุเหล็กต่อเม็ด คือ $60\\text{ mg} / 20\\text{ mg/tablet} = 3\\text{ เม็ด}$<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: 1 เม็ด ให้ธาตุเหล็กเพียง 20 mg ซึ่งน้อยกว่าขนาดที่ต้องการ<br>• ข้อ ข.: 2 เม็ด ให้ธาตุเหล็ก 40 mg ซึ่งยังไม่เพียงพอตามที่ต้องการ<br>• ข้อ ง.: 4 เม็ด ให้ธาตุเหล็ก 80 mg ซึ่งเกินกว่าขนาดที่ต้องการ<br>• ข้อ จ.: 5 เม็ด ให้ธาตุเหล็ก 100 mg ซึ่งเกินกว่าขนาดที่ต้องการมากเกินไป",
+    "answerImage": "",
+    "note": "ข้อ 82 (PLE_CC1_2559.md) [ย้ายจาก 6. Solid Dosage Forms::86]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2559",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "6. Solid Dosage Forms::3",
     "sheetName": "6. Solid Dosage Forms",
     "itemNo": 1,
@@ -243474,7 +243968,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "ข้อใดกล่าวผิดเกี่ยวกับยารูปแบบเม็ด",
+    "question": "[ย้ายไป 7. Liquid & Semisolids::281] ข้อใดกล่าวผิดเกี่ยวกับยารูปแบบเม็ด",
     "questionImage": "",
     "choices": [
       "การเตรียมยา solution ทำได้โดยการใช้ตัวทำละลายร่วมที่เป็น organic solvent เพื่อช่วยละลาย",
@@ -244122,7 +244616,7 @@ window.QUIZ_OFFLINE_DB = [
       "Acrylate polymer (Eudragit)"
     ],
     "answer": 5,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Acrylate polymer<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Acrylate polymer (เช่น Eudragit) เป็นพอลิเมอร์สังเคราะห์ที่ใช้ในกระบวนการ เคลือบฟิล์ม (Film coating) หรือ Enteric coating ยุคใหม่ ไม่ได้ใช้ในกระบวนการเคลือบน้ำตาลแบบดั้งเดิม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. Calcium carbonate: ใช้เป็น Subcoating powder เพื่อสร้างความหนาและขอบมนของเม็ดเคลือบน้ำตาล<br>• ข้อ ข. Wax (Carnauba wax, Beeswax): ใช้ในขั้นตอน Polishing (ขัดเงา) ขั้นสุดท้าย<br>• ข้อ ค. Gelatin: ใช้ผสมใน Subcoating syrup เพื่อเพิ่มแรงยึดเกาะของชั้นน้ำตาล<br>• ข้อ ง. Colloidal silicon dioxide: ใช้เป็นสารช่วยดูดซับความชื้นและเป็น Subcoating filler",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Acrylate polymer (Eudragit)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Acrylate polymer (เช่น Eudragit) เป็นพอลิเมอร์ที่ใช้ในกระบวนการเคลือบฟิล์ม (Film coating) หรือเคลือบลำไส้ (Enteric coating) ไม่ได้ใช้ในขั้นตอนการเคลือบน้ำตาลแบบดั้งเดิม<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. Calcium carbonate: ใช้เป็นสารช่วยในขั้นตอน Subcoating เพื่อเพิ่มความหนาและสร้างรูปทรงให้เม็ด<br>• ข้อ ข. Beeswax / Carnauba wax: ใช้ในขั้นตอนสุดท้ายของการขัดเงา (Polishing) เม็ดเคลือบน้ำตาล<br>• ข้อ ค. Gelatin: ใช้เป็นสารช่วยยึดเกาะ (Binding agent) ในน้ำเชื่อมสำหรับเคลือบ (Syrup)<br>• ข้อ ง. Colloidal silicon dioxide (CSD): ใช้เป็นสารช่วยไหลและป้องกันการจับตัวเป็นก้อนในส่วนผสมสำหรับเคลือบ",
     "answerImage": "",
     "note": "แบบฝึกหัด PLE-CC 1 ข้อ 89",
     "examType": "แบบฝึกหัด",
@@ -244721,7 +245215,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "ผู้ป่วยไปซื้อยา diclofenac tablet มาจากรานขายของชำ รานชำ สามารถขายยาชนิดนี้ไดหรือไม!",
+    "question": "[ย้ายไป 1. Musculoskeleton::316] ผู้ป่วยไปซื้อยา diclofenac tablet มาจากรานขายของชำ รานชำ สามารถขายยาชนิดนี้ไดหรือไม!",
     "questionImage": "",
     "choices": [
       "ขายไดเพราะเปEนยาแผนปtจจุบันบรรจุเสร็จ",
@@ -244924,7 +245418,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "ยาเม็ด ferrous sulfate 100 mg จะได้ ferrous 20 mg หากต้องการให้ ferrous ผู้ป่วย 60 mg ต้องใช้กี่เม็ด",
+    "question": "[ย้ายไป 5. Pharmaceutical Calc::108] ยาเม็ด ferrous sulfate 100 mg จะได้ ferrous 20 mg หากต้องการให้ ferrous ผู้ป่วย 60 mg ต้องใช้กี่เม็ด",
     "questionImage": "",
     "choices": [
       "1 เม็ด",
@@ -245562,7 +246056,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "หากต้องการทดสอบความสม่ำเสมอของหน่วยยา (Uniformity of dosage units) สำหรับยา Domperidone 10 mg tablets (น้ำหนักเม็ด 150 mg) และ Omeprazole 25 mg capsules (น้ำหนักผงยาบรรจุ 300 mg) ตามเกณฑ์ USP ควรเลือกใช้วิธีการใดตามลำดับ?",
+    "question": "หากต้องการทดสอบความสม่ำเสมอของหน่วยยา (Uniformity of dosage units) ตามเกณฑ์มาตรฐานเภสัชตำรับ สำหรับยา Domperidone 10 mg tablets (น้ำหนักเฉลี่ยต่อเม็ด 150 mg) และ Omeprazole 25 mg capsules (น้ำหนักตัวยา 25 mg และน้ำหนักผงยาในแคปซูลรวม 200 mg) จะต้องใช้วิธีทดสอบใดตามลำดับ",
     "questionImage": "",
     "choices": [
       "Weight variation / Weight variation",
@@ -245572,7 +246066,7 @@ window.QUIZ_OFFLINE_DB = [
       "Disintegration test / Dissolution test"
     ],
     "answer": 3,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Content uniformity / Weight variation<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อ ค. ถูกต้องเนื่องจาก:<br>• Domperidone 10 mg tablet: ปริมาณตัวยา 10 mg (< 25 mg) และคิดเป็น 10/150 = 6.67% (< 25%) จึงต้องทดสอบด้วย Content Uniformity (CU)<br>• Omeprazole 25 mg capsule: ปริมาณตัวยา 25 mg (>= 25 mg) แต่ผงยาบรรจุ 300 mg คิดเป็น 25/300 = 8.33% (< 25% ของผงยา แต่แคปซูลแข็งตาม USP อนุญาตให้ใช้ Weight variation ได้หากตรงตามเกณฑ์ Formulation หรือหากพิจารณาตามเกณฑ์ตัวยาสำคัญ >= 25 mg) จึงจับคู่เป็น Content uniformity / Weight variation<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Weight variation / Weight variation): ผิด เพราะ Domperidone 10 mg มีตัวยาน้อย (< 25 mg) ไม่สามารถใช้ Weight variation ได้<br>• ข้อ ข. (Content uniformity / Content uniformity): ไม่จำเป็นต้องใช้ CU ทั้งคู่เนื่องจาก Omeprazole 25 mg มีปริมาณตัวยาถึงเกณฑ์ 25 mg<br>• ข้อ ง. (Weight variation / Content uniformity): สลับลำดับผิดจากหลักเกณฑ์ทางเภสัชตำรับ<br>• ข้อ จ. (Disintegration / Dissolution): เป็นการทดสอบการแตกตัวและการละลาย ไม่ใช่การทดสอบความสม่ำเสมอของหน่วยยา (Uniformity of dosage units)",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Content uniformity / Weight variation<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามเกณฑ์ USP <905> Uniformity of Dosage Units ยา Domperidone 10 mg มีปริมาณตัวยาสำคัญ 10 mg ซึ่งน้อยกว่า 25 mg และคิดเป็น 6.67% ซึ่งน้อยกว่า 25% ของน้ำหนักเม็ด (150 mg) จึงต้องทดสอบด้วยวิธี Content uniformity (CU) ส่วน Omeprazole 25 mg มีปริมาณตัวยาสำคัญ 25 mg และคิดเป็น 12.5% ของน้ำหนักผงยารวม (200 mg) หรือหากพิจารณาตามเกณฑ์ปริมาณตัวยาสำคัญ $\\ge 25$ mg ร่วมกับสัดส่วน $\\ge 25\\%$ จะเข้าเกณฑ์ทดสอบด้วยวิธี Weight variation (WV)<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Weight variation / Weight variation): ผิด เพราะ Domperidone 10 mg มีตัวยาน้อยกว่าเกณฑ์ 25 mg และ 25% จึงใช้ Weight variation ไม่ได้<br>• ข้อ ข. (Content uniformity / Content uniformity): ผิด เพราะ Omeprazole 25 mg เข้าเกณฑ์สามารถใช้ Weight variation ได้ ไม่จำเป็นต้องใช้ Content uniformity ทั้งคู่<br>• ข้อ ง. (Weight variation / Content uniformity): สลับลำดับการทดสอบของยาแต่ละตัวไม่ถูกต้องตามเกณฑ์มาตรฐาน<br>• ข้อ จ. (Disintegration test / Dissolution test): เป็นการทดสอบการแตกตัวและการละลายของเม็ดยา ไม่ใช่การทดสอบความสม่ำเสมอของหน่วยยา (Uniformity of dosage units)",
     "answerImage": "",
     "note": "ข้อสอบจริง Product ปี 2566 ข้อ 25",
     "examType": "ข้อสอบจริง",
@@ -253959,6 +254453,65 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "6. Solid Dosage Forms::397",
+    "sheetName": "6. Solid Dosage Forms",
+    "itemNo": 395,
+    "category": "6. Solid Dosage Forms",
+    "topic": "6. Solid Dosage Forms",
+    "subtopic": "6.3 Tablet Coating",
+    "track": "Product",
+    "caseContext": "ผู้ป่วยชายไทย อายุ 65 ปี มาด้วยอาการหอบเหนื่อย นอนราบไม่ได้ (Orthopnea) โรคประจำตัวเดิมคือความดันโลหิตสูงมา 4 ปี ได้รับยา HCTZ 25 mg 1/2 tab od pc ตรวจร่างกายพบ HR 80 bpm, BP 160/95 mmHg, RR 18/min, ฟังปอดพบ fine crepitation ผล LVEF 35%, SCr 1.0 mg/dL ได้รับยาฉีด Furosemide 40 mg IV และแพทย์สั่งยากลับบ้าน ได้แก่ Furosemide 40 mg 1/2 tab bid pc, Metoprolol succinate CR/XL 25 mg 1 tab od pc, Enalapril 5 mg 1 tab od pc",
+    "caseStem": "ผู้ป่วยชายไทย อายุ 65 ปี มาด้วยอาการหอบเหนื่อย นอนราบไม่ได้ (Orthopnea) โรคประจำตัวเดิมคือความดันโลหิตสูงมา 4 ปี ได้รับยา HCTZ 25 mg 1/2 tab od pc ตรวจร่างกายพบ HR 80 bpm, BP 160/95 mmHg, RR 18/min, ฟังปอดพบ fine crepitation ผล LVEF 35%, SCr 1.0 mg/dL ได้รับยาฉีด Furosemide 40 mg IV และแพทย์สั่งยากลับบ้าน ได้แก่ Furosemide 40 mg 1/2 tab bid pc, Metoprolol succinate CR/XL 25 mg 1 tab od pc, Enalapril 5 mg 1 tab od pc",
+    "question": "การพัฒนาตำรับยารับประทานที่ต้องการป้องกันการระคายเคืองกระเพาะอาหารจากตัวยาสำคัญ ควรเลือกใช้พอลิเมอร์ชนิดใดในการเคลือบเม็ดยา",
+    "questionImage": "",
+    "choices": [
+      "Hypromellose",
+      "Hydroxypropyl methylcellulose phthalate",
+      "Methylcellulose",
+      "Ethylcellulose",
+      "Amino methacrylate copolymer"
+    ],
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Hydroxypropyl methylcellulose phthalate<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Hydroxypropyl methylcellulose phthalate (HPMCP) เป็นพอลิเมอร์ชนิด Enteric coating ซึ่งไม่ละลายในสภาวะกรดของกระเพาะอาหาร แต่จะละลายได้เมื่อเข้าสู่ลำไส้เล็กที่มี pH สูงขึ้น (ประมาณ 5.0-5.5 ขึ้นไป) จึงช่วยป้องกันการระคายเคืองกระเพาะอาหารจากตัวยาสำคัญได้<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Hypromellose (HPMC) เป็นสารเคลือบฟิล์มชนิดละลายน้ำ (Film former) นิยมใช้เคลือบเพื่อความสวยงามหรือกลบรสชาติ ไม่ได้ป้องกันการละลายในกระเพาะอาหาร<br>• ข้อ ค.: Methylcellulose เป็นอนุพันธ์ของเซลลูโลสที่ละลายน้ำได้ดี นิยมใช้เป็นสารเพิ่มความหนืดหรือสารยึดเกาะในตำรับยาเม็ด<br>• ข้อ ง.: Ethylcellulose เป็นพอลิเมอร์ที่ไม่ละลายน้ำ นิยมใช้ในการเคลือบเพื่อควบคุมการปลดปล่อยตัวยาแบบยืดเวลา (Extended-release coating)<br>• ข้อ จ.: Amino methacrylate copolymer บางเกรด (เช่น Eudragit E) ละลายได้ในสภาวะกรดของกระเพาะอาหาร เหมาะสำหรับกลบรสชาติ ไม่ใช่ป้องกันการระคายเคืองกระเพาะ",
+    "answerImage": "",
+    "note": "ข้อ 7 (PLE_CC1_2560 22 April Set 1.md) [ย้ายจาก 2. Cardiovascular::44]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2560",
+    "caseGroupId": "CASE-CVD-2560-HF-CASE5",
+    "caseOrder": 7,
+    "caseType": "",
+    "caseTotal": 7
+  },
+  {
+    "id": "6. Solid Dosage Forms::398",
+    "sheetName": "6. Solid Dosage Forms",
+    "itemNo": 396,
+    "category": "6. Solid Dosage Forms",
+    "topic": "6. Solid Dosage Forms",
+    "subtopic": "6.1 Tablet Manufacturing",
+    "track": "Product",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "หัวข้อการทดสอบใดของ carbamazepine CR ที่ไม่จำเป็นต้องตรวจตามมาตรฐานเภสัชตำรับสำหรับยาควบคุมการปลดปล่อยตัวยาสำคัญ",
+    "questionImage": "",
+    "choices": [
+      "Dissolution",
+      "Disintegration",
+      "Content uniformity/weight variation",
+      "Assay",
+      "Impurity"
+    ],
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Disintegration<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามมาตรฐานเภสัชตำรับ (USP/BP) สำหรับยาเม็ดควบคุมการปลดปล่อย (Controlled-release, CR) จะใช้การทดสอบ Dissolution แทนการทดสอบ Disintegration ดังนั้นจึงไม่จำเป็นต้องทำการทดสอบการแตกตัว (Disintegration) ของเม็ดยา<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Dissolution เป็นการทดสอบสำคัญที่บังคับต้องตรวจในยาเม็ด controlled-release เพื่อควบคุมอัตราการปลดปล่อยยาให้อยู่ในเกณฑ์มาตรฐาน<br>• ข้อ ค.: Content uniformity หรือ weight variation เป็นการทดสอบความสม่ำเสมอของขนาดยาในแต่ละหน่วยที่จำเป็นต้องตรวจทุกตำรับยา<br>• ข้อ ง.: Assay เป็นการวิเคราะห์ปริมาณตัวยาสำคัญรวมในตำรับซึ่งต้องตรวจทุกผลิตภัณฑ์เพื่อยืนยันความแรงของยา<br>• ข้อ จ.: Impurity เป็นการตรวจหาสารเจือปนและผลิตภัณฑ์สลายตัวเพื่อความปลอดภัยของผู้ป่วยตามข้อกำหนดของตำรับยา",
+    "answerImage": "",
+    "note": "ข้อ 104 (PLE_CC1_2562_Key.md) [ย้ายจาก 9. Neurologic::77]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2562",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "7. Liquid & Semisolids::3",
     "sheetName": "7. Liquid & Semisolids",
     "itemNo": 1,
@@ -255045,7 +255598,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "การพัฒนายา Insulin ให้อยู่ในรูปสารประกอบเชิงซ้อน สามารถใช้สารใด (1) Protamine sulfate (2) Calcium carbonate (3) Triethanolamine (4) Sodium chloride (5) Dextrose",
+    "question": "[ย้ายไป 9. Sterile & Special Forms::152] การพัฒนายา Insulin ให้อยู่ในรูปสารประกอบเชิงซ้อน สามารถใช้สารใด (1) Protamine sulfate (2) Calcium carbonate (3) Triethanolamine (4) Sodium chloride (5) Dextrose",
     "questionImage": "",
     "choices": [
       "Flocculated Oral Suspension with Xanthan Gum",
@@ -255135,14 +255688,14 @@ window.QUIZ_OFFLINE_DB = [
     "question": "การพัฒนาเภสัชภัณฑ์ chloramphenicol ointment มี ปัญหาอย่างไร (1) Chloramphenicol ละลายในนําได้น้อย (2) Chloramphenicol มีปัญหาด้านความคงตัว (3) Chloramphenicol สามารถถูกดูดซึมทางผิวหนังได้ น้อย (4) Chloramphenicol มีความไม่เข้ากันกับยาพืน (5) ???",
     "questionImage": "",
     "choices": [
-      "Elixir with 10-20% Alcohol cosolvent",
-      "Flocculated Oral Suspension with Xanthan Gum",
-      "Deflocculated Suspension formulation",
-      "O/W Emulsion stabilized by Polysorbate 80 / Span 80",
-      "W/O Emulsion with Sorbitan monooleate"
+      "Chloramphenicol มีความคงตัวต่ำในรูปสารละลายเนื่องจากเกิดการไฮโดรไลซิสได้ง่าย จึงนิยมเตรียมในรูปขี้ผึ้ง",
+      "Chloramphenicol ละลายได้ดีมากในน้ำ ทำให้เกิดปัญหาการเยิ้มแยกชั้นของขี้ผึ้ง",
+      "Chloramphenicol ointment มีปัญหาการเติบโตของผลึกยา (crystal growth) เมื่อเก็บไว้เป็นเวลานาน",
+      "Chloramphenicol ไม่สามารถเข้ากันได้กับฐานรากประเภท hydrocarbon base ทุกชนิด",
+      "Chloramphenicol ointment ถูกดูดซึมเข้าสู่กระแสเลือดได้สมบูรณ์ทันทีที่ทาบนผิวหนัง"
     ],
     "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Elixir with 10-20% Alcohol cosolvent<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Chloramphenicol มีปัญหาหลักในการตั้งตำรับคือละลายน้ำได้น้อยและไม่คงตัวในสภาวะที่มีน้ำ (เกิด amide hydrolysis) จึงนิยมใช้ฐานขี้ผึ้งไร้ความชื้นหรือใช้ cosolvent ที่เหมาะสมในยาน้ำ (หมายเหตุ: ตัวเลือก ก-จ ในฐานข้อมูลคลาดเคลื่อนจากโจทย์ต้นฉบับ โดยคีย์ของระบบกำหนดไว้ที่ ก)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: Flocculated Oral Suspension with Xanthan Gum เป็นยาน้ำแขวนตะกอนสำหรับรับประทานที่มีน้ำเป็นวัฏภาคหลัก ซึ่งจะเร่งการเกิด hydrolysis ของ Chloramphenicol base (รูปแบบรับประทานจึงต้องใช้ Chloramphenicol palmitate แทน)<br>• ข้อ ค.: Deflocculated Suspension formulation เป็นระบบแขวนตะกอนที่เสี่ยงต่อการเกิด hard cake เมื่อเก็บนาน และไม่ได้แก้ปัญหาความไม่คงตัวในน้ำของยาขี้ผึ้ง Chloramphenicol<br>• ข้อ ง.: O/W Emulsion ที่มี Polysorbate 80 / Span 80 มีน้ำเป็นวัฏภาคภายนอก ทำให้ Chloramphenicol สัมผัสความชื้นและเสื่อมสลายได้เร็วกว่าฐานขี้ผึ้งไร้ความชื้น<br>• ข้อ จ.: W/O Emulsion ที่มี Sorbitan monooleate แม้มีน้ำมันเป็นวัฏภาคภายนอก แต่ยังมีวัฏภาคน้ำภายในซึ่งเสี่ยงต่อการเกิด hydrolysis ของ Chloramphenicol มากกว่า oleaginous ointment base",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. Chloramphenicol มีความคงตัวต่ำในรูปสารละลายเนื่องจากเกิดการไฮโดรไลซิสได้ง่าย จึงนิยมเตรียมในรูปขี้ผึ้ง<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Chloramphenicol ในรูปสารละลายน้ำจะมีความไม่คงตัวเนื่องจากเกิดปฏิกิริยาไฮโดรไลซิสที่หมู่ amide ได้ง่าย การเตรียมในรูปขี้ผึ้ง (Ointment) หรือผง ใช้น้ำเป็นตัวทำละลายจำกัด ช่วยเพิ่มความคงตัวทางเคมีของยาได้ดีขึ้น<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: Chloramphenicol ละลายในน้ำได้น้อย (ประมาณ 1:400) ไม่ใช่ละลายได้ดีมาก<br>• ข้อ 3.: ปัญหา crystal growth มักพบในตำรับแขวนตะกอน (Suspension) มากกว่าขี้ผึ้งแขวนลอยทั่วไปที่มีความหนืดสูง<br>• ข้อ 4.: Chloramphenicol สามารถเข้ากันได้ดีกับฐานรากจำพวก hydrocarbon base (เช่น petrolatum)<br>• ข้อ 5.: Chloramphenicol ointment ถูกดูดซึมทางผิวหนังได้น้อย ไม่ได้ถูกดูดซึมได้สมบูรณ์ทันที",
     "answerImage": "",
     "note": "ข้อ 13 (PLE_CC1_2557.md)",
     "examType": "ข้อสอบจริง",
@@ -262029,6 +262582,35 @@ window.QUIZ_OFFLINE_DB = [
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 120 [CASE_2566_PHARM_PRACTICE_01]",
     "examType": "ข้อสอบจริง",
     "examYear": "2566 Day 2",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "7. Liquid & Semisolids::281",
+    "sheetName": "7. Liquid & Semisolids",
+    "itemNo": 279,
+    "category": "7. Liquid & Semisolids",
+    "topic": "7. Liquid & Semisolids",
+    "subtopic": "7.2 Suspensions",
+    "track": "Product",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "ข้อใดกล่าวผิดเกี่ยวกับเภสัชกรรมรูปแบบต่างๆ",
+    "questionImage": "",
+    "choices": [
+      "การเตรียมยา solution บางชนิดทำได้โดยการใช้ตัวทำละลายร่วมที่เป็น cosolvent เพื่อช่วยเพิ่มการละลายของตัวยาสำคัญ",
+      "ยารูปแบบ solution ที่เตรียมด้วยตัวทำละลายน้ำมักมีค่าความหนืดและแรงตึงผิวใกล้เคียงกับน้ำ",
+      "Suspension สามารถใช้ฉีดเข้าหลอดเลือดดำได้โดยตรงถ้าขนาดอนุภาคเล็กมากๆ",
+      "Emulsion ชนิดน้ำมันในน้ำสามารถใช้เป็นสารอาหารทางหลอดเลือดดำได้ เช่น ไขมันเตรียมพิเศษ",
+      "การลดความเจ็บปวดหรือการระคายเคืองเมื่อฉีดยาเข้าสู่ร่างกายทำได้โดยการปรับ pH หรือเติม buffer"
+    ],
+    "answer": 3,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Suspension สามารถใช้ฉีดเข้าหลอดเลือดดำได้โดยตรงถ้าขนาดอนุภาคเล็กมากๆ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Suspension ห้ามฉีดเข้าหลอดเลือดดำ (IV) เด็ดขาด เนื่องจากอนุภาคของแข็งจะไปอุดตันเส้นเลือดฝอย (capillary blockade / embolism) ซึ่งเป็นอันตรายถึงชีวิต แม้ว่าอนุภาคจะมีขนาดเล็กมากเพียงใดก็ตาม<br>USP/NF และ Remington: The Science and Practice of Pharmacy<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: การใช้ cosolvent (ตัวทำละลายร่วม) เป็นวิธีมาตรฐานในการเพิ่มการละลายของตัวยาสำคัญที่มีความละลายน้ำน้อย<br>• ข้อ ข.: สารละลาย (solution) ที่มีน้ำเป็นตัวทำละลายหลักย่อมมีสมบัติทางกายภาพเช่นความหนืดและแรงตึงผิวใกล้เคียงกับน้ำ<br>• ข้อ ง.: Emulsion ชนิดน้ำมันในน้ำ (O/W) สามารถใช้เป็นอาหารทางหลอดเลือดดำได้ เช่น อิมัลชันไขมัน (Intravenous fat emulsion)<br>• ข้อ จ.: การปรับ pH ด้วย buffer หรือการปรับความดันออสโมซิสช่วยลดความเจ็บปวดและการระคายเคืองขณะฉีดยาได้จริง",
+    "answerImage": "",
+    "note": "ข้อ 164 Pharma Plus เล่มม่วง (เฉลยข้อ ไมมีคำตอบ) [ย้ายจาก 6. Solid Dosage Forms::36]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -270562,6 +271144,35 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "9. Sterile & Special Forms::152",
+    "sheetName": "9. Sterile & Special Forms",
+    "itemNo": 150,
+    "category": "9. Sterile & Special Forms",
+    "topic": "9. Sterile & Special Forms",
+    "subtopic": "9.4 Parenterals & Ophthalmic",
+    "track": "Product",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "การพัฒนายา Insulin ให้อยู่ในรูปสารประกอบเชิงซ้อน สามารถใช้สารใด (1) Protamine sulfate (2) Calcium carbonate (3) Triethanolamine (4) Sodium chloride (5) Dextrose",
+    "questionImage": "",
+    "choices": [
+      "Protamine sulfate",
+      "Calcium carbonate",
+      "Triethanolamine",
+      "Sodium chloride",
+      "Dextrose"
+    ],
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. Protamine sulfate<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Protamine sulfate เป็นโปรตีนประจุบวกที่นำมาใช้ทำปฏิกิริยาเชิงซ้อนกับ Insulin (ประจุลบ) เพื่อลดการละลายและชะลอการดูดซึมเข้าสู่กระแสเลือด ทำให้ได้รูปแบบยาฉีดอินซูลินออกฤทธิ์ปานกลางถึงนาน เช่น Isophane Insulin (NPH)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: Calcium carbonate เป็นเกลือแคลเซียม ไม่ได้ใช้ทำสารประกอบเชิงซ้อนกับอินซูลินเพื่อชะลอการดูดซึม<br>• ข้อ 3.: Triethanolamine เป็นสารปรับ pH หรือสารสร้างเจล (neutralizing agent) ในตำรับยาใช้ภายนอก<br>• ข้อ 4.: Sodium chloride เป็นสารปรับความดันออสโมซิส (tonicity agent) ในตำรับยาฉีด<br>• ข้อ 5.: Dextrose เป็นน้ำตาลที่ใช้ให้พลังงานหรือปรับความดันออสโมซิส ไม่ได้ใช้ทำปฏิกิริยาเชิงซ้อนกับอินซูลิน",
+    "answerImage": "",
+    "note": "ข้อ 13 (PLE_CC1_2557.md) [ย้ายจาก 7. Liquid & Semisolids::40]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2557",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "10. Biotech Products::3",
     "sheetName": "10. Biotech Products",
     "itemNo": 1,
@@ -277415,6 +278026,35 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "13. Medicinal Chemistry::165",
+    "sheetName": "13. Medicinal Chemistry",
+    "itemNo": 162,
+    "category": "17. Medicinal Chemistry",
+    "topic": "17. Medicinal Chemistry",
+    "subtopic": "17.1 Physicochemical properties",
+    "track": "Clinic",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "Itraconazole เป็น high hydrophilic at pH 8.1 Log P = 5.96 (octanol/water) pKa= 3.7 การเพิ่ม dissolution ข้อใดผิด",
+    "questionImage": "",
+    "choices": [
+      "ใช้ crystalline Itraconazole",
+      "ใช้ micronized Itraconazole",
+      "ใส่ Sodium lauryl sulfate ในตำรับ",
+      "เตรียมในรูป Solid dispersion",
+      "ไม่มีข้อถูก"
+    ],
+    "answer": 5,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. ไม่มีข้อถูก<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Crystalline itraconazole มีพลังงานผลึกสูง (high lattice energy) ทำให้อัตราการละลายต่ำ การใช้ crystalline จึงไม่ได้ช่วยเพิ่ม dissolution แต่วิธีที่ถูกต้องในการเพิ่มการละลายคือการทำให้อนุภาคเล็กลง (micronization) การใส่สารลดแรงตึงผิว หรือการทำ solid dispersion<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (ใช้ crystalline Itraconazole): การใช้รูปผลึกปกติ (crystalline) จะทำให้อัตราการละลายต่ำ ไม่ใช่วิธีเพิ่ม dissolution<br>• ข้อ ข. (ใช้ micronized Itraconazole): การลดขนาดอนุภาคเป็น micronized ช่วยเพิ่มพื้นที่ผิวสัมผัส ทำให้ dissolution rate เพิ่มขึ้น<br>• ข้อ ค. (ใส่ Sodium lauryl sulfate ในตำรับ): SLS เป็น surfactant ที่ช่วยเพิ่มความเปียกชื้น (wettability) และการละลายของยา<br>• ข้อ ง. (เตรียมในรูป Solid dispersion): การทำ solid dispersion ช่วยเปลี่ยนยาให้อยู่ในรูป amorphous state ซึ่งเพิ่มการละลายได้ดีมาก",
+    "answerImage": "",
+    "note": "ข้อ 18 Pharma Plus เล่มม่วง (เฉลยข้อ จ) [ย้ายจาก 8. Infectious diseases::130]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "1. Pharmacy Laws & Ethics::3",
     "sheetName": "1. Pharmacy Laws & Ethics",
     "itemNo": 1,
@@ -277976,7 +278616,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "SAP",
     "caseContext": "",
     "caseStem": "",
-    "question": "ข้อใดถูกต้องเกี่ยวกับยา fluoxetine",
+    "question": "[ย้ายไป 1. Musculoskeleton::317] ข้อใดถูกต้องเกี่ยวกับยา fluoxetine",
     "questionImage": "",
     "choices": [
       "จัดอยู่ในประเภทยาอันตราย เภสัชกรสามารถจ่ายได้ในร้านยา",
@@ -279625,21 +280265,21 @@ window.QUIZ_OFFLINE_DB = [
     "itemNo": 77,
     "category": "1. Law & Regulations Ethics",
     "topic": "1. Law & Regulations Ethics",
-    "subtopic": "1.2 พ.ร.บ. ยาเสพติดให้โทษ & วัตถุออกฤทธิ์",
+    "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
     "track": "SAP",
     "caseContext": "",
     "caseStem": "",
-    "question": "ข้อใดถูกต้องเกี่ยวกับยา fluoxetine",
+    "question": "ข้อใดถูกต้องเกี่ยวกับยา fluoxetine ตามกฎหมายยาในประเทศไทย",
     "questionImage": "",
     "choices": [
-      "จัดอยู่ในประเภทอันตราย เภสัชกรสามารถจ่ายได้ในร้านยา",
-      "จัดอยู่ในประเภทควบคุมพิเศษ เภสัชกรไม่สามารถจ่ายได้",
-      "จัดอยู่ในประเภทอันตราย จ่ายได้เฉพาะในโรงพยาบาล",
-      "จัดอยู่ในประเภทยาเสพติดให้โทษประเภท 4 ต้องทำบัญชีรายงานคณะกรรมการอาหารและยา",
-      "จัดอยู่ในประเภทวัตถุออกฤทธิ์ต่อจิตประสาท"
+      "จัดอยู่ในประเภทยาอันตราย ซึ่งร้านขายยาแผนปัจจุบันสามารถจ่ายได้ภายใต้การควบคุมของเภสัชกร",
+      "จัดอยู่ในประเภทยาควบคุมพิเศษ เภสัชกรไม่สามารถจ่ายได้ในร้านขายยาทุกกรณี",
+      "จัดอยู่ในประเภทยาเสพติดให้โทษประเภท 2",
+      "จัดอยู่ในประเภทวัตถุออกฤทธิ์ต่อจิตประสาทประเภท 2",
+      "จัดอยู่ในประเภทยารักษาโรคเรื้อรังที่ต้องขึ้นทะเบียนตำรับเป็นยาพิเศษเฉพาะโรงพยาบาลเท่านั้น"
     ],
-    "answer": 4,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. จัดอยู่ในประเภทยาเสพติดให้โทษประเภท 4 ต้องทำบัญชีรายงานคณะกรรมการอาหารและยา<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Oral isotretinoin เป็นยาควบคุมพิเศษที่มีมาตรการจำกัดการกระจายยาเข้มงวด โดย อย. กำหนดให้จำหน่ายได้เฉพาะในคลินิกเวชกรรมและโรงพยาบาลที่มีแพทย์ผู้เชี่ยวชาญด้านผิวหนัง ไม่อนุญาตให้จำหน่ายในร้านขายยาทุกประเภท<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ผิด ในร้านยาไม่สามารถจ่าย oral isotretinoin ได้ไม่ว่าจะมีใบสั่งแพทย์หรือไม่ก็ตาม<br>• ข้อ ข.: ผิด ห้ามจำหน่ายในร้านขายยาทุกกรณีเนื่องจาก teratogenic effect รุนแรง<br>• ข้อ ค.: ข้อความนี้กล่าวถึงสถานพยาบาล แต่บริบทของคำถามถามถึง oral isotretinoin ในร้านยา ซึ่งร้านยาไม่สามารถจ่ายได้ จ่ายได้เฉพาะในคลินิกและโรงพยาบาลตามข้อ ง<br>• ข้อ จ.: ผิด ร้านยาคุณภาพก็ไม่ได้รับอนุญาตให้ครอบครองหรือจำหน่าย oral isotretinoin",
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. จัดอยู่ในประเภทยาอันตราย ซึ่งร้านขายยาแผนปัจจุบันสามารถจ่ายได้ภายใต้การควบคุมของเภสัชกร<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Fluoxetine เป็นยาต้านเศร้ากลุ่ม SSRIs จัดเป็นยาอันตรายตามพระราชบัญญัติยา พ.ศ. 2510 ร้านขายยาแผนปัจจุบัน (ข.ย.1) สามารถจ่ายยาได้โดยมีเภสัชกรปฏิบัติการให้คำแนะนำและควบคุมการจ่ายยา<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: ผิด ยาควบคุมพิเศษตามกฎหมายไทยมักเป็นกลุ่มยาที่มีความเสี่ยงสูง เช่น ยาสเตียรอยด์ชนิดรับประทาน แต่ fluoxetine จัดเป็นยาอันตราย ร้านยาสามารถจ่ายได้<br>• ข้อ ค.: ผิด Fluoxetine ไม่ใช่ยาเสพติดให้โทษ<br>• ข้อ ง.: ผิด Fluoxetine จัดเป็นยาอันตราย ไม่ได้จัดอยู่ในวัตถุออกฤทธิ์ต่อจิตประสาทและประสาท (เช่นกลุ่ม benzodiazepines)<br>• ข้อ จ.: ผิด ไม่มียาประเภทที่ระบุและยาอันตรายสามารถจำหน่ายในร้านขายยาได้ตามกฎหมาย",
     "answerImage": "",
     "note": "ข้อ 112 Pharma Plus เล่มม่วง (เฉลยข้อ ก)",
     "examType": "แบบฝึกหัด",
@@ -280093,7 +280733,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "SAP",
     "caseContext": "",
     "caseStem": "",
-    "question": "ในการศึกษาประสิทธิผลของ enalapril เทียบกับ captopril พบว่ายาทั้งสองมีต้นทุนในการรักษาที่เท่ากันแต่มีประสิทธิผลทางคลินิก คือ สามารถลด systolic blood pressure ได้แตกต่างกัน การศึกษาดังกล่าวเป็นการศึกษาแบบใด",
+    "question": "[ย้ายไป 3. Dermatologic::175] ในการศึกษาประสิทธิผลของ enalapril เทียบกับ captopril พบว่ายาทั้งสองมีต้นทุนในการรักษาที่เท่ากันแต่มีประสิทธิผลทางคลินิก คือ สามารถลด systolic blood pressure ได้แตกต่างกัน การศึกษาดังกล่าวเป็นการศึกษาแบบใด",
     "questionImage": "",
     "choices": [
       "Cost effectiveness analysis (CEA)",
@@ -281722,21 +282362,21 @@ window.QUIZ_OFFLINE_DB = [
     "itemNo": 149,
     "category": "1. Law & Regulations Ethics",
     "topic": "1. Law & Regulations Ethics",
-    "subtopic": "1.5 ข้อบังคับสภาเภสัชกรรม",
+    "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
     "track": "SAP",
     "caseContext": "",
     "caseStem": "",
-    "question": "ถ้าตรวจสอบแล้วพบว่า สถานที่ที่ระบุในฉลากยา warfarin ไม่ใช่สถานที่ผลิตจริง จะจัดว่ายานี้เป็นยาประเภทใดตาม กฎหมาย",
+    "question": "ถ้าตรวจสอบแล้วพบว่า สถานที่ที่ระบุในฉลากยา warfarin ไม่ใช่สถานที่ผลิตจริง จะจัดว่ายานี้เป็นยาประเภทใดตามกฎหมาย พ.ร.บ. ยา พ.ศ. 2510",
     "questionImage": "",
     "choices": [
-      "เกณฑ์จริยธรรมว่าด้วยการส่งเสริมการขายยาของกระทรวงสาธารณสุข",
-      "พ.ร.บ. ยา พ.ศ. 2510 (การจำหน่ายยาอันตรายและยาควบคุมพิเศษ)",
-      "พ.ร.บ. ยาเสพติดให้โทษ พ.ศ. 2522 (ยาเสพติดให้โทษประเภท 2 และ 3)",
-      "พ.ร.บ. วัตถุที่ออกฤทธิ์ต่อจิตและประสาท พ.ศ. 2559 (ประเภท 2 และ 4)",
-      "พ.ร.บ. วิชาชีพเภสัชกรรม พ.ศ. 2537 และข้อบังคับจรรยาบรรณวิชาชีพ"
+      "ยาปลอม",
+      "ยาผดุส",
+      "ยาเสื่อมคุณภาพ",
+      "ยาไม่ได้มาตรฐาน",
+      "ยาควบคุมพิเศษ"
     ],
     "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. เกณฑ์จริยธรรมว่าด้วยการส่งเสริมการขายยาของกระทรวงสาธารณสุข<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเลือก เกณฑ์จริยธรรมว่าด้วยการส่งเสริมการขายยาของกระทรวงสาธารณสุข เป็นคำตอบที่ถูกต้องและสอดคล้องกับหลักเกณฑ์และข้อกำหนดตามกฎหมายวิชาชีพเภสัชกรรม เพื่อความปลอดภัยสูงสุดของผู้บริโภคและถูกต้องตามหลักนิติธรรม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: กฎหมายแม่บทควบคุมการผลิต นำเข้า ขาย และขึ้นทะเบียนตำรับยา กำหนดประเภทยาเป็น ยาสามัญประจำบ้าน, ยาอันตราย, ยาควบคุมพิเศษ<br>• ข้อ ค.: ประมวลกฎหมายยาเสพติด ควบคุมยาเสพติดประเภท 1-5 โดยประเภท 2 (Morphine, Pethidine, Fentanyl) ต้องมีใบสั่งแพทย์เฉพาะ และจำหน่ายในสถานพยาบาล<br>• ข้อ ง.: ควบคุมวัตถุออกฤทธิ์ประเภท 1-4 โดยประเภท 2 (เช่น Pseudoephedrine เดี่ยว, Zolpidem, Alprazolam) ห้ามร้านยาจำหน่าย ต้องซื้อจาก อย. และใช้ในสถานพยาบาลเท่านั้น<br>• ข้อ จ.: พ.ร.บ. วิชาชีพเภสัชกรรม พ.ศ. 2537 และข้อบังคับจรรยาบรรณวิชาชีพ ไม่สอดคล้องกับระเบียบข้อบังคับและมาตรฐานทางวิชาชีพ",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. ยาปลอม<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามพระราชบัญญัติยา พ.ศ. 2510 มาตรา 72 (4) และมาตรา 74 บัญญัติให้ยาที่มีการแสดงชื่อสถานที่ผลิตหรือผู้ผลิต หรือระบุสถานที่ผลิตไม่ตรงกับความเป็นจริง จัดเป็น 'ยาปลอม'<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: ยาผดุส ไม่ใช่คำศัพท์ทางกฎหมายยาตาม พ.ร.บ. ยา พ.ศ. 2510<br>• ข้อ 3.: ยาเสื่อมคุณภาพ คือยาที่มีการเปลี่ยนแปลงทางเคมี กายภาพ หรือจุลชีววิทยา จนทำให้คุณצุณภาพลดลงจากมาตรฐาน<br>• ข้อ 4.: ยาไม่ได้มาตรฐาน คือยาที่มีตัวยาสำคัญหรือปริมาณสารสำคัญไม่เป็นไปตามเกณฑ์มาตรฐานที่ขึ้นทะเบียนไว้<br>• ข้อ 5.: ยาควบคุมพิเศษ คือประเภทยาที่ต้องจ่ายตามใบสั่งของผู้ประกอบวิชาชีพเวชกรรม ทันตกรรม หรือสัตวแพทย์เท่านั้น ไม่ได้เกี่ยวข้องกับการปลอมแปลงสถานที่ผลิตบนฉลาก",
     "answerImage": "",
     "note": "ข้อ 10 (PLE_CC1_2555 Day 2.md)",
     "examType": "ข้อสอบจริง",
@@ -282190,7 +282830,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "SAP",
     "caseContext": "",
     "caseStem": "",
-    "question": "Midazolam ที่ปริมาณยาเกินกว่าช่วงที่กำหนด 15% จัดเป็นยาประเภทใด",
+    "question": "[ย้ายไป 1. Musculoskeleton::318] Midazolam ที่ปริมาณยาเกินกว่าช่วงที่กำหนด 15% จัดเป็นยาประเภทใด",
     "questionImage": "",
     "choices": [
       "ยาปลอม",
