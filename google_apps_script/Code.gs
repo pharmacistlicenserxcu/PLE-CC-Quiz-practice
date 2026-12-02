@@ -1568,25 +1568,51 @@ function findSheetSafely_(ss, sheetName) {
   if (!sheetName) return null;
   const direct = ss.getSheetByName(sheetName);
   if (direct) return direct;
-  
+
   const allSheets = ss.getSheets();
   const cleanName = String(sheetName).trim().toLowerCase();
-  
-  // 1. Try matching by exact number prefix (e.g. "1." or "12.")
-  const prefixMatch = cleanName.match(/^(\d+)\./);
-  if (prefixMatch) {
-    const numPrefix = prefixMatch[1] + '.';
-    const match = allSheets.find(s => s.getName().trim().toLowerCase().startsWith(numPrefix));
-    if (match) return match;
+
+  // 1. Explicit canonical topic -> physical sheet aliases (prevents "1. Law..." matching "1. Musculoskeleton")
+  const aliasPairs = [
+    ['law', '1. Pharmacy Laws & Ethics'],
+    ['ethic', '1. Pharmacy Laws & Ethics'],
+    ['health sys', '2. Pharmacy Administration & Sy'],
+    ['pharmacoecon', '2. Pharmacy Administration & Sy'],
+    ['research', '3. Research & Biostats'],
+    ['biostat', '3. Research & Biostats'],
+    ['musculo', '1. Musculoskeleton'],
+    ['titration', '1. Titrations'],
+    ['chromat', '2. Chromatography'],
+    ['spectro', '3. Spectroscopy & Optics'],
+    ['preform', '4. Preformulation & GMP'],
+    ['calc', '5. Pharmaceutical Calc'],
+    ['solid', '6. Solid Dosage Forms'],
+    ['liquid', '7. Liquid & Semisolids'],
+    ['biopharm', '8. Biopharm & Drug Release'],
+    ['sterile', '9. Sterile & Special Forms'],
+    ['biotech', '10. Biotech Products'],
+    ['herbal', '17. Herbal Medicine & Products'],
+    ['medchem', '13. Medicinal Chemistry'],
+    ['medicinal chem', '13. Medicinal Chemistry'],
+    ['gynae', '12. GynaecologicGenitourinary'],
+  ];
+  for (let i = 0; i < aliasPairs.length; i++) {
+    if (cleanName.includes(aliasPairs[i][0])) {
+      const hit = ss.getSheetByName(aliasPairs[i][1]);
+      if (hit) return hit;
+    }
   }
-  
-  // 2. Try substring match
-  const subMatch = allSheets.find(s => {
-    const sn = s.getName().trim().toLowerCase();
-    return sn.includes(cleanName) || cleanName.includes(sn);
-  });
-  if (subMatch) return subMatch;
-  
+
+  // 2. Try substring match (without leading number)
+  const stripped = cleanName.replace(/^(product\s+group\s+\d+\s*:\s*|\d+\.\s*)/, '').trim();
+  if (stripped.length >= 4) {
+    const subMatch = allSheets.find(s => {
+      const sn = s.getName().trim().toLowerCase();
+      return sn.includes(stripped) || stripped.includes(sn.replace(/^\d+\.\s*/, '').trim());
+    });
+    if (subMatch) return subMatch;
+  }
+
   return null;
 }
 
