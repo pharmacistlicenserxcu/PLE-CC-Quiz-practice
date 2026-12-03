@@ -15079,7 +15079,11 @@ function toggleSimSourceChip(key, el) {
 
 function filterQuestionsByExamSets(qs) {
 
-  if (_selectedSimExamSets.has('all') || _selectedSimExamSets.size === 0) return qs;
+  if (_selectedSimExamSets.has('all') || _selectedSimExamSets.size === 0) {
+
+    return qs.filter(q => String(q.examYear || '').trim() !== 'พื้นฐาน');
+
+  }
 
   return qs.filter(q => {
 
