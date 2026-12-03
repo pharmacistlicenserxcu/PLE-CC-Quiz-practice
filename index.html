@@ -11852,11 +11852,11 @@ function getQuestionSubtopics(qOrSub) {
 
   if (/^\d+\.\d+\s/.test(trimmed)) {
 
-    return [trimmed];
+    return trimmed.split(/\s*;\s*|\s*,\s*(?=\d+\.\d+\s)/).map(s => s.trim()).filter(Boolean);
 
   }
 
-  return trimmed.split(/\s*;\s*/).map(s => s.trim()).filter(Boolean);
+  return trimmed.split(/\s*[;,]\s*/).map(s => s.trim()).filter(Boolean);
 
 }
 

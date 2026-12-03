@@ -1,7 +1,7 @@
 /**
  * 📝 PLE-CC Quiz Practice -- Auto-compiled Offline Database (v2.1 Pro Edition)
  * Total Questions: 5847 across 34 Categories
- * Build Timestamp: 2026-12-03 16:00:47 (UTC+7)
+ * Build Timestamp: 2026-12-03 16:44:02 (UTC+7)
  * Build Source: Google Sheets (Live Sync)
  * Google Sheet ID: 1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w
  */
@@ -9,7 +9,7 @@
 window.QUIZ_GOOGLE_SHEET_ID = "1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w";
 window.QUIZ_GAS_SCRIPT_ID = '1LB8brFu49jQwb5xR3WeeyW2Su_M8e1X2XX3mxD6sxlO7yVwWpDPwG-tS';
 window.QUIZ_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycby14F6sdMW67mOv2D6EzRW3NMP6rVnzUHKWjwr_8i10y3NWTOrQPvqmmy6p9LIITNrM/exec';
-window.QUIZ_BUILD_TIMESTAMP = "2026-12-03 16:00:47";
+window.QUIZ_BUILD_TIMESTAMP = "2026-12-03 16:44:02";
 window.QUIZ_BUILD_SOURCE = "Google Sheets (Live Sync)";
 window.QUIZ_TOTAL_QUESTIONS = 5847;
 

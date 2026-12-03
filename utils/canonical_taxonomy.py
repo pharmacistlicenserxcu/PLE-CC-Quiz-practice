@@ -281,8 +281,10 @@ def _match_topic_hint(topic_raw, category_raw, track_raw):
     return ("Clinic", "1. Musculoskeletal")
 
 
-def normalize_taxonomy(topic_raw="", subtopic_raw="", track_raw="", category_raw="", question_text=""):
-    """Map any legacy (topic, subtopic, track, category) to exact canonical (track, topic, subtopic)."""
+import re
+
+def _normalize_single(topic_raw="", subtopic_raw="", track_raw="", category_raw="", question_text=""):
+    """Map a single legacy (topic, subtopic, track, category) to exact canonical (track, topic, subtopic)."""
     top = str(topic_raw or "").strip()
     sub = str(subtopic_raw or "").strip()
     cat = str(category_raw or "").strip()
@@ -525,3 +527,23 @@ def normalize_taxonomy(topic_raw="", subtopic_raw="", track_raw="", category_raw
     # Fallback by topic/category hint -> first canonical subtopic of that group
     trk, grp = _match_topic_hint(top, cat, track_raw)
     return trk, grp, CANONICAL_BLUEPRINT[trk][grp][0]
+
+
+def normalize_taxonomy(topic_raw="", subtopic_raw="", track_raw="", category_raw="", question_text=""):
+    """Map single or multi-subtopic (separated by ';' or ', X.Y ') to canonical (track, topic, subtopic_str)."""
+    sub = str(subtopic_raw or "").strip()
+    if sub and sub not in SUBTOPIC_TO_TRACK_TOPIC and (
+        ";" in sub or re.search(r",\s*(?=\d+\.\d+\s)", sub)
+    ):
+        parts = [p.strip() for p in re.split(r"\s*;\s*|\s*,\s*(?=\d+\.\d+\s)", sub) if p.strip()]
+        if len(parts) > 1:
+            primary_trk, primary_grp = None, None
+            norm_subs = []
+            for p in parts:
+                t_i, g_i, s_i = _normalize_single(topic_raw, p, track_raw, category_raw, question_text)
+                if primary_trk is None:
+                    primary_trk, primary_grp = t_i, g_i
+                if s_i not in norm_subs:
+                    norm_subs.append(s_i)
+            return primary_trk, primary_grp, ", ".join(norm_subs)
+    return _normalize_single(topic_raw, subtopic_raw, track_raw, category_raw, question_text)
