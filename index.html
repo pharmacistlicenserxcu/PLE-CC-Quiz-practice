@@ -6711,7 +6711,7 @@
           <img id="navCountdownIcon" src="images/countdown/countdown_t24.png" alt="ไข่ตุ๋น" style="width:20px; height:24px; object-fit:contain; border-radius:3px;">
           <span id="navCountdownText" style="font-weight:700; font-size:11.5px; color:#c2410c; font-family:'IBM Plex Mono', monospace;">T-24 (11 ธ.ค.)</span>
         </div>
-        <div class="lobby-user-pill">
+        <div class="lobby-user-pill" onclick="openWeaknessProfileModal()" style="cursor:pointer;" title="📊 ดูโปรไฟล์จุดอ่อน & ข้อที่ทำผิดบ่อย">
 
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
 
@@ -6972,6 +6972,14 @@
               <span style="font-size:13px;">➕</span>
 
               <span>เพิ่มข้อสอบ</span>
+
+            </button>
+
+            <button class="tools-btn-sub" onclick="openWeaknessProfileModal()" title="วิเคราะห์จุดอ่อน หมวด/หัวข้อที่ผิดบ่อย และทำซ้ำเฉพาะข้อที่ผิด">
+
+              <span style="font-size:13px;">📊</span>
+
+              <span>จุดอ่อนของฉัน</span>
 
             </button>
 
@@ -10441,6 +10449,14 @@ function saveQuestionProgress(qId, selectedChoice, isCorrect, category) {
 
     const p = getQuizProgress();
 
+    const prev = p[qId] || {};
+
+    const prevAttempts = typeof prev.attempts === 'number' ? prev.attempts : (prev.timestamp ? 1 : 0);
+
+    const prevWrong = typeof prev.wrongCount === 'number' ? prev.wrongCount : (prev.isCorrect === false ? 1 : 0);
+
+    const nowIso = new Date().toISOString();
+
     p[qId] = {
 
       selected: selectedChoice,
@@ -10449,7 +10465,13 @@ function saveQuestionProgress(qId, selectedChoice, isCorrect, category) {
 
       category: category,
 
-      timestamp: new Date().toISOString()
+      timestamp: nowIso,
+
+      attempts: prevAttempts + 1,
+
+      wrongCount: prevWrong + (isCorrect ? 0 : 1),
+
+      lastWrongAt: isCorrect ? (prev.lastWrongAt || null) : nowIso
 
     };
 
@@ -25146,6 +25168,272 @@ function updateDbTimestampUI() {
 if (typeof updateAnimBtnUI === 'function') updateAnimBtnUI();
 updateDbTimestampUI();
 
+</script>
+
+<!-- ─── STUDENT WEAKNESS & MISTAKE ANALYTICS MODAL ─── -->
+<div id="weaknessProfileModal" style="display:none; position:fixed; inset:0; z-index:9998; background:rgba(15,23,42,0.58); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:14px;" onclick="if(event.target===this) closeWeaknessProfileModal()">
+  <div style="background:#ffffff; width:100%; max-width:860px; max-height:90vh; border-radius:18px; box-shadow:0 24px 60px rgba(15,23,42,0.28); display:flex; flex-direction:column; overflow:hidden; font-family:'Bai Jamjuree',sans-serif;">
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid #e2e8f0; background:linear-gradient(135deg,#f8fafc,#eef2ff);">
+      <div>
+        <div style="font-size:17px; font-weight:800; color:#0f172a; display:flex; align-items:center; gap:8px;">
+          <span>📊 โปรไฟล์จุดอ่อน &amp; ข้อที่ผิดบ่อย</span>
+          <span id="wpUserPill" style="font-size:12px; font-weight:700; padding:2px 10px; border-radius:999px; background:#e0e7ff; color:#3730a3;"></span>
+        </div>
+        <div style="font-size:12px; color:#64748b; margin-top:2px;">วิเคราะห์จากประวัติการทำข้อสอบในเครื่อง (ไม่ใช้พื้นที่ Google Sheets)</div>
+      </div>
+      <button onclick="closeWeaknessProfileModal()" style="border:none; background:#e2e8f0; color:#334155; width:32px; height:32px; border-radius:50%; font-size:16px; cursor:pointer; font-weight:700;">✕</button>
+    </div>
+
+    <div style="padding:14px 20px; border-bottom:1px solid #e2e8f0; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; background:#f8fafc;">
+      <div id="wpTrackFilterGroup" style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="setup-chip-btn active" data-wptrack="all" onclick="setWeaknessTrackFilter('all')">ทั้งหมด</button>
+        <button class="setup-chip-btn" data-wptrack="Clinic" onclick="setWeaknessTrackFilter('Clinic')">Clinic</button>
+        <button class="setup-chip-btn" data-wptrack="Product" onclick="setWeaknessTrackFilter('Product')">Product</button>
+        <button class="setup-chip-btn" data-wptrack="SAP" onclick="setWeaknessTrackFilter('SAP')">SAP</button>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button id="wpDrillAllBtn" onclick="launchWeaknessDrill('all')" style="border:none; background:linear-gradient(135deg,#e11d48,#be123c); color:#fff; padding:8px 14px; border-radius:10px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit;">🎯 ทำซ้ำเฉพาะข้อที่ผิด</button>
+      </div>
+    </div>
+
+    <div id="wpModalBody" style="padding:18px 20px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:18px;"></div>
+  </div>
+</div>
+
+<script>
+let _wpTrackFilter = 'all';
+let _wpMistakeFilter = 'current'; // 'current' | 'ever'
+
+function openWeaknessProfileModal() {
+  const modal = document.getElementById('weaknessProfileModal');
+  if (!modal) return;
+  const userPill = document.getElementById('wpUserPill');
+  const dn = document.getElementById('lobbyUserNameBadge')?.textContent || 'ผู้ใช้งาน';
+  if (userPill) userPill.textContent = dn;
+  modal.style.display = 'flex';
+  renderWeaknessProfileModal();
+}
+
+function closeWeaknessProfileModal() {
+  const modal = document.getElementById('weaknessProfileModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function setWeaknessTrackFilter(track) {
+  _wpTrackFilter = track || 'all';
+  document.querySelectorAll('#wpTrackFilterGroup button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.wptrack === _wpTrackFilter);
+  });
+  renderWeaknessProfileModal();
+}
+
+function setWeaknessMistakeFilter(mode) {
+  _wpMistakeFilter = mode || 'current';
+  renderWeaknessProfileModal();
+}
+
+function computeWeaknessProfileStats(trackFilter = 'all') {
+  const progress = (typeof getQuizProgress === 'function') ? getQuizProgress() : {};
+  const map = (typeof allQuestionsMap !== 'undefined' && Object.keys(allQuestionsMap).length)
+    ? allQuestionsMap : (window.QUIZ_OFFLINE_QUESTIONS || {});
+
+  const qById = new Map();
+  Object.values(map).forEach(qs => {
+    if (Array.isArray(qs)) qs.forEach(q => { if (q && q.id) qById.set(q.id, q); });
+  });
+
+  let attempted = 0, currentCorrect = 0, currentWrong = 0, cumulativeWrong = 0;
+  const catStats = {};
+  const subStats = {};
+  const trackStats = { Clinic: { a: 0, w: 0 }, Product: { a: 0, w: 0 }, SAP: { a: 0, w: 0 } };
+  const missedQuestions = [];
+
+  Object.entries(progress).forEach(([qId, rec]) => {
+    if (!rec) return;
+    const q = qById.get(qId);
+    if (!q) return;
+    const track = q.track || 'Clinic';
+    if (trackFilter !== 'all' && track !== trackFilter) return;
+
+    const isCorr = rec.isCorrect === true;
+    const wCount = typeof rec.wrongCount === 'number' ? rec.wrongCount : (isCorr ? 0 : 1);
+    const att = typeof rec.attempts === 'number' ? rec.attempts : 1;
+
+    attempted++;
+    if (isCorr) currentCorrect++; else currentWrong++;
+    cumulativeWrong += wCount;
+
+    if (trackStats[track]) {
+      trackStats[track].a++;
+      if (!isCorr) trackStats[track].w++;
+    }
+
+    const cat = q.category || rec.category || 'อื่นๆ';
+    if (!catStats[cat]) catStats[cat] = { name: cat, track, attempted: 0, currentWrong: 0, wrongCount: 0 };
+    catStats[cat].attempted++;
+    if (!isCorr) catStats[cat].currentWrong++;
+    catStats[cat].wrongCount += wCount;
+
+    const subs = (typeof getQuestionSubtopics === 'function') ? getQuestionSubtopics(q) : [q.subtopic || cat];
+    (subs.length ? subs : [cat]).forEach(sub => {
+      const key = `${cat}::${sub}`;
+      if (!subStats[key]) subStats[key] = { key, category: cat, subtopic: sub, track, attempted: 0, currentWrong: 0, wrongCount: 0 };
+      subStats[key].attempted++;
+      if (!isCorr) subStats[key].currentWrong++;
+      subStats[key].wrongCount += wCount;
+    });
+
+    if (!isCorr || wCount > 0) {
+      missedQuestions.push({
+        q,
+        selected: rec.selected,
+        isCorrect: isCorr,
+        attempts: att,
+        wrongCount: wCount,
+        lastWrongAt: rec.lastWrongAt || rec.timestamp || ''
+      });
+    }
+  });
+
+  const sortRank = (a, b) => (b.currentWrong - a.currentWrong) || (b.wrongCount - a.wrongCount) || ((b.currentWrong / Math.max(1, b.attempted)) - (a.currentWrong / Math.max(1, a.attempted)));
+  const weakCats = Object.values(catStats).filter(c => c.wrongCount > 0).sort(sortRank);
+  const weakSubs = Object.values(subStats).filter(s => s.wrongCount > 0).sort(sortRank);
+
+  missedQuestions.sort((a, b) => (Number(a.isCorrect) - Number(b.isCorrect)) || (b.wrongCount - a.wrongCount) || String(b.lastWrongAt).localeCompare(String(a.lastWrongAt)));
+
+  return { attempted, currentCorrect, currentWrong, cumulativeWrong, trackStats, weakCats, weakSubs, missedQuestions };
+}
+
+function renderWeaknessProfileModal() {
+  const body = document.getElementById('wpModalBody');
+  const drillAllBtn = document.getElementById('wpDrillAllBtn');
+  if (!body) return;
+
+  const stats = computeWeaknessProfileStats(_wpTrackFilter);
+  const acc = stats.attempted ? Math.round((stats.currentCorrect / stats.attempted) * 100) : 0;
+
+  if (drillAllBtn) {
+    const activeWrong = stats.missedQuestions.filter(m => !m.isCorrect).length;
+    drillAllBtn.disabled = activeWrong === 0;
+    drillAllBtn.style.opacity = activeWrong === 0 ? '0.5' : '1';
+    drillAllBtn.textContent = `🎯 ทำซ้ำข้อที่ยังผิด (${activeWrong} ข้อ)`;
+  }
+
+  if (stats.attempted === 0) {
+    body.innerHTML = `<div style="text-align:center; padding:42px 16px; color:#64748b;">
+      <div style="font-size:36px; margin-bottom:8px;">📝</div>
+      <div style="font-size:15px; font-weight:700; color:#1e293b;">ยังไม่มีประวัติการทำข้อสอบในสายวิชานี้</div>
+      <div style="font-size:13px; margin-top:4px;">ลองทำข้อสอบสัก 5–10 ข้อ ระบบจะสรุปหมวด หัวข้อย่อย และข้อที่ผิดบ่อยให้อัตโนมัติครับ</div>
+    </div>`;
+    return;
+  }
+
+  const esc = (typeof escapeHtml === 'function') ? escapeHtml : (s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])));
+
+  const kpiHtml = `
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px;">
+      <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px;">
+        <div style="font-size:11.5px; color:#64748b;">ทำไปแล้ว</div>
+        <div style="font-size:22px; font-weight:800; color:#0f172a;">${stats.attempted.toLocaleString()} <span style="font-size:12px; font-weight:600;">ข้อ</span></div>
+      </div>
+      <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:12px;">
+        <div style="font-size:11.5px; color:#15803d;">ความแม่นยำปัจจุบัน</div>
+        <div style="font-size:22px; font-weight:800; color:#166534;">${acc}%</div>
+      </div>
+      <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:12px; padding:12px;">
+        <div style="font-size:11.5px; color:#be123c;">ข้อที่ยังตอบผิดอยู่</div>
+        <div style="font-size:22px; font-weight:800; color:#9f1239;">${stats.currentWrong.toLocaleString()} <span style="font-size:12px; font-weight:600;">ข้อ</span></div>
+      </div>
+      <div style="background:#fff7ed; border:1px solid #fed7aa; border-radius:12px; padding:12px;">
+        <div style="font-size:11.5px; color:#c2410c;">จำนวนครั้งที่ผิดสะสม</div>
+        <div style="font-size:22px; font-weight:800; color:#9a3412;">${stats.cumulativeWrong.toLocaleString()} <span style="font-size:12px; font-weight:600;">ครั้ง</span></div>
+      </div>
+    </div>`;
+
+  const renderRankList = (items, title, type) => {
+    if (!items.length) return `<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px;"><div style="font-weight:700; font-size:13.5px; color:#0f172a; margin-bottom:6px;">${title}</div><div style="font-size:12.5px; color:#16a34a;">🎉 ยังไม่มีข้อผิดพลาดในส่วนนี้</div></div>`;
+    const rows = items.slice(0, 8).map(it => {
+      const label = type === 'cat' ? it.name : `${it.subtopic} <span style="color:#94a3b8; font-weight:500;">(${it.category})</span>`;
+      const errPct = Math.round((it.currentWrong / Math.max(1, it.attempted)) * 100);
+      const valEsc = esc(type === 'cat' ? it.name : it.subtopic);
+      return `<div style="display:flex; flex-direction:column; gap:5px; padding:8px 0; border-bottom:1px dashed #e2e8f0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div style="font-size:12.5px; font-weight:700; color:#1e293b; flex:1; min-width:0;">${label}</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+            <span style="font-size:11.5px; font-weight:700; color:#be123c;">ผิด ${it.currentWrong}/${it.attempted} (${errPct}%) · สะสม ${it.wrongCount}</span>
+            ${it.currentWrong > 0 ? `<button onclick="launchWeaknessDrill('${type}','${valEsc}')" style="border:1px solid #fda4af; background:#fff1f2; color:#be123c; padding:3px 9px; border-radius:8px; font-size:11px; font-weight:700; cursor:pointer; font-family:inherit;">ฝึกข้อผิด</button>` : ''}
+          </div>
+        </div>
+        <div style="height:6px; background:#f1f5f9; border-radius:999px; overflow:hidden;">
+          <div style="height:100%; width:${Math.max(4, errPct)}%; background:linear-gradient(90deg,#fb7185,#e11d48); border-radius:999px;"></div>
+        </div>
+      </div>`;
+    }).join('');
+    return `<div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:14px;">
+      <div style="font-weight:800; font-size:13.5px; color:#0f172a; margin-bottom:6px;">${title}</div>
+      ${rows}
+    </div>`;
+  };
+
+  const filteredMissed = _wpMistakeFilter === 'current'
+    ? stats.missedQuestions.filter(m => !m.isCorrect)
+    : stats.missedQuestions;
+
+  const thaiLetters = ['ก', 'ข', 'ค', 'ง', 'จ'];
+  const missedHtml = `
+    <div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:14px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+        <div style="font-weight:800; font-size:13.5px; color:#0f172a;">❌ รายการข้อที่ตอบผิดบ่อย (${filteredMissed.length} ข้อ)</div>
+        <div style="display:flex; gap:6px;">
+          <button class="setup-chip-btn ${_wpMistakeFilter==='current'?'active':''}" onclick="setWeaknessMistakeFilter('current')">ยังตอบผิดอยู่</button>
+          <button class="setup-chip-btn ${_wpMistakeFilter==='ever'?'active':''}" onclick="setWeaknessMistakeFilter('ever')">เคยผิดทั้งหมด</button>
+        </div>
+      </div>
+      ${filteredMissed.length ? filteredMissed.slice(0, 30).map(m => {
+        const q = m.q;
+        const choices = Array.isArray(q.choices) ? q.choices : [];
+        const selIdx = (typeof m.selected === 'number' && m.selected >= 1) ? m.selected - 1 : -1;
+        const ansIdx = (typeof q.answer === 'number' && q.answer >= 1) ? q.answer - 1 : -1;
+        const selTxt = selIdx >= 0 && choices[selIdx] ? `ข้อ ${thaiLetters[selIdx]}. ${esc(choices[selIdx])}` : '-';
+        const ansTxt = ansIdx >= 0 && choices[ansIdx] ? `ข้อ ${thaiLetters[ansIdx]}. ${esc(choices[ansIdx])}` : '-';
+        return `<div style="padding:10px 12px; border:1px solid #f1f5f9; background:#f8fafc; border-radius:10px; margin-bottom:8px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-bottom:4px;">
+            <span style="font-size:11px; font-weight:700; color:#475569;">${esc(q.category)} · ${esc(q.subtopic || '')}</span>
+            <span style="font-size:11px; font-weight:800; padding:1px 8px; border-radius:999px; background:${m.isCorrect ? '#dcfce7' : '#ffe4e6'}; color:${m.isCorrect ? '#166534' : '#be123c'};">
+              ${m.isCorrect ? `แก้ถูกแล้ว (เคยผิด ${m.wrongCount} ครั้ง)` : `ผิด ${m.wrongCount} ครั้ง`}
+            </span>
+          </div>
+          <div style="font-size:13px; font-weight:600; color:#0f172a; line-height:1.45; margin-bottom:6px;">${esc((q.question || '').slice(0, 180))}${(q.question || '').length > 180 ? '...' : ''}</div>
+          <div style="font-size:11.5px; color:#be123c;">ล่าสุดที่ตอบ: ${selTxt}</div>
+          <div style="font-size:11.5px; color:#15803d; font-weight:700;">เฉลยที่ถูก: ${ansTxt}</div>
+        </div>`;
+      }).join('') : `<div style="font-size:12.5px; color:#16a34a; padding:12px 0;">🎉 ไม่มีข้อที่ค้างตอบผิดในหมวดนี้แล้วครับ</div>`}
+    </div>`;
+
+  body.innerHTML = kpiHtml + `<div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px;">${renderRankList(stats.weakCats, '📌 หมวดวิชาที่ผิดบ่อยสุด (Top Categories)', 'cat')}${renderRankList(stats.weakSubs, '🎯 หัวข้อย่อยที่ผิดบ่อยสุด (Top Subtopics)', 'sub')}</div>` + missedHtml;
+}
+
+function launchWeaknessDrill(filterType, filterValue) {
+  const stats = computeWeaknessProfileStats(_wpTrackFilter);
+  let targetItems = stats.missedQuestions.filter(m => !m.isCorrect);
+  if (filterType === 'cat' && filterValue) {
+    targetItems = targetItems.filter(m => (m.q.category || '') === filterValue);
+  } else if (filterType === 'sub' && filterValue) {
+    targetItems = targetItems.filter(m => {
+      const subs = (typeof getQuestionSubtopics === 'function') ? getQuestionSubtopics(m.q) : [m.q.subtopic || ''];
+      return subs.includes(filterValue);
+    });
+  }
+  const qs = targetItems.map(m => m.q);
+  if (!qs.length) {
+    alert('ไม่พบข้อที่ยังตอบผิดในหัวข้อนี้ครับ');
+    return;
+  }
+  closeWeaknessProfileModal();
+  if (typeof setAppQuizMode === 'function') setAppQuizMode('practice');
+  const title = filterValue ? `🎯 ทบทวนข้อที่ผิด: ${filterValue} (${qs.length} ข้อ)` : `🎯 ทบทวนข้อที่ผิดทั้งหมด (${qs.length} ข้อ)`;
+  if (typeof startQuizWithQuestions === 'function') startQuizWithQuestions(qs, title);
+}
 </script>
 
 </body>
