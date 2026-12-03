@@ -10233,13 +10233,49 @@ function saveLocalUsers(users) {
 
 
 
+function getProgressStorageKey() {
+
+  const uname = (
+
+    (typeof currentUser !== 'undefined' && currentUser && currentUser.username)
+
+      ? currentUser.username
+
+      : (localStorage.getItem('ple_cc_username') || 'anonymous')
+
+  ).trim().toLowerCase() || 'anonymous';
+
+  return `${PROGRESS_STORAGE_KEY}__${uname}`;
+
+}
+
+
+
 function getQuizProgress() {
 
   try {
 
-    const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+    const key = getProgressStorageKey();
 
-    return raw ? JSON.parse(raw) : {};
+    const raw = localStorage.getItem(key);
+
+    if (raw) return JSON.parse(raw);
+
+    // One-time migration from legacy global key to first active account
+
+    const legacyRaw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+
+    if (legacyRaw && !localStorage.getItem(PROGRESS_STORAGE_KEY + '__migrated')) {
+
+      localStorage.setItem(key, legacyRaw);
+
+      localStorage.setItem(PROGRESS_STORAGE_KEY + '__migrated', '1');
+
+      return JSON.parse(legacyRaw);
+
+    }
+
+    return {};
 
   } catch(e) { return {}; }
 
@@ -10475,7 +10511,7 @@ function saveQuestionProgress(qId, selectedChoice, isCorrect, category) {
 
     };
 
-    localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(p));
+    localStorage.setItem(getProgressStorageKey(), JSON.stringify(p));
 
     if (typeof syncCurrentUserProfile === 'function') syncCurrentUserProfile();
 
