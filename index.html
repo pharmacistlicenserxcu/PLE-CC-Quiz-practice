@@ -16362,7 +16362,7 @@ function populatePracticeExamTypeDropdowns(poolQs) {
   let html = '<option value="all">🎯 ทุกประเภทข้อสอบ</option>';
 
   const sortedTypes = Array.from(typeSet).sort((a, b) => {
-    const order = { 'ข้อสอบเก่า': 1, 'ข้อสอบจำลอง': 2, 'แบบฝึกหัด': 3 };
+    const order = { 'ข้อสอบจริง': 1, 'ข้อสอบเก่า': 1, 'ข้อสอบจำลอง': 2, 'แบบฝึกหัด': 3 };
     const orderA = order[a] || 4;
     const orderB = order[b] || 4;
     if (orderA !== orderB) return orderA - orderB;
@@ -16434,6 +16434,65 @@ function populatePracticeExamYearDropdowns(poolQs) {
   if (scrollWrap) scrollWrap.style.display = (sortedYears.length > 0) ? 'block' : 'none';
 }
 
+function syncCascadingPracticeFilters(changedAxis) {
+  const baseList = allQuestionsMap[currentCategory] || [];
+  if (!baseList.length) return;
+
+  const filterByType = (arr) => (practiceExamTypeFilter && practiceExamTypeFilter !== 'all')
+    ? arr.filter(q => (q.examType || '').trim() === practiceExamTypeFilter)
+    : arr;
+  const filterByYear = (arr) => (practiceExamYearFilter && practiceExamYearFilter !== 'all')
+    ? arr.filter(q => (q.examYear || '').trim() === practiceExamYearFilter)
+    : arr;
+  const filterBySub = (arr) => (currentSubtopic && currentSubtopic !== '__all__')
+    ? arr.filter(q => questionMatchesSubtopic(q, currentSubtopic))
+    : arr;
+
+  // Validate dependent selections against the newly changed axis so combinations never strand at 0
+  if (changedAxis === 'type') {
+    const typeOnly = filterByType(baseList);
+    if (practiceExamYearFilter !== 'all' && !typeOnly.some(q => (q.examYear || '').trim() === practiceExamYearFilter)) {
+      practiceExamYearFilter = 'all';
+      scrollFilterExamYear = 'all';
+    }
+    const typeAndYear = filterByYear(typeOnly);
+    if (currentSubtopic !== '__all__' && !typeAndYear.some(q => questionMatchesSubtopic(q, currentSubtopic))) {
+      currentSubtopic = '__all__';
+      scrollFilterSubtopic = '__all__';
+    }
+  } else if (changedAxis === 'year') {
+    const yearOnly = filterByYear(baseList);
+    if (practiceExamTypeFilter !== 'all' && !yearOnly.some(q => (q.examType || '').trim() === practiceExamTypeFilter)) {
+      practiceExamTypeFilter = 'all';
+      scrollFilterExamType = 'all';
+    }
+    const typeAndYear = filterByType(yearOnly);
+    if (currentSubtopic !== '__all__' && !typeAndYear.some(q => questionMatchesSubtopic(q, currentSubtopic))) {
+      currentSubtopic = '__all__';
+      scrollFilterSubtopic = '__all__';
+    }
+  } else if (changedAxis === 'subtopic') {
+    const subOnly = filterBySub(baseList);
+    if (practiceExamTypeFilter !== 'all' && !subOnly.some(q => (q.examType || '').trim() === practiceExamTypeFilter)) {
+      practiceExamTypeFilter = 'all';
+      scrollFilterExamType = 'all';
+    }
+    const typeAndSub = filterByType(subOnly);
+    if (practiceExamYearFilter !== 'all' && !typeAndSub.some(q => (q.examYear || '').trim() === practiceExamYearFilter)) {
+      practiceExamYearFilter = 'all';
+      scrollFilterExamYear = 'all';
+    }
+  }
+
+  const poolForType = filterBySub(filterByYear(baseList));
+  const poolForYear = filterBySub(filterByType(baseList));
+  const poolForSub = filterByYear(filterByType(baseList));
+
+  populatePracticeExamTypeDropdowns(poolForType);
+  populatePracticeExamYearDropdowns(poolForYear);
+  populatePracticeSubtopicDropdowns(poolForSub);
+}
+
 function applyPracticeFilters() {
   let fullList = allQuestionsMap[currentCategory] || [];
 
@@ -16459,28 +16518,28 @@ function onQuizSubtopicChange() {
   const val = document.getElementById('quizSubtopicSelect')?.value || '__all__';
   currentSubtopic = val;
   scrollFilterSubtopic = val;
-  const scrollSubSel = document.getElementById('scrollSubtopicSelect');
-  if (scrollSubSel) scrollSubSel.value = val;
+  syncCascadingPracticeFilters('subtopic');
 
   const filtered = applyPracticeFilters();
   if (!filtered.length) {
     showToast('⚠️ ไม่พบข้อสอบในเงื่อนไขตัวกรองนี้');
   }
   startQuizWithQuestions(filtered, currentCategory);
+  scrollFilterSubtopic = currentSubtopic;
 }
 
 function onQuizExamTypeFilterChange() {
   const val = document.getElementById('quizExamTypeSelect')?.value || 'all';
   practiceExamTypeFilter = val;
   scrollFilterExamType = val;
-  const scrollExamSel = document.getElementById('scrollExamTypeSelect');
-  if (scrollExamSel) scrollExamSel.value = val;
+  syncCascadingPracticeFilters('type');
 
   const filtered = applyPracticeFilters();
   if (!filtered.length) {
     showToast('⚠️ ไม่พบข้อสอบในเงื่อนไขตัวกรองนี้');
   }
   startQuizWithQuestions(filtered, currentCategory);
+  scrollFilterSubtopic = currentSubtopic;
   showToast('🔍 ปรับตัวกรองประเภทข้อสอบแล้ว (' + filtered.length + ' ข้อ)');
 }
 
@@ -16488,14 +16547,14 @@ function onQuizExamYearFilterChange() {
   const val = document.getElementById('quizExamYearSelect')?.value || 'all';
   practiceExamYearFilter = val;
   scrollFilterExamYear = val;
-  const scrollYearSel = document.getElementById('scrollExamYearSelect');
-  if (scrollYearSel) scrollYearSel.value = val;
+  syncCascadingPracticeFilters('year');
 
   const filtered = applyPracticeFilters();
   if (!filtered.length) {
     showToast('⚠️ ไม่พบข้อสอบในเงื่อนไขตัวกรองนี้');
   }
   startQuizWithQuestions(filtered, currentCategory);
+  scrollFilterSubtopic = currentSubtopic;
   showToast('🔍 ปรับตัวกรองชุด/ปีข้อสอบแล้ว (' + filtered.length + ' ข้อ)');
 }
 
@@ -16678,9 +16737,7 @@ let scrollSearchQuery = '';
 let activeReportQuestion = null;
 
 function populateScrollSubtopicDropdown() {
-  populatePracticeSubtopicDropdowns();
-  populatePracticeExamTypeDropdowns();
-  populatePracticeExamYearDropdowns();
+  syncCascadingPracticeFilters();
 }
 
 function onScrollSubtopicChange() {
@@ -16689,8 +16746,7 @@ function onScrollSubtopicChange() {
     scrollFilterSubtopic = subSel.value;
     currentSubtopic = subSel.value;
   }
-  const cardSubSel = document.getElementById('quizSubtopicSelect');
-  if (cardSubSel) cardSubSel.value = scrollFilterSubtopic;
+  syncCascadingPracticeFilters('subtopic');
 
   const filtered = applyPracticeFilters();
   activeQuizQuestions = filtered.slice();
@@ -16704,8 +16760,7 @@ function onScrollExamTypeFilterChange() {
     scrollFilterExamType = examSel.value;
     practiceExamTypeFilter = examSel.value;
   }
-  const cardExamSel = document.getElementById('quizExamTypeSelect');
-  if (cardExamSel) cardExamSel.value = scrollFilterExamType;
+  syncCascadingPracticeFilters('type');
 
   const filtered = applyPracticeFilters();
   activeQuizQuestions = filtered.slice();
@@ -16720,8 +16775,7 @@ function onScrollExamYearFilterChange() {
     scrollFilterExamYear = yearSel.value;
     practiceExamYearFilter = yearSel.value;
   }
-  const cardYearSel = document.getElementById('quizExamYearSelect');
-  if (cardYearSel) cardYearSel.value = scrollFilterExamYear;
+  syncCascadingPracticeFilters('year');
 
   const filtered = applyPracticeFilters();
   activeQuizQuestions = filtered.slice();
