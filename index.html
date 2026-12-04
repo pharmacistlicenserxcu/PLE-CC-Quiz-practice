@@ -8147,6 +8147,7 @@
             </button>
           </div>
           <div class="battle-toolbar-right">
+            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleFly" onclick="openBattleFlyModal()" title="แผนที่ & บินย้ายโซนล่ามอน (FLY)"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/town-map.png" alt="FLY"><span class="battle-lbl-desktop"> FLY</span></button>
             <button type="button" class="battle-chip battle-chip-btn" id="btnBattleRetreatOrChallenge" style="display:none;" onclick="toggleRetreatOrChallenge()">ฟาร์มป่า</button>
             <button type="button" class="battle-chip battle-chip-btn" id="btnBattleBgm" onclick="toggleBattleBgm()" title="เปิด/ปิดเพลงประกอบ"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/gb-sounds.png" alt="BGM"><span class="battle-lbl-desktop"> เพลง</span></button>
             <button type="button" class="battle-chip battle-chip-btn" id="btnBattleMute" onclick="toggleBattleMute()" title="เปิด/ปิดเสียง"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span class="battle-lbl-desktop"> เสียง</span></button>
@@ -8353,6 +8354,23 @@
           <span id="pdxPageInfo">หน้า 1</span>
           <button type="button" class="gba-item-btn" style="margin:0;" id="pdxNextBtn" onclick="changePokedexPage(1)">ถัดไป →</button>
         </div>
+      </div>
+    </div>
+
+    <!-- FLY / MAP Modal -->
+    <div id="battleFlyModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.75); align-items:center; justify-content:center; padding:12px;">
+      <div style="background:#fff; border-radius:14px; width:100%; max-width:680px; padding:14px; box-shadow:0 20px 45px rgba(0,0,0,0.35); display:flex; flex-direction:column; gap:10px; max-height:86vh;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div>
+            <b style="font-size:15px; color:#0f172a; display:inline-flex; align-items:center; gap:6px;"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/town-map.png" alt="">แผนที่ & บินย้ายโซน (FLY / MAP)</b>
+            <div id="battleFlySubtitle" style="font-size:12px; color:#475569;">เลือกเมืองที่ปลดล็อกแล้วเพื่อย้ายไปล่า Pokémon ประจำโซน</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="gba-item-btn primary" id="btnFlyReturnLatest" style="margin:0;display:none;" onclick="flyToLatestZone()">กลับจุดล่าสุด</button>
+            <button type="button" class="gba-item-btn" style="margin:0;" onclick="closeBattleFlyModal()">✕ ปิด</button>
+          </div>
+        </div>
+        <div id="battleFlyZonesList" style="overflow-y:auto; display:grid; gap:8px; padding-right:2px;"></div>
       </div>
     </div>
 
@@ -26869,6 +26887,8 @@ const MART_CATALOG = [
   { id: 'revive', name: 'Revive', slug: 'revive', desc: 'ชุบชีวิตคู่หูที่หมดสติ (HP 50%)', price: 800 },
   { id: 'xAttack', name: 'X Attack', slug: 'x-attack', desc: 'ATK +50% ครั้งถัดไป', price: 350 },
   { id: 'xDefense', name: 'X Defense', slug: 'x-defense', desc: 'ลดดาเมจที่โดน -35% เทิร์นถัดไป', price: 350 },
+  { id: 'ether', name: 'Ether', slug: 'ether', desc: 'ฟื้น PP +10 ให้ท่าที่เลือก', price: 300 },
+  { id: 'elixir', name: 'Elixir', slug: 'elixir', desc: 'ฟื้น PP เต็มทุกท่าของคู่หู', price: 700 },
   { id: 'rareCandy', name: 'Rare Candy', slug: 'rare-candy', desc: 'อัป +1 เลเวล (ไม่เกิน Level Cap)', price: 1200 },
   { id: 'pokeball', name: 'Poké Ball', slug: 'poke-ball', desc: 'จับ Pokémon ป่า (1.0x)', price: 100 },
   { id: 'greatball', name: 'Great Ball', slug: 'great-ball', desc: 'โอกาสจับ 1.5x', price: 300 },
@@ -27034,7 +27054,7 @@ let battleState = {
   inspectedPartyIdx: 0,
   bag: {
     potion: 3, superPotion: 1, hyperPotion: 0,
-    antidote: 1, fullHeal: 0, revive: 0, xAttack: 0, xDefense: 0, rareCandy: 0,
+    antidote: 1, fullHeal: 0, revive: 0, xAttack: 0, xDefense: 0, ether: 0, elixir: 0, rareCandy: 0,
     pokeball: 5, greatball: 1, ultraball: 0
   },
   party: [],
@@ -27042,6 +27062,8 @@ let battleState = {
   activePartyIdx: 0,
   caughtMap: {},
   seenMap: {},
+  unlockedZones: [],
+  flyZoneId: null,
   enemyTeam: [],
   enemyTeamIdx: 0,
   enemy: null
@@ -27085,6 +27107,14 @@ const _movesFetchInFlight = new Set();
 const _moveDetailInFlight = new Set();
 let _showdownAnims = null;
 fetch('./assets/vfx/showdown-anims.json').then(r => r.ok ? r.json() : null).then(d => { if (d) _showdownAnims = d; }).catch(() => {});
+let _pokedexStatsDb = null;
+fetch('./assets/pokedex-stats.json').then(r => r.ok ? r.json() : null).then(d => {
+  if (d) {
+    _pokedexStatsDb = d;
+    if (battleState.party && battleState.party.length) battleState.party.forEach(ensureMonStats);
+    if (typeof syncBattleModeUI === 'function' && battleState.enabled) syncBattleModeUI();
+  }
+}).catch(() => {});
 
 function extractPokeIdFromUrl(url) {
   const m = String(url || '').match(/\/(\d+)\/?$/);
@@ -27308,7 +27338,28 @@ function getTrainerUsername() {
     : (localStorage.getItem('ple_cc_username') || 'RxCU Trainer');
 }
 
+function getMoveDefaults(move) {
+  if (!move) return { maxPp: 30, acc: 100 };
+  const p = Number(move.power) || 0;
+  const isSupport = move.kind && move.kind !== 'dmg';
+  const maxPp = Number(move.maxPp) || (isSupport ? 15 : (p >= 41 ? 5 : (p >= 33 ? 15 : 30)));
+  const acc = Number(move.acc) || (isSupport ? 100 : (p >= 42 ? 85 : (p >= 38 ? 95 : 100)));
+  return { maxPp, acc };
+}
+
 function computeMonStats(id, lv, isStarter) {
+  const db = _pokedexStatsDb && _pokedexStatsDb[String(id)];
+  if (db && Array.isArray(db.s)) {
+    const [bHp, bAtk, bDef, bSpa, bSpd, bSpe] = db.s;
+    const off = Math.max(bAtk, bSpa);
+    const bulk = Math.round((bDef + bSpd) / 2);
+    return {
+      maxHp: Math.round(36 + (bHp * 0.72) + lv * (4.5 + bHp / 28) + (isStarter ? 6 : 0)),
+      atk: Math.round(7 + (off * 0.14) + lv * (1.2 + off / 62)),
+      def: Math.round(6 + (bulk * 0.13) + lv * (1.05 + bulk / 68)),
+      spd: Math.round(7 + (bSpe * 0.14) + lv * (1.1 + bSpe / 65))
+    };
+  }
   const seed = (id * 7) % 18;
   const baseBoost = isStarter ? 8 : 4;
   return {
@@ -27329,14 +27380,23 @@ function ensureMonMoves(mon) {
       mon.moves = pick.map(x => buildMoveObjFromPokeApi(x.name, x.lv, mon.type));
     } else if (mon.isStarter) {
       const base = REGIONAL_STARTERS.find(s => s.id === mon.starterId);
-      mon.moves = base ? base.moves.slice(0, 2).map(m => MOVE_DEX[m.name] || { ...m, kind: 'dmg' }) : [MOVE_DEX['Tackle']];
+      mon.moves = base ? base.moves.slice(0, 2).map(m => ({ ...(MOVE_DEX[m.name] || { ...m, kind: 'dmg' }) })) : [{ ...MOVE_DEX['Tackle'] }];
     } else {
       const t = mon.type || 'Normal';
       const ls = TYPE_LEARNSETS[t] || TYPE_LEARNSETS.Normal;
-      mon.moves = [MOVE_DEX['Tackle'], MOVE_DEX[ls[0].move] || MOVE_DEX['Quick Attack']];
-      if (mon.level >= 16 && ls[2] && MOVE_DEX[ls[2].move]) mon.moves.push(MOVE_DEX[ls[2].move]);
+      mon.moves = [{ ...MOVE_DEX['Tackle'] }, { ...(MOVE_DEX[ls[0].move] || MOVE_DEX['Quick Attack']) }];
+      if (mon.level >= 16 && ls[2] && MOVE_DEX[ls[2].move]) mon.moves.push({ ...MOVE_DEX[ls[2].move] });
     }
   }
+  mon.moves = mon.moves.map(mv => {
+    const m = { ...mv };
+    const defs = getMoveDefaults(m);
+    m.maxPp = defs.maxPp;
+    m.acc = defs.acc;
+    if (typeof m.pp !== 'number') m.pp = m.maxPp;
+    m.pp = Math.max(0, Math.min(m.maxPp, m.pp));
+    return m;
+  });
   if (typeof mon.selectedMoveIdx !== 'number' || mon.selectedMoveIdx < 0 || mon.selectedMoveIdx >= mon.moves.length) {
     mon.selectedMoveIdx = 0;
   }
@@ -27424,7 +27484,7 @@ function resetBattleStateDefaults() {
   battleState.inspectedPartyIdx = 0;
   battleState.bag = {
     potion: 3, superPotion: 1, hyperPotion: 0,
-    antidote: 1, fullHeal: 0, revive: 0, xAttack: 0, xDefense: 0, rareCandy: 0,
+    antidote: 1, fullHeal: 0, revive: 0, xAttack: 0, xDefense: 0, ether: 0, elixir: 0, rareCandy: 0,
     pokeball: 5, greatball: 1, ultraball: 0
   };
   battleState.party = [];
@@ -27432,6 +27492,8 @@ function resetBattleStateDefaults() {
   battleState.activePartyIdx = 0;
   battleState.caughtMap = {};
   battleState.seenMap = {};
+  battleState.unlockedZones = [];
+  battleState.flyZoneId = null;
   battleState.enemyTeam = [];
   battleState.enemyTeamIdx = 0;
   battleState.enemy = null;
@@ -27465,7 +27527,7 @@ function loadBattleState() {
       battleState.winsTowardHeal = Math.max(0, Number(p.winsTowardHeal) || 0);
       battleState.bag = Object.assign({
         potion: 3, superPotion: 1, hyperPotion: 0,
-        antidote: 1, fullHeal: 0, revive: 0, xAttack: 0, xDefense: 0, rareCandy: 0,
+        antidote: 1, fullHeal: 0, revive: 0, xAttack: 0, xDefense: 0, ether: 0, elixir: 0, rareCandy: 0,
         pokeball: 5, greatball: 1, ultraball: 0
       }, p.bag || {});
       battleState.party = Array.isArray(p.party) ? p.party.map(ensureMonStats) : [];
@@ -27473,9 +27535,12 @@ function loadBattleState() {
       battleState.activePartyIdx = Math.max(0, Number(p.activePartyIdx) || 0);
       battleState.caughtMap = (p.caughtMap && typeof p.caughtMap === 'object') ? p.caughtMap : {};
       battleState.seenMap = (p.seenMap && typeof p.seenMap === 'object') ? p.seenMap : { ...battleState.caughtMap };
+      battleState.unlockedZones = Array.isArray(p.unlockedZones) ? p.unlockedZones : [];
+      battleState.flyZoneId = (typeof p.flyZoneId === 'string' && p.flyZoneId.includes(':')) ? p.flyZoneId : null;
       battleState.party.forEach(m => { prefetchEvoChainForId(m.id); prefetchPokeApiMovesForId(m.id, m.type); });
     }
   } catch (e) {}
+  recordCurrentZoneUnlocked();
   if (!battleState.enemy) spawnCurrentStageEnemy(false);
 }
 
@@ -27507,36 +27572,126 @@ function saveBattleState() {
       pcBox: battleState.pcBox,
       activePartyIdx: battleState.activePartyIdx,
       caughtMap: battleState.caughtMap,
-      seenMap: battleState.seenMap
+      seenMap: battleState.seenMap,
+      unlockedZones: battleState.unlockedZones,
+      flyZoneId: battleState.flyZoneId
     }));
   } catch (e) {}
 }
 
 function capWord(str) { return str ? str.charAt(0).toUpperCase() + str.slice(1) : ''; }
 
+function recordCurrentZoneUnlocked() {
+  const regIdx = battleState.regionIdx % BATTLE_REGIONS.length;
+  const reg = BATTLE_REGIONS[regIdx];
+  const cIdx = Math.min(battleState.cityIdx, reg.cities.length - 1);
+  const key = `${regIdx}:${cIdx}`;
+  if (!Array.isArray(battleState.unlockedZones)) battleState.unlockedZones = [];
+  if (!battleState.unlockedZones.includes(key)) battleState.unlockedZones.push(key);
+}
+
+function getZonePreviewIds(biome) {
+  const bPool = BIOME_WILD_POOLS[biome] || RARITY_POOLS.common;
+  return bPool.slice(0, 5);
+}
+
+function openBattleFlyModal() {
+  recordCurrentZoneUnlocked();
+  const modal = document.getElementById('battleFlyModal');
+  const listEl = document.getElementById('battleFlyZonesList');
+  const retBtn = document.getElementById('btnFlyReturnLatest');
+  const sub = document.getElementById('battleFlySubtitle');
+  if (!modal || !listEl) return;
+
+  const latestRegIdx = battleState.regionIdx % BATTLE_REGIONS.length;
+  const latestReg = BATTLE_REGIONS[latestRegIdx];
+  const latestCityIdx = Math.min(battleState.cityIdx, latestReg.cities.length - 1);
+  const latestKey = `${latestRegIdx}:${latestCityIdx}`;
+  if (retBtn) retBtn.style.display = battleState.flyZoneId ? 'inline-flex' : 'none';
+  if (sub) sub.textContent = battleState.flyZoneId
+    ? `กำลังบินฟาร์มอยู่ · จุดล่าสุดของคุณคือ ${latestReg.name} · ${latestReg.cities[latestCityIdx].name}`
+    : `เลือกโซนที่ปลดล็อกแล้ว (${battleState.unlockedZones.length} เมือง) เพื่อย้ายไปล่า Pokémon`;
+
+  listEl.innerHTML = battleState.unlockedZones.map(zKey => {
+    const [rStr, cStr] = zKey.split(':');
+    const rIdx = Number(rStr) || 0;
+    const cIdx = Number(cStr) || 0;
+    const reg = BATTLE_REGIONS[rIdx] || BATTLE_REGIONS[0];
+    const city = reg.cities[cIdx] || reg.cities[0];
+    const isHere = battleState.flyZoneId ? (battleState.flyZoneId === zKey) : (zKey === latestKey);
+    const biomeLabel = city.biome === 'bg_lake.jpg' ? 'Lake / Water' : (city.biome === 'bg_forest.jpg' ? 'Forest / Grass' : (city.biome === 'bg_cave.jpg' ? 'Cave / Rock' : 'Meadow'));
+    const previewHtml = getZonePreviewIds(city.biome).map(pid => {
+      const db = _pokedexStatsDb && _pokedexStatsDb[String(pid)];
+      const nm = db ? db.n : `#${pid}`;
+      return `<img src="${MINI_ICON(pid)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(pid)}';" title="${nm}" style="width:26px;height:26px;image-rendering:pixelated;">`;
+    }).join('');
+    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1.5px solid ${isHere ? '#2563eb' : '#cbd5e1'};background:${isHere ? '#eff6ff' : '#f8fafc'};border-radius:10px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#0f172a;">${reg.name} · ${city.name} ${zKey === latestKey ? '<span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 6px;border-radius:999px;">จุดล่าสุด</span>' : ''}</div>
+        <div style="font-size:11px;color:#64748b;">Biome: ${biomeLabel} · พบได้:</div>
+        <div style="display:flex;align-items:center;gap:4px;margin-top:2px;">${previewHtml}</div>
+      </div>
+      <button type="button" class="gba-item-btn ${isHere ? '' : 'primary'}" style="margin:0;" ${isHere ? 'disabled' : ''} onclick="flyToZone('${zKey}')">${isHere ? 'อยู่ที่นี่' : 'Fly ไปที่นี่'}</button>
+    </div>`;
+  }).join('');
+  modal.style.display = 'flex';
+}
+
+function closeBattleFlyModal() {
+  const modal = document.getElementById('battleFlyModal');
+  if (modal) modal.style.display = 'none';
+}
+
+function flyToZone(zKey) {
+  battleState.flyZoneId = zKey;
+  closeBattleFlyModal();
+  spawnCurrentStageEnemy(true);
+  saveBattleState();
+  syncBattleModeUI();
+  setBattleDialog(`บินมาที่ ${getCurrentStageMeta().chip} แล้ว!`);
+}
+
+function flyToLatestZone() {
+  battleState.flyZoneId = null;
+  closeBattleFlyModal();
+  spawnCurrentStageEnemy(true);
+  saveBattleState();
+  syncBattleModeUI();
+  setBattleDialog(`บินกลับสู่ ${getCurrentStageMeta().chip} แล้ว!`);
+}
+
 function getCurrentStageMeta() {
-  const reg = BATTLE_REGIONS[battleState.regionIdx % BATTLE_REGIONS.length];
+  if (battleState.flyZoneId && String(battleState.flyZoneId).includes(':')) {
+    const [rStr, cStr] = battleState.flyZoneId.split(':');
+    const rIdx = Math.max(0, Number(rStr) || 0) % BATTLE_REGIONS.length;
+    const regF = BATTLE_REGIONS[rIdx];
+    const cIdxF = Math.min(Math.max(0, Number(cStr) || 0), regF.cities.length - 1);
+    const cityF = regF.cities[cIdxF];
+    return { mode: 'wild', isFly: true, biome: cityF.biome || 'bg_meadow.jpg', chip: `${regF.name} · ${cityF.name} (FLY)`, city: cityF, regionIdx: rIdx, cityIdx: cIdxF };
+  }
+  const regIdx = battleState.regionIdx % BATTLE_REGIONS.length;
+  const reg = BATTLE_REGIONS[regIdx];
   const sPrefix = battleState.season > 1 ? `S${battleState.season} · ` : '';
   const isBossStep = (battleState.badges.length >= reg.cities.length) || (battleState.stageStep >= 3);
   if (battleState.farmingWild && isBossStep) {
     const cIdx = Math.min(battleState.cityIdx, reg.cities.length - 1);
     const city = reg.cities[cIdx];
-    return { mode: 'wild', isRetreated: true, biome: city.biome || 'bg_meadow.jpg', chip: `${sPrefix}${reg.name} · ${city.name} (ฟาร์มป่า)`, city };
+    return { mode: 'wild', isRetreated: true, biome: city.biome || 'bg_meadow.jpg', chip: `${sPrefix}${reg.name} · ${city.name} (ฟาร์มป่า)`, city, regionIdx: regIdx, cityIdx: cIdx };
   }
   if (battleState.badges.length >= reg.cities.length) {
     const lIdx = Math.min(battleState.stageStep, reg.league.length - 1);
     const foe = reg.league[lIdx];
-    return { mode: 'league', biome: 'bg_league.jpg', chip: `${sPrefix}${reg.name} League · ${foe.title}`, foe };
+    return { mode: 'league', biome: 'bg_league.jpg', chip: `${sPrefix}${reg.name} League · ${foe.title}`, foe, regionIdx: regIdx };
   }
   const cIdx = Math.min(battleState.cityIdx, reg.cities.length - 1);
   const city = reg.cities[cIdx];
   if (battleState.stageStep < 3) {
-    return { mode: 'wild', biome: city.biome || 'bg_meadow.jpg', chip: `${sPrefix}${reg.name} · ${city.name} (${battleState.stageStep + 1}/3)`, city };
+    return { mode: 'wild', biome: city.biome || 'bg_meadow.jpg', chip: `${sPrefix}${reg.name} · ${city.name} (${battleState.stageStep + 1}/3)`, city, regionIdx: regIdx, cityIdx: cIdx };
   }
   if (battleState.stageStep === 3) {
-    return { mode: 'trainer', biome: city.biome || 'bg_meadow.jpg', chip: `${sPrefix}${reg.name} · ${city.name} · Trainer`, city, foe: city.trainer };
+    return { mode: 'trainer', biome: city.biome || 'bg_meadow.jpg', chip: `${sPrefix}${reg.name} · ${city.name} · Trainer`, city, foe: city.trainer, regionIdx: regIdx, cityIdx: cIdx };
   }
-  return { mode: 'gym', biome: 'bg_gym.jpg', chip: `${sPrefix}${reg.name} · ${city.name} · Gym`, city, foe: city.gym };
+  return { mode: 'gym', biome: 'bg_gym.jpg', chip: `${sPrefix}${reg.name} · ${city.name} · Gym`, city, foe: city.gym, regionIdx: regIdx, cityIdx: cIdx };
 }
 
 function buildEnemyTeam(stage) {
@@ -27546,14 +27701,19 @@ function buildEnemyTeam(stage) {
   const ownerLabel = stage.mode === 'trainer' ? f.name : (stage.mode === 'gym' ? `Gym ${f.leader}` : f.title);
   const makeEntry = (id, name, type, lvAdj, hpBonus) => {
     const monLv = Math.max(1, lv + lvAdj);
-    const maxHp = 60 + (monLv * 13) + hpBonus;
+    const db = _pokedexStatsDb && _pokedexStatsDb[String(id)];
+    const bHp = db && Array.isArray(db.s) ? db.s[0] : 65;
+    const bOff = db && Array.isArray(db.s) ? Math.max(db.s[1], db.s[3]) : 75;
+    const maxHp = Math.round(30 + (bHp * 0.6) + (monLv * (4.2 + bHp / 30)) + hpBonus);
+    const statAtkMult = openBuff * (0.85 + Math.min(0.45, bOff / 260));
     return {
       kind: stage.mode,
       rarity: stage.mode === 'trainer' ? 'trainer' : 'gym',
       ownerLabel,
       trainerSprite: f.sprite || 'acetrainer',
-      id, name, type, move: `${type} Ace`,
-      level: monLv, hp: maxHp, maxHp, atkMult: openBuff, defMult: openBuff, midBuffUsed: false
+      id, name: (db && (name.startsWith('Guard #') || name.startsWith('Elite #') || name.startsWith('Vanguard #'))) ? db.n : name,
+      type, move: `${type} Ace`,
+      level: monLv, hp: maxHp, maxHp, atkMult: statAtkMult, defMult: openBuff, midBuffUsed: false
     };
   };
   if (stage.mode === 'trainer') {
@@ -27600,13 +27760,14 @@ async function cacheBattleAssetsOffline() {
     './images/battle_bg/bg_lake.jpg', './images/battle_bg/bg_cave.jpg',
     './images/battle_bg/bg_gym.jpg', './images/battle_bg/bg_league.jpg',
     './assets/vfx/showdown-anims.json',
+    './assets/pokedex-stats.json',
     './assets/bgm/battle_bgm.json', './assets/bgm/gym_battle.json',
     './assets/bgm/pokemon_center.json', './assets/bgm/pallet_town.json',
     './assets/bgm/route_1.json', './assets/bgm/title_screen.json',
     './assets/bgm/anime_theme.json',
     ITEM_ICON('potion'), ITEM_ICON('super-potion'), ITEM_ICON('hyper-potion'),
     ITEM_ICON('antidote'), ITEM_ICON('full-heal'), ITEM_ICON('revive'),
-    ITEM_ICON('x-attack'), ITEM_ICON('x-defense'), ITEM_ICON('rare-candy'),
+    ITEM_ICON('x-attack'), ITEM_ICON('x-defense'), ITEM_ICON('ether'), ITEM_ICON('elixir'), ITEM_ICON('rare-candy'),
     ITEM_ICON('poke-ball'), ITEM_ICON('great-ball'), ITEM_ICON('ultra-ball'),
     ITEM_ICON('gb-sounds'), ITEM_ICON('tm-normal'), ITEM_ICON('vs-seeker'),
     ITEM_ICON('town-map'), ITEM_ICON('star-piece')
@@ -27635,13 +27796,19 @@ const BIOME_WILD_POOLS = {
 function resolveWildEvolutionStage(baseId, lv) {
   let id = baseId;
   let nameOverride = null;
-  if (lv >= 15 && _pokeEvoCache[id] && _pokeEvoCache[id].toId) {
-    nameOverride = _pokeEvoCache[id].toName;
-    id = _pokeEvoCache[id].toId;
+  const stepOnce = (curId) => {
+    if (_pokeEvoCache[curId] && _pokeEvoCache[curId].toId) return { id: _pokeEvoCache[curId].toId, name: _pokeEvoCache[curId].toName };
+    const db = _pokedexStatsDb && _pokedexStatsDb[String(curId)];
+    if (db && Array.isArray(db.e)) return { id: db.e[0], name: db.e[1] };
+    return null;
+  };
+  if (lv >= 15) {
+    const s2 = stepOnce(id);
+    if (s2) { id = s2.id; nameOverride = s2.name; }
   }
-  if (lv >= 30 && _pokeEvoCache[id] && _pokeEvoCache[id].toId) {
-    nameOverride = _pokeEvoCache[id].toName;
-    id = _pokeEvoCache[id].toId;
+  if (lv >= 30) {
+    const s3 = stepOnce(id);
+    if (s3) { id = s3.id; nameOverride = s3.name; }
   }
   return { id, nameOverride };
 }
@@ -27765,14 +27932,17 @@ function spawnCurrentStageEnemy(playCry = true) {
     const evoResolved = resolveWildEvolutionStage(baseId, lv);
     const id = evoResolved.id;
     const isShiny = Math.random() < (1 / 512);
-    const maxHp = 52 + (lv * 12) + (rarity === 'legendary' ? 28 : (rarity === 'rare' ? 12 : 0));
+    const db = _pokedexStatsDb && _pokedexStatsDb[String(id)];
+    const bHp = db && Array.isArray(db.s) ? db.s[0] : 58;
+    const bOff = db && Array.isArray(db.s) ? Math.max(db.s[1], db.s[3]) : 68;
+    const maxHp = Math.round(28 + (bHp * 0.55) + (lv * (4.0 + bHp / 30)) + (rarity === 'legendary' ? 28 : (rarity === 'rare' ? 12 : 0)));
     const cached = _pokeMetaCache[id];
     const wildMon = {
       kind: 'wild', rarity, id, isShiny,
-      name: evoResolved.nameOverride || (cached ? cached.name : `#${id} Wild`),
-      type: cached ? cached.type : 'Normal',
+      name: evoResolved.nameOverride || (db ? db.n : (cached ? cached.name : `#${id} Wild`)),
+      type: (db && db.t && db.t[0]) ? db.t[0] : (cached ? cached.type : 'Normal'),
       move: cached ? cached.move : 'Tackle',
-      level: lv, hp: maxHp, maxHp, atkMult: 1.0, defMult: 1.0, midBuffUsed: false
+      level: lv, hp: maxHp, maxHp, atkMult: 0.85 + Math.min(0.45, bOff / 260), defMult: 1.0, midBuffUsed: false
     };
     battleState.enemyTeam = [wildMon];
     battleState.enemyTeamIdx = 0;
@@ -28070,7 +28240,9 @@ function chooseFirstStarter(id) {
   if (startRegIdx >= 0) battleState.regionIdx = startRegIdx;
   battleState.cityIdx = 0;
   battleState.stageStep = 0;
+  battleState.flyZoneId = null;
   battleState.starterChosen = true;
+  recordCurrentZoneUnlocked();
   battleState.party = [mon];
   battleState.activePartyIdx = 0;
   battleState.inspectedPartyIdx = 0;
@@ -28394,9 +28566,11 @@ function renderGbaActiveTabContent() {
     monMoves.forEach((m, idx) => {
       const isAct = idx === selMoveIdx;
       const eff = (battleState.enemy && (!m.kind || m.kind === 'dmg')) ? getTypeMultiplier(m.type, battleState.enemy.type) : 1;
-      const meta = (m.kind === 'buff' || m.kind === 'crit') ? 'BUFF' : (m.kind === 'heal' ? 'HEAL' : (m.kind === 'status' ? (m.statusEffect ? m.statusEffect.code : 'STAT') : (eff > 1 ? '2x' : (eff < 1 ? '0.5x' : `${m.type}`))));
+      const effStr = (m.kind === 'buff' || m.kind === 'crit') ? 'BUFF' : (m.kind === 'heal' ? 'HEAL' : (m.kind === 'status' ? (m.statusEffect ? m.statusEffect.code : 'STAT') : (eff > 1 ? '2x' : (eff < 1 ? '0.5x' : ''))));
+      const ppTxt = `${m.pp != null ? m.pp : (m.maxPp || 15)}/${m.maxPp || 15}`;
+      const meta = effStr ? `${effStr} · ${ppTxt}` : ppTxt;
       const st = TYPE_STYLE_MAP[m.type] || TYPE_STYLE_MAP.Normal;
-      const pillStyle = `--mv-bg:${st.bg};--mv-border:${st.border};--mv-text:${st.text};--mv-active:${st.active};`;
+      const pillStyle = `--mv-bg:${st.bg};--mv-border:${st.border};--mv-text:${st.text};--mv-active:${st.active};${m.pp <= 0 ? 'opacity:0.55;' : ''}`;
       moveStripHtml += `<button type="button" class="gba-move-pill${isAct ? ' active' : ''}" style="${pillStyle}" onclick="selectPartnerMove(${idx})" title="${m.desc || `${m.type} · Power ${m.power}`}">
         <span class="gba-move-pill-name">${m.name}</span>
         <span class="gba-move-pill-meta">${meta}</span>
@@ -28413,11 +28587,12 @@ function renderGbaActiveTabContent() {
         ? (effCur > 1 ? ' · <b style="color:#16a34a;">ชนะทาง 2x</b>' : (effCur < 1 ? ' · <b style="color:#dc2626;">แพ้ทาง 0.5x</b>' : ''))
         : '';
       const pwrTxt = (!curMove.kind || curMove.kind === 'dmg') ? `Power ${curMove.power || 25}` : catLabel;
+      const accTxt = `Acc ${curMove.acc || 100}% · PP ${curMove.pp != null ? curMove.pp : (curMove.maxPp || 15)}/${curMove.maxPp || 15}`;
       moveStripHtml += `<div class="gba-move-info-bar" id="gbaMoveInfoBar">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <span style="padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;background:${stCur.active};color:#fff;">${curMove.type}</span>
           <b>${curMove.name}</b>
-          <span style="color:#64748b;">(${pwrTxt}${effBadge})</span>
+          <span style="color:#64748b;">(${pwrTxt} · ${accTxt}${effBadge})</span>
         </div>
         <div style="color:#475569;font-weight:600;">${curMove.desc || 'ท่าโจมตีมาตรฐาน'}</div>
       </div>`;
@@ -28474,6 +28649,8 @@ function renderGbaActiveTabContent() {
         <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('revive')}"><b>Revive (${b.revive || 0})</b></div><span>ชุบคู่หู 50% HP</span><button type="button" class="gba-item-btn" ${(b.revive > 0 && hasFainted) ? '' : 'disabled'} onclick="useBagItem('revive')">ใช้</button></div>
         <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('x-attack')}"><b>X Attack (${b.xAttack || 0})</b></div><span>ATK +50%</span><button type="button" class="gba-item-btn" ${(b.xAttack > 0) ? '' : 'disabled'} onclick="useBagItem('xAttack')">ใช้</button></div>
         <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('x-defense')}"><b>X Defense (${b.xDefense || 0})</b></div><span>ลดดาเมจ -35%</span><button type="button" class="gba-item-btn" ${(b.xDefense > 0) ? '' : 'disabled'} onclick="useBagItem('xDefense')">ใช้</button></div>
+        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('ether')}"><b>Ether (${b.ether || 0})</b></div><span>ฟื้น PP +10</span><button type="button" class="gba-item-btn" ${(b.ether > 0) ? '' : 'disabled'} onclick="useBagItem('ether')">ใช้</button></div>
+        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('elixir')}"><b>Elixir (${b.elixir || 0})</b></div><span>PP เต็มทุกท่า</span><button type="button" class="gba-item-btn" ${(b.elixir > 0) ? '' : 'disabled'} onclick="useBagItem('elixir')">ใช้</button></div>
         <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('rare-candy')}"><b>Rare Candy (${b.rareCandy || 0})</b></div><span>${atCap ? `ถึง Cap Lv.${getCurrentLevelCap()}` : '+1 เลเวลทันที'}</span><button type="button" class="gba-item-btn" ${(b.rareCandy > 0 && !atCap) ? '' : 'disabled'} onclick="useBagItem('rareCandy')">ใช้</button></div>
         <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('poke-ball')}"><b>Poké Ball (${b.pokeball || 0})</b></div><span>โอกาส ${isWild ? Math.round(getCatchProbability('pokeball') * 100) + '%' : '-'}</span><button type="button" class="gba-item-btn" ${(b.pokeball > 0 && isWild) ? '' : 'disabled'} onclick="useBagItem('pokeball')">ปาบอล</button></div>
         <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('great-ball')}"><b>Great Ball (${b.greatball || 0})</b></div><span>โอกาส ${isWild ? Math.round(getCatchProbability('greatball') * 100) + '%' : '-'}</span><button type="button" class="gba-item-btn" ${(b.greatball > 0 && isWild) ? '' : 'disabled'} onclick="useBagItem('greatball')">ปาบอล</button></div>
@@ -28944,12 +29121,18 @@ function playBattleSfx(type) {
 function healPlayerAtPokemonCenter() {
   if (battleState.centerHealsLeft <= 0) return;
   battleState.centerHealsLeft--;
-  battleState.party.forEach(m => { ensureMonStats(m); m.hp = m.maxHp; m.status = null; m.slpTurns = 0; });
+  battleState.party.forEach(m => {
+    ensureMonStats(m);
+    m.hp = m.maxHp;
+    m.status = null;
+    m.slpTurns = 0;
+    (m.moves || []).forEach(mv => { mv.pp = mv.maxPp || 15; });
+  });
   const pSprite = document.getElementById('battlePlayerSprite');
   if (pSprite) pSprite.classList.remove('anim-faint-drop');
   playBattleSfx('heal');
   spawnBattleVfx('player', 'beam', 'FULL HEAL', false, true);
-  setBattleDialog(`รักษา HP และล้างสถานะทั้งทีมที่ Pokémon Center แล้ว (เหลือ ${battleState.centerHealsLeft}/2)`);
+  setBattleDialog(`รักษา HP, PP และล้างสถานะทั้งทีมที่ Pokémon Center แล้ว (เหลือ ${battleState.centerHealsLeft}/2)`);
   saveBattleState();
   syncBattleModeUI();
 }
@@ -29161,6 +29344,10 @@ function advanceStoryStageAfterWin() {
     battleState.winsTowardHeal = 0;
     if (battleState.centerHealsLeft < 2) battleState.centerHealsLeft++;
   }
+  if (battleState.flyZoneId) {
+    battleState.money += 90;
+    return ' (+₽90 · FLY)';
+  }
   if (battleState.farmingWild) {
     battleState.money += 90;
     return ' (+₽90 · ฟาร์มป่า)';
@@ -29180,6 +29367,7 @@ function advanceStoryStageAfterWin() {
       battleState.stageStep = 0;
       battleState.badges = [];
       battleState.centerHealsLeft = 2;
+      recordCurrentZoneUnlocked();
       rewardMsg = ` แชมป์ ${reg.name}! สู่ ${BATTLE_REGIONS[battleState.regionIdx].name} (+₽1000)`;
     }
   } else {
@@ -29196,6 +29384,7 @@ function advanceStoryStageAfterWin() {
       battleState.centerHealsLeft = 2;
       battleState.stageStep = 0;
       battleState.cityIdx++;
+      recordCurrentZoneUnlocked();
       rewardMsg = ` ได้ ${city.gym.badge}! (+₽450${drop ? `, ได้ ${drop}` : ''})`;
     } else {
       battleState.money += 90;
@@ -29263,6 +29452,27 @@ function useBagItem(itemId) {
     playBattleSfx('heal');
     spawnBattleVfx('player', 'beam', 'DEF UP!', false, true);
     setBattleDialog(`ใช้ X Defense! ลดดาเมจที่โดน -35% ในเทิร์นถัดไป!`);
+    saveBattleState();
+    syncBattleModeUI();
+  } else if (itemId === 'ether') {
+    const moves = getMonMoves(mon);
+    const mv = moves[mon.selectedMoveIdx || 0] || moves[0];
+    if (!mv || mv.pp >= mv.maxPp) { setBattleDialog(`${mv ? mv.name : 'ท่านี้'} PP เต็มอยู่แล้ว`); return; }
+    battleState.bag[itemId]--;
+    mv.pp = Math.min(mv.maxPp, (mv.pp || 0) + 10);
+    playBattleSfx('heal');
+    spawnBattleVfx('player', 'beam', '+10 PP', false, true);
+    setBattleDialog(`ใช้ Ether! ฟื้น PP ให้ ${mv.name} (${mv.pp}/${mv.maxPp}) แล้ว!`);
+    saveBattleState();
+    syncBattleModeUI();
+  } else if (itemId === 'elixir') {
+    const moves = getMonMoves(mon);
+    if (!moves.some(m => m.pp < m.maxPp)) { setBattleDialog(`${mon.name} PP เต็มทุกท่าอยู่แล้ว`); return; }
+    battleState.bag[itemId]--;
+    moves.forEach(m => { m.pp = m.maxPp; });
+    playBattleSfx('heal');
+    spawnBattleVfx('player', 'beam', 'MAX PP', false, true);
+    setBattleDialog(`ใช้ Elixir! ฟื้น PP เต็มทุกท่าให้ ${mon.name} แล้ว!`);
     saveBattleState();
     syncBattleModeUI();
   } else if (itemId === 'rareCandy') {
@@ -29404,7 +29614,29 @@ function onBattleModeAnswer(isCorrect) {
     battleState.streak++;
     battleState.money += 50;
     const moves = getMonMoves(mon);
-    const move = moves[mon.selectedMoveIdx || 0] || moves[0];
+    let move = moves[mon.selectedMoveIdx || 0] || moves[0];
+    if (move && move.pp <= 0) {
+      const altIdx = moves.findIndex(m => m.pp > 0);
+      if (altIdx >= 0) {
+        mon.selectedMoveIdx = altIdx;
+        move = moves[altIdx];
+      } else {
+        move = { name: 'Struggle', type: 'Normal', power: 28, style: 'slash', kind: 'dmg', acc: 100 };
+      }
+    }
+    if (move && typeof move.pp === 'number' && move.pp > 0) move.pp--;
+
+    // Accuracy Check
+    if (Math.random() * 100 >= (move.acc || 100)) {
+      triggerBattleAnim(pSprite, 'anim-lunge-right');
+      playBattleSfx('launch');
+      awardPartyBattleExp(15);
+      spawnBattleVfx('enemy', 'slash', 'MISSED!', false, false);
+      setBattleDialog(`${mon.name} ใช้ ${move.name} แต่โจมตีพลาด! (Missed! +15 EXP, +₽50)`);
+      saveBattleState();
+      syncBattleModeUI();
+      return;
+    }
 
     // Handle Buff / Heal / Crit / Status support moves
     if (move.kind === 'buff' || move.kind === 'crit' || move.kind === 'heal' || move.kind === 'status') {
@@ -29587,10 +29819,12 @@ function renderPokedexGrid() {
     const isSeen = isCaught || !!seenMap[id];
     if (_pokedexFilter === 'caught' && !isCaught) continue;
     if (_pokedexFilter === 'seen' && !isSeen) continue;
+    const db = _pokedexStatsDb && _pokedexStatsDb[String(id)];
     const meta = caughtMap[id] || seenMap[id] || _pokeMetaCache[id] || null;
-    const nm = meta && meta.name ? meta.name : `#${id}`;
+    const nm = (db && db.n) ? db.n : ((meta && meta.name) ? meta.name : `#${id}`);
+    const bst = (db && Array.isArray(db.s)) ? db.s.reduce((a, b) => a + b, 0) : 0;
     if (query && !String(id).includes(query) && !nm.toLowerCase().includes(query)) continue;
-    ids.push({ id, isCaught, isSeen, name: isSeen ? nm : `#${id} ???` });
+    ids.push({ id, isCaught, isSeen, name: isSeen ? nm : `#${id} ???`, bst });
   }
 
   const totalPages = Math.max(1, Math.ceil(ids.length / POKEDEX_PAGE_SIZE));
@@ -29600,7 +29834,7 @@ function renderPokedexGrid() {
 
   grid.innerHTML = slice.length ? slice.map(item => `
     <div class="pokedex-cell ${item.isCaught ? 'caught' : (item.isSeen ? 'seen' : 'unknown')}">
-      <span style="font-size:9px;opacity:0.75;">#${String(item.id).padStart(4, '0')}</span>
+      <span style="font-size:9px;opacity:0.75;">#${String(item.id).padStart(4, '0')}${item.bst ? ` · ${item.bst}` : ''}</span>
       <img loading="lazy" src="${MINI_ICON(item.id)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(item.id)}';" alt="${item.name}">
       <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">${item.name}</span>
       <span style="font-size:9px;display:inline-flex;align-items:center;gap:3px;">${item.isCaught

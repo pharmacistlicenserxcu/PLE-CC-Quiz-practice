@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'ple-cc-quiz-practice-v190';
+﻿const CACHE_NAME = 'ple-cc-quiz-practice-v191';
 const ASSETS = [
   './',
   './index.html',
@@ -19,6 +19,7 @@ const ASSETS = [
   './images/battle_bg/bg_gym.jpg',
   './images/battle_bg/bg_league.jpg',
   './assets/vfx/showdown-anims.json',
+  './assets/pokedex-stats.json',
   './assets/bgm/battle_bgm.json',
   './assets/bgm/gym_battle.json',
   './assets/bgm/pokemon_center.json',
