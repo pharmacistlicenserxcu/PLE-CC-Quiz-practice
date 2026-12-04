@@ -8371,6 +8371,7 @@
             <button type="button" class="gba-item-btn" style="margin:0;" onclick="closeBattleFlyModal()">✕ ปิด</button>
           </div>
         </div>
+        <div id="battleFlyRegionTabs" style="display:flex; gap:4px; flex-wrap:wrap;"></div>
         <div id="battleFlyZonesList" style="overflow-y:auto; display:grid; gap:8px; padding-right:2px;"></div>
       </div>
     </div>
@@ -27610,9 +27611,17 @@ function getZonePreviewIds(biome) {
   return bPool.slice(0, 5);
 }
 
+let _flyRegionFilter = 'all';
+
+function setFlyRegionFilter(regVal) {
+  _flyRegionFilter = regVal;
+  openBattleFlyModal();
+}
+
 function openBattleFlyModal() {
   recordCurrentZoneUnlocked();
   const modal = document.getElementById('battleFlyModal');
+  const tabsEl = document.getElementById('battleFlyRegionTabs');
   const listEl = document.getElementById('battleFlyZonesList');
   const retBtn = document.getElementById('btnFlyReturnLatest');
   const sub = document.getElementById('battleFlySubtitle');
@@ -27627,7 +27636,21 @@ function openBattleFlyModal() {
     ? `กำลังบินฟาร์มอยู่ · จุดล่าสุดของคุณคือ ${latestReg.name} · ${latestReg.cities[latestCityIdx].name}`
     : `เลือกโซนที่ปลดล็อกแล้ว (${battleState.unlockedZones.length} เมือง) เพื่อย้ายไปล่า Pokémon`;
 
-  listEl.innerHTML = battleState.unlockedZones.map(zKey => {
+  const unlockedRegSet = new Set(battleState.unlockedZones.map(z => Number(z.split(':')[0]) || 0));
+  if (tabsEl) {
+    let tabsHtml = `<button type="button" class="gba-item-btn${_flyRegionFilter === 'all' ? ' primary' : ''}" style="margin:0;padding:3px 9px;font-size:11px;min-height:28px;" onclick="setFlyRegionFilter('all')">ทั้งหมด (${battleState.unlockedZones.length})</button>`;
+    BATTLE_REGIONS.forEach((r, idx) => {
+      if (!unlockedRegSet.has(idx)) return;
+      tabsHtml += `<button type="button" class="gba-item-btn${String(_flyRegionFilter) === String(idx) ? ' primary' : ''}" style="margin:0;padding:3px 9px;font-size:11px;min-height:28px;" onclick="setFlyRegionFilter('${idx}')">${r.name}</button>`;
+    });
+    tabsEl.innerHTML = tabsHtml;
+  }
+
+  const filteredZones = _flyRegionFilter === 'all'
+    ? battleState.unlockedZones
+    : battleState.unlockedZones.filter(z => String(z.split(':')[0]) === String(_flyRegionFilter));
+
+  listEl.innerHTML = filteredZones.map(zKey => {
     const [rStr, cStr] = zKey.split(':');
     const rIdx = Number(rStr) || 0;
     const cIdx = Number(cStr) || 0;
