@@ -6753,6 +6753,9 @@
 
     /* Battle VFX & Pokeball Throw */
     .battle-vfx-layer { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+    .battle-vfx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+    .game-ico { width: 16px; height: 16px; image-rendering: pixelated; vertical-align: middle; flex-shrink: 0; object-fit: contain; }
+    .gym-badge-svg { width: 22px; height: 22px; flex-shrink: 0; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.22)); }
     .vfx-dmg-float {
       position: absolute;
       font-size: clamp(15px, 2vw, 20px);
@@ -8127,8 +8130,8 @@
           </div>
           <div class="battle-toolbar-right">
             <button type="button" class="battle-chip battle-chip-btn" id="btnBattleRetreatOrChallenge" style="display:none;" onclick="toggleRetreatOrChallenge()">ฟาร์มป่า</button>
-            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleBgm" onclick="toggleBattleBgm()" title="เปิด/ปิดเพลงประกอบ">🎵<span class="battle-lbl-desktop"> เพลง</span></button>
-            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleMute" onclick="toggleBattleMute()" title="เปิด/ปิดเสียง">🔊<span class="battle-lbl-desktop"> เสียง</span></button>
+            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleBgm" onclick="toggleBattleBgm()" title="เปิด/ปิดเพลงประกอบ"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/gb-sounds.png" alt="BGM"><span class="battle-lbl-desktop"> เพลง</span></button>
+            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleMute" onclick="toggleBattleMute()" title="เปิด/ปิดเสียง"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span class="battle-lbl-desktop"> เสียง</span></button>
             <button type="button" class="battle-chip battle-chip-btn" onclick="toggleBattleMode()" title="กลับมุมมองปกติ">✕<span class="battle-lbl-desktop"> ออก</span></button>
           </div>
         </div>
@@ -8195,7 +8198,9 @@
           </div>
 
           <!-- Skill VFX & Floating Damage Layer -->
-          <div class="battle-vfx-layer" id="battleVfxLayer"></div>
+          <div class="battle-vfx-layer" id="battleVfxLayer">
+            <canvas class="battle-vfx-canvas" id="battleVfxCanvas"></canvas>
+          </div>
 
           <!-- Subtle Route Banner -->
           <div class="battle-route-toast" id="battleRouteToast"></div>
@@ -8203,7 +8208,7 @@
           <!-- GBA Boss / Gym Cutscene Overlay -->
           <div class="battle-cutscene-overlay" id="battleCutsceneOverlay">
             <div class="cutscene-bar-top"></div>
-            <button type="button" class="cutscene-skip-btn" onclick="skipBattleCutscene()">⏭️ ข้าม</button>
+            <button type="button" class="cutscene-skip-btn" onclick="skipBattleCutscene()">SKIP ▸</button>
             <div class="cutscene-role-pill" id="battleCutsceneRole">GYM LEADER</div>
             <img class="cutscene-trainer-img" id="battleCutsceneImg" src="" alt="Boss Trainer">
             <div class="cutscene-dialog-frame" id="battleCutsceneText">ต้องการท้าประลอง!</div>
@@ -8254,11 +8259,11 @@
 
           <!-- Compact 5-Button Command Bar -->
           <div class="gba-cmd-bar">
-            <button type="button" class="gba-cmd-btn cmd-fight active-tab" id="gbaTabFight" onclick="switchGbaTab('fight')">FIGHT</button>
-            <button type="button" class="gba-cmd-btn cmd-bag" id="gbaTabBag" onclick="switchGbaTab('bag')">BAG</button>
-            <button type="button" class="gba-cmd-btn cmd-pokemon" id="gbaTabPokemon" onclick="switchGbaTab('pokemon')">POKéMON</button>
-            <button type="button" class="gba-cmd-btn cmd-mart" id="gbaTabMart" onclick="switchGbaTab('mart')">MART<span class="battle-lbl-desktop"> / CENTER</span></button>
-            <button type="button" class="gba-cmd-btn cmd-trainer gba-cmd-trainer" id="gbaTabTrainer" onclick="switchGbaTab('trainer')">TRAINER</button>
+            <button type="button" class="gba-cmd-btn cmd-fight active-tab" id="gbaTabFight" onclick="switchGbaTab('fight')"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/tm-normal.png" alt="">FIGHT</button>
+            <button type="button" class="gba-cmd-btn cmd-bag" id="gbaTabBag" onclick="switchGbaTab('bag')"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/potion.png" alt="">BAG</button>
+            <button type="button" class="gba-cmd-btn cmd-pokemon" id="gbaTabPokemon" onclick="switchGbaTab('pokemon')"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="">POKéMON</button>
+            <button type="button" class="gba-cmd-btn cmd-mart" id="gbaTabMart" onclick="switchGbaTab('mart')"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/great-ball.png" alt="">MART<span class="battle-lbl-desktop"> / CENTER</span></button>
+            <button type="button" class="gba-cmd-btn cmd-trainer gba-cmd-trainer" id="gbaTabTrainer" onclick="switchGbaTab('trainer')"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/vs-seeker.png" alt="">TRAINER</button>
           </div>
 
           <!-- Full-Width Quiz Question Box -->
@@ -8299,7 +8304,7 @@
       <div style="background:#fff; border-radius:14px; width:100%; max-width:760px; padding:14px; box-shadow:0 20px 45px rgba(0,0,0,0.35); display:flex; flex-direction:column; gap:10px;">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
           <div>
-            <b style="font-size:15px; color:#0f172a;">📖 Pokédex แห่งชาติ (1–1,025)</b>
+            <b style="font-size:15px; color:#0f172a; display:inline-flex; align-items:center; gap:6px;"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="">Pokédex แห่งชาติ (1–1,025)</b>
             <div id="battlePokedexSummary" style="font-size:12px; color:#475569;">เคยเจอ 0 · จับแล้ว 0 / 1,025</div>
           </div>
           <button type="button" class="gba-item-btn" style="margin:0;" onclick="closeBattlePokedexModal()">✕ ปิด</button>
@@ -26951,6 +26956,23 @@ const BATTLE_BGM_TRACKS = {
 
 const POKEAPI_EVO_CACHE_KEY = 'ple_pokeapi_evo_cache_v1';
 const POKEAPI_MOVES_CACHE_KEY = 'ple_pokeapi_moves_cache_v1';
+const POKEAPI_MOVE_DETAIL_CACHE_KEY = 'ple_pokeapi_move_detail_v1';
+const MINI_ICON = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-viii/icons/${id}.png`;
+const MINI_FALLBACK = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+
+function renderGymBadgeSvg(badgeName, earned) {
+  const n = String(badgeName || '').toLowerCase();
+  const col = n.includes('boulder') || n.includes('coal') || n.includes('stone') ? '#78716c'
+    : (n.includes('cascade') || n.includes('rain') || n.includes('fen') || n.includes('wave') ? '#0ea5e9'
+    : (n.includes('thunder') || n.includes('dynamo') || n.includes('beacon') || n.includes('bolt') ? '#eab308'
+    : (n.includes('rainbow') || n.includes('forest') || n.includes('plant') ? '#22c55e'
+    : (n.includes('volcano') || n.includes('heat') ? '#f97316'
+    : (n.includes('soul') || n.includes('toxic') ? '#a855f7'
+    : (n.includes('marsh') || n.includes('mind') || n.includes('psychic') ? '#ec4899' : '#3b82f6'))))));
+  const fill = earned ? col : '#cbd5e1';
+  const stroke = earned ? '#0f172a' : '#94a3b8';
+  return `<svg class="gym-badge-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 20,8 17,20 7,20 4,8" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><polygon points="12,6 16,10 14,17 10,17 8,10" fill="rgba(255,255,255,0.38)"/></svg>`;
+}
 
 let battleState = {
   enabled: false,
@@ -27022,8 +27044,13 @@ let _pokeEvoCache = {};
 try { _pokeEvoCache = JSON.parse(localStorage.getItem(POKEAPI_EVO_CACHE_KEY) || '{}') || {}; } catch (e) { _pokeEvoCache = {}; }
 let _pokeMovesCache = {};
 try { _pokeMovesCache = JSON.parse(localStorage.getItem(POKEAPI_MOVES_CACHE_KEY) || '{}') || {}; } catch (e) { _pokeMovesCache = {}; }
+let _pokeMoveDetailCache = {};
+try { _pokeMoveDetailCache = JSON.parse(localStorage.getItem(POKEAPI_MOVE_DETAIL_CACHE_KEY) || '{}') || {}; } catch (e) { _pokeMoveDetailCache = {}; }
 const _evoFetchInFlight = new Set();
 const _movesFetchInFlight = new Set();
+const _moveDetailInFlight = new Set();
+let _showdownAnims = null;
+fetch('./assets/vfx/showdown-anims.json').then(r => r.ok ? r.json() : null).then(d => { if (d) _showdownAnims = d; }).catch(() => {});
 
 function extractPokeIdFromUrl(url) {
   const m = String(url || '').match(/\/(\d+)\/?$/);
@@ -27034,11 +27061,103 @@ function formatMoveDisplayName(raw) {
   return String(raw || 'tackle').split('-').map(capWord).join(' ');
 }
 
+const KNOWN_MOVE_THAI_DESC = {
+  'Growl': { kind: 'buff', type: 'Normal', power: 0, desc: 'คำรามขู่ เพิ่มพลังโจมตี +50% ครั้งถัดไป' },
+  'Tail Whip': { kind: 'buff', type: 'Normal', power: 0, desc: 'ส่ายหางลด DEF ศัตรู (ATK +50% ครั้งถัดไป)' },
+  'Leer': { kind: 'buff', type: 'Normal', power: 0, desc: 'จ้องลด DEF ศัตรู (ATK +50% ครั้งถัดไป)' },
+  'Scratch': { kind: 'dmg', type: 'Normal', power: 26, desc: 'ข่วนโจมตีกายภาพระยะประชิด' },
+  'Pound': { kind: 'dmg', type: 'Normal', power: 26, desc: 'ทุบโจมตีกายภาพพื้นฐาน' },
+  'Vine Whip': { kind: 'dmg', type: 'Grass', power: 30, desc: 'ฟาดด้วยเถาวัลย์ธาตุ Grass' },
+  'Poison Powder': { kind: 'status', type: 'Poison', power: 0, statusEffect: { code: 'PSN', chance: 1.0 }, desc: 'โปรยละอองพิษ ทำให้ติดพิษ (PSN: -10% HP/เทิร์น)' },
+  'Stun Spore': { kind: 'status', type: 'Grass', power: 0, statusEffect: { code: 'PAR', chance: 1.0 }, desc: 'โปรยสปอร์อัมพาต (PAR: ข้ามตีสวน 30%, จับง่ายขึ้น)' },
+  'Hypnosis': { kind: 'status', type: 'Psychic', power: 0, statusEffect: { code: 'SLP', chance: 1.0 }, desc: 'สะกดจิตให้หลับ 1-2 เทิร์น + จับง่ายขึ้น 1.5x' },
+  'Take Down': { kind: 'dmg', type: 'Normal', power: 38, desc: 'พุ่งชนเต็มแรง พลังโจมตีสูง' },
+  'Double-Edge': { kind: 'dmg', type: 'Normal', power: 43, desc: 'พุ่งกระแทกพลังทำลายสูงสุด' },
+  'Slash': { kind: 'dmg', type: 'Normal', power: 36, desc: 'ฟันด้วยกรงเล็บคม โอกาสคริติคอลสูง' },
+  'Wing Attack': { kind: 'dmg', type: 'Flying', power: 33, desc: 'โฉบโจมตีด้วยปีกธาตุ Flying' },
+  'Leech Seed': { kind: 'heal', type: 'Grass', power: 0, desc: 'ดูดพลังชีวิตศัตรู ฟื้นฟู HP ตัวเอง +35%' }
+};
+
+function prefetchMoveDetail(moveName) {
+  if (!moveName || MOVE_DEX[moveName] || KNOWN_MOVE_THAI_DESC[moveName]) return;
+  const slug = String(moveName).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  if (!slug || _pokeMoveDetailCache[slug] !== undefined || _moveDetailInFlight.has(slug)) return;
+  _moveDetailInFlight.add(slug);
+  fetch(`https://pokeapi.co/api/v2/move/${slug}`)
+    .then(r => r.ok ? r.json() : null)
+    .then(d => {
+      _moveDetailInFlight.delete(slug);
+      if (!d) return;
+      const t = capWord((d.type && d.type.name) || 'Normal');
+      const dc = (d.damage_class && d.damage_class.name) || 'physical';
+      const rawPow = Number(d.power) || 0;
+      const scaledPow = rawPow ? Math.min(44, Math.max(22, Math.round(rawPow * 0.42))) : 0;
+      const ailment = d.meta && d.meta.ailment && d.meta.ailment.name;
+      let desc = rawPow ? `โจมตีธาตุ ${t} (ความแรงพื้นฐาน ${rawPow})` : `ท่าสนับสนุนธาตุ ${t}`;
+      if (ailment === 'poison') desc += ' · ทำให้ติดพิษ (PSN)';
+      else if (ailment === 'burn') desc += ' · ทำให้ติดไฟไหม้ (BRN)';
+      else if (ailment === 'paralysis') desc += ' · ทำให้ติดอัมพาต (PAR)';
+      else if (ailment === 'sleep') desc += ' · ทำให้หลับ (SLP)';
+      else if (dc === 'status' && !rawPow) desc = `ท่าสถานะ/บัฟธาตุ ${t} เพิ่มความได้เปรียบในการสู้`;
+      _pokeMoveDetailCache[slug] = { type: t, power: scaledPow, kind: dc === 'status' && !rawPow ? 'buff' : 'dmg', desc };
+      try { localStorage.setItem(POKEAPI_MOVE_DETAIL_CACHE_KEY, JSON.stringify(_pokeMoveDetailCache)); } catch (e) {}
+      const active = getActiveMon();
+      if (active && Array.isArray(active.moves)) {
+        let changed = false;
+        active.moves.forEach(mv => {
+          if (mv.name === moveName) {
+            mv.type = _pokeMoveDetailCache[slug].type;
+            mv.power = _pokeMoveDetailCache[slug].power;
+            mv.kind = _pokeMoveDetailCache[slug].kind;
+            mv.desc = _pokeMoveDetailCache[slug].desc;
+            changed = true;
+          }
+        });
+        if (changed) renderGbaActiveTabContent();
+      }
+    })
+    .catch(() => { _moveDetailInFlight.delete(slug); });
+}
+
+function getUpcomingMovesForMon(mon) {
+  if (!mon) return [];
+  const apiMoves = Array.isArray(_pokeMovesCache[mon.id]) ? _pokeMovesCache[mon.id] : [];
+  const learnset = TYPE_LEARNSETS[mon.type] || TYPE_LEARNSETS.Normal;
+  const upcoming = [];
+  const seen = new Set((mon.moves || []).map(m => m.name));
+  apiMoves.forEach(entry => {
+    if (entry.lv > mon.level && !seen.has(entry.name)) {
+      seen.add(entry.name);
+      upcoming.push({ lv: entry.lv, move: buildMoveObjFromPokeApi(entry.name, entry.lv, mon.type) });
+    }
+  });
+  learnset.forEach(entry => {
+    if (entry.lv > mon.level && !seen.has(entry.move) && MOVE_DEX[entry.move]) {
+      seen.add(entry.move);
+      upcoming.push({ lv: entry.lv, move: MOVE_DEX[entry.move] });
+    }
+  });
+  upcoming.sort((a, b) => a.lv - b.lv);
+  return upcoming.slice(0, 3);
+}
+
 function buildMoveObjFromPokeApi(rawName, lv, fallbackType) {
   const disp = formatMoveDisplayName(rawName);
   if (MOVE_DEX[disp]) return MOVE_DEX[disp];
-  const t = fallbackType || 'Normal';
   const styleByType = { Fire: 'fire', Water: 'beam', Electric: 'bolt', Ice: 'beam', Dragon: 'beam', Fairy: 'beam', Steel: 'beam', Ghost: 'shadow', Psychic: 'shadow', Dark: 'shadow', Poison: 'shadow' };
+  const known = KNOWN_MOVE_THAI_DESC[disp];
+  if (known) {
+    const t = known.type || fallbackType || 'Normal';
+    return { name: disp, type: t, power: known.power || 0, style: styleByType[t] || 'slash', kind: known.kind || 'dmg', statusEffect: known.statusEffect, desc: known.desc };
+  }
+  const slug = disp.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const cached = _pokeMoveDetailCache[slug];
+  if (cached) {
+    const t = cached.type || fallbackType || 'Normal';
+    return { name: disp, type: t, power: cached.power || 0, style: styleByType[t] || 'slash', kind: cached.kind || 'dmg', desc: cached.desc };
+  }
+  prefetchMoveDetail(disp);
+  const t = fallbackType || 'Normal';
   const power = Math.min(44, Math.max(24, 24 + Math.floor((Number(lv) || 1) * 0.55)));
   return { name: disp, type: t, power, style: styleByType[t] || 'slash', kind: 'dmg', desc: `ท่าเฉพาะตัวธาตุ ${t} (Power ${power})` };
 }
@@ -27404,6 +27523,7 @@ async function cacheBattleAssetsOffline() {
     './images/battle_bg/bg_meadow.jpg', './images/battle_bg/bg_forest.jpg',
     './images/battle_bg/bg_lake.jpg', './images/battle_bg/bg_cave.jpg',
     './images/battle_bg/bg_gym.jpg', './images/battle_bg/bg_league.jpg',
+    './assets/vfx/showdown-anims.json',
     './assets/bgm/battle_bgm.json', './assets/bgm/gym_battle.json',
     './assets/bgm/pokemon_center.json', './assets/bgm/pallet_town.json',
     './assets/bgm/route_1.json', './assets/bgm/title_screen.json',
@@ -27411,7 +27531,9 @@ async function cacheBattleAssetsOffline() {
     ITEM_ICON('potion'), ITEM_ICON('super-potion'), ITEM_ICON('hyper-potion'),
     ITEM_ICON('antidote'), ITEM_ICON('full-heal'), ITEM_ICON('revive'),
     ITEM_ICON('x-attack'), ITEM_ICON('x-defense'), ITEM_ICON('rare-candy'),
-    ITEM_ICON('poke-ball'), ITEM_ICON('great-ball'), ITEM_ICON('ultra-ball')
+    ITEM_ICON('poke-ball'), ITEM_ICON('great-ball'), ITEM_ICON('ultra-ball'),
+    ITEM_ICON('gb-sounds'), ITEM_ICON('tm-normal'), ITEM_ICON('vs-seeker'),
+    ITEM_ICON('town-map'), ITEM_ICON('star-piece')
   ];
   battleState.party.forEach(m => {
     urls.push(`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${m.id}.png`);
@@ -27543,7 +27665,7 @@ function spawnCurrentStageEnemy(playCry = true) {
   if (stage.mode === 'wild') {
     const areaKey = `${battleState.season}_${battleState.regionIdx}_${battleState.cityIdx}_${stage.isRetreated ? 'farm' : 'wild'}`;
     if (playCry && battleState.enabled && _lastWildAreaKey && _lastWildAreaKey !== areaKey) {
-      showRouteToast(`🌿 ${stage.chip}`);
+      showRouteToast(stage.chip);
     }
     _lastWildAreaKey = areaKey;
     const { id, rarity } = rollWeightedWildPokemon();
@@ -27994,7 +28116,7 @@ function syncBattleModeUI() {
   document.getElementById('battleMoneyBadge').textContent = `₽ ${battleState.money}`;
   document.getElementById('battleStreakBadge').textContent = `Combo x${battleState.streak}`;
   document.getElementById('battleCaughtCount').textContent = Object.keys(battleState.caughtMap).length;
-  document.getElementById('battleWinsText').textContent = `ชนะ ${battleState.wins} · 🏅 ${battleState.badges.length}/8`;
+  document.getElementById('battleWinsText').innerHTML = `ชนะ ${battleState.wins} · <img class="game-ico" src="${ITEM_ICON('poke-ball')}" alt="" style="width:12px;height:12px;"> ${battleState.badges.length}/8`;
 
   const renderStatusPill = (elId, code) => {
     const el = document.getElementById(elId);
@@ -28012,9 +28134,11 @@ function syncBattleModeUI() {
   renderStatusPill('battleEnemyStatus', e.status);
 
   const bgmBtn = document.getElementById('btnBattleBgm');
-  if (bgmBtn) bgmBtn.innerHTML = battleState.bgmEnabled ? '🎵<span class="battle-lbl-desktop"> เพลง: เปิด</span>' : '🎵<span class="battle-lbl-desktop"> เพลง: ปิด</span>';
+  if (bgmBtn) bgmBtn.innerHTML = `<img class="game-ico" src="${ITEM_ICON('gb-sounds')}" alt="BGM"><span class="battle-lbl-desktop"> ${battleState.bgmEnabled ? 'เพลง: เปิด' : 'เพลง: ปิด'}</span>`;
   const muteBtn = document.getElementById('btnBattleMute');
-  if (muteBtn) muteBtn.innerHTML = battleState.muted ? '🔇<span class="battle-lbl-desktop"> ปิดเสียง</span>' : '🔊<span class="battle-lbl-desktop"> เสียง</span>';
+  if (muteBtn) muteBtn.innerHTML = `${battleState.muted
+    ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+    : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>'}<span class="battle-lbl-desktop"> ${battleState.muted ? 'ปิดเสียง' : 'เสียง'}</span>`;
 
   document.getElementById('battlePlayerName').textContent = mon.name;
   document.getElementById('battlePlayerLv').textContent = `Lv.${mon.level}`;
@@ -28258,7 +28382,7 @@ function renderGbaActiveTabContent() {
       const isAct = i === battleState.activePartyIdx;
       const isInsp = i === battleState.inspectedPartyIdx;
       return `<button type="button" class="battle-starter-card${isInsp ? ' selected' : ''}" onclick="inspectPartyMon(${i})">
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${m.id}.png" alt="${m.name}">
+        <img src="${MINI_ICON(m.id)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(m.id)}';" alt="${m.name}">
         <span>${m.name} Lv.${m.level}</span>
         <span style="font-size:10px;color:${isAct ? '#16a34a' : '#64748b'};">${isAct ? 'กำลังสู้' : `HP ${m.hp}/${m.maxHp}`}</span>
       </button>`;
@@ -28267,6 +28391,10 @@ function renderGbaActiveTabContent() {
     const isCurrentActive = (battleState.inspectedPartyIdx === battleState.activePartyIdx);
     const activeMon = getActiveMon();
     const switchNote = (activeMon && activeMon.hp > 0 && !isCurrentActive) ? 'เปลี่ยนตัว (ศัตรูตีฟรี 1 เทิร์น)' : 'ส่งลงสู้';
+    const upcomingMoves = inspMon ? getUpcomingMovesForMon(inspMon) : [];
+    const upcomingHtml = upcomingMoves.length
+      ? `<div style="margin-top:4px;padding-top:4px;border-top:1px dashed #cbd5e1;color:#475569;"><b>ท่าที่กำลังจะได้เรียน:</b> ${upcomingMoves.map(u => `Lv.${u.lv} <b>${u.move.name}</b> (${u.move.type}${u.move.power ? ` · Pow ${u.move.power}` : ''}: ${u.move.desc || ''})`).join(' · ')}</div>`
+      : '';
     const statHtml = inspMon ? `<div class="poke-stat-box">
       <div style="display:flex;align-items:center;gap:10px;">
         <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${inspMon.id}.png" style="width:58px;height:58px;image-rendering:pixelated;">
@@ -28284,13 +28412,14 @@ function renderGbaActiveTabContent() {
       <div style="font-size:11px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:6px 8px;display:grid;gap:3px;">
         <div style="font-weight:700;color:#0f172a;">ท่าที่จำได้ (${getMonMoves(inspMon).length}/4) · Exp. Share 50%</div>
         ${getMonMoves(inspMon).map(mv => `<div>• <b>${mv.name}</b> (${mv.type}${mv.power ? ` · Pow ${mv.power}` : ''}) — ${mv.desc || ''}</div>`).join('')}
+        ${upcomingHtml}
       </div>
       <button type="button" class="gba-item-btn primary" ${isCurrentActive || inspMon.hp <= 0 ? 'disabled' : ''} onclick="switchActiveParty(${battleState.inspectedPartyIdx})">${isCurrentActive ? 'กำลังสู้ในสนาม' : (inspMon.hp <= 0 ? 'หมดสติ' : switchNote)}</button>
     </div>` : '';
 
     const boxHtml = battleState.pcBox.length ? battleState.pcBox.map((m, i) => `
       <button type="button" class="battle-starter-card" onclick="swapBoxWithParty(${i})">
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${m.id}.png" alt="${m.name}">
+        <img src="${MINI_ICON(m.id)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(m.id)}';" alt="${m.name}">
         <span>${m.name} Lv.${m.level}</span>
         <span style="font-size:10px;color:#2563eb;">ย้ายเข้าทีม</span>
       </button>`).join('') : '<div style="font-size:12px;color:#64748b;">PC Box ว่าง</div>';
@@ -28327,7 +28456,7 @@ function renderGbaActiveTabContent() {
     const badgeGrid = reg.cities.map(c => {
       const has = battleState.badges.includes(c.gym.badge);
       return `<div class="trainer-badge-slot${has ? ' earned' : ''}">
-        <span>${c.gym.badgeIcon}</span>
+        ${renderGymBadgeSvg(c.gym.badge, has)}
         <div><div>${c.gym.badge}</div><div style="font-size:10px;">${c.gym.leader}</div></div>
       </div>`;
     }).join('');
@@ -28340,7 +28469,7 @@ function renderGbaActiveTabContent() {
           <div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               <b style="font-size:13.5px;color:#0f172a;">${getTrainerUsername()}</b>
-              <span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd;">🔒 ${curAv.name} (ล็อกแล้ว)</span>
+              <span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd;">${curAv.name} (ล็อกแล้ว)</span>
             </div>
             <div style="font-size:11.5px;color:#475569;">${stageMeta.chip}</div>
           </div>
@@ -28350,13 +28479,13 @@ function renderGbaActiveTabContent() {
       <div style="font-size:12px;font-weight:700;color:#0f172a;">เข็มกลัด ${reg.name} (${battleState.badges.length}/8)</div>
       <div class="trainer-badge-grid" style="margin-bottom:10px;">${badgeGrid}</div>
       <div style="padding:8px 10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-        <button type="button" class="gba-item-btn" style="margin:0;" onclick="openBattlePokedexModal()">📖 Pokédex (${Object.keys(battleState.seenMap || {}).length} เคยเจอ · ${Object.keys(battleState.caughtMap || {}).length} จับแล้ว)</button>
-        <button type="button" class="gba-item-btn" style="margin:0;" onclick="toggleBattleCutscenes()">🎬 คัตซีนบอส/ยิม: ${battleState.skipCutscenes ? 'ปิด (ข้ามอัตโนมัติ)' : 'เปิด'}</button>
+        <button type="button" class="gba-item-btn" style="margin:0;display:inline-flex;align-items:center;gap:5px;" onclick="openBattlePokedexModal()"><img class="game-ico" src="${ITEM_ICON('poke-ball')}" alt="">Pokédex (${Object.keys(battleState.seenMap || {}).length} เคยเจอ · ${Object.keys(battleState.caughtMap || {}).length} จับแล้ว)</button>
+        <button type="button" class="gba-item-btn" style="margin:0;display:inline-flex;align-items:center;gap:5px;" onclick="toggleBattleCutscenes()"><img class="game-ico" src="${ITEM_ICON('vs-seeker')}" alt="">คัตซีนบอส/ยิม: ${battleState.skipCutscenes ? 'ปิด (ข้ามอัตโนมัติ)' : 'เปิด'}</button>
         <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#0f172a;">
-          🎵 เพลง BGM:
+          <img class="game-ico" src="${ITEM_ICON('gb-sounds')}" alt="">เพลง BGM:
           <select onchange="setBattleBgmTrackMode(this.value)" style="padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;background:#fff;color:#0f172a;font-family:inherit;">${bgmOptions}</select>
         </label>
-        <button type="button" class="gba-item-btn" style="margin:0;color:#dc2626;border-color:#fca5a5;" onclick="resetBattleAccountSave()">🔄 เริ่มเล่นใหม่</button>
+        <button type="button" class="gba-item-btn" style="margin:0;color:#dc2626;border-color:#fca5a5;" onclick="resetBattleAccountSave()">เริ่มเล่นใหม่</button>
       </div>`;
   }
 }
@@ -28499,6 +28628,105 @@ function swapBoxWithParty(boxIdx) {
   syncBattleModeUI();
 }
 
+function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle) {
+  const canvas = document.getElementById('battleVfxCanvas');
+  if (!canvas || !_showdownAnims || !moveName) return false;
+  const key = String(moveName).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const anim = _showdownAnims[key];
+  if (!anim || (!anim.s.length && !anim.bg)) return false;
+
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return false;
+  canvas.width = rect.width;
+  canvas.height = rect.height;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return false;
+
+  const pPt = { x: rect.width * 0.22, y: rect.height * 0.72 };
+  const ePt = { x: rect.width * 0.77, y: rect.height * 0.34 };
+  const attPt = targetSide === 'enemy' ? pPt : ePt;
+  const defPt = targetSide === 'enemy' ? ePt : pPt;
+
+  const colorForFx = (fx) => {
+    const f = String(fx || '').toLowerCase();
+    if (f.includes('fire') || f.includes('flame') || f.includes('ember') || f.includes('burn') || f.includes('wisp')) return '#f97316';
+    if (f.includes('light') || f.includes('thunder') || f.includes('elec') || f.includes('spark') || f.includes('bolt')) return '#facc15';
+    if (f.includes('water') || f.includes('hydro') || f.includes('bubble') || f.includes('aqua') || f.includes('surf')) return '#38bdf8';
+    if (f.includes('ice') || f.includes('frost') || f.includes('snow') || f.includes('blizzard')) return '#67e8f9';
+    if (f.includes('leaf') || f.includes('petal') || f.includes('solar') || f.includes('grass') || f.includes('vine')) return '#4ade80';
+    if (f.includes('shadow') || f.includes('dark') || f.includes('ghost') || f.includes('poison') || f.includes('sludge')) return '#a855f7';
+    if (f.includes('psychic') || f.includes('psy') || f.includes('fairy') || f.includes('moon') || f.includes('heart')) return '#f472b6';
+    if (f.includes('rock') || f.includes('stone') || f.includes('earth') || f.includes('mud')) return '#d97706';
+    return '#ffffff';
+  };
+
+  const steps = anim.s.length ? anim.s : [[fallbackStyle || 'hit', 'a', 'd', 0, 380, 1]];
+  const maxDur = Math.min(1100, Math.max(420, ...steps.map(st => Number(st[4]) || 380)));
+  const startMs = performance.now();
+
+  const drawFrame = (now) => {
+    const elapsed = now - startMs;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (anim.bg && elapsed < maxDur * 0.75) {
+      ctx.save();
+      ctx.globalAlpha = 0.16 * (1 - elapsed / (maxDur * 0.75));
+      ctx.fillStyle = anim.bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+    }
+
+    steps.forEach(([fx, from, to, t0, t1, sc]) => {
+      if (elapsed < t0 || elapsed > t1 + 120) return;
+      const p = Math.min(1, Math.max(0, (elapsed - t0) / Math.max(80, t1 - t0)));
+      const pStart = from === 'a' ? attPt : defPt;
+      const pEnd = to === 'a' ? attPt : defPt;
+      const cx = pStart.x + (pEnd.x - pStart.x) * p;
+      const cy = pStart.y + (pEnd.y - pStart.y) * p;
+      const col = colorForFx(fx);
+      const r = 14 * (Number(sc) || 1);
+      ctx.save();
+      ctx.globalAlpha = 1 - p * 0.65;
+      ctx.strokeStyle = col;
+      ctx.fillStyle = col;
+      if (fx.includes('light') || fx.includes('thunder')) {
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(defPt.x + (Math.random() - 0.5) * 18, 8);
+        ctx.lineTo(defPt.x - 10, defPt.y * 0.5);
+        ctx.lineTo(defPt.x + 8, defPt.y * 0.75);
+        ctx.lineTo(defPt.x, defPt.y);
+        ctx.stroke();
+      } else if (fx.includes('sword') || fx.includes('slash') || fx.includes('claw') || fx.includes('cut')) {
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(cx - r * 1.4, cy - r);
+        ctx.lineTo(cx + r * 1.4, cy + r);
+        ctx.moveTo(cx + r * 1.2, cy - r);
+        ctx.lineTo(cx - r * 1.2, cy + r);
+        ctx.stroke();
+      } else {
+        const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, r * 1.6);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.45, col);
+        grad.addColorStop(1, 'transparent');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+
+    if (elapsed < maxDur + 80) {
+      requestAnimationFrame(drawFrame);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  };
+  requestAnimationFrame(drawFrame);
+  return true;
+}
+
 function spawnBattleVfx(targetSide, style, dmgText, isCrit, isHeal, moveName) {
   const layer = document.getElementById('battleVfxLayer');
   if (!layer) return;
@@ -28520,12 +28748,12 @@ function spawnBattleVfx(targetSide, style, dmgText, isCrit, isHeal, moveName) {
     else { gif.style.left = '14%'; gif.style.bottom = '12%'; }
     gif.onerror = function () {
       this.remove();
-      triggerCssBurst();
+      if (!playShowdownCanvasAnim(moveName, targetSide, style)) triggerCssBurst();
     };
     gif.src = `./assets/vfx/${slug}.gif`;
     layer.appendChild(gif);
     setTimeout(() => { if (gif.parentNode) gif.remove(); }, 850);
-  } else {
+  } else if (!playShowdownCanvasAnim(moveName, targetSide, style)) {
     triggerCssBurst();
   }
 
@@ -28699,16 +28927,28 @@ function confirmPendingEvolution(accept) {
 
 function showMoveLearnOverlay(partyIdx, mon, newMove) {
   _pendingMoveLearn = { partyIdx, newMove };
+  prefetchMoveDetail(newMove.name);
   const ov = document.getElementById('battleMoveLearnOverlay');
   const title = document.getElementById('battleMoveLearnTitle');
   const desc = document.getElementById('battleMoveLearnDesc');
   const slots = document.getElementById('battleMoveLearnSlots');
   if (!ov || !slots) return;
+  const catLabel = newMove.kind === 'buff' ? 'บัฟ' : (newMove.kind === 'crit' ? 'คริติคอล' : (newMove.kind === 'heal' ? 'ฟื้นฟู' : (newMove.kind === 'status' ? 'สถานะ' : 'โจมตี')));
+  const stNew = TYPE_STYLE_MAP[newMove.type] || TYPE_STYLE_MAP.Normal;
   title.textContent = `${mon.name} ต้องการเรียนรู้ท่า ${newMove.name}!`;
-  desc.textContent = `${newMove.type} · ${newMove.desc || `Power ${newMove.power}`} — เลือกท่าเดิมเพื่อแทนที่`;
+  desc.innerHTML = `<div style="background:rgba(255,255,255,0.1);border:1px solid rgba(250,204,21,0.55);border-radius:8px;padding:7px 10px;margin:4px 0 6px;text-align:left;">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span style="padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;background:${stNew.active};color:#fff;">${newMove.type}</span>
+        <b>${newMove.name}</b>
+        <span style="font-size:11px;color:#fde047;">(${catLabel}${newMove.power ? ` · Power ${newMove.power}` : ''})</span>
+      </div>
+      <div style="font-size:11.5px;color:#e2e8f0;margin-top:3px;">${newMove.desc || 'ท่าโจมตีมาตรฐาน'}</div>
+    </div>
+    <div style="font-size:11.5px;color:#cbd5e1;">เลือก 1 ท่าเดิมด้านล่างเพื่อแทนที่:</div>`;
   slots.innerHTML = mon.moves.map((m, i) => `
     <button type="button" class="gba-item-btn" style="margin:0;padding:8px;text-align:left;" onclick="learnMoveInSlot(${i})">
-      <b>${m.name}</b><br><span style="font-size:10.5px;color:#64748b;">${m.type} · ${m.desc || `Power ${m.power}`}</span>
+      <b>${m.name}</b> <span style="font-size:10px;color:#475569;">(${m.type}${m.power ? ` · Pow ${m.power}` : ''})</span><br>
+      <span style="font-size:10.5px;color:#64748b;">${m.desc || 'ท่าโจมตีมาตรฐาน'}</span>
     </button>`).join('');
   ov.classList.add('show');
 }
@@ -28980,9 +29220,13 @@ function useBagItem(itemId) {
         const vfxLayer = document.getElementById('battleVfxLayer');
         if (vfxLayer) {
           [[-22, -26], [20, -28], [0, -34]].forEach(([tx, ty]) => {
-            const st = document.createElement('div');
+            const st = document.createElement('img');
             st.className = 'vfx-catch-star';
-            st.textContent = '✨';
+            st.src = ITEM_ICON('star-piece');
+            st.alt = '';
+            st.style.width = '18px';
+            st.style.height = '18px';
+            st.style.imageRendering = 'pixelated';
             st.style.right = '20%';
             st.style.top = '30%';
             st.style.setProperty('--tx', `${tx}px`);
@@ -29237,9 +29481,11 @@ function renderPokedexGrid() {
   grid.innerHTML = slice.length ? slice.map(item => `
     <div class="pokedex-cell ${item.isCaught ? 'caught' : (item.isSeen ? 'seen' : 'unknown')}">
       <span style="font-size:9px;opacity:0.75;">#${String(item.id).padStart(4, '0')}</span>
-      <img loading="lazy" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${item.id}.png" alt="${item.name}">
+      <img loading="lazy" src="${MINI_ICON(item.id)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(item.id)}';" alt="${item.name}">
       <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;">${item.name}</span>
-      <span style="font-size:9px;">${item.isCaught ? '🔴 จับแล้ว' : (item.isSeen ? '👁️ เคยเจอ' : '—')}</span>
+      <span style="font-size:9px;display:inline-flex;align-items:center;gap:3px;">${item.isCaught
+        ? `<img class="game-ico" src="${ITEM_ICON('poke-ball')}" alt="" style="width:11px;height:11px;">จับแล้ว`
+        : (item.isSeen ? 'เคยเจอ' : '—')}</span>
     </div>`).join('') : '<div style="grid-column:1/-1;text-align:center;color:#64748b;padding:20px;">ไม่พบข้อมูล Pokémon ตามเงื่อนไข</div>';
 
   if (pageInfo) pageInfo.textContent = `หน้า ${_pokedexPage} / ${totalPages} (${ids.length} ตัว)`;
