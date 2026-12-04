@@ -8376,6 +8376,11 @@
       </div>
     </div>
 
+    <!-- Pokémon Animated Zoom Modal -->
+    <div id="battleMonZoomModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.82); align-items:center; justify-content:center; padding:14px;" onclick="if(event.target===this)closeMonZoomModal();">
+      <div id="battleMonZoomBody" style="background:#fff; border-radius:16px; width:100%; max-width:440px; padding:16px; box-shadow:0 24px 50px rgba(0,0,0,0.45); display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+
 
 
     <!-- QUIZ VIEWPORT (CARD-BY-CARD) -->
@@ -27145,6 +27150,23 @@ const KNOWN_MOVE_THAI_DESC = {
   'Leech Seed': { kind: 'heal', type: 'Grass', power: 0, desc: 'ดูดพลังชีวิตศัตรู ฟื้นฟู HP ตัวเอง +35%' }
 };
 
+function formatDetailedMoveDesc(mv, enemyType) {
+  if (!mv) return '';
+  const defs = getMoveDefaults(mv);
+  const pp = mv.pp != null ? mv.pp : defs.maxPp;
+  const acc = mv.acc != null ? mv.acc : defs.acc;
+  const cat = mv.kind === 'buff' ? 'บัฟเพิ่มพลัง' : (mv.kind === 'crit' ? 'เพิ่มคริติคอล' : (mv.kind === 'heal' ? 'ฟื้นฟู HP' : (mv.kind === 'status' ? 'สร้างสถานะผิดปกติ' : 'โจมตี')));
+  let effTxt = '';
+  if (enemyType && (!mv.kind || mv.kind === 'dmg')) {
+    const mult = getTypeMultiplier(mv.type, enemyType);
+    if (mult > 1) effTxt = ' · <b style="color:#16a34a;">ได้เปรียบธาตุ 2x</b>';
+    else if (mult < 1) effTxt = ' · <b style="color:#dc2626;">เสียเปรียบธาตุ 0.5x</b>';
+    else effTxt = ' · ปกติ 1x';
+  }
+  const baseLine = `${cat}${mv.power ? ` · Power ${mv.power}` : ''} · Acc ${acc}% · PP ${pp}/${defs.maxPp}${effTxt}`;
+  return { baseLine, detail: mv.desc || 'ท่าโจมตีมาตรฐาน' };
+}
+
 function prefetchMoveDetail(moveName) {
   if (!moveName || MOVE_DEX[moveName] || KNOWN_MOVE_THAI_DESC[moveName]) return;
   const slug = String(moveName).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -27159,14 +27181,29 @@ function prefetchMoveDetail(moveName) {
       const dc = (d.damage_class && d.damage_class.name) || 'physical';
       const rawPow = Number(d.power) || 0;
       const scaledPow = rawPow ? Math.min(44, Math.max(22, Math.round(rawPow * 0.42))) : 0;
+      const acc = Number(d.accuracy) || 100;
+      const maxPp = Number(d.pp) || (scaledPow >= 41 ? 5 : (scaledPow >= 33 ? 15 : 30));
       const ailment = d.meta && d.meta.ailment && d.meta.ailment.name;
-      let desc = rawPow ? `โจมตีธาตุ ${t} (ความแรงพื้นฐาน ${rawPow})` : `ท่าสนับสนุนธาตุ ${t}`;
-      if (ailment === 'poison') desc += ' · ทำให้ติดพิษ (PSN)';
-      else if (ailment === 'burn') desc += ' · ทำให้ติดไฟไหม้ (BRN)';
-      else if (ailment === 'paralysis') desc += ' · ทำให้ติดอัมพาต (PAR)';
-      else if (ailment === 'sleep') desc += ' · ทำให้หลับ (SLP)';
-      else if (dc === 'status' && !rawPow) desc = `ท่าสถานะ/บัฟธาตุ ${t} เพิ่มความได้เปรียบในการสู้`;
-      _pokeMoveDetailCache[slug] = { type: t, power: scaledPow, kind: dc === 'status' && !rawPow ? 'buff' : 'dmg', desc };
+      const chance = (d.meta && d.meta.ailment_chance) || d.effect_chance || 0;
+      const healing = (d.meta && d.meta.healing) || 0;
+      const enEff = (d.effect_entries || []).find(e => e.language && e.language.name === 'en');
+      let shortEn = enEff && enEff.short_effect ? enEff.short_effect.replace(/\$effect_chance/g, String(chance || 10)) : '';
+      if (shortEn.length > 110) shortEn = shortEn.slice(0, 107) + '...';
+
+      let desc = '';
+      if (rawPow) desc = `โจมตี${dc === 'special' ? 'พิเศษ' : 'กายภาพ'}ธาตุ ${t} (ความแรงเกมจริง ${rawPow})`;
+      else if (healing > 0) desc = `ฟื้นฟู HP +${healing}% ของเลือดสูงสุด`;
+      else if ((d.stat_changes || []).length) desc = `ปรับค่า Stat (${d.stat_changes.map(sc => `${sc.stat.name} ${sc.change > 0 ? '+' : ''}${sc.change}`).join(', ')})`;
+      else desc = `ท่าสนับสนุนธาตุ ${t}`;
+
+      if (ailment === 'poison') desc += ` · โอกาส ${chance || 100}% ติดพิษ (PSN: -10% HP/เทิร์น)`;
+      else if (ailment === 'burn') desc += ` · โอกาส ${chance || 100}% ติดไฟไหม้ (BRN: -8% HP/เทิร์น, ATK -20%)`;
+      else if (ailment === 'paralysis') desc += ` · โอกาส ${chance || 100}% ติดอัมพาต (PAR: ข้ามตีสวน 30%, จับง่ายขึ้น)`;
+      else if (ailment === 'sleep') desc += ` · ทำให้หลับ 1–2 เทิร์น (SLP: จับง่ายขึ้น 1.5x)`;
+      if (shortEn) desc += ` — ${shortEn}`;
+
+      const kind = healing > 0 ? 'heal' : (ailment && ailment !== 'none' && !rawPow ? 'status' : (dc === 'status' && !rawPow ? 'buff' : 'dmg'));
+      _pokeMoveDetailCache[slug] = { type: t, power: scaledPow, acc, maxPp, kind, desc };
       try { localStorage.setItem(POKEAPI_MOVE_DETAIL_CACHE_KEY, JSON.stringify(_pokeMoveDetailCache)); } catch (e) {}
       const active = getActiveMon();
       if (active && Array.isArray(active.moves)) {
@@ -27175,12 +27212,18 @@ function prefetchMoveDetail(moveName) {
           if (mv.name === moveName) {
             mv.type = _pokeMoveDetailCache[slug].type;
             mv.power = _pokeMoveDetailCache[slug].power;
-            mv.kind = _pokeMoveDetailCache[slug].kind;
-            mv.desc = _pokeMoveDetailCache[slug].desc;
+            mv.acc = acc;
+            mv.maxPp = maxPp;
+            mv.kind = kind;
+            mv.desc = desc;
             changed = true;
           }
         });
         if (changed) renderGbaActiveTabContent();
+      }
+      if (_pendingMoveLearn && _pendingMoveLearn.newMove && _pendingMoveLearn.newMove.name === moveName) {
+        Object.assign(_pendingMoveLearn.newMove, _pokeMoveDetailCache[slug]);
+        showMoveLearnOverlay(_pendingMoveLearn.partyIdx, battleState.party[_pendingMoveLearn.partyIdx], _pendingMoveLearn.newMove);
       }
     })
     .catch(() => { _moveDetailInFlight.delete(slug); });
@@ -27255,21 +27298,39 @@ function prefetchPokeApiMovesForId(pokeId, fallbackType) {
       list.forEach(item => {
         if (!seenNames.has(item.name)) { seenNames.add(item.name); dedup.push(item); }
       });
-      _pokeMovesCache[id] = dedup.slice(0, 12);
+      _pokeMovesCache[id] = dedup.slice(0, 24);
       try { localStorage.setItem(POKEAPI_MOVES_CACHE_KEY, JSON.stringify(_pokeMovesCache)); } catch (e) {}
       if (!_pokeMetaCache[id]) {
         _pokeMetaCache[id] = { name: pName, type: pType, move: (dedup[0] && dedup[0].name) || 'Tackle' };
         try { localStorage.setItem(POKEAPI_META_CACHE_KEY, JSON.stringify(_pokeMetaCache)); } catch (e) {}
       }
-      const active = getActiveMon();
-      if (active && active.id === id && (!active.moves || active.moves.length <= 2) && dedup.length) {
-        const lv1 = dedup.filter(x => x.lv <= Math.max(5, active.level)).slice(0, 3);
-        if (lv1.length) {
-          lv1.forEach(x => {
-            if (active.moves.length < 4 && !active.moves.some(m => m.name === x.name)) {
-              active.moves.push(buildMoveObjFromPokeApi(x.name, x.lv, pType));
-            }
-          });
+      if (dedup.length) {
+        let updatedAny = false;
+        const allOwned = [
+          ...(Array.isArray(battleState.party) ? battleState.party : []),
+          ...(Array.isArray(battleState.pcBox) ? battleState.pcBox : [])
+        ];
+        allOwned.forEach(m => {
+          if (!m || m.id !== id) return;
+          const needsUpgrade = !Array.isArray(m.moves) || !m.moves.length || m._usedFallbackMoves || m.moves.length <= 2;
+          if (!needsUpgrade) return;
+          const eligible = dedup.filter(x => x.lv <= Math.max(5, m.level));
+          const pick = (eligible.length ? eligible.slice(-4) : dedup.slice(0, 4));
+          if (pick.length) {
+            m.moves = pick.map(x => {
+              const mvObj = buildMoveObjFromPokeApi(x.name, x.lv, pType);
+              const defs = getMoveDefaults(mvObj);
+              mvObj.maxPp = defs.maxPp;
+              mvObj.acc = defs.acc;
+              mvObj.pp = defs.maxPp;
+              return mvObj;
+            });
+            m._usedFallbackMoves = false;
+            m.selectedMoveIdx = 0;
+            updatedAny = true;
+          }
+        });
+        if (updatedAny) {
           saveBattleState();
           renderGbaActiveTabContent();
         }
@@ -27379,16 +27440,27 @@ function ensureMonMoves(mon) {
     const apiList = _pokeMovesCache[mon.id];
     if (Array.isArray(apiList) && apiList.length) {
       const eligible = apiList.filter(x => x.lv <= Math.max(5, mon.level));
-      const pick = (eligible.length ? eligible : apiList).slice(0, 3);
+      const pick = (eligible.length ? eligible.slice(-4) : apiList.slice(0, 4));
       mon.moves = pick.map(x => buildMoveObjFromPokeApi(x.name, x.lv, mon.type));
+      mon._usedFallbackMoves = false;
     } else if (mon.isStarter) {
       const base = REGIONAL_STARTERS.find(s => s.id === mon.starterId);
       mon.moves = base ? base.moves.slice(0, 2).map(m => ({ ...(MOVE_DEX[m.name] || { ...m, kind: 'dmg' }) })) : [{ ...MOVE_DEX['Tackle'] }];
     } else {
       const t = mon.type || 'Normal';
       const ls = TYPE_LEARNSETS[t] || TYPE_LEARNSETS.Normal;
-      mon.moves = [{ ...MOVE_DEX['Tackle'] }, { ...(MOVE_DEX[ls[0].move] || MOVE_DEX['Quick Attack']) }];
-      if (mon.level >= 16 && ls[2] && MOVE_DEX[ls[2].move]) mon.moves.push({ ...MOVE_DEX[ls[2].move] });
+      const fbMoves = [{ ...MOVE_DEX['Tackle'] }];
+      ls.forEach(entry => {
+        if (fbMoves.length >= 4) return;
+        if (mon.level >= (entry.lv || 1) && MOVE_DEX[entry.move] && !fbMoves.some(m => m.name === entry.move)) {
+          fbMoves.push({ ...MOVE_DEX[entry.move] });
+        }
+      });
+      if (fbMoves.length < 2 && ls[0] && MOVE_DEX[ls[0].move] && !fbMoves.some(m => m.name === ls[0].move)) {
+        fbMoves.push({ ...MOVE_DEX[ls[0].move] });
+      }
+      mon.moves = fbMoves;
+      mon._usedFallbackMoves = true;
     }
   }
   mon.moves = mon.moves.map(mv => {
@@ -28809,11 +28881,14 @@ function renderGbaActiveTabContent() {
       ? `<div style="margin-top:4px;padding-top:4px;border-top:1px dashed #cbd5e1;color:#475569;"><b>ท่าที่กำลังจะได้เรียน:</b> ${upcomingMoves.map(u => `Lv.${u.lv} <b>${u.move.name}</b> (${u.move.type}${u.move.power ? ` · Pow ${u.move.power}` : ''}: ${u.move.desc || ''})`).join(' · ')}</div>`
       : '';
     const statHtml = inspMon ? `<div class="poke-stat-box">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${inspMon.id}.png" style="width:58px;height:58px;image-rendering:pixelated;">
-        <div>
-          <div style="font-weight:700;font-size:13.5px;color:#0f172a;">${inspMon.name} · Lv.${inspMon.level}</div>
-          <div style="font-size:11.5px;color:#475569;">${inspMon.type} · EXP ${inspMon.exp}/${getBattleExpNeeded(inspMon.level)}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img id="inspMonAnimImg" src="${MINI_FALLBACK(inspMon.id)}" onclick="openMonZoomModal('party', ${battleState.inspectedPartyIdx})" title="คลิกเพื่อขยายดูแบบขยับดุกดิก" style="width:68px;height:68px;object-fit:contain;image-rendering:pixelated;cursor:zoom-in;background:#f8fafc;border-radius:10px;border:1px solid #cbd5e1;padding:4px;">
+          <div>
+            <div style="font-weight:700;font-size:13.5px;color:#0f172a;">${inspMon.name} · Lv.${inspMon.level} ${inspMon.isShiny ? '<span class="battle-shiny-badge">SHINY</span>' : ''}</div>
+            <div style="font-size:11.5px;color:#475569;">${inspMon.type} · EXP ${inspMon.exp}/${getBattleExpNeeded(inspMon.level)}</div>
+            <button type="button" class="gba-item-btn" style="margin:4px 0 0;padding:2px 8px;font-size:10.5px;min-height:24px;" onclick="openMonZoomModal('party', ${battleState.inspectedPartyIdx})">ขยายดูตัวละคร</button>
+          </div>
         </div>
       </div>
       <div class="poke-stat-bars">
@@ -28824,18 +28899,21 @@ function renderGbaActiveTabContent() {
       </div>
       <div style="font-size:11px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:6px 8px;display:grid;gap:3px;">
         <div style="font-weight:700;color:#0f172a;">ท่าที่จำได้ (${getMonMoves(inspMon).length}/4) · Exp. Share 50%</div>
-        ${getMonMoves(inspMon).map(mv => `<div>• <b>${mv.name}</b> (${mv.type}${mv.power ? ` · Pow ${mv.power}` : ''}) — ${mv.desc || ''}</div>`).join('')}
+        ${getMonMoves(inspMon).map(mv => { const info = formatDetailedMoveDesc(mv, battleState.enemy && battleState.enemy.type); return `<div>• <b>${mv.name}</b> (${mv.type}) — <span style="color:#475569;">${info.baseLine}</span><br><span style="color:#64748b;padding-left:10px;">${info.detail}</span></div>`; }).join('')}
         ${upcomingHtml}
       </div>
       <button type="button" class="gba-item-btn primary" ${isCurrentActive || inspMon.hp <= 0 ? 'disabled' : ''} onclick="switchActiveParty(${battleState.inspectedPartyIdx})">${isCurrentActive ? 'กำลังสู้ในสนาม' : (inspMon.hp <= 0 ? 'หมดสติ' : switchNote)}</button>
     </div>` : '';
 
     const boxHtml = battleState.pcBox.length ? battleState.pcBox.map((m, i) => `
-      <button type="button" class="battle-starter-card" onclick="swapBoxWithParty(${i})">
-        <img src="${MINI_ICON(m.id)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(m.id)}';" alt="${m.name}">
+      <div class="battle-starter-card" style="cursor:default;">
+        <img src="${MINI_ICON(m.id)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(m.id)}';" alt="${m.name}" style="cursor:zoom-in;" onclick="openMonZoomModal('box', ${i})">
         <span>${m.name} Lv.${m.level}</span>
-        <span style="font-size:10px;color:#2563eb;">ย้ายเข้าทีม</span>
-      </button>`).join('') : '<div style="font-size:12px;color:#64748b;">PC Box ว่าง</div>';
+        <div style="display:flex;gap:4px;margin-top:2px;">
+          <button type="button" class="gba-item-btn" style="margin:0;padding:2px 6px;font-size:10px;min-height:22px;" onclick="openMonZoomModal('box', ${i})">ดู</button>
+          <button type="button" class="gba-item-btn primary" style="margin:0;padding:2px 6px;font-size:10px;min-height:22px;" onclick="swapBoxWithParty(${i})">เข้าทีม</button>
+        </div>
+      </div>`).join('') : '<div style="font-size:12px;color:#64748b;">PC Box ว่าง</div>';
 
     el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
         <span style="font-size:12px;font-weight:700;color:#0f172a;">ทีมปัจจุบัน (${battleState.party.length}/6)</span>
@@ -28844,6 +28922,7 @@ function renderGbaActiveTabContent() {
       <div class="battle-starter-grid">${partyHtml}</div>${statHtml}
       <div style="font-size:12px;font-weight:700;color:#0f172a;margin:10px 0 6px;">PC Box (${battleState.pcBox.length})</div>
       <div class="battle-starter-grid">${boxHtml}</div>`;
+    if (inspMon) setPokemonSpriteWithFallback(document.getElementById('inspMonAnimImg'), inspMon.id, false, !!inspMon.isShiny);
   } else if (battleState.activeTab === 'mart') {
     const el = document.getElementById('gbaPanelMart');
     if (!el) return;
@@ -29347,6 +29426,51 @@ function confirmPendingEvolution(accept) {
   syncBattleModeUI();
 }
 
+function openMonZoomModal(source, idx) {
+  const arr = source === 'box' ? battleState.pcBox : battleState.party;
+  const mon = arr && arr[idx] ? ensureMonStats(arr[idx]) : null;
+  const modal = document.getElementById('battleMonZoomModal');
+  const body = document.getElementById('battleMonZoomBody');
+  if (!mon || !modal || !body) return;
+  const db = _pokedexStatsDb && _pokedexStatsDb[String(mon.id)];
+  const typesStr = (db && Array.isArray(db.t)) ? db.t.join(' / ') : (mon.type || 'Normal');
+  const bst = (db && Array.isArray(db.s)) ? db.s.reduce((a, b) => a + b, 0) : 0;
+  playPokemonCry(mon.id);
+  body.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <b style="font-size:16px;color:#0f172a;">#${String(mon.id).padStart(4, '0')} ${mon.name}</b>
+        <span style="font-size:12px;font-weight:700;color:#475569;">Lv.${mon.level}</span>
+        ${mon.isShiny ? '<span class="battle-shiny-badge">SHINY</span>' : ''}
+      </div>
+      <button type="button" class="gba-item-btn" style="margin:0;" onclick="closeMonZoomModal()">✕ ปิด</button>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;background:radial-gradient(circle,#eff6ff 0%,#e2e8f0 100%);border-radius:12px;border:1px solid #cbd5e1;">
+      <img id="monZoomAnimSprite" src="${MINI_FALLBACK(mon.id)}" alt="${mon.name}" style="width:136px;height:136px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 8px 12px rgba(15,23,42,0.25));">
+      <div style="margin-top:6px;display:flex;align-items:center;gap:8px;font-size:12px;color:#334155;">
+        <span>ธาตุ: <b>${typesStr}</b>${bst ? ` · BST ${bst}` : ''}</span>
+        <button type="button" class="gba-item-btn" style="margin:0;padding:2px 8px;font-size:11px;min-height:24px;" onclick="playPokemonCry(${mon.id})">ฟังเสียงร้อง</button>
+      </div>
+    </div>
+    <div class="poke-stat-bars">
+      <div class="poke-stat-row"><span>HP ${mon.hp}/${mon.maxHp}</span><div class="poke-stat-track"><div class="poke-stat-fill" style="width:${Math.round((mon.hp/mon.maxHp)*100)}%;background:#22c55e;"></div></div></div>
+      <div class="poke-stat-row"><span>ATK ${mon.atk}</span><div class="poke-stat-track"><div class="poke-stat-fill" style="width:${Math.min(100, Math.round(mon.atk/2))}%"></div></div></div>
+      <div class="poke-stat-row"><span>DEF ${mon.def}</span><div class="poke-stat-track"><div class="poke-stat-fill" style="width:${Math.min(100, Math.round(mon.def/2))}%;background:#f59e0b;"></div></div></div>
+      <div class="poke-stat-row"><span>SPD ${mon.spd}</span><div class="poke-stat-track"><div class="poke-stat-fill" style="width:${Math.min(100, Math.round(mon.spd/2))}%;background:#8b5cf6;"></div></div></div>
+    </div>
+    <div style="font-size:11.5px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px;display:grid;gap:4px;max-height:160px;overflow-y:auto;">
+      <b style="color:#0f172a;">ท่าที่จำได้ (${getMonMoves(mon).length}/4)</b>
+      ${getMonMoves(mon).map(mv => { const info = formatDetailedMoveDesc(mv, battleState.enemy && battleState.enemy.type); return `<div>• <b>${mv.name}</b> (${mv.type}) — ${info.baseLine}<br><span style="color:#64748b;padding-left:10px;">${info.detail}</span></div>`; }).join('')}
+    </div>
+    ${source === 'box' ? `<button type="button" class="gba-item-btn primary" onclick="closeMonZoomModal();swapBoxWithParty(${idx});">ย้าย ${mon.name} เข้าทีมปัจจุบัน</button>` : ''}`;
+  modal.style.display = 'flex';
+  setPokemonSpriteWithFallback(document.getElementById('monZoomAnimSprite'), mon.id, false, !!mon.isShiny);
+}
+
+function closeMonZoomModal() {
+  const modal = document.getElementById('battleMonZoomModal');
+  if (modal) modal.style.display = 'none';
+}
+
 function showMoveLearnOverlay(partyIdx, mon, newMove) {
   _pendingMoveLearn = { partyIdx, newMove };
   prefetchMoveDetail(newMove.name);
@@ -29355,23 +29479,27 @@ function showMoveLearnOverlay(partyIdx, mon, newMove) {
   const desc = document.getElementById('battleMoveLearnDesc');
   const slots = document.getElementById('battleMoveLearnSlots');
   if (!ov || !slots) return;
-  const catLabel = newMove.kind === 'buff' ? 'บัฟ' : (newMove.kind === 'crit' ? 'คริติคอล' : (newMove.kind === 'heal' ? 'ฟื้นฟู' : (newMove.kind === 'status' ? 'สถานะ' : 'โจมตี')));
   const stNew = TYPE_STYLE_MAP[newMove.type] || TYPE_STYLE_MAP.Normal;
+  const enemyType = battleState.enemy && battleState.enemy.type;
+  const newInfo = formatDetailedMoveDesc(newMove, enemyType);
   title.textContent = `${mon.name} ต้องการเรียนรู้ท่า ${newMove.name}!`;
-  desc.innerHTML = `<div style="background:rgba(255,255,255,0.1);border:1px solid rgba(250,204,21,0.55);border-radius:8px;padding:7px 10px;margin:4px 0 6px;text-align:left;">
+  desc.innerHTML = `<div style="background:rgba(255,255,255,0.12);border:1.5px solid rgba(250,204,21,0.7);border-radius:8px;padding:8px 10px;margin:4px 0 6px;text-align:left;">
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
         <span style="padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;background:${stNew.active};color:#fff;">${newMove.type}</span>
-        <b>${newMove.name}</b>
-        <span style="font-size:11px;color:#fde047;">(${catLabel}${newMove.power ? ` · Power ${newMove.power}` : ''})</span>
+        <b style="color:#fff;">${newMove.name}</b>
       </div>
-      <div style="font-size:11.5px;color:#e2e8f0;margin-top:3px;">${newMove.desc || 'ท่าโจมตีมาตรฐาน'}</div>
+      <div style="font-size:11px;color:#fde047;margin-top:3px;">${newInfo.baseLine}</div>
+      <div style="font-size:11.5px;color:#f1f5f9;margin-top:2px;">${newInfo.detail}</div>
     </div>
     <div style="font-size:11.5px;color:#cbd5e1;">เลือก 1 ท่าเดิมด้านล่างเพื่อแทนที่:</div>`;
-  slots.innerHTML = mon.moves.map((m, i) => `
-    <button type="button" class="gba-item-btn" style="margin:0;padding:8px;text-align:left;" onclick="learnMoveInSlot(${i})">
-      <b>${m.name}</b> <span style="font-size:10px;color:#475569;">(${m.type}${m.power ? ` · Pow ${m.power}` : ''})</span><br>
-      <span style="font-size:10.5px;color:#64748b;">${m.desc || 'ท่าโจมตีมาตรฐาน'}</span>
-    </button>`).join('');
+  slots.innerHTML = mon.moves.map((m, i) => {
+    const mInfo = formatDetailedMoveDesc(m, enemyType);
+    return `<button type="button" class="gba-item-btn" style="margin:0;padding:8px;text-align:left;" onclick="learnMoveInSlot(${i})">
+      <b>${m.name}</b> <span style="font-size:10px;color:#475569;">(${m.type})</span><br>
+      <span style="font-size:10px;color:#334155;">${mInfo.baseLine}</span><br>
+      <span style="font-size:10.5px;color:#64748b;">${mInfo.detail}</span>
+    </button>`;
+  }).join('');
   ov.classList.add('show');
 }
 
