@@ -6769,9 +6769,136 @@
     .vfx-burst.slash { background: linear-gradient(135deg, transparent 38%, #ffffff 48%, #f8fafc 52%, transparent 62%); border-radius: 0; }
     .vfx-burst.shadow { background: radial-gradient(circle, #e9d5ff 0%, #9333ea 55%, transparent 72%); }
 
-    .battle-pokeball-fx { position: absolute; width: 34px; height: 34px; image-rendering: pixelated; z-index: 7; display: none; }
-    .battle-pokeball-fx.throwing { display: block; animation: pokeballArcThrow 0.55s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
-    .battle-pokeball-fx.shaking { display: block; right: 20%; top: 32%; animation: pokeballWobble 0.52s ease-in-out infinite; }
+    .battle-pokeball-fx {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      image-rendering: pixelated;
+      z-index: 7;
+      display: none;
+      transform-origin: center bottom;
+      pointer-events: none;
+    }
+    .battle-pokeball-fx.throwing { display: block; animation: pokeballArcThrow 0.52s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; }
+    .battle-pokeball-fx.absorb-flash {
+      display: block;
+      right: 19%;
+      top: 34%;
+      filter: drop-shadow(0 0 14px #ef4444) brightness(1.4);
+      transform: scale(1.25);
+      transition: transform 0.22s ease, filter 0.22s ease;
+    }
+    .battle-pokeball-fx.resting { display: block; right: 19%; top: 34%; }
+    .battle-pokeball-fx.wobble-once { display: block; right: 19%; top: 34%; animation: pokeballSingleShake 0.42s ease-in-out; }
+    .battle-pokeball-fx.caught { display: block; right: 19%; top: 34%; filter: brightness(0.78) drop-shadow(0 0 10px #fde047); }
+    .battle-sprite-enemy.absorbing {
+      transform: scale(0.06) translate(16px, -16px);
+      filter: brightness(2.8) sepia(1) hue-rotate(-50deg) saturate(6);
+      opacity: 0;
+      transition: transform 0.42s cubic-bezier(0.4, 0, 1, 1), filter 0.3s, opacity 0.42s;
+    }
+    .battle-sprite-enemy.pop-out { animation: enemyPopOut 0.44s ease-out; }
+    .vfx-catch-star {
+      position: absolute;
+      font-size: 17px;
+      pointer-events: none;
+      z-index: 8;
+      animation: catchStarPop 0.85s ease-out forwards;
+    }
+    .battle-route-toast {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.88);
+      color: #fde047;
+      border: 1.5px solid rgba(250, 204, 21, 0.5);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .battle-route-toast.show { opacity: 1; }
+    .battle-cutscene-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 11;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(30, 41, 59, 0.94) 50%, rgba(15, 23, 42, 0.98) 100%);
+      color: #ffffff;
+      overflow: hidden;
+      padding: 28px 16px;
+    }
+    .battle-cutscene-overlay.show { display: flex; animation: cutsceneFadeIn 0.25s ease-out; }
+    .cutscene-bar-top, .cutscene-bar-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 22px;
+      background: #020617;
+      z-index: 11;
+    }
+    .cutscene-bar-top { top: 0; border-bottom: 1.5px solid rgba(250, 204, 21, 0.4); }
+    .cutscene-bar-bottom { bottom: 0; border-top: 1.5px solid rgba(250, 204, 21, 0.4); }
+    .cutscene-skip-btn {
+      position: absolute;
+      top: 28px;
+      right: 12px;
+      z-index: 12;
+      background: rgba(15, 23, 42, 0.86);
+      color: #fde047;
+      border: 1.5px solid #fde047;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s, transform 0.14s;
+    }
+    .cutscene-skip-btn:hover { background: #1e293b; transform: scale(1.04); }
+    .cutscene-role-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #ffffff;
+      border: 1px solid #fecaca;
+      margin-bottom: 6px;
+    }
+    .cutscene-trainer-img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
+      animation: cutsceneSlideIn 0.35s ease-out;
+    }
+    .cutscene-dialog-frame {
+      margin-top: 8px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 16px;
+      max-width: 540px;
+      width: 92%;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
 
     /* Overlays: Faint, Evolution, First-Time Onboarding */
     .battle-faint-overlay, .battle-onboarding-overlay, .battle-evo-overlay {
@@ -6840,8 +6967,9 @@
     .gba-cmd-btn {
       min-height: 42px;
       max-height: 46px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      border-bottom-width: 3px;
+      border-radius: 9px;
       font-size: 12.5px;
       font-weight: 700;
       color: #1e293b;
@@ -6852,11 +6980,22 @@
       justify-content: center;
       gap: 5px;
       padding: 6px 8px;
-      transition: all 0.14s;
+      transition: transform 0.12s, box-shadow 0.14s, background 0.14s, border-color 0.14s;
       white-space: nowrap;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
     }
-    .gba-cmd-btn:hover { background: #f8fafc; border-color: #94a3b8; }
-    .gba-cmd-btn.active-tab { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+    .gba-cmd-btn:hover { transform: translateY(-1px); filter: brightness(0.98); }
+    .gba-cmd-btn.active-tab { background: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22); }
+    .gba-cmd-btn.cmd-fight { background: #fff1f2; border-color: #f43f5e; color: #be123c; }
+    .gba-cmd-btn.cmd-fight.active-tab { background: linear-gradient(180deg, #f43f5e 0%, #e11d48 100%); border-color: #9f1239; color: #ffffff; box-shadow: 0 3px 10px rgba(225, 29, 72, 0.28); }
+    .gba-cmd-btn.cmd-bag { background: #fffbeb; border-color: #f59e0b; color: #b45309; }
+    .gba-cmd-btn.cmd-bag.active-tab { background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%); border-color: #92400e; color: #ffffff; box-shadow: 0 3px 10px rgba(217, 119, 6, 0.28); }
+    .gba-cmd-btn.cmd-pokemon { background: #ecfdf5; border-color: #10b981; color: #047857; }
+    .gba-cmd-btn.cmd-pokemon.active-tab { background: linear-gradient(180deg, #10b981 0%, #059669 100%); border-color: #065f46; color: #ffffff; box-shadow: 0 3px 10px rgba(5, 150, 105, 0.28); }
+    .gba-cmd-btn.cmd-mart { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+    .gba-cmd-btn.cmd-mart.active-tab { background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%); border-color: #1e40af; color: #ffffff; box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28); }
+    .gba-cmd-btn.cmd-trainer { background: #f5f3ff; border-color: #8b5cf6; color: #6d28d9; }
+    .gba-cmd-btn.cmd-trainer.active-tab { background: linear-gradient(180deg, #8b5cf6 0%, #7c3aed 100%); border-color: #5b21b6; color: #ffffff; box-shadow: 0 3px 10px rgba(124, 58, 237, 0.28); }
 
     .gba-question-box {
       background: #ffffff;
@@ -7018,31 +7157,39 @@
       align-items: center;
       justify-content: space-between;
       gap: 5px;
-      padding: 4px 8px;
-      border-radius: 7px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: #1e293b;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 2px solid var(--mv-border, #cbd5e1);
+      border-bottom-width: 3px;
+      background: var(--mv-bg, #f8fafc);
+      color: var(--mv-text, #1e293b);
       font-size: 11.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.14s;
+      transition: transform 0.12s, box-shadow 0.14s, background 0.14s, border-color 0.14s;
       overflow: hidden;
     }
-    .gba-move-pill:hover { border-color: #64748b; background: #f1f5f9; }
+    .gba-move-pill:hover { filter: brightness(0.97); transform: translateY(-1px); }
     .gba-move-pill.active {
       border-color: #0f172a;
-      background: #0f172a;
+      background: var(--mv-active, #0f172a);
       color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.22);
+      transform: translateY(-1px);
     }
     .gba-move-pill-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .gba-move-pill-meta {
       font-size: 10px;
       font-weight: 700;
-      padding: 1px 5px;
+      padding: 1px 6px;
       border-radius: 4px;
-      background: rgba(148, 163, 184, 0.22);
+      background: rgba(255, 255, 255, 0.65);
+      color: inherit;
       flex-shrink: 0;
+    }
+    .gba-move-pill.active .gba-move-pill-meta {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
     }
     .battle-team-balls {
       display: none;
@@ -7097,8 +7244,12 @@
     @keyframes battleFaintDrop { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(42px); opacity: 0; } }
     @keyframes vfxFloatUp { 0% { opacity: 1; transform: translateY(0) scale(0.9); } 30% { opacity: 1; transform: translateY(-14px) scale(1.12); } 100% { opacity: 0; transform: translateY(-36px) scale(1); } }
     @keyframes vfxBurstAnim { 0% { opacity: 0.95; transform: scale(0.35); } 60% { opacity: 0.9; transform: scale(1.15); } 100% { opacity: 0; transform: scale(1.4); } }
-    @keyframes pokeballArcThrow { 0% { left: 18%; bottom: 18%; transform: scale(0.9) rotate(0deg); } 50% { left: 50%; bottom: 58%; transform: scale(1.25) rotate(360deg); } 100% { right: 20%; top: 32%; left: auto; bottom: auto; transform: scale(1) rotate(720deg); } }
-    @keyframes pokeballWobble { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-22deg); } 75% { transform: rotate(22deg); } }
+    @keyframes pokeballArcThrow { 0% { left: 18%; bottom: 18%; transform: scale(0.9) rotate(0deg); } 50% { left: 50%; bottom: 58%; transform: scale(1.25) rotate(360deg); } 100% { right: 19%; top: 34%; left: auto; bottom: auto; transform: scale(1) rotate(720deg); } }
+    @keyframes pokeballSingleShake { 0%, 100% { transform: rotate(0deg) translateX(0); } 25% { transform: rotate(-26deg) translateX(-5px); } 65% { transform: rotate(24deg) translateX(5px); } }
+    @keyframes enemyPopOut { 0% { transform: scale(0.15); filter: brightness(3); opacity: 0.2; } 60% { transform: scale(1.12); filter: brightness(1.5); opacity: 1; } 100% { transform: scale(1); filter: brightness(1); opacity: 1; } }
+    @keyframes catchStarPop { 0% { opacity: 1; transform: translate(0, 0) scale(0.6); } 60% { opacity: 1; transform: translate(var(--tx, 16px), var(--ty, -24px)) scale(1.25); } 100% { opacity: 0; transform: translate(var(--tx2, 24px), var(--ty2, -38px)) scale(0.9); } }
+    @keyframes cutsceneFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+    @keyframes cutsceneSlideIn { 0% { transform: translateX(48px) scale(0.9); opacity: 0; } 100% { transform: translateX(0) scale(1); opacity: 1; } }
     @keyframes evoGlowPulse { 0%, 100% { filter: brightness(1) drop-shadow(0 0 8px #fff); transform: scale(1); } 50% { filter: brightness(3) drop-shadow(0 0 24px #fde047); transform: scale(1.1); } }
     .anim-lunge-right { animation: battleLungeRight 0.38s ease; }
     .anim-lunge-left { animation: battleLungeLeft 0.38s ease; }
@@ -7972,6 +8123,19 @@
           <!-- Skill VFX & Floating Damage Layer -->
           <div class="battle-vfx-layer" id="battleVfxLayer"></div>
 
+          <!-- Subtle Route Banner -->
+          <div class="battle-route-toast" id="battleRouteToast"></div>
+
+          <!-- GBA Boss / Gym Cutscene Overlay -->
+          <div class="battle-cutscene-overlay" id="battleCutsceneOverlay">
+            <div class="cutscene-bar-top"></div>
+            <button type="button" class="cutscene-skip-btn" onclick="skipBattleCutscene()">⏭️ ข้าม</button>
+            <div class="cutscene-role-pill" id="battleCutsceneRole">GYM LEADER</div>
+            <img class="cutscene-trainer-img" id="battleCutsceneImg" src="" alt="Boss Trainer">
+            <div class="cutscene-dialog-frame" id="battleCutsceneText">ต้องการท้าประลอง!</div>
+            <div class="cutscene-bar-bottom"></div>
+          </div>
+
           <!-- Evolution Animation Overlay -->
           <div class="battle-evo-overlay" id="battleEvoOverlay">
             <div style="font-size:15px; font-weight:700; color:#fde047;" id="battleEvoTitle">กำลังจะวิวัฒนาการ!</div>
@@ -8016,11 +8180,11 @@
 
           <!-- Compact 5-Button Command Bar -->
           <div class="gba-cmd-bar">
-            <button type="button" class="gba-cmd-btn active-tab" id="gbaTabFight" onclick="switchGbaTab('fight')">FIGHT</button>
-            <button type="button" class="gba-cmd-btn" id="gbaTabBag" onclick="switchGbaTab('bag')">BAG</button>
-            <button type="button" class="gba-cmd-btn" id="gbaTabPokemon" onclick="switchGbaTab('pokemon')">POKéMON</button>
-            <button type="button" class="gba-cmd-btn" id="gbaTabMart" onclick="switchGbaTab('mart')">MART / CENTER</button>
-            <button type="button" class="gba-cmd-btn gba-cmd-trainer" id="gbaTabTrainer" onclick="switchGbaTab('trainer')">TRAINER</button>
+            <button type="button" class="gba-cmd-btn cmd-fight active-tab" id="gbaTabFight" onclick="switchGbaTab('fight')">FIGHT</button>
+            <button type="button" class="gba-cmd-btn cmd-bag" id="gbaTabBag" onclick="switchGbaTab('bag')">BAG</button>
+            <button type="button" class="gba-cmd-btn cmd-pokemon" id="gbaTabPokemon" onclick="switchGbaTab('pokemon')">POKéMON</button>
+            <button type="button" class="gba-cmd-btn cmd-mart" id="gbaTabMart" onclick="switchGbaTab('mart')">MART / CENTER</button>
+            <button type="button" class="gba-cmd-btn cmd-trainer gba-cmd-trainer" id="gbaTabTrainer" onclick="switchGbaTab('trainer')">TRAINER</button>
           </div>
 
           <!-- Full-Width Quiz Question Box -->
@@ -26645,10 +26809,43 @@ const TYPE_LEARNSETS = {
   Fairy: [{ lv: 5, move: 'Psybeam' }, { lv: 10, move: 'Calm Mind' }, { lv: 16, move: 'Dazzling Gleam' }, { lv: 24, move: 'Moonblast' }, { lv: 34, move: 'Recover' }]
 };
 
+const TYPE_STYLE_MAP = {
+  Normal: { bg: '#f1f5f9', border: '#94a3b8', text: '#334155', active: '#475569' },
+  Fire: { bg: '#fff7ed', border: '#f97316', text: '#c2410c', active: '#ea580c' },
+  Water: { bg: '#eff6ff', border: '#3b82f6', text: '#1d4ed8', active: '#2563eb' },
+  Grass: { bg: '#f0fdf4', border: '#22c55e', text: '#15803d', active: '#16a34a' },
+  Electric: { bg: '#fefce8', border: '#eab308', text: '#a16207', active: '#ca8a04' },
+  Ice: { bg: '#ecfeff', border: '#06b6d4', text: '#0e7490', active: '#0891b2' },
+  Fighting: { bg: '#fef2f2', border: '#ef4444', text: '#b91c1c', active: '#dc2626' },
+  Poison: { bg: '#faf5ff', border: '#a855f7', text: '#7e22ce', active: '#9333ea' },
+  Ground: { bg: '#fef3c7', border: '#d97706', text: '#92400e', active: '#b45309' },
+  Flying: { bg: '#eef2ff', border: '#6366f1', text: '#4338ca', active: '#4f46e5' },
+  Psychic: { bg: '#fdf2f8', border: '#ec4899', text: '#be185d', active: '#db2777' },
+  Bug: { bg: '#f7fee7', border: '#84cc16', text: '#4d7c0f', active: '#65a30d' },
+  Rock: { bg: '#f5f5f4', border: '#a8a29e', text: '#44403c', active: '#78716c' },
+  Ghost: { bg: '#f5f3ff', border: '#7c3aed', text: '#5b21b6', active: '#6d28d9' },
+  Dragon: { bg: '#eef2ff', border: '#4f46e5', text: '#3730a3', active: '#4338ca' },
+  Dark: { bg: '#f4f4f5', border: '#52525b', text: '#27272a', active: '#3f3f46' },
+  Steel: { bg: '#f8fafc', border: '#64748b', text: '#334155', active: '#475569' },
+  Fairy: { bg: '#fdf4ff', border: '#d946ef', text: '#a21caf', active: '#c026d3' }
+};
+
+const BATTLE_BGM_TRACKS = {
+  wild: { file: './assets/bgm/battle_bgm.json', label: 'Battle Theme' },
+  gym: { file: './assets/bgm/gym_battle.json', label: 'Gym Battle' },
+  route: { file: './assets/bgm/route_1.json', label: 'Route 1' },
+  center: { file: './assets/bgm/pokemon_center.json', label: 'Pokémon Center' },
+  town: { file: './assets/bgm/pallet_town.json', label: 'Pallet Town' },
+  title: { file: './assets/bgm/title_screen.json', label: 'Title Screen' },
+  league: { file: './assets/bgm/anime_theme.json', label: 'League / Champion' }
+};
+
 let battleState = {
   enabled: false,
   muted: false,
   bgmEnabled: false,
+  skipCutscenes: false,
+  bgmTrackMode: 'auto',
   starterChosen: false,
   trainerAvatar: 'red',
   onboardRegionFilter: 'Kanto',
@@ -26687,7 +26884,16 @@ fetch('./assets/vfx/manifest.json').then(r => r.ok ? r.json() : []).then(arr => 
 let _battleAudioCtx = null;
 let _bgmInterval = null;
 let _bgmStep = 0;
+const _bgmParsedCache = {};
+let _currentBgmTrackKey = null;
+let _bgmNextTick = 0;
+let _bgmNextTickTime = 0;
+let _bgmLoadingTrackKey = null;
 let _cutinTimer = null;
+let _cutsceneTimer = null;
+let _routeToastTimer = null;
+let _lastWildAreaKey = '';
+let _battleCatchInProgress = false;
 let _pokeMetaCache = {};
 try { _pokeMetaCache = JSON.parse(localStorage.getItem(POKEAPI_META_CACHE_KEY) || '{}') || {}; } catch (e) { _pokeMetaCache = {}; }
 
@@ -26797,6 +27003,8 @@ function loadBattleState() {
       battleState.enabled = !!p.enabled;
       battleState.muted = !!p.muted;
       battleState.bgmEnabled = !!p.bgmEnabled;
+      battleState.skipCutscenes = !!p.skipCutscenes;
+      battleState.bgmTrackMode = (p.bgmTrackMode && (p.bgmTrackMode === 'auto' || BATTLE_BGM_TRACKS[p.bgmTrackMode])) ? p.bgmTrackMode : 'auto';
       battleState.starterChosen = !!p.starterChosen;
       battleState.trainerAvatar = TRAINER_AVATARS.some(a => a.slug === p.trainerAvatar) ? p.trainerAvatar : 'red';
       battleState.season = Math.max(1, Number(p.season) || 1);
@@ -26828,6 +27036,8 @@ function saveBattleState() {
       enabled: battleState.enabled,
       muted: battleState.muted,
       bgmEnabled: battleState.bgmEnabled,
+      skipCutscenes: battleState.skipCutscenes,
+      bgmTrackMode: battleState.bgmTrackMode,
       starterChosen: battleState.starterChosen,
       trainerAvatar: battleState.trainerAvatar,
       season: battleState.season,
@@ -26942,6 +27152,10 @@ async function cacheBattleAssetsOffline() {
     './images/battle_bg/bg_meadow.jpg', './images/battle_bg/bg_forest.jpg',
     './images/battle_bg/bg_lake.jpg', './images/battle_bg/bg_cave.jpg',
     './images/battle_bg/bg_gym.jpg', './images/battle_bg/bg_league.jpg',
+    './assets/bgm/battle_bgm.json', './assets/bgm/gym_battle.json',
+    './assets/bgm/pokemon_center.json', './assets/bgm/pallet_town.json',
+    './assets/bgm/route_1.json', './assets/bgm/title_screen.json',
+    './assets/bgm/anime_theme.json',
     ITEM_ICON('potion'), ITEM_ICON('super-potion'), ITEM_ICON('hyper-potion'),
     ITEM_ICON('poke-ball'), ITEM_ICON('great-ball'), ITEM_ICON('ultra-ball')
   ];
@@ -26998,10 +27212,52 @@ function showTrainerCutin(spriteSlug, text, durationMs = 2600) {
   _cutinTimer = setTimeout(() => box.classList.remove('show'), durationMs);
 }
 
+function showRouteToast(text, durationMs = 1900) {
+  const el = document.getElementById('battleRouteToast');
+  if (!el || !text) return;
+  el.textContent = text;
+  el.classList.add('show');
+  if (_routeToastTimer) clearTimeout(_routeToastTimer);
+  _routeToastTimer = setTimeout(() => el.classList.remove('show'), durationMs);
+}
+
+function skipBattleCutscene() {
+  const ov = document.getElementById('battleCutsceneOverlay');
+  if (ov) ov.classList.remove('show');
+  if (_cutsceneTimer) { clearTimeout(_cutsceneTimer); _cutsceneTimer = null; }
+}
+
+function playBossCutscene(spriteSlug, roleLabel, dialogText, durationMs = 2300) {
+  const ov = document.getElementById('battleCutsceneOverlay');
+  const roleEl = document.getElementById('battleCutsceneRole');
+  const imgEl = document.getElementById('battleCutsceneImg');
+  const txtEl = document.getElementById('battleCutsceneText');
+  if (!ov || !imgEl || !txtEl) return;
+  if (roleEl) roleEl.textContent = roleLabel || 'GYM LEADER';
+  imgEl.src = TRAINER_SPRITE(spriteSlug || 'acetrainer');
+  imgEl.onerror = function () { this.onerror = null; this.src = TRAINER_SPRITE('red'); };
+  txtEl.textContent = dialogText || 'ต้องการท้าประลอง!';
+  ov.classList.add('show');
+  playBattleSfx('launch');
+  if (_cutsceneTimer) clearTimeout(_cutsceneTimer);
+  _cutsceneTimer = setTimeout(() => skipBattleCutscene(), durationMs);
+}
+
+function toggleBattleCutscenes() {
+  battleState.skipCutscenes = !battleState.skipCutscenes;
+  saveBattleState();
+  renderGbaActiveTabContent();
+}
+
 function spawnCurrentStageEnemy(playCry = true) {
   const stage = getCurrentStageMeta();
   const activeMon = getActiveMon();
   if (stage.mode === 'wild') {
+    const areaKey = `${battleState.season}_${battleState.regionIdx}_${battleState.cityIdx}_${stage.isRetreated ? 'farm' : 'wild'}`;
+    if (playCry && battleState.enabled && _lastWildAreaKey && _lastWildAreaKey !== areaKey) {
+      showRouteToast(`🌿 ${stage.chip}`);
+    }
+    _lastWildAreaKey = areaKey;
     const { id, rarity } = rollWeightedWildPokemon();
     const lv = getBalancedTargetLevel('wild');
     const maxHp = 52 + (lv * 12) + (rarity === 'legendary' ? 28 : (rarity === 'rare' ? 12 : 0));
@@ -27059,7 +27315,12 @@ function spawnCurrentStageEnemy(playCry = true) {
     });
     if (playCry && battleState.enabled) {
       playPokemonCry(battleState.enemy.id);
-      showTrainerCutin(battleState.enemy.trainerSprite, `${battleState.enemy.ownerLabel}: "มี ${team.length} ตัว! ส่ง ${battleState.enemy.name} ออกมา!"`, 2800);
+      if ((stage.mode === 'gym' || stage.mode === 'league') && !battleState.skipCutscenes) {
+        const role = stage.mode === 'league' ? 'POKéMON LEAGUE' : 'GYM LEADER';
+        playBossCutscene(battleState.enemy.trainerSprite, role, `${battleState.enemy.ownerLabel} ต้องการท้าสู้! (ส่ง ${battleState.enemy.name} ลงสนาม!)`);
+      } else {
+        showTrainerCutin(battleState.enemy.trainerSprite, `${battleState.enemy.ownerLabel}: "มี ${team.length} ตัว! ส่ง ${battleState.enemy.name} ออกมา!"`, 2800);
+      }
     }
   }
   if (activeMon && battleState.enemy) {
@@ -27081,53 +27342,139 @@ function playPokemonCry(id) {
   } catch (e) {}
 }
 
-function startBattleBgm() {
+function resolveDesiredBgmTrack() {
+  if (battleState.bgmTrackMode && battleState.bgmTrackMode !== 'auto' && BATTLE_BGM_TRACKS[battleState.bgmTrackMode]) {
+    return battleState.bgmTrackMode;
+  }
+  if (!battleState.starterChosen) return 'title';
+  if (battleState.activeTab === 'mart') return 'center';
+  if (battleState.activeTab === 'trainer') return 'town';
+  const stage = getCurrentStageMeta();
+  if (stage.mode === 'league') return 'league';
+  if (stage.mode === 'gym' || stage.mode === 'trainer') return 'gym';
+  if (battleState.activeTab === 'pokemon' || battleState.activeTab === 'bag') return 'route';
+  return 'wild';
+}
+
+async function loadBgmTrackJson(trackKey) {
+  if (_bgmParsedCache[trackKey]) return _bgmParsedCache[trackKey];
+  const meta = BATTLE_BGM_TRACKS[trackKey] || BATTLE_BGM_TRACKS.wild;
+  const res = await fetch(meta.file);
+  if (!res.ok) throw new Error('BGM HTTP ' + res.status);
+  const raw = await res.json();
+  const tickMap = new Map();
+  let maxTick = 0;
+  (raw.notes || []).forEach(([tick, midi, ch]) => {
+    const t = Number(tick) || 0;
+    if (t > maxTick) maxTick = t;
+    if (!tickMap.has(t)) tickMap.set(t, []);
+    tickMap.get(t).push([Number(midi) || 60, Number(ch) || 0]);
+  });
+  const parsed = {
+    name: raw.name || meta.label,
+    tickSec: 1 / Math.max(2, Number(raw.tempo) || 10),
+    tickMap,
+    maxTick: Math.max(1, maxTick)
+  };
+  _bgmParsedCache[trackKey] = parsed;
+  return parsed;
+}
+
+function scheduleBgmMidiNote(midi, ch, whenSec, durSec) {
+  if (!_battleAudioCtx || _battleAudioCtx.state !== 'running') return;
+  try {
+    const freq = 440 * Math.pow(2, (midi - 69) / 12);
+    if (!Number.isFinite(freq) || freq < 35 || freq > 4200) return;
+    const osc = _battleAudioCtx.createOscillator();
+    const gain = _battleAudioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, whenSec);
+    const vol = (ch === 0) ? 0.026 : 0.016;
+    const endT = whenSec + durSec;
+    gain.gain.setValueAtTime(0.0005, whenSec);
+    gain.gain.linearRampToValueAtTime(vol, whenSec + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0005, endT);
+    osc.connect(gain);
+    gain.connect(_battleAudioCtx.destination);
+    osc.start(whenSec);
+    osc.stop(endT + 0.01);
+  } catch (e) {}
+}
+
+async function startBattleBgm(trackKey) {
+  const desired = trackKey || resolveDesiredBgmTrack();
+  if (!battleState.bgmEnabled || !battleState.enabled || (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam')) {
+    stopBattleBgm();
+    return;
+  }
+  if (_bgmInterval && _currentBgmTrackKey === desired) return;
+  if (_bgmLoadingTrackKey === desired) return;
   stopBattleBgm();
-  if (!battleState.bgmEnabled || !battleState.enabled || (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam')) return;
+  _bgmLoadingTrackKey = desired;
+
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
+    if (!AudioCtx) { _bgmLoadingTrackKey = null; return; }
     if (!_battleAudioCtx) _battleAudioCtx = new AudioCtx();
-    if (_battleAudioCtx.state === 'suspended') _battleAudioCtx.resume();
-    const melodies = {
-      wild: [330, 392, 440, 392, 523, 494, 440, 392, 349, 440, 494, 440, 392, 330, 294, 330],
-      trainer: [392, 440, 494, 587, 523, 494, 440, 392, 440, 494, 587, 659, 587, 523, 494, 440],
-      league: [294, 349, 440, 587, 523, 440, 392, 349, 330, 392, 494, 659, 587, 523, 494, 440]
-    };
+    if (_battleAudioCtx.state === 'suspended') _battleAudioCtx.resume().catch(() => {});
+
+    const track = await loadBgmTrackJson(desired);
+    _bgmLoadingTrackKey = null;
+    if (!battleState.bgmEnabled || !battleState.enabled || (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam')) return;
+    if (desired !== resolveDesiredBgmTrack()) {
+      startBattleBgm(resolveDesiredBgmTrack());
+      return;
+    }
+
+    _currentBgmTrackKey = desired;
+    _bgmNextTick = 0;
+    _bgmNextTickTime = _battleAudioCtx.currentTime + 0.04;
+
     _bgmInterval = setInterval(() => {
       if (!battleState.bgmEnabled || !battleState.enabled || (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam')) {
-        stopBattleBgm(); return;
+        stopBattleBgm();
+        return;
       }
       if (!_battleAudioCtx || _battleAudioCtx.state !== 'running') return;
-      const stage = getCurrentStageMeta();
-      const seq = stage.mode === 'league' ? melodies.league : ((stage.mode === 'trainer' || stage.mode === 'gym') ? melodies.trainer : melodies.wild);
-      const freq = seq[_bgmStep % seq.length];
-      _bgmStep++;
-      const now = _battleAudioCtx.currentTime;
-      const osc = _battleAudioCtx.createOscillator();
-      const gain = _battleAudioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.022, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
-      osc.connect(gain);
-      gain.connect(_battleAudioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.17);
-    }, 190);
-  } catch (e) {}
+      const horizon = _battleAudioCtx.currentTime + 0.14;
+      if (_bgmNextTickTime < _battleAudioCtx.currentTime - 0.3) {
+        _bgmNextTickTime = _battleAudioCtx.currentTime + 0.02;
+      }
+      const noteDur = Math.min(0.28, track.tickSec * 2.2);
+      while (_bgmNextTickTime < horizon) {
+        const notes = track.tickMap.get(_bgmNextTick);
+        if (notes && notes.length) {
+          notes.slice(0, 6).forEach(([midi, ch]) => scheduleBgmMidiNote(midi, ch, _bgmNextTickTime, noteDur));
+        }
+        _bgmNextTick++;
+        if (_bgmNextTick > track.maxTick) _bgmNextTick = 0;
+        _bgmNextTickTime += track.tickSec;
+      }
+    }, 50);
+  } catch (e) {
+    _bgmLoadingTrackKey = null;
+  }
 }
 
 function stopBattleBgm() {
   if (_bgmInterval) { clearInterval(_bgmInterval); _bgmInterval = null; }
+  _currentBgmTrackKey = null;
 }
 
 function updateBattleBgmTheme() {
   if (battleState.bgmEnabled && battleState.enabled && (typeof appQuizMode === 'undefined' || appQuizMode !== 'exam')) {
-    if (!_bgmInterval) startBattleBgm();
+    const desired = resolveDesiredBgmTrack();
+    if (!_bgmInterval || _currentBgmTrackKey !== desired) startBattleBgm(desired);
   } else {
     stopBattleBgm();
   }
+}
+
+function setBattleBgmTrackMode(mode) {
+  battleState.bgmTrackMode = (mode && (mode === 'auto' || BATTLE_BGM_TRACKS[mode])) ? mode : 'auto';
+  saveBattleState();
+  updateBattleBgmTheme();
+  renderGbaActiveTabContent();
 }
 
 function toggleBattleBgm() {
@@ -27171,6 +27518,7 @@ function getHpBarClass(pct) {
 }
 
 function selectOnboardAvatar(slug) {
+  if (battleState.starterChosen) return;
   battleState.trainerAvatar = slug;
   saveBattleState();
   syncBattleModeUI();
@@ -27421,6 +27769,7 @@ function switchGbaTab(tab) {
     if (btn) btn.classList.toggle('active-tab', t === tab);
     if (panel) panel.style.display = (t === tab) ? 'block' : 'none';
   });
+  updateBattleBgmTheme();
   renderGbaActiveTabContent();
 }
 
@@ -27500,7 +27849,9 @@ function renderGbaActiveTabContent() {
       const isAct = idx === selMoveIdx;
       const eff = (battleState.enemy && (!m.kind || m.kind === 'dmg')) ? getTypeMultiplier(m.type, battleState.enemy.type) : 1;
       const meta = (m.kind === 'buff' || m.kind === 'crit') ? 'BUFF' : (m.kind === 'heal' ? 'HEAL' : (eff > 1 ? '2x' : (eff < 1 ? '0.5x' : `${m.type}`)));
-      moveStripHtml += `<button type="button" class="gba-move-pill${isAct ? ' active' : ''}" onclick="selectPartnerMove(${idx})" title="${m.desc || `${m.type} · Power ${m.power}`}">
+      const st = TYPE_STYLE_MAP[m.type] || TYPE_STYLE_MAP.Normal;
+      const pillStyle = `--mv-bg:${st.bg};--mv-border:${st.border};--mv-text:${st.text};--mv-active:${st.active};`;
+      moveStripHtml += `<button type="button" class="gba-move-pill${isAct ? ' active' : ''}" style="${pillStyle}" onclick="selectPartnerMove(${idx})" title="${m.desc || `${m.type} · Power ${m.power}`}">
         <span class="gba-move-pill-name">${m.name}</span>
         <span class="gba-move-pill-meta">${meta}</span>
       </button>`;
@@ -27629,22 +27980,31 @@ function renderGbaActiveTabContent() {
         <div><div>${c.gym.badge}</div><div style="font-size:10px;">${c.gym.leader}</div></div>
       </div>`;
     }).join('');
-    const avatarGrid = TRAINER_AVATARS.map(a => `
-      <button type="button" class="battle-starter-card${battleState.trainerAvatar === a.slug ? ' selected' : ''}" style="padding:4px;" onclick="selectOnboardAvatar('${a.slug}')">
-        <img src="${TRAINER_SPRITE(a.slug)}" alt="${a.name}" style="width:36px;height:36px;">
-        <span style="font-size:10.5px;">${a.name}</span>
-      </button>`).join('');
+    const curAv = TRAINER_AVATARS.find(a => a.slug === battleState.trainerAvatar) || TRAINER_AVATARS[0];
+    const bgmOptions = `<option value="auto"${battleState.bgmTrackMode === 'auto' ? ' selected' : ''}>อัตโนมัติตามฉาก</option>`
+      + Object.entries(BATTLE_BGM_TRACKS).map(([k, v]) => `<option value="${k}"${battleState.bgmTrackMode === k ? ' selected' : ''}>${v.label}</option>`).join('');
     el.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:8px 10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;">
         <div style="display:flex;align-items:center;gap:10px;">
           <img src="${TRAINER_SPRITE(battleState.trainerAvatar)}" style="width:52px;height:52px;image-rendering:pixelated;background:#e2e8f0;border-radius:8px;">
-          <div><b style="font-size:13.5px;color:#0f172a;">${getTrainerUsername()}</b><div style="font-size:11.5px;color:#475569;">${stageMeta.chip}</div></div>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <b style="font-size:13.5px;color:#0f172a;">${getTrainerUsername()}</b>
+              <span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd;">🔒 ${curAv.name} (ล็อกแล้ว)</span>
+            </div>
+            <div style="font-size:11.5px;color:#475569;">${stageMeta.chip}</div>
+          </div>
         </div>
         <div style="font-size:12px;font-weight:600;color:#1e293b;">Champion ${battleState.leagueWins} สมัย · ตอบถูก ${battleState.totalCorrect} · Pokédex ${Object.keys(battleState.caughtMap).length}</div>
       </div>
       <div style="font-size:12px;font-weight:700;color:#0f172a;">เข็มกลัด ${reg.name} (${battleState.badges.length}/8)</div>
       <div class="trainer-badge-grid" style="margin-bottom:10px;">${badgeGrid}</div>
-      <div style="font-size:12px;font-weight:700;color:#0f172a;margin-bottom:6px;">เปลี่ยนหน้าตา Trainer</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;">${avatarGrid}</div>`;
+      <div style="padding:8px 10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <button type="button" class="gba-item-btn" style="margin:0;" onclick="toggleBattleCutscenes()">🎬 คัตซีนบอส/ยิม: ${battleState.skipCutscenes ? 'ปิด (ข้ามอัตโนมัติ)' : 'เปิด'}</button>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#0f172a;">
+          🎵 เพลง BGM:
+          <select onchange="setBattleBgmTrackMode(this.value)" style="padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;background:#fff;color:#0f172a;font-family:inherit;">${bgmOptions}</select>
+        </label>
+      </div>`;
   }
 }
 
@@ -27780,6 +28140,15 @@ function triggerBattleAnim(el, animClass, durationMs = 450) {
   if (animClass !== 'anim-faint-drop') setTimeout(() => el.classList.remove(animClass), durationMs);
 }
 
+function playPokemonCry(id) {
+  if (battleState.muted || !id) return;
+  try {
+    const audio = new Audio(`https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${id}.ogg`);
+    audio.volume = 0.25;
+    audio.play().catch(() => {});
+  } catch (e) {}
+}
+
 function playBattleSfx(type) {
   if (battleState.muted) return;
   try {
@@ -27807,6 +28176,16 @@ function playBattleSfx(type) {
     else if (type === 'faint') { playTone(392, 0, 0.12, 'square', 0.06); playTone(330, 0.12, 0.12, 'square', 0.06); playTone(262, 0.24, 0.22, 'square', 0.06); }
     else if (type === 'victory') { playTone(523, 0, 0.09, 'square', 0.06); playTone(659, 0.09, 0.09, 'square', 0.06); playTone(784, 0.18, 0.09, 'square', 0.06); playTone(1046, 0.27, 0.22, 'square', 0.07); }
     else if (type === 'heal') { playTone(587, 0, 0.09, 'triangle', 0.07); playTone(587, 0.11, 0.09, 'triangle', 0.07); playTone(784, 0.22, 0.16, 'triangle', 0.07); }
+    else if (type === 'ball_absorb') { playTone(960, 0, 0.26, 'triangle', 0.06, 240); }
+    else if (type === 'ball_shake') { playTone(698, 0, 0.07, 'triangle', 0.065, 932); playTone(1046, 0.03, 0.07, 'sine', 0.04, 1175); }
+    else if (type === 'ball_caught') {
+      playTone(1318, 0, 0.11, 'sine', 0.07);
+      playTone(523, 0.1, 0.08, 'square', 0.05);
+      playTone(659, 0.18, 0.08, 'square', 0.05);
+      playTone(784, 0.26, 0.08, 'square', 0.05);
+      playTone(1046, 0.34, 0.24, 'square', 0.065);
+    }
+    else if (type === 'ball_break') { playTone(360, 0, 0.18, 'sawtooth', 0.06, 150); }
   } catch (e) {}
 }
 
@@ -28033,9 +28412,12 @@ function useBagItem(itemId) {
     syncBattleModeUI();
   } else if (itemId === 'pokeball' || itemId === 'greatball' || itemId === 'ultraball') {
     const e = battleState.enemy;
-    if (!e || e.kind !== 'wild') return;
+    if (!e || e.kind !== 'wild' || _battleCatchInProgress) return;
+    _battleCatchInProgress = true;
     battleState.bag[itemId]--;
     const prob = getCatchProbability(itemId);
+    const caught = Math.random() < prob;
+    const totalShakes = caught ? 3 : (1 + Math.floor(Math.random() * 3));
     const eSprite = document.getElementById('battleEnemySprite');
     const pokeballFx = document.getElementById('battlePokeballFx');
     if (pokeballFx) {
@@ -28043,19 +28425,52 @@ function useBagItem(itemId) {
       pokeballFx.className = 'battle-pokeball-fx throwing';
     }
     playBattleSfx('launch');
-    setBattleDialog(`ปาบอลออกไป (โอกาส ${Math.round(prob * 100)}%)`);
+    setBattleDialog(`ปาบอลออกไป! (โอกาส ${Math.round(prob * 100)}%)`);
     saveBattleState();
     syncBattleModeUI();
 
     setTimeout(() => {
-      if (eSprite) eSprite.style.opacity = '0.15';
-      if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx shaking';
-      playBattleSfx('hit');
-    }, 550);
+      if (eSprite) eSprite.classList.add('absorbing');
+      if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx absorb-flash';
+      playBattleSfx('ball_absorb');
+    }, 520);
 
     setTimeout(() => {
-      if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx';
-      if (Math.random() < prob) {
+      if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx resting';
+    }, 920);
+
+    for (let s = 1; s <= totalShakes; s++) {
+      setTimeout(() => {
+        if (pokeballFx) {
+          pokeballFx.className = 'battle-pokeball-fx resting';
+          void pokeballFx.offsetWidth;
+          pokeballFx.className = 'battle-pokeball-fx wobble-once';
+        }
+        playBattleSfx('ball_shake');
+        setBattleDialog(`ติ๊ง... (${s}/3)`);
+      }, 1050 + (s - 1) * 600);
+    }
+
+    const resolveMs = 1050 + (totalShakes - 1) * 600 + 550;
+    setTimeout(() => {
+      if (caught) {
+        if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx caught';
+        const vfxLayer = document.getElementById('battleVfxLayer');
+        if (vfxLayer) {
+          [[-22, -26], [20, -28], [0, -34]].forEach(([tx, ty]) => {
+            const st = document.createElement('div');
+            st.className = 'vfx-catch-star';
+            st.textContent = '✨';
+            st.style.right = '20%';
+            st.style.top = '30%';
+            st.style.setProperty('--tx', `${tx}px`);
+            st.style.setProperty('--ty', `${ty}px`);
+            st.style.setProperty('--tx2', `${Math.round(tx * 1.4)}px`);
+            st.style.setProperty('--ty2', `${Math.round(ty * 1.5)}px`);
+            vfxLayer.appendChild(st);
+            setTimeout(() => st.remove(), 900);
+          });
+        }
         battleState.caughtMap[e.id] = { id: e.id, name: e.name, type: e.type };
         const newMon = ensureMonStats({ id: e.id, starterId: null, name: e.name, type: e.type, level: e.level, exp: 0, isStarter: false });
         newMon.hp = newMon.maxHp;
@@ -28064,23 +28479,35 @@ function useBagItem(itemId) {
         else battleState.pcBox.push(newMon);
         const leveledUp = awardBattleExp(mon, 45 + e.level * 8, battleState.activePartyIdx);
         const stageReward = advanceStoryStageAfterWin();
-        playBattleSfx('victory');
+        playBattleSfx('ball_caught');
         playPokemonCry(e.id);
-        setBattleDialog(`จับ ${e.name} เข้า ${dest} สำเร็จ!${stageReward}${leveledUp ? ` Lv.${mon.level}` : ''}`);
+        setBattleDialog(`ปิ๊ง! จับ ${e.name} เข้า ${dest} สำเร็จ!${stageReward}${leveledUp ? ` Lv.${mon.level}` : ''}`);
+        saveBattleState();
+        syncBattleModeUI();
         setTimeout(() => {
-          if (eSprite) eSprite.style.opacity = '1';
+          if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx';
+          if (eSprite) eSprite.classList.remove('absorbing');
+          _battleCatchInProgress = false;
           spawnCurrentStageEnemy(true);
           saveBattleState();
           syncBattleModeUI();
-        }, 900);
+        }, 1100);
       } else {
-        if (eSprite) eSprite.style.opacity = '1';
-        playBattleSfx('faint');
-        setBattleDialog(`${e.name} หลุดออกจากบอล!`);
+        if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx';
+        if (eSprite) {
+          eSprite.classList.remove('absorbing');
+          eSprite.classList.remove('pop-out');
+          void eSprite.offsetWidth;
+          eSprite.classList.add('pop-out');
+          setTimeout(() => eSprite.classList.remove('pop-out'), 460);
+        }
+        _battleCatchInProgress = false;
+        playBattleSfx('ball_break');
+        setBattleDialog(`เสียดาย! ${e.name} หลุดออกจากบอล!`);
         saveBattleState();
         syncBattleModeUI();
       }
-    }, 1550);
+    }, resolveMs);
   }
 }
 
