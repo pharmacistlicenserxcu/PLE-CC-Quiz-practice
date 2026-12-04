@@ -27612,9 +27612,58 @@ function getZonePreviewIds(biome) {
 }
 
 let _flyRegionFilter = 'all';
+let _flyMissingOnly = false;
+let _flyExpandedZone = null;
+
+const BIOME_TYPES_MAP = {
+  'bg_lake.jpg': ['Water', 'Ice'],
+  'bg_forest.jpg': ['Grass', 'Bug', 'Poison', 'Fairy'],
+  'bg_cave.jpg': ['Rock', 'Ground', 'Steel', 'Dark', 'Ghost', 'Psychic', 'Dragon'],
+  'bg_meadow.jpg': ['Normal', 'Flying', 'Electric', 'Fire', 'Fighting']
+};
+
+function getZoneWildPool(regionIdx, biome) {
+  const genNum = (Number(regionIdx) || 0) + 1;
+  const range = (typeof POKEDEX_GEN_RANGES !== 'undefined' && POKEDEX_GEN_RANGES[String(genNum)]) ? POKEDEX_GEN_RANGES[String(genNum)] : [1, 151];
+  const allowedTypes = BIOME_TYPES_MAP[biome] || BIOME_TYPES_MAP['bg_meadow.jpg'];
+  if (!_pokedexStatsDb) {
+    const fallback = BIOME_WILD_POOLS[biome] || RARITY_POOLS.common;
+    return fallback.map(id => ({ id, bst: 400, rarity: 'common' }));
+  }
+  const pool = [];
+  for (let id = range[0]; id <= range[1]; id++) {
+    const db = _pokedexStatsDb[String(id)];
+    if (!db || !Array.isArray(db.t)) continue;
+    if (!db.t.some(t => allowedTypes.includes(t))) continue;
+    const bst = Array.isArray(db.s) ? db.s.reduce((a, b) => a + b, 0) : 400;
+    const rarity = bst >= 580 ? 'legendary' : (bst >= 480 ? 'rare' : (bst >= 380 ? 'uncommon' : 'common'));
+    pool.push({ id, bst, rarity });
+  }
+  if (!pool.length) {
+    for (let id = range[0]; id <= range[1]; id++) {
+      const db = _pokedexStatsDb[String(id)];
+      if (!db) continue;
+      const bst = Array.isArray(db.s) ? db.s.reduce((a, b) => a + b, 0) : 400;
+      pool.push({ id, bst, rarity: bst >= 580 ? 'legendary' : (bst >= 480 ? 'rare' : (bst >= 380 ? 'uncommon' : 'common')) });
+    }
+  }
+  return pool;
+}
 
 function setFlyRegionFilter(regVal) {
   _flyRegionFilter = regVal;
+  _flyExpandedZone = null;
+  openBattleFlyModal();
+}
+
+function toggleFlyMissingFilter() {
+  _flyMissingOnly = !_flyMissingOnly;
+  _flyExpandedZone = null;
+  openBattleFlyModal();
+}
+
+function toggleFlyZoneExpand(zKey) {
+  _flyExpandedZone = (_flyExpandedZone === zKey) ? null : zKey;
   openBattleFlyModal();
 }
 
@@ -27643,35 +27692,62 @@ function openBattleFlyModal() {
       if (!unlockedRegSet.has(idx)) return;
       tabsHtml += `<button type="button" class="gba-item-btn${String(_flyRegionFilter) === String(idx) ? ' primary' : ''}" style="margin:0;padding:3px 9px;font-size:11px;min-height:28px;" onclick="setFlyRegionFilter('${idx}')">${r.name}</button>`;
     });
+    tabsHtml += `<button type="button" class="gba-item-btn${_flyMissingOnly ? ' primary' : ''}" style="margin:0;padding:3px 9px;font-size:11px;min-height:28px;margin-left:auto;" onclick="toggleFlyMissingFilter()">เฉพาะเมืองที่ยังมีตัวใหม่</button>`;
     tabsEl.innerHTML = tabsHtml;
   }
 
-  const filteredZones = _flyRegionFilter === 'all'
+  let filteredZones = _flyRegionFilter === 'all'
     ? battleState.unlockedZones
     : battleState.unlockedZones.filter(z => String(z.split(':')[0]) === String(_flyRegionFilter));
 
-  listEl.innerHTML = filteredZones.map(zKey => {
+  const caughtMap = battleState.caughtMap || {};
+  const cards = filteredZones.map(zKey => {
     const [rStr, cStr] = zKey.split(':');
     const rIdx = Number(rStr) || 0;
     const cIdx = Number(cStr) || 0;
     const reg = BATTLE_REGIONS[rIdx] || BATTLE_REGIONS[0];
     const city = reg.cities[cIdx] || reg.cities[0];
+    const pool = getZoneWildPool(rIdx, city.biome);
+    const caughtInZone = pool.filter(p => !!caughtMap[p.id]).length;
+    if (_flyMissingOnly && caughtInZone >= pool.length) return '';
+
     const isHere = battleState.flyZoneId ? (battleState.flyZoneId === zKey) : (zKey === latestKey);
-    const biomeLabel = city.biome === 'bg_lake.jpg' ? 'Lake / Water' : (city.biome === 'bg_forest.jpg' ? 'Forest / Grass' : (city.biome === 'bg_cave.jpg' ? 'Cave / Rock' : 'Meadow'));
-    const previewHtml = getZonePreviewIds(city.biome).map(pid => {
-      const db = _pokedexStatsDb && _pokedexStatsDb[String(pid)];
-      const nm = db ? db.n : `#${pid}`;
-      return `<img src="${MINI_ICON(pid)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(pid)}';" title="${nm}" style="width:26px;height:26px;image-rendering:pixelated;">`;
+    const biomeTypes = (BIOME_TYPES_MAP[city.biome] || ['Normal']).slice(0, 3).join(' / ');
+    const featured = pool.slice(0, 5);
+    const previewHtml = featured.map(p => {
+      const db = _pokedexStatsDb && _pokedexStatsDb[String(p.id)];
+      const nm = db ? db.n : `#${p.id}`;
+      return `<img src="${MINI_ICON(p.id)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(p.id)}';" title="${nm}" style="width:26px;height:26px;image-rendering:pixelated;${caughtMap[p.id] ? '' : 'opacity:0.7;'}">`;
     }).join('');
+
+    const isExpanded = _flyExpandedZone === zKey;
+    const expandedHtml = isExpanded ? `<div style="width:100%;margin-top:6px;padding-top:6px;border-top:1px dashed #cbd5e1;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px;max-height:150px;overflow-y:auto;">
+      ${pool.map(p => {
+        const db = _pokedexStatsDb && _pokedexStatsDb[String(p.id)];
+        const nm = db ? db.n : `#${p.id}`;
+        const has = !!caughtMap[p.id];
+        return `<div style="display:flex;align-items:center;gap:4px;font-size:10px;padding:2px 4px;border-radius:5px;background:${has ? '#ecfdf5' : '#fff'};border:1px solid ${has ? '#6ee7b7' : '#e2e8f0'};color:${has ? '#065f46' : '#475569'};">
+          <img src="${MINI_ICON(p.id)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(p.id)}';" style="width:20px;height:20px;image-rendering:pixelated;flex-shrink:0;">
+          <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${nm}</span>
+        </div>`;
+      }).join('')}
+    </div>` : '';
+
     return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1.5px solid ${isHere ? '#2563eb' : '#cbd5e1'};background:${isHere ? '#eff6ff' : '#f8fafc'};border-radius:10px;flex-wrap:wrap;">
-      <div>
+      <div style="min-width:0;flex:1;">
         <div style="font-size:13px;font-weight:700;color:#0f172a;">${reg.name} · ${city.name} ${zKey === latestKey ? '<span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 6px;border-radius:999px;">จุดล่าสุด</span>' : ''}</div>
-        <div style="font-size:11px;color:#64748b;">Biome: ${biomeLabel} · พบได้:</div>
-        <div style="display:flex;align-items:center;gap:4px;margin-top:2px;">${previewHtml}</div>
+        <div style="font-size:11px;color:#64748b;">${biomeTypes} · จับแล้ว <b>${caughtInZone}/${pool.length}</b> ตัว</div>
+        <div style="display:flex;align-items:center;gap:4px;margin-top:3px;flex-wrap:wrap;">
+          ${previewHtml}
+          <button type="button" class="gba-item-btn" style="margin:0;padding:2px 7px;font-size:10px;min-height:22px;" onclick="toggleFlyZoneExpand('${zKey}')">${isExpanded ? 'ซ่อนรายชื่อ' : `ดูรายชื่อทั้งหมด (${pool.length})`}</button>
+        </div>
       </div>
       <button type="button" class="gba-item-btn ${isHere ? '' : 'primary'}" style="margin:0;" ${isHere ? 'disabled' : ''} onclick="flyToZone('${zKey}')">${isHere ? 'อยู่ที่นี่' : 'Fly ไปที่นี่'}</button>
+      ${expandedHtml}
     </div>`;
-  }).join('');
+  }).filter(Boolean);
+
+  listEl.innerHTML = cards.length ? cards.join('') : '<div style="text-align:center;color:#64748b;padding:20px;font-size:12.5px;">ไม่พบเมืองที่ยังมีตัวใหม่ในตัวกรองนี้</div>';
   modal.style.display = 'flex';
 }
 
@@ -27859,6 +27935,16 @@ function rollWeightedWildPokemon(stage) {
   if (r >= 0.995) rarity = (playerLv >= 25) ? 'legendary' : 'rare';
   else if (r >= 0.96) rarity = 'rare';
   else if (r >= 0.78) rarity = 'uncommon';
+
+  if (_pokedexStatsDb && stage) {
+    const zonePool = getZoneWildPool(stage.regionIdx || 0, stage.biome || 'bg_meadow.jpg');
+    const tierPool = zonePool.filter(p => p.rarity === rarity);
+    const pickPool = tierPool.length ? tierPool : (rarity === 'legendary' ? zonePool.filter(p => p.rarity === 'rare') : zonePool);
+    if (pickPool.length) {
+      const picked = pickPool[Math.floor(Math.random() * pickPool.length)];
+      return { id: picked.id, rarity: picked.rarity };
+    }
+  }
 
   const basePool = RARITY_POOLS[rarity];
   if (rarity !== 'legendary' && stage && stage.biome && BIOME_WILD_POOLS[stage.biome]) {
