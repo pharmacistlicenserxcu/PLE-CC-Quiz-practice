@@ -27016,7 +27016,7 @@ const BATTLE_BGM_TRACKS = {
 };
 
 const POKEAPI_EVO_CACHE_KEY = 'ple_pokeapi_evo_cache_v1';
-const POKEAPI_MOVES_CACHE_KEY = 'ple_pokeapi_moves_cache_v1';
+const POKEAPI_MOVES_CACHE_KEY = 'ple_pokeapi_moves_cache_v2';
 const POKEAPI_MOVE_DETAIL_CACHE_KEY = 'ple_pokeapi_move_detail_v1';
 const MINI_ICON = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-viii/icons/${id}.png`;
 const MINI_FALLBACK = (id) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
@@ -27205,10 +27205,14 @@ function prefetchMoveDetail(moveName) {
       const kind = healing > 0 ? 'heal' : (ailment && ailment !== 'none' && !rawPow ? 'status' : (dc === 'status' && !rawPow ? 'buff' : 'dmg'));
       _pokeMoveDetailCache[slug] = { type: t, power: scaledPow, acc, maxPp, kind, desc };
       try { localStorage.setItem(POKEAPI_MOVE_DETAIL_CACHE_KEY, JSON.stringify(_pokeMoveDetailCache)); } catch (e) {}
-      const active = getActiveMon();
-      if (active && Array.isArray(active.moves)) {
-        let changed = false;
-        active.moves.forEach(mv => {
+      const allOwned = [
+        ...(Array.isArray(battleState.party) ? battleState.party : []),
+        ...(Array.isArray(battleState.pcBox) ? battleState.pcBox : [])
+      ];
+      let changed = false;
+      allOwned.forEach(monItem => {
+        if (!monItem || !Array.isArray(monItem.moves)) return;
+        monItem.moves.forEach(mv => {
           if (mv.name === moveName) {
             mv.type = _pokeMoveDetailCache[slug].type;
             mv.power = _pokeMoveDetailCache[slug].power;
@@ -27219,11 +27223,22 @@ function prefetchMoveDetail(moveName) {
             changed = true;
           }
         });
-        if (changed) renderGbaActiveTabContent();
+      });
+      if (changed) {
+        saveBattleState();
+        renderGbaActiveTabContent();
       }
-      if (_pendingMoveLearn && _pendingMoveLearn.newMove && _pendingMoveLearn.newMove.name === moveName) {
-        Object.assign(_pendingMoveLearn.newMove, _pokeMoveDetailCache[slug]);
-        showMoveLearnOverlay(_pendingMoveLearn.partyIdx, battleState.party[_pendingMoveLearn.partyIdx], _pendingMoveLearn.newMove);
+      if (_pendingMoveLearn && _pendingMoveLearn.newMove) {
+        const learnMon = battleState.party && battleState.party[_pendingMoveLearn.partyIdx];
+        const newMatched = _pendingMoveLearn.newMove.name === moveName;
+        const oldMatched = learnMon && Array.isArray(learnMon.moves) && learnMon.moves.some(m => m.name === moveName);
+        if (newMatched) Object.assign(_pendingMoveLearn.newMove, _pokeMoveDetailCache[slug]);
+        if (newMatched || oldMatched) {
+          const ov = document.getElementById('battleMoveLearnOverlay');
+          if (ov && ov.classList.contains('show') && learnMon) {
+            showMoveLearnOverlay(_pendingMoveLearn.partyIdx, learnMon, _pendingMoveLearn.newMove);
+          }
+        }
       }
     })
     .catch(() => { _moveDetailInFlight.delete(slug); });
@@ -27461,6 +27476,16 @@ function ensureMonMoves(mon) {
       }
       mon.moves = fbMoves;
       mon._usedFallbackMoves = true;
+    }
+  } else if (!mon.isStarter && mon.moves.length < 4) {
+    const apiList = _pokeMovesCache[mon.id];
+    if (Array.isArray(apiList) && apiList.length) {
+      const eligible = apiList.filter(x => x.lv <= Math.max(5, mon.level));
+      if (eligible.length > mon.moves.length || mon._usedFallbackMoves) {
+        const pick = (eligible.length ? eligible.slice(-4) : apiList.slice(0, 4));
+        mon.moves = pick.map(x => buildMoveObjFromPokeApi(x.name, x.lv, mon.type));
+        mon._usedFallbackMoves = false;
+      }
     }
   }
   mon.moves = mon.moves.map(mv => {
@@ -29474,6 +29499,7 @@ function closeMonZoomModal() {
 function showMoveLearnOverlay(partyIdx, mon, newMove) {
   _pendingMoveLearn = { partyIdx, newMove };
   prefetchMoveDetail(newMove.name);
+  if (mon && Array.isArray(mon.moves)) mon.moves.forEach(m => prefetchMoveDetail(m.name));
   const ov = document.getElementById('battleMoveLearnOverlay');
   const title = document.getElementById('battleMoveLearnTitle');
   const desc = document.getElementById('battleMoveLearnDesc');
