@@ -6540,7 +6540,9 @@
     body.pokemon-mode-active #cardPracticeViewport .subtopic-selector-row,
     body.pokemon-mode-active #cardPracticeViewport .progress-row,
     body.pokemon-mode-active #cardPracticeViewport .shortcut-hint,
-    body.pokemon-mode-active #cardPracticeViewport .exam-palette-toggle-bar {
+    body.pokemon-mode-active #cardPracticeViewport .exam-palette-toggle-bar,
+    body.pokemon-mode-active #cardPracticeViewport .quiz-nav-row,
+    body.pokemon-mode-active #cardPracticeViewport .kbd-hints-bar {
       display: none !important;
     }
 
@@ -7312,18 +7314,31 @@
     .anim-faint-drop { animation: battleFaintDrop 0.45s ease forwards; }
 
     @container gbaArena (max-width: 640px) {
-      .gba-cmd-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .gba-cmd-trainer { grid-column: 1 / -1; }
+      .gba-cmd-bar { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+      .gba-cmd-btn { min-height: 36px; max-height: 38px; font-size: 10.5px; padding: 4px 2px; border-radius: 7px; }
+      .gba-cmd-trainer { grid-column: auto; }
       .gba-moves-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .quiz-battle-arena { padding: 0 4px; margin: 2px auto 8px; }
-      .battle-stage { height: 244px; }
-      .battle-hud { padding: 5px 8px; width: 156px; }
-      .battle-hud.player { width: 164px; }
-      .battle-sprite-enemy { right: 11%; top: 20%; width: 92px; height: 92px; }
-      .battle-sprite-player { left: 10%; bottom: 4%; width: 106px; height: 106px; }
+      .battle-toolbar { padding: 5px 8px; flex-wrap: nowrap; gap: 4px; }
+      .battle-toolbar-left { flex-wrap: nowrap; min-width: 0; overflow: hidden; gap: 4px; }
+      .battle-toolbar-right { flex-wrap: nowrap; flex-shrink: 0; gap: 4px; }
+      #battlePartnerBadge, #battleLevelCapBadge, #battleStreakBadge { display: none !important; }
+      .battle-chip { padding: 2px 6px; font-size: 10.5px; }
+      .battle-chip.stage { max-width: 40vw; overflow: hidden; text-overflow: ellipsis; }
+      .battle-chip-btn { min-height: 26px; padding: 2px 7px; }
+      .battle-lbl-desktop { display: none; }
+      .battle-stage { height: 220px; }
+      .battle-stage:has(.battle-onboarding-overlay.show) { min-height: 360px; height: auto; }
+      .battle-hud { padding: 5px 8px; width: 152px; }
+      .battle-hud.player { width: 160px; }
+      .battle-sprite-enemy { right: 11%; top: 18%; width: 84px; height: 84px; }
+      .battle-sprite-player { left: 10%; bottom: 4%; width: 96px; height: 96px; }
       .battle-trainer-cutin { max-width: 186px; top: 6px; right: 6px; padding: 5px 7px; }
+      .gba-deck { padding: 8px 8px 10px; gap: 6px; }
+      .gba-status-banner { padding: 6px 10px; font-size: 12px; }
+      .gba-question-box { padding: 10px 12px; }
     }
 
   </style>
@@ -8112,9 +8127,9 @@
           </div>
           <div class="battle-toolbar-right">
             <button type="button" class="battle-chip battle-chip-btn" id="btnBattleRetreatOrChallenge" style="display:none;" onclick="toggleRetreatOrChallenge()">ฟาร์มป่า</button>
-            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleBgm" onclick="toggleBattleBgm()" title="เปิด/ปิดเพลงประกอบ 8-bit">🎵 เพลง</button>
-            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleMute" onclick="toggleBattleMute()" title="เปิด/ปิดเสียงร้องและเอฟเฟกต์">🔊 เสียง</button>
-            <button type="button" class="battle-chip battle-chip-btn" onclick="toggleBattleMode()" title="กลับมุมมองปกติ">ออก</button>
+            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleBgm" onclick="toggleBattleBgm()" title="เปิด/ปิดเพลงประกอบ">🎵<span class="battle-lbl-desktop"> เพลง</span></button>
+            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleMute" onclick="toggleBattleMute()" title="เปิด/ปิดเสียง">🔊<span class="battle-lbl-desktop"> เสียง</span></button>
+            <button type="button" class="battle-chip battle-chip-btn" onclick="toggleBattleMode()" title="กลับมุมมองปกติ">✕<span class="battle-lbl-desktop"> ออก</span></button>
           </div>
         </div>
 
@@ -8242,7 +8257,7 @@
             <button type="button" class="gba-cmd-btn cmd-fight active-tab" id="gbaTabFight" onclick="switchGbaTab('fight')">FIGHT</button>
             <button type="button" class="gba-cmd-btn cmd-bag" id="gbaTabBag" onclick="switchGbaTab('bag')">BAG</button>
             <button type="button" class="gba-cmd-btn cmd-pokemon" id="gbaTabPokemon" onclick="switchGbaTab('pokemon')">POKéMON</button>
-            <button type="button" class="gba-cmd-btn cmd-mart" id="gbaTabMart" onclick="switchGbaTab('mart')">MART / CENTER</button>
+            <button type="button" class="gba-cmd-btn cmd-mart" id="gbaTabMart" onclick="switchGbaTab('mart')">MART<span class="battle-lbl-desktop"> / CENTER</span></button>
             <button type="button" class="gba-cmd-btn cmd-trainer gba-cmd-trainer" id="gbaTabTrainer" onclick="switchGbaTab('trainer')">TRAINER</button>
           </div>
 
@@ -27997,9 +28012,9 @@ function syncBattleModeUI() {
   renderStatusPill('battleEnemyStatus', e.status);
 
   const bgmBtn = document.getElementById('btnBattleBgm');
-  if (bgmBtn) bgmBtn.textContent = battleState.bgmEnabled ? '🎵 เพลง: เปิด' : '🎵 เพลง: ปิด';
+  if (bgmBtn) bgmBtn.innerHTML = battleState.bgmEnabled ? '🎵<span class="battle-lbl-desktop"> เพลง: เปิด</span>' : '🎵<span class="battle-lbl-desktop"> เพลง: ปิด</span>';
   const muteBtn = document.getElementById('btnBattleMute');
-  if (muteBtn) muteBtn.textContent = battleState.muted ? '🔇 ปิดเสียง' : '🔊 เสียง';
+  if (muteBtn) muteBtn.innerHTML = battleState.muted ? '🔇<span class="battle-lbl-desktop"> ปิดเสียง</span>' : '🔊<span class="battle-lbl-desktop"> เสียง</span>';
 
   document.getElementById('battlePlayerName').textContent = mon.name;
   document.getElementById('battlePlayerLv').textContent = `Lv.${mon.level}`;
