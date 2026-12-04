@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'ple-cc-quiz-practice-v184';
+﻿const CACHE_NAME = 'ple-cc-quiz-practice-v185';
 const ASSETS = [
   './',
   './index.html',

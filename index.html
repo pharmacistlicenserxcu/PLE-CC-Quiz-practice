@@ -7003,6 +7003,94 @@
     }
     .trainer-badge-slot.earned { border-color: #eab308; background: #fefce8; color: #854d0e; font-weight: 700; }
 
+    /* v5: 4-Move Strip, Team Pokéballs, NDS VFX GIF & Move Learner */
+    .gba-move-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .gba-move-pill {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+      overflow: hidden;
+    }
+    .gba-move-pill:hover { border-color: #64748b; background: #f1f5f9; }
+    .gba-move-pill.active {
+      border-color: #0f172a;
+      background: #0f172a;
+      color: #ffffff;
+    }
+    .gba-move-pill-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gba-move-pill-meta {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.22);
+      flex-shrink: 0;
+    }
+    .battle-team-balls {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      margin-top: 3px;
+    }
+    .battle-team-balls.show { display: flex; }
+    .battle-team-ball {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ef4444 50%, #ffffff 50%);
+      border: 1.5px solid #0f172a;
+    }
+    .battle-team-ball.fainted {
+      background: #94a3b8;
+      opacity: 0.55;
+    }
+    .vfx-gif {
+      position: absolute;
+      width: 128px;
+      height: 128px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      pointer-events: none;
+      z-index: 7;
+    }
+    .battle-movelearn-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 10;
+      color: #fff;
+      text-align: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .battle-movelearn-overlay.show { display: flex; }
+    @container gbaArena (max-width: 640px) {
+      .gba-move-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     @keyframes battleLungeRight { 0% { transform: translate(0, 0); } 40% { transform: translate(54px, -22px) scale(1.08); } 100% { transform: translate(0, 0); } }
     @keyframes battleLungeLeft { 0% { transform: translate(0, 0); } 40% { transform: translate(-54px, 22px) scale(1.08); } 100% { transform: translate(0, 0); } }
     @keyframes battleHitShake { 0%, 100% { transform: translateX(0); filter: brightness(1); } 20% { transform: translateX(-8px); filter: brightness(2) saturate(0); } 40% { transform: translateX(8px); filter: brightness(1); } 60% { transform: translateX(-6px); filter: brightness(2) saturate(0); } 80% { transform: translateX(6px); filter: brightness(1); } }
@@ -7029,6 +7117,7 @@
       .battle-hud.player { width: 164px; }
       .battle-sprite-enemy { right: 11%; top: 20%; width: 92px; height: 92px; }
       .battle-sprite-player { left: 10%; bottom: 4%; width: 106px; height: 106px; }
+      .battle-trainer-cutin { max-width: 186px; top: 6px; right: 6px; padding: 5px 7px; }
     }
 
   </style>
@@ -7815,6 +7904,8 @@
             </span>
           </div>
           <div class="battle-toolbar-right">
+            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleRetreatOrChallenge" style="display:none;" onclick="toggleRetreatOrChallenge()">ฟาร์มป่า</button>
+            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleCacheAssets" onclick="cacheBattleAssetsOffline()" title="โหลดฉากและสไปรท์เก็บลง Cache ในเครื่อง">📥 โหลดเก็บในเครื่อง</button>
             <button type="button" class="battle-chip battle-chip-btn" id="btnBattleBgm" onclick="toggleBattleBgm()" title="เปิด/ปิดเพลงประกอบ 8-bit">🎵 เพลง</button>
             <button type="button" class="battle-chip battle-chip-btn" id="btnBattleMute" onclick="toggleBattleMute()" title="เปิด/ปิดเสียงร้องและเอฟเฟกต์">🔊 เสียง</button>
             <button type="button" class="battle-chip battle-chip-btn" onclick="toggleBattleMode()" title="กลับมุมมองปกติ">ออก</button>
@@ -7843,6 +7934,7 @@
               </div>
               <span class="battle-hp-nums" id="battleEnemyHpNums" style="margin-top:0;">55/55</span>
             </div>
+            <div class="battle-team-balls" id="battleEnemyTeamBalls"></div>
           </div>
 
           <!-- Enemy Sprite (Top-Right Pad) -->
@@ -7889,6 +7981,14 @@
               <button type="button" class="battle-heal-btn" style="background:#16a34a; border-color:#86efac;" onclick="confirmPendingEvolution(true)">วิวัฒนาการ</button>
               <button type="button" class="battle-heal-btn" style="background:#334155; border-color:#94a3b8;" onclick="confirmPendingEvolution(false)">ยกเลิก</button>
             </div>
+          </div>
+
+          <!-- Move Learner Overlay (Max 4 Moves) -->
+          <div class="battle-movelearn-overlay" id="battleMoveLearnOverlay">
+            <div style="font-size:14.5px; font-weight:700; color:#fde047;" id="battleMoveLearnTitle">ต้องการเรียนรู้ท่าใหม่!</div>
+            <div style="font-size:12.5px; color:#e2e8f0; max-width:520px;" id="battleMoveLearnDesc">เลือก 1 ท่าเดิมเพื่อแทนที่ หรือกดข้าม</div>
+            <div id="battleMoveLearnSlots" style="display:grid; grid-template-columns:repeat(2,minmax(140px,220px)); gap:8px;"></div>
+            <button type="button" class="battle-heal-btn" style="background:#334155; border-color:#94a3b8; margin-top:4px;" onclick="skipPendingMoveLearn()">ข้าม (ไม่เรียนรู้)</button>
           </div>
 
           <!-- Faint Overlay -->
@@ -26201,22 +26301,42 @@ const TRAINER_AVATARS = [
 ];
 
 const REGIONAL_STARTERS = [
-  // Kanto
-  { id: 1, region: 'Kanto', name: 'Bulbasaur', type: 'Grass', evolvesTo: { lv: 16, id: 2, name: 'Ivysaur', next: { lv: 32, id: 3, name: 'Venusaur' } }, moves: [{ name: 'Vine Whip', type: 'Grass', power: 30, style: 'slash' }, { name: 'Razor Leaf', type: 'Grass', power: 34, style: 'slash' }, { name: 'Seed Bomb', type: 'Grass', power: 36, style: 'beam' }, { name: 'Sludge Bomb', type: 'Poison', power: 38, style: 'shadow' }] },
-  { id: 4, region: 'Kanto', name: 'Charmander', type: 'Fire', evolvesTo: { lv: 16, id: 5, name: 'Charmeleon', next: { lv: 36, id: 6, name: 'Charizard' } }, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire' }, { name: 'Scratch', type: 'Normal', power: 25, style: 'slash' }, { name: 'Flamethrower', type: 'Fire', power: 38, style: 'fire' }, { name: 'Dragon Breath', type: 'Dragon', power: 34, style: 'beam' }] },
-  { id: 7, region: 'Kanto', name: 'Squirtle', type: 'Water', evolvesTo: { lv: 16, id: 8, name: 'Wartortle', next: { lv: 36, id: 9, name: 'Blastoise' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam' }, { name: 'Tackle', type: 'Normal', power: 25, style: 'slash' }, { name: 'Water Pulse', type: 'Water', power: 35, style: 'beam' }, { name: 'Hydro Pump', type: 'Water', power: 40, style: 'beam' }] },
-  // Johto
-  { id: 152, region: 'Johto', name: 'Chikorita', type: 'Grass', evolvesTo: { lv: 16, id: 153, name: 'Bayleef', next: { lv: 32, id: 154, name: 'Meganium' } }, moves: [{ name: 'Razor Leaf', type: 'Grass', power: 30, style: 'slash' }, { name: 'Magical Leaf', type: 'Grass', power: 34, style: 'beam' }, { name: 'Body Slam', type: 'Normal', power: 35, style: 'slash' }, { name: 'Solar Beam', type: 'Grass', power: 40, style: 'beam' }] },
-  { id: 155, region: 'Johto', name: 'Cyndaquil', type: 'Fire', evolvesTo: { lv: 14, id: 156, name: 'Quilava', next: { lv: 36, id: 157, name: 'Typhlosion' } }, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire' }, { name: 'Quick Attack', type: 'Normal', power: 26, style: 'slash' }, { name: 'Flame Wheel', type: 'Fire', power: 35, style: 'fire' }, { name: 'Eruption', type: 'Fire', power: 40, style: 'fire' }] },
-  { id: 158, region: 'Johto', name: 'Totodile', type: 'Water', evolvesTo: { lv: 18, id: 159, name: 'Croconaw', next: { lv: 30, id: 160, name: 'Feraligatr' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam' }, { name: 'Bite', type: 'Dark', power: 32, style: 'slash' }, { name: 'Ice Fang', type: 'Ice', power: 34, style: 'beam' }, { name: 'Aqua Tail', type: 'Water', power: 38, style: 'beam' }] },
-  // Hoenn
-  { id: 252, region: 'Hoenn', name: 'Treecko', type: 'Grass', evolvesTo: { lv: 16, id: 253, name: 'Grovyle', next: { lv: 36, id: 254, name: 'Sceptile' } }, moves: [{ name: 'Absorb', type: 'Grass', power: 28, style: 'beam' }, { name: 'Quick Attack', type: 'Normal', power: 26, style: 'slash' }, { name: 'Leaf Blade', type: 'Grass', power: 37, style: 'slash' }, { name: 'Dragon Claw', type: 'Dragon', power: 35, style: 'slash' }] },
-  { id: 255, region: 'Hoenn', name: 'Torchic', type: 'Fire', evolvesTo: { lv: 16, id: 256, name: 'Combusken', next: { lv: 36, id: 257, name: 'Blaziken' } }, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire' }, { name: 'Double Kick', type: 'Fighting', power: 32, style: 'slash' }, { name: 'Blaze Kick', type: 'Fire', power: 37, style: 'fire' }, { name: 'Sky Uppercut', type: 'Fighting', power: 36, style: 'slash' }] },
-  { id: 258, region: 'Hoenn', name: 'Mudkip', type: 'Water', evolvesTo: { lv: 16, id: 259, name: 'Marshtomp', next: { lv: 36, id: 260, name: 'Swampert' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam' }, { name: 'Mud Shot', type: 'Ground', power: 32, style: 'beam' }, { name: 'Muddy Water', type: 'Water', power: 37, style: 'beam' }, { name: 'Earthquake', type: 'Ground', power: 40, style: 'slash' }] },
-  // Sinnoh
-  { id: 387, region: 'Sinnoh', name: 'Turtwig', type: 'Grass', evolvesTo: { lv: 18, id: 388, name: 'Grotle', next: { lv: 32, id: 389, name: 'Torterra' } }, moves: [{ name: 'Razor Leaf', type: 'Grass', power: 30, style: 'slash' }, { name: 'Bite', type: 'Dark', power: 32, style: 'slash' }, { name: 'Wood Hammer', type: 'Grass', power: 38, style: 'slash' }, { name: 'Earthquake', type: 'Ground', power: 38, style: 'slash' }] },
-  { id: 390, region: 'Sinnoh', name: 'Chimchar', type: 'Fire', evolvesTo: { lv: 14, id: 391, name: 'Monferno', next: { lv: 36, id: 392, name: 'Infernape' } }, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire' }, { name: 'Mach Punch', type: 'Fighting', power: 32, style: 'slash' }, { name: 'Flame Wheel', type: 'Fire', power: 35, style: 'fire' }, { name: 'Close Combat', type: 'Fighting', power: 40, style: 'slash' }] },
-  { id: 393, region: 'Sinnoh', name: 'Piplup', type: 'Water', evolvesTo: { lv: 16, id: 394, name: 'Prinplup', next: { lv: 36, id: 395, name: 'Empoleon' } }, moves: [{ name: 'Bubble', type: 'Water', power: 28, style: 'beam' }, { name: 'Peck', type: 'Flying', power: 30, style: 'slash' }, { name: 'Metal Claw', type: 'Steel', power: 33, style: 'slash' }, { name: 'Flash Cannon', type: 'Steel', power: 38, style: 'beam' }] }
+  // Gen 1 — Kanto
+  { id: 1, region: 'Kanto', name: 'Bulbasaur', type: 'Grass', evolvesTo: { lv: 16, id: 2, name: 'Ivysaur', next: { lv: 32, id: 3, name: 'Venusaur' } }, moves: [{ name: 'Vine Whip', type: 'Grass', power: 30, style: 'slash', kind: 'dmg' }, { name: 'Tackle', type: 'Normal', power: 25, style: 'slash', kind: 'dmg' }] },
+  { id: 4, region: 'Kanto', name: 'Charmander', type: 'Fire', evolvesTo: { lv: 16, id: 5, name: 'Charmeleon', next: { lv: 36, id: 6, name: 'Charizard' } }, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire', kind: 'dmg' }, { name: 'Tackle', type: 'Normal', power: 25, style: 'slash', kind: 'dmg' }] },
+  { id: 7, region: 'Kanto', name: 'Squirtle', type: 'Water', evolvesTo: { lv: 16, id: 8, name: 'Wartortle', next: { lv: 36, id: 9, name: 'Blastoise' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam', kind: 'dmg' }, { name: 'Tackle', type: 'Normal', power: 25, style: 'slash', kind: 'dmg' }] },
+  // Gen 2 — Johto
+  { id: 152, region: 'Johto', name: 'Chikorita', type: 'Grass', evolvesTo: { lv: 16, id: 153, name: 'Bayleef', next: { lv: 32, id: 154, name: 'Meganium' } }, moves: [{ name: 'Razor Leaf', type: 'Grass', power: 32, style: 'slash', kind: 'dmg' }, { name: 'Tackle', type: 'Normal', power: 25, style: 'slash', kind: 'dmg' }] },
+  { id: 155, region: 'Johto', name: 'Cyndaquil', type: 'Fire', evolvesTo: { lv: 14, id: 156, name: 'Quilava', next: { lv: 36, id: 157, name: 'Typhlosion' } }, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire', kind: 'dmg' }, { name: 'Quick Attack', type: 'Normal', power: 27, style: 'slash', kind: 'dmg' }] },
+  { id: 158, region: 'Johto', name: 'Totodile', type: 'Water', evolvesTo: { lv: 18, id: 159, name: 'Croconaw', next: { lv: 30, id: 160, name: 'Feraligatr' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam', kind: 'dmg' }, { name: 'Bite', type: 'Dark', power: 31, style: 'slash', kind: 'dmg' }] },
+  // Gen 3 — Hoenn
+  { id: 252, region: 'Hoenn', name: 'Treecko', type: 'Grass', evolvesTo: { lv: 16, id: 253, name: 'Grovyle', next: { lv: 36, id: 254, name: 'Sceptile' } }, moves: [{ name: 'Vine Whip', type: 'Grass', power: 30, style: 'slash', kind: 'dmg' }, { name: 'Quick Attack', type: 'Normal', power: 27, style: 'slash', kind: 'dmg' }] },
+  { id: 255, region: 'Hoenn', name: 'Torchic', type: 'Fire', evolvesTo: { lv: 16, id: 256, name: 'Combusken', next: { lv: 36, id: 257, name: 'Blaziken' } }, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire', kind: 'dmg' }, { name: 'Double Kick', type: 'Fighting', power: 31, style: 'slash', kind: 'dmg' }] },
+  { id: 258, region: 'Hoenn', name: 'Mudkip', type: 'Water', evolvesTo: { lv: 16, id: 259, name: 'Marshtomp', next: { lv: 36, id: 260, name: 'Swampert' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam', kind: 'dmg' }, { name: 'Mud Shot', type: 'Ground', power: 31, style: 'beam', kind: 'dmg' }] },
+  // Gen 4 — Sinnoh
+  { id: 387, region: 'Sinnoh', name: 'Turtwig', type: 'Grass', evolvesTo: { lv: 18, id: 388, name: 'Grotle', next: { lv: 32, id: 389, name: 'Torterra' } }, moves: [{ name: 'Razor Leaf', type: 'Grass', power: 32, style: 'slash', kind: 'dmg' }, { name: 'Bite', type: 'Dark', power: 31, style: 'slash', kind: 'dmg' }] },
+  { id: 390, region: 'Sinnoh', name: 'Chimchar', type: 'Fire', evolvesTo: { lv: 14, id: 391, name: 'Monferno', next: { lv: 36, id: 392, name: 'Infernape' } }, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire', kind: 'dmg' }, { name: 'Double Kick', type: 'Fighting', power: 31, style: 'slash', kind: 'dmg' }] },
+  { id: 393, region: 'Sinnoh', name: 'Piplup', type: 'Water', evolvesTo: { lv: 16, id: 394, name: 'Prinplup', next: { lv: 36, id: 395, name: 'Empoleon' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam', kind: 'dmg' }, { name: 'Peck', type: 'Flying', power: 29, style: 'slash', kind: 'dmg' }] },
+  // Gen 5 — Unova
+  { id: 495, region: 'Unova', name: 'Snivy', type: 'Grass', evolvesTo: { lv: 17, id: 496, name: 'Servine', next: { lv: 36, id: 497, name: 'Serperior' } }, moves: [{ name: 'Vine Whip', type: 'Grass', power: 30, style: 'slash', kind: 'dmg' }, { name: 'Quick Attack', type: 'Normal', power: 27, style: 'slash', kind: 'dmg' }] },
+  { id: 498, region: 'Unova', name: 'Tepig', type: 'Fire', evolvesTo: { lv: 17, id: 499, name: 'Pignite', next: { lv: 36, id: 500, name: 'Emboar' } }, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire', kind: 'dmg' }, { name: 'Tackle', type: 'Normal', power: 25, style: 'slash', kind: 'dmg' }] },
+  { id: 501, region: 'Unova', name: 'Oshawott', type: 'Water', evolvesTo: { lv: 17, id: 502, name: 'Dewott', next: { lv: 36, id: 503, name: 'Samurott' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam', kind: 'dmg' }, { name: 'Metal Claw', type: 'Steel', power: 31, style: 'slash', kind: 'dmg' }] },
+  // Gen 6 — Kalos
+  { id: 650, region: 'Kalos', name: 'Chespin', type: 'Grass', evolvesTo: { lv: 16, id: 651, name: 'Quilladin', next: { lv: 36, id: 652, name: 'Chesnaught' } }, moves: [{ name: 'Vine Whip', type: 'Grass', power: 30, style: 'slash', kind: 'dmg' }, { name: 'Bite', type: 'Dark', power: 31, style: 'slash', kind: 'dmg' }] },
+  { id: 653, region: 'Kalos', name: 'Fennekin', type: 'Fire', evolvesTo: { lv: 16, id: 654, name: 'Braixen', next: { lv: 36, id: 655, name: 'Delphox' } }, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire', kind: 'dmg' }, { name: 'Psybeam', type: 'Psychic', power: 33, style: 'beam', kind: 'dmg' }] },
+  { id: 656, region: 'Kalos', name: 'Froakie', type: 'Water', evolvesTo: { lv: 16, id: 657, name: 'Frogadier', next: { lv: 36, id: 658, name: 'Greninja' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam', kind: 'dmg' }, { name: 'Quick Attack', type: 'Normal', power: 28, style: 'slash', kind: 'dmg' }] },
+  // Gen 7 — Alola
+  { id: 722, region: 'Alola', name: 'Rowlet', type: 'Grass', evolvesTo: { lv: 17, id: 723, name: 'Dartrix', next: { lv: 34, id: 724, name: 'Decidueye' } }, moves: [{ name: 'Razor Leaf', type: 'Grass', power: 32, style: 'slash', kind: 'dmg' }, { name: 'Peck', type: 'Flying', power: 30, style: 'slash', kind: 'dmg' }] },
+  { id: 725, region: 'Alola', name: 'Litten', type: 'Fire', evolvesTo: { lv: 17, id: 726, name: 'Torracat', next: { lv: 34, id: 727, name: 'Incineroar' } }, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire', kind: 'dmg' }, { name: 'Bite', type: 'Dark', power: 31, style: 'slash', kind: 'dmg' }] },
+  { id: 728, region: 'Alola', name: 'Popplio', type: 'Water', evolvesTo: { lv: 17, id: 729, name: 'Brionne', next: { lv: 34, id: 730, name: 'Primarina' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam', kind: 'dmg' }, { name: 'Dazzling Gleam', type: 'Fairy', power: 33, style: 'beam', kind: 'dmg' }] },
+  // Gen 8 — Galar
+  { id: 810, region: 'Galar', name: 'Grookey', type: 'Grass', evolvesTo: { lv: 16, id: 811, name: 'Thwackey', next: { lv: 35, id: 812, name: 'Rillaboom' } }, moves: [{ name: 'Vine Whip', type: 'Grass', power: 30, style: 'slash', kind: 'dmg' }, { name: 'Tackle', type: 'Normal', power: 26, style: 'slash', kind: 'dmg' }] },
+  { id: 813, region: 'Galar', name: 'Scorbunny', type: 'Fire', evolvesTo: { lv: 16, id: 814, name: 'Raboot', next: { lv: 35, id: 815, name: 'Cinderace' } }, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire', kind: 'dmg' }, { name: 'Quick Attack', type: 'Normal', power: 28, style: 'slash', kind: 'dmg' }] },
+  { id: 816, region: 'Galar', name: 'Sobble', type: 'Water', evolvesTo: { lv: 16, id: 817, name: 'Drizzile', next: { lv: 35, id: 818, name: 'Inteleon' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam', kind: 'dmg' }, { name: 'Quick Attack', type: 'Normal', power: 27, style: 'slash', kind: 'dmg' }] },
+  // Gen 9 — Paldea
+  { id: 906, region: 'Paldea', name: 'Sprigatito', type: 'Grass', evolvesTo: { lv: 16, id: 907, name: 'Floragato', next: { lv: 36, id: 908, name: 'Meowscarada' } }, moves: [{ name: 'Razor Leaf', type: 'Grass', power: 32, style: 'slash', kind: 'dmg' }, { name: 'Bite', type: 'Dark', power: 31, style: 'slash', kind: 'dmg' }] },
+  { id: 909, region: 'Paldea', name: 'Fuecoco', type: 'Fire', evolvesTo: { lv: 16, id: 910, name: 'Crocalor', next: { lv: 36, id: 911, name: 'Skeledirge' } }, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire', kind: 'dmg' }, { name: 'Bite', type: 'Dark', power: 31, style: 'slash', kind: 'dmg' }] },
+  { id: 912, region: 'Paldea', name: 'Quaxly', type: 'Water', evolvesTo: { lv: 16, id: 913, name: 'Quaxwell', next: { lv: 36, id: 914, name: 'Quaquaval' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam', kind: 'dmg' }, { name: 'Peck', type: 'Flying', power: 29, style: 'slash', kind: 'dmg' }] }
 ];
 
 const TYPE_CHART = {
@@ -26447,6 +26567,84 @@ const MART_CATALOG = [
   { id: 'ultraball', name: 'Ultra Ball', slug: 'ultra-ball', desc: 'โอกาสจับ 2.0x', price: 600 }
 ];
 
+// Authentic Move Dex (All 18 Types + Support/Buff/Heal)
+const MOVE_DEX = {
+  // Attacking Moves
+  'Tackle': { name: 'Tackle', type: 'Normal', power: 25, style: 'slash', kind: 'dmg' },
+  'Quick Attack': { name: 'Quick Attack', type: 'Normal', power: 28, style: 'slash', kind: 'dmg' },
+  'Body Slam': { name: 'Body Slam', type: 'Normal', power: 36, style: 'slash', kind: 'dmg' },
+  'Hyper Beam': { name: 'Hyper Beam', type: 'Normal', power: 44, style: 'beam', kind: 'dmg' },
+  'Ember': { name: 'Ember', type: 'Fire', power: 30, style: 'fire', kind: 'dmg' },
+  'Flame Wheel': { name: 'Flame Wheel', type: 'Fire', power: 35, style: 'fire', kind: 'dmg' },
+  'Flamethrower': { name: 'Flamethrower', type: 'Fire', power: 39, style: 'fire', kind: 'dmg' },
+  'Fire Blast': { name: 'Fire Blast', type: 'Fire', power: 44, style: 'fire', kind: 'dmg' },
+  'Water Gun': { name: 'Water Gun', type: 'Water', power: 30, style: 'beam', kind: 'dmg' },
+  'Water Pulse': { name: 'Water Pulse', type: 'Water', power: 35, style: 'beam', kind: 'dmg' },
+  'Surf': { name: 'Surf', type: 'Water', power: 39, style: 'beam', kind: 'dmg' },
+  'Hydro Pump': { name: 'Hydro Pump', type: 'Water', power: 44, style: 'beam', kind: 'dmg' },
+  'Vine Whip': { name: 'Vine Whip', type: 'Grass', power: 30, style: 'slash', kind: 'dmg' },
+  'Razor Leaf': { name: 'Razor Leaf', type: 'Grass', power: 34, style: 'slash', kind: 'dmg' },
+  'Leaf Blade': { name: 'Leaf Blade', type: 'Grass', power: 38, style: 'slash', kind: 'dmg' },
+  'Solar Beam': { name: 'Solar Beam', type: 'Grass', power: 44, style: 'beam', kind: 'dmg' },
+  'Thunder Shock': { name: 'Thunder Shock', type: 'Electric', power: 30, style: 'bolt', kind: 'dmg' },
+  'Electro Ball': { name: 'Electro Ball', type: 'Electric', power: 35, style: 'bolt', kind: 'dmg' },
+  'Thunderbolt': { name: 'Thunderbolt', type: 'Electric', power: 39, style: 'bolt', kind: 'dmg' },
+  'Thunder': { name: 'Thunder', type: 'Electric', power: 44, style: 'bolt', kind: 'dmg' },
+  'Ice Fang': { name: 'Ice Fang', type: 'Ice', power: 34, style: 'beam', kind: 'dmg' },
+  'Ice Beam': { name: 'Ice Beam', type: 'Ice', power: 39, style: 'beam', kind: 'dmg' },
+  'Double Kick': { name: 'Double Kick', type: 'Fighting', power: 32, style: 'slash', kind: 'dmg' },
+  'Aura Sphere': { name: 'Aura Sphere', type: 'Fighting', power: 39, style: 'beam', kind: 'dmg' },
+  'Close Combat': { name: 'Close Combat', type: 'Fighting', power: 43, style: 'slash', kind: 'dmg' },
+  'Sludge Bomb': { name: 'Sludge Bomb', type: 'Poison', power: 38, style: 'shadow', kind: 'dmg' },
+  'Mud Shot': { name: 'Mud Shot', type: 'Ground', power: 32, style: 'beam', kind: 'dmg' },
+  'Earthquake': { name: 'Earthquake', type: 'Ground', power: 42, style: 'slash', kind: 'dmg' },
+  'Peck': { name: 'Peck', type: 'Flying', power: 30, style: 'slash', kind: 'dmg' },
+  'Air Slash': { name: 'Air Slash', type: 'Flying', power: 37, style: 'slash', kind: 'dmg' },
+  'Confusion': { name: 'Confusion', type: 'Psychic', power: 30, style: 'shadow', kind: 'dmg' },
+  'Psybeam': { name: 'Psybeam', type: 'Psychic', power: 35, style: 'beam', kind: 'dmg' },
+  'Psychic': { name: 'Psychic', type: 'Psychic', power: 40, style: 'shadow', kind: 'dmg' },
+  'Bug Bite': { name: 'Bug Bite', type: 'Bug', power: 32, style: 'slash', kind: 'dmg' },
+  'X-Scissor': { name: 'X-Scissor', type: 'Bug', power: 38, style: 'slash', kind: 'dmg' },
+  'Rock Throw': { name: 'Rock Throw', type: 'Rock', power: 31, style: 'slash', kind: 'dmg' },
+  'Stone Edge': { name: 'Stone Edge', type: 'Rock', power: 41, style: 'slash', kind: 'dmg' },
+  'Shadow Ball': { name: 'Shadow Ball', type: 'Ghost', power: 39, style: 'shadow', kind: 'dmg' },
+  'Dragon Breath': { name: 'Dragon Breath', type: 'Dragon', power: 34, style: 'beam', kind: 'dmg' },
+  'Dragon Claw': { name: 'Dragon Claw', type: 'Dragon', power: 38, style: 'slash', kind: 'dmg' },
+  'Bite': { name: 'Bite', type: 'Dark', power: 32, style: 'slash', kind: 'dmg' },
+  'Dark Pulse': { name: 'Dark Pulse', type: 'Dark', power: 38, style: 'shadow', kind: 'dmg' },
+  'Metal Claw': { name: 'Metal Claw', type: 'Steel', power: 32, style: 'slash', kind: 'dmg' },
+  'Flash Cannon': { name: 'Flash Cannon', type: 'Steel', power: 39, style: 'beam', kind: 'dmg' },
+  'Dazzling Gleam': { name: 'Dazzling Gleam', type: 'Fairy', power: 38, style: 'beam', kind: 'dmg' },
+  'Moonblast': { name: 'Moonblast', type: 'Fairy', power: 41, style: 'beam', kind: 'dmg' },
+  // Support / Buff / Heal Moves
+  'Swords Dance': { name: 'Swords Dance', type: 'Normal', power: 0, style: 'slash', kind: 'buff', desc: 'ATK +50% ครั้งถัดไป' },
+  'Focus Energy': { name: 'Focus Energy', type: 'Normal', power: 0, style: 'bolt', kind: 'crit', desc: 'การันตี Critical ครั้งถัดไป' },
+  'Calm Mind': { name: 'Calm Mind', type: 'Psychic', power: 0, style: 'shadow', kind: 'buff', desc: 'DMG +50% ครั้งถัดไป' },
+  'Recover': { name: 'Recover', type: 'Normal', power: 0, style: 'beam', kind: 'heal', desc: 'ฮีล HP +35%' },
+  'Synthesis': { name: 'Synthesis', type: 'Grass', power: 0, style: 'beam', kind: 'heal', desc: 'ฮีล HP +35%' }
+};
+
+const TYPE_LEARNSETS = {
+  Fire: [{ lv: 5, move: 'Flame Wheel' }, { lv: 10, move: 'Swords Dance' }, { lv: 16, move: 'Flamethrower' }, { lv: 24, move: 'Dragon Breath' }, { lv: 34, move: 'Fire Blast' }],
+  Water: [{ lv: 5, move: 'Water Pulse' }, { lv: 10, move: 'Focus Energy' }, { lv: 16, move: 'Surf' }, { lv: 24, move: 'Ice Beam' }, { lv: 34, move: 'Hydro Pump' }],
+  Grass: [{ lv: 5, move: 'Razor Leaf' }, { lv: 10, move: 'Synthesis' }, { lv: 16, move: 'Leaf Blade' }, { lv: 24, move: 'Sludge Bomb' }, { lv: 34, move: 'Solar Beam' }],
+  Electric: [{ lv: 5, move: 'Electro Ball' }, { lv: 10, move: 'Focus Energy' }, { lv: 16, move: 'Thunderbolt' }, { lv: 24, move: 'Flash Cannon' }, { lv: 34, move: 'Thunder' }],
+  Fighting: [{ lv: 5, move: 'Double Kick' }, { lv: 10, move: 'Swords Dance' }, { lv: 16, move: 'Aura Sphere' }, { lv: 24, move: 'Stone Edge' }, { lv: 34, move: 'Close Combat' }],
+  Psychic: [{ lv: 5, move: 'Psybeam' }, { lv: 10, move: 'Calm Mind' }, { lv: 16, move: 'Psychic' }, { lv: 24, move: 'Dazzling Gleam' }, { lv: 34, move: 'Recover' }],
+  Ghost: [{ lv: 5, move: 'Bite' }, { lv: 10, move: 'Calm Mind' }, { lv: 16, move: 'Shadow Ball' }, { lv: 24, move: 'Dark Pulse' }, { lv: 34, move: 'Psychic' }],
+  Normal: [{ lv: 5, move: 'Quick Attack' }, { lv: 10, move: 'Swords Dance' }, { lv: 16, move: 'Body Slam' }, { lv: 24, move: 'Recover' }, { lv: 34, move: 'Hyper Beam' }],
+  Dragon: [{ lv: 5, move: 'Dragon Breath' }, { lv: 10, move: 'Focus Energy' }, { lv: 16, move: 'Dragon Claw' }, { lv: 24, move: 'Flamethrower' }, { lv: 34, move: 'Earthquake' }],
+  Ground: [{ lv: 5, move: 'Mud Shot' }, { lv: 10, move: 'Swords Dance' }, { lv: 16, move: 'Earthquake' }, { lv: 24, move: 'Stone Edge' }, { lv: 34, move: 'Body Slam' }],
+  Rock: [{ lv: 5, move: 'Rock Throw' }, { lv: 10, move: 'Focus Energy' }, { lv: 16, move: 'Stone Edge' }, { lv: 24, move: 'Earthquake' }, { lv: 34, move: 'Body Slam' }],
+  Steel: [{ lv: 5, move: 'Metal Claw' }, { lv: 10, move: 'Swords Dance' }, { lv: 16, move: 'Flash Cannon' }, { lv: 24, move: 'Earthquake' }, { lv: 34, move: 'Hyper Beam' }],
+  Ice: [{ lv: 5, move: 'Ice Fang' }, { lv: 10, move: 'Calm Mind' }, { lv: 16, move: 'Ice Beam' }, { lv: 24, move: 'Surf' }, { lv: 34, move: 'Recover' }],
+  Dark: [{ lv: 5, move: 'Bite' }, { lv: 10, move: 'Focus Energy' }, { lv: 16, move: 'Dark Pulse' }, { lv: 24, move: 'Shadow Ball' }, { lv: 34, move: 'Close Combat' }],
+  Bug: [{ lv: 5, move: 'Bug Bite' }, { lv: 10, move: 'Swords Dance' }, { lv: 16, move: 'X-Scissor' }, { lv: 24, move: 'Air Slash' }, { lv: 34, move: 'Solar Beam' }],
+  Flying: [{ lv: 5, move: 'Peck' }, { lv: 10, move: 'Focus Energy' }, { lv: 16, move: 'Air Slash' }, { lv: 24, move: 'Body Slam' }, { lv: 34, move: 'Hyper Beam' }],
+  Poison: [{ lv: 5, move: 'Bug Bite' }, { lv: 10, move: 'Calm Mind' }, { lv: 16, move: 'Sludge Bomb' }, { lv: 24, move: 'Dark Pulse' }, { lv: 34, move: 'Recover' }],
+  Fairy: [{ lv: 5, move: 'Psybeam' }, { lv: 10, move: 'Calm Mind' }, { lv: 16, move: 'Dazzling Gleam' }, { lv: 24, move: 'Moonblast' }, { lv: 34, move: 'Recover' }]
+};
+
 let battleState = {
   enabled: false,
   muted: false,
@@ -26458,6 +26656,7 @@ let battleState = {
   regionIdx: 0,
   cityIdx: 0,
   stageStep: 0,
+  farmingWild: false,
   badges: [],
   leagueWins: 0,
   totalCorrect: 0,
@@ -26473,10 +26672,18 @@ let battleState = {
   pcBox: [],
   activePartyIdx: 0,
   caughtMap: {},
+  enemyTeam: [],
+  enemyTeamIdx: 0,
   enemy: null
 };
 
 let _pendingEvolution = null;
+let _pendingMoveLearn = null;
+let _biomesPreloaded = false;
+let _availableVfxGifs = new Set();
+fetch('./assets/vfx/manifest.json').then(r => r.ok ? r.json() : []).then(arr => {
+  if (Array.isArray(arr)) arr.forEach(s => _availableVfxGifs.add(String(s).toLowerCase().replace(/\.gif$/i, '')));
+}).catch(() => {});
 let _battleAudioCtx = null;
 let _bgmInterval = null;
 let _bgmStep = 0;
@@ -26510,6 +26717,26 @@ function computeMonStats(id, lv, isStarter) {
   };
 }
 
+function ensureMonMoves(mon) {
+  if (!mon) return mon;
+  if (!Array.isArray(mon.moves) || !mon.moves.length) {
+    if (mon.isStarter) {
+      const base = REGIONAL_STARTERS.find(s => s.id === mon.starterId);
+      mon.moves = base ? base.moves.slice(0, 2).map(m => MOVE_DEX[m.name] || { ...m, kind: 'dmg' }) : [MOVE_DEX['Tackle']];
+    } else {
+      const t = mon.type || 'Normal';
+      const ls = TYPE_LEARNSETS[t] || TYPE_LEARNSETS.Normal;
+      mon.moves = [MOVE_DEX['Tackle'], MOVE_DEX[ls[0].move] || MOVE_DEX['Quick Attack']];
+      if (mon.level >= 16 && ls[2] && MOVE_DEX[ls[2].move]) mon.moves.push(MOVE_DEX[ls[2].move]);
+    }
+  }
+  if (typeof mon.selectedMoveIdx !== 'number' || mon.selectedMoveIdx < 0 || mon.selectedMoveIdx >= mon.moves.length) {
+    mon.selectedMoveIdx = 0;
+  }
+  if (!Array.isArray(mon.learnedLvs)) mon.learnedLvs = [];
+  return mon;
+}
+
 function ensureMonStats(mon) {
   if (!mon) return mon;
   const s = computeMonStats(mon.id, mon.level, mon.isStarter);
@@ -26519,7 +26746,7 @@ function ensureMonStats(mon) {
   mon.spd = s.spd;
   if (typeof mon.hp !== 'number') mon.hp = mon.maxHp;
   mon.hp = Math.min(mon.maxHp, Math.max(0, mon.hp));
-  return mon;
+  return ensureMonMoves(mon);
 }
 
 function getBattleExpNeeded(lv) { return 70 + (Math.max(1, lv || 1) * 25); }
@@ -26533,20 +26760,33 @@ function getActiveMon() {
 }
 
 function getMonMoves(mon) {
-  if (!mon) return REGIONAL_STARTERS[1].moves;
-  if (mon.isStarter) {
-    const base = REGIONAL_STARTERS.find(s => s.id === mon.starterId);
-    if (base) return base.moves;
-  }
-  const t = mon.type || 'Normal';
-  const styleMap = { Fire: 'fire', Electric: 'bolt', Water: 'beam', Ice: 'beam', Grass: 'slash', Ghost: 'shadow', Psychic: 'shadow', Dark: 'shadow', Dragon: 'beam' };
-  const st = styleMap[t] || 'slash';
-  return [
-    { name: `${t} Strike`, type: t, power: 30, style: st },
-    { name: 'Quick Attack', type: 'Normal', power: 26, style: 'slash' },
-    { name: `${t} Pulse`, type: t, power: 35, style: st },
-    { name: 'Hyper Impact', type: t, power: 38, style: st }
-  ];
+  if (!mon) return [MOVE_DEX['Tackle']];
+  ensureMonMoves(mon);
+  return mon.moves;
+}
+
+function pickBestDefaultMoveIdx(mon, enemy) {
+  const moves = getMonMoves(mon);
+  if (!moves.length) return 0;
+  let bestIdx = 0;
+  let bestScore = -1;
+  moves.forEach((m, i) => {
+    if (m.kind && m.kind !== 'dmg') return;
+    const mult = enemy ? getTypeMultiplier(m.type, enemy.type) : 1;
+    const score = (m.power || 25) * mult;
+    if (score > bestScore) { bestScore = score; bestIdx = i; }
+  });
+  return bestIdx;
+}
+
+function selectPartnerMove(moveIdx) {
+  const mon = getActiveMon();
+  if (!mon) return;
+  const moves = getMonMoves(mon);
+  if (moveIdx < 0 || moveIdx >= moves.length) return;
+  mon.selectedMoveIdx = moveIdx;
+  saveBattleState();
+  renderGbaActiveTabContent();
 }
 
 function loadBattleState() {
@@ -26563,6 +26803,7 @@ function loadBattleState() {
       battleState.regionIdx = Math.max(0, Number(p.regionIdx) || 0) % BATTLE_REGIONS.length;
       battleState.cityIdx = Math.max(0, Number(p.cityIdx) || 0);
       battleState.stageStep = Math.max(0, Number(p.stageStep) || 0);
+      battleState.farmingWild = !!p.farmingWild;
       battleState.badges = Array.isArray(p.badges) ? p.badges : [];
       battleState.leagueWins = Math.max(0, Number(p.leagueWins) || 0);
       battleState.totalCorrect = Math.max(0, Number(p.totalCorrect) || 0);
@@ -26593,6 +26834,7 @@ function saveBattleState() {
       regionIdx: battleState.regionIdx,
       cityIdx: battleState.cityIdx,
       stageStep: battleState.stageStep,
+      farmingWild: battleState.farmingWild,
       badges: battleState.badges,
       leagueWins: battleState.leagueWins,
       totalCorrect: battleState.totalCorrect,
@@ -26615,6 +26857,12 @@ function capWord(str) { return str ? str.charAt(0).toUpperCase() + str.slice(1) 
 function getCurrentStageMeta() {
   const reg = BATTLE_REGIONS[battleState.regionIdx % BATTLE_REGIONS.length];
   const sPrefix = battleState.season > 1 ? `S${battleState.season} · ` : '';
+  const isBossStep = (battleState.badges.length >= reg.cities.length) || (battleState.stageStep >= 3);
+  if (battleState.farmingWild && isBossStep) {
+    const cIdx = Math.min(battleState.cityIdx, reg.cities.length - 1);
+    const city = reg.cities[cIdx];
+    return { mode: 'wild', isRetreated: true, biome: city.biome || 'bg_meadow.jpg', chip: `${sPrefix}${reg.name} · ${city.name} (ฟาร์มป่า)`, city };
+  }
   if (battleState.badges.length >= reg.cities.length) {
     const lIdx = Math.min(battleState.stageStep, reg.league.length - 1);
     const foe = reg.league[lIdx];
@@ -26629,6 +26877,90 @@ function getCurrentStageMeta() {
     return { mode: 'trainer', biome: city.biome || 'bg_meadow.jpg', chip: `${sPrefix}${reg.name} · ${city.name} · Trainer`, city, foe: city.trainer };
   }
   return { mode: 'gym', biome: 'bg_gym.jpg', chip: `${sPrefix}${reg.name} · ${city.name} · Gym`, city, foe: city.gym };
+}
+
+function buildEnemyTeam(stage) {
+  const f = stage.foe;
+  const lv = getBalancedTargetLevel(stage.mode);
+  const openBuff = (stage.mode === 'gym' || stage.mode === 'league') ? 1.15 : 1.08;
+  const ownerLabel = stage.mode === 'trainer' ? f.name : (stage.mode === 'gym' ? `Gym ${f.leader}` : f.title);
+  const makeEntry = (id, name, type, lvAdj, hpBonus) => {
+    const monLv = Math.max(1, lv + lvAdj);
+    const maxHp = 60 + (monLv * 13) + hpBonus;
+    return {
+      kind: stage.mode,
+      rarity: stage.mode === 'trainer' ? 'trainer' : 'gym',
+      ownerLabel,
+      trainerSprite: f.sprite || 'acetrainer',
+      id, name, type, move: `${type} Ace`,
+      level: monLv, hp: maxHp, maxHp, atkMult: openBuff, defMult: openBuff, midBuffUsed: false
+    };
+  };
+  if (stage.mode === 'trainer') {
+    return [makeEntry(f.pokeId, f.pokeName, f.type, 0, 8)];
+  }
+  // Multi-Pokémon Gym (2) & League (3)
+  const pool = RARITY_POOLS.uncommon;
+  const openerId = pool[(f.pokeId * 3) % pool.length];
+  if (stage.mode === 'gym') {
+    return [
+      makeEntry(openerId, `Guard #${openerId}`, f.type, -1, 10),
+      makeEntry(f.pokeId, f.pokeName, f.type, 0, 22)
+    ];
+  }
+  const midId = RARITY_POOLS.rare[(f.pokeId * 5) % RARITY_POOLS.rare.length];
+  return [
+    makeEntry(openerId, `Elite #${openerId}`, f.type, -1, 14),
+    makeEntry(midId, `Vanguard #${midId}`, f.type, 0, 20),
+    makeEntry(f.pokeId, f.pokeName, f.type, 1, 32)
+  ];
+}
+
+function toggleRetreatOrChallenge() {
+  battleState.farmingWild = !battleState.farmingWild;
+  spawnCurrentStageEnemy(true);
+  saveBattleState();
+  syncBattleModeUI();
+}
+
+function preloadBattleBiomes() {
+  if (_biomesPreloaded) return;
+  _biomesPreloaded = true;
+  ['bg_meadow.jpg', 'bg_forest.jpg', 'bg_lake.jpg', 'bg_cave.jpg', 'bg_gym.jpg', 'bg_league.jpg'].forEach(f => {
+    const img = new Image();
+    img.src = `./images/battle_bg/${f}`;
+  });
+}
+
+async function cacheBattleAssetsOffline() {
+  const btn = document.getElementById('btnBattleCacheAssets');
+  if (!('caches' in window)) {
+    setBattleDialog('เบราว์เซอร์นี้ไม่รองรับ Cache API');
+    return;
+  }
+  const urls = [
+    './images/battle_bg/bg_meadow.jpg', './images/battle_bg/bg_forest.jpg',
+    './images/battle_bg/bg_lake.jpg', './images/battle_bg/bg_cave.jpg',
+    './images/battle_bg/bg_gym.jpg', './images/battle_bg/bg_league.jpg',
+    ITEM_ICON('potion'), ITEM_ICON('super-potion'), ITEM_ICON('hyper-potion'),
+    ITEM_ICON('poke-ball'), ITEM_ICON('great-ball'), ITEM_ICON('ultra-ball')
+  ];
+  battleState.party.forEach(m => {
+    urls.push(`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${m.id}.png`);
+  });
+  try {
+    const cache = await caches.open('ple-pokemon-assets-v1');
+    let done = 0;
+    for (const u of urls) {
+      try { await cache.add(u); } catch (e) {}
+      done++;
+      if (btn) btn.textContent = `📥 ${Math.round((done / urls.length) * 100)}%`;
+    }
+    if (btn) btn.textContent = '📥 เก็บในเครื่องแล้ว';
+    setBattleDialog('โหลดฉากและไอเท็มเก็บลง Cache ในเครื่องเรียบร้อยแล้ว');
+  } catch (e) {
+    if (btn) btn.textContent = '📥 โหลดเก็บในเครื่อง';
+  }
 }
 
 function rollWeightedWildPokemon() {
@@ -26668,18 +27000,22 @@ function showTrainerCutin(spriteSlug, text, durationMs = 2600) {
 
 function spawnCurrentStageEnemy(playCry = true) {
   const stage = getCurrentStageMeta();
+  const activeMon = getActiveMon();
   if (stage.mode === 'wild') {
     const { id, rarity } = rollWeightedWildPokemon();
     const lv = getBalancedTargetLevel('wild');
     const maxHp = 52 + (lv * 12) + (rarity === 'legendary' ? 28 : (rarity === 'rare' ? 12 : 0));
     const cached = _pokeMetaCache[id];
-    battleState.enemy = {
+    const wildMon = {
       kind: 'wild', rarity, id,
       name: cached ? cached.name : `#${id} Wild`,
       type: cached ? cached.type : 'Normal',
       move: cached ? cached.move : 'Tackle',
       level: lv, hp: maxHp, maxHp, atkMult: 1.0, defMult: 1.0, midBuffUsed: false
     };
+    battleState.enemyTeam = [wildMon];
+    battleState.enemyTeamIdx = 0;
+    battleState.enemy = wildMon;
     if (!cached) {
       fetch(`https://pokeapi.co/api/v2/pokemon/${id}`)
         .then(res => res.ok ? res.json() : null)
@@ -26693,28 +27029,41 @@ function spawnCurrentStageEnemy(playCry = true) {
           try { localStorage.setItem(POKEAPI_META_CACHE_KEY, JSON.stringify(_pokeMetaCache)); } catch (e) {}
           if (battleState.enemy && battleState.enemy.id === id) {
             battleState.enemy.name = name; battleState.enemy.type = type; battleState.enemy.move = move;
+            if (activeMon) activeMon.selectedMoveIdx = pickBestDefaultMoveIdx(activeMon, battleState.enemy);
             syncBattleModeUI();
           }
         }).catch(() => {});
     }
     if (playCry && battleState.enabled) playPokemonCry(id);
   } else {
-    const f = stage.foe;
-    const lv = getBalancedTargetLevel(stage.mode);
-    const maxHp = 65 + (lv * 14) + (stage.mode === 'gym' ? 22 : (stage.mode === 'league' ? 32 : 0));
-    const openBuff = (stage.mode === 'gym' || stage.mode === 'league') ? 1.15 : 1.08;
-    battleState.enemy = {
-      kind: stage.mode,
-      rarity: stage.mode === 'trainer' ? 'trainer' : 'gym',
-      ownerLabel: stage.mode === 'trainer' ? f.name : (stage.mode === 'gym' ? `Gym ${f.leader}` : f.title),
-      trainerSprite: f.sprite || 'acetrainer',
-      id: f.pokeId, name: f.pokeName, type: f.type, move: `${f.type} Ace`,
-      level: lv, hp: maxHp, maxHp, atkMult: openBuff, defMult: openBuff, midBuffUsed: false
-    };
+    const team = buildEnemyTeam(stage);
+    battleState.enemyTeam = team;
+    battleState.enemyTeamIdx = 0;
+    battleState.enemy = team[0];
+    // Fetch real names for non-ace team members asynchronously
+    team.forEach((em) => {
+      if (em.name.startsWith('Guard #') || em.name.startsWith('Elite #') || em.name.startsWith('Vanguard #')) {
+        const cached = _pokeMetaCache[em.id];
+        if (cached) { em.name = cached.name; }
+        else {
+          fetch(`https://pokeapi.co/api/v2/pokemon/${em.id}`)
+            .then(r => r.ok ? r.json() : null)
+            .then(d => {
+              if (!d) return;
+              em.name = capWord(d.name || em.name);
+              _pokeMetaCache[em.id] = { name: em.name, type: em.type, move: em.move };
+              if (battleState.enemy === em) syncBattleModeUI();
+            }).catch(() => {});
+        }
+      }
+    });
     if (playCry && battleState.enabled) {
-      playPokemonCry(f.pokeId);
-      showTrainerCutin(f.sprite, `${battleState.enemy.ownerLabel}: "ส่ง ${f.pokeName} ลงสนาม! (ATK/DEF +${Math.round((openBuff - 1) * 100)}%)"`, 2800);
+      playPokemonCry(battleState.enemy.id);
+      showTrainerCutin(battleState.enemy.trainerSprite, `${battleState.enemy.ownerLabel}: "มี ${team.length} ตัว! ส่ง ${battleState.enemy.name} ออกมา!"`, 2800);
     }
+  }
+  if (activeMon && battleState.enemy) {
+    activeMon.selectedMoveIdx = pickBestDefaultMoveIdx(activeMon, battleState.enemy);
   }
   updateBattleBgmTheme();
 }
@@ -26829,6 +27178,24 @@ function selectOnboardAvatar(slug) {
 
 function setOnboardRegion(reg) {
   battleState.onboardRegionFilter = reg;
+  const firstInReg = REGIONAL_STARTERS.find(s => s.region === reg);
+  if (firstInReg) battleState.previewStarterId = firstInReg.id;
+  syncBattleModeUI();
+}
+
+function setOnboardStep(step) {
+  battleState.onboardStep = step;
+  if (step === 2 && !battleState.previewStarterId) {
+    const first = REGIONAL_STARTERS.find(s => s.region === (battleState.onboardRegionFilter || 'Kanto')) || REGIONAL_STARTERS[0];
+    battleState.previewStarterId = first.id;
+  }
+  playBattleSfx('launch');
+  syncBattleModeUI();
+}
+
+function previewOnboardStarter(id) {
+  battleState.previewStarterId = id;
+  playPokemonCry(id);
   syncBattleModeUI();
 }
 
@@ -26837,7 +27204,8 @@ function chooseFirstStarter(id) {
   if (!s || battleState.starterChosen) return;
   const mon = ensureMonStats({
     id: s.id, starterId: s.id, name: s.name, type: s.type,
-    level: 1, exp: 0, isStarter: true, declinedEvoLv: 0
+    level: 1, exp: 0, isStarter: true, declinedEvoLv: 0,
+    moves: s.moves.map(m => MOVE_DEX[m.name] || { ...m })
   });
   mon.hp = mon.maxHp;
   battleState.starterChosen = true;
@@ -26867,33 +27235,64 @@ function syncBattleModeUI() {
   if (!active) { arena.classList.remove('show'); stopBattleBgm(); return; }
 
   arena.classList.add('show');
+  preloadBattleBiomes();
 
   const onboardEl = document.getElementById('battleOnboardingOverlay');
   if (!battleState.starterChosen || !battleState.party.length) {
     if (onboardEl) {
       onboardEl.classList.add('show');
       const body = document.getElementById('battleOnboardBody');
+      const titleEl = document.getElementById('battleOnboardTitle');
       if (body) {
-        const regList = ['Kanto', 'Johto', 'Hoenn', 'Sinnoh'];
-        const curReg = battleState.onboardRegionFilter || 'Kanto';
-        const avatarsHtml = TRAINER_AVATARS.map(a => `
-          <button type="button" class="battle-starter-card${battleState.trainerAvatar === a.slug ? ' selected' : ''}" style="padding:4px;" onclick="selectOnboardAvatar('${a.slug}')">
-            <img src="${TRAINER_SPRITE(a.slug)}" alt="${a.name}" style="width:36px;height:36px;">
-            <span style="font-size:10.5px;">${a.name}</span>
-          </button>`).join('');
-        const regTabsHtml = regList.map(r => `
-          <button type="button" class="gba-item-btn${curReg === r ? ' primary' : ''}" style="margin:0;padding:4px 10px;" onclick="setOnboardRegion('${r}')">${r}</button>`).join('');
-        const startersHtml = REGIONAL_STARTERS.filter(s => s.region === curReg).map(s => `
-          <button type="button" class="battle-starter-card" onclick="chooseFirstStarter(${s.id})">
-            <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${s.id}.png" alt="${s.name}">
-            <span>${s.name}</span>
-            <span style="font-size:10px;color:#64748b;">${s.type} · Lv.1</span>
-          </button>`).join('');
-        body.innerHTML = `<div style="font-size:12px;font-weight:700;">1. เลือกรูปร่าง Trainer</div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px;width:100%;">${avatarsHtml}</div>
-          <div style="font-size:12px;font-weight:700;margin-top:4px;">2. เลือก Starter ประจำภาค (1 ตัวเท่านั้น)</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">${regTabsHtml}</div>
-          <div style="display:grid;grid-template-columns:repeat(3,minmax(95px,130px));gap:8px;justify-content:center;">${startersHtml}</div>`;
+        const step = battleState.onboardStep || 1;
+        if (step === 1) {
+          if (titleEl) titleEl.textContent = 'ขั้นตอน 1/2: เลือกตัวละคร Trainer ของคุณ';
+          const curAv = TRAINER_AVATARS.find(a => a.slug === battleState.trainerAvatar) || TRAINER_AVATARS[0];
+          const avatarsHtml = TRAINER_AVATARS.map(a => `
+            <button type="button" class="battle-starter-card${battleState.trainerAvatar === a.slug ? ' selected' : ''}" style="padding:3px;" onclick="selectOnboardAvatar('${a.slug}')">
+              <img src="${TRAINER_SPRITE(a.slug)}" alt="${a.name}" style="width:30px;height:30px;">
+              <span style="font-size:10px;">${a.name}</span>
+            </button>`).join('');
+          body.innerHTML = `<div style="display:flex;align-items:center;gap:12px;padding:5px 14px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:10px;">
+              <img src="${TRAINER_SPRITE(curAv.slug)}" alt="${curAv.name}" style="width:58px;height:58px;image-rendering:pixelated;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.5));">
+              <div style="text-align:left;"><div style="font-size:14px;font-weight:700;color:#fde047;">Trainer ${curAv.name}</div><div style="font-size:11px;color:#cbd5e1;">พร้อมออกผจญภัยกับคู่หู Lv.1</div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(5,minmax(56px,1fr));gap:5px;width:100%;max-width:500px;">${avatarsHtml}</div>
+            <button type="button" class="battle-heal-btn" style="background:#2563eb;border-color:#93c5fd;padding:6px 14px;min-height:36px;" onclick="setOnboardStep(2)">ถัดไป: เลือก Starter →</button>`;
+        } else {
+          if (titleEl) titleEl.textContent = 'ขั้นตอน 2/2: เลือก Starter คู่หูตัวแรก (Gen 1–9)';
+          const regList = ['Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Unova', 'Kalos', 'Alola', 'Galar', 'Paldea'];
+          const curReg = battleState.onboardRegionFilter || 'Kanto';
+          const regStarters = REGIONAL_STARTERS.filter(s => s.region === curReg);
+          const previewMon = REGIONAL_STARTERS.find(s => s.id === battleState.previewStarterId) || regStarters[0];
+          const isGen1to5 = previewMon.id <= 649;
+          const previewSpriteUrl = isGen1to5
+            ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${previewMon.id}.gif`
+            : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/${previewMon.id}.gif`;
+          const fallbackPng = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${previewMon.id}.png`;
+
+          const regTabsHtml = regList.map((r, idx) => `
+            <button type="button" class="gba-item-btn${curReg === r ? ' primary' : ''}" style="margin:0;padding:3px 8px;font-size:11px;min-height:28px;" onclick="setOnboardRegion('${r}')">G${idx + 1} ${r}</button>`).join('');
+          const startersHtml = regStarters.map(s => `
+            <button type="button" class="battle-starter-card${s.id === previewMon.id ? ' selected' : ''}" style="padding:5px;" onclick="previewOnboardStarter(${s.id})">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${s.id}.png" alt="${s.name}" style="width:40px;height:40px;">
+              <span>${s.name}</span>
+            </button>`).join('');
+
+          body.innerHTML = `<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;">${regTabsHtml}</div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:6px 14px;background:radial-gradient(circle,rgba(250,204,21,0.18),rgba(15,23,42,0.5));border:1px solid rgba(250,204,21,0.45);border-radius:12px;">
+              <img src="${previewSpriteUrl}" onerror="this.onerror=null;this.src='${fallbackPng}';" alt="${previewMon.name}" style="width:92px;height:92px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 8px 12px rgba(0,0,0,0.5));">
+              <div style="text-align:left;">
+                <div style="font-size:16px;font-weight:800;color:#fde047;">${previewMon.name} <span style="font-size:11.5px;color:#e2e8f0;">Lv.1</span></div>
+                <div style="font-size:12px;color:#cbd5e1;">ธาตุ: <b>${previewMon.type}</b> · ภาค ${previewMon.region}</div>
+                <div style="display:flex;gap:6px;margin-top:8px;">
+                  <button type="button" class="gba-item-btn" style="margin:0;" onclick="setOnboardStep(1)">← เปลี่ยนตัวละคร</button>
+                  <button type="button" class="battle-heal-btn" style="background:#16a34a;border-color:#86efac;padding:6px 14px;min-height:34px;" onclick="chooseFirstStarter(${previewMon.id})">เลือก ${previewMon.name}!</button>
+                </div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(88px,120px));gap:8px;justify-content:center;">${startersHtml}</div>`;
+        }
       }
     }
     return;
@@ -26906,6 +27305,33 @@ function syncBattleModeUI() {
   const stageMeta = getCurrentStageMeta();
   const stageEl = document.getElementById('battleStage');
   if (stageEl) stageEl.style.backgroundImage = `url('./images/battle_bg/${stageMeta.biome}')`;
+
+  // Retreat / Challenge toggle button
+  const retreatBtn = document.getElementById('btnBattleRetreatOrChallenge');
+  if (retreatBtn) {
+    const reg = BATTLE_REGIONS[battleState.regionIdx % BATTLE_REGIONS.length];
+    const isBossStep = (battleState.badges.length >= reg.cities.length) || (battleState.stageStep >= 3);
+    if (isBossStep) {
+      retreatBtn.style.display = 'inline-flex';
+      retreatBtn.textContent = battleState.farmingWild ? 'ท้าชิงต่อ' : 'ฟาร์มป่า';
+      retreatBtn.style.background = battleState.farmingWild ? '#dc2626' : '#1e293b';
+    } else {
+      retreatBtn.style.display = 'none';
+    }
+  }
+
+  // Multi-Pokémon Gym/League Team Pokéballs
+  const ballsEl = document.getElementById('battleEnemyTeamBalls');
+  if (ballsEl) {
+    const team = battleState.enemyTeam || [];
+    if (team.length > 1) {
+      ballsEl.classList.add('show');
+      ballsEl.innerHTML = team.map((m, i) => `<span class="battle-team-ball${m.hp <= 0 ? ' fainted' : ''}" title="${m.name}"></span>`).join('');
+    } else {
+      ballsEl.classList.remove('show');
+      ballsEl.innerHTML = '';
+    }
+  }
 
   const mon = getActiveMon();
   const e = battleState.enemy;
@@ -27065,8 +27491,23 @@ function renderGbaActiveTabContent() {
     const letters = (typeof THAI_CHOICE_LETTERS !== 'undefined') ? THAI_CHOICE_LETTERS : ['ก', 'ข', 'ค', 'ง', 'จ'];
     const submitted = (typeof isAnswerSubmitted !== 'undefined' && isAnswerSubmitted);
     const sel = (typeof selectedChoiceIndex !== 'undefined') ? selectedChoiceIndex : null;
+    const activeMon = getActiveMon();
+    const monMoves = activeMon ? getMonMoves(activeMon) : [];
+    const selMoveIdx = activeMon ? (activeMon.selectedMoveIdx || 0) : 0;
 
-    let html = '<div class="gba-moves-grid">';
+    let moveStripHtml = '<div class="gba-move-strip">';
+    monMoves.forEach((m, idx) => {
+      const isAct = idx === selMoveIdx;
+      const eff = (battleState.enemy && (!m.kind || m.kind === 'dmg')) ? getTypeMultiplier(m.type, battleState.enemy.type) : 1;
+      const meta = (m.kind === 'buff' || m.kind === 'crit') ? 'BUFF' : (m.kind === 'heal' ? 'HEAL' : (eff > 1 ? '2x' : (eff < 1 ? '0.5x' : `${m.type}`)));
+      moveStripHtml += `<button type="button" class="gba-move-pill${isAct ? ' active' : ''}" onclick="selectPartnerMove(${idx})" title="${m.desc || `${m.type} · Power ${m.power}`}">
+        <span class="gba-move-pill-name">${m.name}</span>
+        <span class="gba-move-pill-meta">${meta}</span>
+      </button>`;
+    });
+    moveStripHtml += '</div>';
+
+    let html = moveStripHtml + '<div class="gba-moves-grid">';
     (q.choices || []).forEach((c, i) => {
       if (!c && c !== 0) return;
       const num = i + 1;
@@ -27290,14 +27731,36 @@ function swapBoxWithParty(boxIdx) {
   syncBattleModeUI();
 }
 
-function spawnBattleVfx(targetSide, style, dmgText, isCrit, isHeal) {
+function spawnBattleVfx(targetSide, style, dmgText, isCrit, isHeal, moveName) {
   const layer = document.getElementById('battleVfxLayer');
   if (!layer) return;
-  const burst = document.createElement('div');
-  burst.className = `vfx-burst ${style || 'slash'}`;
-  if (targetSide === 'enemy') { burst.style.right = '18%'; burst.style.top = '22%'; }
-  else { burst.style.left = '16%'; burst.style.bottom = '16%'; }
-  layer.appendChild(burst);
+
+  const triggerCssBurst = () => {
+    const burst = document.createElement('div');
+    burst.className = `vfx-burst ${style || 'slash'}`;
+    if (targetSide === 'enemy') { burst.style.right = '18%'; burst.style.top = '22%'; }
+    else { burst.style.left = '16%'; burst.style.bottom = '16%'; }
+    layer.appendChild(burst);
+    setTimeout(() => burst.remove(), 620);
+  };
+
+  const slug = moveName ? moveName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') : '';
+  if (slug && _availableVfxGifs.has(slug)) {
+    const gif = document.createElement('img');
+    gif.className = 'vfx-gif';
+    if (targetSide === 'enemy') { gif.style.right = '16%'; gif.style.top = '18%'; }
+    else { gif.style.left = '14%'; gif.style.bottom = '12%'; }
+    gif.onerror = function () {
+      this.remove();
+      triggerCssBurst();
+    };
+    gif.src = `./assets/vfx/${slug}.gif`;
+    layer.appendChild(gif);
+    setTimeout(() => { if (gif.parentNode) gif.remove(); }, 850);
+  } else {
+    triggerCssBurst();
+  }
+
   if (dmgText) {
     const dmg = document.createElement('div');
     dmg.className = `vfx-dmg-float${isCrit ? ' crit' : ''}${isHeal ? ' heal' : ''}`;
@@ -27307,7 +27770,6 @@ function spawnBattleVfx(targetSide, style, dmgText, isCrit, isHeal) {
     layer.appendChild(dmg);
     setTimeout(() => dmg.remove(), 950);
   }
-  setTimeout(() => burst.remove(), 620);
 }
 
 function triggerBattleAnim(el, animClass, durationMs = 450) {
@@ -27429,19 +27891,76 @@ function confirmPendingEvolution(accept) {
   syncBattleModeUI();
 }
 
+function showMoveLearnOverlay(partyIdx, mon, newMove) {
+  _pendingMoveLearn = { partyIdx, newMove };
+  const ov = document.getElementById('battleMoveLearnOverlay');
+  const title = document.getElementById('battleMoveLearnTitle');
+  const desc = document.getElementById('battleMoveLearnDesc');
+  const slots = document.getElementById('battleMoveLearnSlots');
+  if (!ov || !slots) return;
+  title.textContent = `${mon.name} ต้องการเรียนรู้ท่า ${newMove.name}!`;
+  desc.textContent = `${newMove.type} · ${newMove.desc || `Power ${newMove.power}`} — เลือกท่าเดิมเพื่อแทนที่`;
+  slots.innerHTML = mon.moves.map((m, i) => `
+    <button type="button" class="gba-item-btn" style="margin:0;padding:8px;text-align:left;" onclick="learnMoveInSlot(${i})">
+      <b>${m.name}</b><br><span style="font-size:10.5px;color:#64748b;">${m.type} · ${m.desc || `Power ${m.power}`}</span>
+    </button>`).join('');
+  ov.classList.add('show');
+}
+
+function learnMoveInSlot(slotIdx) {
+  const ov = document.getElementById('battleMoveLearnOverlay');
+  if (ov) ov.classList.remove('show');
+  if (!_pendingMoveLearn) return;
+  const mon = battleState.party[_pendingMoveLearn.partyIdx];
+  if (mon && Array.isArray(mon.moves)) {
+    const oldName = mon.moves[slotIdx] ? mon.moves[slotIdx].name : '';
+    mon.moves[slotIdx] = _pendingMoveLearn.newMove;
+    setBattleDialog(`${mon.name} ลืม ${oldName} และเรียนรู้ ${mon.moves[slotIdx].name} แล้ว!`);
+  }
+  _pendingMoveLearn = null;
+  saveBattleState();
+  syncBattleModeUI();
+}
+
+function skipPendingMoveLearn() {
+  const ov = document.getElementById('battleMoveLearnOverlay');
+  if (ov) ov.classList.remove('show');
+  _pendingMoveLearn = null;
+}
+
 function awardBattleExp(mon, gainedExp, partyIdx) {
   mon.exp += gainedExp;
   let leveledUp = false;
+  let pendingNewMove = null;
+  ensureMonMoves(mon);
+  const learnset = TYPE_LEARNSETS[mon.type] || TYPE_LEARNSETS.Normal;
+
   while (mon.exp >= getBattleExpNeeded(mon.level)) {
     mon.exp -= getBattleExpNeeded(mon.level);
     mon.level = Math.min(100, mon.level + 1);
     ensureMonStats(mon);
     mon.hp = mon.maxHp;
     leveledUp = true;
+
+    learnset.forEach(entry => {
+      if (mon.level >= entry.lv && !mon.learnedLvs.includes(entry.lv)) {
+        mon.learnedLvs.push(entry.lv);
+        const moveObj = MOVE_DEX[entry.move];
+        if (moveObj && !mon.moves.some(m => m.name === moveObj.name)) {
+          if (mon.moves.length < 4) {
+            mon.moves.push(moveObj);
+          } else {
+            pendingNewMove = moveObj;
+          }
+        }
+      }
+    });
   }
   const evoTarget = getNextEvoTarget(mon);
   if (evoTarget && mon.declinedEvoLv !== mon.level) {
     setTimeout(() => showEvolutionPrompt(partyIdx, mon, evoTarget), 650);
+  } else if (pendingNewMove) {
+    setTimeout(() => showMoveLearnOverlay(partyIdx, mon, pendingNewMove), 700);
   }
   return leveledUp;
 }
@@ -27454,6 +27973,10 @@ function advanceStoryStageAfterWin() {
   if (battleState.winsTowardHeal >= 5) {
     battleState.winsTowardHeal = 0;
     if (battleState.centerHealsLeft < 2) battleState.centerHealsLeft++;
+  }
+  if (battleState.farmingWild) {
+    battleState.money += 90;
+    return ' (+₽90 · ฟาร์มป่า)';
   }
   if (battleState.badges.length >= reg.cities.length) {
     if (battleState.stageStep < reg.league.length - 1) {
@@ -27577,12 +28100,40 @@ function onBattleModeAnswer(isCorrect) {
     battleState.streak++;
     battleState.money += 50;
     const moves = getMonMoves(mon);
-    const move = moves[Math.floor(Math.random() * moves.length)];
+    const move = moves[mon.selectedMoveIdx || 0] || moves[0];
+
+    // Handle Buff / Heal / Crit support moves
+    if (move.kind === 'buff' || move.kind === 'crit' || move.kind === 'heal') {
+      playBattleSfx('heal');
+      playPokemonCry(mon.id);
+      if (move.kind === 'buff') {
+        mon.nextDmgMult = 1.5;
+        spawnBattleVfx('player', move.style, 'ATK +50%!', false, true, move.name);
+        setBattleDialog(`${mon.name} ใช้ ${move.name}! พลังโจมตีครั้งถัดไป +50% (+₽50)`);
+      } else if (move.kind === 'crit') {
+        mon.nextCritGuaranteed = true;
+        spawnBattleVfx('player', move.style, 'CRIT READY!', false, true, move.name);
+        setBattleDialog(`${mon.name} ใช้ ${move.name}! ครั้งถัดไปการันตี Critical! (+₽50)`);
+      } else {
+        const healAmt = Math.round(mon.maxHp * 0.35);
+        mon.hp = Math.min(mon.maxHp, mon.hp + healAmt);
+        spawnBattleVfx('player', move.style, `+${healAmt} HP`, false, true, move.name);
+        setBattleDialog(`${mon.name} ใช้ ${move.name}! ฟื้นฟู +${healAmt} HP (+₽50)`);
+      }
+      mon.selectedMoveIdx = pickBestDefaultMoveIdx(mon, e);
+      saveBattleState();
+      syncBattleModeUI();
+      return;
+    }
+
     const typeMult = getTypeMultiplier(move.type, e.type);
-    const isCrit = Math.random() < 0.2;
+    const isCrit = !!mon.nextCritGuaranteed || Math.random() < 0.2;
+    const buffMult = mon.nextDmgMult || 1;
+    mon.nextCritGuaranteed = false;
+    mon.nextDmgMult = 1;
     const comboMult = 1 + Math.min(battleState.streak - 1, 5) * 0.12;
     const atkFactor = 1 + (mon.atk || 16) / 110;
-    const dmg = Math.max(8, Math.round((move.power * atkFactor * comboMult * typeMult * (isCrit ? 1.5 : 1)) / (e.defMult || 1)));
+    const dmg = Math.max(8, Math.round((move.power * atkFactor * buffMult * comboMult * typeMult * (isCrit ? 1.5 : 1)) / (e.defMult || 1)));
 
     // 0ms: Lunge + Launch SFX + Cry
     triggerBattleAnim(pSprite, 'anim-lunge-right');
@@ -27594,7 +28145,7 @@ function onBattleModeAnswer(isCorrect) {
       e.hp = Math.max(0, e.hp - dmg);
       triggerBattleAnim(eSprite, 'anim-hit-shake');
       playBattleSfx(isCrit ? 'crit' : 'hit');
-      spawnBattleVfx('enemy', move.style, `-${dmg}${typeMult > 1 ? ' SUPER!' : (typeMult < 1 ? ' (0.5x)' : '')}`, isCrit || typeMult > 1, false);
+      spawnBattleVfx('enemy', move.style, `-${dmg}${typeMult > 1 ? ' SUPER!' : (typeMult < 1 ? ' (0.5x)' : '')}`, isCrit || typeMult > 1, false, move.name);
 
       // Enemy Trainer Mid-Battle Buff when HP < 40%
       if (e.hp > 0 && e.kind !== 'wild' && !e.midBuffUsed && (e.hp / e.maxHp) < 0.4) {
@@ -27609,15 +28160,34 @@ function onBattleModeAnswer(isCorrect) {
       if (e.hp <= 0) {
         const gainedExp = 35 + (e.level * 9) + (e.kind !== 'wild' ? 25 : 0);
         const leveledUp = awardBattleExp(mon, gainedExp, battleState.activePartyIdx);
-        const stageReward = advanceStoryStageAfterWin();
-        setBattleDialog(`${mon.name} ใช้ ${move.name}${effText} โค่น ${e.name}! (+${gainedExp} EXP)${stageReward}${leveledUp ? ` Lv.${mon.level}` : ''}`);
-        setTimeout(() => { if (eSprite) eSprite.classList.add('anim-faint-drop'); playBattleSfx('victory'); }, 180);
-        setTimeout(() => {
-          if (eSprite) eSprite.classList.remove('anim-faint-drop');
-          spawnCurrentStageEnemy(true);
-          saveBattleState();
-          syncBattleModeUI();
-        }, 1050);
+        const team = battleState.enemyTeam || [];
+        const hasNextInTeam = (battleState.enemyTeamIdx + 1) < team.length;
+
+        if (hasNextInTeam) {
+          battleState.enemyTeamIdx++;
+          const nextE = team[battleState.enemyTeamIdx];
+          setBattleDialog(`${mon.name} ใช้ ${move.name}${effText} โค่น ${e.name}! (+${gainedExp} EXP) — คู่แข่งกำลังส่ง ${nextE.name}!`);
+          setTimeout(() => { if (eSprite) eSprite.classList.add('anim-faint-drop'); playBattleSfx('victory'); }, 180);
+          setTimeout(() => {
+            if (eSprite) eSprite.classList.remove('anim-faint-drop');
+            battleState.enemy = nextE;
+            mon.selectedMoveIdx = pickBestDefaultMoveIdx(mon, nextE);
+            playPokemonCry(nextE.id);
+            showTrainerCutin(nextE.trainerSprite, `${nextE.ownerLabel}: "ตัวต่อไป! ออกไปเลย ${nextE.name}!"`, 2500);
+            saveBattleState();
+            syncBattleModeUI();
+          }, 1050);
+        } else {
+          const stageReward = advanceStoryStageAfterWin();
+          setBattleDialog(`${mon.name} ใช้ ${move.name}${effText} โค่น ${e.name}! (+${gainedExp} EXP)${stageReward}${leveledUp ? ` Lv.${mon.level}` : ''}`);
+          setTimeout(() => { if (eSprite) eSprite.classList.add('anim-faint-drop'); playBattleSfx('victory'); }, 180);
+          setTimeout(() => {
+            if (eSprite) eSprite.classList.remove('anim-faint-drop');
+            spawnCurrentStageEnemy(true);
+            saveBattleState();
+            syncBattleModeUI();
+          }, 1050);
+        }
       } else {
         setBattleDialog(`${mon.name} ใช้ ${move.name}! -${dmg} HP${effText}${isCrit ? ' Critical!' : ''} (+₽50)`);
       }
