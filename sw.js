@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'ple-cc-quiz-practice-v182';
+﻿const CACHE_NAME = 'ple-cc-quiz-practice-v183';
 const ASSETS = [
   './',
   './index.html',
@@ -12,6 +12,12 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './images/countdown/countdown_t24.png',
+  './images/battle_bg/bg_meadow.jpg',
+  './images/battle_bg/bg_forest.jpg',
+  './images/battle_bg/bg_lake.jpg',
+  './images/battle_bg/bg_cave.jpg',
+  './images/battle_bg/bg_gym.jpg',
+  './images/battle_bg/bg_league.jpg',
   './vendor/katex/katex.min.css',
   './vendor/katex/katex.min.js',
   './vendor/katex/auto-render.min.js'
