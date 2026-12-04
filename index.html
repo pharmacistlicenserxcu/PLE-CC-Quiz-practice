@@ -6514,6 +6514,397 @@
       }
     }
 
+    /* ─── POKEMON QUIZ BATTLE MODE (GBA/DS STYLE) ─── */
+    .battle-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .battle-toggle-btn:hover {
+      border-color: #ef4444;
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+    .battle-toggle-btn.active {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #ffffff;
+      border-color: #b91c1c;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);
+    }
+
+    .quiz-battle-arena {
+      display: none;
+      width: 100%;
+      max-width: 960px;
+      margin: 8px auto 2px;
+      padding: 0 14px;
+      box-sizing: border-box;
+      flex-shrink: 0;
+    }
+    .quiz-battle-arena.show {
+      display: block;
+    }
+    .battle-frame {
+      background: #1e293b;
+      border: 2.5px solid #334155;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+    }
+    .battle-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px 12px;
+      background: #0f172a;
+      border-bottom: 1px solid #334155;
+      font-size: 11.5px;
+      color: #e2e8f0;
+    }
+    .battle-toolbar-left, .battle-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .battle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      border: 1px solid #475569;
+      font-weight: 700;
+      font-size: 11px;
+      color: #f8fafc;
+    }
+    .battle-chip-btn {
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .battle-chip-btn:hover {
+      background: #334155;
+    }
+    .battle-chip.streak {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: #f59e0b;
+      color: #fcd34d;
+    }
+
+    .battle-stage {
+      position: relative;
+      height: 168px;
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 52%, #bbf7d0 52%, #86efac 100%);
+      overflow: hidden;
+      padding: 10px 14px;
+      box-sizing: border-box;
+    }
+    .battle-platform-enemy {
+      position: absolute;
+      right: 26px;
+      top: 64px;
+      width: 108px;
+      height: 28px;
+      background: radial-gradient(ellipse at center, #4ade80 0%, #16a34a 85%);
+      border: 2px solid #15803d;
+      border-radius: 50%;
+      opacity: 0.9;
+    }
+    .battle-platform-player {
+      position: absolute;
+      left: 22px;
+      bottom: 6px;
+      width: 118px;
+      height: 30px;
+      background: radial-gradient(ellipse at center, #4ade80 0%, #16a34a 85%);
+      border: 2px solid #15803d;
+      border-radius: 50%;
+      opacity: 0.95;
+    }
+
+    .battle-hud {
+      position: absolute;
+      background: rgba(248, 250, 252, 0.96);
+      border: 2px solid #1e293b;
+      border-radius: 10px;
+      padding: 6px 10px;
+      width: 210px;
+      box-shadow: 0 3px 0 #334155;
+      z-index: 4;
+    }
+    .battle-hud.enemy {
+      top: 10px;
+      left: 12px;
+    }
+    .battle-hud.player {
+      bottom: 10px;
+      right: 12px;
+    }
+    .battle-hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .battle-poke-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .battle-poke-lv {
+      font-size: 11px;
+      font-weight: 800;
+      color: #334155;
+      font-family: 'IBM Plex Mono', monospace;
+      flex-shrink: 0;
+    }
+    .battle-hp-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .battle-hp-label {
+      font-size: 9.5px;
+      font-weight: 900;
+      color: #f59e0b;
+      background: #1e293b;
+      padding: 1px 4px;
+      border-radius: 4px;
+      letter-spacing: 0.4px;
+    }
+    .battle-hp-track {
+      flex: 1;
+      height: 8px;
+      background: #334155;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #0f172a;
+    }
+    .battle-hp-fill {
+      height: 100%;
+      width: 100%;
+      background: #22c55e;
+      transition: width 0.35s ease, background-color 0.25s ease;
+    }
+    .battle-hp-fill.mid { background: #eab308; }
+    .battle-hp-fill.low { background: #ef4444; }
+    .battle-hp-nums {
+      font-size: 10px;
+      font-weight: 700;
+      color: #475569;
+      font-family: 'IBM Plex Mono', monospace;
+      text-align: right;
+      margin-top: 2px;
+    }
+    .battle-exp-track {
+      width: 100%;
+      height: 4px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+    .battle-exp-fill {
+      height: 100%;
+      width: 0%;
+      background: #0ea5e9;
+      transition: width 0.35s ease;
+    }
+
+    .battle-sprite-enemy {
+      position: absolute;
+      right: 44px;
+      top: 12px;
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      z-index: 3;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+    }
+    .battle-sprite-player {
+      position: absolute;
+      left: 38px;
+      bottom: 10px;
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      z-index: 3;
+      transition: transform 0.2s ease, opacity 0.25s ease;
+    }
+    .battle-pokeball-fx {
+      position: absolute;
+      right: 78px;
+      top: 46px;
+      width: 28px;
+      height: 28px;
+      image-rendering: pixelated;
+      z-index: 5;
+      display: none;
+    }
+    .battle-pokeball-fx.show {
+      display: block;
+      animation: pokeballBounce 0.75s ease-in-out infinite;
+    }
+
+    .battle-faint-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 8;
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+    }
+    .battle-faint-overlay.show {
+      display: flex;
+    }
+    .battle-heal-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #fecaca;
+      background: linear-gradient(135deg, #ec4899, #e11d48);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(225, 29, 72, 0.4);
+    }
+
+    .battle-dialog-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-top: 2px solid #334155;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      min-height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .battle-type-badge {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #e2e8f0;
+      color: #1e293b;
+      text-transform: uppercase;
+    }
+
+    /* Starter Picker & Pokedex Popover */
+    .battle-picker-drawer {
+      display: none;
+      background: #f8fafc;
+      border-top: 1px solid #cbd5e1;
+      padding: 10px 12px;
+    }
+    .battle-picker-drawer.show {
+      display: block;
+    }
+    .battle-starter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .battle-starter-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1e293b;
+      transition: all 0.15s;
+    }
+    .battle-starter-card:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+    .battle-starter-card.selected {
+      border-color: #ef4444;
+      background: #fef2f2;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+    }
+    .battle-starter-card img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+
+    @keyframes battleLungeRight {
+      0% { transform: translate(0, 0); }
+      40% { transform: translate(42px, -16px) scale(1.08); }
+      100% { transform: translate(0, 0); }
+    }
+    @keyframes battleLungeLeft {
+      0% { transform: translate(0, 0); }
+      40% { transform: translate(-42px, 16px) scale(1.08); }
+      100% { transform: translate(0, 0); }
+    }
+    @keyframes battleHitShake {
+      0%, 100% { transform: translateX(0); filter: brightness(1); }
+      20% { transform: translateX(-7px); filter: brightness(2) saturate(0); }
+      40% { transform: translateX(7px); filter: brightness(1); }
+      60% { transform: translateX(-5px); filter: brightness(2) saturate(0); }
+      80% { transform: translateX(5px); filter: brightness(1); }
+    }
+    @keyframes battleFaintDrop {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(36px); opacity: 0; }
+    }
+    @keyframes pokeballBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-8px) rotate(-14deg); }
+      75% { transform: translateY(-4px) rotate(14deg); }
+    }
+    .anim-lunge-right { animation: battleLungeRight 0.38s ease; }
+    .anim-lunge-left { animation: battleLungeLeft 0.38s ease; }
+    .anim-hit-shake { animation: battleHitShake 0.42s ease; }
+    .anim-faint-drop { animation: battleFaintDrop 0.45s ease forwards; }
+
+    @media (max-width: 600px) {
+      .battle-stage { height: 144px; padding: 8px; }
+      .battle-hud { width: 158px; padding: 5px 7px; }
+      .battle-sprite-enemy { right: 20px; width: 64px; height: 64px; }
+      .battle-platform-enemy { right: 8px; width: 92px; }
+      .battle-sprite-player { left: 18px; width: 74px; height: 74px; }
+      .battle-platform-player { left: 8px; width: 100px; }
+    }
+
   </style>
 
 </head>
@@ -7269,12 +7660,109 @@
 
         </button>
 
+        <button class="battle-toggle-btn" id="btnToggleBattleMode" onclick="toggleBattleMode()" title="เปิด/ปิด โหมดแบทเทิล Pokémon (ซ่อนอัตโนมัติในโหมดสอบจริง)">
+          <span>🎮</span><span>Battle Mode</span>
+        </button>
+
         <button class="tools-menu-btn" id="btnQuizToolsMenu" onclick="openUnifiedToolsModal('quiz')" title="เมนูเครื่องมือและตั้งค่าทั้งหมด">
           <span>⚙️</span><span>เมนู</span>
         </button>
 
       </div>
 
+    </div>
+
+    <!-- POKEMON QUIZ BATTLE ARENA (GBA/DS COMPACT STRIP) -->
+    <div class="quiz-battle-arena" id="quizBattleArena">
+      <div class="battle-frame">
+        <div class="battle-toolbar">
+          <div class="battle-toolbar-left">
+            <span class="battle-chip" id="battlePartnerBadge">⚡ Pikachu Lv.1</span>
+            <span class="battle-chip streak" id="battleStreakBadge">🔥 Combo x0</span>
+            <span class="battle-chip battle-chip-btn" id="battlePokedexBadge" onclick="toggleBattlePokedexDrawer()" title="ดูรายชื่อ Pokémon ที่จับได้">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Pokéball" style="width:14px;height:14px;image-rendering:pixelated;">
+              <span>จับแล้ว <b id="battleCaughtCount">0</b> ตัว</span>
+            </span>
+          </div>
+          <div class="battle-toolbar-right">
+            <button type="button" class="battle-chip battle-chip-btn" onclick="toggleBattleStarterDrawer()" title="เลือกเปลี่ยน Pokémon คู่หู">🔄 เปลี่ยนคู่หู</button>
+            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleMute" onclick="toggleBattleMute()" title="เปิด/ปิดเสียง 8-bit">🔊 เสียง</button>
+          </div>
+        </div>
+
+        <div class="battle-stage" id="battleStage">
+          <div class="battle-platform-enemy"></div>
+          <div class="battle-platform-player"></div>
+
+          <!-- Enemy HUD -->
+          <div class="battle-hud enemy">
+            <div class="battle-hud-top">
+              <span class="battle-poke-name" id="battleEnemyName">Koffing</span>
+              <span class="battle-poke-lv" id="battleEnemyLv">Lv.3</span>
+            </div>
+            <div class="battle-hp-row">
+              <span class="battle-hp-label">HP</span>
+              <div class="battle-hp-track"><div class="battle-hp-fill" id="battleEnemyHpFill"></div></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
+              <span class="battle-type-badge" id="battleEnemyType">Poison</span>
+              <span class="battle-hp-nums" id="battleEnemyHpNums">60/60</span>
+            </div>
+          </div>
+
+          <!-- Enemy Sprite + Pokeball FX -->
+          <img class="battle-sprite-enemy" id="battleEnemySprite" src="" alt="Enemy Pokémon">
+          <img class="battle-pokeball-fx" id="battlePokeballFx" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Pokéball">
+
+          <!-- Player Sprite -->
+          <img class="battle-sprite-player" id="battlePlayerSprite" src="" alt="Partner Pokémon">
+
+          <!-- Player HUD -->
+          <div class="battle-hud player">
+            <div class="battle-hud-top">
+              <span class="battle-poke-name" id="battlePlayerName">Pikachu</span>
+              <span class="battle-poke-lv" id="battlePlayerLv">Lv.1</span>
+            </div>
+            <div class="battle-hp-row">
+              <span class="battle-hp-label">HP</span>
+              <div class="battle-hp-track"><div class="battle-hp-fill" id="battlePlayerHpFill"></div></div>
+            </div>
+            <div class="battle-hp-nums" id="battlePlayerHpNums">100/100</div>
+            <div class="battle-exp-track" title="EXP">
+              <div class="battle-exp-fill" id="battlePlayerExpFill"></div>
+            </div>
+          </div>
+
+          <!-- Faint / Pokémon Center Overlay -->
+          <div class="battle-faint-overlay" id="battleFaintOverlay">
+            <div style="font-size:13px; font-weight:800;" id="battleFaintMsg">💫 คู่หูของคุณหมดสติชั่วคราว!</div>
+            <button type="button" class="battle-heal-btn" onclick="healPlayerAtPokemonCenter()">🏥 รักษาที่ Pokémon Center (HP เต็ม)</button>
+          </div>
+        </div>
+
+        <div class="battle-dialog-box">
+          <span id="battleDialogText">⚔️ เลือกคำตอบที่ถูกต้องเพื่อสั่งให้ Pokémon โจมตี!</span>
+          <span style="font-size:10.5px; color:#94a3b8; white-space:nowrap;" id="battleWinsText">ชนะ: 0</span>
+        </div>
+
+        <!-- Starter Picker Drawer -->
+        <div class="battle-picker-drawer" id="battleStarterDrawer">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:12px; font-weight:800; color:#0f172a;">🐾 เลือก Pokémon คู่หูเริ่มต้น (8 ตัว)</span>
+            <button type="button" onclick="toggleBattleStarterDrawer(false)" style="border:none;background:none;font-size:12px;font-weight:700;color:#64748b;cursor:pointer;">✕ ปิด</button>
+          </div>
+          <div class="battle-starter-grid" id="battleStarterGrid"></div>
+        </div>
+
+        <!-- Pokédex Drawer -->
+        <div class="battle-picker-drawer" id="battlePokedexDrawer">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:12px; font-weight:800; color:#0f172a;">📕 Pokédex ที่จับได้ในการฝึกฝน</span>
+            <button type="button" onclick="toggleBattlePokedexDrawer(false)" style="border:none;background:none;font-size:12px;font-weight:700;color:#64748b;cursor:pointer;">✕ ปิด</button>
+          </div>
+          <div class="battle-starter-grid" id="battlePokedexGrid"></div>
+        </div>
+      </div>
     </div>
 
 
@@ -10570,6 +11058,7 @@ function setAppQuizMode(mode) {
   const btnE = document.getElementById('btnModeExam');
 
   if (btnP) btnP.classList.toggle('active', mode === 'practice');
+  if (typeof syncBattleModeUI === 'function') syncBattleModeUI();
 
   if (btnS) btnS.classList.toggle('active', mode === 'scroll');
 
@@ -16730,6 +17219,8 @@ function startQuizWithQuestions(qs, titleText, options = {}) {
   if (viewToggleBtn) {
     viewToggleBtn.style.display = (appQuizMode !== 'exam') ? 'inline-flex' : 'none';
   }
+  if (typeof loadBattleState === 'function') loadBattleState();
+  if (typeof syncBattleModeUI === 'function') syncBattleModeUI();
 
   // Collapse palette by default
   isPaletteOpen = false;
@@ -18190,6 +18681,7 @@ function onScrollChoiceClick(qIdx, choiceNum) {
 
 
   const isCorrect = (choiceNum === q.answer);
+  const wasAnsweredInScroll = !!scrollUserAnswers[qIdx];
 
   scrollUserAnswers[qIdx] = { choice: choiceNum, isCorrect: isCorrect };
   practiceSessionAnswers[q.id] = { choice: choiceNum, isCorrect: isCorrect };
@@ -18199,6 +18691,9 @@ function onScrollChoiceClick(qIdx, choiceNum) {
 
 
   saveQuestionProgress(q.id, choiceNum, isCorrect, q.category);
+  if (!wasAnsweredInScroll && typeof onBattleModeAnswer === 'function') {
+    onBattleModeAnswer(isCorrect, q);
+  }
 
   updateScrollPracticeStats();
 
@@ -18707,6 +19202,9 @@ function submitAnswerPracticeMode() {
 
   // Save progress
   saveQuestionProgress(q.id, selectedChoiceIndex, isCorrect, q.category);
+  if (typeof onBattleModeAnswer === 'function') {
+    onBattleModeAnswer(isCorrect, q);
+  }
   practiceSessionAnswers[q.id] = { choice: selectedChoiceIndex, isCorrect: isCorrect };
   scrollUserAnswers[currentQuestionIndex] = { choice: selectedChoiceIndex, isCorrect: isCorrect };
   saveCurrentPracticeState();
@@ -25470,6 +25968,599 @@ function launchWeaknessDrill(filterType, filterValue) {
   const title = filterValue ? `🎯 ทบทวนข้อที่ผิด: ${filterValue} (${qs.length} ข้อ)` : `🎯 ทบทวนข้อที่ผิดทั้งหมด (${qs.length} ข้อ)`;
   if (typeof startQuizWithQuestions === 'function') startQuizWithQuestions(qs, title);
 }
+
+// ═══════════════════════════════════════════════════════════════
+// POKÉMON QUIZ BATTLE MODE ENGINE (GBA/DS STYLE)
+// ═══════════════════════════════════════════════════════════════
+const BATTLE_STORAGE_PREFIX = 'ple_quiz_battle_v1';
+
+const BATTLE_STARTERS = [
+  {
+    id: 25, name: 'Pikachu', type: 'Electric', icon: '⚡',
+    moves: [
+      { name: 'Thunderbolt', power: 34, style: 'bolt' },
+      { name: 'Quick Attack', power: 24, style: 'slash' },
+      { name: 'Electro Ball', power: 30, style: 'bolt' },
+      { name: 'Iron Tail', power: 28, style: 'slash' }
+    ]
+  },
+  {
+    id: 6, name: 'Charizard', type: 'Fire', icon: '🔥',
+    moves: [
+      { name: 'Flamethrower', power: 34, style: 'fire' },
+      { name: 'Air Slash', power: 28, style: 'slash' },
+      { name: 'Dragon Claw', power: 30, style: 'slash' },
+      { name: 'Fire Blast', power: 38, style: 'fire' }
+    ]
+  },
+  {
+    id: 9, name: 'Blastoise', type: 'Water', icon: '💧',
+    moves: [
+      { name: 'Hydro Pump', power: 36, style: 'beam' },
+      { name: 'Surf', power: 32, style: 'beam' },
+      { name: 'Ice Beam', power: 30, style: 'beam' },
+      { name: 'Flash Cannon', power: 28, style: 'beam' }
+    ]
+  },
+  {
+    id: 3, name: 'Venusaur', type: 'Grass', icon: '🌿',
+    moves: [
+      { name: 'Solar Beam', power: 38, style: 'beam' },
+      { name: 'Sludge Bomb', power: 32, style: 'beam' },
+      { name: 'Razor Leaf', power: 26, style: 'slash' },
+      { name: 'Giga Drain', power: 28, style: 'beam' }
+    ]
+  },
+  {
+    id: 94, name: 'Gengar', type: 'Ghost', icon: '👻',
+    moves: [
+      { name: 'Shadow Ball', power: 34, style: 'beam' },
+      { name: 'Sludge Wave', power: 32, style: 'beam' },
+      { name: 'Dark Pulse', power: 30, style: 'beam' },
+      { name: 'Thunderbolt', power: 28, style: 'bolt' }
+    ]
+  },
+  {
+    id: 133, name: 'Eevee', type: 'Normal', icon: '🦊',
+    moves: [
+      { name: 'Swift', power: 26, style: 'beam' },
+      { name: 'Quick Attack', power: 24, style: 'slash' },
+      { name: 'Bite', power: 28, style: 'slash' },
+      { name: 'Last Resort', power: 36, style: 'slash' }
+    ]
+  },
+  {
+    id: 448, name: 'Lucario', type: 'Fighting', icon: '🥊',
+    moves: [
+      { name: 'Aura Sphere', power: 34, style: 'beam' },
+      { name: 'Close Combat', power: 38, style: 'slash' },
+      { name: 'Flash Cannon', power: 30, style: 'beam' },
+      { name: 'Extreme Speed', power: 28, style: 'slash' }
+    ]
+  },
+  {
+    id: 282, name: 'Gardevoir', type: 'Psychic', icon: '✨',
+    moves: [
+      { name: 'Psychic', power: 34, style: 'beam' },
+      { name: 'Dazzling Gleam', power: 32, style: 'beam' },
+      { name: 'Shadow Ball', power: 28, style: 'beam' },
+      { name: 'Magical Leaf', power: 26, style: 'slash' }
+    ]
+  }
+];
+
+const BATTLE_ENEMY_POOLS = {
+  infectious: [
+    { id: 109, name: 'Koffing', type: 'Poison', move: 'Sludge' },
+    { id: 110, name: 'Weezing', type: 'Poison', move: 'Smog' },
+    { id: 89, name: 'Muk', type: 'Poison', move: 'Gunk Shot' },
+    { id: 41, name: 'Zubat', type: 'Poison', move: 'Poison Fang' },
+    { id: 454, name: 'Toxicroak', type: 'Poison', move: 'Poison Jab' }
+  ],
+  cardio: [
+    { id: 113, name: 'Chansey', type: 'Normal', move: 'Body Slam' },
+    { id: 466, name: 'Electivire', type: 'Electric', move: 'Thunder Punch' },
+    { id: 135, name: 'Jolteon', type: 'Electric', move: 'Discharge' },
+    { id: 479, name: 'Rotom', type: 'Electric', move: 'Shock Wave' }
+  ],
+  toxic: [
+    { id: 24, name: 'Arbok', type: 'Poison', move: 'Acid Spray' },
+    { id: 34, name: 'Nidoking', type: 'Poison', move: 'Earth Power' },
+    { id: 88, name: 'Grimer', type: 'Poison', move: 'Sludge Bomb' },
+    { id: 143, name: 'Snorlax', type: 'Normal', move: 'Hyper Beam' }
+  ],
+  neuro: [
+    { id: 65, name: 'Alakazam', type: 'Psychic', move: 'Psybeam' },
+    { id: 97, name: 'Hypno', type: 'Psychic', move: 'Confusion' },
+    { id: 196, name: 'Espeon', type: 'Psychic', move: 'Psyshock' },
+    { id: 197, name: 'Umbreon', type: 'Dark', move: 'Foul Play' }
+  ],
+  product: [
+    { id: 137, name: 'Porygon', type: 'Normal', move: 'Tri Attack' },
+    { id: 81, name: 'Magnemite', type: 'Steel', move: 'Mirror Shot' },
+    { id: 376, name: 'Metagross', type: 'Steel', move: 'Meteor Mash' },
+    { id: 212, name: 'Scizor', type: 'Steel', move: 'Bullet Punch' },
+    { id: 208, name: 'Steelix', type: 'Steel', move: 'Iron Tail' }
+  ],
+  sap: [
+    { id: 199, name: 'Slowking', type: 'Psychic', move: 'Zen Headbutt' },
+    { id: 164, name: 'Noctowl', type: 'Flying', move: 'Air Slash' },
+    { id: 149, name: 'Dragonite', type: 'Dragon', move: 'Dragon Tail' },
+    { id: 248, name: 'Tyranitar', type: 'Rock', move: 'Rock Slide' }
+  ]
+};
+
+const ALL_BATTLE_ENEMIES = Object.values(BATTLE_ENEMY_POOLS).flat();
+
+let battleState = {
+  enabled: false,
+  muted: false,
+  starterId: 25,
+  level: 1,
+  exp: 0,
+  playerHp: 100,
+  wins: 0,
+  streak: 0,
+  caughtIds: [],
+  enemy: null
+};
+
+let _battleAudioCtx = null;
+
+function getBattleStorageKey() {
+  const uname = (
+    (typeof currentUser !== 'undefined' && currentUser && currentUser.username)
+      ? currentUser.username
+      : (localStorage.getItem('ple_cc_username') || 'anonymous')
+  ).trim().toLowerCase() || 'anonymous';
+  return `${BATTLE_STORAGE_PREFIX}__${uname}`;
+}
+
+function getBattlePlayerMaxHp(lv) {
+  return 90 + (Math.max(1, lv || 1) * 10);
+}
+
+function getBattleExpNeeded(lv) {
+  return 80 + (Math.max(1, lv || 1) * 25);
+}
+
+function loadBattleState() {
+  try {
+    const raw = localStorage.getItem(getBattleStorageKey());
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      battleState.enabled = !!parsed.enabled;
+      battleState.muted = !!parsed.muted;
+      battleState.starterId = BATTLE_STARTERS.some(s => s.id === parsed.starterId) ? parsed.starterId : 25;
+      battleState.level = Math.max(1, Number(parsed.level) || 1);
+      battleState.exp = Math.max(0, Number(parsed.exp) || 0);
+      const maxHp = getBattlePlayerMaxHp(battleState.level);
+      battleState.playerHp = (typeof parsed.playerHp === 'number') ? Math.min(maxHp, Math.max(0, parsed.playerHp)) : maxHp;
+      battleState.wins = Math.max(0, Number(parsed.wins) || 0);
+      battleState.streak = Math.max(0, Number(parsed.streak) || 0);
+      battleState.caughtIds = Array.isArray(parsed.caughtIds) ? [...new Set(parsed.caughtIds)] : [];
+    }
+  } catch (e) {}
+  if (!battleState.enemy) {
+    spawnBattleEnemy(getCurrentQuizCategoryHint());
+  }
+}
+
+function saveBattleState() {
+  try {
+    const payload = {
+      enabled: battleState.enabled,
+      muted: battleState.muted,
+      starterId: battleState.starterId,
+      level: battleState.level,
+      exp: battleState.exp,
+      playerHp: battleState.playerHp,
+      wins: battleState.wins,
+      streak: battleState.streak,
+      caughtIds: battleState.caughtIds
+    };
+    localStorage.setItem(getBattleStorageKey(), JSON.stringify(payload));
+  } catch (e) {}
+}
+
+function getCurrentQuizCategoryHint() {
+  try {
+    if (typeof activeQuizQuestions !== 'undefined' && Array.isArray(activeQuizQuestions) && activeQuizQuestions.length > 0) {
+      const q = activeQuizQuestions[typeof currentQuestionIndex === 'number' ? currentQuestionIndex : 0] || activeQuizQuestions[0];
+      if (q && q.category) return q.category;
+    }
+  } catch (e) {}
+  return '';
+}
+
+function pickEnemyPoolByCategory(categoryStr) {
+  const c = (categoryStr || '').toLowerCase();
+  if (c.includes('infectious') || c.includes('micro') || c.includes('immun')) return BATTLE_ENEMY_POOLS.infectious;
+  if (c.includes('cardio') || c.includes('vascular') || c.includes('hemato')) return BATTLE_ENEMY_POOLS.cardio;
+  if (c.includes('toxic') || c.includes('renal') || c.includes('gastro')) return BATTLE_ENEMY_POOLS.toxic;
+  if (c.includes('neuro') || c.includes('psych') || c.includes('eye')) return BATTLE_ENEMY_POOLS.neuro;
+  if (c.includes('law') || c.includes('sap') || c.includes('research') || c.includes('biostat') || c.includes('pharmacoecon') || c.includes('health')) return BATTLE_ENEMY_POOLS.sap;
+  if (c.includes('product') || c.includes('chem') || c.includes('titration') || c.includes('dosage') || c.includes('biotech') || c.includes('herbal') || c.includes('food')) return BATTLE_ENEMY_POOLS.product;
+  return ALL_BATTLE_ENEMIES;
+}
+
+function spawnBattleEnemy(categoryStr) {
+  const pool = pickEnemyPoolByCategory(categoryStr);
+  const template = pool[Math.floor(Math.random() * pool.length)] || ALL_BATTLE_ENEMIES[0];
+  const lv = Math.max(1, battleState.level + Math.floor(Math.random() * 3) - 1);
+  const maxHp = 55 + (lv * 12);
+  battleState.enemy = {
+    id: template.id,
+    name: template.name,
+    type: template.type,
+    move: template.move,
+    level: lv,
+    hp: maxHp,
+    maxHp: maxHp
+  };
+}
+
+function setPokemonSpriteWithFallback(imgEl, id, isBack) {
+  if (!imgEl || !id) return;
+  const animUrl = isBack
+    ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/${id}.gif`
+    : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${id}.gif`;
+  const staticUrl = isBack
+    ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/${id}.png`
+    : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+  const finalFallback = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+
+  imgEl.dataset.fallbackStage = '0';
+  imgEl.onerror = function () {
+    if (this.dataset.fallbackStage === '0') {
+      this.dataset.fallbackStage = '1';
+      this.src = staticUrl;
+    } else if (this.dataset.fallbackStage === '1' && this.src !== finalFallback) {
+      this.dataset.fallbackStage = '2';
+      this.src = finalFallback;
+    }
+  };
+  if (imgEl.dataset.loadedId !== String(id) || imgEl.dataset.isBack !== String(!!isBack)) {
+    imgEl.dataset.loadedId = String(id);
+    imgEl.dataset.isBack = String(!!isBack);
+    imgEl.src = animUrl;
+  }
+}
+
+function getHpBarClass(pct) {
+  if (pct <= 20) return 'battle-hp-fill low';
+  if (pct <= 50) return 'battle-hp-fill mid';
+  return 'battle-hp-fill';
+}
+
+function syncBattleModeUI() {
+  const isExam = (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam');
+  const toggleBtn = document.getElementById('btnToggleBattleMode');
+  const arena = document.getElementById('quizBattleArena');
+
+  if (toggleBtn) {
+    toggleBtn.style.display = isExam ? 'none' : 'inline-flex';
+    toggleBtn.classList.toggle('active', !isExam && battleState.enabled);
+  }
+  if (!arena) return;
+
+  if (isExam || !battleState.enabled) {
+    arena.classList.remove('show');
+    return;
+  }
+
+  arena.classList.add('show');
+  if (!battleState.enemy) spawnBattleEnemy(getCurrentQuizCategoryHint());
+
+  const starter = BATTLE_STARTERS.find(s => s.id === battleState.starterId) || BATTLE_STARTERS[0];
+  const playerMaxHp = getBattlePlayerMaxHp(battleState.level);
+  const expNeeded = getBattleExpNeeded(battleState.level);
+  const pPct = Math.max(0, Math.min(100, (battleState.playerHp / playerMaxHp) * 100));
+  const expPct = Math.max(0, Math.min(100, (battleState.exp / expNeeded) * 100));
+
+  const e = battleState.enemy;
+  const ePct = Math.max(0, Math.min(100, (e.hp / e.maxHp) * 100));
+
+  const partnerBadge = document.getElementById('battlePartnerBadge');
+  if (partnerBadge) partnerBadge.textContent = `${starter.icon} ${starter.name} Lv.${battleState.level}`;
+  const streakBadge = document.getElementById('battleStreakBadge');
+  if (streakBadge) streakBadge.textContent = `🔥 Combo x${battleState.streak}`;
+  const caughtEl = document.getElementById('battleCaughtCount');
+  if (caughtEl) caughtEl.textContent = battleState.caughtIds.length;
+  const winsEl = document.getElementById('battleWinsText');
+  if (winsEl) winsEl.textContent = `ชนะ: ${battleState.wins}`;
+
+  const muteBtn = document.getElementById('btnBattleMute');
+  if (muteBtn) muteBtn.textContent = battleState.muted ? '🔇 ปิดเสียง' : '🔊 เสียง';
+
+  // Player HUD & Sprite
+  const pName = document.getElementById('battlePlayerName');
+  const pLv = document.getElementById('battlePlayerLv');
+  const pFill = document.getElementById('battlePlayerHpFill');
+  const pNums = document.getElementById('battlePlayerHpNums');
+  const pExp = document.getElementById('battlePlayerExpFill');
+  const pSprite = document.getElementById('battlePlayerSprite');
+  if (pName) pName.textContent = starter.name;
+  if (pLv) pLv.textContent = `Lv.${battleState.level}`;
+  if (pFill) {
+    pFill.style.width = `${pPct}%`;
+    pFill.className = getHpBarClass(pPct);
+  }
+  if (pNums) pNums.textContent = `${battleState.playerHp}/${playerMaxHp}`;
+  if (pExp) pExp.style.width = `${expPct}%`;
+  setPokemonSpriteWithFallback(pSprite, starter.id, true);
+
+  // Enemy HUD & Sprite
+  const eName = document.getElementById('battleEnemyName');
+  const eLv = document.getElementById('battleEnemyLv');
+  const eType = document.getElementById('battleEnemyType');
+  const eFill = document.getElementById('battleEnemyHpFill');
+  const eNums = document.getElementById('battleEnemyHpNums');
+  const eSprite = document.getElementById('battleEnemySprite');
+  if (eName) eName.textContent = e.name;
+  if (eLv) eLv.textContent = `Lv.${e.level}`;
+  if (eType) eType.textContent = e.type;
+  if (eFill) {
+    eFill.style.width = `${ePct}%`;
+    eFill.className = getHpBarClass(ePct);
+  }
+  if (eNums) eNums.textContent = `${e.hp}/${e.maxHp}`;
+  setPokemonSpriteWithFallback(eSprite, e.id, false);
+
+  // Faint overlay
+  const faintOverlay = document.getElementById('battleFaintOverlay');
+  if (faintOverlay) {
+    faintOverlay.classList.toggle('show', battleState.playerHp <= 0);
+  }
+}
+
+function toggleBattleMode() {
+  if (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam') return;
+  battleState.enabled = !battleState.enabled;
+  if (battleState.enabled && !battleState.enemy) {
+    spawnBattleEnemy(getCurrentQuizCategoryHint());
+  }
+  saveBattleState();
+  syncBattleModeUI();
+  if (battleState.enabled) {
+    playBattleSfx('heal');
+    setBattleDialog('⚔️ Battle Mode เปิดใช้งานแล้ว! ตอบถูกเพื่อโจมตี!');
+  }
+}
+
+function toggleBattleMute() {
+  battleState.muted = !battleState.muted;
+  saveBattleState();
+  syncBattleModeUI();
+}
+
+function setBattleDialog(msg) {
+  const el = document.getElementById('battleDialogText');
+  if (el) el.textContent = msg;
+}
+
+function triggerBattleAnim(el, animClass, durationMs = 450) {
+  if (!el) return;
+  el.classList.remove('anim-lunge-right', 'anim-lunge-left', 'anim-hit-shake', 'anim-faint-drop');
+  void el.offsetWidth; // force reflow
+  el.classList.add(animClass);
+  if (animClass !== 'anim-faint-drop') {
+    setTimeout(() => el.classList.remove(animClass), durationMs);
+  }
+}
+
+function playBattleSfx(type) {
+  if (battleState.muted) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!_battleAudioCtx) _battleAudioCtx = new AudioCtx();
+    if (_battleAudioCtx.state === 'suspended') _battleAudioCtx.resume();
+
+    const now = _battleAudioCtx.currentTime;
+    const playTone = (freq, startOffset, dur, wave = 'square', vol = 0.06, endFreq = null) => {
+      const osc = _battleAudioCtx.createOscillator();
+      const gain = _battleAudioCtx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, now + startOffset);
+      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + startOffset + dur);
+      gain.gain.setValueAtTime(vol, now + startOffset);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + dur);
+      osc.connect(gain);
+      gain.connect(_battleAudioCtx.destination);
+      osc.start(now + startOffset);
+      osc.stop(now + startOffset + dur);
+    };
+
+    if (type === 'attack') {
+      playTone(520, 0, 0.08, 'square', 0.06, 880);
+      playTone(220, 0.07, 0.1, 'sawtooth', 0.07, 90);
+    } else if (type === 'crit') {
+      playTone(660, 0, 0.07, 'square', 0.07, 1100);
+      playTone(880, 0.06, 0.08, 'square', 0.07, 1320);
+      playTone(180, 0.12, 0.14, 'sawtooth', 0.08, 70);
+    } else if (type === 'hit') {
+      playTone(170, 0, 0.14, 'sawtooth', 0.07, 65);
+    } else if (type === 'faint') {
+      playTone(392, 0, 0.12, 'square', 0.06);
+      playTone(330, 0.12, 0.12, 'square', 0.06);
+      playTone(262, 0.24, 0.22, 'square', 0.06);
+    } else if (type === 'victory') {
+      playTone(523, 0, 0.09, 'square', 0.06);
+      playTone(659, 0.09, 0.09, 'square', 0.06);
+      playTone(784, 0.18, 0.09, 'square', 0.06);
+      playTone(1046, 0.27, 0.22, 'square', 0.07);
+    } else if (type === 'heal') {
+      playTone(587, 0, 0.09, 'triangle', 0.08);
+      playTone(587, 0.11, 0.09, 'triangle', 0.08);
+      playTone(784, 0.22, 0.16, 'triangle', 0.08);
+    }
+  } catch (e) {}
+}
+
+function healPlayerAtPokemonCenter() {
+  const maxHp = getBattlePlayerMaxHp(battleState.level);
+  battleState.playerHp = maxHp;
+  const pSprite = document.getElementById('battlePlayerSprite');
+  if (pSprite) pSprite.classList.remove('anim-faint-drop');
+  playBattleSfx('heal');
+  setBattleDialog('🏥 รักษาที่ Pokémon Center เรียบร้อย! HP เต็ม 100% พร้อมลุยต่อ!');
+  saveBattleState();
+  syncBattleModeUI();
+}
+
+function toggleBattleStarterDrawer(forceState) {
+  const drawer = document.getElementById('battleStarterDrawer');
+  const pokedex = document.getElementById('battlePokedexDrawer');
+  if (pokedex) pokedex.classList.remove('show');
+  if (!drawer) return;
+  const show = (typeof forceState === 'boolean') ? forceState : !drawer.classList.contains('show');
+  drawer.classList.toggle('show', show);
+  if (show) renderBattleStarterGrid();
+}
+
+function renderBattleStarterGrid() {
+  const grid = document.getElementById('battleStarterGrid');
+  if (!grid) return;
+  grid.innerHTML = BATTLE_STARTERS.map(s => {
+    const sel = (s.id === battleState.starterId) ? ' selected' : '';
+    const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${s.id}.png`;
+    return `<button type="button" class="battle-starter-card${sel}" onclick="selectBattleStarter(${s.id})">
+      <img src="${imgUrl}" alt="${s.name}">
+      <span>${s.icon} ${s.name}</span>
+    </button>`;
+  }).join('');
+}
+
+function selectBattleStarter(id) {
+  if (!BATTLE_STARTERS.some(s => s.id === id)) return;
+  battleState.starterId = id;
+  if (battleState.playerHp <= 0) {
+    battleState.playerHp = getBattlePlayerMaxHp(battleState.level);
+  }
+  const starter = BATTLE_STARTERS.find(s => s.id === id);
+  toggleBattleStarterDrawer(false);
+  playBattleSfx('heal');
+  setBattleDialog(`✨ เลือก ${starter.name} เป็นคู่หูคนใหม่แล้ว!`);
+  saveBattleState();
+  syncBattleModeUI();
+}
+
+function toggleBattlePokedexDrawer(forceState) {
+  const drawer = document.getElementById('battlePokedexDrawer');
+  const starterDrawer = document.getElementById('battleStarterDrawer');
+  if (starterDrawer) starterDrawer.classList.remove('show');
+  if (!drawer) return;
+  const show = (typeof forceState === 'boolean') ? forceState : !drawer.classList.contains('show');
+  drawer.classList.toggle('show', show);
+  if (show) {
+    const grid = document.getElementById('battlePokedexGrid');
+    if (!grid) return;
+    if (!battleState.caughtIds.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;font-size:12px;color:#64748b;padding:8px 0;">ยังจับ Pokémon ไม่ได้ — ตอบข้อสอบให้ถูกเพื่อเอาชนะและจับตัวแรก!</div>';
+      return;
+    }
+    grid.innerHTML = battleState.caughtIds.map(id => {
+      const p = ALL_BATTLE_ENEMIES.find(x => x.id === id) || { id, name: `#${id}` };
+      return `<div class="battle-starter-card" style="cursor:default;">
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png" alt="${p.name}">
+        <span>#${id} ${p.name}</span>
+      </div>`;
+    }).join('');
+  }
+}
+
+function onBattleModeAnswer(isCorrect, questionObj) {
+  if (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam') return;
+  if (!battleState.enabled) return;
+
+  if (battleState.playerHp <= 0) {
+    battleState.playerHp = getBattlePlayerMaxHp(battleState.level);
+  }
+  if (!battleState.enemy || battleState.enemy.hp <= 0) {
+    spawnBattleEnemy(questionObj && questionObj.category ? questionObj.category : getCurrentQuizCategoryHint());
+  }
+
+  const starter = BATTLE_STARTERS.find(s => s.id === battleState.starterId) || BATTLE_STARTERS[0];
+  const pSprite = document.getElementById('battlePlayerSprite');
+  const eSprite = document.getElementById('battleEnemySprite');
+  const pokeballFx = document.getElementById('battlePokeballFx');
+
+  if (isCorrect) {
+    battleState.streak++;
+    const move = starter.moves[Math.floor(Math.random() * starter.moves.length)];
+    const isCrit = Math.random() < 0.22;
+    const comboMult = 1 + Math.min(battleState.streak - 1, 5) * 0.12;
+    const dmg = Math.round(move.power * comboMult * (isCrit ? 1.5 : 1));
+
+    battleState.enemy.hp = Math.max(0, battleState.enemy.hp - dmg);
+    triggerBattleAnim(pSprite, 'anim-lunge-right');
+    setTimeout(() => triggerBattleAnim(eSprite, 'anim-hit-shake'), 160);
+    playBattleSfx(isCrit ? 'crit' : 'attack');
+
+    if (battleState.enemy.hp <= 0) {
+      const defeated = battleState.enemy;
+      battleState.wins++;
+      if (!battleState.caughtIds.includes(defeated.id)) {
+        battleState.caughtIds.push(defeated.id);
+      }
+      const gainedExp = 35 + (defeated.level * 8);
+      battleState.exp += gainedExp;
+      let leveledUp = false;
+      while (battleState.exp >= getBattleExpNeeded(battleState.level)) {
+        battleState.exp -= getBattleExpNeeded(battleState.level);
+        battleState.level++;
+        battleState.playerHp = getBattlePlayerMaxHp(battleState.level);
+        leveledUp = true;
+      }
+
+      setBattleDialog(
+        `🎉 ${starter.name} ใช้ ${move.name}! จับ ${defeated.name} สำเร็จ (+${gainedExp} EXP)${leveledUp ? ` 🆙 LV UP → Lv.${battleState.level}!` : ''}`
+      );
+
+      setTimeout(() => {
+        if (eSprite) eSprite.classList.add('anim-faint-drop');
+        if (pokeballFx) pokeballFx.classList.add('show');
+        playBattleSfx('victory');
+      }, 280);
+
+      setTimeout(() => {
+        if (pokeballFx) pokeballFx.classList.remove('show');
+        if (eSprite) eSprite.classList.remove('anim-faint-drop');
+        spawnBattleEnemy(questionObj && questionObj.category ? questionObj.category : getCurrentQuizCategoryHint());
+        syncBattleModeUI();
+      }, 1100);
+    } else {
+      setBattleDialog(
+        `${starter.icon} ${starter.name} ใช้ท่า ${move.name}! โจมตี -${dmg} HP${isCrit ? ' 💥 (Critical Hit!)' : ''}`
+      );
+    }
+  } else {
+    battleState.streak = 0;
+    const enemyDmg = 20 + Math.floor(Math.random() * 12);
+    battleState.playerHp = Math.max(0, battleState.playerHp - enemyDmg);
+
+    triggerBattleAnim(eSprite, 'anim-lunge-left');
+    setTimeout(() => triggerBattleAnim(pSprite, 'anim-hit-shake'), 160);
+    playBattleSfx(battleState.playerHp <= 0 ? 'faint' : 'hit');
+
+    if (battleState.playerHp <= 0) {
+      if (pSprite) pSprite.classList.add('anim-faint-drop');
+      setBattleDialog(`💫 ${battleState.enemy.name} สวนกลับด้วย ${battleState.enemy.move}! (-${enemyDmg} HP) คู่หูหมดสติ!`);
+    } else {
+      setBattleDialog(`💥 ${battleState.enemy.name} สวนกลับด้วย ${battleState.enemy.move}! โดน -${enemyDmg} HP`);
+    }
+  }
+
+  saveBattleState();
+  syncBattleModeUI();
+}
+
+// Initialize Battle Mode state on load
+try {
+  loadBattleState();
+  syncBattleModeUI();
+} catch (e) {}
 </script>
 
 </body>
