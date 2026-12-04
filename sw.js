@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'ple-cc-quiz-practice-v197';
+﻿const CACHE_NAME = 'ple-cc-quiz-practice-v198';
 const ASSETS = [
   './',
   './index.html',
@@ -38,6 +38,11 @@ const ASSETS = [
   './assets/bgm/route_1.json',
   './assets/bgm/title_screen.json',
   './assets/bgm/anime_theme.json',
+  './assets/bgm/violet_city.json',
+  './assets/bgm/goldenrod_city.json',
+  './assets/bgm/bike_theme.json',
+  './assets/bgm/frlg_gym_leader.json',
+  './assets/bgm/pokemon_snap.json',
   './vendor/katex/katex.min.css',
   './vendor/katex/katex.min.js',
   './vendor/katex/auto-render.min.js'
