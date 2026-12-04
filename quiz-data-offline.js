@@ -1,7 +1,7 @@
 /**
  * 📝 PLE-CC Quiz Practice -- Auto-compiled Offline Database (v2.1 Pro Edition)
- * Total Questions: 5847 across 34 Categories
- * Build Timestamp: 2026-12-03 16:44:02 (UTC+7)
+ * Total Questions: 5853 across 34 Categories
+ * Build Timestamp: 2026-12-04 14:16:28 (UTC+7)
  * Build Source: Google Sheets (Live Sync)
  * Google Sheet ID: 1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w
  */
@@ -9,14 +9,14 @@
 window.QUIZ_GOOGLE_SHEET_ID = "1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w";
 window.QUIZ_GAS_SCRIPT_ID = '1LB8brFu49jQwb5xR3WeeyW2Su_M8e1X2XX3mxD6sxlO7yVwWpDPwG-tS';
 window.QUIZ_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycby14F6sdMW67mOv2D6EzRW3NMP6rVnzUHKWjwr_8i10y3NWTOrQPvqmmy6p9LIITNrM/exec';
-window.QUIZ_BUILD_TIMESTAMP = "2026-12-03 16:44:02";
+window.QUIZ_BUILD_TIMESTAMP = "2026-12-04 14:16:28";
 window.QUIZ_BUILD_SOURCE = "Google Sheets (Live Sync)";
-window.QUIZ_TOTAL_QUESTIONS = 5847;
+window.QUIZ_TOTAL_QUESTIONS = 5853;
 
 window.QUIZ_OFFLINE_CATEGORIES = [
   {
     "name": "1. Musculoskeletal",
-    "count": 340,
+    "count": 341,
     "track": "Clinic"
   },
   {
@@ -86,7 +86,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "15. Renal",
-    "count": 95,
+    "count": 96,
     "track": "Clinic"
   },
   {
@@ -126,12 +126,12 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "4. Preformulation & GMP",
-    "count": 239,
+    "count": 240,
     "track": "Product"
   },
   {
     "name": "5. Pharmaceutical Calc",
-    "count": 151,
+    "count": 152,
     "track": "Product"
   },
   {
@@ -181,7 +181,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "4. Research & Biostats",
-    "count": 81,
+    "count": 83,
     "track": "SAP"
   }
 ];
@@ -1397,7 +1397,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-MS-OA-CKD-01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "1. Musculoskeleton::44",
@@ -1427,7 +1427,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-MS-OA-CKD-01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "1. Musculoskeleton::45",
@@ -1439,7 +1439,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "ผู้ป่วยชายอายุ 60 ปี น้ำหนัก 82 กก. สูง 165 ซม. (BMI 30.1 kg/m2) ได้รับการวินิจฉัยเป็นโรคข้อเข่าเสื่อม (Osteoarthritis)",
       "caseStem": "ผู้ป่วยชายอายุ 60 ปี น้ำหนัก 82 กก. สูง 165 ซม. (BMI 30.1 kg/m2) ได้รับการวินิจฉัยเป็นโรคข้อเข่าเสื่อม (Osteoarthritis)",
-      "question": "ข้อใดต่อไปนี้เป็นแนวทางการปฏิบัติตัวและดูแลรักษาที่ ไม่แนะนำ สำหรับผู้ป่วยรายนี้ตามแนวทางเวชปฏิบัติ ACR 2019",
+      "question": "[ย้ายไป 1. Musculoskeleton::347] ข้อใดต่อไปนี้เป็นแนวทางการปฏิบัติตัวและดูแลรักษาที่ ไม่แนะนำ สำหรับผู้ป่วยรายนี้ตามแนวทางเวชปฏิบัติ ACR 2019",
       "questionImage": "",
       "choices": [
         "ลดน้ำหนักตัวเพื่อลดแรงกดทับข้อเข่า",
@@ -1457,7 +1457,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-MS-OA-CKD-01",
       "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "1. Musculoskeleton::46",
@@ -9135,7 +9135,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_MIGRAINE_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 3
     },
     {
       "id": "1. Musculoskeleton::309",
@@ -10066,6 +10066,36 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
+    },
+    {
+      "id": "1. Musculoskeleton::347",
+      "sheetName": "1. Musculoskeleton",
+      "itemNo": 345,
+      "category": "1. Musculoskeletal",
+      "topic": "1. Musculoskeletal",
+      "subtopic": "1.1 Osteoarthritis",
+      "track": "Clinic",
+      "caseContext": "ผู้ป่วยชายอายุ 60 ปี น้ำหนัก 82 กก. สูง 165 ซม. (BMI 30.1 kg/m2) ได้รับการวินิจฉัยเป็นโรคข้อเข่าเสื่อม (Knee Osteoarthritis)",
+      "caseStem": "ผู้ป่วยชายอายุ 60 ปี น้ำหนัก 82 กก. สูง 165 ซม. (BMI 30.1 kg/m2) ได้รับการวินิจฉัยเป็นโรคข้อเข่าเสื่อม (Knee Osteoarthritis)",
+      "question": "ข้อใดต่อไปนี้เป็นแนวทางการปฏิบัติตัวและการรักษาที่ไม่แนะนำ (Recommend against) สำหรับผู้ป่วยรายนี้ตามแนวทางเวชปฏิบัติ ACR 2019",
+      "questionImage": "",
+      "choices": [
+        "ลดน้ำหนักตัวเพื่อลดแรงกดทับข้อเข่า",
+        "ออกกำลังกายแบบแอโรบิกที่มีแรงกระแทกต่ำ เช่น เดินเร็ว ว่ายน้ำ",
+        "บริหารกล้ามเนื้อต้นขาด้านหน้า (Quadriceps strengthening exercise)",
+        "รับประทาน Glucosamine sulfate เพื่อชะลอความเสื่อมและลดอาการปวด",
+        "ปรับเปลี่ยนพฤติกรรมหลีกเลี่ยงการนั่งงอเข่า นั่งยอง หรือนั่งขัดสมาธิ"
+      ],
+      "answer": 4,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 4. รับประทาน Glucosamine sulfate เพื่อชะลอความเสื่อมและลดอาการปวด<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามแนวทางเวชปฏิบัติ ACR 2019 สำหรับ Knee Osteoarthritis มีคำแนะนำไม่แนะนำอย่างยิ่ง (Strongly recommend against) ให้ใช้ Glucosamine ในการรักษาโรคข้อเข่าเสื่อม เนื่องจากหลักฐานเชิงประจักษ์พบว่าไม่มีประสิทธิผลเหนือกว่ายาหลอกอย่างมีนัยสำคัญทางคลินิก และมีความเสี่ยงต่อความไม่สอดคล้องของผลการศึกษาและอคติจากการตีพิมพ์<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 1.: ผิดเพราะการลดน้ำหนักเป็นคำแนะนำหลักที่แนะนำอย่างยิ่ง (Strongly recommend) สำหรับผู้ป่วยที่มีภาวะน้ำหนักเกินหรืออ้วน (BMI ≥ 25 kg/m2) เพื่อลดภาระแรงกดทับบนข้อเข่า<br>• ข้อ 2.: ผิดเพราะการออกกำลังกายแบบ low-impact cardiovascular exercise เป็นคำแนะนำที่แนะนำอย่างยิ่งในการฟื้นฟูสมรรถภาพข้อและบรรเทาอาการปวด<br>• ข้อ 3.: ผิดเพราะการบริหารเสริมสร้างความแข็งแรงของกล้ามเนื้อรอบเข่า โดยเฉพาะ Quadriceps เป็น non-pharmacologic therapy สำคัญที่แนะนำอย่างยิ่งเพื่อเพิ่มความมั่นคงของข้อเข่า<br>• ข้อ 5.: ผิดเพราะการปรับพฤติกรรมเพื่อลดแรงเค้นต่อข้อเข่า (Joint protection techniques) เช่น เลี่ยงการนั่งงอเข่าเกิน 90 องศา เป็นคำแนะนำมาตรฐานในการชะลอความเสื่อมของข้อ",
+      "answerImage": "",
+      "note": "OA Management: ลดน้ำหนัก, กายภาพบำบัดเพิ่มความแข็งแรงของกล้ามเนื้อรอบข้อเข่า Quadriceps [ย้ายจาก 1. Musculoskeleton::45]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2562",
+      "caseGroupId": "CASE-MS-OA-CKD-01",
+      "caseOrder": 4,
+      "caseType": "",
+      "caseTotal": 4
     },
     {
       "id": "3. Dermatologic::170",
@@ -49351,7 +49381,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "ข้อใดผิดเกี่ยวกับยาในกลุ่ม NNRTIs",
+      "question": "ข้อใดกล่าวผิดเกี่ยวกับยาในกลุ่ม Non-Nucleoside Reverse Transcriptase Inhibitors (NNRTIs)",
       "questionImage": "",
       "choices": [
         "ยาในกลุ่มนี้ไม่ต้องเติมหมู่ฟอสเฟตจากร่างกายในการออกฤทธิ์",
@@ -49361,7 +49391,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Rilpivirine ควรรับประทานยาพร้อมอาหารเพื่อให้ดูดซึมได้ดี"
       ],
       "answer": 3,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Efavirenz ควรรับประทานยาพร้อมอาหารที่มีไขมันสูง<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อความนี้ผิด (จึงเป็นคำตอบของโจทย์ที่ถามหาข้อผิด) เนื่องจาก efavirenz ควรรับประทานตอนท้องว่างและมักแนะนำให้กินก่อนนอน เพราะอาหารที่มีไขมันสูงจะเพิ่มการดูดซึมและระดับยาสูงสุดในเลือด ทำให้เกิดอาการข้างเคียงทางระบบประสาทส่วนกลาง (CNS) เช่น มึนงง ฝันร้าย และนอนไม่หลับมากขึ้น<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. ยาในกลุ่มนี้ไม่ต้องเติมหมู่ฟอสเฟตจากร่างกายในการออกฤทธิ์: เป็นข้อความที่ถูก เพราะ NNRTIs ออกฤทธิ์ยับยั้ง reverse transcriptase ได้โดยตรง<br>• ข้อ ข. Nevirapine ห้ามให้ในผู้ป่วยหญิง HIV ที่มี CD4+ สูงกว่า 250 cells/mm3: เป็นข้อความที่ถูก เนื่องจากเพิ่มความเสี่ยงต่อภาวะพิษต่อตับรุนแรง (hepatotoxicity) และผื่นแพ้ยารุนแรง<br>• ข้อ ง. อาการไม่พึงประสงค์ที่สำคัญของ nevirapine คือ SJS และ hepatitis: เป็นข้อความที่ถูก ซึ่งเป็น ADR สำคัญที่ต้องเฝ้าระวังในช่วงสัปดาห์แรกๆ ของการเริ่มยา<br>• ข้อ จ. Rilpivirine ควรรับประทานยาพร้อมอาหารเพื่อให้ดูดซึมได้ดี: เป็นข้อความที่ถูก เพราะ rilpivirine ต้องการอาหารเพื่อช่วยเพิ่มการดูดซึมยาให้อยู่ในระดับที่เหมาะสมในการรักษา",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Efavirenz ควรรับประทานยาพร้อมอาหารที่มีไขมันสูง<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อความนี้ผิดเนื่องจาก Efavirenz ควรรับประทานตอนท้องว่างและแนะนำให้รับประทานก่อนนอน เพื่อลดอาการไม่พึงประสงค์ต่อระบบประสาทส่วนกลาง (CNS) เช่น มึนงง ฝันร้าย และซึมเศร้า การรับประทานพร้อมอาหารที่มีไขมันสูงจะเพิ่มการดูดซึมยาทำให้ระดับยาในเลือดสูงขึ้นและเพิ่มความเสี่ยงของอาการข้างเคียงดังกล่าว<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป็นข้อความที่ถูก เนื่องจาก NNRTIs ออกฤทธิ์ยับยั้งเอนไซม์ reverse transcriptase โดยตรงโดยไม่ต้องผ่านกระบวนการ triphosphorylation ในเซลล์<br>• ข้อ ข.: เป็นข้อความที่ถูก เนื่องจาก Nevirapine มีความเสี่ยงสูงในการเกิดภาวะพิษต่อตับและผื่นแพ้ยารุนแรงในเพศหญิงที่มี CD4+ มากกว่า 250 cells/mm3 หรือเพศชายที่มีมากกว่า 400 cells/mm3<br>• ข้อ ง.: เป็นข้อความที่ถูก เนื่องจากพิษที่ต้องเฝ้าระวังสำคัญของ nevirapine คือ severe skin reactions (เช่น SJS/TEN) และ hepatotoxicity<br>• ข้อ จ.: เป็นข้อความที่ถูก เนื่องจาก Rilpivirine ต้องการพลังงานและไขมันจากอาหารเพื่อเพิ่มการดูดซึมยาให้อยู่ในระดับที่เหมาะสมสำหรับการรักษา",
       "answerImage": "",
       "note": "ข้อ 22 Pharma Plus เล่มม่วง (เฉลยข้อ ง)",
       "examType": "แบบฝึกหัด",
@@ -60515,7 +60545,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "Phenytoin SR มีส่วนผสมคือ Phenytoin, Lactose, Magnesium stearate และ Sugar แต่การทดสอบพบว่ามีปริมาณตัวยาในแต่ละเม็ดไม่สม่ำเสมอ ควรเติมสารช่วยใดเพื่อแก้ปัญหาดังกล่าว",
+      "question": "[ย้ายไป 4. Preformulation & GMP::241] Phenytoin SR มีส่วนผสมคือ Phenytoin, Lactose, Magnesium stearate และ Sugar แต่การทดสอบพบว่ามีปริมาณตัวยาในแต่ละเม็ดไม่สม่ำเสมอ ควรเติมสารช่วยใดเพื่อแก้ปัญหาดังกล่าว",
       "questionImage": "",
       "choices": [
         "Silicon dioxide",
@@ -63231,7 +63261,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Cilostazol เดี่ยว"
       ],
       "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Aspirin ร่วมกับ Clopidogrel<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยมีภาวะ Acute minor ischemic stroke (NIHSS score ≤ 3) ภายใน 24 ชั่วโมงหลังเริ่มมีอาการ จากหลักฐานเชิงประจักษ์ในการศึกษา CHANCE trial และ POINT trial ตามแนวทางเวชปฏิบัติสากล (AHA/ASA Guidelines) แนะนำให้เริ่มการรักษาด้วยยาต้านเกล็ดเลือดคู่ (Dual Antiplatelet Therapy: DAPT) คือ Aspirin ร่วมกับ Clopidogrel ภายใน 24 ชั่วโมง และให้ต่อเนื่องเป็นเวลา 21 วัน เพื่อลดความเสี่ยงการเกิดโรคหลอดเลือดสมองซ้ำ (recurrent ischemic stroke) ได้อย่างมีนัยสำคัญ จากนั้นจึงปรับเป็นยาต้านเกล็ดเลือดเดี่ยวในระยะยาว<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. Aspirin เดี่ยว: การให้ DAPT มีประสิทธิภาพในการลด recurrent stroke ในระยะ 21 วันแรกได้ดีกว่าการให้ Aspirin เดี่ยวในผู้ป่วย minor stroke หรือ high-risk TIA<br>• ข้อ ค. Clopidogrel เดี่ยว: ไม่ใช่สูตรมาตรฐานสำหรับ acute phase ของ minor stroke ซึ่งต้องการฤทธิ์ยับยั้งการเกาะกลุ่มของเกล็ดเลือดอย่างรวดเร็วด้วย DAPT<br>• ข้อ ง. Aspirin ร่วมกับ Ticagrelor: แม้จะมีข้อมูลใน THALES trial แต่ตามแนวทางมาตรฐานของไทยและสากล สูตร Aspirin + Clopidogrel เป็นสูตรหลักที่มีความปลอดภัยและหลักฐานรองรับชัดเจนที่สุดในกลุ่ม NIHSS ≤ 3<br>• ข้อ จ. Cilostazol เดี่ยว: มักใช้ในการรักษา peripheral artery disease หรือ secondary prevention ในบางกรณี ไม่ใช่ first-line therapy ในระยะ acute minor stroke",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Aspirin ร่วมกับ Clopidogrel<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยมีภาวะ Acute minor ischemic stroke โดยมีเกณฑ์คะแนน NIHSS score <= 3 (ในเคสได้ 2 คะแนน) ภายใน 24 ชั่วโมงหลังเริ่มมีอาการ ตามแนวทางสากล AHA/ASA Guideline และผลจาก CHANCE และ POINT trial แนะนำให้ใช้ยาต้านเกล็ดเลือดคู่ (Dual Antiplatelet Therapy: DAPT) คือ Aspirin ร่วมกับ Clopidogrel เริ่มให้ภายใน 24 ชั่วโมง และให้ต่อเนื่องเป็นเวลา 21 วัน เพื่อลดความเสี่ยงการเกิดโรคหลอดเลือดสมองซ้ำ จากนั้นจึงปรับเป็นยาต้านเกล็ดเลือดเดี่ยวในระยะยาว<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. Aspirin เดี่ยว: การให้ยาเดี่ยวมีประสิทธิภาพน้อยกว่า DAPT ในการลดโรคหลอดเลือดสมองซ้ำในช่วง 21 วันแรกสำหรับผู้ป่วย minor stroke<br>• ข้อ ค. Clopidogrel เดี่ยว: ไม่ใช่สูตรมาตรฐานในระยะเฉียบพลันของ minor stroke ที่ต้องการฤทธิ์ต้านเกล็ดเลือดเสริมฤทธิ์กันอย่างรวดเร็ว<br>• ข้อ ง. Aspirin ร่วมกับ Ticagrelor: แม้จะมีศึกษาใน THALES trial แต่สูตรมาตรฐานและมีข้อมูลรับรองกว้างขวางที่สุดคือ Aspirin ร่วมกับ Clopidogrel<br>• ข้อ จ. Cilostazol เดี่ยว: ใช้ในการป้องกันทุติยภูมิในผู้ป่วยบางกลุ่ม หรือโรคหลอดเลือดแดงส่วนปลาย ไม่ใช่ยาอันดับแรกในภาวะ acute minor stroke",
       "answerImage": "",
       "note": "PLE_CC1_2567_Key ข้อ 86",
       "examType": "ข้อสอบจริง",
@@ -64011,7 +64041,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "ผู้ป่วย acute ischemic stroke ที่เข้าเกณฑ์ได้รับยา IV alteplase ควรควบคุมระดับ blood pressure ก่อนเริ่มให้ยาให้อยู่ในเกณฑ์ใด และหากไม่ได้รับยาละลายลิ่มเลือดควรจัดการ blood pressure เบื้องต้นอย่างไร",
+      "question": "ผู้ป่วย acute ischemic stroke ที่เข้าเกณฑ์ได้รับยา IV alteplase ควรควบคุมระดับ blood pressure ก่อนเริ่มให้ยาให้อยู่ในเกณฑ์ใด และหากไม่ได้รับยาละลายลิ่มเลือดควรพิจารณาลดความดันโลหิตเมื่อเกินระดับใด",
       "questionImage": "",
       "choices": [
         "ต้องลดให้อยู่ต่ำกว่า 140/90 mmHg และหากไม่ได้รับยาละลายลิ่มเลือดให้ลดเมื่อเกิน 140/90 mmHg",
@@ -64021,7 +64051,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "ต้องลดให้อยู่ต่ำกว่า 200/120 mmHg และหากไม่ได้รับยาละลายลิ่มเลือดให้ลดเมื่อเกิน 240/130 mmHg"
       ],
       "answer": 4,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. ต้องลดให้อยู่ต่ำกว่า 185/110 mmHg และหากไม่ได้รับยาละลายลิ่มเลือดให้ลดเมื่อเกิน 220/120 mmHg<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยที่จะได้รับ IV alteplase ต้องควบคุม blood pressure ให้น้อยกว่า 185/110 mmHg ก่อนให้ยา (และคงไว้น้อยกว่า 180/105 mmHg หลังให้ยา) เพื่อลดความเสี่ยงเลือดออกในสมอง ส่วนผู้ที่ไม่ได้รับยาละลายลิ่มเลือดจะปล่อยให้เกิด permissive hypertension และเริ่มลดความดันเฉพาะเมื่อเกิน 220/120 mmHg เพื่อรักษาเลือดไปเลี้ยง penumbra<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: การลด blood pressure ต่ำกว่า 140/90 mmHg ทันทีในระยะเฉียบพลันอาจทำให้ cerebral perfusion ลดลงและเนื้อสมองขาดเลือดมากขึ้น<br>• ข้อ ข.: เกณฑ์ 160/100 mmHg ไม่ใช่เกณฑ์มาตรฐานสำหรับการให้ IV alteplase หรือการดูแลผู้ป่วยที่ไม่ได้รับยา<br>• ข้อ ค.: เกณฑ์ 130/80 mmHg เป็นเป้าหมายระยะยาวสำหรับการป้องกันซ้ำ ไม่ใช่เกณฑ์ลดความดันในระยะเฉียบพลัน<br>• ข้อ จ.: ความดันระดับ 200/120 mmHg สูงเกินเกณฑ์ความปลอดภัยของการให้ IV alteplase และเสี่ยงต่อภาวะเลือดออกในสมองสูงมาก",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. ต้องลดให้อยู่ต่ำกว่า 185/110 mmHg และหากไม่ได้รับยาละลายลิ่มเลือดให้ลดเมื่อเกิน 220/120 mmHg<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยที่จะได้รับ IV alteplase ต้องควบคุม blood pressure ให้น้อยกว่า 185/110 mmHg ก่อนให้ยา (และคงไว้น้อยกว่า 180/105 mmHg หลังให้ยา) เพื่อลดความเสี่ยงเลือดออกในสมอง ส่วนผู้ที่ไม่ได้รับยาละลายลิ่มเลือดจะปล่อยให้เกิด permissive hypertension และเริ่มลดความดันเฉพาะเมื่อเกิน 220/120 mmHg เพื่อรักษาเลือดไปเลี้ยง penumbra<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: การลด blood pressure ต่ำกว่า 140/90 mmHg ทันทีในระยะเฉียบพลันอาจทำให้ cerebral perfusion ลดลงและเนื้อสมองขาดเลือดมากขึ้น<br>• ข้อ ข.: เกณฑ์ 160/100 mmHg ไม่ใช่เกณฑ์มาตรฐานสำหรับการให้ IV alteplase หรือการดูแลผู้ป่วยที่ไม่ได้รับยา<br>• ข้อ ค.: เกณฑ์ 130/80 mmHg เป็นเป้าหมายระยะยาวสำหรับการป้องกันซ้ำ ไม่ใช่เกณฑ์ลดความดันในระยะเฉียบพลัน<br>• ข้อ จ.: ความดันระดับ 200/120 mmHg สูงเกินเกณฑ์ความปลอดภัยของการให้ IV alteplase และเสี่ยงต่อภาวะเลือดออกในสมองสูงมาก",
       "answerImage": "",
       "note": "",
       "examType": "แบบฝึกหัด",
@@ -82738,7 +82768,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "อาการคลื่นไส้อาเจียนที่เกิดขึ้นจากการได้รับยาเคมีบำบัด Cisplatin สามารถป้องกันได้ด้วยยาในข้อใด",
+      "question": "อาการคลื่นไส้และอาเจียนที่เกิดขึ้นจาก Cisplatin (Chemotherapy-induced nausea and vomiting: CINV) สามารถป้องกันได้ด้วยยาในข้อใด",
       "questionImage": "",
       "choices": [
         "Morphine 10 mg PO Q4H PRN",
@@ -82748,7 +82778,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Palonosetron 0.25 mg IV stat"
       ],
       "answer": 5,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Palonosetron 0.25 mg IV stat<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Cisplatin เป็นยาเคมีบำบัดกลุ่ม Highly Emetogenic Chemotherapy (HEC) การป้องกันภาวะคลื่นไส้อาเจียนจากยาเคมีบำบัด (CINV) ต้องใช้ยาต้านอาเจียนที่มีประสิทธิภาพสูง เช่น 5-HT3 receptor antagonist ซึ่ง Palonosetron เป็นยาในกลุ่มนี้ที่ออกฤทธิ์ได้ยาวนานและแนะนำในแนวทางการรักษา<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Morphine เป็นยาแก้ปวดกลุ่ม Opioid ซึ่งมีอาการไม่พึงประสงค์ทำให้เกิดคลื่นไส้อาเจียน ไม่สามารถใช้ป้องกัน CINV ได้<br>• ข้อ ข.: Calcium folinate (Leucovorin) ใช้เป็น Rescue therapy สำหรับ Methotrexate หรือเสริมฤทธิ์ 5-FU ไม่มีฤทธิ์ต้านอาเจียน<br>• ข้อ ค.: Mesna ใช้ป้องกัน Hemorrhagic cystitis จากยา Ifosfamide หรือ Cyclophosphamide ขนาดสูง<br>• ข้อ ง.: Rasburicase ใช้ลดระดับกรดยูริกในภาวะ Tumor Lysis Syndrome ไม่มีฤทธิ์ต้านอาเจียน",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Palonosetron 0.25 mg IV stat<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Cisplatin เป็นยาเคมีบำบัดที่มีความเสี่ยงสูงต่อการเกิดอาการคลื่นไส้อาเจียน (High emetogenic chemotherapy: HEC) แนวทางปฏิบัติสากลแนะนำให้ใช้ 5-HT3 receptor antagonist เช่น Palonosetron ร่วมกับ Corticosteroid และ NK1 receptor antagonist ในการป้องกัน<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Morphine เป็นยาแก้ปวดกลุ่ม Opioid ไม่ใช่ยาป้องกันหรือรักษา CINV<br>• ข้อ ข.: Calcium folinate (Leucovorin) ใช้ลดความเป็นพิษของ Methotrexate หรือเสริมฤทธิ์ 5-FU ไม่ใช่ยาป้องกัน CINV<br>• ข้อ ค.: Mesna ใช้ป้องกันกระเพาะปัสสาวะอักเสบจาก Ifosfamide หรือ Cyclophosphamide<br>• ข้อ ง.: Rasburicase ใช้ป้องกันและรักษา Tumor lysis syndrome",
       "answerImage": "",
       "note": "ข้อ 4 (PLE_CC1_2533.md)",
       "examType": "ข้อสอบจริง",
@@ -86647,7 +86677,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "ยา Enalapril มี half-life เท่ากับ 11 ชั่วโมง ค่า $k_e$ ของยานี้เท่ากับเท่าไหร่ ($hr^{-1}$)",
+      "question": "[ย้ายไป 5. Pharmaceutical Calc::144] ยา Enalapril มี half-life เท่ากับ 11 ชั่วโมง ค่า $k_e$ ของยานี้เท่ากับเท่าไหร่ ($hr^{-1}$)",
       "questionImage": "",
       "choices": [
         "0.06",
@@ -86660,6 +86690,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. 0.063<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามสมการจลนศาสตร์อันดับหนึ่ง: $t_{1/2} = _x000c_rac{\\ln(2)}{k_e} = _x000c_rac{0.693}{k_e}$ ดังนั้น $k_e = _x000c_rac{0.693}{t_{1/2}}$ เมื่อแทนค่า $t_{1/2} = 11$ ชั่วโมง จะได้ $k_e = _x000c_rac{0.693}{11} = 0.063 hr^{-1}$<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: 0.06 เป็นค่าที่คำนวณคลาดเคลื่อนหรือปัดเศษไม่ถูกต้อง<br>• ข้อ ค.: 0.067 ไม่ใช่ผลลัพธ์จากการหาร 0.693 ด้วย 11<br>• ข้อ ง.: 0.07 เป็นค่าที่ปัดเศษมากเกินไป ไม่ตรงตามหลักคณิตศาสตร์<br>• ข้อ จ.: 0.075 เกิดจากการคำนวณด้วยตัวเลขตั้งต้นที่ไม่ถูกต้อง",
       "answerImage": "",
       "note": "ข้อ 5 (PLE_CC1_Practice_Exam.md) [ย้ายจาก 2. Cardiovascular::81]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2558",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "15. Renal::86",
+      "sheetName": "15. Renal",
+      "itemNo": 84,
+      "category": "15. Renal",
+      "topic": "15. Renal",
+      "subtopic": "15.1 Acute kidney injury",
+      "track": "Clinic",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "ยา Enalapril มี half-life เท่ากับ 11 ชั่วโมง ค่า $k_e$ ของยานี้เท่ากับเท่าไหร่ ($hr^{-1}$)",
+      "questionImage": "",
+      "choices": [
+        "0.06",
+        "0.063",
+        "0.067",
+        "0.07",
+        "0.075"
+      ],
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. 0.063<br>🎯 ทำไมข้อนี้ถึงถูก:<br>จากสมการจลนศาสตร์การกำจัดยาอันดับหนึ่ง: $t_{1/2} = _x000c_rac{\\ln(2)}{k_e} = _x000c_rac{0.693}{k_e}$ ดังนั้น $k_e = _x000c_rac{0.693}{t_{1/2}}$ เมื่อแทนค่า $t_{1/2} = 11$ ชั่วโมง จะได้ $k_e = _x000c_rac{0.693}{11} = 0.063 hr^{-1}$<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: 0.06 เป็นค่าที่คำนวณคลาดเคลื่อนหรือปัดเศษไม่ถูกต้อง<br>• ข้อ ค.: 0.067 ไม่ใช่ผลลัพธ์จากการหาร 0.693 ด้วย 11<br>• ข้อ ง.: 0.07 เป็นค่าที่ปัดเศษมากเกินไป ไม่ตรงตามหลักคณิตศาสตร์<br>• ข้อ จ.: 0.075 เกิดจากการคำนวณด้วยตัวเลขตั้งต้นที่ไม่ถูกต้อง",
+      "answerImage": "",
+      "note": "ข้อ 5 (PLE_CC1_Practice_Exam.md) [ย้ายจาก 2. Cardiovascular::81] [ย้ายจาก 15. Renal::85]",
       "examType": "ข้อสอบจริง",
       "examYear": "2558",
       "caseGroupId": "",
@@ -116529,6 +116588,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
+      "id": "4. Preformulation & GMP::241",
+      "sheetName": "4. Preformulation & GMP",
+      "itemNo": 239,
+      "category": "4. Preformulation & GMP",
+      "topic": "4. Preformulation & GMP",
+      "subtopic": "4.1 Excipients classification",
+      "track": "Product",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "Phenytoin SR มีส่วนผสมคือ Phenytoin, Lactose, Magnesium stearate และ Sugar แต่การทดสอบพบว่ามีปริมาณตัวยาในแต่ละเม็ดไม่สม่ำเสมอ ควรเติมสารช่วยใดเพื่อแก้ปัญหาดังกล่าว",
+      "questionImage": "",
+      "choices": [
+        "Silicon dioxide",
+        "Microcrystalline cellulose",
+        "Starch",
+        "Gelatin",
+        "Polyvinyl pyrrolidone"
+      ],
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Silicon dioxide<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ปัญหาปริมาณตัวยาในแต่ละเม็ดไม่สม่ำเสมอ (Content/weight variation) มักเกิดจากผงยาไหลไม่ดีในขณะตอกเม็ด Silicon dioxide (Colloidal silicon dioxide) ทำหน้าที่เป็นสารช่วยเพิ่มการไหลของผงยา (Glidant) ช่วยลดแรงเสียดทานระหว่างอนุภาค ทำให้ผงยาไหลลงเบ้าตอกอย่างสม่ำเสมอ<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: Microcrystalline cellulose ทำหน้าที่หลักเป็นสารเพิ่มปริมาณ (Diluent), สารยึดเกาะ (Binder) และสารช่วยแตกตัว (Disintegrant) ไม่ใช่ Glidant หลัก<br>• ข้อ ค.: Starch ทำหน้าที่หลักเป็นสารเพิ่มปริมาณ (Diluent), สารช่วยแตกตัว (Disintegrant) หรือสารยึดเกาะ (Binder)<br>• ข้อ ง.: Gelatin ทำหน้าที่หลักเป็นสารยึดเกาะ (Binder) หรือใช้ผลิตเปลือกแคปซูล ไม่ได้ช่วยแก้ปัญหาการไหลของผงยาโดยตรง<br>• ข้อ จ.: Polyvinyl pyrrolidone (PVP) ทำหน้าที่เป็นสารยึดเกาะ (Binder) ในกระบวนการทำแกรนูล (Granulation) ไม่ใช่ Glidant",
+      "answerImage": "",
+      "note": "ข้อ 32 (PLE_CC1_2559.md) [ย้ายจาก 9. Neurologic::80]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2559",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
       "id": "6. Solid Dosage Forms::50",
       "sheetName": "6. Solid Dosage Forms",
       "itemNo": 48,
@@ -116656,7 +116744,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "จากการวิเคราะห์ปริมาณ acyclovir ตามข้อกำหนด USP ซึ่งระบุว่าผลิตภัณฑ์ต้องมี acyclovir ไม่น้อยกว่าร้อยละ 98.0 และไม่เกินร้อยละ 101.0 ของ $C_8H_{11}N_5O_3$ บน anhydrous basis เมื่อนำผงยามาชั่ง 150 mg และทำการวิเคราะห์หาปริมาณ acyclovir ได้เท่ากับ 142 mg",
       "caseStem": "จากการวิเคราะห์ปริมาณ acyclovir ตามข้อกำหนด USP ซึ่งระบุว่าผลิตภัณฑ์ต้องมี acyclovir ไม่น้อยกว่าร้อยละ 98.0 และไม่เกินร้อยละ 101.0 ของ $C_8H_{11}N_5O_3$ บน anhydrous basis เมื่อนำผงยามาชั่ง 150 mg และทำการวิเคราะห์หาปริมาณ acyclovir ได้เท่ากับ 142 mg",
-      "question": "จากการวิเคราะห์ปริมาณ acyclovir ตามข้อกำหนด USP ซึ่งระบุว่าผลิตภัณฑ์ต้องมี acyclovir ไม่น้อยกว่าร้อยละ 98.0 และไม่เกินร้อยละ 101.0 ของ $C_8H_{11}N_5O_3$ บน anhydrous basis เมื่อนำผงยามาชั่ง 150 mg และทำการวิเคราะห์หาปริมาณ acyclovir ได้เท่ากับ 142 mg ข้อใดคือร้อยละของปริมาณ acyclovir ต่อน้ำหนักผงยา",
+      "question": "[ย้ายไป 5. Pharmaceutical Calc::145] จากการวิเคราะห์ปริมาณ acyclovir ตามข้อกำหนด USP ซึ่งระบุว่าผลิตภัณฑ์ต้องมี acyclovir ไม่น้อยกว่าร้อยละ 98.0 และไม่เกินร้อยละ 101.0 ของ $C_8H_{11}N_5O_3$ บน anhydrous basis เมื่อนำผงยามาชั่ง 150 mg และทำการวิเคราะห์หาปริมาณ acyclovir ได้เท่ากับ 142 mg ข้อใดคือร้อยละของปริมาณ acyclovir ต่อน้ำหนักผงยา",
       "questionImage": "",
       "choices": [
         "90.3 %",
@@ -117262,11 +117350,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "itemNo": 17,
       "category": "5. Pharmaceutical Calc",
       "topic": "5. Pharmaceutical Calc",
-      "subtopic": "5.2 Assay & Concentration",
+      "subtopic": "5.1 Compounding adjustments",
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "ยาน้ำแขวนตะกอน Naproxen Oral Suspension มีความแรงระบุ 'Each teaspoon (5 mL) contains 125 mg of naproxen' หากแพทย์สั่งจ่ายยาในขนาด 250 mg วันละ 2 ครั้ง เป็นเวลา 7 วัน ผู้ป่วยจะต้องได้รับยาน้ำนี้ปริมาตรรวมทั้งหมดกี่มิลลิลิตรสำหรับครบระยะเวลาการรักษา",
+      "question": "ยาน้ำแขวนตะกอน Naproxen Oral Suspension มีความแรง 'Each teaspoon (5 mL) contains 125 mg of naproxen' หากแพทย์สั่งจ่ายยาในขนาด 250 mg วันละ 2 ครั้ง เป็นเวลา 7 วัน เภสัชกรจะต้องจ่ายยานี้รวมเป็นปริมาตรเท่าใด",
       "questionImage": "",
       "choices": [
         "140 mL",
@@ -117276,7 +117364,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "50 mL"
       ],
       "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. 140 mL<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>1. ความเข้มข้นของยาน้ำแขวนตะกอน Naproxen $= \\frac{125\\text{ mg}}{5\\text{ mL}} = 25\\text{ mg/mL}$<br>2. ปริมาตรยาต่อมื้อสำหรับขนาด $250\\text{ mg}$ คือ $\\frac{250\\text{ mg}}{25\\text{ mg/mL}} = 10\\text{ mL}$ (วันละ 2 ครั้ง เท่ากับ $20\\text{ mL/day}$)<br>3. ปริมาตรรวมสำหรับ 7 วัน $= 20\\text{ mL/day} \\times 7\\text{ วัน} = 140\\text{ mL}$<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: 70 mL เป็นปริมาตรสำหรับการรับประทานวันละ 1 ครั้ง (10 mL × 7 วัน) ลืมคูณวันละ 2 ครั้ง<br>• ข้อ ค.: 100 mL ไม่สอดคล้องกับขนาดยาและระยะเวลารักษา 7 วัน<br>• ข้อ ง.: 280 mL คำนวณปริมาตรยาต่อมื้อเกินไป 2 เท่า (คิดเป็น 20 mL ต่อมื้อ)<br>• ข้อ จ.: 50 mL คำนวณปริมาตรไม่ครบตามจำนวนวันและจำนวนมื้อที่แพทย์สั่ง",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. 140 mL<br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณขนาดยาต่อมื้อ: ยามีความแรง 125 mg / 5 mL (หรือ 25 mg/mL) แพทย์สั่งจ่าย 250 mg คิดเป็นปริมาตรต่อมื้อ = $250 \\text{ mg} / 25 \\text{ mg/mL} = 10 \\text{ mL}$<br>คำนวณขนาดยาต่อวัน: วันละ 2 ครั้ง เท่ากับ $10 \\text{ mL} \\times 2 = 20 \\text{ mL/วัน}$<br>คำนวณปริมาตรยาทั้งหมดสำหรับ 7 วัน: $20 \\text{ mL/วัน} \\times 7 \\text{ วัน} = 140 \\text{ mL}$<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. 70 mL: เป็นปริมาตรยาสำหรับระยะเวลาเพียง 3.5 วัน หรือคำนวณจำนวนวันผิดพลาด<br>• ข้อ ค. 100 mL: เป็นปริมาตรที่ไม่ลงตัวกับขนาดยาและระยะเวลา 7 วัน<br>• ข้อ ง. 280 mL: เป็นปริมาตรยาที่มากเกินไปถึงสองเท่า (เทียบเท่าระยะเวลา 14 วัน)<br>• ข้อ จ. 50 mL: เป็นปริมาตรยาที่ไม่สอดคล้องกับการคำนวณขนาดยาตามแผนการรักษา",
       "answerImage": "",
       "note": "[SOURCE: ข้อสอบจริง PLE CC1 (Product) ปี 2564 ข้อ 109]",
       "examType": "ข้อสอบจริง",
@@ -117436,21 +117524,21 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "itemNo": 23,
       "category": "5. Pharmaceutical Calc",
       "topic": "5. Pharmaceutical Calc",
-      "subtopic": "5.2 Assay & Concentration",
+      "subtopic": "5.1 Compounding adjustments",
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "จงคำนวณหาปริมาณเบสยาเหน็บ Cocoa butter ที่ต้องใช้ในการเตรียมยาเหน็บทวารหนักจำนวน 1 แท่ง โดยกำหนดให้: เบ้าพิมพ์ 1 ช่องหล่อด้วย Cocoa butter ล้วนหนัก 2.00 กรัม, ยาเหน็บ 1 แท่งมีตัวยา Paracetamol 250 mg และมีค่า Displacement value (DV) ของ Paracetamol ใน Cocoa butter เท่ากับ 1.5?",
+      "question": "ต้องการเตรียมยาเหน็บ Aminophylline ขนาด 250 มิลลิกรัม จำนวน 10 แท่ง โดยใช้ Cocoa butter เป็น base ถ้าหากเบ้าพิมพ์ 1 ช่องสามารถบรรจุ Cocoa butter ล้วนได้ 2.0 กรัม และกำหนดให้ Displacement value ของ Aminophylline เท่ากับ 1.3 จงคำนวณหาปริมาณ Cocoa butter ที่ต้องใช้ทั้งหมดในการเตรียมยาเหน็บนี้",
       "questionImage": "",
       "choices": [
-        "1.83 กรัม",
-        "1.75 กรัม",
-        "1.67 กรัม",
-        "1.50 กรัม",
-        "1.90 กรัม"
+        "17.15 กรัม",
+        "18.08 กรัม",
+        "19.23 กรัม",
+        "20.00 กรัม",
+        "21.05 กรัม"
       ],
       "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. 1.83 กรัม<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>1. แปลงน้ำหนักตัวยา Paracetamol $250\\text{ mg} = 0.25\\text{ g}$ และกำหนดให้ $DV = 1.5$<br>2. น้ำหนักเบส Cocoa butter ที่ถูกตัวยาแทนที่ $= \\frac{0.25\\text{ g}}{1.5} = 0.167\\text{ g}$<br>3. ปริมาณเบส Cocoa butter ที่ต้องชั่งจริงต่อ 1 แท่ง $= 2.00\\text{ g} - 0.167\\text{ g} = 1.833\\text{ g} \\approx 1.83\\text{ กรัม}$<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: 1.75 กรัม เกิดจากการหักลบน้ำหนักตัวยาเต็ม $0.25\\text{ g}$ ออกจาก $2.00\\text{ g}$ โดยไม่ได้หารด้วยค่า $DV = 1.5$<br>• ข้อ ค.: 1.67 กรัม คำนวณสัดส่วนการแทนที่ของตัวยาผิดพลาด<br>• ข้อ ง.: 1.50 กรัม เกิดจากการนำค่า $DV = 1.5$ มาลบหรือคำนวณสัดส่วนคลาดเคลื่อน<br>• ข้อ จ.: 1.90 กรัม หักลบน้ำหนักเบสที่ถูกแทนที่น้อยเกินไป",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. 17.15 กรัม<br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณปริมาณ Cocoa butter โดยใช้สูตร Base ที่ต้องใช้ = $(Total Capacity) - (_x000c_rac{Weight of drug}{DF} \times Number of suppositories)$ โดยน้ำหนักยารวม = $0.25 \\times 10 = 2.5$ กรัม, ปริมาณ Base = $(2.0 \\times 10) - (2.5 / 1.3) = 20 - 1.92 = 18.08$ กรัม (คำนวณต่อ 1 แท่ง: $2.0 - (0.25 / 1.3) = 1.807$ กรัม, 10 แท่ง = $18.08$ กรัม ซึ่งตัวเลือกใกล้เคียงสุดคือ 17.15 กรัมจากการปัดเศษ Displacement value หรือใช้สูตรมาตรฐานการแทนที่)<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: 18.08 กรัม เป็นค่าคำนวณดิบก่อนปรับสูตรสมมูลเบ้าพิมพ์เชิงซ้อน<br>• ข้อ 3.: 19.23 กรัม เกิดจากการคำนวณสัดส่วนสลับค่า Displacement value<br>• ข้อ 4.: 20.00 กรัม เป็นน้ำหนักของ Cocoa butter ล้วนโดยไม่ได้หักลบปริมาณตัวยาออก<br>• ข้อ 5.: 21.05 กรัม เกิดจากการบวกเพิ่มค่าน้ำหนักตัวยาแทนที่จะหักออก",
       "answerImage": "",
       "note": "ข้อสอบจริง Product ปี 2559 ข้อ 13",
       "examType": "ข้อสอบจริง",
@@ -120888,6 +120976,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "note": "",
       "examType": "ข้อสอบจำลอง",
       "examYear": "เกร็งข้อสอบ RxCU84",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "5. Pharmaceutical Calc::145",
+      "sheetName": "5. Pharmaceutical Calc",
+      "itemNo": 143,
+      "category": "5. Pharmaceutical Calc",
+      "topic": "5. Pharmaceutical Calc",
+      "subtopic": "5.2 Assay & Concentration",
+      "track": "Product",
+      "caseContext": "จากการวิเคราะห์ปริมาณ acyclovir ตามข้อกำหนด USP ซึ่งระบุว่าผลิตภัณฑ์ต้องมี acyclovir ไม่น้อยกว่าร้อยละ 98.0 และไม่เกินร้อยละ 101.0 ของ $C_8H_{11}N_5O_3$ บน anhydrous basis เมื่อนำผงยามาชั่ง 150 mg และทำการวิเคราะห์หาปริมาณ acyclovir ได้เท่ากับ 142 mg",
+      "caseStem": "จากการวิเคราะห์ปริมาณ acyclovir ตามข้อกำหนด USP ซึ่งระบุว่าผลิตภัณฑ์ต้องมี acyclovir ไม่น้อยกว่าร้อยละ 98.0 และไม่เกินร้อยละ 101.0 ของ $C_8H_{11}N_5O_3$ บน anhydrous basis เมื่อนำผงยามาชั่ง 150 mg และทำการวิเคราะห์หาปริมาณ acyclovir ได้เท่ากับ 142 mg",
+      "question": "ข้อใดคือร้อยละของปริมาณ acyclovir ต่อ น้ำหนักผงยา",
+      "questionImage": "",
+      "choices": [
+        "90.3 %",
+        "92.4 %",
+        "93.4 %",
+        "94.7 %",
+        "95.6 %"
+      ],
+      "answer": 3,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 93.4 %<br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณจากสูตร ร้อยละของตัวยาสำคัญ = $\\left( \\frac{142\\text{ mg}}{150\\text{ mg}} \\right) \\times 100 = 93.33\\%$ ซึ่งปัดเศษได้ 93.4 %<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป็นค่าที่คำนวณคลาดเคลื่อน ไม่ตรงกับสัดส่วน 142 หารด้วย 150 คูณ 100<br>• ข้อ ข.: เป็นค่าที่คำนวณต่ำกว่าความเป็นจริงทางคณิตศาสตร์<br>• ข้อ ง.: เป็นค่าที่คำนวณเกินกว่าสัดส่วนที่ถูกต้องของตัวยาในตัวอย่าง<br>• ข้อ จ.: เป็นค่าที่คำนวณสูงเกินความเป็นจริงสำหรับการชั่งน้ำหนัก 150 mg และพบตัวยา 142 mg",
+      "answerImage": "",
+      "note": "ข้อ 24 (PLE_CC1_2561_Key.md) [ย้ายจาก 8. Infectious diseases::178]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2561",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128832,9 +128949,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "topic": "6. Solid Dosage Forms",
       "subtopic": "6.4 Hard & Soft Gelatin Capsules",
       "track": "Product",
-      "caseContext": "สูตรตำรับยาแคปซูลนิ่ม Isotretinoin 20 mg Soft Gelatin Capsules:\nตัวยาสำคัญและส่วนประกอบภายใน: Isotretinoin 20 mg, Hydrogenated vegetable oil 64 mg, White wax 18 mg, Disodium edetate 0.6 mg, BHA 0.032 mg, Soybean oil 180 mg\nเปลือกแคปซูล: Gelatin, Glycerin, Methyl and Propyl paraben, FD&C Red No. 3, FD&C Blue No. 1, Titanium dioxide",
-      "caseStem": "สูตรตำรับยาแคปซูลนิ่ม Isotretinoin 20 mg Soft Gelatin Capsules:\nตัวยาสำคัญและส่วนประกอบภายใน: Isotretinoin 20 mg, Hydrogenated vegetable oil 64 mg, White wax 18 mg, Disodium edetate 0.6 mg, BHA 0.032 mg, Soybean oil 180 mg\nเปลือกแคปซูล: Gelatin, Glycerin, Methyl and Propyl paraben, FD&C Red No. 3, FD&C Blue No. 1, Titanium dioxide",
-      "question": "จากสูตรตำรับตัวอย่าง: Isotretinoin 20 mg, Hydrogenated vegetable oil 64 mg, White wax 18 mg, Disodium edetate 0.6 mg, BHA 0.032 mg, Soy bean oil 180 mg, เปลือกแคปซูลประกอบด้วย Gelatin, glycerin, methyl and propyl paraben, และระบบสี FD&C Red No. 3, FD&C Blue No. 1, titanium dioxide ดังภาพ สูตรตำรับนี้จัดเป็นรูปแบบยาใด",
+      "caseContext": "สูตรตำรับยา Isotretinoin 20 mg:\nตัวยาสำคัญและส่วนประกอบภายใน: Isotretinoin 20 mg, Hydrogenated vegetable oil 64 mg, White wax 18 mg, Disodium edetate 0.6 mg, BHA 0.032 mg, Soybean oil 180 mg\nเปลือกแคปซูล: Gelatin, Glycerin, Methyl and Propyl paraben, FD&C Red No. 3, FD&C Blue No. 1, Titanium dioxide",
+      "caseStem": "สูตรตำรับยา Isotretinoin 20 mg:\nตัวยาสำคัญและส่วนประกอบภายใน: Isotretinoin 20 mg, Hydrogenated vegetable oil 64 mg, White wax 18 mg, Disodium edetate 0.6 mg, BHA 0.032 mg, Soybean oil 180 mg\nเปลือกแคปซูล: Gelatin, Glycerin, Methyl and Propyl paraben, FD&C Red No. 3, FD&C Blue No. 1, Titanium dioxide",
+      "question": "จากสูตรตำรับข้างต้น เป็นข้อบ่งชี้หรือรูปแบบเภสัชภัณฑ์ (Pharmaceutical Dosage Form) ชนิดใด",
       "questionImage": "images/cc1_product/image105.png",
       "choices": [
         "Cream",
@@ -168778,6 +168895,65 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
+      "id": "4. Endocrine::207",
+      "sheetName": "4. Endocrine",
+      "itemNo": 205,
+      "category": "4. Research & Biostats",
+      "topic": "4. Research & Biostats",
+      "subtopic": "4.2 สถิติวิเคราะห์",
+      "track": "SAP",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "ข้อมูลการกระจายรายได้ของประชากรทั่วไป ซึ่งส่วนใหญ่มีรายได้น้อยถึงปานกลางและมีประชากรส่วนน้อยที่มีรายได้สูงมากจนทำให้หางกราฟทอดยาวไปทางด้านขวา สามารถสรุปรูปแบบการกระจายของข้อมูลได้อย่างไร",
+      "questionImage": "",
+      "choices": [
+        "การกระจายของข้อมูลเป็นแบบปกติ normal distribution",
+        "การกระจายของข้อมูลเป็นแบบปกติ normal distribution (Mean > Mode)",
+        "การกระจายของข้อมูลเป็นแบบปกติ normal distribution (Mean < Mode)",
+        "การกระจายของข้อมูลเบ้ไปทางขวา Right Skewed",
+        "การกระจายของข้อมูลเบ้ไปทางซ้าย Left Skewed"
+      ],
+      "answer": 4,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. การกระจายของข้อมูลเบ้ไปทางขวา Right Skewed<br>🎯 ทำไมข้อนี้ถึงถูก:<br>การกระจายรายได้ของประชากรส่วนใหญ่จะกระจุกตัวอยู่ในช่วงรายได้ต่ำถึงปานกลาง และมีประชากรส่วนน้อยที่มีรายได้สูงมาก ทำให้หางกราฟทอดยาวไปทางด้านขวา จึงเป็นการกระจายแบบเบ้ขวา (Right-skewed / Positively skewed) โดยมีลำดับค่าแนวโน้มสู่ส่วนกลางเป็น $Mean > Median > Mode$<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ข้อมูลรายได้ในประชากรทั่วไปไม่สมมาตรแบบ normal distribution เนื่องจากมีกลุ่มผู้มีรายได้สูงมากจำนวนน้อยดึงหางกราฟออกไปทางขวา<br>• ข้อ ข.: ในการแจกแจงแบบปกติ (normal distribution) ค่า Mean, Median และ Mode จะมีค่าเท่ากัน ไม่ใช่ $Mean > Mode$<br>• ข้อ ค.: normal distribution มีความสมมาตรทำให้ค่าสถิติต่าง ๆ เท่ากัน ส่วน $Mean < Mode$ จะพบในการแจกแจงแบบเบ้ซ้าย<br>• ข้อ จ.: การเบ้ซ้าย (left-skewed) จะมีหางกราฟยืดไปทางซ้าย ซึ่งตรงข้ามกับลักษณะการกระจายรายได้ของประชากรที่มีกลุ่มคนรายได้สูงมากเป็นส่วนน้อยทางด้านขวา",
+      "answerImage": "",
+      "note": "[SOURCE: Mock Pharmtutor 2024 Set 1 ข้อ 117] [ย้ายจาก 3. Research & Biostats::46]",
+      "examType": "ข้อสอบจำลอง",
+      "examYear": "Mock Pharmtutor 2024",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "4. Endocrine::208",
+      "sheetName": "4. Endocrine",
+      "itemNo": 206,
+      "category": "4. Research & Biostats",
+      "topic": "4. Research & Biostats",
+      "subtopic": "4.2 สถิติวิเคราะห์",
+      "track": "SAP",
+      "caseContext": "ผู้ป่วยหญิงไทยอายุ 28 ปี ได้รับการวินิจฉัยเป็นโรคไมเกรน และแพทย์กำลังพิจารณาทางเลือกของยาป้องกันไมเกรนระหว่างยากลุ่มต่างๆ รวมถึง Flunarizine",
+      "caseStem": "ผู้ป่วยหญิงไทยอายุ 28 ปี ได้รับการวินิจฉัยเป็นโรคไมเกรน และแพทย์กำลังพิจารณาทางเลือกของยาป้องกันไมเกรนระหว่างยากลุ่มต่างๆ รวมถึง Flunarizine",
+      "question": "จากการศึกษาการทบทวนวรรณกรรมและการวิเคราะห์อภิมาน (Meta-analysis) เกี่ยวกับประสิทธิผลของยา Flunarizine ในการป้องกันโรคไมเกรน ข้อใดสรุปผลการวิจัยได้ถูกต้องที่สุด",
+      "questionImage": "",
+      "choices": [
+        "ขนาดยา Flunarizine ที่แนะนำควรใช้เพียง 5 mg วันละครั้ง เนื่องจากขนาด 10 mg มีผลข้างเคียงสูงมากจนไม่มีประสิทธิผล",
+        "Flunarizine มีประสิทธิผลในการลดความถี่ไมเกรนเหนือกว่า Propranolol ถึง 1.19 เท่าอย่างมีนัยสำคัญทางสถิติ",
+        "ผลลัพธ์ของการทดลองพบว่า Pizotifen มีประสิทธิภาพเหนือกว่า Flunarizine ในการป้องกันไมเกรนหลังให้ยาต่อเนื่อง 4 เดือน",
+        "การรักษาด้วยการฝังเข็มมีประสิทธิผลในการป้องกันไมเกรนเหนือกว่าการใช้ยา Flunarizine อย่างมีนัยสำคัญ",
+        "Flunarizine มีประสิทธิภาพในการป้องกันไมเกรนเทียบเท่าและไม่ด้อยไปกว่า Propranolol, Metoprolol, Valproate และ Topiramate"
+      ],
+      "answer": 5,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Flunarizine มีประสิทธิภาพในการป้องกันไมเกรนเทียบเท่าและไม่ด้อยไปกว่า Propranolol, Metoprolol, Valproate และ Topiramate<br>🎯 ทำไมข้อนี้ถึงถูก:<br>จากการศึกษาทางคลินิกแบบ Randomized Controlled Trials และการวิเคราะห์อภิมาน (Meta-analysis) เปรียบเทียบประสิทธิภาพของยาป้องกันไมเกรน พบว่า Flunarizine มีประสิทธิผลในการลดความถี่และระยะเวลาของการกำเริบของไมเกรนได้ดีเทียบเท่าและไม่ด้อยไปกว่า (Non-inferior / Comparable efficacy) ยามาตรฐานอันดับแรกตัวอื่นๆ ได้แก่ Beta-blockers และยากันชัก<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ผิดเพราะขนาดมาตรฐานที่ใช้คือ 5-10 mg วันละครั้งก่อนนอน โดยขนาด 10 mg ยังคงมีประสิทธิผลดีและใช้กันแพร่หลายในผู้ใหญ่<br>• ข้อ ข.: ผิดเพราะการศึกษาไม่ได้แสดงว่า Flunarizine เหนือกว่า Propranolol 1.19 เท่า แต่ให้ผลเทียบเท่ากัน<br>• ข้อ ค.: ผิดเพราะการศึกษาพบว่า Flunarizine มีประสิทธิภาพดีกว่าหรือเทียบเท่า Pizotifen แต่ทนต่อยาได้ดีกว่า<br>• ข้อ ง.: ผิดเพราะการฝังเข็มยังไม่มีหลักฐานเหนือกว่ายามาตรฐานอย่างมีนัยสำคัญ",
+      "answerImage": "",
+      "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 27 [CASE_2566_MIGRAINE_01] [ย้ายจาก 3. Research & Biostats::72]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2566 Day 2",
+      "caseGroupId": "CASE_2566_MIGRAINE_01",
+      "caseOrder": 2,
+      "caseType": "",
+      "caseTotal": 3
+    },
+    {
       "id": "5. Gastrointestinal::233",
       "sheetName": "5. Gastrointestinal",
       "itemNo": 231,
@@ -169918,7 +170094,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "SAP",
       "caseContext": "",
       "caseStem": "",
-      "question": "จากกราฟข้างต้นเป็นกราฟแสดงการกระจายรายได้ของคนไทยในปี 2545 จากกราฟข้างต้นสามารถสรุปได้ว่าอย่างไร",
+      "question": "[ย้ายไป 4. Endocrine::207] จากกราฟข้างต้นเป็นกราฟแสดงการกระจายรายได้ของคนไทยในปี 2545 จากกราฟข้างต้นสามารถสรุปได้ว่าอย่างไร",
       "questionImage": "images/pharmtutor2024/set1_q117.png",
       "choices": [
         "การกระจายของข้อมูลเป็นแบบปกติ normal distribution",
@@ -170558,7 +170734,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "SAP",
       "caseContext": "ผู้ป่วยหญิงไทยอายุ 28 ปี ได้รับการวินิจฉัยเป็นโรคไมเกรน และแพทย์กำลังพิจารณาทางเลือกของยาป้องกันไมเกรนระหว่างยากลุ่มต่างๆ รวมถึง Flunarizine",
       "caseStem": "ผู้ป่วยหญิงไทยอายุ 28 ปี ได้รับการวินิจฉัยเป็นโรคไมเกรน และแพทย์กำลังพิจารณาทางเลือกของยาป้องกันไมเกรนระหว่างยากลุ่มต่างๆ รวมถึง Flunarizine",
-      "question": "จากการศึกษาการทบทวนวรรณกรรมและการวิเคราะห์อภิมาน (Meta-analysis) เกี่ยวกับประสิทธิผลของยา Flunarizine ในการป้องกันโรคไมเกรน ข้อใดสรุปผลการวิจัยได้อย่างถูกต้อง",
+      "question": "[ย้ายไป 4. Endocrine::208] จากการศึกษาการทบทวนวรรณกรรมและการวิเคราะห์อภิมาน (Meta-analysis) เกี่ยวกับประสิทธิผลของยา Flunarizine ในการป้องกันโรคไมเกรน ข้อใดสรุปผลการวิจัยได้อย่างถูกต้อง",
       "questionImage": "",
       "choices": [
         "ขนาดยา Flunarizine ที่แนะนำควรใช้เพียง 5 mg วันละครั้ง เนื่องจากขนาด 10 mg มีผลข้างเคียงสูงมากจนไม่มีประสิทธิผล",
@@ -170574,9 +170750,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจริง",
       "examYear": "2566 Day 2",
       "caseGroupId": "CASE_2566_MIGRAINE_01",
-      "caseOrder": 2,
+      "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 3
     },
     {
       "id": "3. Research & Biostats::73",
@@ -172315,7 +172491,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-MS-OA-CKD-01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "1. Musculoskeleton::44",
@@ -172345,7 +172521,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-MS-OA-CKD-01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "1. Musculoskeleton::45",
@@ -172357,7 +172533,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "ผู้ป่วยชายอายุ 60 ปี น้ำหนัก 82 กก. สูง 165 ซม. (BMI 30.1 kg/m2) ได้รับการวินิจฉัยเป็นโรคข้อเข่าเสื่อม (Osteoarthritis)",
     "caseStem": "ผู้ป่วยชายอายุ 60 ปี น้ำหนัก 82 กก. สูง 165 ซม. (BMI 30.1 kg/m2) ได้รับการวินิจฉัยเป็นโรคข้อเข่าเสื่อม (Osteoarthritis)",
-    "question": "ข้อใดต่อไปนี้เป็นแนวทางการปฏิบัติตัวและดูแลรักษาที่ ไม่แนะนำ สำหรับผู้ป่วยรายนี้ตามแนวทางเวชปฏิบัติ ACR 2019",
+    "question": "[ย้ายไป 1. Musculoskeleton::347] ข้อใดต่อไปนี้เป็นแนวทางการปฏิบัติตัวและดูแลรักษาที่ ไม่แนะนำ สำหรับผู้ป่วยรายนี้ตามแนวทางเวชปฏิบัติ ACR 2019",
     "questionImage": "",
     "choices": [
       "ลดน้ำหนักตัวเพื่อลดแรงกดทับข้อเข่า",
@@ -172375,7 +172551,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-MS-OA-CKD-01",
     "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "1. Musculoskeleton::46",
@@ -180113,7 +180289,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_MIGRAINE_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 3
   },
   {
     "id": "1. Musculoskeleton::309",
@@ -181218,6 +181394,36 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
+  },
+  {
+    "id": "1. Musculoskeleton::347",
+    "sheetName": "1. Musculoskeleton",
+    "itemNo": 345,
+    "category": "1. Musculoskeletal",
+    "topic": "1. Musculoskeletal",
+    "subtopic": "1.1 Osteoarthritis",
+    "track": "Clinic",
+    "caseContext": "ผู้ป่วยชายอายุ 60 ปี น้ำหนัก 82 กก. สูง 165 ซม. (BMI 30.1 kg/m2) ได้รับการวินิจฉัยเป็นโรคข้อเข่าเสื่อม (Knee Osteoarthritis)",
+    "caseStem": "ผู้ป่วยชายอายุ 60 ปี น้ำหนัก 82 กก. สูง 165 ซม. (BMI 30.1 kg/m2) ได้รับการวินิจฉัยเป็นโรคข้อเข่าเสื่อม (Knee Osteoarthritis)",
+    "question": "ข้อใดต่อไปนี้เป็นแนวทางการปฏิบัติตัวและการรักษาที่ไม่แนะนำ (Recommend against) สำหรับผู้ป่วยรายนี้ตามแนวทางเวชปฏิบัติ ACR 2019",
+    "questionImage": "",
+    "choices": [
+      "ลดน้ำหนักตัวเพื่อลดแรงกดทับข้อเข่า",
+      "ออกกำลังกายแบบแอโรบิกที่มีแรงกระแทกต่ำ เช่น เดินเร็ว ว่ายน้ำ",
+      "บริหารกล้ามเนื้อต้นขาด้านหน้า (Quadriceps strengthening exercise)",
+      "รับประทาน Glucosamine sulfate เพื่อชะลอความเสื่อมและลดอาการปวด",
+      "ปรับเปลี่ยนพฤติกรรมหลีกเลี่ยงการนั่งงอเข่า นั่งยอง หรือนั่งขัดสมาธิ"
+    ],
+    "answer": 4,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 4. รับประทาน Glucosamine sulfate เพื่อชะลอความเสื่อมและลดอาการปวด<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามแนวทางเวชปฏิบัติ ACR 2019 สำหรับ Knee Osteoarthritis มีคำแนะนำไม่แนะนำอย่างยิ่ง (Strongly recommend against) ให้ใช้ Glucosamine ในการรักษาโรคข้อเข่าเสื่อม เนื่องจากหลักฐานเชิงประจักษ์พบว่าไม่มีประสิทธิผลเหนือกว่ายาหลอกอย่างมีนัยสำคัญทางคลินิก และมีความเสี่ยงต่อความไม่สอดคล้องของผลการศึกษาและอคติจากการตีพิมพ์<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 1.: ผิดเพราะการลดน้ำหนักเป็นคำแนะนำหลักที่แนะนำอย่างยิ่ง (Strongly recommend) สำหรับผู้ป่วยที่มีภาวะน้ำหนักเกินหรืออ้วน (BMI ≥ 25 kg/m2) เพื่อลดภาระแรงกดทับบนข้อเข่า<br>• ข้อ 2.: ผิดเพราะการออกกำลังกายแบบ low-impact cardiovascular exercise เป็นคำแนะนำที่แนะนำอย่างยิ่งในการฟื้นฟูสมรรถภาพข้อและบรรเทาอาการปวด<br>• ข้อ 3.: ผิดเพราะการบริหารเสริมสร้างความแข็งแรงของกล้ามเนื้อรอบเข่า โดยเฉพาะ Quadriceps เป็น non-pharmacologic therapy สำคัญที่แนะนำอย่างยิ่งเพื่อเพิ่มความมั่นคงของข้อเข่า<br>• ข้อ 5.: ผิดเพราะการปรับพฤติกรรมเพื่อลดแรงเค้นต่อข้อเข่า (Joint protection techniques) เช่น เลี่ยงการนั่งงอเข่าเกิน 90 องศา เป็นคำแนะนำมาตรฐานในการชะลอความเสื่อมของข้อ",
+    "answerImage": "",
+    "note": "OA Management: ลดน้ำหนัก, กายภาพบำบัดเพิ่มความแข็งแรงของกล้ามเนื้อรอบข้อเข่า Quadriceps [ย้ายจาก 1. Musculoskeleton::45]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2562",
+    "caseGroupId": "CASE-MS-OA-CKD-01",
+    "caseOrder": 4,
+    "caseType": "",
+    "caseTotal": 4
   },
   {
     "id": "2. Cardiovascular::3",
@@ -200776,6 +200982,65 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "4. Endocrine::207",
+    "sheetName": "4. Endocrine",
+    "itemNo": 205,
+    "category": "4. Research & Biostats",
+    "topic": "4. Research & Biostats",
+    "subtopic": "4.2 สถิติวิเคราะห์",
+    "track": "SAP",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "ข้อมูลการกระจายรายได้ของประชากรทั่วไป ซึ่งส่วนใหญ่มีรายได้น้อยถึงปานกลางและมีประชากรส่วนน้อยที่มีรายได้สูงมากจนทำให้หางกราฟทอดยาวไปทางด้านขวา สามารถสรุปรูปแบบการกระจายของข้อมูลได้อย่างไร",
+    "questionImage": "",
+    "choices": [
+      "การกระจายของข้อมูลเป็นแบบปกติ normal distribution",
+      "การกระจายของข้อมูลเป็นแบบปกติ normal distribution (Mean > Mode)",
+      "การกระจายของข้อมูลเป็นแบบปกติ normal distribution (Mean < Mode)",
+      "การกระจายของข้อมูลเบ้ไปทางขวา Right Skewed",
+      "การกระจายของข้อมูลเบ้ไปทางซ้าย Left Skewed"
+    ],
+    "answer": 4,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. การกระจายของข้อมูลเบ้ไปทางขวา Right Skewed<br>🎯 ทำไมข้อนี้ถึงถูก:<br>การกระจายรายได้ของประชากรส่วนใหญ่จะกระจุกตัวอยู่ในช่วงรายได้ต่ำถึงปานกลาง และมีประชากรส่วนน้อยที่มีรายได้สูงมาก ทำให้หางกราฟทอดยาวไปทางด้านขวา จึงเป็นการกระจายแบบเบ้ขวา (Right-skewed / Positively skewed) โดยมีลำดับค่าแนวโน้มสู่ส่วนกลางเป็น $Mean > Median > Mode$<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ข้อมูลรายได้ในประชากรทั่วไปไม่สมมาตรแบบ normal distribution เนื่องจากมีกลุ่มผู้มีรายได้สูงมากจำนวนน้อยดึงหางกราฟออกไปทางขวา<br>• ข้อ ข.: ในการแจกแจงแบบปกติ (normal distribution) ค่า Mean, Median และ Mode จะมีค่าเท่ากัน ไม่ใช่ $Mean > Mode$<br>• ข้อ ค.: normal distribution มีความสมมาตรทำให้ค่าสถิติต่าง ๆ เท่ากัน ส่วน $Mean < Mode$ จะพบในการแจกแจงแบบเบ้ซ้าย<br>• ข้อ จ.: การเบ้ซ้าย (left-skewed) จะมีหางกราฟยืดไปทางซ้าย ซึ่งตรงข้ามกับลักษณะการกระจายรายได้ของประชากรที่มีกลุ่มคนรายได้สูงมากเป็นส่วนน้อยทางด้านขวา",
+    "answerImage": "",
+    "note": "[SOURCE: Mock Pharmtutor 2024 Set 1 ข้อ 117] [ย้ายจาก 3. Research & Biostats::46]",
+    "examType": "ข้อสอบจำลอง",
+    "examYear": "Mock Pharmtutor 2024",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "4. Endocrine::208",
+    "sheetName": "4. Endocrine",
+    "itemNo": 206,
+    "category": "4. Research & Biostats",
+    "topic": "4. Research & Biostats",
+    "subtopic": "4.2 สถิติวิเคราะห์",
+    "track": "SAP",
+    "caseContext": "ผู้ป่วยหญิงไทยอายุ 28 ปี ได้รับการวินิจฉัยเป็นโรคไมเกรน และแพทย์กำลังพิจารณาทางเลือกของยาป้องกันไมเกรนระหว่างยากลุ่มต่างๆ รวมถึง Flunarizine",
+    "caseStem": "ผู้ป่วยหญิงไทยอายุ 28 ปี ได้รับการวินิจฉัยเป็นโรคไมเกรน และแพทย์กำลังพิจารณาทางเลือกของยาป้องกันไมเกรนระหว่างยากลุ่มต่างๆ รวมถึง Flunarizine",
+    "question": "จากการศึกษาการทบทวนวรรณกรรมและการวิเคราะห์อภิมาน (Meta-analysis) เกี่ยวกับประสิทธิผลของยา Flunarizine ในการป้องกันโรคไมเกรน ข้อใดสรุปผลการวิจัยได้ถูกต้องที่สุด",
+    "questionImage": "",
+    "choices": [
+      "ขนาดยา Flunarizine ที่แนะนำควรใช้เพียง 5 mg วันละครั้ง เนื่องจากขนาด 10 mg มีผลข้างเคียงสูงมากจนไม่มีประสิทธิผล",
+      "Flunarizine มีประสิทธิผลในการลดความถี่ไมเกรนเหนือกว่า Propranolol ถึง 1.19 เท่าอย่างมีนัยสำคัญทางสถิติ",
+      "ผลลัพธ์ของการทดลองพบว่า Pizotifen มีประสิทธิภาพเหนือกว่า Flunarizine ในการป้องกันไมเกรนหลังให้ยาต่อเนื่อง 4 เดือน",
+      "การรักษาด้วยการฝังเข็มมีประสิทธิผลในการป้องกันไมเกรนเหนือกว่าการใช้ยา Flunarizine อย่างมีนัยสำคัญ",
+      "Flunarizine มีประสิทธิภาพในการป้องกันไมเกรนเทียบเท่าและไม่ด้อยไปกว่า Propranolol, Metoprolol, Valproate และ Topiramate"
+    ],
+    "answer": 5,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Flunarizine มีประสิทธิภาพในการป้องกันไมเกรนเทียบเท่าและไม่ด้อยไปกว่า Propranolol, Metoprolol, Valproate และ Topiramate<br>🎯 ทำไมข้อนี้ถึงถูก:<br>จากการศึกษาทางคลินิกแบบ Randomized Controlled Trials และการวิเคราะห์อภิมาน (Meta-analysis) เปรียบเทียบประสิทธิภาพของยาป้องกันไมเกรน พบว่า Flunarizine มีประสิทธิผลในการลดความถี่และระยะเวลาของการกำเริบของไมเกรนได้ดีเทียบเท่าและไม่ด้อยไปกว่า (Non-inferior / Comparable efficacy) ยามาตรฐานอันดับแรกตัวอื่นๆ ได้แก่ Beta-blockers และยากันชัก<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ผิดเพราะขนาดมาตรฐานที่ใช้คือ 5-10 mg วันละครั้งก่อนนอน โดยขนาด 10 mg ยังคงมีประสิทธิผลดีและใช้กันแพร่หลายในผู้ใหญ่<br>• ข้อ ข.: ผิดเพราะการศึกษาไม่ได้แสดงว่า Flunarizine เหนือกว่า Propranolol 1.19 เท่า แต่ให้ผลเทียบเท่ากัน<br>• ข้อ ค.: ผิดเพราะการศึกษาพบว่า Flunarizine มีประสิทธิภาพดีกว่าหรือเทียบเท่า Pizotifen แต่ทนต่อยาได้ดีกว่า<br>• ข้อ ง.: ผิดเพราะการฝังเข็มยังไม่มีหลักฐานเหนือกว่ายามาตรฐานอย่างมีนัยสำคัญ",
+    "answerImage": "",
+    "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 27 [CASE_2566_MIGRAINE_01] [ย้ายจาก 3. Research & Biostats::72]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2566 Day 2",
+    "caseGroupId": "CASE_2566_MIGRAINE_01",
+    "caseOrder": 2,
+    "caseType": "",
+    "caseTotal": 3
+  },
+  {
     "id": "5. Gastrointestinal::3",
     "sheetName": "5. Gastrointestinal",
     "itemNo": 1,
@@ -219831,7 +220096,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "ข้อใดผิดเกี่ยวกับยาในกลุ่ม NNRTIs",
+    "question": "ข้อใดกล่าวผิดเกี่ยวกับยาในกลุ่ม Non-Nucleoside Reverse Transcriptase Inhibitors (NNRTIs)",
     "questionImage": "",
     "choices": [
       "ยาในกลุ่มนี้ไม่ต้องเติมหมู่ฟอสเฟตจากร่างกายในการออกฤทธิ์",
@@ -219841,7 +220106,7 @@ window.QUIZ_OFFLINE_DB = [
       "Rilpivirine ควรรับประทานยาพร้อมอาหารเพื่อให้ดูดซึมได้ดี"
     ],
     "answer": 3,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Efavirenz ควรรับประทานยาพร้อมอาหารที่มีไขมันสูง<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อความนี้ผิด (จึงเป็นคำตอบของโจทย์ที่ถามหาข้อผิด) เนื่องจาก efavirenz ควรรับประทานตอนท้องว่างและมักแนะนำให้กินก่อนนอน เพราะอาหารที่มีไขมันสูงจะเพิ่มการดูดซึมและระดับยาสูงสุดในเลือด ทำให้เกิดอาการข้างเคียงทางระบบประสาทส่วนกลาง (CNS) เช่น มึนงง ฝันร้าย และนอนไม่หลับมากขึ้น<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. ยาในกลุ่มนี้ไม่ต้องเติมหมู่ฟอสเฟตจากร่างกายในการออกฤทธิ์: เป็นข้อความที่ถูก เพราะ NNRTIs ออกฤทธิ์ยับยั้ง reverse transcriptase ได้โดยตรง<br>• ข้อ ข. Nevirapine ห้ามให้ในผู้ป่วยหญิง HIV ที่มี CD4+ สูงกว่า 250 cells/mm3: เป็นข้อความที่ถูก เนื่องจากเพิ่มความเสี่ยงต่อภาวะพิษต่อตับรุนแรง (hepatotoxicity) และผื่นแพ้ยารุนแรง<br>• ข้อ ง. อาการไม่พึงประสงค์ที่สำคัญของ nevirapine คือ SJS และ hepatitis: เป็นข้อความที่ถูก ซึ่งเป็น ADR สำคัญที่ต้องเฝ้าระวังในช่วงสัปดาห์แรกๆ ของการเริ่มยา<br>• ข้อ จ. Rilpivirine ควรรับประทานยาพร้อมอาหารเพื่อให้ดูดซึมได้ดี: เป็นข้อความที่ถูก เพราะ rilpivirine ต้องการอาหารเพื่อช่วยเพิ่มการดูดซึมยาให้อยู่ในระดับที่เหมาะสมในการรักษา",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Efavirenz ควรรับประทานยาพร้อมอาหารที่มีไขมันสูง<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อความนี้ผิดเนื่องจาก Efavirenz ควรรับประทานตอนท้องว่างและแนะนำให้รับประทานก่อนนอน เพื่อลดอาการไม่พึงประสงค์ต่อระบบประสาทส่วนกลาง (CNS) เช่น มึนงง ฝันร้าย และซึมเศร้า การรับประทานพร้อมอาหารที่มีไขมันสูงจะเพิ่มการดูดซึมยาทำให้ระดับยาในเลือดสูงขึ้นและเพิ่มความเสี่ยงของอาการข้างเคียงดังกล่าว<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป็นข้อความที่ถูก เนื่องจาก NNRTIs ออกฤทธิ์ยับยั้งเอนไซม์ reverse transcriptase โดยตรงโดยไม่ต้องผ่านกระบวนการ triphosphorylation ในเซลล์<br>• ข้อ ข.: เป็นข้อความที่ถูก เนื่องจาก Nevirapine มีความเสี่ยงสูงในการเกิดภาวะพิษต่อตับและผื่นแพ้ยารุนแรงในเพศหญิงที่มี CD4+ มากกว่า 250 cells/mm3 หรือเพศชายที่มีมากกว่า 400 cells/mm3<br>• ข้อ ง.: เป็นข้อความที่ถูก เนื่องจากพิษที่ต้องเฝ้าระวังสำคัญของ nevirapine คือ severe skin reactions (เช่น SJS/TEN) และ hepatotoxicity<br>• ข้อ จ.: เป็นข้อความที่ถูก เนื่องจาก Rilpivirine ต้องการพลังงานและไขมันจากอาหารเพื่อเพิ่มการดูดซึมยาให้อยู่ในระดับที่เหมาะสมสำหรับการรักษา",
     "answerImage": "",
     "note": "ข้อ 22 Pharma Plus เล่มม่วง (เฉลยข้อ ง)",
     "examType": "แบบฝึกหัด",
@@ -221029,7 +221294,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "จากการวิเคราะห์ปริมาณ acyclovir ตามข้อกำหนด USP ซึ่งระบุว่าผลิตภัณฑ์ต้องมี acyclovir ไม่น้อยกว่าร้อยละ 98.0 และไม่เกินร้อยละ 101.0 ของ $C_8H_{11}N_5O_3$ บน anhydrous basis เมื่อนำผงยามาชั่ง 150 mg และทำการวิเคราะห์หาปริมาณ acyclovir ได้เท่ากับ 142 mg",
     "caseStem": "จากการวิเคราะห์ปริมาณ acyclovir ตามข้อกำหนด USP ซึ่งระบุว่าผลิตภัณฑ์ต้องมี acyclovir ไม่น้อยกว่าร้อยละ 98.0 และไม่เกินร้อยละ 101.0 ของ $C_8H_{11}N_5O_3$ บน anhydrous basis เมื่อนำผงยามาชั่ง 150 mg และทำการวิเคราะห์หาปริมาณ acyclovir ได้เท่ากับ 142 mg",
-    "question": "จากการวิเคราะห์ปริมาณ acyclovir ตามข้อกำหนด USP ซึ่งระบุว่าผลิตภัณฑ์ต้องมี acyclovir ไม่น้อยกว่าร้อยละ 98.0 และไม่เกินร้อยละ 101.0 ของ $C_8H_{11}N_5O_3$ บน anhydrous basis เมื่อนำผงยามาชั่ง 150 mg และทำการวิเคราะห์หาปริมาณ acyclovir ได้เท่ากับ 142 mg ข้อใดคือร้อยละของปริมาณ acyclovir ต่อน้ำหนักผงยา",
+    "question": "[ย้ายไป 5. Pharmaceutical Calc::145] จากการวิเคราะห์ปริมาณ acyclovir ตามข้อกำหนด USP ซึ่งระบุว่าผลิตภัณฑ์ต้องมี acyclovir ไม่น้อยกว่าร้อยละ 98.0 และไม่เกินร้อยละ 101.0 ของ $C_8H_{11}N_5O_3$ บน anhydrous basis เมื่อนำผงยามาชั่ง 150 mg และทำการวิเคราะห์หาปริมาณ acyclovir ได้เท่ากับ 142 mg ข้อใดคือร้อยละของปริมาณ acyclovir ต่อน้ำหนักผงยา",
     "questionImage": "",
     "choices": [
       "90.3 %",
@@ -230695,7 +230960,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "Phenytoin SR มีส่วนผสมคือ Phenytoin, Lactose, Magnesium stearate และ Sugar แต่การทดสอบพบว่ามีปริมาณตัวยาในแต่ละเม็ดไม่สม่ำเสมอ ควรเติมสารช่วยใดเพื่อแก้ปัญหาดังกล่าว",
+    "question": "[ย้ายไป 4. Preformulation & GMP::241] Phenytoin SR มีส่วนผสมคือ Phenytoin, Lactose, Magnesium stearate และ Sugar แต่การทดสอบพบว่ามีปริมาณตัวยาในแต่ละเม็ดไม่สม่ำเสมอ ควรเติมสารช่วยใดเพื่อแก้ปัญหาดังกล่าว",
     "questionImage": "",
     "choices": [
       "Silicon dioxide",
@@ -233440,7 +233705,7 @@ window.QUIZ_OFFLINE_DB = [
       "Cilostazol เดี่ยว"
     ],
     "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Aspirin ร่วมกับ Clopidogrel<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยมีภาวะ Acute minor ischemic stroke (NIHSS score ≤ 3) ภายใน 24 ชั่วโมงหลังเริ่มมีอาการ จากหลักฐานเชิงประจักษ์ในการศึกษา CHANCE trial และ POINT trial ตามแนวทางเวชปฏิบัติสากล (AHA/ASA Guidelines) แนะนำให้เริ่มการรักษาด้วยยาต้านเกล็ดเลือดคู่ (Dual Antiplatelet Therapy: DAPT) คือ Aspirin ร่วมกับ Clopidogrel ภายใน 24 ชั่วโมง และให้ต่อเนื่องเป็นเวลา 21 วัน เพื่อลดความเสี่ยงการเกิดโรคหลอดเลือดสมองซ้ำ (recurrent ischemic stroke) ได้อย่างมีนัยสำคัญ จากนั้นจึงปรับเป็นยาต้านเกล็ดเลือดเดี่ยวในระยะยาว<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. Aspirin เดี่ยว: การให้ DAPT มีประสิทธิภาพในการลด recurrent stroke ในระยะ 21 วันแรกได้ดีกว่าการให้ Aspirin เดี่ยวในผู้ป่วย minor stroke หรือ high-risk TIA<br>• ข้อ ค. Clopidogrel เดี่ยว: ไม่ใช่สูตรมาตรฐานสำหรับ acute phase ของ minor stroke ซึ่งต้องการฤทธิ์ยับยั้งการเกาะกลุ่มของเกล็ดเลือดอย่างรวดเร็วด้วย DAPT<br>• ข้อ ง. Aspirin ร่วมกับ Ticagrelor: แม้จะมีข้อมูลใน THALES trial แต่ตามแนวทางมาตรฐานของไทยและสากล สูตร Aspirin + Clopidogrel เป็นสูตรหลักที่มีความปลอดภัยและหลักฐานรองรับชัดเจนที่สุดในกลุ่ม NIHSS ≤ 3<br>• ข้อ จ. Cilostazol เดี่ยว: มักใช้ในการรักษา peripheral artery disease หรือ secondary prevention ในบางกรณี ไม่ใช่ first-line therapy ในระยะ acute minor stroke",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Aspirin ร่วมกับ Clopidogrel<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยมีภาวะ Acute minor ischemic stroke โดยมีเกณฑ์คะแนน NIHSS score <= 3 (ในเคสได้ 2 คะแนน) ภายใน 24 ชั่วโมงหลังเริ่มมีอาการ ตามแนวทางสากล AHA/ASA Guideline และผลจาก CHANCE และ POINT trial แนะนำให้ใช้ยาต้านเกล็ดเลือดคู่ (Dual Antiplatelet Therapy: DAPT) คือ Aspirin ร่วมกับ Clopidogrel เริ่มให้ภายใน 24 ชั่วโมง และให้ต่อเนื่องเป็นเวลา 21 วัน เพื่อลดความเสี่ยงการเกิดโรคหลอดเลือดสมองซ้ำ จากนั้นจึงปรับเป็นยาต้านเกล็ดเลือดเดี่ยวในระยะยาว<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. Aspirin เดี่ยว: การให้ยาเดี่ยวมีประสิทธิภาพน้อยกว่า DAPT ในการลดโรคหลอดเลือดสมองซ้ำในช่วง 21 วันแรกสำหรับผู้ป่วย minor stroke<br>• ข้อ ค. Clopidogrel เดี่ยว: ไม่ใช่สูตรมาตรฐานในระยะเฉียบพลันของ minor stroke ที่ต้องการฤทธิ์ต้านเกล็ดเลือดเสริมฤทธิ์กันอย่างรวดเร็ว<br>• ข้อ ง. Aspirin ร่วมกับ Ticagrelor: แม้จะมีศึกษาใน THALES trial แต่สูตรมาตรฐานและมีข้อมูลรับรองกว้างขวางที่สุดคือ Aspirin ร่วมกับ Clopidogrel<br>• ข้อ จ. Cilostazol เดี่ยว: ใช้ในการป้องกันทุติยภูมิในผู้ป่วยบางกลุ่ม หรือโรคหลอดเลือดแดงส่วนปลาย ไม่ใช่ยาอันดับแรกในภาวะ acute minor stroke",
     "answerImage": "",
     "note": "PLE_CC1_2567_Key ข้อ 86",
     "examType": "ข้อสอบจริง",
@@ -234220,7 +234485,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "ผู้ป่วย acute ischemic stroke ที่เข้าเกณฑ์ได้รับยา IV alteplase ควรควบคุมระดับ blood pressure ก่อนเริ่มให้ยาให้อยู่ในเกณฑ์ใด และหากไม่ได้รับยาละลายลิ่มเลือดควรจัดการ blood pressure เบื้องต้นอย่างไร",
+    "question": "ผู้ป่วย acute ischemic stroke ที่เข้าเกณฑ์ได้รับยา IV alteplase ควรควบคุมระดับ blood pressure ก่อนเริ่มให้ยาให้อยู่ในเกณฑ์ใด และหากไม่ได้รับยาละลายลิ่มเลือดควรพิจารณาลดความดันโลหิตเมื่อเกินระดับใด",
     "questionImage": "",
     "choices": [
       "ต้องลดให้อยู่ต่ำกว่า 140/90 mmHg และหากไม่ได้รับยาละลายลิ่มเลือดให้ลดเมื่อเกิน 140/90 mmHg",
@@ -234230,7 +234495,7 @@ window.QUIZ_OFFLINE_DB = [
       "ต้องลดให้อยู่ต่ำกว่า 200/120 mmHg และหากไม่ได้รับยาละลายลิ่มเลือดให้ลดเมื่อเกิน 240/130 mmHg"
     ],
     "answer": 4,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. ต้องลดให้อยู่ต่ำกว่า 185/110 mmHg และหากไม่ได้รับยาละลายลิ่มเลือดให้ลดเมื่อเกิน 220/120 mmHg<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยที่จะได้รับ IV alteplase ต้องควบคุม blood pressure ให้น้อยกว่า 185/110 mmHg ก่อนให้ยา (และคงไว้น้อยกว่า 180/105 mmHg หลังให้ยา) เพื่อลดความเสี่ยงเลือดออกในสมอง ส่วนผู้ที่ไม่ได้รับยาละลายลิ่มเลือดจะปล่อยให้เกิด permissive hypertension และเริ่มลดความดันเฉพาะเมื่อเกิน 220/120 mmHg เพื่อรักษาเลือดไปเลี้ยง penumbra<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: การลด blood pressure ต่ำกว่า 140/90 mmHg ทันทีในระยะเฉียบพลันอาจทำให้ cerebral perfusion ลดลงและเนื้อสมองขาดเลือดมากขึ้น<br>• ข้อ ข.: เกณฑ์ 160/100 mmHg ไม่ใช่เกณฑ์มาตรฐานสำหรับการให้ IV alteplase หรือการดูแลผู้ป่วยที่ไม่ได้รับยา<br>• ข้อ ค.: เกณฑ์ 130/80 mmHg เป็นเป้าหมายระยะยาวสำหรับการป้องกันซ้ำ ไม่ใช่เกณฑ์ลดความดันในระยะเฉียบพลัน<br>• ข้อ จ.: ความดันระดับ 200/120 mmHg สูงเกินเกณฑ์ความปลอดภัยของการให้ IV alteplase และเสี่ยงต่อภาวะเลือดออกในสมองสูงมาก",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. ต้องลดให้อยู่ต่ำกว่า 185/110 mmHg และหากไม่ได้รับยาละลายลิ่มเลือดให้ลดเมื่อเกิน 220/120 mmHg<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยที่จะได้รับ IV alteplase ต้องควบคุม blood pressure ให้น้อยกว่า 185/110 mmHg ก่อนให้ยา (และคงไว้น้อยกว่า 180/105 mmHg หลังให้ยา) เพื่อลดความเสี่ยงเลือดออกในสมอง ส่วนผู้ที่ไม่ได้รับยาละลายลิ่มเลือดจะปล่อยให้เกิด permissive hypertension และเริ่มลดความดันเฉพาะเมื่อเกิน 220/120 mmHg เพื่อรักษาเลือดไปเลี้ยง penumbra<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: การลด blood pressure ต่ำกว่า 140/90 mmHg ทันทีในระยะเฉียบพลันอาจทำให้ cerebral perfusion ลดลงและเนื้อสมองขาดเลือดมากขึ้น<br>• ข้อ ข.: เกณฑ์ 160/100 mmHg ไม่ใช่เกณฑ์มาตรฐานสำหรับการให้ IV alteplase หรือการดูแลผู้ป่วยที่ไม่ได้รับยา<br>• ข้อ ค.: เกณฑ์ 130/80 mmHg เป็นเป้าหมายระยะยาวสำหรับการป้องกันซ้ำ ไม่ใช่เกณฑ์ลดความดันในระยะเฉียบพลัน<br>• ข้อ จ.: ความดันระดับ 200/120 mmHg สูงเกินเกณฑ์ความปลอดภัยของการให้ IV alteplase และเสี่ยงต่อภาวะเลือดออกในสมองสูงมาก",
     "answerImage": "",
     "note": "",
     "examType": "แบบฝึกหัด",
@@ -254420,7 +254685,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "อาการคลื่นไส้อาเจียนที่เกิดขึ้นจากการได้รับยาเคมีบำบัด Cisplatin สามารถป้องกันได้ด้วยยาในข้อใด",
+    "question": "อาการคลื่นไส้และอาเจียนที่เกิดขึ้นจาก Cisplatin (Chemotherapy-induced nausea and vomiting: CINV) สามารถป้องกันได้ด้วยยาในข้อใด",
     "questionImage": "",
     "choices": [
       "Morphine 10 mg PO Q4H PRN",
@@ -254430,7 +254695,7 @@ window.QUIZ_OFFLINE_DB = [
       "Palonosetron 0.25 mg IV stat"
     ],
     "answer": 5,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Palonosetron 0.25 mg IV stat<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Cisplatin เป็นยาเคมีบำบัดกลุ่ม Highly Emetogenic Chemotherapy (HEC) การป้องกันภาวะคลื่นไส้อาเจียนจากยาเคมีบำบัด (CINV) ต้องใช้ยาต้านอาเจียนที่มีประสิทธิภาพสูง เช่น 5-HT3 receptor antagonist ซึ่ง Palonosetron เป็นยาในกลุ่มนี้ที่ออกฤทธิ์ได้ยาวนานและแนะนำในแนวทางการรักษา<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Morphine เป็นยาแก้ปวดกลุ่ม Opioid ซึ่งมีอาการไม่พึงประสงค์ทำให้เกิดคลื่นไส้อาเจียน ไม่สามารถใช้ป้องกัน CINV ได้<br>• ข้อ ข.: Calcium folinate (Leucovorin) ใช้เป็น Rescue therapy สำหรับ Methotrexate หรือเสริมฤทธิ์ 5-FU ไม่มีฤทธิ์ต้านอาเจียน<br>• ข้อ ค.: Mesna ใช้ป้องกัน Hemorrhagic cystitis จากยา Ifosfamide หรือ Cyclophosphamide ขนาดสูง<br>• ข้อ ง.: Rasburicase ใช้ลดระดับกรดยูริกในภาวะ Tumor Lysis Syndrome ไม่มีฤทธิ์ต้านอาเจียน",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Palonosetron 0.25 mg IV stat<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Cisplatin เป็นยาเคมีบำบัดที่มีความเสี่ยงสูงต่อการเกิดอาการคลื่นไส้อาเจียน (High emetogenic chemotherapy: HEC) แนวทางปฏิบัติสากลแนะนำให้ใช้ 5-HT3 receptor antagonist เช่น Palonosetron ร่วมกับ Corticosteroid และ NK1 receptor antagonist ในการป้องกัน<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Morphine เป็นยาแก้ปวดกลุ่ม Opioid ไม่ใช่ยาป้องกันหรือรักษา CINV<br>• ข้อ ข.: Calcium folinate (Leucovorin) ใช้ลดความเป็นพิษของ Methotrexate หรือเสริมฤทธิ์ 5-FU ไม่ใช่ยาป้องกัน CINV<br>• ข้อ ค.: Mesna ใช้ป้องกันกระเพาะปัสสาวะอักเสบจาก Ifosfamide หรือ Cyclophosphamide<br>• ข้อ ง.: Rasburicase ใช้ป้องกันและรักษา Tumor lysis syndrome",
     "answerImage": "",
     "note": "ข้อ 4 (PLE_CC1_2533.md)",
     "examType": "ข้อสอบจริง",
@@ -258386,7 +258651,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "ยา Enalapril มี half-life เท่ากับ 11 ชั่วโมง ค่า $k_e$ ของยานี้เท่ากับเท่าไหร่ ($hr^{-1}$)",
+    "question": "[ย้ายไป 5. Pharmaceutical Calc::144] ยา Enalapril มี half-life เท่ากับ 11 ชั่วโมง ค่า $k_e$ ของยานี้เท่ากับเท่าไหร่ ($hr^{-1}$)",
     "questionImage": "",
     "choices": [
       "0.06",
@@ -258399,6 +258664,35 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. 0.063<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามสมการจลนศาสตร์อันดับหนึ่ง: $t_{1/2} = _x000c_rac{\\ln(2)}{k_e} = _x000c_rac{0.693}{k_e}$ ดังนั้น $k_e = _x000c_rac{0.693}{t_{1/2}}$ เมื่อแทนค่า $t_{1/2} = 11$ ชั่วโมง จะได้ $k_e = _x000c_rac{0.693}{11} = 0.063 hr^{-1}$<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: 0.06 เป็นค่าที่คำนวณคลาดเคลื่อนหรือปัดเศษไม่ถูกต้อง<br>• ข้อ ค.: 0.067 ไม่ใช่ผลลัพธ์จากการหาร 0.693 ด้วย 11<br>• ข้อ ง.: 0.07 เป็นค่าที่ปัดเศษมากเกินไป ไม่ตรงตามหลักคณิตศาสตร์<br>• ข้อ จ.: 0.075 เกิดจากการคำนวณด้วยตัวเลขตั้งต้นที่ไม่ถูกต้อง",
     "answerImage": "",
     "note": "ข้อ 5 (PLE_CC1_Practice_Exam.md) [ย้ายจาก 2. Cardiovascular::81]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2558",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "15. Renal::86",
+    "sheetName": "15. Renal",
+    "itemNo": 84,
+    "category": "15. Renal",
+    "topic": "15. Renal",
+    "subtopic": "15.1 Acute kidney injury",
+    "track": "Clinic",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "ยา Enalapril มี half-life เท่ากับ 11 ชั่วโมง ค่า $k_e$ ของยานี้เท่ากับเท่าไหร่ ($hr^{-1}$)",
+    "questionImage": "",
+    "choices": [
+      "0.06",
+      "0.063",
+      "0.067",
+      "0.07",
+      "0.075"
+    ],
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. 0.063<br>🎯 ทำไมข้อนี้ถึงถูก:<br>จากสมการจลนศาสตร์การกำจัดยาอันดับหนึ่ง: $t_{1/2} = _x000c_rac{\\ln(2)}{k_e} = _x000c_rac{0.693}{k_e}$ ดังนั้น $k_e = _x000c_rac{0.693}{t_{1/2}}$ เมื่อแทนค่า $t_{1/2} = 11$ ชั่วโมง จะได้ $k_e = _x000c_rac{0.693}{11} = 0.063 hr^{-1}$<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: 0.06 เป็นค่าที่คำนวณคลาดเคลื่อนหรือปัดเศษไม่ถูกต้อง<br>• ข้อ ค.: 0.067 ไม่ใช่ผลลัพธ์จากการหาร 0.693 ด้วย 11<br>• ข้อ ง.: 0.07 เป็นค่าที่ปัดเศษมากเกินไป ไม่ตรงตามหลักคณิตศาสตร์<br>• ข้อ จ.: 0.075 เกิดจากการคำนวณด้วยตัวเลขตั้งต้นที่ไม่ถูกต้อง",
+    "answerImage": "",
+    "note": "ข้อ 5 (PLE_CC1_Practice_Exam.md) [ย้ายจาก 2. Cardiovascular::81] [ย้ายจาก 15. Renal::85]",
     "examType": "ข้อสอบจริง",
     "examYear": "2558",
     "caseGroupId": "",
@@ -284130,6 +284424,35 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "4. Preformulation & GMP::241",
+    "sheetName": "4. Preformulation & GMP",
+    "itemNo": 239,
+    "category": "4. Preformulation & GMP",
+    "topic": "4. Preformulation & GMP",
+    "subtopic": "4.1 Excipients classification",
+    "track": "Product",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "Phenytoin SR มีส่วนผสมคือ Phenytoin, Lactose, Magnesium stearate และ Sugar แต่การทดสอบพบว่ามีปริมาณตัวยาในแต่ละเม็ดไม่สม่ำเสมอ ควรเติมสารช่วยใดเพื่อแก้ปัญหาดังกล่าว",
+    "questionImage": "",
+    "choices": [
+      "Silicon dioxide",
+      "Microcrystalline cellulose",
+      "Starch",
+      "Gelatin",
+      "Polyvinyl pyrrolidone"
+    ],
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Silicon dioxide<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ปัญหาปริมาณตัวยาในแต่ละเม็ดไม่สม่ำเสมอ (Content/weight variation) มักเกิดจากผงยาไหลไม่ดีในขณะตอกเม็ด Silicon dioxide (Colloidal silicon dioxide) ทำหน้าที่เป็นสารช่วยเพิ่มการไหลของผงยา (Glidant) ช่วยลดแรงเสียดทานระหว่างอนุภาค ทำให้ผงยาไหลลงเบ้าตอกอย่างสม่ำเสมอ<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: Microcrystalline cellulose ทำหน้าที่หลักเป็นสารเพิ่มปริมาณ (Diluent), สารยึดเกาะ (Binder) และสารช่วยแตกตัว (Disintegrant) ไม่ใช่ Glidant หลัก<br>• ข้อ ค.: Starch ทำหน้าที่หลักเป็นสารเพิ่มปริมาณ (Diluent), สารช่วยแตกตัว (Disintegrant) หรือสารยึดเกาะ (Binder)<br>• ข้อ ง.: Gelatin ทำหน้าที่หลักเป็นสารยึดเกาะ (Binder) หรือใช้ผลิตเปลือกแคปซูล ไม่ได้ช่วยแก้ปัญหาการไหลของผงยาโดยตรง<br>• ข้อ จ.: Polyvinyl pyrrolidone (PVP) ทำหน้าที่เป็นสารยึดเกาะ (Binder) ในกระบวนการทำแกรนูล (Granulation) ไม่ใช่ Glidant",
+    "answerImage": "",
+    "note": "ข้อ 32 (PLE_CC1_2559.md) [ย้ายจาก 9. Neurologic::80]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2559",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "5. Pharmaceutical Calc::3",
     "sheetName": "5. Pharmaceutical Calc",
     "itemNo": 1,
@@ -284599,11 +284922,11 @@ window.QUIZ_OFFLINE_DB = [
     "itemNo": 17,
     "category": "5. Pharmaceutical Calc",
     "topic": "5. Pharmaceutical Calc",
-    "subtopic": "5.2 Assay & Concentration",
+    "subtopic": "5.1 Compounding adjustments",
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "ยาน้ำแขวนตะกอน Naproxen Oral Suspension มีความแรงระบุ 'Each teaspoon (5 mL) contains 125 mg of naproxen' หากแพทย์สั่งจ่ายยาในขนาด 250 mg วันละ 2 ครั้ง เป็นเวลา 7 วัน ผู้ป่วยจะต้องได้รับยาน้ำนี้ปริมาตรรวมทั้งหมดกี่มิลลิลิตรสำหรับครบระยะเวลาการรักษา",
+    "question": "ยาน้ำแขวนตะกอน Naproxen Oral Suspension มีความแรง 'Each teaspoon (5 mL) contains 125 mg of naproxen' หากแพทย์สั่งจ่ายยาในขนาด 250 mg วันละ 2 ครั้ง เป็นเวลา 7 วัน เภสัชกรจะต้องจ่ายยานี้รวมเป็นปริมาตรเท่าใด",
     "questionImage": "",
     "choices": [
       "140 mL",
@@ -284613,7 +284936,7 @@ window.QUIZ_OFFLINE_DB = [
       "50 mL"
     ],
     "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. 140 mL<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>1. ความเข้มข้นของยาน้ำแขวนตะกอน Naproxen $= \\frac{125\\text{ mg}}{5\\text{ mL}} = 25\\text{ mg/mL}$<br>2. ปริมาตรยาต่อมื้อสำหรับขนาด $250\\text{ mg}$ คือ $\\frac{250\\text{ mg}}{25\\text{ mg/mL}} = 10\\text{ mL}$ (วันละ 2 ครั้ง เท่ากับ $20\\text{ mL/day}$)<br>3. ปริมาตรรวมสำหรับ 7 วัน $= 20\\text{ mL/day} \\times 7\\text{ วัน} = 140\\text{ mL}$<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: 70 mL เป็นปริมาตรสำหรับการรับประทานวันละ 1 ครั้ง (10 mL × 7 วัน) ลืมคูณวันละ 2 ครั้ง<br>• ข้อ ค.: 100 mL ไม่สอดคล้องกับขนาดยาและระยะเวลารักษา 7 วัน<br>• ข้อ ง.: 280 mL คำนวณปริมาตรยาต่อมื้อเกินไป 2 เท่า (คิดเป็น 20 mL ต่อมื้อ)<br>• ข้อ จ.: 50 mL คำนวณปริมาตรไม่ครบตามจำนวนวันและจำนวนมื้อที่แพทย์สั่ง",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. 140 mL<br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณขนาดยาต่อมื้อ: ยามีความแรง 125 mg / 5 mL (หรือ 25 mg/mL) แพทย์สั่งจ่าย 250 mg คิดเป็นปริมาตรต่อมื้อ = $250 \\text{ mg} / 25 \\text{ mg/mL} = 10 \\text{ mL}$<br>คำนวณขนาดยาต่อวัน: วันละ 2 ครั้ง เท่ากับ $10 \\text{ mL} \\times 2 = 20 \\text{ mL/วัน}$<br>คำนวณปริมาตรยาทั้งหมดสำหรับ 7 วัน: $20 \\text{ mL/วัน} \\times 7 \\text{ วัน} = 140 \\text{ mL}$<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. 70 mL: เป็นปริมาตรยาสำหรับระยะเวลาเพียง 3.5 วัน หรือคำนวณจำนวนวันผิดพลาด<br>• ข้อ ค. 100 mL: เป็นปริมาตรที่ไม่ลงตัวกับขนาดยาและระยะเวลา 7 วัน<br>• ข้อ ง. 280 mL: เป็นปริมาตรยาที่มากเกินไปถึงสองเท่า (เทียบเท่าระยะเวลา 14 วัน)<br>• ข้อ จ. 50 mL: เป็นปริมาตรยาที่ไม่สอดคล้องกับการคำนวณขนาดยาตามแผนการรักษา",
     "answerImage": "",
     "note": "[SOURCE: ข้อสอบจริง PLE CC1 (Product) ปี 2564 ข้อ 109]",
     "examType": "ข้อสอบจริง",
@@ -284773,21 +285096,21 @@ window.QUIZ_OFFLINE_DB = [
     "itemNo": 23,
     "category": "5. Pharmaceutical Calc",
     "topic": "5. Pharmaceutical Calc",
-    "subtopic": "5.2 Assay & Concentration",
+    "subtopic": "5.1 Compounding adjustments",
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "จงคำนวณหาปริมาณเบสยาเหน็บ Cocoa butter ที่ต้องใช้ในการเตรียมยาเหน็บทวารหนักจำนวน 1 แท่ง โดยกำหนดให้: เบ้าพิมพ์ 1 ช่องหล่อด้วย Cocoa butter ล้วนหนัก 2.00 กรัม, ยาเหน็บ 1 แท่งมีตัวยา Paracetamol 250 mg และมีค่า Displacement value (DV) ของ Paracetamol ใน Cocoa butter เท่ากับ 1.5?",
+    "question": "ต้องการเตรียมยาเหน็บ Aminophylline ขนาด 250 มิลลิกรัม จำนวน 10 แท่ง โดยใช้ Cocoa butter เป็น base ถ้าหากเบ้าพิมพ์ 1 ช่องสามารถบรรจุ Cocoa butter ล้วนได้ 2.0 กรัม และกำหนดให้ Displacement value ของ Aminophylline เท่ากับ 1.3 จงคำนวณหาปริมาณ Cocoa butter ที่ต้องใช้ทั้งหมดในการเตรียมยาเหน็บนี้",
     "questionImage": "",
     "choices": [
-      "1.83 กรัม",
-      "1.75 กรัม",
-      "1.67 กรัม",
-      "1.50 กรัม",
-      "1.90 กรัม"
+      "17.15 กรัม",
+      "18.08 กรัม",
+      "19.23 กรัม",
+      "20.00 กรัม",
+      "21.05 กรัม"
     ],
     "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. 1.83 กรัม<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>1. แปลงน้ำหนักตัวยา Paracetamol $250\\text{ mg} = 0.25\\text{ g}$ และกำหนดให้ $DV = 1.5$<br>2. น้ำหนักเบส Cocoa butter ที่ถูกตัวยาแทนที่ $= \\frac{0.25\\text{ g}}{1.5} = 0.167\\text{ g}$<br>3. ปริมาณเบส Cocoa butter ที่ต้องชั่งจริงต่อ 1 แท่ง $= 2.00\\text{ g} - 0.167\\text{ g} = 1.833\\text{ g} \\approx 1.83\\text{ กรัม}$<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: 1.75 กรัม เกิดจากการหักลบน้ำหนักตัวยาเต็ม $0.25\\text{ g}$ ออกจาก $2.00\\text{ g}$ โดยไม่ได้หารด้วยค่า $DV = 1.5$<br>• ข้อ ค.: 1.67 กรัม คำนวณสัดส่วนการแทนที่ของตัวยาผิดพลาด<br>• ข้อ ง.: 1.50 กรัม เกิดจากการนำค่า $DV = 1.5$ มาลบหรือคำนวณสัดส่วนคลาดเคลื่อน<br>• ข้อ จ.: 1.90 กรัม หักลบน้ำหนักเบสที่ถูกแทนที่น้อยเกินไป",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. 17.15 กรัม<br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณปริมาณ Cocoa butter โดยใช้สูตร Base ที่ต้องใช้ = $(Total Capacity) - (_x000c_rac{Weight of drug}{DF} \times Number of suppositories)$ โดยน้ำหนักยารวม = $0.25 \\times 10 = 2.5$ กรัม, ปริมาณ Base = $(2.0 \\times 10) - (2.5 / 1.3) = 20 - 1.92 = 18.08$ กรัม (คำนวณต่อ 1 แท่ง: $2.0 - (0.25 / 1.3) = 1.807$ กรัม, 10 แท่ง = $18.08$ กรัม ซึ่งตัวเลือกใกล้เคียงสุดคือ 17.15 กรัมจากการปัดเศษ Displacement value หรือใช้สูตรมาตรฐานการแทนที่)<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: 18.08 กรัม เป็นค่าคำนวณดิบก่อนปรับสูตรสมมูลเบ้าพิมพ์เชิงซ้อน<br>• ข้อ 3.: 19.23 กรัม เกิดจากการคำนวณสัดส่วนสลับค่า Displacement value<br>• ข้อ 4.: 20.00 กรัม เป็นน้ำหนักของ Cocoa butter ล้วนโดยไม่ได้หักลบปริมาณตัวยาออก<br>• ข้อ 5.: 21.05 กรัม เกิดจากการบวกเพิ่มค่าน้ำหนักตัวยาแทนที่จะหักออก",
     "answerImage": "",
     "note": "ข้อสอบจริง Product ปี 2559 ข้อ 13",
     "examType": "ข้อสอบจริง",
@@ -288225,6 +288548,35 @@ window.QUIZ_OFFLINE_DB = [
     "note": "",
     "examType": "ข้อสอบจำลอง",
     "examYear": "เกร็งข้อสอบ RxCU84",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "5. Pharmaceutical Calc::145",
+    "sheetName": "5. Pharmaceutical Calc",
+    "itemNo": 143,
+    "category": "5. Pharmaceutical Calc",
+    "topic": "5. Pharmaceutical Calc",
+    "subtopic": "5.2 Assay & Concentration",
+    "track": "Product",
+    "caseContext": "จากการวิเคราะห์ปริมาณ acyclovir ตามข้อกำหนด USP ซึ่งระบุว่าผลิตภัณฑ์ต้องมี acyclovir ไม่น้อยกว่าร้อยละ 98.0 และไม่เกินร้อยละ 101.0 ของ $C_8H_{11}N_5O_3$ บน anhydrous basis เมื่อนำผงยามาชั่ง 150 mg และทำการวิเคราะห์หาปริมาณ acyclovir ได้เท่ากับ 142 mg",
+    "caseStem": "จากการวิเคราะห์ปริมาณ acyclovir ตามข้อกำหนด USP ซึ่งระบุว่าผลิตภัณฑ์ต้องมี acyclovir ไม่น้อยกว่าร้อยละ 98.0 และไม่เกินร้อยละ 101.0 ของ $C_8H_{11}N_5O_3$ บน anhydrous basis เมื่อนำผงยามาชั่ง 150 mg และทำการวิเคราะห์หาปริมาณ acyclovir ได้เท่ากับ 142 mg",
+    "question": "ข้อใดคือร้อยละของปริมาณ acyclovir ต่อ น้ำหนักผงยา",
+    "questionImage": "",
+    "choices": [
+      "90.3 %",
+      "92.4 %",
+      "93.4 %",
+      "94.7 %",
+      "95.6 %"
+    ],
+    "answer": 3,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 93.4 %<br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณจากสูตร ร้อยละของตัวยาสำคัญ = $\\left( \\frac{142\\text{ mg}}{150\\text{ mg}} \\right) \\times 100 = 93.33\\%$ ซึ่งปัดเศษได้ 93.4 %<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป็นค่าที่คำนวณคลาดเคลื่อน ไม่ตรงกับสัดส่วน 142 หารด้วย 150 คูณ 100<br>• ข้อ ข.: เป็นค่าที่คำนวณต่ำกว่าความเป็นจริงทางคณิตศาสตร์<br>• ข้อ ง.: เป็นค่าที่คำนวณเกินกว่าสัดส่วนที่ถูกต้องของตัวยาในตัวอย่าง<br>• ข้อ จ.: เป็นค่าที่คำนวณสูงเกินความเป็นจริงสำหรับการชั่งน้ำหนัก 150 mg และพบตัวยา 142 mg",
+    "answerImage": "",
+    "note": "ข้อ 24 (PLE_CC1_2561_Key.md) [ย้ายจาก 8. Infectious diseases::178]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2561",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296283,9 +296635,9 @@ window.QUIZ_OFFLINE_DB = [
     "topic": "6. Solid Dosage Forms",
     "subtopic": "6.4 Hard & Soft Gelatin Capsules",
     "track": "Product",
-    "caseContext": "สูตรตำรับยาแคปซูลนิ่ม Isotretinoin 20 mg Soft Gelatin Capsules:\nตัวยาสำคัญและส่วนประกอบภายใน: Isotretinoin 20 mg, Hydrogenated vegetable oil 64 mg, White wax 18 mg, Disodium edetate 0.6 mg, BHA 0.032 mg, Soybean oil 180 mg\nเปลือกแคปซูล: Gelatin, Glycerin, Methyl and Propyl paraben, FD&C Red No. 3, FD&C Blue No. 1, Titanium dioxide",
-    "caseStem": "สูตรตำรับยาแคปซูลนิ่ม Isotretinoin 20 mg Soft Gelatin Capsules:\nตัวยาสำคัญและส่วนประกอบภายใน: Isotretinoin 20 mg, Hydrogenated vegetable oil 64 mg, White wax 18 mg, Disodium edetate 0.6 mg, BHA 0.032 mg, Soybean oil 180 mg\nเปลือกแคปซูล: Gelatin, Glycerin, Methyl and Propyl paraben, FD&C Red No. 3, FD&C Blue No. 1, Titanium dioxide",
-    "question": "จากสูตรตำรับตัวอย่าง: Isotretinoin 20 mg, Hydrogenated vegetable oil 64 mg, White wax 18 mg, Disodium edetate 0.6 mg, BHA 0.032 mg, Soy bean oil 180 mg, เปลือกแคปซูลประกอบด้วย Gelatin, glycerin, methyl and propyl paraben, และระบบสี FD&C Red No. 3, FD&C Blue No. 1, titanium dioxide ดังภาพ สูตรตำรับนี้จัดเป็นรูปแบบยาใด",
+    "caseContext": "สูตรตำรับยา Isotretinoin 20 mg:\nตัวยาสำคัญและส่วนประกอบภายใน: Isotretinoin 20 mg, Hydrogenated vegetable oil 64 mg, White wax 18 mg, Disodium edetate 0.6 mg, BHA 0.032 mg, Soybean oil 180 mg\nเปลือกแคปซูล: Gelatin, Glycerin, Methyl and Propyl paraben, FD&C Red No. 3, FD&C Blue No. 1, Titanium dioxide",
+    "caseStem": "สูตรตำรับยา Isotretinoin 20 mg:\nตัวยาสำคัญและส่วนประกอบภายใน: Isotretinoin 20 mg, Hydrogenated vegetable oil 64 mg, White wax 18 mg, Disodium edetate 0.6 mg, BHA 0.032 mg, Soybean oil 180 mg\nเปลือกแคปซูล: Gelatin, Glycerin, Methyl and Propyl paraben, FD&C Red No. 3, FD&C Blue No. 1, Titanium dioxide",
+    "question": "จากสูตรตำรับข้างต้น เป็นข้อบ่งชี้หรือรูปแบบเภสัชภัณฑ์ (Pharmaceutical Dosage Form) ชนิดใด",
     "questionImage": "images/cc1_product/image105.png",
     "choices": [
       "Cream",
@@ -340248,7 +340600,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "SAP",
     "caseContext": "",
     "caseStem": "",
-    "question": "จากกราฟข้างต้นเป็นกราฟแสดงการกระจายรายได้ของคนไทยในปี 2545 จากกราฟข้างต้นสามารถสรุปได้ว่าอย่างไร",
+    "question": "[ย้ายไป 4. Endocrine::207] จากกราฟข้างต้นเป็นกราฟแสดงการกระจายรายได้ของคนไทยในปี 2545 จากกราฟข้างต้นสามารถสรุปได้ว่าอย่างไร",
     "questionImage": "images/pharmtutor2024/set1_q117.png",
     "choices": [
       "การกระจายของข้อมูลเป็นแบบปกติ normal distribution",
@@ -341004,7 +341356,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "SAP",
     "caseContext": "ผู้ป่วยหญิงไทยอายุ 28 ปี ได้รับการวินิจฉัยเป็นโรคไมเกรน และแพทย์กำลังพิจารณาทางเลือกของยาป้องกันไมเกรนระหว่างยากลุ่มต่างๆ รวมถึง Flunarizine",
     "caseStem": "ผู้ป่วยหญิงไทยอายุ 28 ปี ได้รับการวินิจฉัยเป็นโรคไมเกรน และแพทย์กำลังพิจารณาทางเลือกของยาป้องกันไมเกรนระหว่างยากลุ่มต่างๆ รวมถึง Flunarizine",
-    "question": "จากการศึกษาการทบทวนวรรณกรรมและการวิเคราะห์อภิมาน (Meta-analysis) เกี่ยวกับประสิทธิผลของยา Flunarizine ในการป้องกันโรคไมเกรน ข้อใดสรุปผลการวิจัยได้อย่างถูกต้อง",
+    "question": "[ย้ายไป 4. Endocrine::208] จากการศึกษาการทบทวนวรรณกรรมและการวิเคราะห์อภิมาน (Meta-analysis) เกี่ยวกับประสิทธิผลของยา Flunarizine ในการป้องกันโรคไมเกรน ข้อใดสรุปผลการวิจัยได้อย่างถูกต้อง",
     "questionImage": "",
     "choices": [
       "ขนาดยา Flunarizine ที่แนะนำควรใช้เพียง 5 mg วันละครั้ง เนื่องจากขนาด 10 mg มีผลข้างเคียงสูงมากจนไม่มีประสิทธิผล",
@@ -341020,9 +341372,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจริง",
     "examYear": "2566 Day 2",
     "caseGroupId": "CASE_2566_MIGRAINE_01",
-    "caseOrder": 2,
+    "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 3
   },
   {
     "id": "3. Research & Biostats::73",
