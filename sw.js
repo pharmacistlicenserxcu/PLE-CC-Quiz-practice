@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'ple-cc-quiz-practice-v191';
+﻿const CACHE_NAME = 'ple-cc-quiz-practice-v192';
 const ASSETS = [
   './',
   './index.html',
@@ -20,6 +20,17 @@ const ASSETS = [
   './images/battle_bg/bg_league.jpg',
   './assets/vfx/showdown-anims.json',
   './assets/pokedex-stats.json',
+  './assets/audio/sfx/manifest.json',
+  './assets/audio/sfx/launch.wav',
+  './assets/audio/sfx/hit.wav',
+  './assets/audio/sfx/crit.wav',
+  './assets/audio/sfx/faint.wav',
+  './assets/audio/sfx/victory.wav',
+  './assets/audio/sfx/heal.wav',
+  './assets/audio/sfx/ball_absorb.wav',
+  './assets/audio/sfx/ball_shake.wav',
+  './assets/audio/sfx/ball_caught.wav',
+  './assets/audio/sfx/ball_break.wav',
   './assets/bgm/battle_bgm.json',
   './assets/bgm/gym_battle.json',
   './assets/bgm/pokemon_center.json',

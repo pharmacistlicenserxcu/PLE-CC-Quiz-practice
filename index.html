@@ -8149,6 +8149,7 @@
           <div class="battle-toolbar-right">
             <button type="button" class="battle-chip battle-chip-btn" id="btnBattleFly" onclick="openBattleFlyModal()" title="แผนที่ & บินย้ายโซนล่ามอน (FLY)"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/town-map.png" alt="FLY"><span class="battle-lbl-desktop"> FLY</span></button>
             <button type="button" class="battle-chip battle-chip-btn" id="btnBattleRetreatOrChallenge" style="display:none;" onclick="toggleRetreatOrChallenge()">ฟาร์มป่า</button>
+            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleSpeed" onclick="toggleBattleFastMode()" title="ความเร็วแอนิเมชัน (1x / 2x)">1x</button>
             <button type="button" class="battle-chip battle-chip-btn" id="btnBattleBgm" onclick="toggleBattleBgm()" title="เปิด/ปิดเพลงประกอบ"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/gb-sounds.png" alt="BGM"><span class="battle-lbl-desktop"> เพลง</span></button>
             <button type="button" class="battle-chip battle-chip-btn" id="btnBattleMute" onclick="toggleBattleMute()" title="เปิด/ปิดเสียง"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span class="battle-lbl-desktop"> เสียง</span></button>
             <button type="button" class="battle-chip battle-chip-btn" onclick="toggleBattleMode()" title="กลับมุมมองปกติ">✕<span class="battle-lbl-desktop"> ออก</span></button>
@@ -27032,6 +27033,7 @@ let battleState = {
   enabled: false,
   muted: false,
   bgmEnabled: false,
+  fastMode: false,
   skipCutscenes: false,
   bgmTrackMode: 'auto',
   starterChosen: false,
@@ -27456,10 +27458,21 @@ function selectPartnerMove(moveIdx) {
   renderGbaActiveTabContent();
 }
 
+function battleDelay(ms) {
+  return battleState.fastMode ? Math.max(50, Math.round(ms * 0.4)) : ms;
+}
+
+function toggleBattleFastMode() {
+  battleState.fastMode = !battleState.fastMode;
+  saveBattleState();
+  syncBattleModeUI();
+}
+
 function resetBattleStateDefaults() {
   battleState.enabled = false;
   battleState.muted = false;
   battleState.bgmEnabled = false;
+  battleState.fastMode = false;
   battleState.skipCutscenes = false;
   battleState.bgmTrackMode = 'auto';
   battleState.starterChosen = false;
@@ -27508,6 +27521,7 @@ function loadBattleState() {
       battleState.enabled = !!p.enabled;
       battleState.muted = !!p.muted;
       battleState.bgmEnabled = !!p.bgmEnabled;
+      battleState.fastMode = !!p.fastMode;
       battleState.skipCutscenes = !!p.skipCutscenes;
       battleState.bgmTrackMode = (p.bgmTrackMode && (p.bgmTrackMode === 'auto' || BATTLE_BGM_TRACKS[p.bgmTrackMode])) ? p.bgmTrackMode : 'auto';
       battleState.starterChosen = !!p.starterChosen;
@@ -27550,6 +27564,7 @@ function saveBattleState() {
       enabled: battleState.enabled,
       muted: battleState.muted,
       bgmEnabled: battleState.bgmEnabled,
+      fastMode: battleState.fastMode,
       skipCutscenes: battleState.skipCutscenes,
       bgmTrackMode: battleState.bgmTrackMode,
       starterChosen: battleState.starterChosen,
@@ -27896,7 +27911,7 @@ function playBossCutscene(spriteSlug, roleLabel, dialogText, durationMs = 2300) 
   ov.classList.add('show');
   playBattleSfx('launch');
   if (_cutsceneTimer) clearTimeout(_cutsceneTimer);
-  _cutsceneTimer = setTimeout(() => skipBattleCutscene(), durationMs);
+  _cutsceneTimer = setTimeout(() => skipBattleCutscene(), battleDelay(durationMs));
 }
 
 function toggleBattleCutscenes() {
@@ -28406,6 +28421,13 @@ function syncBattleModeUI() {
   renderStatusPill('battlePlayerStatus', mon.status);
   renderStatusPill('battleEnemyStatus', e.status);
 
+  const speedBtn = document.getElementById('btnBattleSpeed');
+  if (speedBtn) {
+    speedBtn.textContent = battleState.fastMode ? '2x' : '1x';
+    speedBtn.style.background = battleState.fastMode ? '#b45309' : '';
+    speedBtn.style.borderColor = battleState.fastMode ? '#f59e0b' : '';
+    speedBtn.style.color = battleState.fastMode ? '#fef3c7' : '';
+  }
   const bgmBtn = document.getElementById('btnBattleBgm');
   if (bgmBtn) bgmBtn.innerHTML = `<img class="game-ico" src="${ITEM_ICON('gb-sounds')}" alt="BGM"><span class="battle-lbl-desktop"> ${battleState.bgmEnabled ? 'เพลง: เปิด' : 'เพลง: ปิด'}</span>`;
   const muteBtn = document.getElementById('btnBattleMute');
@@ -28871,7 +28893,7 @@ function triggerEnemyCounterattack(prefixMsg) {
     }
     saveBattleState();
     syncBattleModeUI();
-  }, 180);
+  }, battleDelay(180));
 }
 
 function switchActiveParty(idx) {
@@ -29513,11 +29535,11 @@ function useBagItem(itemId) {
       if (eSprite) eSprite.classList.add('absorbing');
       if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx absorb-flash';
       playBattleSfx('ball_absorb');
-    }, 520);
+    }, battleDelay(520));
 
     setTimeout(() => {
       if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx resting';
-    }, 920);
+    }, battleDelay(920));
 
     for (let s = 1; s <= totalShakes; s++) {
       setTimeout(() => {
@@ -29528,10 +29550,10 @@ function useBagItem(itemId) {
         }
         playBattleSfx('ball_shake');
         setBattleDialog(`ติ๊ง... (${s}/3)`);
-      }, 1050 + (s - 1) * 600);
+      }, battleDelay(1050 + (s - 1) * 600));
     }
 
-    const resolveMs = 1050 + (totalShakes - 1) * 600 + 550;
+    const resolveMs = battleDelay(1050 + (totalShakes - 1) * 600 + 550);
     setTimeout(() => {
       if (caught) {
         if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx caught';
@@ -29718,26 +29740,26 @@ function onBattleModeAnswer(isCorrect) {
           const nextE = team[battleState.enemyTeamIdx];
           markPokemonSeen(nextE.id, nextE.name, nextE.type);
           setBattleDialog(`${mon.name} ใช้ ${move.name}${effText} โค่น ${e.name}! (+${gainedExp} EXP) — คู่แข่งกำลังส่ง ${nextE.name}!`);
-          setTimeout(() => { if (eSprite) eSprite.classList.add('anim-faint-drop'); playBattleSfx('victory'); }, 180);
+          setTimeout(() => { if (eSprite) eSprite.classList.add('anim-faint-drop'); playBattleSfx('victory'); }, battleDelay(180));
           setTimeout(() => {
             if (eSprite) eSprite.classList.remove('anim-faint-drop');
             battleState.enemy = nextE;
             mon.selectedMoveIdx = pickBestDefaultMoveIdx(mon, nextE);
             playPokemonCry(nextE.id);
-            showTrainerCutin(nextE.trainerSprite, `${nextE.ownerLabel}: "ตัวต่อไป! ออกไปเลย ${nextE.name}!"`, 2500);
+            showTrainerCutin(nextE.trainerSprite, `${nextE.ownerLabel}: "ตัวต่อไป! ออกไปเลย ${nextE.name}!"`, battleDelay(2500));
             saveBattleState();
             syncBattleModeUI();
-          }, 1050);
+          }, battleDelay(1050));
         } else {
           const stageReward = advanceStoryStageAfterWin();
           setBattleDialog(`${mon.name} ใช้ ${move.name}${effText} โค่น ${e.name}! (+${gainedExp} EXP)${stageReward}${expRes.activeLeveled ? ` Lv.${mon.level}` : ''}`);
-          setTimeout(() => { if (eSprite) eSprite.classList.add('anim-faint-drop'); playBattleSfx('victory'); }, 180);
+          setTimeout(() => { if (eSprite) eSprite.classList.add('anim-faint-drop'); playBattleSfx('victory'); }, battleDelay(180));
           setTimeout(() => {
             if (eSprite) eSprite.classList.remove('anim-faint-drop');
             spawnCurrentStageEnemy(true);
             saveBattleState();
             syncBattleModeUI();
-          }, 1050);
+          }, battleDelay(1050));
         }
       } else {
         awardPartyBattleExp(15);
@@ -29745,7 +29767,7 @@ function onBattleModeAnswer(isCorrect) {
       }
       saveBattleState();
       syncBattleModeUI();
-    }, 180);
+    }, battleDelay(180));
   } else {
     battleState.streak = 0;
     triggerEnemyCounterattack('');
