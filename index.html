@@ -6650,6 +6650,24 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      min-width: 0;
+      flex: 1;
+    }
+    #battleEnemyName {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .battle-shiny-badge {
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      color: #451a03;
+      border: 1px solid #fef08a;
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
     }
     .battle-poke-lv {
       font-size: 11.5px;
@@ -8155,6 +8173,7 @@
               <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
                 <span style="font-size:10px; font-weight:700; color:#334155; text-transform:uppercase;" id="battleEnemyType">Normal</span>
                 <span class="battle-rarity-badge rarity-common" id="battleEnemyRarity">COMMON</span>
+                <span class="battle-shiny-badge" id="battleEnemyShiny" style="display:none;">SHINY</span>
                 <span class="battle-status-pill" id="battleEnemyStatus" style="display:none;"></span>
               </div>
               <span class="battle-hp-nums" id="battleEnemyHpNums" style="margin-top:0;">55/55</span>
@@ -8182,6 +8201,7 @@
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px;">
               <div style="display:flex; align-items:center; gap:4px;">
                 <span style="font-size:10px; font-weight:700; color:#334155; text-transform:uppercase;" id="battlePlayerType">Fire</span>
+                <span class="battle-shiny-badge" id="battlePlayerShiny" style="display:none;">SHINY</span>
                 <span class="battle-status-pill" id="battlePlayerStatus" style="display:none;"></span>
               </div>
               <span class="battle-hp-nums" id="battlePlayerHpNums" style="margin-top:0;">100/100</span>
@@ -8313,6 +8333,18 @@
           <button type="button" class="gba-item-btn" id="pdxFilterAll" style="margin:0;" onclick="setPokedexFilter('all')">ทั้งหมด</button>
           <button type="button" class="gba-item-btn" id="pdxFilterSeen" style="margin:0;" onclick="setPokedexFilter('seen')">เคยเจอ (Seen)</button>
           <button type="button" class="gba-item-btn" id="pdxFilterCaught" style="margin:0;" onclick="setPokedexFilter('caught')">จับแล้ว (Caught)</button>
+          <select id="pdxGenSelect" onchange="setPokedexGenFilter(this.value)" style="padding:5px 8px; border:1px solid #cbd5e1; border-radius:7px; font-size:12px; font-family:inherit; background:#fff; color:#0f172a;">
+            <option value="all">ทุกภาค (1–1,025)</option>
+            <option value="1">Gen 1: Kanto (1–151)</option>
+            <option value="2">Gen 2: Johto (152–251)</option>
+            <option value="3">Gen 3: Hoenn (252–386)</option>
+            <option value="4">Gen 4: Sinnoh (387–493)</option>
+            <option value="5">Gen 5: Unova (494–649)</option>
+            <option value="6">Gen 6: Kalos (650–721)</option>
+            <option value="7">Gen 7: Alola (722–809)</option>
+            <option value="8">Gen 8: Galar (810–905)</option>
+            <option value="9">Gen 9: Paldea (906–1,025)</option>
+          </select>
           <input type="text" id="pdxSearchInput" placeholder="ค้นหาชื่อหรือเลข #..." oninput="renderPokedexGrid()" style="flex:1; min-width:130px; padding:5px 9px; border:1px solid #cbd5e1; border-radius:7px; font-size:12px; font-family:inherit;">
         </div>
         <div class="pokedex-grid" id="battlePokedexGrid"></div>
@@ -20040,6 +20072,8 @@ function goNextQuestion() {
 
     renderCurrentQuestion('next');
 
+    if (typeof flushQueuedBossCutscene === 'function') setTimeout(flushQueuedBossCutscene, 80);
+
   } else {
 
     if (appQuizMode === 'exam') {
@@ -27362,7 +27396,49 @@ function selectPartnerMove(moveIdx) {
   renderGbaActiveTabContent();
 }
 
+function resetBattleStateDefaults() {
+  battleState.enabled = false;
+  battleState.muted = false;
+  battleState.bgmEnabled = false;
+  battleState.skipCutscenes = false;
+  battleState.bgmTrackMode = 'auto';
+  battleState.starterChosen = false;
+  battleState.onboardStep = 1;
+  battleState.previewStarterId = null;
+  battleState.trainerAvatar = 'red';
+  battleState.onboardRegionFilter = 'Kanto';
+  battleState.season = 1;
+  battleState.regionIdx = 0;
+  battleState.cityIdx = 0;
+  battleState.stageStep = 0;
+  battleState.farmingWild = false;
+  battleState.badges = [];
+  battleState.leagueWins = 0;
+  battleState.totalCorrect = 0;
+  battleState.money = 300;
+  battleState.wins = 0;
+  battleState.streak = 0;
+  battleState.centerHealsLeft = 2;
+  battleState.winsTowardHeal = 0;
+  battleState.activeTab = 'fight';
+  battleState.inspectedPartyIdx = 0;
+  battleState.bag = {
+    potion: 3, superPotion: 1, hyperPotion: 0,
+    antidote: 1, fullHeal: 0, revive: 0, xAttack: 0, xDefense: 0, rareCandy: 0,
+    pokeball: 5, greatball: 1, ultraball: 0
+  };
+  battleState.party = [];
+  battleState.pcBox = [];
+  battleState.activePartyIdx = 0;
+  battleState.caughtMap = {};
+  battleState.seenMap = {};
+  battleState.enemyTeam = [];
+  battleState.enemyTeamIdx = 0;
+  battleState.enemy = null;
+}
+
 function loadBattleState() {
+  resetBattleStateDefaults();
   try {
     const raw = localStorage.getItem(getBattleStorageKey());
     if (raw) {
@@ -27549,14 +27625,43 @@ async function cacheBattleAssetsOffline() {
   } catch (e) {}
 }
 
-function rollWeightedWildPokemon() {
+const BIOME_WILD_POOLS = {
+  'bg_meadow.jpg': [16, 19, 21, 25, 29, 32, 52, 58, 77, 84, 161, 163, 179, 261, 263, 396, 399, 403, 504, 506, 659, 661, 731, 819, 821, 831, 915, 921],
+  'bg_forest.jpg': [10, 13, 43, 46, 69, 109, 123, 152, 165, 215, 228, 265, 270, 280, 495, 570, 650, 722, 778, 810, 906],
+  'bg_lake.jpg': [54, 60, 72, 98, 116, 118, 120, 129, 131, 138, 158, 183, 194, 258, 276, 501, 656, 728, 816, 912],
+  'bg_cave.jpg': [23, 27, 37, 41, 50, 63, 66, 74, 81, 88, 95, 100, 104, 111, 200, 246, 304, 328, 355, 371, 374, 443, 551, 610, 679, 744, 848, 885, 935, 957, 996]
+};
+
+function resolveWildEvolutionStage(baseId, lv) {
+  let id = baseId;
+  let nameOverride = null;
+  if (lv >= 15 && _pokeEvoCache[id] && _pokeEvoCache[id].toId) {
+    nameOverride = _pokeEvoCache[id].toName;
+    id = _pokeEvoCache[id].toId;
+  }
+  if (lv >= 30 && _pokeEvoCache[id] && _pokeEvoCache[id].toId) {
+    nameOverride = _pokeEvoCache[id].toName;
+    id = _pokeEvoCache[id].toId;
+  }
+  return { id, nameOverride };
+}
+
+function rollWeightedWildPokemon(stage) {
+  const active = getActiveMon();
+  const playerLv = active ? active.level : 1;
   const r = Math.random();
   let rarity = 'common';
-  if (r >= 0.97) rarity = 'legendary';
-  else if (r >= 0.88) rarity = 'rare';
-  else if (r >= 0.65) rarity = 'uncommon';
-  const pool = RARITY_POOLS[rarity];
-  return { id: pool[Math.floor(Math.random() * pool.length)], rarity };
+  if (r >= 0.995) rarity = (playerLv >= 25) ? 'legendary' : 'rare';
+  else if (r >= 0.96) rarity = 'rare';
+  else if (r >= 0.78) rarity = 'uncommon';
+
+  const basePool = RARITY_POOLS[rarity];
+  if (rarity !== 'legendary' && stage && stage.biome && BIOME_WILD_POOLS[stage.biome]) {
+    const bSet = new Set(BIOME_WILD_POOLS[stage.biome]);
+    const filtered = basePool.filter(id => bSet.has(id));
+    if (filtered.length) return { id: filtered[Math.floor(Math.random() * filtered.length)], rarity };
+  }
+  return { id: basePool[Math.floor(Math.random() * basePool.length)], rarity };
 }
 
 function getBalancedTargetLevel(kind) {
@@ -27597,7 +27702,21 @@ function skipBattleCutscene() {
   if (_cutsceneTimer) { clearTimeout(_cutsceneTimer); _cutsceneTimer = null; }
 }
 
+let _queuedBossCutscene = null;
+
+function flushQueuedBossCutscene() {
+  if (!_queuedBossCutscene) return;
+  const q = _queuedBossCutscene;
+  _queuedBossCutscene = null;
+  playBossCutscene(q.spriteSlug, q.roleLabel, q.dialogText, q.durationMs);
+}
+
 function playBossCutscene(spriteSlug, roleLabel, dialogText, durationMs = 2300) {
+  const expModal = document.getElementById('modalExpNote');
+  if (expModal && (expModal.classList.contains('show') || expModal.style.display === 'flex' || expModal.style.display === 'block')) {
+    _queuedBossCutscene = { spriteSlug, roleLabel, dialogText, durationMs };
+    return;
+  }
   const ov = document.getElementById('battleCutsceneOverlay');
   const roleEl = document.getElementById('battleCutsceneRole');
   const imgEl = document.getElementById('battleCutsceneImg');
@@ -27623,37 +27742,9 @@ function resetBattleAccountSave() {
   if (!confirm('ต้องการรีเซ็ตเซฟเกม Pokémon กลับเป็น Lv.1 และ ₽300 หรือไม่? (ประวัติการทำข้อสอบทั้งหมดจะยังคงอยู่เหมือนเดิม)')) return;
   try { localStorage.removeItem(getBattleStorageKey()); } catch (e) {}
   stopBattleBgm();
-  battleState.starterChosen = false;
-  battleState.onboardStep = 1;
-  battleState.previewStarterId = null;
-  battleState.season = 1;
-  battleState.regionIdx = 0;
-  battleState.cityIdx = 0;
-  battleState.stageStep = 0;
-  battleState.farmingWild = false;
-  battleState.badges = [];
-  battleState.leagueWins = 0;
-  battleState.totalCorrect = 0;
-  battleState.money = 300;
-  battleState.wins = 0;
-  battleState.streak = 0;
-  battleState.centerHealsLeft = 2;
-  battleState.winsTowardHeal = 0;
-  battleState.activeTab = 'fight';
-  battleState.inspectedPartyIdx = 0;
-  battleState.bag = {
-    potion: 3, superPotion: 1, hyperPotion: 0,
-    antidote: 1, fullHeal: 0, revive: 0, xAttack: 0, xDefense: 0, rareCandy: 0,
-    pokeball: 5, greatball: 1, ultraball: 0
-  };
-  battleState.party = [];
-  battleState.pcBox = [];
-  battleState.activePartyIdx = 0;
-  battleState.caughtMap = {};
-  battleState.seenMap = {};
-  battleState.enemyTeam = [];
-  battleState.enemyTeamIdx = 0;
-  battleState.enemy = null;
+  const keepEnabled = battleState.enabled;
+  resetBattleStateDefaults();
+  battleState.enabled = keepEnabled;
   spawnCurrentStageEnemy(false);
   saveBattleState();
   syncBattleModeUI();
@@ -27668,13 +27759,17 @@ function spawnCurrentStageEnemy(playCry = true) {
       showRouteToast(stage.chip);
     }
     _lastWildAreaKey = areaKey;
-    const { id, rarity } = rollWeightedWildPokemon();
+    const { id: baseId, rarity } = rollWeightedWildPokemon(stage);
     const lv = getBalancedTargetLevel('wild');
+    prefetchEvoChainForId(baseId);
+    const evoResolved = resolveWildEvolutionStage(baseId, lv);
+    const id = evoResolved.id;
+    const isShiny = Math.random() < (1 / 512);
     const maxHp = 52 + (lv * 12) + (rarity === 'legendary' ? 28 : (rarity === 'rare' ? 12 : 0));
     const cached = _pokeMetaCache[id];
     const wildMon = {
-      kind: 'wild', rarity, id,
-      name: cached ? cached.name : `#${id} Wild`,
+      kind: 'wild', rarity, id, isShiny,
+      name: evoResolved.nameOverride || (cached ? cached.name : `#${id} Wild`),
       type: cached ? cached.type : 'Normal',
       move: cached ? cached.move : 'Tackle',
       level: lv, hp: maxHp, maxHp, atkMult: 1.0, defMult: 1.0, midBuffUsed: false
@@ -27897,29 +27992,31 @@ function toggleBattleBgm() {
   syncBattleModeUI();
 }
 
-function setPokemonSpriteWithFallback(imgEl, id, isBack) {
+function setPokemonSpriteWithFallback(imgEl, id, isBack, isShiny) {
   if (!imgEl || !id) return;
   const isGen1to5 = id <= 649;
+  const shSeg = isShiny ? 'shiny/' : '';
   const animUrl = isGen1to5
     ? (isBack
-        ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/${id}.gif`
-        : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${id}.gif`)
+        ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/back/${shSeg}${id}.gif`
+        : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${shSeg}${id}.gif`)
     : (isBack
-        ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/${id}.gif`
-        : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/${id}.gif`);
+        ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/back/${shSeg}${id}.gif`
+        : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/${shSeg}${id}.gif`);
   const staticUrl = isBack
-    ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/${id}.png`
-    : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
-  const finalFallback = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+    ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/${shSeg}${id}.png`
+    : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shSeg}${id}.png`;
+  const finalFallback = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shSeg}${id}.png`;
 
   imgEl.dataset.fallbackStage = '0';
   imgEl.onerror = function () {
     if (this.dataset.fallbackStage === '0') { this.dataset.fallbackStage = '1'; this.src = staticUrl; }
     else if (this.dataset.fallbackStage === '1' && this.src !== finalFallback) { this.dataset.fallbackStage = '2'; this.src = finalFallback; }
   };
-  if (imgEl.dataset.loadedId !== String(id) || imgEl.dataset.isBack !== String(!!isBack)) {
+  if (imgEl.dataset.loadedId !== String(id) || imgEl.dataset.isBack !== String(!!isBack) || imgEl.dataset.isShiny !== String(!!isShiny)) {
     imgEl.dataset.loadedId = String(id);
     imgEl.dataset.isBack = String(!!isBack);
+    imgEl.dataset.isShiny = String(!!isShiny);
     imgEl.src = animUrl;
   }
 }
@@ -27969,6 +28066,10 @@ function chooseFirstStarter(id) {
     moves: s.moves.map(m => MOVE_DEX[m.name] || { ...m })
   });
   mon.hp = mon.maxHp;
+  const startRegIdx = BATTLE_REGIONS.findIndex(r => r.name === s.region);
+  if (startRegIdx >= 0) battleState.regionIdx = startRegIdx;
+  battleState.cityIdx = 0;
+  battleState.stageStep = 0;
   battleState.starterChosen = true;
   battleState.party = [mon];
   battleState.activePartyIdx = 0;
@@ -28148,11 +28249,15 @@ function syncBattleModeUI() {
   pFill.className = getHpBarClass(pPct);
   document.getElementById('battlePlayerHpNums').textContent = `${mon.hp}/${mon.maxHp}`;
   document.getElementById('battlePlayerExpFill').style.width = `${expPct}%`;
-  setPokemonSpriteWithFallback(document.getElementById('battlePlayerSprite'), mon.id, true);
+  const pShiny = document.getElementById('battlePlayerShiny');
+  if (pShiny) pShiny.style.display = mon.isShiny ? 'inline-block' : 'none';
+  setPokemonSpriteWithFallback(document.getElementById('battlePlayerSprite'), mon.id, true, !!mon.isShiny);
 
   document.getElementById('battleEnemyName').textContent = e.ownerLabel ? `${e.ownerLabel}: ${e.name}` : e.name;
   document.getElementById('battleEnemyLv').textContent = `Lv.${e.level}`;
   document.getElementById('battleEnemyType').textContent = e.type || 'Normal';
+  const eShiny = document.getElementById('battleEnemyShiny');
+  if (eShiny) eShiny.style.display = e.isShiny ? 'inline-block' : 'none';
   const rBadge = document.getElementById('battleEnemyRarity');
   if (rBadge) {
     const r = e.rarity || 'common';
@@ -28165,7 +28270,7 @@ function syncBattleModeUI() {
   eFill.style.width = `${ePct}%`;
   eFill.className = getHpBarClass(ePct);
   document.getElementById('battleEnemyHpNums').textContent = `${e.hp}/${e.maxHp}`;
-  setPokemonSpriteWithFallback(document.getElementById('battleEnemySprite'), e.id, false);
+  setPokemonSpriteWithFallback(document.getElementById('battleEnemySprite'), e.id, false, !!e.isShiny);
 
   const faintOverlay = document.getElementById('battleFaintOverlay');
   if (faintOverlay) {
@@ -28424,7 +28529,10 @@ function renderGbaActiveTabContent() {
         <span style="font-size:10px;color:#2563eb;">ย้ายเข้าทีม</span>
       </button>`).join('') : '<div style="font-size:12px;color:#64748b;">PC Box ว่าง</div>';
 
-    el.innerHTML = `<div style="font-size:12px;font-weight:700;color:#0f172a;margin-bottom:6px;">ทีมปัจจุบัน (${battleState.party.length}/6)</div>
+    el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-size:12px;font-weight:700;color:#0f172a;">ทีมปัจจุบัน (${battleState.party.length}/6)</span>
+        <button type="button" class="gba-item-btn" style="margin:0;padding:3px 9px;font-size:11px;color:#dc2626;border-color:#fca5a5;" onclick="resetBattleAccountSave()">เริ่มเล่นใหม่</button>
+      </div>
       <div class="battle-starter-grid">${partyHtml}</div>${statHtml}
       <div style="font-size:12px;font-weight:700;color:#0f172a;margin:10px 0 6px;">PC Box (${battleState.pcBox.length})</div>
       <div class="battle-starter-grid">${boxHtml}</div>`;
@@ -29241,7 +29349,7 @@ function useBagItem(itemId) {
         markPokemonSeen(e.id, e.name, e.type);
         prefetchEvoChainForId(e.id);
         prefetchPokeApiMovesForId(e.id, e.type);
-        const newMon = ensureMonStats({ id: e.id, starterId: null, name: e.name, type: e.type, level: e.level, exp: 0, isStarter: false });
+        const newMon = ensureMonStats({ id: e.id, starterId: null, name: e.name, type: e.type, level: e.level, exp: 0, isStarter: false, isShiny: !!e.isShiny });
         newMon.hp = newMon.maxHp;
         const dest = (battleState.party.length < 6) ? 'ทีมปัจจุบัน' : 'PC Box';
         if (battleState.party.length < 6) battleState.party.push(newMon);
@@ -29413,8 +29521,13 @@ function onBattleModeAnswer(isCorrect) {
 }
 
 let _pokedexFilter = 'all';
+let _pokedexGenFilter = 'all';
 let _pokedexPage = 1;
 const POKEDEX_PAGE_SIZE = 48;
+const POKEDEX_GEN_RANGES = {
+  '1': [1, 151], '2': [152, 251], '3': [252, 386], '4': [387, 493],
+  '5': [494, 649], '6': [650, 721], '7': [722, 809], '8': [810, 905], '9': [906, 1025]
+};
 
 function openBattlePokedexModal() {
   const modal = document.getElementById('battlePokedexModal');
@@ -29431,6 +29544,12 @@ function closeBattlePokedexModal() {
 
 function setPokedexFilter(f) {
   _pokedexFilter = f;
+  _pokedexPage = 1;
+  renderPokedexGrid();
+}
+
+function setPokedexGenFilter(g) {
+  _pokedexGenFilter = g || 'all';
   _pokedexPage = 1;
   renderPokedexGrid();
 }
@@ -29461,8 +29580,9 @@ function renderPokedexGrid() {
   });
 
   const query = (qInput ? qInput.value : '').trim().toLowerCase();
+  const range = POKEDEX_GEN_RANGES[_pokedexGenFilter] || [1, 1025];
   const ids = [];
-  for (let id = 1; id <= 1025; id++) {
+  for (let id = range[0]; id <= range[1]; id++) {
     const isCaught = !!caughtMap[id];
     const isSeen = isCaught || !!seenMap[id];
     if (_pokedexFilter === 'caught' && !isCaught) continue;
