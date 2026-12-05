@@ -28230,6 +28230,16 @@ function getBattleStageArtwork(stageMeta) {
   return biome !== 'bg_meadow.jpg' && supportedBattlefields.has(biome) ? biome : 'battle_meadow.webp';
 }
 
+function getBattleFlyDestinations() {
+  const gateways = BATTLE_REGIONS.map((_, regionIndex) => `${regionIndex}:0`);
+  const unlocked = battleState.unlockedZones.filter(key => {
+    if (typeof key !== 'string' || !/^\d+:\d+$/.test(key)) return false;
+    const [regionIndex, cityIndex] = key.split(':').map(Number);
+    return !!BATTLE_REGIONS[regionIndex]?.cities[cityIndex];
+  });
+  return [...new Set([...gateways, ...unlocked])];
+}
+
 function openBattleFlyModal() {
   recordCurrentZoneUnlocked();
   const modal = document.getElementById('battleFlyModal');
@@ -28243,25 +28253,24 @@ function openBattleFlyModal() {
   const latestReg = BATTLE_REGIONS[latestRegIdx];
   const latestCityIdx = Math.min(battleState.cityIdx, latestReg.cities.length - 1);
   const latestKey = `${latestRegIdx}:${latestCityIdx}`;
+  const destinations = getBattleFlyDestinations();
   if (retBtn) retBtn.style.display = battleState.flyZoneId ? 'inline-flex' : 'none';
   if (sub) sub.textContent = battleState.flyZoneId
     ? `กำลังบินฟาร์มอยู่ · จุดล่าสุดของคุณคือ ${latestReg.name} · ${latestReg.cities[latestCityIdx].name}`
-    : `เลือกโซนที่ปลดล็อกแล้ว (${battleState.unlockedZones.length} เมือง) เพื่อย้ายไปล่า Pokémon`;
+    : 'บินได้ทุกเมืองเริ่มต้นและเมืองที่ปลดล็อกแล้ว';
 
-  const unlockedRegSet = new Set(battleState.unlockedZones.map(z => Number(z.split(':')[0]) || 0));
   if (tabsEl) {
-    let tabsHtml = `<button type="button" class="gba-item-btn${_flyRegionFilter === 'all' ? ' primary' : ''}" style="margin:0;padding:3px 9px;font-size:11px;min-height:28px;" onclick="setFlyRegionFilter('all')">ทั้งหมด (${battleState.unlockedZones.length})</button>`;
+    let tabsHtml = `<button type="button" class="gba-item-btn${_flyRegionFilter === 'all' ? ' primary' : ''}" style="margin:0;padding:3px 9px;font-size:11px;min-height:28px;" onclick="setFlyRegionFilter('all')">ทั้งหมด (${destinations.length})</button>`;
     BATTLE_REGIONS.forEach((r, idx) => {
-      if (!unlockedRegSet.has(idx)) return;
       tabsHtml += `<button type="button" class="gba-item-btn${String(_flyRegionFilter) === String(idx) ? ' primary' : ''}" style="margin:0;padding:3px 9px;font-size:11px;min-height:28px;" onclick="setFlyRegionFilter('${idx}')">${r.name}</button>`;
     });
     tabsHtml += `<button type="button" class="gba-item-btn${_flyMissingOnly ? ' primary' : ''}" style="margin:0;padding:3px 9px;font-size:11px;min-height:28px;margin-left:auto;" onclick="toggleFlyMissingFilter()">เฉพาะเมืองที่ยังมีตัวใหม่</button>`;
     tabsEl.innerHTML = tabsHtml;
   }
 
-  let filteredZones = _flyRegionFilter === 'all'
-    ? battleState.unlockedZones
-    : battleState.unlockedZones.filter(z => String(z.split(':')[0]) === String(_flyRegionFilter));
+  const filteredZones = _flyRegionFilter === 'all'
+    ? destinations
+    : destinations.filter(z => z.split(':')[0] === String(_flyRegionFilter));
 
   const caughtMap = battleState.caughtMap || {};
   const cards = filteredZones.map(zKey => {
@@ -28272,7 +28281,7 @@ function openBattleFlyModal() {
     const city = reg.cities[cIdx] || reg.cities[0];
     const pool = getZoneWildPool(rIdx, city.biome);
     const caughtInZone = pool.filter(p => !!caughtMap[p.id]).length;
-    if (_flyMissingOnly && caughtInZone >= pool.length) return '';
+    if (_flyMissingOnly && cIdx !== 0 && caughtInZone >= pool.length) return '';
 
     const isHere = battleState.flyZoneId ? (battleState.flyZoneId === zKey) : (zKey === latestKey);
     const biomeTypes = (BIOME_TYPES_MAP[city.biome] || ['Normal']).slice(0, 3).join(' / ');
@@ -28303,7 +28312,7 @@ function openBattleFlyModal() {
         ${isHere ? '<span class="battle-fly-card-here">อยู่ที่นี่</span>' : ''}
       </div>
       <div class="battle-fly-card-body">
-        <div class="battle-fly-card-title">${city.name}${zKey === latestKey ? ' <span style="color:#178151;">· จุดล่าสุด</span>' : ''}</div>
+        <div class="battle-fly-card-title">${city.name}${cIdx === 0 ? ' <span class="pk-fly-gateway">เมืองเริ่มต้น</span>' : ''}${zKey === latestKey ? ' <span style="color:#178151;">· จุดล่าสุด</span>' : ''}</div>
         <div class="battle-fly-card-meta">${biomeTypes} · จับแล้ว <b>${caughtInZone}/${pool.length}</b> ตัว</div>
         <div class="battle-fly-card-preview">${previewHtml}</div>
         <button type="button" class="gba-item-btn" onclick="toggleFlyZoneExpand('${zKey}')">${isExpanded ? 'ซ่อนรายชื่อ' : `ดูรายชื่อ (${pool.length})`}</button>
@@ -28323,6 +28332,7 @@ function closeBattleFlyModal() {
 }
 
 function flyToZone(zKey) {
+  if (!getBattleFlyDestinations().includes(zKey)) return;
   battleState.flyZoneId = zKey;
   battleState.achievements.flights++;
   closeBattleFlyModal();
@@ -29344,7 +29354,16 @@ function selectGbaChoice(choiceNum) {
   if (!battleState.starterChosen) return;
   if (typeof isAnswerSubmitted !== 'undefined' && isAnswerSubmitted) return;
   if (typeof selectChoice === 'function') selectChoice(choiceNum);
-  renderGbaActiveTabContent();
+  // Keep the tapped button mounted so Safari preserves the surrounding scroll position.
+  const panel = document.getElementById('gbaPanelFight');
+  if (!panel) return;
+  panel.querySelectorAll('[data-choice-num]').forEach(button => {
+    const selected = Number(button.dataset.choiceNum) === choiceNum;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  const submit = panel.querySelector('.gba-confirm-btn:not(.next)');
+  if (submit) submit.disabled = false;
 }
 
 function confirmGbaAttack() {
@@ -29417,7 +29436,7 @@ function renderGbaActiveTabContent() {
       } else if (num === sel) {
         cls += ' selected';
       }
-      html += `<button type="button" class="${cls}" aria-pressed="${num === sel}" ${submitted ? 'disabled' : ''} onclick="selectGbaChoice(${num})">
+      html += `<button type="button" class="${cls}" data-choice-num="${num}" aria-pressed="${num === sel}" ${submitted ? 'disabled' : ''} onclick="selectGbaChoice(${num})">
         <span class="gba-move-letter">${letters[i] || num}</span>
         <span>${formatted}</span>
       </button>`;

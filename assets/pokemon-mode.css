@@ -123,7 +123,8 @@
 .quiz-battle-arena #gbaCaseContext { font-size: clamp(14px, 1.8cqw, 17px) !important; line-height: 1.65; padding: 9px 12px !important; background: #ebf4ff !important; }
 .quiz-battle-arena .gba-q-text { font-size: clamp(16px, 2cqw, 21px); font-weight: 750; line-height: 1.6; }
 .quiz-battle-arena .gba-moves-grid { grid-template-columns: minmax(0, 1fr); }
-.quiz-battle-arena .gba-move-btn { width: 100%; font-size: clamp(15px, 1.8cqw, 17px); line-height: 1.55; align-items: flex-start; gap: 10px; padding: 8px 11px; }
+.quiz-battle-arena .gba-move-btn { width: 100%; font-size: clamp(15px, 1.8cqw, 17px); line-height: 1.55; align-items: flex-start; gap: 10px; padding: 8px 11px; touch-action: manipulation; }
+.pk-fly-gateway { display: inline-block; color: #205690; background: #e1efff; border-radius: 999px; padding: 1px 5px; font-size: 10px; }
 .quiz-battle-arena .gba-move-btn > span:last-child { min-width: 0; overflow-wrap: anywhere; }
 .quiz-battle-arena .gba-move-letter { flex: 0 0 28px; }
 .quiz-battle-arena .gba-move-strip { margin: 0; padding: 0; border: 0; }
