@@ -1,7 +1,10 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v202';
+const CACHE_NAME = 'ple-cc-quiz-practice-v203';
 const ASSETS = [
   './',
   './index.html',
+  './assets/pokemon-mode.css',
+  './assets/pokemon-mode.js',
+  './images/battle_bg/menu_town.webp',
   './quiz-data-offline.js',
   './manifest.json',
   './favicon.svg',

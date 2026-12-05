@@ -7547,79 +7547,14 @@
       border-color:#1d55b0;
       background:linear-gradient(180deg,#4386f2,#225dc1);
     }
-    .quiz-battle-arena .battle-onboarding-overlay {
-      border-radius:14px;
-      background:rgba(226,240,255,.88);
-      backdrop-filter:blur(7px);
-    }
-    .quiz-battle-arena #battleOnboardTitle { color:#fff !important; text-shadow:0 2px 4px rgba(10,34,84,.8); }
-    .quiz-battle-arena #battleOnboardBody > div {
-      color:#284a7d !important;
-      border-color:#a9c8f3 !important;
-      background:rgba(255,255,255,.9) !important;
-      box-shadow:0 5px 16px rgba(30,64,175,.12);
-    }
-    .quiz-battle-arena #battleOnboardBody div[style*="text-align:left"] div { color:#284a7d !important; }
-    .quiz-battle-arena #battleOnboardBody div[style*="text-align:left"] div:first-child { color:#17458f !important; }
-    .quiz-battle-arena .battle-onboarding-overlay { background:linear-gradient(135deg,rgba(10,34,84,.78),rgba(21,72,143,.72)); }
-    .quiz-battle-arena #battleOnboardBody > .onboard-carousel-stage,
-    .quiz-battle-arena #battleOnboardBody > .onboard-carousel-meta {
-      background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important;
-    }
     .quiz-battle-arena .battle-onboarding-overlay > div:first-child { max-width:100%; overflow-wrap:anywhere; }
     .quiz-battle-arena .gba-question-box *,
-    .quiz-battle-arena .gba-action-panel *,
-    .quiz-battle-arena .battle-subview-heading * { min-width:0; }
+    .quiz-battle-arena .gba-action-panel * { min-width:0; }
     .quiz-battle-arena .gba-q-text,
     .quiz-battle-arena .gba-move-btn,
     .quiz-battle-arena .gba-item-card,
     .quiz-battle-arena .battle-onboarding-overlay,
     .quiz-battle-arena .battle-evo-overlay { overflow-wrap:anywhere; word-break:normal; }
-    .battle-subview-heading { display:none; }
-    .battle-subview-heading-title { color:#173873; font-size:15px; font-weight:800; }
-    .battle-subview-heading .gba-item-btn { min-height:36px; margin:0; }
-    .quiz-battle-arena.battle-arena--subview .battle-frame {
-      height:min(88dvh, 920px);
-      min-height:420px;
-      overflow:hidden;
-    }
-    .quiz-battle-arena.battle-arena--subview .battle-stage,
-    .quiz-battle-arena.battle-arena--subview .gba-status-banner,
-    .quiz-battle-arena.battle-arena--subview .gba-question-box { display:none !important; }
-    .quiz-battle-arena.battle-arena--subview .gba-deck {
-      flex:1;
-      min-height:0;
-      overflow:auto;
-      background-image:linear-gradient(180deg,rgba(239,247,255,.78),rgba(219,234,254,.86)),url('./images/battle_bg/bg_meadow.jpg');
-      background-size:cover;
-      background-position:center;
-    }
-    .quiz-battle-arena.battle-arena--subview .gba-cmd-bar {
-      position:sticky;
-      top:0;
-      z-index:20;
-      padding:4px 2px 7px;
-      background:rgba(232,243,255,.94);
-      backdrop-filter:blur(10px);
-    }
-    .quiz-battle-arena.battle-arena--subview .battle-subview-heading {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      padding:8px 12px;
-      border:1px solid #a9c8f3;
-      border-radius:14px;
-      background:rgba(255,255,255,.82);
-    }
-    .quiz-battle-arena.battle-arena--subview .gba-action-panel {
-      flex:1;
-      min-height:0;
-      overflow:auto;
-      padding:14px;
-      background:rgba(255,255,255,.88);
-      backdrop-filter:blur(7px);
-    }
     .battle-fly-modal-card {
       width:min(1120px,100%);
       max-height:calc(100dvh - 24px) !important;
@@ -7692,9 +7627,6 @@
     }
     @media (max-width: 640px) {
       .quiz-battle-arena .battle-frame { border-radius:15px; }
-      .quiz-battle-arena.battle-arena--subview .battle-frame { height:min(86dvh, 900px); min-height:390px; }
-      .quiz-battle-arena.battle-arena--subview .gba-deck { padding:8px; }
-      .quiz-battle-arena.battle-arena--subview .gba-action-panel { padding:10px; }
       .quiz-battle-arena .gba-cmd-btn { border-radius:10px; min-height:42px; font-size:10.5px; }
       .onboard-carousel { min-height:128px; gap:0; }
       .onboard-carousel-card { flex-basis:64px; min-height:100px; padding:3px; border-radius:12px; }
@@ -7722,6 +7654,7 @@
 
   </style>
 
+  <link rel="stylesheet" href="assets/pokemon-mode.css">
 </head>
 
 <body>
@@ -8669,10 +8602,6 @@
 
           <!-- Dynamic Sub-Panel -->
           <div class="gba-action-panel" id="gbaActionPanel">
-            <div class="battle-subview-heading">
-              <span class="battle-subview-heading-title" id="gbaSubviewTitle">Pokémon</span>
-              <button type="button" class="gba-item-btn primary" onclick="switchGbaTab('fight')" aria-label="กลับไปหน้าต่อสู้">← กลับหน้าสู้</button>
-            </div>
             <div id="gbaPanelFight"></div>
             <div id="gbaPanelBag" style="display:none;"></div>
             <div id="gbaPanelPokemon" style="display:none;"></div>
@@ -26737,6 +26666,7 @@ updateDbTimestampUI();
   </div>
 </div>
 
+<script src="assets/pokemon-mode.js"></script>
 <script>
 let _wpTrackFilter = 'all';
 let _wpMistakeFilter = 'current'; // 'current' | 'ever'
@@ -27455,6 +27385,7 @@ let battleState = {
   badges: [],
   leagueWins: 0,
   totalCorrect: 0,
+  achievements: newPokemonAchievementProgress(),
   money: 300,
   wins: 0,
   streak: 0,
@@ -28063,6 +27994,7 @@ function toggleBattleFastMode() {
 }
 
 function resetBattleStateDefaults() {
+  resetPokemonMenuSession();
   battleState.enabled = false;
   battleState.muted = false;
   battleState.bgmEnabled = false;
@@ -28082,6 +28014,7 @@ function resetBattleStateDefaults() {
   battleState.badges = [];
   battleState.leagueWins = 0;
   battleState.totalCorrect = 0;
+  battleState.achievements = newPokemonAchievementProgress();
   battleState.money = 300;
   battleState.wins = 0;
   battleState.streak = 0;
@@ -28130,6 +28063,7 @@ function loadBattleState() {
       battleState.badges = Array.isArray(p.badges) ? p.badges : [];
       battleState.leagueWins = Math.max(0, Number(p.leagueWins) || 0);
       battleState.totalCorrect = Math.max(0, Number(p.totalCorrect) || 0);
+      battleState.achievements = newPokemonAchievementProgress(p.achievements);
       battleState.money = (typeof p.money === 'number') ? Math.max(0, p.money) : 300;
       battleState.wins = Math.max(0, Number(p.wins) || 0);
       battleState.streak = Math.max(0, Number(p.streak) || 0);
@@ -28152,9 +28086,11 @@ function loadBattleState() {
   } catch (e) {}
   recordCurrentZoneUnlocked();
   if (!battleState.enemy) spawnCurrentStageEnemy(false);
+  refreshPokemonAchievements(true);
 }
 
 function saveBattleState() {
+  refreshPokemonAchievements();
   try {
     localStorage.setItem(getBattleStorageKey(), JSON.stringify({
       enabled: battleState.enabled,
@@ -28173,6 +28109,7 @@ function saveBattleState() {
       badges: battleState.badges,
       leagueWins: battleState.leagueWins,
       totalCorrect: battleState.totalCorrect,
+      achievements: battleState.achievements,
       money: battleState.money,
       wins: battleState.wins,
       streak: battleState.streak,
@@ -28382,6 +28319,7 @@ function closeBattleFlyModal() {
 
 function flyToZone(zKey) {
   battleState.flyZoneId = zKey;
+  battleState.achievements.flights++;
   closeBattleFlyModal();
   spawnCurrentStageEnemy(true);
   saveBattleState();
@@ -28945,17 +28883,16 @@ function setPokemonSpriteWithFallback(imgEl, id, isBack, isShiny) {
     : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shSeg}${id}.png`;
   const finalFallback = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shSeg}${id}.png`;
 
+  if (imgEl.dataset.loadedId === String(id) && imgEl.dataset.isBack === String(!!isBack) && imgEl.dataset.isShiny === String(!!isShiny)) return;
   imgEl.dataset.fallbackStage = '0';
   imgEl.onerror = function () {
     if (this.dataset.fallbackStage === '0') { this.dataset.fallbackStage = '1'; this.src = staticUrl; }
     else if (this.dataset.fallbackStage === '1' && this.src !== finalFallback) { this.dataset.fallbackStage = '2'; this.src = finalFallback; }
   };
-  if (imgEl.dataset.loadedId !== String(id) || imgEl.dataset.isBack !== String(!!isBack) || imgEl.dataset.isShiny !== String(!!isShiny)) {
-    imgEl.dataset.loadedId = String(id);
-    imgEl.dataset.isBack = String(!!isBack);
-    imgEl.dataset.isShiny = String(!!isShiny);
-    imgEl.src = animUrl;
-  }
+  imgEl.dataset.loadedId = String(id);
+  imgEl.dataset.isBack = String(!!isBack);
+  imgEl.dataset.isShiny = String(!!isShiny);
+  imgEl.src = animUrl;
 }
 
 function getHpBarClass(pct) {
@@ -29002,43 +28939,68 @@ function renderOnboardCarousel(items, selectedIndex, onSelect) {
   for (let offset = -radius; offset <= radius; offset++) {
     const idx = (selectedIndex + offset + total) % total;
     const item = items[idx];
-    cards.push(`<button type="button" class="onboard-carousel-card${offset === 0 ? ' selected' : ''}" data-position="${offset}" aria-label="เลือก ${item.name}" onclick="${onSelect(item)}">
-      <img src="${item.sprite}" alt="${item.name}" onerror="this.onerror=null;this.style.visibility='hidden';">
+    cards.push(`<button type="button" class="onboard-carousel-card${offset === 0 ? ' selected' : ''}" data-position="${offset}" aria-pressed="${offset === 0}" aria-label="เลือก ${item.name}" onclick="${onSelect(item)}">
+      ${item.sprite ? `<img src="${item.sprite}" alt="" draggable="false">` : `<span class="pk-starter-art">
+        <img src="${MINI_FALLBACK(item.id)}" alt="" draggable="false">
+        <img data-starter-sprite="${item.id}" alt="" draggable="false" onload="this.parentElement.classList.add('is-ready')">
+      </span>`}
       <span>${item.name}</span>
     </button>`);
   }
-  return `<div class="onboard-carousel-stage"><button type="button" class="onboard-carousel-nav" aria-label="ก่อนหน้า" onclick="shiftOnboardCarousel(-1)">‹</button><div class="onboard-carousel" aria-label="เลื่อนเลือกตัวละคร" ontouchstart="beginOnboardCarouselTouch(event)" ontouchend="endOnboardCarouselTouch(event)">${cards.join('')}</div><button type="button" class="onboard-carousel-nav" aria-label="ถัดไป" onclick="shiftOnboardCarousel(1)">›</button></div>`;
+  return `<div class="onboard-carousel-stage" onkeydown="handleOnboardCarouselKey(event)">
+    <button type="button" class="onboard-carousel-nav" data-direction="-1" aria-label="ก่อนหน้า" onclick="shiftOnboardCarousel(-1)">‹</button>
+    <div class="onboard-carousel" aria-label="เลื่อนเลือกตัวละคร" ontouchstart="beginOnboardCarouselTouch(event)" ontouchend="endOnboardCarouselTouch(event)" ontouchcancel="clearOnboardCarouselTouch()">${cards.join('')}</div>
+    <button type="button" class="onboard-carousel-nav" data-direction="1" aria-label="ถัดไป" onclick="shiftOnboardCarousel(1)">›</button>
+  </div>`;
 }
 
-let _onboardCarouselTouchX = null;
+let _onboardCarouselTouch = null;
 function beginOnboardCarouselTouch(event) {
-  _onboardCarouselTouchX = event.changedTouches && event.changedTouches[0] ? event.changedTouches[0].clientX : null;
+  const touch = event.changedTouches[0];
+  _onboardCarouselTouch = touch ? { x: touch.clientX, y: touch.clientY } : null;
 }
+function clearOnboardCarouselTouch() { _onboardCarouselTouch = null; }
 function endOnboardCarouselTouch(event) {
-  if (_onboardCarouselTouchX == null) return;
-  const endX = event.changedTouches && event.changedTouches[0] ? event.changedTouches[0].clientX : _onboardCarouselTouchX;
-  const deltaX = endX - _onboardCarouselTouchX;
-  _onboardCarouselTouchX = null;
-  if (Math.abs(deltaX) >= 32) {
+  const touch = event.changedTouches[0];
+  const start = _onboardCarouselTouch;
+  clearOnboardCarouselTouch();
+  if (!touch || !start) return;
+  const deltaX = touch.clientX - start.x;
+  if (Math.abs(deltaX) >= 32 && Math.abs(deltaX) > Math.abs(touch.clientY - start.y)) {
     event.preventDefault();
     shiftOnboardCarousel(deltaX < 0 ? 1 : -1);
   }
 }
 
+function handleOnboardCarouselKey(event) {
+  if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+  event.preventDefault();
+  event.stopPropagation();
+  shiftOnboardCarousel(event.key === 'ArrowRight' ? 1 : -1);
+}
+
 function shiftOnboardCarousel(direction) {
+  const hasCarouselFocus = !!document.activeElement?.closest('.onboard-carousel-stage');
   const step = battleState.onboardStep || 1;
   if (step === 1) {
     const avatars = TRAINER_AVATARS;
     const current = Math.max(0, avatars.findIndex(a => a.slug === battleState.trainerAvatar));
     const next = (current + direction + avatars.length) % avatars.length;
     selectOnboardAvatar(avatars[next].slug);
-    return;
+  } else {
+    const region = battleState.onboardRegionFilter || 'Kanto';
+    const starters = REGIONAL_STARTERS.filter(s => s.region === region);
+    const current = Math.max(0, starters.findIndex(s => s.id === battleState.previewStarterId));
+    const next = (current + direction + starters.length) % starters.length;
+    if (starters[next]) previewOnboardStarter(starters[next].id);
   }
-  const region = battleState.onboardRegionFilter || 'Kanto';
-  const starters = REGIONAL_STARTERS.filter(s => s.region === region);
-  const current = Math.max(0, starters.findIndex(s => s.id === battleState.previewStarterId));
-  const next = (current + direction + starters.length) % starters.length;
-  if (starters[next]) previewOnboardStarter(starters[next].id);
+  if (hasCarouselFocus) document.querySelector(`.onboard-carousel-nav[data-direction="${direction}"]`)?.focus({ preventScroll: true });
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelector('.onboard-carousel')?.animate(
+      [{ transform: `translateX(${direction * 22}px)`, opacity: .72 }, { transform: 'translateX(0)', opacity: 1 }],
+      { duration: 220, easing: 'ease-out' }
+    );
+  }
 }
 
 function chooseFirstStarter(id) {
@@ -29083,14 +29045,10 @@ function syncBattleModeUI() {
     toggleBtn.classList.toggle('active', active);
   }
   if (!arena) return;
-  if (!active) { arena.classList.remove('show', 'battle-arena--subview'); stopBattleBgm(); return; }
+  if (!active) { arena.classList.remove('show'); stopBattleBgm(); return; }
 
   arena.classList.add('show');
-  const isSubview = battleState.activeTab !== 'fight' && !!battleState.starterChosen;
-  arena.classList.toggle('battle-arena--subview', isSubview);
-  const subviewTitle = document.getElementById('gbaSubviewTitle');
-  const subviewTitles = { bag: 'Item Bag', pokemon: 'Pokémon Team', mart: 'PokéMart & Pokémon Center', trainer: 'Trainer Profile' };
-  if (subviewTitle) subviewTitle.textContent = subviewTitles[battleState.activeTab] || 'Pokémon';
+  syncPokemonMenuNavigation(arena);
   preloadBattleBiomes();
   if (!_assetsAutoCached) {
     const runCache = () => cacheBattleAssetsOffline();
@@ -29115,28 +29073,28 @@ function syncBattleModeUI() {
           })), avatarIndex, item => `selectOnboardAvatar('${item.id}')`);
           body.innerHTML = `${carouselHtml}
             <div class="onboard-carousel-meta"><strong>Trainer ${curAv.name}</strong><span>พร้อมออกผจญภัยกับคู่หู Lv.1</span></div>
-            <button type="button" class="battle-heal-btn" style="background:#2563eb;border-color:#93c5fd;padding:6px 14px;min-height:36px;" onclick="setOnboardStep(2)">ถัดไป: เลือก Starter →</button>`;
+            <button type="button" class="pk-button pk-primary" onclick="setOnboardStep(2)">เลือก Starter →</button>`;
         } else {
           if (titleEl) titleEl.textContent = 'ขั้นตอน 2/2: เลือก Starter คู่หูตัวแรก (Gen 1–9)';
           const regList = ['Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Unova', 'Kalos', 'Alola', 'Galar', 'Paldea'];
           const curReg = battleState.onboardRegionFilter || 'Kanto';
           const regStarters = REGIONAL_STARTERS.filter(s => s.region === curReg);
-          const previewMon = REGIONAL_STARTERS.find(s => s.id === battleState.previewStarterId) || regStarters[0];
+          const previewMon = regStarters.find(s => s.id === battleState.previewStarterId) || regStarters[0];
           const regTabsHtml = regList.map((r, idx) => `
             <button type="button" class="gba-item-btn${curReg === r ? ' primary' : ''}" style="margin:0;padding:3px 8px;font-size:11px;min-height:28px;" onclick="setOnboardRegion('${r}')">G${idx + 1} ${r}</button>`).join('');
           const starterIndex = Math.max(0, regStarters.findIndex(s => s.id === previewMon.id));
-          const starterCarouselHtml = renderOnboardCarousel(regStarters.map(s => ({
-            id: s.id, name: s.name,
-            sprite: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${s.id}.png`
-          })), starterIndex, item => `previewOnboardStarter(${item.id})`);
+          const starterCarouselHtml = renderOnboardCarousel(regStarters, starterIndex, item => `previewOnboardStarter(${item.id})`);
 
-          body.innerHTML = `<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;width:100%;">${regTabsHtml}</div>
+          body.innerHTML = `<div class="pk-onboard-regions" aria-label="ภูมิภาค">${regTabsHtml}</div>
             ${starterCarouselHtml}
-            <div class="onboard-carousel-meta"><strong>${previewMon.name} <span style="font-size:12px;color:#e2e8f0;">Lv.1</span></strong><span>ธาตุ: ${previewMon.type} · ภาค ${previewMon.region}</span></div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:2px;">
-              <button type="button" class="gba-item-btn" style="margin:0;" onclick="setOnboardStep(1)">← เปลี่ยนตัวละคร</button>
-              <button type="button" class="battle-heal-btn" style="background:#16a34a;border-color:#86efac;padding:6px 14px;min-height:34px;" onclick="chooseFirstStarter(${previewMon.id})">เลือก ${previewMon.name}!</button>
+            <div class="onboard-carousel-meta"><strong>${previewMon.name}</strong><span>${typeIconMarkup(previewMon.type)} · Lv.1 · ${previewMon.region}</span></div>
+            <div class="pk-onboard-actions">
+              <button type="button" class="pk-button" onclick="setOnboardStep(1)">← เปลี่ยน Trainer</button>
+              <button type="button" class="pk-button pk-primary" onclick="chooseFirstStarter(${previewMon.id})">เลือก ${previewMon.name}!</button>
             </div>`;
+          body.querySelectorAll('[data-starter-sprite]').forEach(img => {
+            setPokemonSpriteWithFallback(img, Number(img.dataset.starterSprite), false, false);
+          });
         }
       }
     }
@@ -29289,21 +29247,25 @@ function setBattleDialog(msg) {
 }
 
 function switchGbaTab(tab) {
+  if (!battleState.starterChosen || !['fight', 'bag', 'pokemon', 'mart', 'trainer'].includes(tab)) return;
   battleState.activeTab = tab;
-  const arena = document.getElementById('quizBattleArena');
-  const isSubview = tab !== 'fight' && !!battleState.starterChosen;
-  if (arena) arena.classList.toggle('battle-arena--subview', isSubview);
-  const subviewTitle = document.getElementById('gbaSubviewTitle');
-  const subviewTitles = { bag: 'Item Bag', pokemon: 'Pokémon Team', mart: 'PokéMart & Pokémon Center', trainer: 'Trainer Profile' };
-  if (subviewTitle) subviewTitle.textContent = subviewTitles[tab] || 'Pokémon';
+  syncPokemonMenuNavigation(document.getElementById('quizBattleArena'));
+  updateBattleBgmTheme();
+  renderGbaActiveTabContent();
+}
+
+function syncPokemonMenuNavigation(arena) {
+  const tab = battleState.activeTab;
+  if (arena) arena.dataset.pokemonView = battleState.starterChosen && battleState.party.length ? tab : 'onboard';
   ['fight', 'bag', 'pokemon', 'mart', 'trainer'].forEach(t => {
     const btn = document.getElementById('gbaTab' + capWord(t));
     const panel = document.getElementById('gbaPanel' + capWord(t));
-    if (btn) btn.classList.toggle('active-tab', t === tab);
+    if (btn) {
+      btn.classList.toggle('active-tab', t === tab);
+      btn.setAttribute('aria-pressed', String(t === tab));
+    }
     if (panel) panel.style.display = (t === tab) ? 'block' : 'none';
   });
-  updateBattleBgmTheme();
-  renderGbaActiveTabContent();
 }
 
 function renderGbaQuizPanel() {
@@ -29453,178 +29415,20 @@ function renderGbaActiveTabContent() {
     el.innerHTML = html;
     if (typeof renderMathInContainer === 'function') renderMathInContainer(el);
   } else if (battleState.activeTab === 'bag') {
-    const el = document.getElementById('gbaPanelBag');
-    if (!el) return;
-    const b = battleState.bag;
-    const used = getBagTotalCount();
-    const maxCap = getBagMaxCapacity();
-    const isWild = battleState.enemy && battleState.enemy.kind === 'wild';
-    const activeMonBag = getActiveMon();
-    const hasFainted = battleState.party.some(m => m.hp <= 0);
-    const atCap = activeMonBag ? (activeMonBag.level >= getCurrentLevelCap()) : true;
-    const hasStatus = !!(activeMonBag && (activeMonBag.status || activeMonBag.confused));
-    const isPsn = !!(activeMonBag && activeMonBag.status === 'PSN');
-    el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;font-weight:700;color:#0f172a;">
-        <span>กระเป๋า (${used}/${maxCap})</span>
-        <span style="color:#64748b;font-weight:500;">${isWild ? 'ลดเลือดหรือติดสถานะเพื่อเพิ่มโอกาสจับ' : 'จับเฉพาะ Pokémon ป่าเท่านั้น'}</span>
-      </div>
-      <div class="gba-item-grid">
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('potion')}"><b>Potion (${b.potion || 0})</b></div><span>HP +30</span><button type="button" class="gba-item-btn" ${(b.potion > 0) ? '' : 'disabled'} onclick="useBagItem('potion')">ใช้</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('super-potion')}"><b>Super Potion (${b.superPotion || 0})</b></div><span>HP +70</span><button type="button" class="gba-item-btn" ${(b.superPotion > 0) ? '' : 'disabled'} onclick="useBagItem('superPotion')">ใช้</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('hyper-potion')}"><b>Hyper Potion (${b.hyperPotion || 0})</b></div><span>HP เต็ม</span><button type="button" class="gba-item-btn" ${(b.hyperPotion > 0) ? '' : 'disabled'} onclick="useBagItem('hyperPotion')">ใช้</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('antidote')}"><b>Antidote (${b.antidote || 0})</b></div><span>แก้พิษ PSN</span><button type="button" class="gba-item-btn" ${(b.antidote > 0 && isPsn) ? '' : 'disabled'} onclick="useBagItem('antidote')">ใช้</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('full-heal')}"><b>Full Heal (${b.fullHeal || 0})</b></div><span>ล้างทุกสถานะ</span><button type="button" class="gba-item-btn" ${(b.fullHeal > 0 && hasStatus) ? '' : 'disabled'} onclick="useBagItem('fullHeal')">ใช้</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('revive')}"><b>Revive (${b.revive || 0})</b></div><span>ชุบคู่หู 50% HP</span><button type="button" class="gba-item-btn" ${(b.revive > 0 && hasFainted) ? '' : 'disabled'} onclick="useBagItem('revive')">ใช้</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('x-attack')}"><b>X Attack (${b.xAttack || 0})</b></div><span>Stage ATK/Sp.A +1</span><button type="button" class="gba-item-btn" ${(b.xAttack > 0) ? '' : 'disabled'} onclick="useBagItem('xAttack')">ใช้</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('x-defense')}"><b>X Defense (${b.xDefense || 0})</b></div><span>Stage DEF/Sp.D +1</span><button type="button" class="gba-item-btn" ${(b.xDefense > 0) ? '' : 'disabled'} onclick="useBagItem('xDefense')">ใช้</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('ether')}"><b>Ether (${b.ether || 0})</b></div><span>ฟื้น PP +10</span><button type="button" class="gba-item-btn" ${(b.ether > 0) ? '' : 'disabled'} onclick="useBagItem('ether')">ใช้</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('elixir')}"><b>Elixir (${b.elixir || 0})</b></div><span>PP เต็มทุกท่า</span><button type="button" class="gba-item-btn" ${(b.elixir > 0) ? '' : 'disabled'} onclick="useBagItem('elixir')">ใช้</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('rare-candy')}"><b>Rare Candy (${b.rareCandy || 0})</b></div><span>${atCap ? `ถึง Cap Lv.${getCurrentLevelCap()}` : '+1 เลเวลทันที'}</span><button type="button" class="gba-item-btn" ${(b.rareCandy > 0 && !atCap) ? '' : 'disabled'} onclick="useBagItem('rareCandy')">ใช้</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('oran-berry')}"><b>Oran Berry (${b.oranBerry || 0})</b></div><span>[ถือ] +25% HP</span><button type="button" class="gba-item-btn" ${(b.oranBerry > 0) ? '' : 'disabled'} onclick="equipHeldItem('oranBerry')">สวมใส่</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('sitrus-berry')}"><b>Sitrus Berry (${b.sitrusBerry || 0})</b></div><span>[ถือ] +50% HP</span><button type="button" class="gba-item-btn" ${(b.sitrusBerry > 0) ? '' : 'disabled'} onclick="equipHeldItem('sitrusBerry')">สวมใส่</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('leftovers')}"><b>Leftovers (${b.leftovers || 0})</b></div><span>[ถือ] +1/16 HP/เทิร์น</span><button type="button" class="gba-item-btn" ${(b.leftovers > 0) ? '' : 'disabled'} onclick="equipHeldItem('leftovers')">สวมใส่</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('focus-sash')}"><b>Focus Sash (${b.focusSash || 0})</b></div><span>[ถือ] รอดตาย 1 HP</span><button type="button" class="gba-item-btn" ${(b.focusSash > 0) ? '' : 'disabled'} onclick="equipHeldItem('focusSash')">สวมใส่</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('poke-ball')}"><b>Poké Ball (${b.pokeball || 0})</b></div><span>โอกาส ${isWild ? Math.round(getCatchProbability('pokeball') * 100) + '%' : '-'}</span><button type="button" class="gba-item-btn" ${(b.pokeball > 0 && isWild) ? '' : 'disabled'} onclick="useBagItem('pokeball')">ปาบอล</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('great-ball')}"><b>Great Ball (${b.greatball || 0})</b></div><span>โอกาส ${isWild ? Math.round(getCatchProbability('greatball') * 100) + '%' : '-'}</span><button type="button" class="gba-item-btn" ${(b.greatball > 0 && isWild) ? '' : 'disabled'} onclick="useBagItem('greatball')">ปาบอล</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('ultra-ball')}"><b>Ultra Ball (${b.ultraball || 0})</b></div><span>โอกาส ${isWild ? Math.round(getCatchProbability('ultraball') * 100) + '%' : '-'}</span><button type="button" class="gba-item-btn" ${(b.ultraball > 0 && isWild) ? '' : 'disabled'} onclick="useBagItem('ultraball')">ปาบอล</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('quick-ball')}"><b>Quick Ball (${b.quickball || 0})</b></div><span>โอกาส ${isWild ? Math.round(getCatchProbability('quickball') * 100) + '%' : '-'}</span><button type="button" class="gba-item-btn" ${(b.quickball > 0 && isWild) ? '' : 'disabled'} onclick="useBagItem('quickball')">ปาบอล</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('dusk-ball')}"><b>Dusk Ball (${b.duskball || 0})</b></div><span>โอกาส ${isWild ? Math.round(getCatchProbability('duskball') * 100) + '%' : '-'}</span><button type="button" class="gba-item-btn" ${(b.duskball > 0 && isWild) ? '' : 'disabled'} onclick="useBagItem('duskball')">ปาบอล</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('timer-ball')}"><b>Timer Ball (${b.timerball || 0})</b></div><span>โอกาส ${isWild ? Math.round(getCatchProbability('timerball') * 100) + '%' : '-'}</span><button type="button" class="gba-item-btn" ${(b.timerball > 0 && isWild) ? '' : 'disabled'} onclick="useBagItem('timerball')">ปาบอล</button></div>
-        <div class="gba-item-card"><div class="gba-item-head"><img src="${ITEM_ICON('master-ball')}"><b>Master Ball (${b.masterball || 0})</b></div><span>โอกาส ${isWild ? '100%' : '-'}</span><button type="button" class="gba-item-btn" ${(b.masterball > 0 && isWild) ? '' : 'disabled'} onclick="useBagItem('masterball')">ปาบอล</button></div>
-      </div>`;
+    renderPokemonItemMenu(document.getElementById('gbaPanelBag'), 'bag');
   } else if (battleState.activeTab === 'pokemon') {
-    const el = document.getElementById('gbaPanelPokemon');
-    if (!el) return;
-    const partyHtml = battleState.party.map((m, i) => {
-      ensureMonStats(m);
-      const isAct = i === battleState.activePartyIdx;
-      const isInsp = i === battleState.inspectedPartyIdx;
-      return `<button type="button" class="battle-starter-card${isInsp ? ' selected' : ''}" onclick="inspectPartyMon(${i})">
-        <img src="${MINI_ICON(m.id)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(m.id)}';" alt="${m.name}">
-        <span>${m.name} Lv.${m.level}</span>
-        <span style="font-size:10px;color:${isAct ? '#16a34a' : '#64748b'};">${isAct ? 'กำลังสู้' : `HP ${m.hp}/${m.maxHp}`}</span>
-      </button>`;
-    }).join('');
-    const inspMon = ensureMonStats(battleState.party[battleState.inspectedPartyIdx] || battleState.party[0]);
-    const isCurrentActive = (battleState.inspectedPartyIdx === battleState.activePartyIdx);
-    const activeMon = getActiveMon();
-    const switchNote = (activeMon && activeMon.hp > 0 && !isCurrentActive) ? 'เปลี่ยนตัว (ศัตรูตีฟรี 1 เทิร์น)' : 'ส่งลงสู้';
-    const upcomingMoves = inspMon ? getUpcomingMovesForMon(inspMon) : [];
-    const upcomingHtml = upcomingMoves.length
-      ? `<div style="margin-top:4px;padding-top:4px;border-top:1px dashed #cbd5e1;color:#475569;"><b>ท่าที่กำลังจะได้เรียน:</b> ${upcomingMoves.map(u => `Lv.${u.lv} ${typeIconMarkup(u.move.type)} <b>${u.move.name}</b>${u.move.power ? ` · Pow ${u.move.power}` : ''}: ${u.move.desc || ''}`).join(' · ')}</div>`
-      : '';
-    const statHtml = inspMon ? `<div class="poke-stat-box">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <img id="inspMonAnimImg" src="${MINI_FALLBACK(inspMon.id)}" onclick="openMonZoomModal('party', ${battleState.inspectedPartyIdx})" title="คลิกเพื่อขยายดูแบบขยับดุกดิก" style="width:68px;height:68px;object-fit:contain;image-rendering:pixelated;cursor:zoom-in;background:#f8fafc;border-radius:10px;border:1px solid #cbd5e1;padding:4px;">
-          <div>
-            <div style="font-weight:700;font-size:13.5px;color:#0f172a;">${inspMon.name} · Lv.${inspMon.level} ${inspMon.isShiny ? '<span class="battle-shiny-badge">SHINY</span>' : ''}</div>
-            <div style="font-size:11.5px;color:#475569;">${inspMon.type} · ${(POKEMON_NATURES.find(n => n.name === inspMon.nature) || {}).label || inspMon.nature || 'Hardy'} · EXP ${inspMon.exp}/${getBattleExpNeeded(inspMon.level)}</div>
-            <div style="font-size:11px;color:#334155;">Ability: <b>${(ABILITY_META[inspMon.ability] || {}).name || inspMon.ability}</b> (${(ABILITY_META[inspMon.ability] || {}).desc || ''})</div>
-            ${inspMon.heldItem ? `<div style="font-size:11px;color:#0369a1;">Held Item: <b>${(MART_CATALOG.find(x => x.id === inspMon.heldItem) || {}).name || inspMon.heldItem}</b> <button type="button" class="gba-item-btn" style="margin:0 0 0 4px;padding:1px 6px;font-size:10px;min-height:20px;" onclick="unequipHeldItem(${battleState.inspectedPartyIdx})">ถอด</button></div>` : ''}
-            <button type="button" class="gba-item-btn" style="margin:4px 0 0;padding:2px 8px;font-size:10.5px;min-height:24px;" onclick="openMonZoomModal('party', ${battleState.inspectedPartyIdx})">ขยายดูตัวละคร</button>
-          </div>
-        </div>
-      </div>
-      <div class="poke-stat-bars">
-        <div class="poke-stat-row"><span>HP ${inspMon.hp}/${inspMon.maxHp}</span><div class="poke-stat-track"><div class="poke-stat-fill" style="width:${Math.round((inspMon.hp/inspMon.maxHp)*100)}%;background:#22c55e;"></div></div></div>
-        <div class="poke-stat-row"><span>ATK ${inspMon.atk}</span><div class="poke-stat-track"><div class="poke-stat-fill" style="width:${Math.min(100, Math.round(inspMon.atk/2))}%"></div></div></div>
-        <div class="poke-stat-row"><span>Sp.A ${inspMon.spAtk || inspMon.atk}</span><div class="poke-stat-track"><div class="poke-stat-fill" style="width:${Math.min(100, Math.round((inspMon.spAtk || inspMon.atk)/2))}% ;background:#ec4899;"></div></div></div>
-        <div class="poke-stat-row"><span>DEF ${inspMon.def}</span><div class="poke-stat-track"><div class="poke-stat-fill" style="width:${Math.min(100, Math.round(inspMon.def/2))}%;background:#f59e0b;"></div></div></div>
-        <div class="poke-stat-row"><span>Sp.D ${inspMon.spDef || inspMon.def}</span><div class="poke-stat-track"><div class="poke-stat-fill" style="width:${Math.min(100, Math.round((inspMon.spDef || inspMon.def)/2))}%;background:#14b8a6;"></div></div></div>
-        <div class="poke-stat-row"><span>SPD ${inspMon.spd}</span><div class="poke-stat-track"><div class="poke-stat-fill" style="width:${Math.min(100, Math.round(inspMon.spd/2))}%;background:#8b5cf6;"></div></div></div>
-      </div>
-      <div style="font-size:11px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:6px 8px;display:grid;gap:3px;">
-        <div style="font-weight:700;color:#0f172a;">ท่าที่จำได้ (${getMonMoves(inspMon).length}/4) · Exp. Share 50%</div>
-        ${getMonMoves(inspMon).map(mv => { const info = formatDetailedMoveDesc(mv, battleState.enemy && battleState.enemy.type); return `<div>• ${typeIconMarkup(mv.type)} <b>${mv.name}</b> — <span style="color:#475569;">${info.baseLine}</span><br><span style="color:#64748b;padding-left:10px;">${info.detail}</span></div>`; }).join('')}
-        ${upcomingHtml}
-      </div>
-      <button type="button" class="gba-item-btn primary" ${isCurrentActive || inspMon.hp <= 0 ? 'disabled' : ''} onclick="switchActiveParty(${battleState.inspectedPartyIdx})">${isCurrentActive ? 'กำลังสู้ในสนาม' : (inspMon.hp <= 0 ? 'หมดสติ' : switchNote)}</button>
-    </div>` : '';
-
-    const boxHtml = battleState.pcBox.length ? battleState.pcBox.map((m, i) => `
-      <div class="battle-starter-card" style="cursor:default;">
-        <img src="${MINI_ICON(m.id)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(m.id)}';" alt="${m.name}" style="cursor:zoom-in;" onclick="openMonZoomModal('box', ${i})">
-        <span>${m.name} Lv.${m.level}</span>
-        <div style="display:flex;gap:4px;margin-top:2px;">
-          <button type="button" class="gba-item-btn" style="margin:0;padding:2px 6px;font-size:10px;min-height:22px;" onclick="openMonZoomModal('box', ${i})">ดู</button>
-          <button type="button" class="gba-item-btn primary" style="margin:0;padding:2px 6px;font-size:10px;min-height:22px;" onclick="swapBoxWithParty(${i})">เข้าทีม</button>
-        </div>
-      </div>`).join('') : '<div style="font-size:12px;color:#64748b;">PC Box ว่าง</div>';
-
-    el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <span style="font-size:12px;font-weight:700;color:#0f172a;">ทีมปัจจุบัน (${battleState.party.length}/6)</span>
-        <button type="button" class="gba-item-btn" style="margin:0;padding:3px 9px;font-size:11px;color:#dc2626;border-color:#fca5a5;" onclick="resetBattleAccountSave()">เริ่มเล่นใหม่</button>
-      </div>
-      <div class="battle-starter-grid">${partyHtml}</div>${statHtml}
-      <div style="font-size:12px;font-weight:700;color:#0f172a;margin:10px 0 6px;">PC Box (${battleState.pcBox.length})</div>
-      <div class="battle-starter-grid">${boxHtml}</div>`;
-    if (inspMon) setPokemonSpriteWithFallback(document.getElementById('inspMonAnimImg'), inspMon.id, false, !!inspMon.isShiny);
+    renderPokemonTeam(document.getElementById('gbaPanelPokemon'));
   } else if (battleState.activeTab === 'mart') {
-    const el = document.getElementById('gbaPanelMart');
-    if (!el) return;
-    const used = getBagTotalCount();
-    const maxCap = getBagMaxCapacity();
-    const isFull = used >= maxCap;
-    const martCards = MART_CATALOG.map(it => {
-      const canBuy = !isFull && battleState.money >= it.price;
-      return `<div class="gba-item-card">
-        <div class="gba-item-head"><img src="${ITEM_ICON(it.slug)}"><b>${it.name}</b></div>
-        <span>${it.desc} (มี ${battleState.bag[it.id] || 0})</span>
-        <button type="button" class="gba-item-btn" ${canBuy ? '' : 'disabled'} onclick="buyMartItem('${it.id}')">${isFull ? 'กระเป๋าเต็ม' : `ซื้อ ₽${it.price}`}</button>
-      </div>`;
-    }).join('');
-    el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;padding:8px 10px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;">
-        <div style="font-size:12.5px;color:#7f1d1d;"><b>Pokémon Center</b> · ฮีลฟรีทั้งทีม (${battleState.centerHealsLeft}/2)</div>
-        <button type="button" class="battle-heal-btn" ${battleState.centerHealsLeft > 0 ? '' : 'disabled'} onclick="healPlayerAtPokemonCenter()">รักษาฟรี</button>
-      </div>
-      <div style="font-size:12px;font-weight:700;color:#0f172a;margin-bottom:6px;">PokéMart · ₽${battleState.money} · กระเป๋า ${used}/${maxCap}</div>
-      <div class="gba-item-grid">${martCards}</div>`;
+    renderPokemonItemMenu(document.getElementById('gbaPanelMart'), 'mart');
   } else if (battleState.activeTab === 'trainer') {
-    const el = document.getElementById('gbaPanelTrainer');
-    if (!el) return;
-    const reg = BATTLE_REGIONS[battleState.regionIdx % BATTLE_REGIONS.length];
-    const stageMeta = getCurrentStageMeta();
-    const badgeGrid = reg.cities.map(c => {
-      const has = battleState.badges.includes(c.gym.badge);
-      return `<div class="trainer-badge-slot${has ? ' earned' : ''}">
-        ${renderGymBadgeSvg(c.gym.badge, has)}
-        <div><div>${c.gym.badge}</div><div style="font-size:10px;">${c.gym.leader}</div></div>
-      </div>`;
-    }).join('');
-    const curAv = TRAINER_AVATARS.find(a => a.slug === battleState.trainerAvatar) || TRAINER_AVATARS[0];
-    const bgmOptions = `<option value="auto"${battleState.bgmTrackMode === 'auto' ? ' selected' : ''}>อัตโนมัติตามฉาก</option>`
-      + Object.entries(BATTLE_BGM_TRACKS).map(([k, v]) => `<option value="${k}"${battleState.bgmTrackMode === k ? ' selected' : ''}>${v.label}</option>`).join('');
-    el.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:8px 10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <img src="${TRAINER_SPRITE(battleState.trainerAvatar)}" style="width:52px;height:52px;image-rendering:pixelated;background:#e2e8f0;border-radius:8px;">
-          <div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <b style="font-size:13.5px;color:#0f172a;">${getTrainerUsername()}</b>
-              <span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:999px;background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd;">${curAv.name} (ล็อกแล้ว)</span>
-            </div>
-            <div style="font-size:11.5px;color:#475569;">${stageMeta.chip}</div>
-          </div>
-        </div>
-        <div style="font-size:12px;font-weight:600;color:#1e293b;">Champion ${battleState.leagueWins} สมัย · ตอบถูก ${battleState.totalCorrect} · Cap Lv.${getCurrentLevelCap()}</div>
-      </div>
-      <div style="font-size:12px;font-weight:700;color:#0f172a;">เข็มกลัด ${reg.name} (${battleState.badges.length}/8)</div>
-      <div class="trainer-badge-grid" style="margin-bottom:10px;">${badgeGrid}</div>
-      <div style="padding:8px 10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-        <button type="button" class="gba-item-btn" style="margin:0;display:inline-flex;align-items:center;gap:5px;" onclick="openBattlePokedexModal()"><img class="game-ico" src="${ITEM_ICON('poke-ball')}" alt="">Pokédex (${Object.keys(battleState.seenMap || {}).length} เคยเจอ · ${Object.keys(battleState.caughtMap || {}).length} จับแล้ว)</button>
-        <button type="button" class="gba-item-btn" style="margin:0;display:inline-flex;align-items:center;gap:5px;" onclick="toggleBattleCutscenes()"><img class="game-ico" src="${ITEM_ICON('vs-seeker')}" alt="">คัตซีนบอส/ยิม: ${battleState.skipCutscenes ? 'ปิด (ข้ามอัตโนมัติ)' : 'เปิด'}</button>
-        <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#0f172a;">
-          <img class="game-ico" src="${ITEM_ICON('gb-sounds')}" alt="">เพลง BGM:
-          <select onchange="setBattleBgmTrackMode(this.value)" style="padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px;background:#fff;color:#0f172a;font-family:inherit;">${bgmOptions}</select>
-        </label>
-        <button type="button" class="gba-item-btn" style="margin:0;color:#dc2626;border-color:#fca5a5;" onclick="resetBattleAccountSave()">เริ่มเล่นใหม่</button>
-      </div>`;
+    renderPokemonTrainer(document.getElementById('gbaPanelTrainer'));
   }
 }
 
-function inspectPartyMon(idx) {
+function inspectPartyMon(idx, restoreFocus = false) {
   battleState.inspectedPartyIdx = idx;
   renderGbaActiveTabContent();
+  if (restoreFocus) document.getElementById(`pk-team-choice-${idx}`)?.focus({ preventScroll: true });
 }
 
 function applyStatusToTarget(target, code) {
@@ -29784,6 +29588,7 @@ function triggerEnemyCounterattack(prefixMsg) {
     if (mon.hp <= 0) {
       if (pSprite) pSprite.classList.add('anim-faint-drop');
       const aliveIdx = battleState.party.findIndex(m => m.hp > 0);
+      if (aliveIdx === -1) battleState.achievements.winRun = 0;
       if (aliveIdx === -1 && battleState.centerHealsLeft <= 0) {
         const penalty = Math.min(battleState.money, Math.round(battleState.money * 0.15));
         battleState.money -= penalty;
@@ -30147,6 +29952,7 @@ function confirmPendingEvolution(accept) {
       if (_pendingEvolution !== pending) return;
       mon.id = pending.toId;
       mon.name = pending.toName;
+      battleState.achievements.evolutions++;
       ensureMonStats(mon);
       mon.hp = mon.maxHp;
       battleState.caughtMap[mon.id] = { id: mon.id, name: mon.name, type: mon.type };
@@ -30572,6 +30378,8 @@ function useBagItem(itemId) {
     const resolveMs = battleDelay(1050 + (totalShakes - 1) * 600 + 550);
     setTimeout(() => {
       if (caught) {
+        battleState.achievements.captures++;
+        if (e.isShiny) battleState.achievements.shiny++;
         if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx caught';
         const vfxLayer = document.getElementById('battleVfxLayer');
         if (vfxLayer) {
@@ -30636,12 +30444,13 @@ function useBagItem(itemId) {
   }
 }
 
-function onBattleModeAnswer(isCorrect) {
+function onBattleModeAnswer(isCorrect, question) {
   if (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam') return;
   if (!battleState.enabled || !battleState.starterChosen) return;
   const mon = getActiveMon();
   if (!mon || mon.hp <= 0) return;
   if (!battleState.enemy || battleState.enemy.hp <= 0) spawnCurrentStageEnemy(false);
+  recordPokemonQuizAnswer(isCorrect, question);
 
   const pSprite = document.getElementById('battlePlayerSprite');
   const eSprite = document.getElementById('battleEnemySprite');
@@ -30857,6 +30666,9 @@ function onBattleModeAnswer(isCorrect) {
             syncBattleModeUI();
           }, battleDelay(1050));
         } else {
+          const progress = battleState.achievements;
+          progress.winRun++;
+          progress.bestWinRun = Math.max(progress.bestWinRun, progress.winRun);
           const stageReward = advanceStoryStageAfterWin();
           setBattleDialog(`${mon.name} ใช้ ${move.name}${effText} โค่น ${e.name}! (+${gainedExp} EXP)${stageReward}${expRes.activeLeveled ? ` Lv.${mon.level}` : ''}`);
           setTimeout(() => { if (eSprite) eSprite.classList.add('anim-faint-drop'); playBattleSfx('victory'); }, battleDelay(180));
@@ -30877,6 +30689,7 @@ function onBattleModeAnswer(isCorrect) {
   } else {
     battleState.turnCount = (battleState.turnCount || 0) + 1;
     battleState.streak = 0;
+    saveBattleState();
     triggerEnemyCounterattack('');
   }
 }
