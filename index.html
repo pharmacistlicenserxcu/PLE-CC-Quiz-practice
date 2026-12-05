@@ -8445,35 +8445,23 @@
     <!-- POKÉMON MODE v4 (MODERN /UNSLOP GBA/DS RPG) -->
     <div class="quiz-battle-arena" id="quizBattleArena">
       <div class="battle-frame">
-        <!-- Top Status Bar -->
-        <div class="battle-toolbar">
-          <span class="pk-battle-title"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="">Battle Quiz</span>
-          <div class="battle-toolbar-left">
-            <span class="battle-chip stage" id="battleStageChip">Kanto · Pewter City · ป่า 1/3</span>
-            <span class="battle-chip" id="battlePartnerBadge">Lv.1</span>
-            <span class="battle-chip money" id="battleMoneyBadge">₽ 300</span>
-            <details class="battle-quick-more">
-              <summary class="battle-chip battle-chip-btn" aria-label="ข้อมูลเกมเพิ่มเติม" title="ข้อมูลเกมเพิ่มเติม">•••</summary>
-              <div class="battle-quick-more-body">
-                <span class="battle-chip stage" id="battleLevelCapBadge">Cap Lv.12</span>
-                <span class="battle-chip streak" id="battleStreakBadge">Combo x0</span>
-                <button type="button" class="battle-chip battle-chip-btn" id="battlePokedexBadge" onclick="openBattlePokedexModal()" title="เปิด Pokédex (Seen / Caught)">
-                  <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="" style="width:14px;height:14px;image-rendering:pixelated;">
-                  <span><b id="battleCaughtCount">0</b></span>
-                </button>
-              </div>
-            </details>
+        <section class="battle-visual" aria-label="สนามต่อสู้">
+          <header class="duel-header">
+            <strong class="duel-glass duel-title"><span aria-hidden="true">⚔</span> Battle Quiz</strong>
+            <span class="duel-glass duel-place"><span aria-hidden="true">📍</span><span id="battleStageChip"></span></span>
+            <nav class="duel-tools" aria-label="คำสั่งสนาม">
+              <button type="button" class="duel-glass" id="btnBattleFly" aria-label="แผนที่และบิน" title="แผนที่และบิน" onclick="openBattleFlyModal()">🗺️</button>
+              <button type="button" class="duel-glass" id="btnDuelSettings" aria-label="ตั้งค่าหน้าต่อสู้" title="ตั้งค่า" onclick="document.getElementById('duelSettings').showModal()">⚙️</button>
+              <button type="button" class="duel-glass" aria-label="ออกจาก Battle Quiz" title="ออกจาก Battle Quiz" onclick="toggleBattleMode()">✕</button>
+            </nav>
+          </header>
+
+          <div hidden aria-hidden="true">
+            <span id="battlePartnerBadge"></span><span id="battleMoneyBadge"></span>
+            <span id="battleLevelCapBadge"></span><span id="battleStreakBadge"></span>
+            <button id="battlePokedexBadge" type="button"><b id="battleCaughtCount">0</b></button>
+            <span id="battleWinsText"></span>
           </div>
-          <div class="battle-toolbar-right">
-            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleLayout" onclick="toggleBattleLayout()" aria-label="สลับรูปแบบหน้าจอ" title="แบ่งจอซ้ายและขวา"><span aria-hidden="true">◫</span></button>
-            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleFly" onclick="openBattleFlyModal()" aria-label="เปิดแผนที่และบิน" title="แผนที่และบิน"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/town-map.png" alt=""></button>
-            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleRetreatOrChallenge" style="display:none;" onclick="toggleRetreatOrChallenge()">ฟาร์มป่า</button>
-            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleSpeed" onclick="toggleBattleFastMode()" title="ความเร็วแอนิเมชัน (1x / 2x)">1x</button>
-            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleBgm" onclick="toggleBattleBgm()" aria-label="เปิดหรือปิดเพลง" title="เปิด/ปิดเพลง"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/gb-sounds.png" alt=""></button>
-            <button type="button" class="battle-chip battle-chip-btn" id="btnBattleMute" onclick="toggleBattleMute()" aria-label="เปิดหรือปิดเสียง" title="เปิด/ปิดเสียง"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
-            <button type="button" class="battle-chip battle-chip-btn battle-exit-btn" onclick="toggleBattleMode()" aria-label="ออกจาก Battle Quiz" title="ออกจาก Battle Quiz">×</button>
-          </div>
-        </div>
 
         <!-- Top Screen: Full-Scale Battle Stage -->
         <div class="battle-stage" id="battleStage">
@@ -8602,21 +8590,21 @@
           </div>
         </div>
 
-        <!-- Bottom Deck -->
+          <footer class="duel-footer">
+            <button type="button" class="duel-glass duel-log" title="ดูบันทึกการต่อสู้" aria-haspopup="dialog" onclick="openDuelHistory()">
+              <span aria-hidden="true">✦</span><span id="battleDialogText" aria-live="polite">เลือกท่าและคำตอบเพื่อโจมตี</span><span aria-hidden="true">◴</span>
+            </button>
+            <button type="button" id="btnBattleRetreatOrChallenge" class="duel-glass" hidden onclick="toggleRetreatOrChallenge()"></button>
+          </footer>
+        </section>
         <div class="gba-deck">
-          <div class="gba-status-banner">
-            <span class="pk-dialog-icon"><img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt=""></span>
-            <span id="battleDialogText">เลือกท่าและคำตอบเพื่อโจมตี</span>
-            <span style="font-size:11.5px; color:#94a3b8; white-space:nowrap;" id="battleWinsText">ชนะ 0 · 0/8</span>
-          </div>
-
           <!-- Compact 5-Button Command Bar -->
           <div class="gba-cmd-bar">
-            <button type="button" class="gba-cmd-btn cmd-fight active-tab" id="gbaTabFight" onclick="switchGbaTab('fight')">FIGHT</button>
-            <button type="button" class="gba-cmd-btn cmd-bag" id="gbaTabBag" onclick="switchGbaTab('bag')">BAG</button>
-            <button type="button" class="gba-cmd-btn cmd-pokemon" id="gbaTabPokemon" onclick="switchGbaTab('pokemon')">POKéMON</button>
-            <button type="button" class="gba-cmd-btn cmd-mart" id="gbaTabMart" onclick="switchGbaTab('mart')">MART</button>
-            <button type="button" class="gba-cmd-btn cmd-trainer gba-cmd-trainer" id="gbaTabTrainer" onclick="switchGbaTab('trainer')">TRAINER</button>
+            <button type="button" class="gba-cmd-btn cmd-fight active-tab" id="gbaTabFight" aria-label="Fight" title="Fight" onclick="switchGbaTab('fight')"><span aria-hidden="true">⚔️</span><span class="battle-lbl-desktop">FIGHT</span></button>
+            <button type="button" class="gba-cmd-btn cmd-bag" id="gbaTabBag" aria-label="Bag" title="Bag" onclick="switchGbaTab('bag')"><span aria-hidden="true">🎒</span><span class="battle-lbl-desktop">BAG</span></button>
+            <button type="button" class="gba-cmd-btn cmd-pokemon" id="gbaTabPokemon" aria-label="Pokémon" title="Pokémon" onclick="switchGbaTab('pokemon')"><span aria-hidden="true">🔴</span><span class="battle-lbl-desktop">POKÉMON</span></button>
+            <button type="button" class="gba-cmd-btn cmd-mart" id="gbaTabMart" aria-label="Mart" title="Mart" onclick="switchGbaTab('mart')"><span aria-hidden="true">🏪</span><span class="battle-lbl-desktop">MART</span></button>
+            <button type="button" class="gba-cmd-btn cmd-trainer gba-cmd-trainer" id="gbaTabTrainer" aria-label="Trainer" title="Trainer" onclick="switchGbaTab('trainer')"><span aria-hidden="true">🧢</span><span class="battle-lbl-desktop">TRAINER</span></button>
           </div>
 
           <!-- Full-Width Quiz Question Box -->
@@ -8652,6 +8640,17 @@
       </div>
     </div>
 
+    <dialog class="duel-dialog" id="duelSettings" aria-labelledby="duelSettingsTitle">
+      <form method="dialog"><header><h2 id="duelSettingsTitle">ตั้งค่าหน้าต่อสู้</h2><button aria-label="ปิด">✕</button></header></form>
+      <button type="button" class="duel-setting" id="btnBattleLayout" onclick="toggleBattleLayout()">แบ่งจอซ้ายและขวา</button>
+      <button type="button" class="duel-setting" id="btnBattleBgm" onclick="toggleBattleBgm()">เพลงประกอบ</button>
+      <button type="button" class="duel-setting" id="btnBattleMute" onclick="toggleBattleMute()">เสียงเอฟเฟกต์</button>
+      <button type="button" class="duel-setting" onclick="this.closest('dialog').close();openBattlePokedexModal()">เปิด Pokédex ›</button>
+    </dialog>
+    <dialog class="duel-dialog" id="duelHistory" aria-labelledby="duelHistoryTitle">
+      <form method="dialog"><header><h2 id="duelHistoryTitle">บันทึกการต่อสู้</h2><button aria-label="ปิด">✕</button></header></form>
+      <ol id="duelHistoryList"></ol>
+    </dialog>
     <!-- Pokédex -->
     <dialog id="battlePokedexModal" class="pk-dex-dialog" aria-labelledby="pkDexTitle" onclose="finishPokemonDexClose()">
       <div class="pk-dex-shell">
@@ -29354,11 +29353,10 @@ function syncBattleModeUI() {
     const reg = BATTLE_REGIONS[battleState.regionIdx % BATTLE_REGIONS.length];
     const isBossStep = (battleState.badges.length >= reg.cities.length) || (battleState.stageStep >= 3);
     if (isBossStep) {
-      retreatBtn.style.display = 'inline-flex';
-      retreatBtn.textContent = battleState.farmingWild ? 'ท้าชิงต่อ' : 'ฟาร์มป่า';
-      retreatBtn.style.background = battleState.farmingWild ? '#dc2626' : '#1e293b';
+      retreatBtn.hidden = false;
+      retreatBtn.textContent = battleState.farmingWild ? '🏆 ท้าชิงต่อ' : '🌿 ฟาร์มป่า';
     } else {
-      retreatBtn.style.display = 'none';
+      retreatBtn.hidden = true;
     }
   }
 
@@ -29492,6 +29490,19 @@ function toggleBattleMute() {
 function setBattleDialog(msg) {
   const el = document.getElementById('battleDialogText');
   if (el) el.textContent = msg;
+  const feedback = document.getElementById('duelAnswerFeedback');
+  if (feedback) feedback.textContent = msg;
+  const list = document.getElementById('duelHistoryList');
+  if (list) {
+    const row = document.createElement('li');
+    row.textContent = msg;
+    list.prepend(row);
+    while (list.children.length > 30) list.lastElementChild.remove();
+  }
+}
+
+function openDuelHistory() {
+  document.getElementById('duelHistory')?.showModal();
 }
 
 function switchGbaTab(tab) {
