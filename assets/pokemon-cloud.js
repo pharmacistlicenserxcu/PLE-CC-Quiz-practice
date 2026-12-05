@@ -168,11 +168,27 @@ function schedulePokemonCloudWrite(state, delay = POKEMON_CLOUD_DELAY) {
   state.timer = setTimeout(() => writePokemonCloud(state), delay);
 }
 
-async function writePokemonCloud(state, keepalive = false) {
-  if (!pokemonCloudIsCurrent(state) || state.working || state.pending || !Number.isInteger(state.revision)) return;
-  if (state.status === 'sign_in') return;
+async function savePokemonCloudNow() {
+  const state = pokemonCloud;
+  if (!state || !pokemonCloudLogin() || !pokemonCloudIsCurrent(state)) return { ok: false, code: 'sign_in' };
+  if (state.pending) return { ok: false, code: 'conflict' };
+  if (state.working) return { ok: false, code: state.status === 'loading' ? 'loading' : 'saving' };
+  if (!Number.isInteger(state.revision)) return { ok: false, code: 'loading' };
   const meta = pokemonCloudMeta(state.key);
-  if (meta?.owner !== state.owner || !meta.dirty) return;
+  if (!meta || meta.owner !== state.owner) return { ok: false, code: 'sign_in' };
+  setPokemonCloudMeta(state, true);
+  clearTimeout(state.timer);
+  return writePokemonCloud(state);
+}
+
+async function writePokemonCloud(state, keepalive = false) {
+  if (!pokemonCloudIsCurrent(state)) return { ok: false, code: 'sign_in' };
+  if (state.working) return { ok: false, code: 'saving' };
+  if (state.pending) return { ok: false, code: 'conflict' };
+  if (!Number.isInteger(state.revision)) return { ok: false, code: 'loading' };
+  if (state.status === 'sign_in') return { ok: false, code: 'sign_in' };
+  const meta = pokemonCloudMeta(state.key);
+  if (meta?.owner !== state.owner || !meta.dirty) return { ok: false, code: 'unchanged' };
   const save = localStorage.getItem(state.key);
   if (!save || (!state.revision && !pokemonCloudHasProgress(save))) return;
   state.working = true;
@@ -183,7 +199,8 @@ async function writePokemonCloud(state, keepalive = false) {
   }, keepalive);
   if (!pokemonCloudIsCurrent(state)) return;
   state.working = false;
-  if (result.ok || (result.code === 'conflict' && result.save === save)) {
+  const saveAccepted = result.ok || (result.code === 'conflict' && result.save === save);
+  if (saveAccepted) {
     const changed = localStorage.getItem(state.key) !== save;
     state.revision = result.revision;
     state.savedAt = result.savedAt;
@@ -191,7 +208,7 @@ async function writePokemonCloud(state, keepalive = false) {
     state.status = 'ready';
     if (changed) schedulePokemonCloudWrite(state);
     window.dispatchEvent(new CustomEvent('pokemon-cloud-save', {
-      detail: { leaderboardSynced: result.leaderboardSynced !== false }
+      detail: { leaderboardSynced: result.leaderboardSynced !== false, leaderboardAutoShare: result.leaderboardAutoShare === true }
     }));
   } else if (result.code === 'conflict') {
     state.revision = result.revision;
@@ -200,9 +217,12 @@ async function writePokemonCloud(state, keepalive = false) {
     state.status = 'choice';
   } else {
     setPokemonCloudError(state, result);
-    return;
+    return { ok: false, code: result.code || 'unavailable' };
   }
   refreshPokemonCloudPanel();
+  return saveAccepted
+    ? { ok: true, leaderboardSynced: result.leaderboardSynced !== false, leaderboardAutoShare: result.leaderboardAutoShare === true }
+    : { ok: false, code: 'conflict' };
 }
 
 function setPokemonCloudError(state, result) {

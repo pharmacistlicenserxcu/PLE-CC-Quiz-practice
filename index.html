@@ -27461,7 +27461,6 @@ let battleState = {
   starterChosen: false,
   trainerAvatar: 'red',
   trainerName: '',
-  leaderboardOptIn: false,
   onboardRegionFilter: 'Kanto',
   season: 1,
   regionIdx: 0,
@@ -28201,7 +28200,6 @@ function resetBattleStateDefaults() {
   battleState.previewStarterId = null;
   battleState.trainerAvatar = 'red';
   battleState.trainerName = '';
-  battleState.leaderboardOptIn = false;
   battleState.onboardRegionFilter = 'Kanto';
   battleState.season = 1;
   battleState.regionIdx = 0;
@@ -28259,7 +28257,6 @@ function loadBattleState() {
       battleState.trainerName = (typeof p.trainerName === 'string' && p.trainerName.trim())
         ? Array.from(p.trainerName.trim()).slice(0, 24).join('')
         : String(currentUser?.displayName || currentUser?.username || 'Trainer').slice(0, 24);
-      battleState.leaderboardOptIn = p.leaderboardOptIn === true;
       battleState.season = Math.max(1, Number(p.season) || 1);
       battleState.regionIdx = Math.max(0, Number(p.regionIdx) || 0) % BATTLE_REGIONS.length;
       battleState.cityIdx = Math.max(0, Number(p.cityIdx) || 0);
@@ -28310,7 +28307,6 @@ function saveBattleState() {
       starterChosen: battleState.starterChosen,
       trainerAvatar: battleState.trainerAvatar,
       trainerName: battleState.trainerName || currentUser?.displayName || currentUser?.username || 'Trainer',
-      leaderboardOptIn: battleState.leaderboardOptIn === true,
       season: battleState.season,
       regionIdx: battleState.regionIdx,
       cityIdx: battleState.cityIdx,

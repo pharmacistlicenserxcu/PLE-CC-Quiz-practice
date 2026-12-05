@@ -32,7 +32,7 @@ function handlePokemonCloud_(data) {
         if (current.save === data.save) {
           const synced = pokemonCloudUpdateLeaderboard_(db, owner, JSON.parse(current.save), current.savedAt);
           return synced
-            ? { ok: true, revision: current.revision, savedAt: current.savedAt, leaderboardSynced: true }
+            ? { ok: true, revision: current.revision, savedAt: current.savedAt, leaderboardSynced: true, leaderboardAutoShare: true }
             : { ok: false, code: 'unavailable', revision: current.revision, savedAt: current.savedAt };
         }
         return { ok: false, code: 'conflict', ...current };
@@ -48,7 +48,7 @@ function handlePokemonCloud_(data) {
       if (!pokemonCloudUpdateLeaderboard_(db, owner, JSON.parse(data.save), savedAt)) {
         return { ok: false, code: 'unavailable', revision, savedAt };
       }
-      return { ok: true, revision, savedAt, leaderboardSynced: true };
+      return { ok: true, revision, savedAt, leaderboardSynced: true, leaderboardAutoShare: true };
     });
   } catch (_) {
     // Auth credentials, session tokens and save contents must never appear in logs.
@@ -184,7 +184,7 @@ function pokemonCloudLoad_(sheet, owner) {
 
 /**
  * Public trainer ranking. The private save/account sheets are never returned.
- * Only accounts that explicitly enable leaderboard sharing receive a public row.
+ * Every authenticated save with a selected starter publishes the limited public profile.
  */
 function pokemonCloudUpdateLeaderboard_(book, owner, save, savedAt) {
   try {
@@ -194,7 +194,7 @@ function pokemonCloudUpdateLeaderboard_(book, owner, save, savedAt) {
       sheet.appendRow(['Owner ID', 'Trainer name', 'Trainer avatar', 'Season', 'Region index', 'City index', 'Stage step', 'Badges', 'League wins', 'Wins', 'Party JSON', 'Updated at']);
     }
     const row = pokemonCloudRow_(sheet, owner);
-    if (!save || save.leaderboardOptIn !== true || save.starterChosen !== true) {
+    if (!save || save.starterChosen !== true) {
       if (row) sheet.deleteRow(row);
       CacheService.getScriptCache().remove('pokemon_public_leaderboard_v1');
       return true;
@@ -230,9 +230,9 @@ function pokemonCloudUpdateLeaderboard_(book, owner, save, savedAt) {
 function pokemonCloudLeaderboardGet_(data) {
   try {
     const book = pokemonCloudBook_(false);
-    if (!book) return { ok: true, entries: [], myEntry: null };
+    if (!book) return { ok: true, autoShare: true, entries: [], myEntry: null };
     let sheet = book.getSheetByName('Pokemon Leaderboard');
-    if (!sheet) return { ok: true, entries: [], myEntry: null };
+    if (!sheet) return { ok: true, autoShare: true, entries: [], myEntry: null };
     const cache = CacheService.getScriptCache();
     const cacheKey = 'pokemon_public_leaderboard_v1';
     let profiles = null;
@@ -301,6 +301,7 @@ function pokemonCloudLeaderboardGet_(data) {
     };
     return {
       ok: true,
+      autoShare: true,
       entries: profiles.slice(0, 50).map(publicEntry),
       myEntry: myOwner ? publicEntry(profiles.find(profile => profile.owner === myOwner)) : null
     };

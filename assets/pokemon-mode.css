@@ -705,8 +705,7 @@ button.duel-glass { cursor: pointer; }
   min-height: 36px; padding: 6px 9px; border: 1px solid #a9c5df; border-radius: 8px;
   color: var(--pk-ink); background: #fff; font: inherit;
 }
-.pk-lb-share .pk-lb-optin { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--pk-ink); font-size: 12px; }
-.pk-lb-optin input { width: 18px; height: 18px; accent-color: #2867b2; }
+.pk-lb-auto-share { flex: 1 1 230px; margin: 0; color: var(--pk-muted); font-size: 12px; line-height: 1.4; }
 .pk-lb-status { min-height: 20px; margin: 2px 5px 8px !important; color: var(--pk-muted); font-size: 12px; }
 .pk-lb-list { display: grid; gap: 6px; max-height: min(62vh,560px); overflow: auto; overscroll-behavior: contain; padding: 2px 3px 5px; }
 .pk-lb-row {
@@ -738,6 +737,7 @@ button.duel-glass { cursor: pointer; }
   .pk-lb-share { align-items: stretch; }
   .pk-lb-share > label:first-child { width: 100%; }
   .pk-lb-share .pk-primary { width: 100%; }
+  .pk-lb-auto-share { flex-basis: 100%; }
   .pk-lb-row { padding: 6px; }
   .pk-lb-identity > span { font-size: 10px; }
   .pk-lb-team { gap: 2px; }
