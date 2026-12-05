@@ -27,6 +27,11 @@ function pokemonMenuIcon(slug, css = '') {
   return `<img class="pk-item-sprite ${css}" src="${ITEM_ICON(slug)}" alt="" draggable="false">`;
 }
 
+function pokemonTypeIcons(pokemon, css = '') {
+  const types = getPokemonTypes(pokemon);
+  return (types.length ? types : ['Normal']).map(type => typeIconMarkup(type, css)).join(' ');
+}
+
 const pokemonUiPaths = {
   fight: '<path d="m4 3 5 1 11 11-5 5L4 9 4 3Zm13 13 4 4M4 20l4-4m2-9 5-4 5 1-1 5-4 4"/>',
   bag: '<rect x="4" y="7" width="16" height="14" rx="4"/><path d="M9 7V5a3 3 0 0 1 6 0v2M4 13h16m-10 0v3h4v-3"/>',
@@ -161,7 +166,7 @@ function renderPokemonTeam(el) {
       </button>`).join('')}
     </div>
     <section class="pk-panel pk-team-inspect">
-      ${pokemonSectionTitle(`${escapeHtml(mon.name)} <small>Lv.${mon.level}</small>${mon.isShiny ? ' <span class="battle-shiny-badge">SHINY</span>' : ''}`, 'pokemon', typeIconMarkup(mon.type, 'battle-type-icon'))}
+      ${pokemonSectionTitle(`${escapeHtml(mon.name)} <small>Lv.${mon.level}</small>${mon.isShiny ? ' <span class="battle-shiny-badge">SHINY</span>' : ''}`, 'pokemon', `<span class="pk-type-pair">${pokemonTypeIcons(mon, 'battle-type-icon')}</span>`)}
       <div class="pk-team-main">
         <button type="button" class="pk-pedestal" aria-label="ขยายภาพและข้อมูล ${escapeHtml(mon.name)}" onclick="openMonZoomModal('party', ${index})"><img id="inspMonAnimImg" alt="${escapeHtml(mon.name)}"></button>
         <div class="pk-team-data">
@@ -178,7 +183,7 @@ function renderPokemonTeam(el) {
     <section class="pk-panel pk-moves">
       ${pokemonSectionTitle(`ท่าที่จำได้ (${moves.length}/4)`, 'fight', '<span class="pk-tag">Exp. Share 50%</span>')}
       ${moves.map(move => {
-        const info = formatDetailedMoveDesc(move, battleState.enemy?.type);
+        const info = formatDetailedMoveDesc(move, battleState.enemy);
         return `<details class="pk-move"><summary>${typeIconMarkup(move.type)} <strong>${escapeHtml(move.name)}</strong><span>${info.baseLine}</span></summary><p>${escapeHtml(info.detail)}</p></details>`;
       }).join('')}
     </section>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v204';
+const CACHE_NAME = 'ple-cc-quiz-practice-v205';
 const GYM_BADGE_REGIONS = ['kanto', 'johto', 'hoenn', 'sinnoh', 'unova', 'kalos', 'alola', 'galar', 'paldea'];
 const ASSETS = [
   './',
@@ -7,6 +7,12 @@ const ASSETS = [
   './assets/pokemon-mode.js',
   './images/battle_bg/menu_town.webp',
   './images/battle_bg/battle_meadow.webp',
+  './images/battle_bg/battle-coastal-bluffs.webp',
+  './images/battle_bg/battle-snowy-peaks.webp',
+  './images/battle_bg/battle-volcanic-ridge.webp',
+  './images/battle_bg/battle-desert-canyon.webp',
+  './images/battle_bg/battle-temple-ruins.webp',
+  './images/battle_bg/battle-city-at-night.webp',
   ...GYM_BADGE_REGIONS.flatMap(region =>
     Array.from({ length: 8 }, (_, index) => `./images/gym_badges/${region}-${index + 1}.webp`)
   ),

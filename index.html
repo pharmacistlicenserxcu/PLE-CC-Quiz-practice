@@ -8447,13 +8447,6 @@
             <div class="battle-team-balls" id="battleEnemyTeamBalls"></div>
           </div>
 
-          <!-- Enemy Sprite (Top-Right Pad) -->
-          <img class="battle-sprite-enemy" id="battleEnemySprite" src="" alt="Enemy Pokémon">
-          <img class="battle-pokeball-fx" id="battlePokeballFx" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Pokéball">
-
-          <!-- Player Sprite (Bottom-Left Pad) -->
-          <img class="battle-sprite-player" id="battlePlayerSprite" src="" alt="Partner Pokémon">
-
           <!-- Player HUD (Bottom-Right) -->
           <div class="battle-hud player">
             <div class="battle-hud-top">
@@ -8478,19 +8471,28 @@
             </div>
           </div>
 
-          <!-- Enemy Trainer Cut-In -->
-          <div class="battle-trainer-cutin" id="battleTrainerCutin">
-            <img id="battleCutinImg" src="" alt="Trainer">
-            <div class="battle-trainer-cutin-text" id="battleCutinText"></div>
-          </div>
+          <div class="battle-field" id="battleField">
+            <!-- Enemy Sprite (Top-Right Pad) -->
+            <img class="battle-sprite-enemy" id="battleEnemySprite" src="" alt="Enemy Pokémon">
+            <img class="battle-pokeball-fx" id="battlePokeballFx" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="Pokéball">
 
-          <!-- Skill VFX & Floating Damage Layer -->
-          <div class="battle-vfx-layer" id="battleVfxLayer">
-            <canvas class="battle-vfx-canvas" id="battleVfxCanvas"></canvas>
-          </div>
+            <!-- Player Sprite (Bottom-Left Pad) -->
+            <img class="battle-sprite-player" id="battlePlayerSprite" src="" alt="Partner Pokémon">
 
-          <!-- Subtle Route Banner -->
-          <div class="battle-route-toast" id="battleRouteToast"></div>
+            <!-- Enemy Trainer Cut-In -->
+            <div class="battle-trainer-cutin" id="battleTrainerCutin">
+              <img id="battleCutinImg" src="" alt="Trainer">
+              <div class="battle-trainer-cutin-text" id="battleCutinText"></div>
+            </div>
+
+            <!-- Skill VFX & Floating Damage Layer -->
+            <div class="battle-vfx-layer" id="battleVfxLayer">
+              <canvas class="battle-vfx-canvas" id="battleVfxCanvas"></canvas>
+            </div>
+
+            <!-- Subtle Route Banner -->
+            <div class="battle-route-toast" id="battleRouteToast"></div>
+          </div>
 
           <!-- GBA Boss / Gym Cutscene Overlay -->
           <div class="battle-cutscene-overlay" id="battleCutsceneOverlay">
@@ -26939,33 +26941,54 @@ const REGIONAL_STARTERS = [
   { id: 912, region: 'Paldea', name: 'Quaxly', type: 'Water', evolvesTo: { lv: 16, id: 913, name: 'Quaxwell', next: { lv: 36, id: 914, name: 'Quaquaval' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam', kind: 'dmg' }, { name: 'Peck', type: 'Flying', power: 29, style: 'slash', kind: 'dmg' }] }
 ];
 
+// Type matchup data from PokeAPI/pokeapi data/v2/csv/type_efficacy.csv.
 const TYPE_CHART = {
-  Normal: { strong: [], weak: ['Rock', 'Ghost', 'Steel'] },
-  Fire: { strong: ['Grass', 'Ice', 'Bug', 'Steel'], weak: ['Fire', 'Water', 'Rock', 'Dragon'] },
-  Water: { strong: ['Fire', 'Ground', 'Rock'], weak: ['Water', 'Grass', 'Dragon'] },
-  Electric: { strong: ['Water', 'Flying'], weak: ['Electric', 'Grass', 'Dragon', 'Ground'] },
-  Grass: { strong: ['Water', 'Ground', 'Rock'], weak: ['Fire', 'Grass', 'Poison', 'Flying', 'Bug', 'Dragon', 'Steel'] },
-  Ice: { strong: ['Grass', 'Ground', 'Flying', 'Dragon'], weak: ['Fire', 'Water', 'Ice', 'Steel'] },
-  Fighting: { strong: ['Normal', 'Ice', 'Rock', 'Dark', 'Steel'], weak: ['Poison', 'Flying', 'Psychic', 'Bug', 'Fairy', 'Ghost'] },
-  Poison: { strong: ['Grass', 'Fairy'], weak: ['Poison', 'Ground', 'Rock', 'Ghost', 'Steel'] },
-  Ground: { strong: ['Fire', 'Electric', 'Poison', 'Rock', 'Steel'], weak: ['Grass', 'Bug', 'Flying'] },
-  Flying: { strong: ['Grass', 'Fighting', 'Bug'], weak: ['Electric', 'Rock', 'Steel'] },
-  Psychic: { strong: ['Fighting', 'Poison'], weak: ['Psychic', 'Steel', 'Dark'] },
-  Bug: { strong: ['Grass', 'Psychic', 'Dark'], weak: ['Fire', 'Fighting', 'Poison', 'Flying', 'Ghost', 'Steel', 'Fairy'] },
-  Rock: { strong: ['Fire', 'Ice', 'Flying', 'Bug'], weak: ['Fighting', 'Ground', 'Steel'] },
-  Ghost: { strong: ['Psychic', 'Ghost'], weak: ['Dark', 'Normal'] },
-  Dragon: { strong: ['Dragon'], weak: ['Steel', 'Fairy'] },
-  Dark: { strong: ['Psychic', 'Ghost'], weak: ['Fighting', 'Dark', 'Fairy'] },
-  Steel: { strong: ['Ice', 'Rock', 'Fairy'], weak: ['Fire', 'Water', 'Electric', 'Steel'] },
-  Fairy: { strong: ['Fighting', 'Dragon', 'Dark'], weak: ['Fire', 'Poison', 'Steel'] }
+  Normal: { strong: [], weak: ['Rock', 'Steel'], immune: ['Ghost'] },
+  Fighting: { strong: ['Normal', 'Rock', 'Steel', 'Ice', 'Dark'], weak: ['Flying', 'Poison', 'Bug', 'Psychic', 'Fairy'], immune: ['Ghost'] },
+  Flying: { strong: ['Fighting', 'Bug', 'Grass'], weak: ['Rock', 'Steel', 'Electric'], immune: [] },
+  Poison: { strong: ['Grass', 'Fairy'], weak: ['Poison', 'Ground', 'Rock', 'Ghost'], immune: ['Steel'] },
+  Ground: { strong: ['Poison', 'Rock', 'Steel', 'Fire', 'Electric'], weak: ['Bug', 'Grass'], immune: ['Flying'] },
+  Rock: { strong: ['Flying', 'Bug', 'Fire', 'Ice'], weak: ['Fighting', 'Ground', 'Steel'], immune: [] },
+  Bug: { strong: ['Grass', 'Psychic', 'Dark'], weak: ['Fighting', 'Flying', 'Poison', 'Ghost', 'Steel', 'Fire', 'Fairy'], immune: [] },
+  Ghost: { strong: ['Ghost', 'Psychic'], weak: ['Dark'], immune: ['Normal'] },
+  Steel: { strong: ['Rock', 'Ice', 'Fairy'], weak: ['Steel', 'Fire', 'Water', 'Electric'], immune: [] },
+  Fire: { strong: ['Bug', 'Steel', 'Grass', 'Ice'], weak: ['Rock', 'Fire', 'Water', 'Dragon'], immune: [] },
+  Water: { strong: ['Ground', 'Rock', 'Fire'], weak: ['Water', 'Grass', 'Dragon'], immune: [] },
+  Grass: { strong: ['Ground', 'Rock', 'Water'], weak: ['Flying', 'Poison', 'Bug', 'Steel', 'Fire', 'Grass', 'Dragon'], immune: [] },
+  Electric: { strong: ['Flying', 'Water'], weak: ['Grass', 'Electric', 'Dragon'], immune: ['Ground'] },
+  Psychic: { strong: ['Fighting', 'Poison'], weak: ['Steel', 'Psychic'], immune: ['Dark'] },
+  Ice: { strong: ['Flying', 'Ground', 'Grass', 'Dragon'], weak: ['Steel', 'Fire', 'Water', 'Ice'], immune: [] },
+  Dragon: { strong: ['Dragon'], weak: ['Steel'], immune: ['Fairy'] },
+  Dark: { strong: ['Ghost', 'Psychic'], weak: ['Fighting', 'Dark', 'Fairy'], immune: [] },
+  Fairy: { strong: ['Fighting', 'Dragon', 'Dark'], weak: ['Poison', 'Steel', 'Fire'], immune: [] },
 };
 
-function getTypeMultiplier(moveType, defType) {
+function getPokemonTypes(pokemon) {
+  if (typeof pokemon === 'string') return pokemon.split('/').map(type => type.trim()).filter(Boolean);
+  if (Array.isArray(pokemon)) return pokemon;
+  if (!pokemon) return [];
+  const data = _pokedexStatsDb?.[pokemon.id];
+  if (data?.t?.length) return data.t;
+  return Array.isArray(pokemon.types) && pokemon.types.length ? pokemon.types : getPokemonTypes(pokemon.type);
+}
+
+function getTypeMultiplier(moveType, defender) {
+  if (moveType === 'Ground' && defender?.ability === 'Levitate') return 0;
   const chart = TYPE_CHART[moveType];
-  if (!chart || !defType) return 1.0;
-  if (chart.strong.includes(defType)) return 2.0;
-  if (chart.weak.includes(defType)) return 0.5;
-  return 1.0;
+  if (!chart) return 1;
+  return [...new Set(getPokemonTypes(defender))].reduce((factor, type) => {
+    if (chart.immune.includes(type)) return 0;
+    if (chart.strong.includes(type)) return factor * 2;
+    if (chart.weak.includes(type)) return factor * 0.5;
+    return factor;
+  }, 1);
+}
+
+function formatBattleTypeEffect(multiplier) {
+  if (multiplier === 0) return 'ไม่มีผล 0×';
+  if (multiplier > 1) return `ได้เปรียบธาตุ ${multiplier}×`;
+  if (multiplier < 1) return `เสียเปรียบธาตุ ${multiplier}×`;
+  return 'ปกติ 1×';
 }
 
 const RARITY_POOLS = {
@@ -27534,7 +27557,7 @@ function ensureMonTraits(mon) {
   return mon;
 }
 
-function formatDetailedMoveDesc(mv, enemyType) {
+function formatDetailedMoveDesc(mv, defender) {
   if (!mv) return '';
   const defs = getMoveDefaults(mv);
   const pp = mv.pp != null ? mv.pp : defs.maxPp;
@@ -27542,11 +27565,10 @@ function formatDetailedMoveDesc(mv, enemyType) {
   const dc = getMoveDamageClass(mv);
   const cat = mv.kind === 'buff' ? 'บัฟ Stat Stage' : (mv.kind === 'crit' ? 'เพิ่มคริติคอล' : (mv.kind === 'heal' ? 'ฟื้นฟู HP' : (mv.kind === 'status' ? 'สร้างสถานะผิดปกติ' : (dc === 'special' ? 'โจมตีพิเศษ (Sp.ATK)' : 'โจมตีกายภาพ (ATK)'))));
   let effTxt = '';
-  if (enemyType && (!mv.kind || mv.kind === 'dmg')) {
-    const mult = getTypeMultiplier(mv.type, enemyType);
-    if (mult > 1) effTxt = ' · <b style="color:#16a34a;">ได้เปรียบธาตุ 2x</b>';
-    else if (mult < 1) effTxt = ' · <b style="color:#dc2626;">เสียเปรียบธาตุ 0.5x</b>';
-    else effTxt = ' · ปกติ 1x';
+  if (defender && (!mv.kind || mv.kind === 'dmg')) {
+    const mult = getTypeMultiplier(mv.type, defender);
+    const tone = mult > 1 ? '#15803d' : mult < 1 ? '#b91c1c' : '#475569';
+    effTxt = ` · <b style="color:${tone};">${formatBattleTypeEffect(mult)}</b>`;
   }
   const baseLine = `${cat}${mv.power ? ` · Power ${mv.power}` : ''} · Acc ${acc}% · PP ${pp}/${defs.maxPp}${effTxt}`;
   return { baseLine, detail: mv.desc || 'ท่าโจมตีมาตรฐาน' };
@@ -27933,7 +27955,7 @@ function pickBestDefaultMoveIdx(mon, enemy) {
   let bestScore = -1;
   moves.forEach((m, i) => {
     if (m.kind && m.kind !== 'dmg') return;
-    const mult = enemy ? getTypeMultiplier(m.type, enemy.type) : 1;
+    const mult = enemy ? getTypeMultiplier(m.type, enemy) : 1;
     const score = (m.power || 25) * mult;
     if (score > bestScore) { bestScore = score; bestIdx = i; }
   });
@@ -28167,7 +28189,21 @@ function toggleFlyZoneExpand(zKey) {
   openBattleFlyModal();
 }
 
+const BATTLE_CITY_ART = {
+  'Vermilion City': 'battle-coastal-bluffs.webp',
+  Hulbury: 'battle-coastal-bluffs.webp',
+  'Snowpoint City': 'battle-snowy-peaks.webp',
+  Glaseado: 'battle-snowy-peaks.webp',
+  'Cinnabar Island': 'battle-volcanic-ridge.webp',
+  'Lavaridge Town': 'battle-volcanic-ridge.webp',
+  'Stow-on-Side': 'battle-desert-canyon.webp',
+  'Ecruteak City': 'battle-temple-ruins.webp',
+  'Lumiose City': 'battle-city-at-night.webp',
+  Levincia: 'battle-city-at-night.webp'
+};
+
 function getBattleFlyArtwork(city, regionIdx, cityIdx) {
+  if (city && BATTLE_CITY_ART[city.name]) return BATTLE_CITY_ART[city.name];
   const name = String(city && city.name || '').toLowerCase();
   if (/league|plateau|stadium|arena/.test(name)) return 'ref_arena.jpg';
   if (/snow|ice|glaseado|mountain|mt\.?\s|summit/.test(name)) return 'ref_mountain.jpg';
@@ -28188,6 +28224,7 @@ function getBattleStageArtwork(stageMeta) {
   if (!stageMeta) return 'battle_meadow.webp';
   if (stageMeta.mode === 'league') return 'bg_league.jpg';
   if (stageMeta.mode === 'gym') return 'bg_gym.jpg';
+  if (stageMeta.city && BATTLE_CITY_ART[stageMeta.city.name]) return BATTLE_CITY_ART[stageMeta.city.name];
   const supportedBattlefields = new Set(['bg_meadow.jpg', 'bg_forest.jpg', 'bg_lake.jpg', 'bg_cave.jpg']);
   const biome = String(stageMeta.biome || (stageMeta.city && stageMeta.city.biome) || 'bg_meadow.jpg');
   return biome !== 'bg_meadow.jpg' && supportedBattlefields.has(biome) ? biome : 'battle_meadow.webp';
@@ -29055,7 +29092,7 @@ function syncBattleModeUI() {
 
           body.innerHTML = `<div class="pk-onboard-regions" aria-label="ภูมิภาค">${regTabsHtml}</div>
             ${starterCarouselHtml}
-            <div class="onboard-carousel-meta"><strong>${previewMon.name}</strong><span>${typeIconMarkup(previewMon.type)} · Lv.1 · ${previewMon.region}</span></div>
+            <div class="onboard-carousel-meta"><strong>${previewMon.name}</strong><span>${pokemonTypeIcons(previewMon)} · Lv.1 · ${previewMon.region}</span></div>
             <div class="pk-onboard-actions">
               <button type="button" class="pk-button" onclick="setOnboardStep(1)">← เปลี่ยน Trainer</button>
               <button type="button" class="pk-button pk-primary" onclick="chooseFirstStarter(${previewMon.id})">เลือก ${previewMon.name}!</button>
@@ -29075,10 +29112,11 @@ function syncBattleModeUI() {
 
   const stageMeta = getCurrentStageMeta();
   const stageEl = document.getElementById('battleStage');
-  if (stageEl) {
+  const fieldEl = document.getElementById('battleField');
+  if (stageEl && fieldEl) {
     const art = getBattleStageArtwork(stageMeta);
-    stageEl.classList.toggle('pk-battle-meadow', art === 'battle_meadow.webp');
-    stageEl.style.backgroundImage = `url('./images/battle_bg/${art}'), url('./images/battle_bg/bg_meadow.jpg')`;
+    stageEl.classList.toggle('pk-battle-meadow', art.endsWith('.webp'));
+    fieldEl.style.backgroundImage = `url('./images/battle_bg/${art}'), url('./images/battle_bg/bg_meadow.jpg')`;
   }
 
   // Retreat / Challenge toggle button
@@ -29155,7 +29193,7 @@ function syncBattleModeUI() {
 
   document.getElementById('battlePlayerName').textContent = mon.name;
   document.getElementById('battlePlayerLv').textContent = `Lv.${mon.level}`;
-  document.getElementById('battlePlayerType').innerHTML = typeIconMarkup(mon.type, 'battle-type-icon');
+  document.getElementById('battlePlayerType').innerHTML = pokemonTypeIcons(mon, 'battle-type-icon');
   const heldItemMount = document.getElementById('battlePlayerHeldItem');
   heldItemMount.innerHTML = pokemonHeldItemIcon(mon);
   heldItemMount.hidden = !heldItemMount.firstElementChild;
@@ -29170,7 +29208,7 @@ function syncBattleModeUI() {
 
   document.getElementById('battleEnemyName').textContent = e.ownerLabel ? `${e.ownerLabel}: ${e.name}` : e.name;
   document.getElementById('battleEnemyLv').textContent = `Lv.${e.level}`;
-  document.getElementById('battleEnemyType').innerHTML = typeIconMarkup(e.type, 'battle-type-icon');
+  document.getElementById('battleEnemyType').innerHTML = pokemonTypeIcons(e, 'battle-type-icon');
   const eShiny = document.getElementById('battleEnemyShiny');
   if (eShiny) eShiny.style.display = e.isShiny ? 'inline-block' : 'none';
   const rBadge = document.getElementById('battleEnemyRarity');
@@ -29330,8 +29368,8 @@ function renderGbaActiveTabContent() {
     let moveStripHtml = '<div class="gba-move-strip">';
     monMoves.forEach((m, idx) => {
       const isAct = idx === selMoveIdx;
-      const eff = (battleState.enemy && (!m.kind || m.kind === 'dmg')) ? getTypeMultiplier(m.type, battleState.enemy.type) : 1;
-      const effStr = (m.kind === 'buff' || m.kind === 'crit') ? 'BUFF' : (m.kind === 'heal' ? 'HEAL' : (m.kind === 'status' ? (m.statusEffect ? m.statusEffect.code : 'STAT') : (eff > 1 ? '2x' : (eff < 1 ? '0.5x' : ''))));
+      const eff = (battleState.enemy && (!m.kind || m.kind === 'dmg')) ? getTypeMultiplier(m.type, battleState.enemy) : 1;
+      const effStr = (m.kind === 'buff' || m.kind === 'crit') ? 'BUFF' : (m.kind === 'heal' ? 'HEAL' : (m.kind === 'status' ? (m.statusEffect ? m.statusEffect.code : 'STAT') : eff === 1 ? '' : `${eff}×`));
       const ppTxt = `${m.pp != null ? m.pp : (m.maxPp || 15)}/${m.maxPp || 15}`;
       const meta = effStr ? `${effStr} · ${ppTxt}` : ppTxt;
       const st = TYPE_STYLE_MAP[m.type] || TYPE_STYLE_MAP.Normal;
@@ -29348,9 +29386,9 @@ function renderGbaActiveTabContent() {
     if (curMove) {
       const stCur = TYPE_STYLE_MAP[curMove.type] || TYPE_STYLE_MAP.Normal;
       const catLabel = curMove.kind === 'buff' ? 'บัฟ' : (curMove.kind === 'crit' ? 'คริติคอล' : (curMove.kind === 'heal' ? 'ฟื้นฟู' : (curMove.kind === 'status' ? 'สถานะ' : 'โจมตี')));
-      const effCur = (battleState.enemy && (!curMove.kind || curMove.kind === 'dmg')) ? getTypeMultiplier(curMove.type, battleState.enemy.type) : 1;
+      const effCur = (battleState.enemy && (!curMove.kind || curMove.kind === 'dmg')) ? getTypeMultiplier(curMove.type, battleState.enemy) : 1;
       const effBadge = (!curMove.kind || curMove.kind === 'dmg')
-        ? (effCur > 1 ? ' · <b style="color:#16a34a;">ชนะทาง 2x</b>' : (effCur < 1 ? ' · <b style="color:#dc2626;">แพ้ทาง 0.5x</b>' : ''))
+        ? ` · <b style="color:${effCur > 1 ? '#15803d' : effCur < 1 ? '#b91c1c' : '#475569'};">${formatBattleTypeEffect(effCur)}</b>`
         : '';
       const pwrTxt = (!curMove.kind || curMove.kind === 'dmg') ? `Power ${curMove.power || 25}` : catLabel;
       const accTxt = `Acc ${curMove.acc || 100}% · PP ${curMove.pp != null ? curMove.pp : (curMove.maxPp || 15)}/${curMove.maxPp || 15}`;
@@ -29410,6 +29448,8 @@ function inspectPartyMon(idx, restoreFocus = false) {
   if (restoreFocus) document.getElementById(`pk-team-choice-${idx}`)?.focus({ preventScroll: true });
 }
 
+const STATUS_TYPE_IMMUNITIES = { PSN: ['Poison', 'Steel'], BRN: ['Fire'], PAR: ['Electric'], FRZ: ['Ice'] };
+
 function applyStatusToTarget(target, code) {
   if (!target || !code) return false;
   if (code === 'CONFUSE') {
@@ -29418,7 +29458,7 @@ function applyStatusToTarget(target, code) {
     target.confuseTurns = 1 + Math.floor(Math.random() * 4);
     return true;
   }
-  if (target.status) return false;
+  if (target.status || STATUS_TYPE_IMMUNITIES[code]?.some(type => getPokemonTypes(target).includes(type))) return false;
   target.status = code;
   if (code === 'SLP') target.slpTurns = 1 + Math.floor(Math.random() * 2);
   return true;
@@ -29514,19 +29554,21 @@ function triggerEnemyCounterattack(prefixMsg) {
 
   const pSprite = document.getElementById('battlePlayerSprite');
   const eSprite = document.getElementById('battleEnemySprite');
-  let typeMult = getTypeMultiplier(e.type, mon.type);
-  if (mon.ability === 'Levitate' && String(e.type).toLowerCase() === 'ground') typeMult = 0;
+  const enemyMove = MOVE_DEX[e.move];
+  const enemyMoveType = enemyMove?.type || e.type;
+  const typeMult = getTypeMultiplier(enemyMoveType, mon);
+  const stab = getPokemonTypes(e).includes(enemyMoveType) ? 1.5 : 1;
   const rawBase = 16 + Math.floor(Math.random() * 8) + Math.max(0, e.level - mon.level) * 2;
-  const isSpecialEnemy = ['Fire','Water','Grass','Electric','Ice','Psychic','Dragon','Dark','Fairy','Ghost'].includes(e.type);
+  const isSpecialEnemy = getMoveDamageClass(enemyMove || { type: enemyMoveType }) === 'special';
   const monDefStat = isSpecialEnemy ? (mon.spDef || mon.def || 15) : (mon.def || 15);
   const defStage = getStageMult(mon.stages ? (isSpecialEnemy ? mon.stages.spDef : mon.stages.def) : 0);
   const eAtkStage = getStageMult(e.stages ? (isSpecialEnemy ? e.stages.spAtk : e.stages.atk) : 0);
   const defScale = 1 + (monDefStat * defStage) / 140;
   const brnMult = (!isSpecialEnemy && e.status === 'BRN') ? 0.8 : 1.0;
-  const thickFatMult = (mon.ability === 'ThickFat' && (e.type === 'Fire' || e.type === 'Ice')) ? 0.65 : 1.0;
+  const thickFatMult = (mon.ability === 'ThickFat' && (enemyMoveType === 'Fire' || enemyMoveType === 'Ice')) ? 0.65 : 1.0;
   const shieldMult = mon.nextDefMult || 1.0;
   mon.nextDefMult = 1.0;
-  let enemyDmg = typeMult === 0 ? 0 : Math.max(8, Math.round((rawBase * (e.atkMult || 1) * eAtkStage * brnMult * thickFatMult * shieldMult * typeMult) / defScale));
+  let enemyDmg = typeMult === 0 ? 0 : Math.max(1, Math.round((rawBase * (e.atkMult || 1) * eAtkStage * brnMult * thickFatMult * shieldMult * typeMult * stab) / defScale));
 
   triggerBattleAnim(eSprite, 'anim-lunge-left');
   playPokemonCry(e.id);
@@ -29550,7 +29592,7 @@ function triggerEnemyCounterattack(prefixMsg) {
 
     let statusNote = '';
     if (mon.hp > 0 && !mon.status && enemyDmg > 0 && Math.random() < 0.15) {
-      const eType = String(e.type || '').toLowerCase();
+      const eType = String(enemyMoveType || '').toLowerCase();
       const procCode = eType === 'poison' ? 'PSN' : (eType === 'fire' ? 'BRN' : (eType === 'electric' ? 'PAR' : (eType === 'ice' ? 'FRZ' : ((eType === 'grass' || eType === 'psychic') ? 'SLP' : ''))));
       if (procCode && applyStatusToTarget(mon, procCode)) {
         statusNote = ` · ติดสถานะ ${procCode}!`;
@@ -29559,7 +29601,7 @@ function triggerEnemyCounterattack(prefixMsg) {
         }
       }
     }
-    if (mon.hp > 0 && !isSpecialEnemy && mon.ability === 'Static' && !e.status && Math.random() < 0.2) {
+    if (mon.hp > 0 && enemyDmg > 0 && !isSpecialEnemy && mon.ability === 'Static' && !e.status && Math.random() < 0.2) {
       if (applyStatusToTarget(e, 'PAR')) statusNote += ` · Static ทำให้ ${e.name} ติด PAR!`;
     }
     const dotNote = mon.hp > 0 ? processEndOfTurnStatus(mon, 'player') : '';
@@ -29991,7 +30033,7 @@ function openMonZoomModal(source, idx) {
     </div>
     <div style="font-size:11.5px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px;display:grid;gap:4px;max-height:160px;overflow-y:auto;">
       <b style="color:#0f172a;">ท่าที่จำได้ (${getMonMoves(mon).length}/4)</b>
-      ${getMonMoves(mon).map(mv => { const info = formatDetailedMoveDesc(mv, battleState.enemy && battleState.enemy.type); return `<div>• ${typeIconMarkup(mv.type)} <b>${mv.name}</b> — ${info.baseLine}<br><span style="color:#64748b;padding-left:10px;">${info.detail}</span></div>`; }).join('')}
+      ${getMonMoves(mon).map(mv => { const info = formatDetailedMoveDesc(mv, battleState.enemy); return `<div>• ${typeIconMarkup(mv.type)} <b>${mv.name}</b> — ${info.baseLine}<br><span style="color:#64748b;padding-left:10px;">${info.detail}</span></div>`; }).join('')}
     </div>
     ${source === 'box' ? `<button type="button" class="gba-item-btn primary" onclick="closeMonZoomModal();swapBoxWithParty(${idx});">ย้าย ${mon.name} เข้าทีมปัจจุบัน</button>` : ''}`;
   modal.style.display = 'flex';
@@ -30013,7 +30055,7 @@ function showMoveLearnOverlay(partyIdx, mon, newMove) {
   const slots = document.getElementById('battleMoveLearnSlots');
   if (!ov || !slots) return;
   const stNew = TYPE_STYLE_MAP[newMove.type] || TYPE_STYLE_MAP.Normal;
-  const enemyType = battleState.enemy && battleState.enemy.type;
+  const enemyType = battleState.enemy;
   const newInfo = formatDetailedMoveDesc(newMove, enemyType);
   title.textContent = `${mon.name} ต้องการเรียนรู้ท่า ${newMove.name}!`;
   desc.innerHTML = `<div style="background:rgba(255,255,255,0.12);border:1.5px solid rgba(250,204,21,0.7);border-radius:8px;padding:8px 10px;margin:4px 0 6px;text-align:left;">
@@ -30479,7 +30521,7 @@ function onBattleModeAnswer(isCorrect, question) {
         mon.selectedMoveIdx = altIdx;
         move = moves[altIdx];
       } else {
-        move = { name: 'Struggle', type: 'Normal', power: 28, style: 'slash', kind: 'dmg', acc: 100 };
+        move = { name: 'Struggle', type: 'Typeless', power: 28, style: 'slash', kind: 'dmg', acc: 100 };
       }
     }
     if (move && typeof move.pp === 'number' && move.pp > 0) move.pp--;
@@ -30549,9 +30591,9 @@ function onBattleModeAnswer(isCorrect, question) {
       return;
     }
 
-    let typeMult = getTypeMultiplier(move.type, e.type);
-    if (e.ability === 'Levitate' && String(move.type).toLowerCase() === 'ground') typeMult = 0;
-    if (move.type === 'Fire' && e.status === 'FRZ') e.status = null;
+    const typeMult = getTypeMultiplier(move.type, e);
+    const stab = getPokemonTypes(mon).includes(move.type) ? 1.5 : 1;
+    if (typeMult > 0 && move.type === 'Fire' && e.status === 'FRZ') e.status = null;
 
     const dc = getMoveDamageClass(move);
     const isSpec = dc === 'special';
@@ -30579,7 +30621,7 @@ function onBattleModeAnswer(isCorrect, question) {
 
     const comboMult = 1 + Math.min(battleState.streak - 1, 5) * 0.12;
     const atkFactor = 1 + (offStat * atkStageMult) / 110;
-    let dmg = typeMult === 0 ? 0 : Math.max(8, Math.round((move.power * atkFactor * abilityMult * buffMult * brnAtkMult * comboMult * typeMult * (isCrit ? 1.5 : 1)) / Math.max(0.35, defDenom)));
+    let dmg = typeMult === 0 ? 0 : Math.max(1, Math.round((move.power * atkFactor * abilityMult * buffMult * brnAtkMult * comboMult * typeMult * stab * (isCrit ? 1.5 : 1)) / Math.max(0.35, defDenom)));
 
     // 0ms: Lunge + Launch SFX + Cry
     triggerBattleAnim(pSprite, 'anim-lunge-right');
@@ -30596,7 +30638,7 @@ function onBattleModeAnswer(isCorrect, question) {
       e.hp = Math.max(0, e.hp - dmg);
       triggerBattleAnim(eSprite, 'anim-hit-shake');
       playBattleSfx(isCrit ? 'crit' : 'hit');
-      spawnBattleVfx('enemy', move.style, typeMult === 0 ? 'IMMUNE!' : `-${dmg}${typeMult > 1 ? ' SUPER!' : (typeMult < 1 ? ' (0.5x)' : '')}`, isCrit || typeMult > 1, false, move.name);
+      spawnBattleVfx('enemy', move.style, typeMult === 0 ? 'IMMUNE!' : `-${dmg}${typeMult !== 1 ? ` (${typeMult}×)` : ''}`, typeMult > 0 && (isCrit || typeMult > 1), false, move.name);
 
       let statusNote = '';
       if (e.hp > 0 && dmg > 0 && move.statusEffect && Math.random() < (move.statusEffect.chance || 0)) {
@@ -30622,7 +30664,7 @@ function onBattleModeAnswer(isCorrect, question) {
         showTrainerCutin(e.trainerSprite, `${e.ownerLabel}: "ใช้ Super Potion + X Attack! (+${healBoost} HP, ATK +15%)"`, 3000);
       }
 
-      const effText = typeMult > 1 ? ' (ชนะธาตุ 2x)' : (typeMult < 1 ? ' (แพ้ทาง 0.5x)' : '');
+      const effText = typeMult === 1 ? '' : ` (${formatBattleTypeEffect(typeMult)})`;
       if (e.hp <= 0) {
         const gainedExp = 35 + (e.level * 10) + (e.kind !== 'wild' ? 30 : 0);
         const expRes = awardPartyBattleExp(gainedExp);
