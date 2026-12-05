@@ -108,7 +108,17 @@ function renderPokemonItemMenu(el, tab) {
   const previousGrid = el.querySelector('.pk-item-grid');
   const scrollTop = previousGrid?.dataset.category === selection.category ? previousGrid.scrollTop : 0;
   const section = ITEM_SECTIONS.find(s => s.id === selection.category) || ITEM_SECTIONS[0];
-  const items = MART_CATALOG.filter(item => !section.items || section.items.includes(item.id));
+  const items = MART_CATALOG.filter(item => (!section.items || section.items.includes(item.id)) &&
+    (isMart || (Number(bag[item.id]) || 0) > 0));
+  if (!items.length) {
+    el.innerHTML = `<section class="pk-scene pk-inventory">
+      ${pokemonSectionTitle('Item Bag', 'bag', `<div class="pk-counts"><span>${used} / ${cap}</span></div>`)}
+      <div class="pk-inventory-body"><nav class="pk-categories" aria-label="หมวดไอเทม">
+        ${ITEM_SECTIONS.map(s => `<button type="button" aria-pressed="${s.id === section.id}" onclick="setItemMenuSelection('${s.id}', null)">${pokemonMenuIcon(s.icon)}<span>${s.label}</span></button>`).join('')}
+      </nav><div class="pk-item-grid pk-empty"><p>ไม่มีไอเทมในหมวดนี้</p></div></div>
+    </section>`;
+    return;
+  }
   const current = items.find(item => item.id === selection.item) || items[0];
   selection.item = current.id;
   const action = getItemMenuAction(current, isMart, bag[current.id] || 0, used >= cap);
@@ -150,6 +160,8 @@ function renderPokemonTeam(el) {
   const inBattle = index === battleState.activePartyIdx;
   const moves = getMonMoves(mon);
   const upcoming = getUpcomingMovesForMon(mon);
+  const relearnMoves = getRelearnableMovesForMon(mon);
+  const relearnState = moveRelearnSelection?.partyIdx === index ? moveRelearnSelection : null;
   const ability = ABILITY_META[mon.ability];
   const held = MART_CATALOG.find(item => item.id === mon.heldItem);
   const stats = [
@@ -186,6 +198,13 @@ function renderPokemonTeam(el) {
         const info = formatDetailedMoveDesc(move, battleState.enemy);
         return `<details class="pk-move"><summary>${typeIconMarkup(move.type)} <strong>${escapeHtml(move.name)}</strong><span>${info.baseLine}</span></summary><p>${escapeHtml(info.detail)}</p></details>`;
       }).join('')}
+      <button type="button" class="pk-button pk-relearn-toggle" onclick="toggleMoveRelearner(${index})">${relearnState ? 'ปิดรายการท่าคืน' : 'เรียนท่าที่ลืม · ₽1,500'}</button>
+      ${relearnState ? `<div class="pk-relearn-list" aria-live="polite">
+        <strong>เลือกท่าที่จะเรียนคืน</strong>
+        ${relearnMoves.length ? relearnMoves.map(move => `<button type="button" class="pk-relearn-move" onclick="selectMoveToRelearn(decodeURIComponent('${encodeURIComponent(move.name).replace(/'/g, '%27')}'))">${typeIconMarkup(move.type)}<span><b>${escapeHtml(move.name)}</b><small>เรียนได้ตั้งแต่ Lv.${move.lv}</small></span></button>`).join('') : '<p>ยังไม่มีท่าที่สามารถเรียนคืนได้</p>'}
+        ${relearnState.move ? `<div class="pk-relearn-replace"><b>เลือกท่าที่จะลืมแทนที่ ${escapeHtml(relearnState.move.name)}</b>${moves.map((move, slot) => `<button type="button" class="pk-relearn-move" onclick="confirmMoveRelearn(${index}, ${slot})">${typeIconMarkup(move.type)}<span><b>${escapeHtml(move.name)}</b><small>PP ${move.pp}/${move.maxPp}</small></span></button>`).join('')}</div>` : '' }
+        ${!relearnState.move && moves.length < 4 && relearnMoves.length ? '<small>มีช่องว่าง ระบบจะเพิ่มท่าโดยไม่ลบท่าปัจจุบัน</small>' : ''}
+      </div>` : ''}
     </section>
     ${upcoming.length ? `<details class="pk-panel pk-team-next"><summary>ท่าที่กำลังจะได้เรียน</summary><ul>${upcoming.map(({ lv, move }) => `<li>Lv.${lv} ${typeIconMarkup(move.type)} <strong>${escapeHtml(move.name)}</strong> · ${escapeHtml(move.desc || '')}</li>`).join('')}</ul></details>` : ''}
     <div class="pk-team-actions"><button type="button" class="pk-button pk-primary" ${inBattle || mon.hp <= 0 ? 'disabled' : ''} onclick="switchActiveParty(${index})">${inBattle ? 'กำลังลงสนาม' : mon.hp <= 0 ? 'หมดสติ' : getActiveMon()?.hp > 0 ? 'เปลี่ยนตัว (ศัตรูโจมตี 1 เทิร์น)' : 'ส่งลงสนาม'}</button></div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v208';
+const CACHE_NAME = 'ple-cc-quiz-practice-v210';
 const GYM_BADGE_REGIONS = ['kanto', 'johto', 'hoenn', 'sinnoh', 'unova', 'kalos', 'alola', 'galar', 'paldea'];
 const ASSETS = [
   './',
@@ -6,6 +6,7 @@ const ASSETS = [
   './assets/pokemon-mode.css',
   './assets/pokemon-mode.js',
   './assets/pokemon-cloud.js',
+  './assets/pokemon-center-machine.svg',
   './images/battle_bg/menu_town.webp',
   './images/battle_bg/battle_meadow.webp',
   './images/battle_bg/battle-coastal-bluffs.webp',
