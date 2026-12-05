@@ -30450,9 +30450,20 @@ function healPlayerAtPokemonCenter() {
   const ballTray = document.getElementById('pokemonCenterBalls');
   const healButtons = [...document.querySelectorAll('.pk-center .pk-button, #btnFaintCenterHeal')];
   healButtons.forEach(button => { button.disabled = true; });
-  ballTray.innerHTML = battleState.party.map((mon, index) =>
-    `<span class="center-heal-ball" style="--ball-order:${index}"><i></i></span>`
-  ).join('');
+  const healingParty = battleState.party.slice(0, 6);
+  ballTray.innerHTML = healingParty.map((mon, index) => {
+    const id = Math.max(1, Math.min(1025, Number(mon.id) || 1));
+    const name = escapeHtml(mon.name || _pokedexStatsDb?.[String(id)]?.n || `#${id}`);
+    return `<span class="center-heal-unit" style="--ball-order:${index}">
+      <img class="center-heal-pokemon" data-heal-pokemon-id="${id}" data-heal-shiny="${mon.isShiny ? 'true' : 'false'}" alt="${name}" title="${name}" draggable="false">
+      <span class="center-heal-ball"><i></i></span>
+    </span>`;
+  }).join('');
+  ballTray.querySelectorAll('[data-heal-pokemon-id]').forEach(img => {
+    setPokemonSpriteWithFallback(img, Number(img.dataset.healPokemonId), false, img.dataset.healShiny === 'true');
+  });
+  const healTitle = overlay?.querySelector('strong');
+  if (healTitle) healTitle.textContent = `กำลังรักษา Pokémon ${healingParty.length} ตัว`;
   overlay?.classList.add('is-healing');
   playBattleSfx('heal');
   centerHealTimer = setTimeout(finishPokemonCenterHeal, 2400);
