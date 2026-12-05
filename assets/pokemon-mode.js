@@ -27,8 +27,36 @@ function pokemonMenuIcon(slug, css = '') {
   return `<img class="pk-item-sprite ${css}" src="${ITEM_ICON(slug)}" alt="" draggable="false">`;
 }
 
+const pokemonUiPaths = {
+  fight: '<path d="m4 3 5 1 11 11-5 5L4 9 4 3Zm13 13 4 4M4 20l4-4m2-9 5-4 5 1-1 5-4 4"/>',
+  bag: '<rect x="4" y="7" width="16" height="14" rx="4"/><path d="M9 7V5a3 3 0 0 1 6 0v2M4 13h16m-10 0v3h4v-3"/>',
+  pokemon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/><path d="M3 12h6m6 0h6"/>',
+  mart: '<path d="M4 10v10h16V10M3 10l2-6h14l2 6c-1 3-4 3-6 1-1 2-5 2-6 0-2 2-5 2-6-1Zm7 10v-5h4"/>',
+  trainer: '<path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  trophy: '<path d="M8 4h8v6a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 1h8"/>',
+  dex: '<rect x="5" y="3" width="14" height="18" rx="3"/><rect x="8" y="6" width="8" height="7" rx="1"/><path d="M9 17h6"/>',
+  chart: '<path d="M4 20h16M6 16v-4m6 4V7m6 9V3"/>',
+  settings: '<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="white"/><circle cx="16" cy="17" r="2" fill="white"/>',
+  badge: '<path d="m12 3 7 4v8l-7 6-7-6V7l7-4Z"/><path d="m9 12 2 2 4-4"/>',
+  hit: '<path d="M12 3v4m0 10v4M3 12h4m10 0h4"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  streak: '<path d="M12 3c0 5-5 6-5 11a5 5 0 0 0 10 0c0-3-2-5-3-6 0 3-1 4-2 4 1-4 1-6 0-9Z"/>',
+  heart: '<path d="M12 20S3 15 3 9a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 6-9 11-9 11Z"/>',
+  shield: '<path d="m12 3 7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z"/>',
+  bolt: '<path d="m13 3-8 11h6l-1 7 9-11h-6l1-7Z"/>',
+  coin: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10m-3-8h4a2 2 0 0 1 0 4H9"/>'
+};
+
+function pokemonUiIcon(name) {
+  return `<svg class="pk-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${pokemonUiPaths[name] || pokemonUiPaths.pokemon}</svg>`;
+}
+
 function pokemonSectionTitle(title, icon, extra = '') {
-  return `<header class="pk-section-title"><h3>${pokemonMenuIcon(icon)} ${title}</h3>${extra}</header>`;
+  return `<header class="pk-section-title"><h3><span class="pk-section-icon">${pokemonUiIcon(icon)}</span> ${title}</h3>${extra}</header>`;
+}
+
+function pokemonHeldItemIcon(mon) {
+  const item = MART_CATALOG.find(entry => entry.id === mon?.heldItem);
+  return item ? `<span class="pk-held-item" role="img" aria-label="ไอเทมถือ ${escapeHtml(item.name)}" title="${escapeHtml(item.name)}">${pokemonMenuIcon(item.slug)}</span>` : '';
 }
 
 function setItemMenuSelection(category, item) {
@@ -82,7 +110,7 @@ function renderPokemonItemMenu(el, tab) {
   const catchRate = !isMart && ITEM_SECTIONS.find(s => s.id === 'balls').items.includes(current.id) && battleState.enemy?.kind === 'wild'
     ? ` · โอกาสจับ ${Math.round(getCatchProbability(current.id) * 100)}%` : '';
   el.innerHTML = `<section class="pk-scene pk-inventory">
-    ${pokemonSectionTitle(isMart ? 'PokéMart' : 'Item Bag', isMart ? 'great-ball' : 'potion',
+    ${pokemonSectionTitle(isMart ? 'PokéMart' : 'Item Bag', isMart ? 'mart' : 'bag',
       `<div class="pk-counts">${isMart ? `<span>₽ ${battleState.money.toLocaleString('th-TH')}</span>` : ''}<span title="ความจุกระเป๋า">${used} / ${cap}</span></div>`)}
     ${isMart ? `<section class="pk-panel pk-center"><span>${pokemonMenuIcon('full-heal')} <strong>Pokémon Center</strong> <span>รักษาฟรี ${battleState.centerHealsLeft}/2</span></span><button type="button" class="pk-button" onclick="healPlayerAtPokemonCenter()" ${battleState.centerHealsLeft <= 0 ? 'disabled' : ''}>รักษาทีม</button></section>` : ''}
     <div class="pk-inventory-body">
@@ -120,20 +148,20 @@ function renderPokemonTeam(el) {
   const ability = ABILITY_META[mon.ability];
   const held = MART_CATALOG.find(item => item.id === mon.heldItem);
   const stats = [
-    ['HP', mon.hp, mon.maxHp, '#11a86b'], ['ATK', mon.atk, 200, '#377ce3'],
-    ['Sp. Atk', mon.spAtk, 200, '#d94d9c'], ['DEF', mon.def, 200, '#e29428'],
-    ['Sp. Def', mon.spDef, 200, '#159ea6'], ['SPD', mon.spd, 200, '#8b63dc']
+    ['HP', mon.hp, mon.maxHp, '#11a86b', 'heart'], ['ATK', mon.atk, 200, '#377ce3', 'fight'],
+    ['Sp. Atk', mon.spAtk, 200, '#d94d9c', 'hit'], ['DEF', mon.def, 200, '#e29428', 'shield'],
+    ['Sp. Def', mon.spDef, 200, '#159ea6', 'shield'], ['SPD', mon.spd, 200, '#8b63dc', 'bolt']
   ];
   el.innerHTML = `<section class="pk-scene pk-team">
-    ${pokemonSectionTitle(`ทีมปัจจุบัน (${battleState.party.length}/6)`, 'poke-ball')}
+    ${pokemonSectionTitle(`ทีมปัจจุบัน (${battleState.party.length}/6)`, 'pokemon')}
     <div class="pk-team-line">
       ${battleState.party.map((p, i) => `<button type="button" id="pk-team-choice-${i}" class="pk-party-slot" aria-pressed="${i === index}" onclick="inspectPartyMon(${i}, true)">
-        <img data-party-sprite="${i}" alt="" draggable="false"><strong>${escapeHtml(p.name)}</strong><span>Lv.${p.level} · ${p.hp}/${p.maxHp} HP</span>
+        ${pokemonHeldItemIcon(p)}<img data-party-sprite="${i}" alt="" draggable="false"><strong>${escapeHtml(p.name)}</strong><span>Lv.${p.level} · ${p.hp}/${p.maxHp} HP</span>
         ${pokemonMeter(p.hp, p.maxHp, '#11a86b', 'HP')}${i === battleState.activePartyIdx ? '<small>ลงสนาม</small>' : ''}
       </button>`).join('')}
     </div>
     <section class="pk-panel pk-team-inspect">
-      <header><h4>${escapeHtml(mon.name)} <span>Lv.${mon.level}</span>${mon.isShiny ? ' <span class="battle-shiny-badge">SHINY</span>' : ''}</h4>${typeIconMarkup(mon.type, 'battle-type-icon')}</header>
+      ${pokemonSectionTitle(`${escapeHtml(mon.name)} <small>Lv.${mon.level}</small>${mon.isShiny ? ' <span class="battle-shiny-badge">SHINY</span>' : ''}`, 'pokemon', typeIconMarkup(mon.type, 'battle-type-icon'))}
       <div class="pk-team-main">
         <button type="button" class="pk-pedestal" aria-label="ขยายภาพและข้อมูล ${escapeHtml(mon.name)}" onclick="openMonZoomModal('party', ${index})"><img id="inspMonAnimImg" alt="${escapeHtml(mon.name)}"></button>
         <div class="pk-team-data">
@@ -143,12 +171,12 @@ function renderPokemonTeam(el) {
             <div><small>ไอเทมถือ</small><strong>${held ? pokemonMenuIcon(held.slug) + ' ' + held.name : '—'}</strong>${held ? `<button class="pk-button" type="button" onclick="unequipHeldItem(${index})">ถอด</button>` : ''}</div>
             <div><small>Nature</small><strong>${escapeHtml(mon.nature || 'Hardy')}</strong></div>
           </div>
-          <div class="pk-stat-grid">${stats.map(([label, value, max, color]) => `<div><span>${label}</span><strong>${label === 'HP' ? `${value}/${max}` : value}</strong>${pokemonMeter(value, max, color, label)}</div>`).join('')}</div>
+          <div class="pk-stat-grid">${stats.map(([label, value, max, color, icon]) => `<div><span style="--pk-stat-color:${color}">${pokemonUiIcon(icon)} ${label}</span><strong>${label === 'HP' ? `${value}/${max}` : value}</strong>${pokemonMeter(value, max, color, label)}</div>`).join('')}</div>
         </div>
       </div>
     </section>
     <section class="pk-panel pk-moves">
-      ${pokemonSectionTitle(`ท่าที่จำได้ (${moves.length}/4)`, 'tm-normal', '<span class="pk-tag">Exp. Share 50%</span>')}
+      ${pokemonSectionTitle(`ท่าที่จำได้ (${moves.length}/4)`, 'fight', '<span class="pk-tag">Exp. Share 50%</span>')}
       ${moves.map(move => {
         const info = formatDetailedMoveDesc(move, battleState.enemy?.type);
         return `<details class="pk-move"><summary>${typeIconMarkup(move.type)} <strong>${escapeHtml(move.name)}</strong><span>${info.baseLine}</span></summary><p>${escapeHtml(info.detail)}</p></details>`;
@@ -226,6 +254,7 @@ const ACHIEVEMENTS = ACHIEVEMENT_GROUPS.flatMap(group =>
 let achievementQuiz = null;
 const achievementQuestions = new Set();
 let fullAchievementList = false;
+let trainerBadgeRegion = null;
 
 function newPokemonAchievementProgress(saved) {
   const progress = { answers: 0, right: 0, combo: 0, perfect: 0, winRun: 0, bestWinRun: 0, captures: 0, shiny: 0, flights: 0, evolutions: 0, earned: {} };
@@ -245,6 +274,7 @@ function resetPokemonMenuSession() {
   achievementQuiz = null;
   achievementQuestions.clear();
   fullAchievementList = false;
+  trainerBadgeRegion = null;
   for (const selection of Object.values(itemMenuSelection)) {
     selection.category = 'all';
     selection.item = 'potion';
@@ -303,8 +333,20 @@ function togglePokemonAchievementList() {
   document.getElementById('pk-achievement-toggle')?.focus({ preventScroll: true });
 }
 
+function selectPokemonBadgeRegion(value) {
+  trainerBadgeRegion = value === 'current' ? null : Number(value);
+  renderPokemonTrainer(document.getElementById('gbaPanelTrainer'));
+  document.getElementById('pk-badge-region')?.focus({ preventScroll: true });
+}
+
 function renderPokemonTrainer(el) {
-  const region = BATTLE_REGIONS[battleState.regionIdx % BATTLE_REGIONS.length];
+  const currentRegion = battleState.regionIdx % BATTLE_REGIONS.length;
+  const region = BATTLE_REGIONS[currentRegion];
+  const selectedRegion = BATTLE_REGIONS[trainerBadgeRegion] ? trainerBadgeRegion : currentRegion;
+  const badgeRegion = BATTLE_REGIONS[selectedRegion];
+  const regionsBehind = (currentRegion - selectedRegion + BATTLE_REGIONS.length) % BATTLE_REGIONS.length;
+  const leagueCleared = regionsBehind > 0 && battleState.leagueWins >= regionsBehind;
+  const earnedBadges = leagueCleared ? badgeRegion.cities.length : selectedRegion === currentRegion ? battleState.badges.length : 0;
   const avatar = TRAINER_AVATARS.find(a => a.slug === battleState.trainerAvatar) || TRAINER_AVATARS[0];
   const progress = battleState.achievements;
   const metrics = getPokemonAchievementMetrics();
@@ -315,7 +357,7 @@ function renderPokemonTrainer(el) {
   el.innerHTML = `<section class="pk-scene pk-profile">
     <div class="pk-profile-top">
       <section class="pk-panel pk-trainer-card">
-        ${pokemonSectionTitle('Trainer Profile', 'vs-seeker', '<button type="button" class="pk-button" onclick="switchGbaTab(\'fight\')">← กลับสนาม</button>')}
+        ${pokemonSectionTitle('Trainer Profile', 'trainer', '<button type="button" class="pk-button" onclick="switchGbaTab(\'fight\')">← กลับสนาม</button>')}
         <div class="pk-trainer-main">
           <div class="pk-pedestal"><img src="${TRAINER_SPRITE(avatar.slug)}" alt="${escapeHtml(avatar.name)}"></div>
           <div><h4>${escapeHtml(getTrainerUsername())}</h4><span class="pk-tag">${region.name} Trainer</span>
@@ -324,43 +366,47 @@ function renderPokemonTrainer(el) {
         </div>
       </section>
       <section class="pk-panel pk-quick">
-        ${pokemonSectionTitle('Quiz Stats', 'exp-share')}
-        <dl><div><dt>ตอบถูกสะสม</dt><dd>${battleState.totalCorrect}</dd></div><div><dt title="คำนวณจากคำตอบที่บันทึกใน Pokémon MODE ตั้งแต่อัปเดตนี้">ความแม่นยำ</dt><dd>${accuracy}</dd></div><div><dt>ตอบถูกรวดสูงสุด</dt><dd>${metrics.combo} ข้อ</dd></div></dl>
+        ${pokemonSectionTitle('Quiz Stats', 'chart')}
+        <dl><div><dt>${pokemonUiIcon('badge')} ตอบถูกสะสม</dt><dd>${battleState.totalCorrect}</dd></div><div><dt title="คำนวณจากคำตอบที่บันทึกใน Pokémon MODE ตั้งแต่อัปเดตนี้">${pokemonUiIcon('hit')} ความแม่นยำ</dt><dd>${accuracy}</dd></div><div><dt>${pokemonUiIcon('streak')} ตอบถูกรวดสูงสุด</dt><dd>${metrics.combo} ข้อ</dd></div></dl>
       </section>
     </div>
     <section class="pk-panel pk-badges">
-      ${pokemonSectionTitle('Badge Collection', 'star-piece', `<span class="pk-tag">${battleState.badges.length} / ${region.cities.length}</span>`)}
-      <div class="pk-badge-grid">${region.cities.map(({ gym }) => {
-        const earned = battleState.badges.includes(gym.badge);
-        return `<article class="${earned ? 'is-earned' : ''}" aria-label="${escapeHtml(gym.badge)} ${earned ? 'ได้รับแล้ว' : 'ยังไม่ได้รับ'}">${renderGymBadgeSvg(gym.badge, earned)}<strong>${escapeHtml(gym.badge)}</strong><span>${escapeHtml(gym.leader)}</span></article>`;
+      ${pokemonSectionTitle('Badge Collection', 'badge', `<div class="pk-badge-tools">
+        <select id="pk-badge-region" aria-label="เลือกภูมิภาคเข็มกลัด" onchange="selectPokemonBadgeRegion(this.value)">
+          <option value="current">ปัจจุบัน · ${region.name}</option>
+          ${BATTLE_REGIONS.map((r, i) => `<option value="${i}"${trainerBadgeRegion === i ? ' selected' : ''}>${r.name}</option>`).join('')}
+        </select><span class="pk-tag">${earnedBadges} / ${badgeRegion.cities.length}</span></div>`)}
+      <div class="pk-badge-grid">${badgeRegion.cities.map(({ gym }, index) => {
+        const earned = leagueCleared || (selectedRegion === currentRegion && battleState.badges.includes(gym.badge));
+        return `<article class="${earned ? 'is-earned' : ''}" aria-label="${escapeHtml(gym.badge)} ${earned ? 'ได้รับแล้ว' : 'ยังไม่ได้รับ'}"><img class="pk-medal" src="images/gym_badges/${badgeRegion.name.toLowerCase()}-${index + 1}.webp" alt="" loading="lazy"><strong>${escapeHtml(gym.badge)}</strong><span>${escapeHtml(gym.leader)}</span></article>`;
       }).join('')}</div>
     </section>
     <div class="pk-profile-bottom">
       <div class="pk-profile-column">
         <section class="pk-panel">
-          ${pokemonSectionTitle('Pokémon Team', 'poke-ball', '<button type="button" class="pk-button" onclick="switchGbaTab(\'pokemon\')">ดูทีม</button>')}
+          ${pokemonSectionTitle('Pokémon Team', 'pokemon', '<button type="button" class="pk-button" onclick="switchGbaTab(\'pokemon\')">ดูทีม</button>')}
           <div class="pk-trainer-team">${battleState.party.map(mon => `<div><img src="${MINI_ICON(mon.id)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(mon.id)}';" alt="${escapeHtml(mon.name)}"><strong>Lv.${mon.level}</strong>${pokemonMeter(mon.hp, mon.maxHp, '#11a86b', 'HP')}</div>`).join('')}</div>
         </section>
         <section class="pk-panel pk-achievements">
-          ${pokemonSectionTitle('Achievements', 'star-piece', `<button type="button" id="pk-achievement-toggle" class="pk-button" aria-expanded="${fullAchievementList}" aria-controls="pk-achievement-list" onclick="togglePokemonAchievementList()">${fullAchievementList ? 'แสดงล่าสุด' : 'ดูทั้งหมด'} · ${achieved.length}/${ACHIEVEMENTS.length}</button>`)}
+          ${pokemonSectionTitle('Achievements', 'trophy', `<button type="button" id="pk-achievement-toggle" class="pk-button" aria-expanded="${fullAchievementList}" aria-controls="pk-achievement-list" onclick="togglePokemonAchievementList()">${fullAchievementList ? 'แสดงล่าสุด' : 'ดูทั้งหมด'} · ${achieved.length}/${ACHIEVEMENTS.length}</button>`)}
           <div id="pk-achievement-list">${visibleGoals.length ? visibleGoals.map((goal, index) => {
             const earned = Object.hasOwn(progress.earned, goal.id);
             const date = progress.earned[goal.id];
             const recent = date && Date.now() - Date.parse(date) < 7 * 86400000;
             const showHeading = fullAchievementList && visibleGoals[index - 1]?.group !== goal.group;
             return `${showHeading ? `<h4 class="pk-achievement-group">${goal.group}</h4>` : ''}<article class="pk-achievement${earned ? ' is-earned' : ''}">${pokemonMenuIcon(goal.icon)}<div><strong>${goal.title}</strong><p>${goal.description}</p></div>
-              <small>${earned ? (date ? new Date(date).toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' }) : 'สำเร็จแล้ว') : `${metrics[goal.metric]} / ${goal.target}`}${recent ? '<span class="pk-new">ใหม่</span>' : ''}</small></article>`;
+              <small>${earned ? (date ? `<time datetime="${escapeHtml(date)}">${new Date(date).toLocaleDateString('th-TH', { timeZone: 'Asia/Bangkok', day: 'numeric', month: 'short', year: 'numeric' })}</time>` : 'สำเร็จแล้ว · ไม่มีวันที่บันทึก') : `${metrics[goal.metric]} / ${goal.target}`}${recent ? '<span class="pk-new">ใหม่</span>' : ''}</small></article>`;
           }).join('') : '<p class="pk-empty">เริ่มตอบคำถามและออกสำรวจเพื่อปลดล็อกความสำเร็จ</p>'}</div>
         </section>
       </div>
       <div class="pk-profile-column">
         <section class="pk-panel pk-quick">
-          ${pokemonSectionTitle('Quick Info', 'town-map')}
-          <dl><div><dt>Pokédex</dt><dd>${metrics.dex}/1,025</dd></div><div><dt>เคยพบ</dt><dd>${metrics.seen}</dd></div><div><dt>เงิน</dt><dd>₽${battleState.money.toLocaleString('th-TH')}</dd></div></dl>
+          ${pokemonSectionTitle('Quick Info', 'dex')}
+          <dl><div><dt>${pokemonUiIcon('dex')} Pokédex</dt><dd>${metrics.dex}/1,025</dd></div><div><dt>${pokemonUiIcon('pokemon')} เคยพบ</dt><dd>${metrics.seen}</dd></div><div><dt>${pokemonUiIcon('coin')} เงิน</dt><dd>₽${battleState.money.toLocaleString('th-TH')}</dd></div></dl>
           <button type="button" class="pk-button" onclick="openBattlePokedexModal()">เปิด Pokédex</button>
         </section>
         <section class="pk-panel pk-settings">
-          ${pokemonSectionTitle('ตั้งค่าเกม', 'gb-sounds')}
+          ${pokemonSectionTitle('ตั้งค่าเกม', 'settings')}
           <div><span>เสียงเอฟเฟกต์</span><button type="button" class="pk-button" aria-pressed="${!battleState.muted}" onclick="toggleBattleMute()">${battleState.muted ? 'ปิด' : 'เปิด'}</button></div>
           <div><span>เพลงประกอบ</span><button type="button" class="pk-button" aria-pressed="${battleState.bgmEnabled}" onclick="toggleBattleBgm()">${battleState.bgmEnabled ? 'เปิด' : 'ปิด'}</button></div>
           <div><span>คัตซีนยิม</span><button type="button" class="pk-button" aria-pressed="${!battleState.skipCutscenes}" onclick="toggleBattleCutscenes()">${battleState.skipCutscenes ? 'ปิด' : 'เปิด'}</button></div>
@@ -370,4 +416,201 @@ function renderPokemonTrainer(el) {
       </div>
     </div>
   </section>`;
+}
+
+const POKEDEX_GEN_RANGES = {
+  1: [1, 151], 2: [152, 251], 3: [252, 386], 4: [387, 493], 5: [494, 649],
+  6: [650, 721], 7: [722, 809], 8: [810, 905], 9: [906, 1025]
+};
+const POKEDEX_BATCH_SIZE = 24;
+const pokemonDexPalette = {
+  Normal: '#d2dcdc', Fighting: '#fac9b2', Flying: '#d3e7ff', Poison: '#e6d0ff',
+  Ground: '#f1d4ae', Rock: '#e8dbb7', Bug: '#d9eab2', Ghost: '#dcd3fb',
+  Steel: '#cedfee', Fire: '#ffcda7', Water: '#bce2ff', Grass: '#c1ebc2',
+  Electric: '#ffea9f', Psychic: '#f8c8e0', Ice: '#c1f1f5', Dragon: '#c5ccfa',
+  Dark: '#d3c9df', Fairy: '#f8cde2'
+};
+const pokemonDex = {
+  filter: 'all', gen: 'all', results: [], rendered: 0, selectedId: null,
+  scrollTop: 0, trigger: null, paging: null, sprites: null
+};
+
+function openBattlePokedexModal() {
+  const dialog = document.getElementById('battlePokedexModal');
+  if (!dialog || dialog.open) return;
+  pokemonDex.trigger = document.activeElement;
+  dialog.showModal();
+  buildPokemonDexObservers();
+  renderPokedexGrid();
+  document.getElementById('pkDexClose').focus({ preventScroll: true });
+}
+
+function closeBattlePokedexModal() {
+  document.getElementById('battlePokedexModal')?.close();
+}
+
+function finishPokemonDexClose() {
+  pokemonDex.paging?.disconnect();
+  pokemonDex.sprites?.disconnect();
+  document.getElementById('battlePokedexGrid').replaceChildren();
+  document.getElementById('pkDexDetail').replaceChildren();
+  document.getElementById('pkDexDetail').hidden = true;
+  document.getElementById('pkDexList').hidden = false;
+  pokemonDex.selectedId = null;
+  if (pokemonDex.trigger?.isConnected) pokemonDex.trigger.focus({ preventScroll: true });
+  pokemonDex.trigger = null;
+}
+
+function setPokedexFilter(filter) {
+  pokemonDex.filter = filter;
+  renderPokedexGrid();
+}
+
+function setPokedexGenFilter(gen) {
+  pokemonDex.gen = gen;
+  renderPokedexGrid();
+}
+
+function getPokemonDexEntry(id) {
+  const data = _pokedexStatsDb?.[id];
+  const caught = battleState.caughtMap[id];
+  const seen = battleState.seenMap[id];
+  const types = data?.t?.length ? data.t : [caught?.type || seen?.type || 'Normal'];
+  return {
+    id, data, types, status: caught ? 'caught' : seen ? 'seen' : 'unknown',
+    name: caught || seen ? data?.n || caught?.name || seen?.name || `#${id}` : 'ยังไม่พบ'
+  };
+}
+
+function renderPokedexGrid() {
+  const dialog = document.getElementById('battlePokedexModal');
+  if (!dialog?.open) return;
+  const seenCount = new Set([...Object.keys(battleState.seenMap), ...Object.keys(battleState.caughtMap)]).size;
+  document.getElementById('battlePokedexSummary').textContent = `เคยพบ ${seenCount} · จับแล้ว ${Object.keys(battleState.caughtMap).length} / 1,025`;
+  for (const filter of ['all', 'seen', 'caught']) {
+    document.getElementById(`pdxFilter${capWord(filter)}`).setAttribute('aria-pressed', String(filter === pokemonDex.filter));
+  }
+  const query = document.getElementById('pdxSearchInput').value.trim().toLowerCase().replace(/^#/, '');
+  const [first, last] = POKEDEX_GEN_RANGES[pokemonDex.gen] || [1, 1025];
+  pokemonDex.results = [];
+  for (let id = first; id <= last; id++) {
+    const entry = getPokemonDexEntry(id);
+    if (pokemonDex.filter === 'caught' && entry.status !== 'caught') continue;
+    if (pokemonDex.filter === 'seen' && entry.status === 'unknown') continue;
+    const matchesName = entry.status !== 'unknown' && entry.name.toLowerCase().includes(query);
+    if (query && !String(id).includes(query) && !String(id).padStart(4, '0').includes(query) && !matchesName) continue;
+    pokemonDex.results.push(entry);
+  }
+  pokemonDex.rendered = 0;
+  pokemonDex.sprites?.disconnect();
+  pokemonDex.paging?.disconnect();
+  const grid = document.getElementById('battlePokedexGrid');
+  grid.replaceChildren();
+  document.getElementById('pkDexScroll').scrollTop = 0;
+  if (!pokemonDex.results.length) grid.innerHTML = '<p class="pk-dex-empty">ไม่พบโปเกมอนตามตัวกรองนี้</p>';
+  appendPokemonDexEntries();
+  pokemonDex.paging?.observe(document.getElementById('pkDexSentinel'));
+}
+
+function buildPokemonDexObservers() {
+  if (!('IntersectionObserver' in window)) return;
+  const root = document.getElementById('pkDexScroll');
+  pokemonDex.paging = new IntersectionObserver(items => {
+    if (items.some(item => item.isIntersecting)) appendPokemonDexEntries();
+  }, { root, rootMargin: '0px 0px 120px' });
+  pokemonDex.sprites = new IntersectionObserver(items => {
+    const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    for (const { target, isIntersecting } of items) {
+      target.classList.toggle('is-visible', isIntersecting);
+      const animated = target.querySelector('.pk-dex-animated');
+      if (!animate || !animated) continue;
+      if (isIntersecting && !animated.hasAttribute('src')) {
+        setPokemonSpriteWithFallback(animated, Number(target.dataset.dexEntry), false, false);
+      } else if (!isIntersecting && animated.hasAttribute('src')) {
+        animated.onerror = null;
+        animated.removeAttribute('src');
+        animated.removeAttribute('data-loaded-id');
+        animated.hidden = true;
+      }
+    }
+  }, { root });
+}
+
+function appendPokemonDexEntries() {
+  const grid = document.getElementById('battlePokedexGrid');
+  const batch = pokemonDex.results.slice(pokemonDex.rendered, pokemonDex.rendered + POKEDEX_BATCH_SIZE);
+  const template = document.createElement('template');
+  template.innerHTML = batch.map(({ id, name, status, types }) => {
+    const isCaught = status === 'caught';
+    const tag = isCaught ? 'button' : 'article';
+    const button = isCaught ? ` type="button" onclick="openPokemonDexEntry(${id})"` : '';
+    const color = isCaught ? pokemonDexPalette[types[0]] || pokemonDexPalette.Normal : '#e0e8f3';
+    return `<${tag}${button} class="pk-dex-card is-${status}" id="pkDexEntry-${id}" data-dex-entry="${id}">
+      <span class="pk-dex-art" style="--pk-dex-color:${color}">
+        <span class="pk-dex-number">#${String(id).padStart(4, '0')}</span>
+        <img src="${MINI_FALLBACK(id)}" alt="" loading="lazy" decoding="async">
+        ${isCaught ? '<img class="pk-dex-animated" alt="" hidden onload="this.hidden=false">' : ''}
+      </span>
+      <span class="pk-dex-card-info"><strong>${escapeHtml(name)}</strong>
+        <span>${isCaught ? types.map(type => typeIconMarkup(type)).join(' ') : status === 'seen' ? 'เคยเจอ' : '???'}</span>
+      </span>
+    </${tag}>`;
+  }).join('');
+  const newCards = Array.from(template.content.children);
+  grid.append(template.content);
+  newCards.forEach(card => pokemonDex.sprites?.observe(card));
+  pokemonDex.rendered += batch.length;
+  document.getElementById('pkDexSentinel').hidden = pokemonDex.rendered >= pokemonDex.results.length;
+}
+
+function openPokemonDexEntry(id) {
+  if (!battleState.caughtMap[id]) return;
+  pokemonDex.selectedId = id;
+  pokemonDex.scrollTop = document.getElementById('pkDexScroll').scrollTop;
+  document.getElementById('pkDexList').hidden = true;
+  document.getElementById('pkDexDetail').hidden = false;
+  renderPokemonDexEntry('about');
+  document.getElementById('pkDexBack').focus();
+}
+
+function backToPokemonDexList() {
+  const id = pokemonDex.selectedId;
+  pokemonDex.selectedId = null;
+  const detail = document.getElementById('pkDexDetail');
+  detail.hidden = true;
+  detail.replaceChildren();
+  document.getElementById('pkDexList').hidden = false;
+  document.getElementById('pkDexScroll').scrollTop = pokemonDex.scrollTop;
+  document.getElementById(`pkDexEntry-${id}`)?.focus({ preventScroll: true });
+}
+
+function renderPokemonDexEntry(tab, restoreFocus = false) {
+  const entry = getPokemonDexEntry(pokemonDex.selectedId);
+  if (entry.status !== 'caught') return;
+  const { id, name, data, types } = entry;
+  const member = [...battleState.party, ...battleState.pcBox].find(mon => mon.id === id);
+  let content;
+  if (tab === 'stats') {
+    const labels = ['HP', 'ATK', 'DEF', 'Sp. Atk', 'Sp. Def', 'SPD'];
+    content = data?.s?.length ? `<div class="pk-stat-grid">${labels.map((label, index) => `<div><span>${label}</span><strong>${data.s[index]}</strong>${pokemonMeter(data.s[index], 255, '#377ce3', label)}</div>`).join('')}</div>` : '<p>ยังไม่มีข้อมูลค่าสถานะ</p>';
+  } else if (tab === 'moves') {
+    const moves = member?.moves?.length ? member.moves.map(move => [move.name, move.type]) : (_pokeMovesCache[id] || []).slice(0, 12).map(move => [move.name, null]);
+    content = moves.length ? `<ul class="pk-dex-moves">${moves.map(([move, type]) => `<li>${type ? typeIconMarkup(type) : ''} ${escapeHtml(move)}</li>`).join('')}</ul>` : '<p>ยังไม่มีข้อมูลท่าของตัวนี้ในสมุด</p>';
+  } else {
+    const gen = Object.keys(POKEDEX_GEN_RANGES).find(key => id >= POKEDEX_GEN_RANGES[key][0] && id <= POKEDEX_GEN_RANGES[key][1]);
+    content = `<dl class="pk-dex-about"><div><dt>สถานะ</dt><dd>จับแล้ว</dd></div><div><dt>ภูมิภาคแรกที่พบ</dt><dd>${BATTLE_REGIONS[Number(gen) - 1]?.name || '—'}</dd></div><div><dt>ธาตุ</dt><dd>${types.map(type => typeIconMarkup(type)).join(' ')}</dd></div></dl>`;
+  }
+  const detail = document.getElementById('pkDexDetail');
+  detail.innerHTML = `
+    <button type="button" class="pk-button" id="pkDexBack" onclick="backToPokemonDexList()">← กลับหน้ารายการ</button>
+    <div class="pk-dex-art pk-dex-hero" style="--pk-dex-color:${pokemonDexPalette[types[0]] || pokemonDexPalette.Normal}">
+      <span class="pk-dex-number">#${String(id).padStart(4, '0')}</span><img id="pkDexHeroSprite" src="${MINI_FALLBACK(id)}" alt="${escapeHtml(name)}">
+    </div>
+    <h3>${escapeHtml(name)}</h3>
+    <div class="pk-dex-filter-choice" aria-label="ข้อมูลโปเกมอน">${[['about', 'ข้อมูล'], ['stats', 'ค่าสถานะ'], ['moves', 'ท่า']].map(([key, label]) => `<button type="button" id="pkDexTab-${key}" class="pk-button" aria-pressed="${key === tab}" onclick="renderPokemonDexEntry('${key}', true)">${label}</button>`).join('')}</div>
+    <div class="pk-dex-entry-data">${content}</div>`;
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setPokemonSpriteWithFallback(document.getElementById('pkDexHeroSprite'), id, false, !!member?.isShiny);
+  }
+  if (restoreFocus) document.getElementById(`pkDexTab-${tab}`).focus({ preventScroll: true });
 }
