@@ -1,7 +1,7 @@
 /**
  * 📝 PLE-CC Quiz Practice -- Auto-compiled Offline Database (v2.1 Pro Edition)
- * Total Questions: 5853 across 34 Categories
- * Build Timestamp: 2026-12-04 14:16:28 (UTC+7)
+ * Total Questions: 5864 across 34 Categories
+ * Build Timestamp: 2026-12-05 17:05:09 (UTC+7)
  * Build Source: Google Sheets (Live Sync)
  * Google Sheet ID: 1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w
  */
@@ -9,9 +9,9 @@
 window.QUIZ_GOOGLE_SHEET_ID = "1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w";
 window.QUIZ_GAS_SCRIPT_ID = '1LB8brFu49jQwb5xR3WeeyW2Su_M8e1X2XX3mxD6sxlO7yVwWpDPwG-tS';
 window.QUIZ_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycby14F6sdMW67mOv2D6EzRW3NMP6rVnzUHKWjwr_8i10y3NWTOrQPvqmmy6p9LIITNrM/exec';
-window.QUIZ_BUILD_TIMESTAMP = "2026-12-04 14:16:28";
+window.QUIZ_BUILD_TIMESTAMP = "2026-12-05 17:05:09";
 window.QUIZ_BUILD_SOURCE = "Google Sheets (Live Sync)";
-window.QUIZ_TOTAL_QUESTIONS = 5853;
+window.QUIZ_TOTAL_QUESTIONS = 5864;
 
 window.QUIZ_OFFLINE_CATEGORIES = [
   {
@@ -41,7 +41,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "6. Hematologic",
-    "count": 113,
+    "count": 114,
     "track": "Clinic"
   },
   {
@@ -61,7 +61,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "10. Psychiatric",
-    "count": 156,
+    "count": 157,
     "track": "Clinic"
   },
   {
@@ -71,7 +71,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "12. Gynaecologic/GU",
-    "count": 162,
+    "count": 164,
     "track": "Clinic"
   },
   {
@@ -91,7 +91,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "17. Medicinal Chemistry",
-    "count": 187,
+    "count": 188,
     "track": "Clinic"
   },
   {
@@ -131,17 +131,17 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "5. Pharmaceutical Calc",
-    "count": 152,
+    "count": 153,
     "track": "Product"
   },
   {
     "name": "6. Solid Dosage Forms",
-    "count": 424,
+    "count": 422,
     "track": "Product"
   },
   {
     "name": "7. Liquid & Semisolids",
-    "count": 325,
+    "count": 326,
     "track": "Product"
   },
   {
@@ -151,7 +151,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "9. Sterile & Special Forms",
-    "count": 190,
+    "count": 193,
     "track": "Product"
   },
   {
@@ -166,7 +166,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "1. Law & Regulations Ethics",
-    "count": 242,
+    "count": 244,
     "track": "SAP"
   },
   {
@@ -181,7 +181,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "4. Research & Biostats",
-    "count": 83,
+    "count": 84,
     "track": "SAP"
   }
 ];
@@ -1330,7 +1330,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Hydrochlorothiazide"
       ],
       "answer": 5,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Hydrochlorothiazide<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Hydrochlorothiazide (HCTZ): ยาขับปัสสาวะกลุ่ม Thiazide เช่น Hydrochlorothiazide (HCTZ) มีฤทธิ์เหนี่ยวนำให้เกิดระดับกรดยูริกสูงในกระแสเลือด (Hyperuricemia) เนื่องจากยาขับปัสสาวะจะกระตุ้นการดูดกลับของโซเดียมและน้ำที่ท่อไต พร้อมทั้งแย่งกลไกการขับกรดยูริกออกที่บริเวณท่อไตส่วนต้น (Proximal tubule) จึงเป็นยาขับปัสสาวะและยาลดความดันที่ต้องหลีกเลี่ยงในผู้ป่วยโรคเกาต์<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Bisoprolol): Bisoprolol เป็นยากลุ่ม Beta-blockers ที่ไม่มีผลรบกวนการขับกรดยูริกที่ท่อไต จึงสามารถใช้ได้อย่างปลอดภัยในผู้ป่วยโรคเกาต์<br>• ข้อ ข. (Metoprolol): Metoprolol เป็นยากลุ่ม Beta-blockers ที่ไม่มีกลไกไปกระตุ้นการดูดกลับกรดยูริก สามารถใช้ควบคุมความดันโลหิตในผู้ป่วยรายนี้ได้<br>• ข้อ ค. (Amlodipine): Amlodipine เป็นยากลุ่ม Calcium Channel Blockers ที่ไม่ส่งผลเสียต่อระดับกรดยูริกและยังอาจมีฤทธิ์ช่วยเพิ่มการขับยูริกได้เล็กน้อย<br>• ข้อ ง. (Manidipine): Manidipine เป็นยากลุ่ม Calcium Channel Blockers ที่ไม่มีผลข้างเคียงในการเพิ่มระดับกรดยูริก จึงสามารถใช้เป็นทางเลือกที่ปลอดภัยได้",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Hydrochlorothiazide<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Hydrochlorothiazide เป็นยาขับปัสสาวะกลุ่ม Thiazide ที่มีผลยับยั้งหรือขัดขวางการขับกรดยูริกออกที่บริเวณท่อไตส่วนต้น (Proximal tubule) ทำให้ระดับกรดยูริกในเลือดสูงขึ้นและกระตุ้นให้เกิดอาการกำเริบของโรคเกาต์ จึงเป็นข้อห้ามหรือข้อควรระวังในการใช้ในผู้ป่วยโรคเกาต์<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Bisoprolol): Bisoprolol เป็นยากลุ่ม Beta-blockers ที่ไม่มีผลรบกวนการขับกรดยูริกที่ท่อไต จึงสามารถใช้ได้อย่างปลอดภัยในผู้ป่วยโรคเกาต์<br>• ข้อ ข. (Metoprolol): Metoprolol เป็นยากลุ่ม Beta-blockers ที่ไม่มีผลทำให้ระดับกรดยูริกสูงขึ้น สามารถใช้ควบคุมความดันโลหิตในผู้ป่วยรายนี้ได้<br>• ข้อ ค. (Amlodipine): Amlodipine เป็นยากลุ่ม Calcium Channel Blockers ที่ไม่ส่งผลเสียต่อระดับกรดยูริกในเลือด<br>• ข้อ ง. (Manidipine): Manidipine เป็นยากลุ่ม Calcium Channel Blockers ที่ไม่มีผลข้างเคียงในการเพิ่มระดับกรดยูริก จึงสามารถใช้เป็นทางเลือกที่ปลอดภัยได้",
       "answerImage": "",
       "note": "Gout Drug Caution: HCTZ และ Thiazide diuretics แย่งขับกรดยูริกที่ท่อไต ทำให้กรดยูริกสูงขึ้น",
       "examType": "ข้อสอบจริง",
@@ -11766,7 +11766,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "ข้อใดเป็นคำแนะนำที่ผิดในการใช้ Minipill สำหรับคุมกำเนิดในสตรีให้นมบุตร",
+      "question": "[ย้ายไป 12. GynaecologicGenitourinary::172] ข้อใดเป็นคำแนะนำที่ผิดในการใช้ Minipill สำหรับคุมกำเนิดในสตรีให้นมบุตร",
       "questionImage": "",
       "choices": [
         "ให้รับประทานยาต่อเนื่อง ไม่ต้องหยุดยา 7 วัน",
@@ -15354,7 +15354,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "ผู้ป่วยชายไทยอายุ 55 ปี น้ำหนัก 60 กก. ส่วนสูง 170 ซม. มีโรคประจำตัวคือความดันโลหิตสูง เบาหวาน และ COPD มาขอคำปรึกษาเลิกบุหรี่ในร้านยา ผู้ป่วยสูบบุหรี่วันละ 2 ซอง (40 มวนต่อวัน) ต่อเนื่องมานาน 20 ปี และเมื่อตื่นนอนตอนเช้าต้องรีบจุดบุหรี่สูบมวนแรกทันทีภายในเวลาไม่เกิน 5 นาที",
       "caseStem": "ผู้ป่วยชายไทยอายุ 55 ปี น้ำหนัก 60 กก. ส่วนสูง 170 ซม. มีโรคประจำตัวคือความดันโลหิตสูง เบาหวาน และ COPD มาขอคำปรึกษาเลิกบุหรี่ในร้านยา ผู้ป่วยสูบบุหรี่วันละ 2 ซอง (40 มวนต่อวัน) ต่อเนื่องมานาน 20 ปี และเมื่อตื่นนอนตอนเช้าต้องรีบจุดบุหรี่สูบมวนแรกทันทีภายในเวลาไม่เกิน 5 นาที",
-      "question": "หากทำการประเมินระดับการติดสารนิโคตินทางสรีรวิทยาตามดัชนี Heaviness of Smoking Index (HSI) ผู้ป่วยรายนี้มีระดับการติดนิโคตินอยู่ในระดับใด",
+      "question": "[ย้ายไป 10. Psychiatric::155] หากทำการประเมินระดับการติดสารนิโคตินทางสรีรวิทยาตามดัชนี Heaviness of Smoking Index (HSI) ผู้ป่วยรายนี้มีระดับการติดนิโคตินอยู่ในระดับใด",
       "questionImage": "",
       "choices": [
         "ติดนิโคตินในระดับรุนแรงมาก (High / Severe Nicotine Dependence: คะแนน HSI เท่ากับ 6 คะแนน)",
@@ -15372,7 +15372,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2567_SMOKING_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "2. Cardiovascular::182",
@@ -15402,7 +15402,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2567_SMOKING_01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "2. Cardiovascular::183",
@@ -17891,13 +17891,13 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "questionImage": "",
       "choices": [
         "Benzoyl peroxide เป็นยาที่มี antibacterial effect เป็นหลัก ฤทธิ์รองลงมาเป็น comedolytic และ exfoliative effect",
-        "Isotretinoin และ Tretinoin เป็นอนุพันธ์ของ retinoid ที่มี comedolytic effect",
-        "Systemic antibacterial ที่นิยมใช้ในการรักษาสิวอักเสบระดับปานกลางถึงรุนแรง ได้แก่ Doxycycline และ Minocycline",
-        "การทา Benzoyl peroxide พร้อมกับ Tretinoin ชนิดทั่วไปในเวลาเดียวกันจะช่วยให้ Tretinoin คงตัวและออกฤทธิ์ได้ดียิ่งขึ้น",
-        "Cyproterone acetate เป็น progestin ที่มี anti-androgenic effect เนื่องจากไปแย่งจับตัวรับของ dihydrotestosterone"
+        "Isotretinoin และ tretinoin เป็นอนุพันธ์ของ retinoid ที่มี comedolytic effect",
+        "Systemic antibacterial ที่ได้ผลดีในการรักษาสิวอักเสบคือ tetracycline, erythromycin และ clindamycin",
+        "การใช้ benzoyl peroxide ร่วมกับ topical erythromycin จะทำให้เกิดการต้านฤทธิ์กันและไม่แนะนำให้ใช้ร่วมกัน",
+        "Cyproterone acetate เป็น progesterone ที่มี anti-androgenic effect เนื่องจากไปแย่งจับตัวรับของ dihydrotestosterone"
       ],
       "answer": 4,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. การทา Benzoyl peroxide พร้อมกับ Tretinoin ชนิดทั่วไปในเวลาเดียวกันจะช่วยให้ Tretinoin คงตัวและออกฤทธิ์ได้ดียิ่งขึ้น<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Benzoyl peroxide มีฤทธิ์เป็น oxidizing agent หากทาร่วมกับ Tretinoin ชนิดทั่วไปในเวลาเดียวกันจะทำให้ Tretinoin ถูกออกซิไดซ์และเสื่อมสลาย ลดประสิทธิภาพในการรักษา และยังเพิ่มการระคายเคืองผิว จึงควรแยกเวลาทา (เช่น ทา Benzoyl peroxide ตอนเช้า และทายา Tretinoin ก่อนนอน) ยกเว้นสูตรผสมเฉพาะที่ออกแบบให้ยาคงตัว (microsphere/encapsulated formulation)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป็นคำกล่าวที่ถูกต้อง Benzoyl peroxide ออกฤทธิ์ฆ่าเชื้อ Cutibacterium acnes เป็นหลักโดยไม่ทำให้เกิดการดื้อยา และมีฤทธิ์ comedolytic รองลงมา<br>• ข้อ ข.: เป็นคำกล่าวที่ถูกต้อง ทั้ง Isotretinoin และ Tretinoin เป็นยากลุ่ม retinoid ที่มีฤทธิ์ลดการอุดตันของรูขุมขน (comedolytic)<br>• ข้อ ค.: เป็นคำกล่าวที่ถูกต้อง ตามแนวทาง AAD 2024 ยาในกลุ่ม tetracyclines เช่น Doxycycline และ Minocycline เป็น systemic antibiotic ทางเลือกหลักสำหรับสิวอักเสบระดับปานกลางถึงรุนแรง<br>• ข้อ จ.: เป็นคำกล่าวที่ถูกต้อง Cyproterone acetate ออกฤทธิ์ต้าน androgen receptor โดยแย่งจับกับ dihydrotestosterone (DHT)",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. การใช้ benzoyl peroxide ร่วมกับ topical erythromycin จะทำให้เกิดการต้านฤทธิ์กันและไม่แนะนำให้ใช้ร่วมกัน<br>🎯 ทำไมข้อนี้ถึงถูก: การใช้ Benzoyl peroxide ร่วมกับ topical antibiotic เช่น erythromycin หรือ clindamycin ไม่ได้เกิดการต้านฤทธิ์กัน แต่ช่วยเสริมฤทธิ์ในการรักษาและป้องกันการดื้อยาของเชื้อ P. acnes จึงมีการผลิตเป็นสูตรผสมร่วมกันอย่างแพร่หลาย<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Benzoyl peroxide มีฤทธิ์หลักเป็น Bactericidal ผ่านการปลดปล่อยออกซิเจนอิสระ และมีฤทธิ์ผลัดเซลล์ผิวและละลายหัวสิวเป็นรอง<br>• ข้อ ข.: Isotretinoin และ Tretinoin เป็นอนุพันธ์กรดวิตามินเอที่มีฤทธิ์หลักในการละลายหัวสิวและลดการอุดตัน (comedolytic effect)<br>• ข้อ ค.: ยากลุ่ม Tetracyclines, Macrolides และ Clindamycin เป็นยาปฏิชีวนะที่มีบทบาทสำคัญในการรักษาอาการอักเสบของสิว<br>• ข้อ จ.: Cyproterone acetate เป็นโปรเจสตินที่มีฤทธิ์ต้านแอนโดรเจนโดยการแย่งจับกับ Androgen receptor จึงช่วยลดการหลั่งไขมันได้",
       "answerImage": "",
       "note": "ข้อ 24 Pharma Plus เล่มม่วง (เฉลยข้อ ง)",
       "examType": "แบบฝึกหัด",
@@ -38051,19 +38051,19 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "topic": "6. Hematologic",
       "subtopic": "6.2 Hemolytic anemia",
       "track": "Clinic",
-      "caseContext": "กรณีศึกษา: ผู้ป่วยได้รับการวินิจฉัยว่าเป็นภาวะโลหิตจางชนิดเม็ดเลือดแดงขนาดใหญ่ (Megaloblastic anemia, MCV > 100 fL) จากการขาดกรดโฟลิกหรือวิตามินบี 12",
-      "caseStem": "กรณีศึกษา: ผู้ป่วยได้รับการวินิจฉัยว่าเป็นภาวะโลหิตจางชนิดเม็ดเลือดแดงขนาดใหญ่ (Megaloblastic anemia, MCV > 100 fL) จากการขาดกรดโฟลิกหรือวิตามินบี 12",
-      "question": "G6PD มีบทบาทต่อเม็ดเลือดแดงอย่างไร",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "เอนไซม์ G6PD (Glucose-6-phosphate dehydrogenase) มีบทบาทสำคัญอย่างไรต่อเม็ดเลือดแดง",
       "questionImage": "",
       "choices": [
-        "เปลี่ยนกลูโคสเป็นพลังงาน",
-        "ป้องกันการเปลี่ยน Hgb เป็น methemoglobin",
-        "คงสภาพของโครงสร้าง globin",
-        "ทำให้ globin จับกับ tetraglobin",
-        "ทำให้ ferrous จับกับ Hgb ได้"
+        "เปลี่ยนกลูโคสเป็นพลังงานหลักในกระบวนการ glycolysis",
+        "ป้องกันการเปลี่ยน Hemoglobin เป็น methemoglobin โดยรักษาระดับ NADPH",
+        "คงสภาพโครงสร้างของสาย globin โดยตรง",
+        "ช่วยให้ globin รวมตัวกันเป็น tetramer ในกระบวนการสร้างฮีโมโกลบิน",
+        "ช่วยเร่งการจับกันระหว่าง ferrous ion กับ heme group"
       ],
       "answer": 2,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ป้องกันการเปลี่ยน Hgb เป็น methemoglobin<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>เอนไซม์ G6PD เป็น rate-limiting enzyme ใน pentose phosphate pathway (HMP shunt) เพื่อสร้าง $NADPH$ ซึ่งจำเป็นต่อการคงสภาพ reduced glutathione ($GSH$) ในการกำจัด reactive oxygen species และช่วยให้ $NADPH$-methemoglobin reductase ทำงานได้ จึงช่วยป้องกันไม่ให้ $Fe^{2+}$ ใน hemoglobin ถูก oxidize เป็น $Fe^{3+}$ (methemoglobin) รวมถึงป้องกันการเกิด Heinz bodies และ hemolysis<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เม็ดเลือดแดงสร้างพลังงาน ($ATP$) จากกระบวนการ anaerobic glycolysis ไม่ใช่จาก G6PD ใน pentose phosphate pathway<br>• ข้อ ค.: G6PD ไม่ได้ทำหน้าที่คงโครงสร้าง globin โดยตรง แต่สร้าง $NADPH$ เพื่อป้องกัน oxidative stress ที่ทำลาย hemoglobin และเยื่อหุ้มเซลล์<br>• ข้อ ง.: ไม่มีกลไกการจับกับ tetraglobin ในกระบวนการทำงานของเม็ดเลือดแดง<br>• ข้อ จ.: heme ($Fe^{2+}$) จับกับ globin ระหว่างการสังเคราะห์ hemoglobin อยู่แล้ว ไม่ได้อาศัยเอนไซม์ G6PD ในการจับ",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ป้องกันการเปลี่ยน Hemoglobin เป็น methemoglobin โดยรักษาระดับ NADPH<br>🎯 ทำไมข้อนี้ถึงถูก:<br>เอนไซม์ G6PD ในวิถี Hexose monophosphate shunt ทำหน้าที่เปลี่ยน Glucose-6-phosphate ให้เป็น 6-phosphoglucono-delta-lactone พร้อมทั้งสร้าง NADPH ซึ่ง NADPH นี้จำเป็นในการรักษาระดับ Reduced glutathione (GSH) และป้องกันเม็ดเลือดแดงจาก oxidative stress รวมถึงป้องกันการเกิด methemoglobin<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: การสร้างพลังงานหลักของเม็ดเลือดแดงอยู่ในรูป ATP ซึ่งมาจากกระบวนการ Glycolysis (Embden-Meyerhof pathway) ไม่ใช่บทบาทหลักของ G6PD<br>• ข้อ ค.: การคงสภาพโครงสร้างของสายโกลบินเป็นผลทางอ้อมจากการมี GSH ปกป้องหมู่ซัลฟ์ไฮดริล ไม่ใช่การทำหน้าที่โดยตรงต่อโครงสร้าง globin<br>• ข้อ ง.: การประกอบสายโกลบินเป็น tetramer เกิดขึ้นเองตามกระบวนการสังเคราะห์โปรตีนในไขกระดูก ไม่ได้ถูกควบคุมโดย G6PD<br>• ข้อ จ.: การจับระหว่าง ferrous ion (Fe2+) กับวงแหวนพอร์ไฟรินถูกเร่งโดยเอนไซม์ Ferrochelatase ในไมโทคอนเดรีย ไม่เกี่ยวข้องกับ G6PD",
       "answerImage": "",
       "note": "ข้อ 32 Pharma Plus เล่มม่วง (เฉลยข้อ ก)",
       "examType": "แบบฝึกหัด",
@@ -38317,9 +38317,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "topic": "6. Hematologic",
       "subtopic": "6.1 Anemia",
       "track": "Clinic",
-      "caseContext": "ผู้ป่วยชายอายุ 65 ปี มีอาการอ่อนเพลีย ซึม ชาปลายมือปลายเท้า มีผลการตรวจเลือด Hb = 8.5 g/dL และ MCV = 110 fL จากการซักประวัติพบว่า รับประทานอาหารมังสวิรัติแบบเคร่งครัดตั้งแต่อายุ 50 ปี และรับประทานยา Metformin เป็นประจำ",
-      "caseStem": "ผู้ป่วยชายอายุ 65 ปี มีอาการอ่อนเพลีย ซึม ชาปลายมือปลายเท้า มีผลการตรวจเลือด Hb = 8.5 g/dL และ MCV = 110 fL จากการซักประวัติพบว่า รับประทานอาหารมังสวิรัติแบบเคร่งครัดตั้งแต่อายุ 50 ปี และรับประทานยา Metformin เป็นประจำ",
-      "question": "ผลการตรวจเลือดในข้อใดจำเป็นต้องส่งตรวจเพิ่มเติมเพื่อประกอบการวินิจฉัยหาสาเหตุของภาวะโลหิตจางในผู้ป่วยรายนี้",
+      "caseContext": "ผู้ป่วยชายอายุ 65 ปี มีอาการอ่อนเพลีย ซึม ชาปลายมือปลายเท้า มีผลการตรวจเลือด $\\text{Hb} = 8.5\\text{ g/dL}$ และ $\\text{MCV} = 110\\text{ fL}$ จากการซักประวัติพบว่า กินมังสวิรัติแบบเคร่งครัดตั้งแต่อายุ 50 ปี และกิน Metformin เป็นประจำ",
+      "caseStem": "ผู้ป่วยชายอายุ 65 ปี มีอาการอ่อนเพลีย ซึม ชาปลายมือปลายเท้า มีผลการตรวจเลือด $\\text{Hb} = 8.5\\text{ g/dL}$ และ $\\text{MCV} = 110\\text{ fL}$ จากการซักประวัติพบว่า กินมังสวิรัติแบบเคร่งครัดตั้งแต่อายุ 50 ปี และกิน Metformin เป็นประจำ",
+      "question": "ผลการตรวจเลือดในข้อใดจำเป็นที่ต้องมีเพิ่มประกอบการวินิจฉัย",
       "questionImage": "",
       "choices": [
         "Serum levels of folate and vitamin B12",
@@ -38329,7 +38329,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Serum Ferritin และ Vitamin C"
       ],
       "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Serum levels of folate and vitamin B12<br><br>🎯 ทำไมข้อนี้ถึงถูก: ผู้ป่วยมีภาวะ macrocytic anemia ($\\text{MCV} = 110\\text{ fL}$) ร่วมกับอาการทางระบบประสาท (peripheral neuropathy) และมีปัจจัยเสี่ยงของการขาด vitamin B12 คือ การรับประทานมังสวิรัติเคร่งครัดและการใช้ยา Metformin ระยะยาว จึงจำเป็นต้องตรวจ serum vitamin B12 และ serum folate เพื่อยืนยันการวินิจฉัยและแยกสาเหตุของ megaloblastic anemia<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: ค่า WBC เป็นส่วนหนึ่งของ CBC ซึ่งตรวจไปแล้ว และไม่สามารถใช้แยกสาเหตุระหว่างการขาด vitamin B12 กับการขาด folate ได้โดยตรง<br>• ข้อ ค.: Serum Albumin ใช้ประเมินภาวะโภชนาการโปรตีน การทำงานของตับ หรือภาวะบวมน้ำ ไม่ได้ใช้วินิจฉัยสาเหตุของ macrocytic anemia<br>• ข้อ ง.: Serum Ferritin และ Transferrin Saturation ใช้ประเมินภาวะขาดธาตุเหล็กในผู้ป่วย microcytic anemia ไม่ใช่การตรวจหลักในผู้ป่วยที่มี $\\text{MCV} = 110\\text{ fL}$<br>• ข้อ จ.: Serum Ferritin และ Vitamin C ไม่ได้ใช้วินิจฉัยภาวะ megaloblastic anemia จากการขาด vitamin B12 หรือ folate",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Serum levels of folate and vitamin B12<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยมีภาวะ macrocytic anemia ($\\text{MCV} = 110\\text{ fL}$) ร่วมกับปัจจัยเสี่ยงการขาด Vitamin B12 (ทานมังสวิรัติเคร่งครัดและใช้ Metformin ต่อเนื่อง) การตรวจระดับ Serum levels of folate and vitamin B12 จึงมีความจำเป็นสูงสุดเพื่อยืนยันการวินิจฉัยภาวะ Megaloblastic anemia จากการขาด Vitamin B12 หรือ Folate<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: WBC เป็นส่วนหนึ่งของ $\\text{CBC}$ ที่อาจพบ $\\text{leukopenia}$ ได้ในรายที่เป็นรุนแรง แต่ไม่ใช่การตรวจวินิจฉัยจำเพาะเพื่อยืนยันสาเหตุหลัก<br>• ข้อ ค.: Serum Albumin ใช้ประเมินภาวะโภชนาการโปรตีนและการทำงานของตับ ไม่ได้จำเพาะต่อการวินิจฉัยภาวะ macrocytic anemia<br>• ข้อ ง.: Serum Ferritin และ Transferrin Saturation ใช้สำหรับวินิจฉัย iron deficiency anemia (microcytic anemia) ซึ่งไม่สอดคล้องกับค่า $\\text{MCV}$ ของผู้ป่วย<br>• ข้อ จ.: Serum Ferritin และ Vitamin C ไม่มีบทบาทหลักในการตรวจวินิจฉัยสาเหตุของ macrocytic megaloblastic anemia",
       "answerImage": "",
       "note": "แบบฝึกหัด PLE-CC 1 ข้อ 60",
       "examType": "แบบฝึกหัด",
@@ -40020,9 +40020,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseTotal": 4
     },
     {
-      "id": "6. Hematologic::110",
+      "id": "6. Hematologic::109",
       "sheetName": "6. Hematologic",
-      "itemNo": 108,
+      "itemNo": 107,
       "category": "6. Hematologic",
       "topic": "6. Hematologic",
       "subtopic": "6.1 Anemia",
@@ -40049,9 +40049,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "6. Hematologic::111",
+      "id": "6. Hematologic::110",
       "sheetName": "6. Hematologic",
-      "itemNo": 109,
+      "itemNo": 108,
       "category": "6. Hematologic",
       "topic": "6. Hematologic",
       "subtopic": "6.1 Anemia",
@@ -40078,9 +40078,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "6. Hematologic::112",
+      "id": "6. Hematologic::111",
       "sheetName": "6. Hematologic",
-      "itemNo": 110,
+      "itemNo": 109,
       "category": "6. Hematologic",
       "topic": "6. Hematologic",
       "subtopic": "6.1 Anemia",
@@ -40107,9 +40107,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "6. Hematologic::113",
+      "id": "6. Hematologic::112",
       "sheetName": "6. Hematologic",
-      "itemNo": 111,
+      "itemNo": 110,
       "category": "6. Hematologic",
       "topic": "6. Hematologic",
       "subtopic": "6.1 Anemia",
@@ -40136,9 +40136,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "6. Hematologic::114",
+      "id": "6. Hematologic::113",
       "sheetName": "6. Hematologic",
-      "itemNo": 112,
+      "itemNo": 111,
       "category": "6. Hematologic",
       "topic": "6. Hematologic",
       "subtopic": "6.2 Hemolytic anemia",
@@ -40165,9 +40165,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "6. Hematologic::115",
+      "id": "6. Hematologic::114",
       "sheetName": "6. Hematologic",
-      "itemNo": 113,
+      "itemNo": 112,
       "category": "6. Hematologic",
       "topic": "6. Hematologic",
       "subtopic": "6.2 Hemolytic anemia",
@@ -40194,9 +40194,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "6. Hematologic::116",
+      "id": "6. Hematologic::115",
       "sheetName": "6. Hematologic",
-      "itemNo": 114,
+      "itemNo": 113,
       "category": "6. Hematologic",
       "topic": "6. Hematologic",
       "subtopic": "6.2 Hemolytic anemia",
@@ -40223,9 +40223,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "6. Hematologic::117",
+      "id": "6. Hematologic::116",
       "sheetName": "6. Hematologic",
-      "itemNo": 115,
+      "itemNo": 114,
       "category": "6. Hematologic",
       "topic": "6. Hematologic",
       "subtopic": "6.2 Hemolytic anemia",
@@ -40252,9 +40252,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "6. Hematologic::118",
+      "id": "6. Hematologic::117",
       "sheetName": "6. Hematologic",
-      "itemNo": 116,
+      "itemNo": 115,
       "category": "6. Hematologic",
       "topic": "6. Hematologic",
       "subtopic": "6.2 Hemolytic anemia",
@@ -40281,9 +40281,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "6. Hematologic::119",
+      "id": "6. Hematologic::118",
       "sheetName": "6. Hematologic",
-      "itemNo": 117,
+      "itemNo": 116,
       "category": "6. Hematologic",
       "topic": "6. Hematologic",
       "subtopic": "6.2 Hemolytic anemia",
@@ -40310,9 +40310,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "6. Hematologic::120",
+      "id": "6. Hematologic::119",
       "sheetName": "6. Hematologic",
-      "itemNo": 118,
+      "itemNo": 117,
       "category": "6. Hematologic",
       "topic": "6. Hematologic",
       "subtopic": "6.1 Anemia",
@@ -40339,9 +40339,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "6. Hematologic::121",
+      "id": "6. Hematologic::120",
       "sheetName": "6. Hematologic",
-      "itemNo": 119,
+      "itemNo": 118,
       "category": "6. Hematologic",
       "topic": "6. Hematologic",
       "subtopic": "6.1 Anemia",
@@ -40368,9 +40368,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "6. Hematologic::122",
+      "id": "6. Hematologic::121",
       "sheetName": "6. Hematologic",
-      "itemNo": 120,
+      "itemNo": 119,
       "category": "6. Hematologic",
       "topic": "6. Hematologic",
       "subtopic": "6.2 Hemolytic anemia",
@@ -40397,9 +40397,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "6. Hematologic::123",
+      "id": "6. Hematologic::122",
       "sheetName": "6. Hematologic",
-      "itemNo": 121,
+      "itemNo": 120,
       "category": "6. Hematologic",
       "topic": "6. Hematologic",
       "subtopic": "6.2 Hemolytic anemia",
@@ -40421,6 +40421,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "note": "",
       "examType": "ข้อสอบจำลอง",
       "examYear": "เกร็งข้อสอบ RxCU84",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "6. Hematologic::123",
+      "sheetName": "6. Hematologic",
+      "itemNo": 121,
+      "category": "6. Hematologic",
+      "topic": "6. Hematologic",
+      "subtopic": "6.1 Anemia",
+      "track": "Clinic",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "โรคหรือภาวะโลหิตจางในข้อใดต่อไปนี้ที่มีข้อห้ามใช้ยาเสริมธาตุเหล็ก (Iron supplements) โดยเด็ดขาด เนื่องจากร่างกายมีภาวะเหล็กเกินอยู่แล้วและอาจเกิดภาวะแทรกซ้อนจนเสียชีวิต",
+      "questionImage": "",
+      "choices": [
+        "โรคธาลัสซีเมีย (Thalassemia)",
+        "ภาวะโลหิตจางจากการขาดโฟเลต (Folate deficiency anemia)",
+        "โรคกระดูกพรุน (Osteoporosis)",
+        "โรคแผลในกระเพาะอาหาร (Peptic ulcer disease)",
+        "ภาวะโลหิตจางจากการขาดธาตุเหล็ก (Iron deficiency anemia)"
+      ],
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. โรคธาลัสซีเมีย (Thalassemia)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยโรคธาลัสซีเมียมีการสลายของเม็ดเลือดแดงอย่างต่อเนื่อง ทำให้ธาตุเหล็กสะสมในร่างกาย ร่วมกับการดูดซึมเพิ่มขึ้น เกิดภาวะเหล็กเกิน (Iron overload) การให้ยาเสริมธาตุเหล็กจะยิ่งเร่งการสะสมทำลายอวัยวะสำคัญ จึงมีข้อห้ามใช้เด็ดขาด<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: โลหิตจางจากการขาดโฟเลต รักษาด้วยกรดโฟลิก ไม่ใช่ธาตุเหล็ก<br>• ข้อ ค.: โรคกระดูกพรุน รักษาด้วยแคลเซียมและยาวิตามินดี ไม่เกี่ยวข้องกับการห้ามธาตุเหล็ก<br>• ข้อ ง.: โรคแผลในกระเพาะอาหาร อาจระคายเคืองกระเพาะอาหารจากยาเหล็ก แต่ไม่ใช่ข้อห้ามเด็ดขาดทางพยาธิสภาพของโรค<br>• ข้อ จ.: ภาวะโลหิตจางจากการขาดธาตุเหล็ก เป็นข้อบ่งใช้หลักในการให้ธาตุเหล็ก",
+      "answerImage": "",
+      "note": "ข้อ 7 (PLE_CC1_2533.md) [ย้ายจาก 17. Herbal Medicine & Products::39]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2533",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -43271,9 +43300,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseTotal": 4
     },
     {
-      "id": "7. Immunologic::103",
+      "id": "7. Immunologic::102",
       "sheetName": "7. Immunologic",
-      "itemNo": 101,
+      "itemNo": 100,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.1 Allergic rhinitis",
@@ -43300,9 +43329,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::104",
+      "id": "7. Immunologic::103",
       "sheetName": "7. Immunologic",
-      "itemNo": 102,
+      "itemNo": 101,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.1 Allergic rhinitis",
@@ -43329,9 +43358,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::105",
+      "id": "7. Immunologic::104",
       "sheetName": "7. Immunologic",
-      "itemNo": 103,
+      "itemNo": 102,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.1 Allergic rhinitis",
@@ -43358,9 +43387,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::106",
+      "id": "7. Immunologic::105",
       "sheetName": "7. Immunologic",
-      "itemNo": 104,
+      "itemNo": 103,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.1 Allergic rhinitis",
@@ -43387,9 +43416,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::107",
+      "id": "7. Immunologic::106",
       "sheetName": "7. Immunologic",
-      "itemNo": 105,
+      "itemNo": 104,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.1 Allergic rhinitis",
@@ -43416,9 +43445,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::108",
+      "id": "7. Immunologic::107",
       "sheetName": "7. Immunologic",
-      "itemNo": 106,
+      "itemNo": 105,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.2 Hypersensitivity",
@@ -43445,9 +43474,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::109",
+      "id": "7. Immunologic::108",
       "sheetName": "7. Immunologic",
-      "itemNo": 107,
+      "itemNo": 106,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.2 Hypersensitivity",
@@ -43474,9 +43503,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::110",
+      "id": "7. Immunologic::109",
       "sheetName": "7. Immunologic",
-      "itemNo": 108,
+      "itemNo": 107,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.2 Hypersensitivity",
@@ -43503,9 +43532,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::111",
+      "id": "7. Immunologic::110",
       "sheetName": "7. Immunologic",
-      "itemNo": 109,
+      "itemNo": 108,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.2 Hypersensitivity",
@@ -43532,9 +43561,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::112",
+      "id": "7. Immunologic::111",
       "sheetName": "7. Immunologic",
-      "itemNo": 110,
+      "itemNo": 109,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.2 Hypersensitivity",
@@ -43561,9 +43590,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::113",
+      "id": "7. Immunologic::112",
       "sheetName": "7. Immunologic",
-      "itemNo": 111,
+      "itemNo": 110,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.3 Systemic lupus",
@@ -43590,9 +43619,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::114",
+      "id": "7. Immunologic::113",
       "sheetName": "7. Immunologic",
-      "itemNo": 112,
+      "itemNo": 111,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.3 Systemic lupus",
@@ -43619,9 +43648,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::115",
+      "id": "7. Immunologic::114",
       "sheetName": "7. Immunologic",
-      "itemNo": 113,
+      "itemNo": 112,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.3 Systemic lupus",
@@ -43648,9 +43677,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::116",
+      "id": "7. Immunologic::115",
       "sheetName": "7. Immunologic",
-      "itemNo": 114,
+      "itemNo": 113,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.3 Systemic lupus",
@@ -43677,9 +43706,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::117",
+      "id": "7. Immunologic::116",
       "sheetName": "7. Immunologic",
-      "itemNo": 115,
+      "itemNo": 114,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.3 Systemic lupus",
@@ -43706,9 +43735,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::118",
+      "id": "7. Immunologic::117",
       "sheetName": "7. Immunologic",
-      "itemNo": 116,
+      "itemNo": 115,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.4 EPI Vaccines",
@@ -43735,9 +43764,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::119",
+      "id": "7. Immunologic::118",
       "sheetName": "7. Immunologic",
-      "itemNo": 117,
+      "itemNo": 116,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.4 EPI Vaccines",
@@ -43764,9 +43793,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::120",
+      "id": "7. Immunologic::119",
       "sheetName": "7. Immunologic",
-      "itemNo": 118,
+      "itemNo": 117,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.4 EPI Vaccines",
@@ -43793,9 +43822,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::121",
+      "id": "7. Immunologic::120",
       "sheetName": "7. Immunologic",
-      "itemNo": 119,
+      "itemNo": 118,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.4 EPI Vaccines",
@@ -43822,9 +43851,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::122",
+      "id": "7. Immunologic::121",
       "sheetName": "7. Immunologic",
-      "itemNo": 120,
+      "itemNo": 119,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.4 EPI Vaccines",
@@ -43851,9 +43880,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::123",
+      "id": "7. Immunologic::122",
       "sheetName": "7. Immunologic",
-      "itemNo": 121,
+      "itemNo": 120,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.1 Allergic rhinitis",
@@ -43880,9 +43909,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::124",
+      "id": "7. Immunologic::123",
       "sheetName": "7. Immunologic",
-      "itemNo": 122,
+      "itemNo": 121,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.1 Allergic rhinitis",
@@ -43909,9 +43938,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::125",
+      "id": "7. Immunologic::124",
       "sheetName": "7. Immunologic",
-      "itemNo": 123,
+      "itemNo": 122,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.2 Hypersensitivity",
@@ -43938,9 +43967,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::126",
+      "id": "7. Immunologic::125",
       "sheetName": "7. Immunologic",
-      "itemNo": 124,
+      "itemNo": 123,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.2 Hypersensitivity",
@@ -43967,9 +43996,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::127",
+      "id": "7. Immunologic::126",
       "sheetName": "7. Immunologic",
-      "itemNo": 125,
+      "itemNo": 124,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.3 Systemic lupus",
@@ -43996,9 +44025,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::128",
+      "id": "7. Immunologic::127",
       "sheetName": "7. Immunologic",
-      "itemNo": 126,
+      "itemNo": 125,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.3 Systemic lupus",
@@ -44025,9 +44054,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::129",
+      "id": "7. Immunologic::128",
       "sheetName": "7. Immunologic",
-      "itemNo": 127,
+      "itemNo": 126,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.4 EPI Vaccines",
@@ -44054,9 +44083,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "7. Immunologic::130",
+      "id": "7. Immunologic::129",
       "sheetName": "7. Immunologic",
-      "itemNo": 128,
+      "itemNo": 127,
       "category": "7. Immunologic",
       "topic": "7. Immunologic",
       "subtopic": "7.4 EPI Vaccines",
@@ -49497,7 +49526,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "เมื่อพิจารณาโครงสร้างของ ritonavir ท่านคิดว่าข้อใดไม่ถูกต้อง",
+      "question": "[ย้ายไป 17. Herbal Medicine & Products::187] เมื่อพิจารณาโครงสร้างของ ritonavir ท่านคิดว่าข้อใดไม่ถูกต้อง",
       "questionImage": "images/pubchem/ritonavir.png",
       "choices": [
         "เมื่อให้ยาร่วมกับอาหารจะดูดซึมได้มากขึ้น",
@@ -51714,7 +51743,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "ยาที่ออกฤทธิ์ต่อพยาธิ โดยการยับยั้งการสร้าง microtubule และมีผลยับยั้งการนำ glucose เข้าเซลล์ คือยาในข้อใด",
+      "question": "ยาที่ออกฤทธิ์ต่อพยาธิ โดยการยับยั้งการสร้าง microtubule และมีผลยับยั้งการนำกลูโคสเข้าเซลล์ คือยาในข้อใด",
       "questionImage": "",
       "choices": [
         "Praziquantel",
@@ -51724,7 +51753,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Ivermectin"
       ],
       "answer": 3,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Mebendazole<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ยาในกลุ่ม benzimidazole เช่น Mebendazole และ Albendazole ออกฤทธิ์จับกับ $\\beta$-tubulin ของพยาธิเพื่อยับยั้ง microtubule polymerization ส่งผลให้พยาธิไม่สามารถดูดซึม glucose และสร้าง ATP ได้ จนพยาธิค่อยๆ ตาย<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Praziquantel เพิ่มความสามารถในการซึมผ่านของ $\\text{Ca}^{2+}$ เข้าสู่เซลล์พยาธิ ทำให้กล้ามเนื้อพยาธิหดเกร็ง (spastic paralysis)<br>• ข้อ ข.: Niclosamide ยับยั้ง oxidative phosphorylation ในไมโทคอนเดรียของพยาธิตัวตืด<br>• ข้อ ง.: Pyrantel pamoate เป็น depolarizing neuromuscular blocking agent ทำให้พยาธิเกิดอัมพาตแบบหดเกร็ง<br>• ข้อ จ.: Ivermectin กระตุ้น glutamate-gated chloride channels ทำให้เกิดอัมพาตแบบอ่อนปวกเปียก (flaccid paralysis) ในพยาธิตัวกลมและปรสิตภายนอก",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Mebendazole<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ยากลุ่ม Benzimidazole เช่น Mebendazole ออกฤทธิ์จับกับ $\\beta$-tubulin ของพยาธิเพื่อยับยั้งกระบวนการ microtubule polymerization ส่งผลให้ยับยั้งการนำกลูโคสเข้าเซลล์พยาธิ ทำให้พยาธิขาดพลังงานและตายไปในที่สุด<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Praziquantel ออกฤทธิ์เพิ่มการซึมผ่านของไอออน $\\text{Ca}^{2+}$ ทำให้พยาธิใบไม้และพยาธิตัวตืดหดเกร็งเป็นอัมพาต (spastic paralysis)<br>• ข้อ ข.: Niclosamide ออกฤทธิ์ยับยั้งกระบวนการ oxidative phosphorylation (uncoupling agent) ในไมโทคอนเดรียของพยาธิตัวตืด<br>• ข้อ ง.: Pyrantel pamoate ออกฤทธิ์เป็น depolarizing neuromuscular blocking agent กระตุ้น nicotinic receptors ทำให้พยาธิตัวกลมเกิดการหดเกร็งเป็นอัมพาตและขับออกทางอุจจาระ<br>• ข้อ จ.: Ivermectin ออกฤทธิ์จับกับ glutamate-gated chloride channels ในเซลล์ประสาทและกล้ามเนื้อพยาธิ ส่งผลให้ $\\text{Cl}^-$ ไหลเข้าเซลล์เกิด hyperpolarization และ flaccid paralysis",
       "answerImage": "",
       "note": "ข้อ 40 (PLE_CC1_Practice_Exam.md)",
       "examType": "แบบฝึกหัด",
@@ -55928,7 +55957,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_TAPEWORM_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "8. Infectious diseases::364",
@@ -55958,7 +55987,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_TAPEWORM_01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "8. Infectious diseases::365",
@@ -55988,7 +56017,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_TAPEWORM_01",
       "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "8. Infectious diseases::366",
@@ -65047,7 +65076,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2567_SMOKING_01",
       "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "2. Cardiovascular::181",
@@ -65077,7 +65106,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2567_SMOKING_01",
       "caseOrder": 4,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "10. Psychiatric::3",
@@ -69512,6 +69541,36 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
+    },
+    {
+      "id": "10. Psychiatric::155",
+      "sheetName": "10. Psychiatric",
+      "itemNo": 153,
+      "category": "10. Psychiatric",
+      "topic": "10. Psychiatric",
+      "subtopic": "10.2 Tobacco dependence",
+      "track": "Clinic",
+      "caseContext": "ผู้ป่วยชายไทยอายุ 55 ปี น้ำหนัก 60 กก. ส่วนสูง 170 ซม. มีโรคประจำตัวคือความดันโลหิตสูง เบาหวาน และ COPD มาขอคำปรึกษาเลิกบุหรี่ในร้านยา ผู้ป่วยสูบบุหรี่วันละ 2 ซอง (40 มวนต่อวัน) ต่อเนื่องมานาน 20 ปี และเมื่อตื่นนอนตอนเช้าต้องรีบจุดบุหรี่สูบมวนแรกทันทีภายในเวลาไม่เกิน 5 นาที",
+      "caseStem": "ผู้ป่วยชายไทยอายุ 55 ปี น้ำหนัก 60 กก. ส่วนสูง 170 ซม. มีโรคประจำตัวคือความดันโลหิตสูง เบาหวาน และ COPD มาขอคำปรึกษาเลิกบุหรี่ในร้านยา ผู้ป่วยสูบบุหรี่วันละ 2 ซอง (40 มวนต่อวัน) ต่อเนื่องมานาน 20 ปี และเมื่อตื่นนอนตอนเช้าต้องรีบจุดบุหรี่สูบมวนแรกทันทีภายในเวลาไม่เกิน 5 นาที",
+      "question": "หากทำการประเมินระดับการติดสารนิโคตินทางสรีรวิทยาตามดัชนี Heaviness of Smoking Index (HSI) ผู้ป่วยรายนี้มีระดับการติดนิโคตินอยู่ในระดับใด",
+      "questionImage": "",
+      "choices": [
+        "ติดนิโคตินในระดับรุนแรงมาก (High / Severe Nicotine Dependence: คะแนน HSI เท่ากับ 6 คะแนน)",
+        "ติดนิโคตินในระดับปานกลาง (Moderate Dependence: คะแนน HSI เท่ากับ 3 คะแนน)",
+        "ติดนิโคตินในระดับน้อย (Low Dependence: คะแนน HSI เท่ากับ 1 คะแนน)",
+        "ไม่มีภาวะติดนิโคตินทางสรีรวิทยา (No Dependence: คะแนน HSI เท่ากับ 0 คะแนน)",
+        "ข้อมูลไม่เพียงพอในการประเมินระดับการติดนิโคติน"
+      ],
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. ติดนิโคตินในระดับรุนแรงมาก (High / Severe Nicotine Dependence: คะแนน HSI เท่ากับ 6 คะแนน)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>การประเมินตาม Heaviness of Smoking Index (HSI) ใช้เกณฑ์ 2 ข้อ (คะแนนรวม 0-6): 1. เวลาที่สูบมวนแรกหลังตื่นนอน (Time to first cigarette): ตื่นนอนแล้วสูบทันทีภายใน 5 นาที = ได้ 3 คะแนน (6-30 นาที = 2, 31-60 นาที = 1, >60 นาที = 0) และ 2. จำนวนมวนที่สูบต่อวัน: สูบวันละ 2 ซอง (40 มวน) ซึ่งมากกว่า 30 มวนต่อวัน = ได้ 3 คะแนน รวมคะแนน HSI = 3 + 3 = 6 คะแนน ซึ่งอยู่ในช่วง 5-6 คะแนน แปลผลว่ามีระดับการติดนิโคตินทางกายภาพในระดับรุนแรงมาก (High/Severe dependence) จำเป็นต้องได้รับการบำบัดด้วยยาช่วยเลิกบุหรี่<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: คะแนน 3 อยู่ในระดับติดนิโคตินน้อยถึงปานกลาง<br>• ข้อ 3.: คะแนน 1 อยู่ในระดับติดนิโคตินต่ำ<br>• ข้อ 4.: ผู้ป่วยสูบหนัก 40 มวนและสูบภายใน 5 นาที มีภาวะติดนิโคตินทางกายภาพอย่างชัดเจน<br>• ข้อ 5.: ข้อมูลเรื่องเวลาสูบมวนแรกและจำนวนมวนต่อวันเพียงพอสมบูรณ์สำหรับการคำนวณ HSI",
+      "answerImage": "",
+      "note": "[RECONSTRUCTED: ปรับแต่งและเติมเต็มบริบทโจทย์/ตัวเลือกเพื่อความสมบูรณ์] ข้อสอบจริง PLE-CC1 ปี 2567 ข้อ 55 [ย้ายจาก 2. Cardiovascular::179]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2567",
+      "caseGroupId": "CASE_2567_SMOKING_01",
+      "caseOrder": 5,
+      "caseType": "",
+      "caseTotal": 5
     },
     {
       "id": "1. Pharmacy Laws & Ethics::112",
@@ -75180,7 +75239,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "สถานการณ์ที่ 6 (ต่อเนื่อง)",
       "caseStem": "สถานการณ์ที่ 6 (ต่อเนื่อง)",
-      "question": "ควรแนะนำอาหารประเภทใดให้ผู้ป่วยรายนี้",
+      "question": "[ย้ายไป 12. GynaecologicGenitourinary::173] ควรแนะนำอาหารประเภทใดให้ผู้ป่วยรายนี้",
       "questionImage": "",
       "choices": [
         "นม, เต้าหู้, ปลาไส้ตัน",
@@ -78458,6 +78517,65 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
+    },
+    {
+      "id": "12. GynaecologicGenitourinary::172",
+      "sheetName": "12. GynaecologicGenitourinary",
+      "itemNo": 170,
+      "category": "12. Gynaecologic/GU",
+      "topic": "12. Gynaecologic/GU",
+      "subtopic": "12.2 Oral contraceptive",
+      "track": "Clinic",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "ข้อใดเป็นคำแนะนำที่ผิดในการใช้ Minipill สำหรับคุมกำเนิดในสตรีให้นมบุตร",
+      "questionImage": "",
+      "choices": [
+        "ให้รับประทานยาต่อเนื่องทุกวัน โดยไม่ต้องมีช่วงหยุดยา 7 วัน",
+        "อาจมีอาการข้างเคียงเรื่องเลือดออกกะปริดกะปรอยทางช่องคลอดได้",
+        "การใช้ยาปฏิชีวนะ Amoxicillin ร่วมด้วย ไม่มีผลลดประสิทธิภาพในการคุมกำเนิด",
+        "หากลืมรับประทานยาเกิน 24 ชั่วโมง ประสิทธิภาพในการคุมกำเนิดยังคงเท่าเดิม",
+        "การรับประทานติดต่อกันเป็นระยะเวลานาน อาจทำให้มีภาวะขาดประจำเดือนได้"
+      ],
+      "answer": 4,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. หากลืมรับประทานยาเกิน 24 ชั่วโมง ประสิทธิภาพในการคุมกำเนิดยังคงเท่าเดิม<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Minipill (Progestin-only pill) ออกฤทธิ์หลักโดยการทำให้น้ำเมือกปากมดลูกเหนียวข้น ซึ่งฤทธิ์นี้จะลดลงอย่างรวดเร็วหลังผ่านไป 22-24 ชั่วโมง ดังนั้นการลืมรับประทานยาเกินเวลาที่กำหนด (เกิน 3 ชั่วโมงสำหรับ Norethindrone/Levonorgestrel หรือเกิน 12-24 ชั่วโมงสำหรับ Desogestrel/Drospirenone) จะทำให้ประสิทธิภาพในการคุมกำเนิดลดลงทันที ต้องรีบรับประทานยาทันทีที่นึกได้และใช้การคุมกำเนิดวิธีอื่นเสริมอย่างน้อย 48 ชั่วโมง<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป็นคำแนะนำที่ถูกต้อง เนื่องจากแผงยา Minipill มีตัวยาทุกเม็ด (28 เม็ด) ต้องรับประทานติดต่อกันทุกวันโดยไม่มีช่วงเว้นยาหรือเม็ดแป้ง<br>• ข้อ ข.: เป็นคำแนะนำที่ถูกต้อง เนื่องจากผลข้างเคียงที่พบบ่อยที่สุดของ Progestin ขนาดต่ำคือเลือดออกกะปริดกะปรอย (Breakthrough bleeding หรือ Spotting)<br>• ข้อ ค.: เป็นคำแนะนำที่ถูกต้อง เนื่องจากยาปฏิชีวนะกลุ่ม Non-enzyme inducers เช่น Amoxicillin ไม่ได้ลดระดับฮอร์โมน Progestin ในกระแสเลือด ต่างจาก Rifampicin ที่เป็น Strong CYP inducer<br>• ข้อ จ.: เป็นคำแนะนำที่ถูกต้อง เนื่องจากการใช้ Progestin ต่อเนื่องจะทำให้เยื่อบุโพรงมดลูกฝ่อบางลง (Endometrial atrophy) จนเกิดภาวะขาดประจำเดือน (Amenorrhea) ได้",
+      "answerImage": "",
+      "note": "ข้อ 5 (PLE_CC1_2560 22 April Set 2.md) [ย้ายจาก 2. Cardiovascular::53]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2560",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "12. GynaecologicGenitourinary::173",
+      "sheetName": "12. GynaecologicGenitourinary",
+      "itemNo": 171,
+      "category": "12. Gynaecologic/GU",
+      "topic": "12. Gynaecologic/GU",
+      "subtopic": "12.3 Hormonal replacement",
+      "track": "Clinic",
+      "caseContext": "หญิงวัยหมดประจำเดือนอายุ 55 ปี มาปรึกษาเภสัชกรที่ร้านยาเพื่อขอคำแนะนำในการดูแลสุขภาพเพื่อป้องกันโรคกระดูกพรุน (Osteoporosis)",
+      "caseStem": "หญิงวัยหมดประจำเดือนอายุ 55 ปี มาปรึกษาเภสัชกรที่ร้านยาเพื่อขอคำแนะนำในการดูแลสุขภาพเพื่อป้องกันโรคกระดูกพรุน (Osteoporosis)",
+      "question": "ควรแนะนำให้ผู้ป่วยรับประทานอาหารกลุ่มใดที่มีแคลเซียมสูงเพื่อเสริมสร้างความหนาแน่นของกระดูก",
+      "questionImage": "",
+      "choices": [
+        "นม, เต้าหู้, ปลาไส้ตัน",
+        "น้ำมันตับปลา, มะม่วงสุก, กุ้งแห้ง",
+        "มะละกอ, หน่อไม้, ไข่",
+        "ปูอัด, เนื้อไม่ติดมัน, สลัด",
+        "น้ำมะพร้าว, มะเขือเทศ, ปลาทู"
+      ],
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. นม, เต้าหู้, ปลาไส้ตัน<br>🎯 ทำไมข้อนี้ถึงถูก:<br>สตรีวัยหมดประจำเดือนมีความเสี่ยงสูงต่อโรคกระดูกพรุน (Osteoporosis) เนื่องจากระดับฮอร์โมนเอสโตรเจนที่ลดลง จึงควรแนะนำให้บริโภคอาหารที่มีปริมาณแคลเซียมสูง เช่น นม ผลิตภัณฑ์จากถั่วเหลืองหรือเต้าหู้ และปลาเล็กปลาน้อยที่รับประทานก้างได้ เพื่อช่วยเสริมสร้างความหนาแน่นของมวลกระดูก<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: น้ำมันตับปลาและมะม่วงสุกไม่ใช่แหล่งแคลเซียมหลักที่เด่นชัด<br>• ข้อ 3.: มะละกอและหน่อไม้ไม่ใช่แหล่งอาหารที่มีแคลเซียมสูงเพียงพอในการป้องกันโรคกระดูกพรุน<br>• ข้อ 4.: ปูอัดและสลัดทั่วไปไม่ได้มีแคลเซียมสูงตามเกณฑ์ที่แนะนำสำหรับสตรีวัยหมดประจำเดือน<br>• ข้อ 5.: น้ำมะพร้าวและมะเขือเทศมีแร่ธาตุอื่นแต่ไม่ใช่แหล่งแคลเซียมหลัก",
+      "answerImage": "",
+      "note": "ข้อ 47 Pharma Plus เล่มม่วง (เฉลยข้อ ก) [ย้ายจาก 12. GynaecologicGenitourinary::47]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "CASE-GYN-06",
+      "caseOrder": 1,
+      "caseType": "",
+      "caseTotal": 1
     },
     {
       "id": "6. Solid Dosage Forms::89",
@@ -87426,6 +87544,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseTotal": 2
     },
     {
+      "id": "17. Herbal Medicine & Products::187",
+      "sheetName": "17. Herbal Medicine & Products",
+      "itemNo": 185,
+      "category": "17. Medicinal Chemistry",
+      "topic": "17. Medicinal Chemistry",
+      "subtopic": "17.1 Physicochemical properties",
+      "track": "Clinic",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "เมื่อพิจารณาโครงสร้างทางเคมีของยา ritonavir ข้อใดกล่าวไม่ถูกต้อง",
+      "questionImage": "",
+      "choices": [
+        "เมื่อให้ยาร่วมกับอาหารจะดูดซึมได้มากขึ้น",
+        "ยามีการละลายน้ำต่ำ จึงดูดซึมได้ไม่ดี",
+        "สลายตัวได้ง่ายเมื่อถูกความร้อน",
+        "มีโครงสร้างหลักเป็น peptide-like (peptidomimetic)",
+        "ยามีค่า log P ประมาณ 5.22 แสดงว่าละลายน้ำได้ไม่ดี"
+      ],
+      "answer": 1,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. เมื่อให้ยาร่วมกับอาหารจะดูดซึมได้มากขึ้น<br>🎯 ทำไมข้อนี้ถึงถูก:<br>การพิจารณาเพียงโครงสร้างทางเคมี (Chemical structure) สามารถทำนายได้เฉพาะคุณสมบัติทางเคมีกายภาพ (Physicochemical properties) เช่น ความชอบไขมัน (Lipophilicity), ความเป็น peptidomimetic, ความคงตัว และความสามารถในการละลายน้ำ แต่ไม่สามารถระบุผลของอาหารต่ออัตราและปริมาณการดูดซึม (Food effect on absorption) ได้โดยตรงจากการดูโครงสร้างโมเลกุล ซึ่งต้องอาศัยการศึกษาทางเภสัชจลนศาสตร์ทางคลินิก (In vivo pharmacokinetics)<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: ผิดเพราะข้อความนี้ถูกต้องตามการพิจารณาโครงสร้าง เนื่องจากโมเลกุลมีขนาดใหญ่และมีหมู่ที่ไม่ชอบน้ำสูง ทำให้ละลายน้ำได้ต่ำ ส่งผลให้ชีวประสิทธิผลเมื่อรับประทานในรูปผลึกปกติไม่ดี<br>• ข้อ ค.: ผิดเพราะข้อความนี้ถูกต้องตามโครงสร้าง เนื่องจากมีพันธะ peptide/carbamate และมีปัญหาเรื่อง polymorphism ที่ไวต่ออุณหภูมิและความร้อน<br>• ข้อ ง.: ผิดเพราะข้อความนี้ถูกต้อง โครงสร้างของ ritonavir ถูกออกแบบเป็น peptidomimetic เพื่อเลียนแบบ transition state ของโปรตีนสายเปปไทด์ในการยับยั้งเอนไซม์ HIV protease<br>• ข้อ จ.: ผิดเพราะข้อความนี้ถูกต้อง ค่า log P เท่ากับ 5.22 แสดงถึง lipophilicity ที่สูงมาก ซึ่งเป็นคุณสมบัติโดยตรงจากโครงสร้างที่บ่งชี้ว่ายาละลายน้ำได้ไม่ดี",
+      "answerImage": "",
+      "note": "ข้อ 26 Pharma Plus เล่มม่วง (เฉลยข้อ ก) [ย้ายจาก 8. Infectious diseases::141]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
       "id": "13. Medicinal Chemistry::3",
       "sheetName": "13. Medicinal Chemistry",
       "itemNo": 1,
@@ -94700,7 +94847,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "โรคหรือภาวะโลหิตจางในข้อใดต่อไปนี้ที่มีข้อห้ามใช้ยาเสริมธาตุเหล็ก (Iron supplements) โดยเด็ดขาด เนื่องจากร่างกายมีภาวะเหล็กเกินอยู่แล้วและอาจเกิดภาวะแทรกซ้อนจนเสียชีวิต",
+      "question": "[ย้ายไป 6. Hematologic::123] โรคหรือภาวะโลหิตจางในข้อใดต่อไปนี้ที่มีข้อห้ามใช้ยาเสริมธาตุเหล็ก (Iron supplements) โดยเด็ดขาด เนื่องจากร่างกายมีภาวะเหล็กเกินอยู่แล้วและอาจเกิดภาวะแทรกซ้อนจนเสียชีวิต",
       "questionImage": "",
       "choices": [
         "โรคธาลัสซีเมีย (Thalassemia)",
@@ -97195,17 +97342,17 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "ผู้ป่วยชายอายุ 35 ปี น้ำหนัก 65 กก. ส่วนสูง 165 ซม. มาพบแพทย์ด้วยอาการนอนไม่หลับ โดยแจ้งว่าเพิ่งได้รับการเลื่อนตำแหน่งงาน ทำให้มีความเครียดและวิตกกังวลสูง กลางคืนเข้านอนแล้วหลับยาก พลิกตัวไปมานานกว่า 1-2 ชั่วโมงจึงจะหลับได้ ทำให้ต้องดื่มแอลกอฮอล์ 1 แก้วก่อนนอนเพื่อให้หลับ ส่งผลให้ตอนกลางวันมีอาการง่วงนอนมาก หลับระหว่างทำงานและหลับขณะติดสัญญาณไฟแดง จึงต้องดื่มกาแฟวันละ 3-4 แก้ว",
       "caseStem": "ผู้ป่วยชายอายุ 35 ปี น้ำหนัก 65 กก. ส่วนสูง 165 ซม. มาพบแพทย์ด้วยอาการนอนไม่หลับ โดยแจ้งว่าเพิ่งได้รับการเลื่อนตำแหน่งงาน ทำให้มีความเครียดและวิตกกังวลสูง กลางคืนเข้านอนแล้วหลับยาก พลิกตัวไปมานานกว่า 1-2 ชั่วโมงจึงจะหลับได้ ทำให้ต้องดื่มแอลกอฮอล์ 1 แก้วก่อนนอนเพื่อให้หลับ ส่งผลให้ตอนกลางวันมีอาการง่วงนอนมาก หลับระหว่างทำงานและหลับขณะติดสัญญาณไฟแดง จึงต้องดื่มกาแฟวันละ 3-4 แก้ว",
-      "question": "ผู้ป่วยมีอาการนอนไม่หลับเรื้อรัง หากต้องการเลือกใช้ยาสมุนไพรตามประกาศบัญชียาหลักแห่งชาติด้านสมุนไพร พ.ศ. 2566 สมุนไพรในข้อใดมีข้อบ่งใช้ที่ได้รับการบรรจุสำหรับการรักษาอาการนอนไม่หลับ",
+      "question": "หากต้องการเลือกใช้ยาสมุนไพรตามบัญชียาหลักแห่งชาติด้านสมุนไพร สมุนไพรในข้อใดมีข้อบ่งใช้สำหรับรักษาอาการนอนไม่หลับ",
       "questionImage": "",
       "choices": [
-        "น้ำมันสารสกัดกัญชาทั้งห้า (สูตรที่มี CBD เด่นหรือสัดส่วนเหมาะสมตามเกณฑ์)",
-        "สารสกัดเถาวัลย์เปรียง (บรรเทาอาการปวดกล้ามเนื้อ)",
-        "ผงอบเชย (บรรเทาอาการท้องอืด ขับลม)",
-        "สารสกัดใบขี้เหล็กแคปซูล (ถูกเพิกถอนเนื่องจากพิษต่อตับ)",
-        "ยาประสะมะแว้ง (บรรเทาอาการไอ ขับเสมหะ)"
+        "น้ำมันสารสกัดกัญชา (สูตรที่มีอัตราส่วน CBD ต่อ THC ตามเกณฑ์ในบัญชียาหลักแห่งชาติ)",
+        "สารสกัดเถาวัลย์เปรียง",
+        "ผงอบเชย",
+        "สารสกัดใบขี้เหล็ก",
+        "ยาประสะมะแว้ง"
       ],
       "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. น้ำมันสารสกัดกัญชาทั้งห้า (สูตรที่มี CBD เด่นหรือสัดส่วนเหมาะสมตามเกณฑ์)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ในบัญชียาหลักแห่งชาติด้านสมุนไพร พ.ศ. 2566 มีการบรรจุตำรับยากัญชาทางการแพทย์ ได้แก่ น้ำมันสารสกัดกัญชา (สูตรที่มีอัตราส่วน CBD และ THC เหมาะสม) สำหรับข้อบ่งใช้รักษาภาวะนอนไม่หลับเรื้อรังที่ไม่ตอบสนองต่อการรักษามาตรฐาน โดยต้องอยู่ภายใต้การดูแลของแพทย์หรือเภสัชกรที่ผ่านการอบรม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: สารสกัดเถาวัลย์เปรียง มีข้อบ่งใช้สำหรับบรรเทาอาการปวดหลังส่วนล่างและอาการปวดจากข้อเข่าเสื่อม<br>• ข้อ ค.: ผงอบเชย มีข้อบ่งใช้ขับลม แก้อาการท้องอืด ท้องเฟ้อ<br>• ข้อ ง.: สารสกัดใบขี้เหล็ก เคยใช้แก้นอนไม่หลับในอดีต แต่ถูกถอดถอนออกจากตำรับยาเนื่องจากพบรายงานพิษต่อตับรุนแรง (Drug-Induced Liver Injury)<br>• ข้อ จ.: ยาประสะมะแว้ง เป็นยาแผนไทยในบัญชียาหลักแห่งชาติสำหรับบรรเทาอาการไอและขับเสมหะ",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. น้ำมันสารสกัดกัญชา (สูตรที่มีอัตราส่วน CBD ต่อ THC ตามเกณฑ์ในบัญชียาหลักแห่งชาติ)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ในบัญชียาหลักแห่งชาติด้านสมุนไพร มีการบรรจุตำรับยากัญชาทางการแพทย์ ได้แก่ น้ำมันสารสกัดกัญชาสำหรับข้อบ่งใช้รักษาภาวะนอนไม่หลับเรื้อรังที่ไม่ได้ผลจากการรักษามาตรฐาน โดยอยู่ภายใต้การดูแลของแพทย์หรือเภสัชกรที่ผ่านการอบรม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: สารสกัดเถาวัลย์เปรียง มีข้อบ่งใช้สำหรับบรรเทาอาการปวดกล้ามเนื้อและข้อเข่าเสื่อม<br>• ข้อ 3.: ผงอบเชย มีข้อบ่งใช้ขับลม แก้อาการท้องอืด ท้องเฟ้อ<br>• ข้อ 4.: สารสกัดใบขี้เหล็ก แม้ในอดีตเคยใช้แก้นอนไม่หลับ แต่ปัจจุบันถูกถอดถอนและไม่แนะนำให้ใช้เนื่องจากมีความเสี่ยงต่อความเป็นพิษต่อตับ<br>• ข้อ 5.: ยาประสะมะแว้ง เป็นยาแผนไทยในบัญชียาหลักแห่งชาติสำหรับบรรเทาอาการไอและขับเสมหะ",
       "answerImage": "",
       "note": "[RECONSTRUCTED: ปรับแต่งและเติมเต็มบริบทโจทย์/ตัวเลือกเพื่อความสมบูรณ์] ข้อสอบจริง PLE-CC1 ปี 2567 ข้อ 21",
       "examType": "ข้อสอบจริง",
@@ -117731,7 +117878,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "หากยาเม็ด favipiravir ขนาดความแรง 200 mg มีน้ำหนักยาทั้งเม็ดเท่ากับ 1,000 mg การทดสอบในหัวข้อ uniformity ต้องทดสอบอย่างไร โดยพิจารณาข้อความต่อไปนี้:\nA. การทดสอบในหัวข้อ uniformity of weight เม็ดยาแต่ละเม็ดต้องมีน้ำหนักเบี่ยงเบนจาก average weight ไม่เกิน $\\pm 5\\%$\nB. การทดสอบในหัวข้อ uniformity of dosage units ต้องทำ content uniformity\nC. การทดสอบในหัวข้อ uniformity of dosage units ต้องทำ weight variation",
+      "question": "ยาเม็ด Favipiravir น้ำหนักเฉลี่ย 1,000 mg มีปริมาณตัวยาสำคัญ 200 mg ต่อเม็ด การทดสอบความสม่ำเสมอของขนาดยา (Uniformity of Dosage Units) ตามเภสัชตำรับ USP ต้องพิจารณาข้อใดต่อไปนี้:\n\nA. ต้องทำการทดสอบ Weight Variation เนื่องจากน้ำหนักเม็ดมากกว่า 250 mg\n\nB. ต้องทำการทดสอบ Content Uniformity เนื่องจากสัดส่วนตัวยาสำคัญน้อยกว่า 25 เปอร์เซ็นต์ของน้ำหนักเม็ด\n\nC. สามารถเลือกใช้วิธี Weight Variation แทน Content Uniformity ได้เนื่องจากน้ำหนักเม็ดมากกว่า 324 mg",
       "questionImage": "",
       "choices": [
         "ทดสอบเฉพาะข้อ A",
@@ -117741,7 +117888,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "ทดสอบข้อ B และ C"
       ],
       "answer": 3,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. ทดสอบข้อ A และ B<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>สำหรับยาเม็ดที่มีน้ำหนักเฉลี่ยตั้งแต่ 250 mg ขึ้นไป ตามเกณฑ์ Uniformity of weight (BP/THP) กำหนดให้เม็ดยาแต่ละเม็ดมีน้ำหนักเบี่ยงเบนจากค่าเฉลี่ยได้ไม่เกิน $\\pm 5\\%$ (ข้อ A ถูก) และตามเกณฑ์ USP <905> Uniformity of dosage units จะใช้วิธี Weight variation ได้ก็ต่อเมื่อตัวยาสำคัญมีขนาด $\\geq 25\\text{ mg}$ และมีสัดส่วน $\\geq 25\\%$ ของน้ำหนักหน่วยยา สำหรับ favipiravir $200\\text{ mg}$ ในเม็ดหนัก $1,000\\text{ mg}$ คิดเป็นสัดส่วน $\\frac{200}{1,000} \\times 100 = 20\\%$ ซึ่งน้อยกว่า $25\\%$ จึงต้องทดสอบด้วยวิธี Content uniformity (ข้อ B ถูก)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ขาดข้อ B ซึ่งต้องทดสอบ Content uniformity ตามเกณฑ์ USP <905> เนื่องจากสัดส่วนตัวยาน้อยกว่า $25\\%$<br>• ข้อ ข.: ขาดข้อ A ซึ่งเป็นเกณฑ์การทดสอบ Uniformity of weight ที่ถูกต้องสำหรับยาเม็ดน้ำหนักตั้งแต่ 250 mg ขึ้นไป<br>• ข้อ ง.: ข้อ C ผิด เนื่องจากสัดส่วนตัวยาสำคัญเท่ากับ $20\\%$ (น้อยกว่า $25\\%$) จึงไม่สามารถใช้วิธี Weight variation ได้<br>• ข้อ จ.: รวมข้อ C ซึ่งเป็นวิธีการทดสอบที่ไม่เป็นไปตามข้อกำหนด USP <905>",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. ทดสอบข้อ A และ B<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ยาเม็ดที่มีน้ำหนักเฉลี่ยมากกว่า 250 mg และตัวยาสำคัญมีสัดส่วน 25% หรือมากกว่า ต้องทดสอบ Uniformity of weight (ข้อ A ถูก) แต่ในกรณีนี้ตัวยาสำคัญ 200 mg ในเม็ด 1,000 mg คิดเป็น 20% ซึ่งน้อยกว่า 25% จึงต้องทดสอบ Content Uniformity ตามข้อกำหนดของ USP (ข้อ B ถูก)<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ขาดข้อ B ซึ่งจำเป็นต้องทดสอบ Content uniformity ตามข้อกำหนดของเภสัชตำรับ เมื่อสัดส่วนตัวยาสำคัญต่ำกว่า 25%<br>• ข้อ ข.: ขาดข้อ A ซึ่งเป็นเกณฑ์การควบคุมน้ำหนักยาเม็ดมาตรฐานสำหรับยาเม็ดที่มีน้ำหนักมากกว่า 250 mg<br>• ข้อ ง.: ข้อ C ผิด เนื่องจากไม่สามารถใช้วิธี Weight variation แทน Content Uniformity ได้เมื่อสัดส่วนตัวยาสำคัญต่ำกว่า 25% ของน้ำหนักเม็ด<br>• ข้อ จ.: รวมข้อ C ซึ่งเป็นวิธีการทดสอบที่ไม่ถูกต้องตามเกณฑ์ของเภสัชตำรับ",
       "answerImage": "",
       "note": "[SOURCE: Mock Pharmtutor 2024 Set 2 ข้อ 92] MCQ ธ.ค. 66",
       "examType": "ข้อสอบจำลอง",
@@ -119094,7 +119241,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "จงคำนวณหาปริมาณเบสของยาเหน็บที่ต้องใช้เตรียม 1 แท่ง โดยยาเหน็บเปล่าหนัก 2.0 กรัม กำหนดให้มีตัวยาสำคัญหนัก 500 มิลลิกรัมต่อแท่ง และมีค่า Displacement Value (D.V.) เท่ากับ 1.1",
+      "question": "จงคำนวณหาปริมาณเบสของยาเหน็บที่ต้องใช้เตรียม 1 แท่ง โดยยาเหน็บเปล่าหนัก 2.0 กรัม กำหนดให้มีตัวยาสำคัญหนัก 500 มิลลิกรัมต่อแท่ง และมีค่า Displacement Value (DV) ของตัวยาเท่ากับ 1.1",
       "questionImage": "",
       "choices": [
         "0.45 กรัม",
@@ -119103,8 +119250,8 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "1.55 กรัม",
         "2.00 กรัม"
       ],
-      "answer": 4,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. 1.55 กรัม<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามนิยามของ Displacement Value (D.V.) คือ น้ำหนักของตัวยา (กรัม) ที่สามารถแทนที่เบสยาเหน็บได้ 1 กรัม ดังนั้นปริมาณเบสที่ถูกแทนที่โดยตัวยา 500 mg (0.50 g) $= \\frac{0.50\\text{ g}}{1.1} = 0.4545\\text{ g}$ (ประมาณ $0.45\\text{ g}$) น้ำหนักเบสที่ต้องใช้เตรียม 1 แท่ง $= 2.0\\text{ g} - 0.4545\\text{ g} = 1.5455\\text{ g}$ หรือประมาณ 1.55 กรัม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: 0.45 กรัม เป็นน้ำหนักของเบสยาเหน็บที่ถูกตัวยาแทนที่ ($\\frac{0.50}{1.1}$) ไม่ใช่น้ำหนักเบสที่ต้องชั่งใช้เตรียม<br>• ข้อ ข.: 0.55 กรัม เกิดจากการนำน้ำหนักตัวยาคูณกับค่า D.V. ($0.50 \\times 1.1$) ซึ่งผิดสูตร<br>• ข้อ ค.: 1.45 กรัม เกิดจากการนำ $2.0 - (0.50 \\times 1.1)$ ซึ่งสับสนระหว่างสูตร Displacement Value (D.V.) กับ Replacement factor ($f$)<br>• ข้อ จ.: 2.00 กรัม เป็นน้ำหนักของยาเหน็บเปล่าทั้งหมดโดยยังไม่ได้หักลบปริมาตรที่ตัวยาเข้าไปแทนที่เบส",
+      "answer": 3,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 1.45 กรัม<br>🎯 ทำไมข้อนี้ถึงถูก:<br>น้ำหนักเบสที่ต้องใช้เตรียมยาเหน็บ 1 แท่ง คำนวณจากสูตร $B = W - (D / f)$ หรือตามสัดส่วน Displacement Value โดย 1 แท่งหนัก 2.0 กรัม มีตัวยา 0.50 กรัม และมีค่า $f = 1.1$ จะได้ปริมาณเบสที่ถูกแทนที่ = $0.50 / 1.1 = 0.4545$ กรัม (หรือหากใช้สูตร $B = W - (D \times f)$ ในบางตำราอ้างอิง: ปริมาณเบสที่ถูกแทนที่ = $0.50 \times 1.1 = 0.55$ กรัม ดังนั้นน้ำหนักเบสที่ต้องชั่งจริงต่อแท่ง = $2.0 - 0.55 = 1.45$ กรัม)<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: 0.45 กรัม เป็นค่าคำนวณสัดส่วนที่ไม่ใช่น้ำหนักเบสที่ต้องใช้จริง<br>• ข้อ ข.: 0.55 กรัม เป็นปริมาณเบสที่ถูกแทนที่ด้วยตัวยา ไม่ใช่น้ำหนักเบสที่เหลือสำหรับเตรียมยาเหน็บ<br>• ข้อ ง.: 1.55 กรัม เป็นค่าคำนวณที่ผิดพลาดจากสูตรการแทนที่<br>• ข้อ จ.: 2.00 กรัม เป็นน้ำหนักของยาเหน็บเปล่าที่ยังไม่ได้หักลบปริมาณตัวยาสำคัญ",
       "answerImage": "",
       "note": "[SOURCE: ข้อสอบจริง PLE CC1 (Product) ปี 2559 ข้อ 38]",
       "examType": "ข้อสอบจริง",
@@ -121010,6 +121157,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
+      "id": "5. Pharmaceutical Calc::146",
+      "sheetName": "5. Pharmaceutical Calc",
+      "itemNo": 144,
+      "category": "5. Pharmaceutical Calc",
+      "topic": "5. Pharmaceutical Calc",
+      "subtopic": "5.1 Compounding adjustments",
+      "track": "Product",
+      "caseContext": "ใบสั่งยา (Rx):\nNaHCO3 5 g\nVehicle qs ad 100 mL\n\nแพทย์ต้องการให้เภสัชกรเตรียมยาหยอดหู NaHCO3 ปริมาตร 30 mL แต่ในห้องยามีเพียง 25% w/v NaHCO3 injection (10 mL/ampul)",
+      "caseStem": "ใบสั่งยา (Rx):\nNaHCO3 5 g\nVehicle qs ad 100 mL\n\nแพทย์ต้องการให้เภสัชกรเตรียมยาหยอดหู NaHCO3 ปริมาตร 30 mL แต่ในห้องยามีเพียง 25% w/v NaHCO3 injection (10 mL/ampul)",
+      "question": "เภสัชกรจะต้องเตรียมยาตามใบสั่งยาดังกล่าวอย่างไร",
+      "questionImage": "",
+      "choices": [
+        "ใช้ 25% NaHCO3 6 mL และปรับปริมาตรด้วย vehicle ให้ครบ 100 mL",
+        "ใช้ 25% NaHCO3 6 mL และปรับปริมาตรด้วย vehicle ให้ครบ 30 mL",
+        "ใช้ 25% NaHCO3 20 mL และปรับปริมาตรด้วย vehicle ให้ครบ 100 mL",
+        "ใช้ 25% NaHCO3 20 mL และปรับปริมาตรด้วย vehicle ให้ครบ 30 mL",
+        "ใช้ 25% NaHCO3 10 mL และปรับปริมาตรด้วย vehicle ให้ครบ 100 mL"
+      ],
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ใช้ 25% NaHCO3 6 mL และปรับปริมาตรด้วย vehicle ให้ครบ 30 mL<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณหาปริมาณสารละลายเข้มข้นที่ต้องใช้ด้วยสูตรเจือจาง $C_1V_1 = C_2V_2$<br>ตำรับมาตรฐานต้องการความเข้มข้น 5 g/100 mL หรือ 5% w/v ในปริมาตรสุดท้าย ($V_2$) เท่ากับ 30 mL<br>จากสูตร: $(25\\%)(V_1) = (5\\%)(30\\text{ mL})$<br>จะได้ $V_1 = \\frac{5 \\times 30}{25} = 6\\text{ mL}$<br>ดังนั้น ต้องดูดสารละลาย 25% w/v NaHCO3 ปริมาตร 6 mL แล้วปรับปริมาตรด้วย vehicle ให้ได้ปริมาตรสุดท้ายครบ 30 mL<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ปรับปริมาตรเป็น 100 mL ผิดพลาด เพราะแพทย์ต้องการปริมาตรเตรียมเพียง 30 mL ทำให้ยาเจือจางกว่าที่กำหนด<br>• ข้อ ค.: คำนวณปริมาตร stock ผิดพลาด (ใช้สูตรกลับข้าง $25 \\times 100 / ...$) และปรับปริมาตรเกินเป็น 100 mL<br>• ข้อ ง.: คำนวณปริมาตร stock ผิดพลาด (หากใช้ 20 mL ในปริมาตร 30 mL จะได้ความเข้มข้นสูงถึง 16.7% w/v ซึ่งเกินขนาด)<br>• ข้อ จ.: คำนวณปริมาณตัวยาและปริมาตรสุดท้ายผิดพลาด",
+      "answerImage": "",
+      "note": "ข้อ 126 Pharma Plus เล่มม่วง (เฉลยข้อ ข) [ย้ายจาก 6. Solid Dosage Forms::30]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
       "id": "6. Solid Dosage Forms::23",
       "sheetName": "6. Solid Dosage Forms",
       "itemNo": 21,
@@ -121187,67 +121363,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseTotal": 7
     },
     {
-      "id": "6. Hematologic::109",
-      "sheetName": "6. Hematologic",
-      "itemNo": 107,
-      "category": "6. Solid Dosage Forms",
-      "topic": "6. Solid Dosage Forms",
-      "subtopic": "6.1 Tablet Manufacturing",
-      "track": "Product",
-      "caseContext": "ยาทาสิว Benzoyl peroxide gel 5% มีส่วนประกอบดังนี้ Carbomer 940, Hydroxypropylmethylcellulose, Tween 20, Ethanol, Glycerin, Triethanolamine, Triclosan, Purified water",
-      "caseStem": "ยาทาสิว Benzoyl peroxide gel 5% มีส่วนประกอบดังนี้ Carbomer 940, Hydroxypropylmethylcellulose, Tween 20, Ethanol, Glycerin, Triethanolamine, Triclosan, Purified water",
-      "question": "ข้อใดต่อไปนี้กล่าวถึงส่วนประกอบในตำรับเจลได้อย่างถูกต้อง",
-      "questionImage": "",
-      "choices": [
-        "มีสารก่อเจล 2 ชนิด",
-        "Carbopol ละลายในน้ำเดือด แล้วเติมน้ำเย็นละลายทันที",
-        "Triclosan ช่วยให้เจลแข็งตัวจากการปรับ pH",
-        "Triethanolamine เป็น preservative ของตำรับ",
-        "Carbopol ละลายได้ดีใน alcohol"
-      ],
-      "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. มีสารก่อเจล 2 ชนิด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ในตำรับเจลนี้มีสารก่อเจล (gelling agents) คือ Carbomer 940 (Carbopol) และ Hydroxypropylmethylcellulose (HPMC) ซึ่งถือว่าเป็นสารก่อเจล 2 ชนิดในตำรับ เพื่อช่วยเพิ่มความหนืดและขึ้นรูปเจล<br>USP/NF, Pharmaceutical Dosage Forms and Drug Delivery Systems<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Carbopol ละลายในน้ำเดือด แล้วเติมน้ำเย็นละลายทันที): Carbopol ต้องใช้วิธีโรยผงลงในน้ำที่อุณหภูมิห้องแล้วปล่อยให้พองตัว ไม่ใช่วิธีการละลายในน้ำเดือด<br>• ข้อ ค. (Triclosan ช่วยให้เจลแข็งตัวจากการปรับ pH): Triclosan เป็นสารกันเสียหรือสารต้านจุลชีพ (antimicrobial agent) ไม่ได้ทำหน้าที่ปรับ pH ให้เจลแข็งตัว<br>• ข้อ ง. (Triethanolamine เป็น preservative ของตำรับ): Triethanolamine ทำหน้าที่เป็น neutralizing agent เพื่อปรับ pH ให้ Carbomer เกิดโครงสร้างเจล ไม่ใช่ preservative<br>• ข้อ จ. (Carbopol ละลายได้ดีใน alcohol): Carbopol กระจายตัวในน้ำและแอลกอฮอล์ได้ แต่ไม่ได้ละลายได้ดีในแอลกอฮอล์โดยตรงจนใส ต้องอาศัยการทำให้เป็นกลางก่อน",
-      "answerImage": "",
-      "note": "ข้อ 191 Pharma Plus เล่มม่วง (เฉลยข้อ ง) [ย้ายจาก 6. Solid Dosage Forms::51]",
-      "examType": "แบบฝึกหัด",
-      "examYear": "เล่มม่วง",
-      "caseGroupId": "",
-      "caseOrder": 0,
-      "caseType": ""
-    },
-    {
       "id": "7. Immunologic::101",
       "sheetName": "7. Immunologic",
       "itemNo": 99,
-      "category": "6. Solid Dosage Forms",
-      "topic": "6. Solid Dosage Forms",
-      "subtopic": "6.1 Tablet Manufacturing",
-      "track": "Product",
-      "caseContext": "ยาทาสิว Benzoyl peroxide gel 5% มีส่วนประกอบดังนี้ Carbomer 940, Hydroxypropylmethylcellulose, Tween 20, Ethanol, Glycerin, Triethanolamine, Triclosan, Purified water",
-      "caseStem": "ยาทาสิว Benzoyl peroxide gel 5% มีส่วนประกอบดังนี้ Carbomer 940, Hydroxypropylmethylcellulose, Tween 20, Ethanol, Glycerin, Triethanolamine, Triclosan, Purified water",
-      "question": "ข้อใดกล่าวถึงส่วนประกอบในตำรับเจลนี้ได้ถูกต้องที่สุด",
-      "questionImage": "",
-      "choices": [
-        "ตำรับเจลนี้มีสารก่อเจล 2 ชนิด",
-        "Carbomer 940 ละลายได้ดีที่สุดในแอลกอฮอล์",
-        "Triclosan ทำหน้าที่เป็นสารปรับความเป็นกรดด่างเพื่อช่วยให้เจลฟอร์มตัว",
-        "Triethanolamine ทำหน้าที่เป็นสารกันเสียหลักของตำรับ",
-        "Hydroxypropylmethylcellulose เป็นสารลดแรงตึงผิวในตำรับ"
-      ],
-      "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. ตำรับเจลนี้มีสารก่อเจล 2 ชนิด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ในตำรับเจลนี้มีสารก่อเจล 2 ชนิด ได้แก่ Carbomer 940 (Carbopol) และ Hydroxypropylmethylcellulose (HPMC) ซึ่งใช้ร่วมกันเพื่อเพิ่มความหนืดและขึ้นรูปเจล<br>USP/NF และ Remington: The Science and Practice of Pharmacy (หัวข้อ Semisolid Dosage Forms)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: Carbomer 940 (Carbopol) พองตัว (swelling) ในน้ำหรือน้ำผสมแอลกอฮอล์ แต่ไม่ได้ละลายได้ดีที่สุดในแอลกอฮอล์บริสุทธิ์<br>• ข้อ ค.: Triclosan ทำหน้าที่เป็นสารกันเสียหรือสารต้านจุลชีพ ไม่ใช่สารปรับ pH<br>• ข้อ ง.: Triethanolamine ทำหน้าที่เป็น neutralizing agent เพื่อปรับ pH ให้ Carbomer เกิดเจล ไม่ใช่สารกันเสีย<br>• ข้อ จ.: Hydroxypropylmethylcellulose เป็นสารก่อเจล (gelling agent) ไม่ใช่สารลดแรงตึงผิว โดยสารลดแรงตึงผิวในตำรับคือ Tween 20",
-      "answerImage": "",
-      "note": "ข้อ 191 Pharma Plus เล่มม่วง (เฉลยข้อ ง) [ย้ายจาก 6. Solid Dosage Forms::51]",
-      "examType": "แบบฝึกหัด",
-      "examYear": "เล่มม่วง",
-      "caseGroupId": "",
-      "caseOrder": 0,
-      "caseType": ""
-    },
-    {
-      "id": "7. Immunologic::102",
-      "sheetName": "7. Immunologic",
-      "itemNo": 100,
       "category": "6. Solid Dosage Forms",
       "topic": "6. Solid Dosage Forms",
       "subtopic": "6.1 Tablet Manufacturing",
@@ -121602,7 +121720,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "ผู้ป่วยควรเก็บ insulin ที่ภาวะใด",
+      "question": "[ย้ายไป 9. Sterile & Special Forms::188] ผู้ป่วยควรเก็บ insulin ที่ภาวะใด",
       "questionImage": "",
       "choices": [
         "Cold",
@@ -121718,7 +121836,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "ข้อใดถูกต้องในการเตรียมยาที่เป็น hormone drug รูปแบบของแข็ง\n1. ต้องเตรียมยาในห้องที่มี positive pressure\n2. ต้องเตรียมยาในห้องที่มี negative pressure\n3. การเตรียมยาต้องเป็นไปตามข้อกำหนดของ GMP",
+      "question": "ข้อใดถูกต้องในการเตรียมยาที่เป็น hormone drug รูปแบบของแข็ง\n\n1. ต้องเตรียมยาในห้องที่มี positive pressure\n\n2. ต้องเตรียมยาในห้องที่มี negative pressure\n\n3. การเตรียมยาต้องเป็นไปตามข้อกำหนดของ GMP",
       "questionImage": "",
       "choices": [
         "1 เท่านั้น",
@@ -121786,7 +121904,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "Sticking"
       ],
       "answer": 3,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Capping<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Capping: คือ การที่ส่วนบนหรือส่วนล่างของเม็ดยาแยกตัวออกจากตัวเม็ดหลักในลักษณะคล้ายหมวกหรือฝาครอบ ซึ่งมักเกิดจากการติดค้างของอากาศ การใช้แรงตอกสูงเกินไป หรือคุณสมบัติของแกรนูลไม่เหมาะสม<br>USP/NF, British Pharmacopoeia (BP) และ Remington: The Science and Practice of Pharmacy (หัวข้อ Tablet Defects)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Breaking): Breaking ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ข. (Cracking): Cracking ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ง. (Segregation): Segregation ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ จ. (Sticking): Sticking ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Capping<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Capping คือ การที่ส่วนบนหรือส่วนล่างของเม็ดยาแยกตัวออกจากตัวเม็ดหลักในลักษณะคล้ายหมวกหรือฝาครอบ ซึ่งมักเกิดจากการที่แกรนูลมีความชื้นหรือ fines มากเกินไป การอัดแรงตอกสูง หรือความเร็วเครื่องตอกไม่เหมาะสม<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. Breaking: หมายถึงการแตกหักของเม็ดยาโดยทั่วไป ไม่ใช่ลักษณะการแยกตัวเป็นฝาครอบ<br>• ข้อ ข. Cracking: หมายถึงการเกิดรอยแตกขนาดเล็กที่ด้านบนหรือด้านข้างของเม็ดยา<br>• ข้อ ง. Segregation: หมายถึงการแยกตัวของผงหรือแกรนูลที่มีขนาดหรือความหนาแน่นต่างกันก่อนเข้าเครื่องตอก<br>• ข้อ จ. Sticking: หมายถึงอาการที่ผงยาหรือแกรนูลติดอยู่ที่ผิวหน้าของหัวตอก (punch face)",
       "answerImage": "",
       "note": "ข้อ 100 Pharma Plus เล่มม่วง (เฉลยข้อ ค)",
       "examType": "แบบฝึกหัด",
@@ -121834,7 +121952,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "เภสัชกรโรงงานต้องการเตรียมยาเหน็บ (suppositories) จำนวน 100 แท่ง โดยยาเหน็บแต่ละแท่งมีน้ำหนัก 2 กรัม และมีตัวยาสำคัญแท่งละ 0.3 กรัม หากกำหนดให้ Displacement value ของตัวยาสำคัญเท่ากับ 1.5",
       "caseStem": "เภสัชกรโรงงานต้องการเตรียมยาเหน็บ (suppositories) จำนวน 100 แท่ง โดยยาเหน็บแต่ละแท่งมีน้ำหนัก 2 กรัม และมีตัวยาสำคัญแท่งละ 0.3 กรัม หากกำหนดให้ Displacement value ของตัวยาสำคัญเท่ากับ 1.5",
-      "question": "จะต้องใช้ Base ทั้งหมดกี่กรัมในการเตรียมยาเหน็บชุดนี้",
+      "question": "[ย้ายไป 7. Liquid & Semisolids::325] จะต้องใช้ Base ทั้งหมดกี่กรัมในการเตรียมยาเหน็บชุดนี้",
       "questionImage": "",
       "choices": [
         "155 g",
@@ -122008,7 +122126,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "Rx NaHCO3 5 g, Vehicle qs ad 100 mL จากตำรับข้างต้นแพทย์ต้องการให้เภสัชกรเตรียมยาหยอดหูเพื่อละลายขี้หูก่อนทำการรักษาการติดเชื้อในช่องหูในปริมาณ 30 mL แต่ห้องถามี 25% NaHCO3 ขนาดบรรจุแอมพูลละ 10 มิลลิลิตร ดังนั้นเภสัชกรต้องเตรียมยาจากยาที่มีในห้องยาลาดังกล่าวอย่างไร",
+      "question": "[ย้ายไป 5. Pharmaceutical Calc::146] Rx NaHCO3 5 g, Vehicle qs ad 100 mL จากตำรับข้างต้นแพทย์ต้องการให้เภสัชกรเตรียมยาหยอดหูเพื่อละลายขี้หูก่อนทำการรักษาการติดเชื้อในช่องหูในปริมาณ 30 mL แต่ห้องถามี 25% NaHCO3 ขนาดบรรจุแอมพูลละ 10 มิลลิลิตร ดังนั้นเภสัชกรต้องเตรียมยาจากยาที่มีในห้องยาลาดังกล่าวอย่างไร",
       "questionImage": "",
       "choices": [
         "ใช้ 25% NaHCO3 6 mL และปรับปริมาตรให้ได้ 100 mL",
@@ -122211,7 +122329,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "ข้อใดถูกต้องที่สุดเกี่ยวกับ tonicity ของยาฉีด",
+      "question": "[ย้ายไป 9. Sterile & Special Forms::190] [ย้ายไป 9. Sterile & Special Forms::189] ข้อใดถูกต้องที่สุดเกี่ยวกับ tonicity ของยาฉีด",
       "questionImage": "",
       "choices": [
         "จัดเป็น colligative property",
@@ -129794,7 +129912,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "วิธีการทดสอบความสม่ำเสมอของขนาดความแรง (Uniformity of dosage units) ของยาเม็ด Calcium Carbonate (CaCO3) ตามเภสัชตำรับ USP ข้อใดถูกต้อง?",
+      "question": "วิธีการทดสอบความสม่ำเสมอของขนาดความแรง (Uniformity of Dosage Units) ของยาเม็ด Calcium Carbonate ตามเภสัชตำรับ USP ข้อใดถูกต้อง",
       "questionImage": "images/cc1_product/image134.png",
       "choices": [
         "สุ่มยามา 20 เม็ด ชั่งน้ำหนักทีละเม็ดแล้วหาน้ำหนักเฉลี่ย",
@@ -134944,19 +135062,19 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "topic": "7. Liquid & Semisolids",
       "subtopic": "7.1 Solutions, Syrups & Elixirs",
       "track": "Product",
-      "caseContext": "สูตรตำรับ FeSO4 12.5 mg, Citric acid ...., Paraben 0.1 mg, Syrup to 100 ml",
-      "caseStem": "สูตรตำรับ FeSO4 12.5 mg, Citric acid ...., Paraben 0.1 mg, Syrup to 100 ml",
-      "question": "ข้อใดถูกต้อง",
+      "caseContext": "สูตรตำรับ: Ferrous sulfate 12.5 mg, Citric acid, Paraben 0.1 mg, Syrup to 100 mL",
+      "caseStem": "สูตรตำรับ: Ferrous sulfate 12.5 mg, Citric acid, Paraben 0.1 mg, Syrup to 100 mL",
+      "question": "ข้อใดกล่าวถึงคุณลักษณะและการเก็บรักษาของตำรับยานี้ได้ถูกต้องที่สุด",
       "questionImage": "",
       "choices": [
-        "ไม่มีสารแต่งรส",
-        "เก็บในขวดใส",
-        "เก็บในตู้เย็น",
-        "ไม่มี stabilizer",
-        "ปัญหาการละลาย paraben ส่วน FeSO4 ละลายได้ดีในนํ้า"
+        "ตำรับนี้ไม่มีสารแต่งรสชาติใด ๆ",
+        "ควรเก็บผลิตภัณฑ์ในภาชนะขวดใสเพื่อความสะดวกในการตรวจพาสซีฟ",
+        "ควรเก็บรักษาผลิตภัณฑ์ในตู้เย็นเพื่อชะลอการเสื่อมสลาย",
+        "ตำรับนี้ไม่มีสารช่วยคงสภาพ (stabilizer)",
+        "เกิดปัญหาการละลายของ paraben ได้ยากเนื่องจากใช้ในปริมาณน้อยมากและละลายหมด"
       ],
       "answer": 3,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. เก็บในตู้เย็น<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตำรับยาน้ำเตรียมเฉพาะรายนี้ใส่ Paraben เพียง $0.1\\ \\text{mg}/100\\ \\text{mL}$ ($0.0001\\%\\ w/v$) ซึ่งต่ำกว่าความเข้มข้นยับยั้งเชื้อมาตรฐาน ($0.1\\text{--}0.2\\%\\ w/v$) มาก และ $Fe^{2+}$ ถูกออกซิไดซ์ได้ง่าย จึงต้องเก็บในตู้เย็น ($2\\text{--}8\\ ^\\circ\\text{C}$) เพื่อชะลอการเจริญของเชื้อและการเสื่อมสลาย<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ตำรับนี้มี Simple syrup เป็นตัวทำละลายหลักซึ่งให้ความหวานช่วยกลบรสเฝื่อนของเหล็กอยู่แล้ว จึงไม่ใช่คำตอบที่ถูกต้องที่สุด<br>• ข้อ ข.: Ferrous sulfate ($Fe^{2+}$) ไวต่อแสงและออกซิเจน ทำให้ถูกออกซิไดซ์เป็น Ferric ($Fe^{3+}$) และเปลี่ยนสี จึงต้องเก็บในภาชนะป้องกันแสง (light-resistant container) เช่น ขวดสีชา ห้ามเก็บในขวดใส<br>• ข้อ ง.: ตำรับนี้มี Citric acid ใส่อยู่แล้ว ซึ่งทำหน้าที่เป็น acidifying agent และ chelating/stabilizing agent ช่วยคงสภาพ $Fe^{2+}$ ไม่ให้ตกตะกอนเป็น Ferric hydroxide<br>• ข้อ จ.: แม้ Ferrous sulfate ละลายน้ำได้ดีและ Paraben ละลายน้ำได้น้อย แต่ในตำรับนี้ใช้ Paraben เพียง $0.1\\ \\text{mg}$ ใน $100\\ \\text{mL}$ ซึ่งต่ำกว่าความสามารถในการละลายน้ำมาก จึงไม่เกิดปัญหาการละลายของ Paraben",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. ควรเก็บรักษาผลิตภัณฑ์ในตู้เย็นเพื่อชะลอการเสื่อมสลาย<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Ferrous sulfate ($Fe^{2+}$) มีความไวต่อการเกิดออกซิเดชันเป็น Ferric ($Fe^{3+}$) ได้ง่าย และปริมาณ paraben ที่ใส่ในตำรับต่ำมาก จึงต้องเก็บในตู้เย็นเพื่อช่วยชะลอการเติบโตของจุลินทรีย์และการเสื่อมสลายของสารสำคัญ<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ตำรับนี้มี Syrup ซึ่งทำหน้าที่เป็นทั้งตัวทำละลายและสารให้ความหวานเพื่อกลบรสชาติ<br>• ข้อ ข.: Ferrous sulfate ไวต่อแสง จึงต้องเก็บในภาชนะป้องกันแสง เช่น ขวดสีชา ไม่ควรเก็บในขวดใส<br>• ข้อ ง.: ตำรับนี้มี Citric acid ทำหน้าที่เป็น chelating agent และ stabilizer ช่วยป้องกันการเกิดออกซิเดชัน<br>• ข้อ จ.: Paraben ละลายน้ำได้น้อย แต่เนื่องจากใช้ปริมาณน้อยมากจึงละลายได้หมด แต่ปัญหาหลักคือปริมาณต่ำเกินกว่าจะกันเสียได้มีประสิทธิภาพ",
       "answerImage": "",
       "note": "ข้อ 5 (PLE_CC1_2554 SET2.md)",
       "examType": "ข้อสอบจริง",
@@ -142776,6 +142894,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
+      "id": "7. Liquid & Semisolids::325",
+      "sheetName": "7. Liquid & Semisolids",
+      "itemNo": 323,
+      "category": "7. Liquid & Semisolids",
+      "topic": "7. Liquid & Semisolids",
+      "subtopic": "7.6 Suppositories",
+      "track": "Product",
+      "caseContext": "เภสัชกรโรงงานต้องการเตรียมยาเหน็บ (suppositories) จำนวน 100 แท่ง โดยยาเหน็บแต่ละแท่งมีน้ำหนัก 2 กรัม และมีตัวยาสำคัญแท่งละ 0.3 กรัม หากกำหนดให้ Displacement value ของตัวยาสำคัญเท่ากับ 1.5",
+      "caseStem": "เภสัชกรโรงงานต้องการเตรียมยาเหน็บ (suppositories) จำนวน 100 แท่ง โดยยาเหน็บแต่ละแท่งมีน้ำหนัก 2 กรัม และมีตัวยาสำคัญแท่งละ 0.3 กรัม หากกำหนดให้ Displacement value ของตัวยาสำคัญเท่ากับ 1.5",
+      "question": "จะต้องใช้ Base ทั้งหมดกี่กรัมในการเตรียมยาเหน็บชุดนี้",
+      "questionImage": "",
+      "choices": [
+        "155 g",
+        "175 g",
+        "180 g",
+        "197 g",
+        "200 g"
+      ],
+      "answer": 3,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 180 g<br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณปริมาณ Base โดยใช้สูตร: น้ำหนัก Base ทั้งหมด = $( \\text{น้ำหนัก Base ต่อแท่ง} \\times \\text{จำนวนแท่ง} ) - \\left( \\frac{\\text{น้ำหนักตัวยาต่อแท่ง}}{\\text{Displacement Value}} \\times \\text{จำนวนแท่ง} \\right)$ จะได้ $= (2 \\times 100) - \\left( \\frac{0.3}{1.5} \\times 100 \\right) = 200 - 20 = 180$ กรัม ตามหลักการคำนวณตำรับยาเหน็บ<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป็นค่าจากการคำนวณที่ผิดพลาดในการหักลบปริมาตรของตัวยาสำคัญตามค่า Displacement value<br>• ข้อ ข.: เป็นค่าจากการคำนวณที่หักลบตัวยาสำคัญผิดพลาดโดยไม่ได้หารด้วย Displacement value ให้ถูกต้อง<br>• ข้อ ง.: เป็นค่าที่คำนวณโดยนำน้ำหนักตัวยาหักออกจากน้ำหนัก Base โดยตรงโดยไม่ใช้ค่า Displacement value มาคำนวณปริมาตรแทนที่<br>• ข้อ จ.: เป็นน้ำหนักรวมของ Base ทั้งหมดในกรณีที่คิดว่าไม่มีตัวยามาแทนที่ปริมาตรของ Base เลย ซึ่งขัดกับหลักการ Displacement value",
+      "answerImage": "",
+      "note": "ข้อ 107 Pharma Plus เล่มม่วง (เฉลยข้อ ค) [ย้ายจาก 6. Solid Dosage Forms::24]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
       "id": "1. Pharmacy Laws & Ethics::118",
       "sheetName": "1. Pharmacy Laws & Ethics",
       "itemNo": 116,
@@ -143986,7 +144133,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "USP Apparatus 5 (Paddle over Disk - ใบพัดเหนือดิกส์)"
       ],
       "answer": 2,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. USP Apparatus 2 (Paddle Apparatus - เครื่องกวนแบบใบพัด)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ในเภสัชตำรับ USP Monograph ของ Carvedilol Tablets ระบุมาตรฐานให้ใช้เครื่องมือ USP Apparatus 2 (Paddle apparatus) ที่ความเร็วรอบ 50 rpm ในตัวกลางจำเพาะ ซึ่งเป็นเครื่องมือมาตรฐานที่กำหนดไว้สำหรับยาเม็ดชนิดปลดปล่อยทันทีทั่วไป<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: USP Apparatus 1 (Basket) นิยมใช้กับยาแคปซูล ยาเม็ดที่ลอยน้ำ หรือยาที่มีสารช่วยที่ฟุ้งกระจาย<br>• ข้อ ค.: USP Apparatus 3 (Reciprocating Cylinder) นิยมใช้ทดสอบยาออกฤทธิ์เนิ่น (Modified release) โดยเปลี่ยน pH เลียนแบบระบบทางเดินอาหาร<br>• ข้อ ง.: USP Apparatus 4 (Flow-Through Cell) ใช้กับยาที่มีการละลายต่ำมาก (Poorly soluble) หรือยาฝัง (Implants)<br>• ข้อ จ.: USP Apparatus 5 (Paddle over Disk) ใช้ทดสอบการปลดปล่อยตัวยาของแผ่นแปะผิวหนัง (Transdermal patches)",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 2. USP Apparatus 2 (Paddle Apparatus - เครื่องกวนแบบใบพัด)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ในเภสัชตำรับ USP Monograph ของ Carvedilol Tablets ระบุมาตรฐานให้ใช้เครื่องมือ USP Apparatus 2 (Paddle apparatus) ซึ่งเป็นเครื่องมือมาตรฐานที่ใช้ทดสอบการละลายของยาเม็ดชนิดปลดปล่อยตัวยาทั่วไป<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 1.: USP Apparatus 1 (Basket) นิยมใช้กับยาแคปซูล ยาเม็ดที่ลอยน้ำ หรือยาที่แตกตัวแล้วลอยขึ้นผิวหน้า<br>• ข้อ 3.: USP Apparatus 3 (Reciprocating Cylinder) นิยมใช้ทดสอบยาออกฤทธิ์เนิ่น (Modified release) โดยสามารถเปลี่ยน pH ของตัวกลางเลียนแบบทางเดินอาหารได้<br>• ข้อ 4.: USP Apparatus 4 (Flow-Through Cell) ใช้กับยาที่มีการละลายต่ำมาก (Poorly soluble) หรือรูปแบบยาฝัง (Implants)<br>• ข้อ 5.: USP Apparatus 5 (Paddle over Disk) ใช้ทดสอบการปลดปล่อยตัวยาของผลิตภัณฑ์ยาทาเฉพาะที่หรือแผ่นแปะผิวหนัง (Transdermal patches)",
       "answerImage": "",
       "note": "ข้อสอบจริง Product ปี 2561 ข้อ 1",
       "examType": "ข้อสอบจริง",
@@ -153684,6 +153831,93 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
+    },
+    {
+      "id": "9. Sterile & Special Forms::188",
+      "sheetName": "9. Sterile & Special Forms",
+      "itemNo": 186,
+      "category": "9. Sterile & Special Forms",
+      "topic": "9. Sterile & Special Forms",
+      "subtopic": "9.4 Parenterals & Ophthalmic",
+      "track": "Product",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "ตามคำแนะนำมาตรฐานเภสัชภิบาล ผลิตภัณฑ์ยาอินซูลินชนิดขวดที่ยังไม่ได้เปิดใช้งาน ควรเก็บรักษาไว้ที่ภาวะใด",
+      "questionImage": "",
+      "choices": [
+        "ช่องแช่แข็ง (Freezer temperature: -25°C ถึง -10°C)",
+        "ตู้เย็น (Refrigerator: 2°C ถึง 8°C)",
+        "อุณหภูมิห้อง (Room temperature: 20°C ถึง 25°C)",
+        "ที่เย็น (Cool place: 8°C ถึง 15°C)",
+        "ที่อุ่น (Warm place: 30°C ถึง 40°C)"
+      ],
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ตู้เย็น (Refrigerator: 2°C ถึง 8°C)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามคำแนะนำมาตรฐานในการเก็บรักษาอินซูลิน (Insulin storage) ขวดที่ยังไม่ได้เปิดใช้ต้องเก็บรักษาในตู้เย็นที่อุณหภูมิ 2°C ถึง 8°C เพื่อคงสภาพโครงสร้างโปรตีนและป้องกันการเสื่อมสลาย ห้ามแช่แข็งเด็ดขาด ส่วนขวดที่เปิดใช้งานแล้วสามารถเก็บที่อุณหภูมิห้องหรือในตู้เย็นตามชนิดของอินซูลิน<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (ช่องแช่แข็ง): การแช่แข็งทำให้อินซูลินเสียสภาพ (denature) และสูญเสียฤทธิ์ทางยา ห้ามเก็บในช่องแช่แข็ง<br>• ข้อ ค. (อุณหภูมิห้อง): อุณหภูมิห้องใช้สำหรับเก็บขวดอินซูลินที่กำลังเปิดใช้งานแล้วในระยะเวลาจำกัดเท่านั้น ไม่เหมาะสำหรับขวดที่ยังไม่เปิดใช้<br>• ข้อ ง. (ที่เย็น): ช่วงอุณหภูมินี้ไม่ตรงตามข้อกำหนดมาตรฐานในการเก็บรักษายาอินซูลินที่ยังไม่เปิดใช้ ซึ่งต้องควบคุมที่ 2°C ถึง 8°C<br>• ข้อ จ. (ที่อุ่น): ความร้อนสูงทำให้โปรตีนอินซูลินเสื่อมสภาพอย่างรวดเร็วและสูญเสียฤทธิ์",
+      "answerImage": "",
+      "note": "ข้อ 81 Pharma Plus เล่มม่วง (เฉลยข้อ ข) [ย้ายจาก 6. Solid Dosage Forms::15]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "9. Sterile & Special Forms::189",
+      "sheetName": "9. Sterile & Special Forms",
+      "itemNo": 187,
+      "category": "9. Sterile & Special Forms",
+      "topic": "9. Sterile & Special Forms",
+      "subtopic": "9.4 Parenterals & Ophthalmic",
+      "track": "Product",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "ข้อใดถูกต้องที่สุดเกี่ยวกับ tonicity ของยาฉีด",
+      "questionImage": "",
+      "choices": [
+        "Tonicity เป็นสมบัติเฉพาะตัวที่ขึ้นกับจำนวนอนุภาคทั้งหมดของตัวถูกละลายทุกชนิดรวมกัน ไม่ขึ้นกับชนิดของเยื่อบุเซลล์",
+        "การปรับ tonicity ของตำรับยาฉีดนิยมใช้สารละลาย buffer เช่น phosphate หรือ acetate ความเข้มข้นสูง",
+        "การฉีดสารละลายที่มีความเข้มข้นสูงกว่าเลือด (hypertonic solution) จะทำให้เซลล์เม็ดเลือดแดงเกิดการบวมและแตกออก (cell lysis)",
+        "สารละลายที่ปรับให้ isotonic กับเลือดแล้ว จะต้องเป็น isotonic ต่อเนื้อเยื่อและช่องทางบริหารยาอื่น ๆ ทุกกรณี",
+        "สารละลาย Sodium chloride 0.9% (Normal saline) จัดเป็นทั้งสารละลายที่สมดุลความดันออสโมซิส (iso-osmotic) และมีความดันออสโมติคเท่ากับของ The body fluids (isotonic)"
+      ],
+      "answer": 5,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Normal saline เป็นทั้ง isotonic และ iso-osmotic<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Normal saline (0.9% NaCl w/v) มีความเข้มข้นที่ให้ความดันออสโมติกเท่ากับของเหลวในร่างกายและเลือด (iso-osmotic) รวมถึงไม่ทำให้เซลล์เม็ดเลือดแดงเหี่ยวหรือแตก (isotonic)<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Tonicity เป็นสมบัติทางสรีรวิทยาที่ขึ้นกับความสามารถของตัวถูกละลายในการผ่านเยื่อหุ้มเซลล์ ไม่ใช่ colligative property โดยตรง (ซึ่ง colligative property คือ Osmolarity)<br>• ข้อ ข.: การปรับ tonicity นิยมใช้ Sodium chloride หรือ Dextrose มากกว่า Buffer ชนิด phosphate หรือ acetate ซึ่งใช้ควบคุม pH<br>• ข้อ ค.: การฉีด hypertonic solution จะทำให้เซลล์เม็ดเลือดแดงสูญเสียน้ำและเหี่ยว (crenation) ส่วน hypotonic ต่างหากที่ทำให้เกิด cell lysis<br>• ข้อ ง.: สารละลายที่ isotonic ต่อเลือด อาจไม่จำเป็นต้อง isotonic ต่อเนื้อเยื่ออื่น เช่น การบริหารทางตาหรือช่องไขสันหลัง ขึ้นกับบริบทของเนื้อเยื่อเป้าหมาย",
+      "answerImage": "",
+      "note": "ข้อ 165 Pharma Plus เล่มม่วง (เฉลยข้อ จ) [ย้ายจาก 6. Solid Dosage Forms::37]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "9. Sterile & Special Forms::190",
+      "sheetName": "9. Sterile & Special Forms",
+      "itemNo": 188,
+      "category": "9. Sterile & Special Forms",
+      "topic": "9. Sterile & Special Forms",
+      "subtopic": "9.4 Parenterals & Ophthalmic",
+      "track": "Product",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "ข้อใดถูกต้องที่สุดเกี่ยวกับ tonicity ของยาฉีด",
+      "questionImage": "",
+      "choices": [
+        "Tonicity เป็นสมบัติเชิงปริมาตร (colligative property) เช่นเดียวกับจุดเยือกแข็งและแรงดันออสโมติก",
+        "การปรับ tonicity นิยมใช้เกลือบัฟเฟอร์กลุ่ม phosphate หรือ acetate ความเข้มข้นสูงเพื่อคงสภาพ",
+        "การฉีดสารละลายที่มีความเข้มข้นสูงกว่าเลือด (hypertonic solution) จะทำให้เซลล์เม็ดเลือดแดงแตก (cell lysis)",
+        "สารละลายที่ isotonic ต่อระบบเลือด จะต้องเป็น isotonic ต่อเนื้อเยื่อและอวัยวะทุกส่วนของร่างกายเสมอ",
+        "Normal saline (0.9% NaCl) จัดเป็นทั้งสารละลายที่สมดุลความดันออสโมติก (iso-osmotic) และมีความเข้มข้นเท่ากับของเหลวในร่างกาย (isotonic)"
+      ],
+      "answer": 5,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Normal saline เป็นทั้ง isotonic และ iso-osmotic<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Normal saline (0.9% NaCl) มีความเข้มข้นของตัวละลายที่ให้แรงดันออสโมติกเท่ากับของเหลวในร่างกาย (iso-osmotic) และไม่ทำให้เซลล์เม็ดเลือดแดงเหี่ยวหรือแตก (isotonic)<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Tonicity ขึ้นอยู่กับความสามารถของตัวละลายในการผ่านเยื่อหุ้มเซลล์ ไม่ใช่ colligative property โดยตรงเหมือนกับ freezing point depression หรือ osmotic pressure ซึ่งเป็น colligative properties<br>• ข้อ ข.: การปรับ tonicity นิยมใช้ sodium chloride หรือ dextrose เป็นหลัก ส่วน phosphate หรือ acetate ใช้เป็น buffering agents สำหรับปรับ pH<br>• ข้อ ค.: การฉีด hypertonic solution จะทำให้น้ำออกจากเซลล์ ส่งผลให้เซลล์เหี่ยว (crenation) ไม่ใช่ cell lysis ซึ่งมักเกิดใน hypotonic solution<br>• ข้อ ง.: สารละลายที่ isotonic ต่อเลือด อาจไม่ได้ isotonic กับเนื้อเยื่อบางส่วนที่มีเยื่อหุ้มเซลล์จำเพาะ เช่น น้ำตา หรือน้ำไขสันหลัง<br>• ข้อ จ.: Normal saline (0.9% NaCl) มีจุดเยือกแข็งลดลงเท่ากับเลือด (-0.52 °C) และไม่ทำให้เซลล์เม็ดเลือดแดงเปลี่ยนแปลงรูปร่าง จึงเป็นทั้ง iso-osmotic และ isotonic",
+      "answerImage": "",
+      "note": "ข้อ 165 Pharma Plus เล่มม่วง (เฉลยข้อ จ) [ย้ายจาก 6. Solid Dosage Forms::37]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "เล่มม่วง",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
     }
   ],
   "10. Biotech Products": [
@@ -158458,6 +158692,65 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
+      "id": "1. Musculoskeleton::348",
+      "sheetName": "1. Musculoskeleton",
+      "itemNo": 346,
+      "category": "1. Law & Regulations Ethics",
+      "topic": "1. Law & Regulations Ethics",
+      "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
+      "track": "SAP",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "Ferrous sulfate กระปุกละ 100 เม็ด จัดเป็นยาประเภทใดตามกฎหมายไทย",
+      "questionImage": "",
+      "choices": [
+        "ยาเสพติดให้โทษ ประเภทที่ 3",
+        "ยาอันตราย",
+        "ยาควบคุมพิเศษ",
+        "วัตถุออกฤทธิ์ต่อจิตและประสาท ประเภท 3",
+        "ยาสสามัญประจำบ้าน"
+      ],
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ยาอันตราย<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามพระราชบัญญัติยา พ.ศ. 2510 ยาเม็ด Ferrous sulfate จัดเป็นยาอันตราย ซึ่งสามารถจำหน่ายได้ในร้านขายยาแผนปัจจุบันโดยมีเภสัชกรปฏิบัติหน้าที่<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ยาเสพติดให้โทษ ประเภทที่ 3 เป็นยาเสพติดที่มีบทเรียนหรือมีตำรับยาอนุญาตให้ใช้ได้ เช่น ยาแก้ไอผสมโคดีอีน ไม่ใช่ธาตุเหล็ก<br>• ข้อ ค.: ยาควบคุมพิเศษ เป็นยาที่ต้องมีใบสั่งแพทย์ก่อนจ่ายทุกครั้ง เช่น กลุ่มยาปฏิชีวนะหรือฮอร์โมนอันตราย<br>• ข้อ ง.: วัตถุออกฤทธิ์ต่อจิตและประสาท เป็นกลุ่มยาที่ควบคุมตาม พ.ร.บ. วัตถุที่ออกฤทธิ์ต่อจิตและประสาท ไม่ใช่เกลือแร่ธาตุเหล็ก<br>• ข้อ จ.: ยาสามัญประจำบ้าน เป็นยาที่กระทรวงสาธารณสุขประกาศให้เป็นยาสามัญประจำบ้านซึ่งประชาชนหาซื้อได้ทั่วไป ไม่ตรงกับสถานะทางกฎหมายของ Ferrous sulfate ขนาดบรรจุ 100 เม็ด",
+      "answerImage": "",
+      "note": "ข้อ 4 (LAW-CU-71.md) [ย้ายจาก 6. Hematologic::54]",
+      "examType": "ข้อสอบจำลอง",
+      "examYear": "Mock กฎหมาย CU71",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
+      "id": "1. Musculoskeleton::349",
+      "sheetName": "1. Musculoskeleton",
+      "itemNo": 347,
+      "category": "1. Law & Regulations Ethics",
+      "topic": "1. Law & Regulations Ethics",
+      "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
+      "track": "SAP",
+      "caseContext": "ตามพระราชบัญญัติยาและประกาศกระทรวงสาธารณสุขว่าด้วยวิธีปฏิบัติทางเภสัชกรรมชุมชน (Good Pharmacy Practice: GPP) ภายในสถานที่ขายยาแผนปัจจุบัน (ร้านยา)",
+      "caseStem": "ตามพระราชบัญญัติยาและประกาศกระทรวงสาธารณสุขว่าด้วยวิธีปฏิบัติทางเภสัชกรรมชุมชน (Good Pharmacy Practice: GPP) ภายในสถานที่ขายยาแผนปัจจุบัน (ร้านยา)",
+      "question": "ตามกฎหมายว่าด้วยยาและประกาศกระทรวงสาธารณสุขว่าด้วยวิธีปฏิบัติทางเภสัชกรรมชุมชน (GPP) ภายในร้านยาแผนปัจจุบัน รายการยาในข้อใดจัดเป็นยาอันตรายที่ไม่สามารถนำมาจัดวางในบริเวณพื้นที่บริการตนเอง (Self-service area) เพื่อให้ผู้รับบริการเลือกหยิบได้เอง",
+      "questionImage": "",
+      "choices": [
+        "ยาเม็ดอมวิตามินซี (Vitamin C) ขนาด 100 mg",
+        "ยาเม็ดมีเบนดาโซล (Mebendazole) ขนาด 500 mg",
+        "ยาน้ำแก้ไอน้ำดำ (Brown mixture) ขนาด 60 mL",
+        "ยาเม็ดพาราเซตามอล (Paracetamol) ขนาด 325 mg บรรจุแผงละ 10 เม็ด",
+        "ยาผงถ่านกัมมันต์ (Activated charcoal) ขนาดบรรจุซองละ 5 g"
+      ],
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ยาเม็ดมีเบนดาโซล (Mebendazole) ขนาด 500 mg<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามเกณฑ์วิธีปฏิบัติทางเภสัชกรรมชุมชน (GPP) และ พ.ร.บ. ยา พ.ศ. 2510 บริเวณพื้นที่บริการตนเอง (Self-service area) อนุญาตให้จัดวางได้เฉพาะยาสามัญประจำบ้านเท่านั้น โดย Mebendazole ขนาด 500 mg จัดเป็นยาอันตราย จึงต้องจัดเก็บในบริเวณเฉพาะสำหรับยาอันตราย (พื้นที่ควบคุมหลังเคาน์เตอร์) และต้องส่งมอบพร้อมให้คำแนะนำการใช้ยาโดยเภสัชกรเท่านั้น ห้ามวางในพื้นที่ที่ประชาชนหยิบเองได้<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ยาเม็ดอมวิตามินซี (Vitamin C) ขนาด 100 mg จัดเป็นยาสามัญประจำบ้านแผนปัจจุบัน สามารถวางในพื้นที่บริการตนเองได้<br>• ข้อ ค.: ยาน้ำแก้ไอน้ำดำ (Brown mixture) ขนาด 60 mL เป็นยาสามัญประจำบ้านกลุ่มยาแก้ไอและขับเสมหะ สามารถวางในพื้นที่บริการตนเองได้<br>• ข้อ ง.: ยาพาราเซตามอล (Paracetamol) ขนาด 325 mg บรรจุแผงละ 10 เม็ด จัดเป็นยาสามัญประจำบ้านกลุ่มบรรเทาปวดลดไข้ สามารถวางในพื้นที่บริการตนเองได้<br>• ข้อ จ.: ยาผงถ่านกัมมันต์ (Activated charcoal) จัดเป็นยาสามัญประจำบ้านกลุ่มยาทางเดินอาหาร สามารถวางในพื้นที่บริการตนเองได้",
+      "answerImage": "",
+      "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 34 [CASE_2566_TAPEWORM_01] [ย้ายจาก 1. Pharmacy Laws & Ethics::232]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2566 Day 2",
+      "caseGroupId": "CASE_2566_TAPEWORM_01",
+      "caseOrder": 4,
+      "caseType": "",
+      "caseTotal": 5
+    },
+    {
       "id": "3. Dermatologic::15",
       "sheetName": "3. Dermatologic",
       "itemNo": 13,
@@ -158525,7 +158818,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "SAP",
       "caseContext": "",
       "caseStem": "",
-      "question": "ยาเม็ด Ferrous sulfate ขนาดบรรจุกระปุกละ 100 เม็ด จัดเป็นยาประเภทใดตามกฎหมายยาของประเทศไทย",
+      "question": "[ย้ายไป 1. Musculoskeleton::348] ยาเม็ด Ferrous sulfate ขนาดบรรจุกระปุกละ 100 เม็ด จัดเป็นยาประเภทใดตามกฎหมายยาของประเทศไทย",
       "questionImage": "",
       "choices": [
         "ยาสามัญประจำบ้าน",
@@ -163811,29 +164104,29 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "itemNo": 230,
       "category": "1. Law & Regulations Ethics",
       "topic": "1. Law & Regulations Ethics",
-      "subtopic": "1.3 พ.ร.บ. ผลิตภัณฑ์สมุนไพร & เครื่องสำอาง",
+      "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
       "track": "SAP",
       "caseContext": "ตามพระราชบัญญัติยาและประกาศกระทรวงสาธารณสุขว่าด้วยวิธีปฏิบัติทางเภสัชกรรมชุมชน (Good Pharmacy Practice: GPP) ภายในสถานที่ขายยาแผนปัจจุบัน (ร้านยา)",
       "caseStem": "ตามพระราชบัญญัติยาและประกาศกระทรวงสาธารณสุขว่าด้วยวิธีปฏิบัติทางเภสัชกรรมชุมชน (Good Pharmacy Practice: GPP) ภายในสถานที่ขายยาแผนปัจจุบัน (ร้านยา)",
-      "question": "รายการยาในข้อใดจัดเป็นยาอันตราย ที่ 'ไม่สามารถ' นำมาจัดวางในบริเวณพื้นที่บริการตนเอง (Self-service area) เพื่อให้ผู้รับบริการเลือกหยิบได้เอง",
+      "question": "[ย้ายไป 1. Musculoskeleton::349] รายการยาในข้อใดจัดเป็นยาอันตราย ที่ไม่สามารถนำมาจัดวางในบริเวณพื้นที่บริการตนเอง (Self-service area) เพื่อให้ผู้รับบริการเลือกหยิบได้เอง",
       "questionImage": "",
       "choices": [
-        "วิตามินซี (Vitamin C) ขนาด 100 mg แผงละ 10 เม็ด",
-        "ยาเม็ดถ่ายพยาธิ Mebendazole ขนาด 500 mg จำนวน 1 เม็ด",
+        "วิตามินซี (Vitamin C) ขนาด 100 mg แผงละ 10 เม็ด (ทะเบียนยาสามัญประจำบ้าน)",
+        "ยาเม็ดถ่ายพยาธิ Mebendazole ขนาด 500 mg จำนวน 1 เม็ด (ยาอันตราย)",
         "ยาน้ำแก้ไอน้ำดำ (Brown mixture) ขนาด 60 ml ทะเบียนยาสามัญประจำบ้าน",
         "ยาพาราเซตามอล (Paracetamol) ขนาด 325 mg แผงละ 10 เม็ด ทะเบียนยาสามัญประจำบ้าน",
         "ยาแก้แพ้แก้เมารถ Dimenhydrinate ขนาด 50 mg จำนวน 2 เม็ด ทะเบียนยาสามัญประจำบ้าน"
       ],
       "answer": 2,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ยาเม็ดถ่ายพยาธิ Mebendazole ขนาด 500 mg จำนวน 1 เม็ด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามหลักเกณฑ์ GPP และกฎหมายยา บริเวณพื้นที่บริการตนเอง (Self-service area) ภายในร้านยา อนุญาตให้วางเฉพาะ ยาสามัญประจำบ้าน (Household remedies), อาหารเสริม, เครื่องสำอาง หรืออุปกรณ์ทางการแพทย์ทั่วไปเท่านั้น โดย ยาถ่ายพยาธิ Mebendazole 500 mg จัดเป็น ยาอันตราย (Dangerous drug) ตามพระราชบัญญัติยา พ.ศ. 2510 จึงต้องจัดเก็บไว้ในบริเวณเฉพาะสำหรับยาอันตราย (พื้นที่หลังเคาน์เตอร์จ่ายยา) และต้องส่งมอบโดยเภสัชกรพร้อมให้คำแนะนำการใช้ยาเท่านั้น ห้ามนำมาวางในบริเวณที่ประชาชนสามารถหยิบได้เองโดยเด็ดขาด<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: วิตามินซีขนาด 100 mg ชนิดเม็ดอม จัดเป็นยาสามัญประจำบ้านแผนปัจจุบันที่วางในพื้นที่บริการตนเองได้<br>• ข้อ ค.: ยาอมสูตรยาสามัญประจำบ้านอนุญาตให้วางในพื้นที่หยิบเองได้ตามเกณฑ์ GPP<br>• ข้อ ง.: ผงถ่านกัมมันต์สูตรยาสามัญประจำบ้านสามารถวางในพื้นที่บริการตนเองได้<br>• ข้อ จ.: โพวิโดนไอโอดีนสูตรยาสามัญประจำบ้านจัดเป็นยาใช้ภายนอกที่วางในพื้นที่บริการตนเองได้",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 2. ยาเม็ดถ่ายพยาธิ Mebendazole ขนาด 500 mg จำนวน 1 เม็ด<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามหลักเกณฑ์ GPP และกฎหมายยา บริเวณพื้นที่บริการตนเอง (Self-service area) ภายในร้านยา อนุญาตให้วางเฉพาะยาสามัญประจำบ้าน, อาหารเสริม, เครื่องสำอาง หรืออุปกรณ์ทางการแพทย์ทั่วไปเท่านั้น โดยยาถ่ายพยาธิ Mebendazole 500 mg จัดเป็นยาอันตราย (Dangerous drug) ตามพระราชบัญญัติยา พ.ศ. 2510 จึงต้องจัดเก็บไว้ในบริเวณเฉพาะสำหรับยาอันตราย และต้องส่งมอบโดยเภสัชกรพร้อมให้คำแนะนำ ห้ามนำมาวางในบริเวณที่ประชาชนหยิบเอง<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 1.: วิตามินซีขนาด 100 mg ชนิดเม็ดอม จัดเป็นยาสามัญประจำบ้านแผนปัจจุบันที่วางในพื้นที่บริการตนเองได้<br>• ข้อ 3.: ยาน้ำแก้ไอน้ำดำสูตรทะเบียนยาสามัญประจำบ้านอนุญาตให้วางในพื้นที่หยิบเองได้ตามเกณฑ์ GPP<br>• ข้อ 4.: ยาพาราเซตามอลขนาด 325 mg สูตรยาสามัญประจำบ้านสามารถวางในพื้นที่บริการตนเองได้<br>• ข้อ 5.: ยาแก้แพ้แก้เมารถ Dimenhydrinate สูตรยาสามัญประจำบ้านจัดเป็นยาที่อนุญาตให้วางในพื้นที่บริการตนเองได้",
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 34 [CASE_2566_TAPEWORM_01]",
       "examType": "ข้อสอบจริง",
       "examYear": "2566 Day 2",
       "caseGroupId": "CASE_2566_TAPEWORM_01",
-      "caseOrder": 4,
+      "caseOrder": 5,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "1. Pharmacy Laws & Ethics::234",
@@ -168954,6 +169247,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseTotal": 3
     },
     {
+      "id": "4. Endocrine::209",
+      "sheetName": "4. Endocrine",
+      "itemNo": 207,
+      "category": "4. Research & Biostats",
+      "topic": "4. Research & Biostats",
+      "subtopic": "4.2 สถิติวิเคราะห์",
+      "track": "SAP",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "การศึกษาเปรียบเทียบประสิทธิภาพในการลดอัตราการเสียชีวิตในผู้ป่วย Heart failure ระหว่างยา A กับ Enalapril ระยะเวลา 24 เดือน พบค่า Hazard Ratio (HR) เท่ากับ 0.80 ข้อใดตีความผลการศึกษาดังกล่าวได้อย่างถูกต้อง",
+      "questionImage": "",
+      "choices": [
+        "ยา A ลดอัตราการตายได้มากกว่า Enalapril ร้อยละ 80%",
+        "ยา A ลดอัตราการตายได้มากกว่า Enalapril ร้อยละ 20%",
+        "ยา A ลดอัตราการตายได้น้อยกว่า Enalapril ร้อยละ 80%",
+        "ยา A ลดอัตราการตายได้น้อยกว่า Enalapril ร้อยละ 20%",
+        "ยา A ไม่มีความแตกต่างอย่างมีนัยสำคัญทางสถิติเมื่อเทียบกับ Enalapril"
+      ],
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ยา A ลดอัตราการตายได้มากกว่า Enalapril ร้อยละ 20%<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ค่า Hazard Ratio (HR) 0.80 หมายถึงอัตราการเกิดเหตุการณ์ในกลุ่มยา A เท่ากับ 0.80 เท่าของกลุ่ม Enalapril ซึ่งคำนวณการลดความเสี่ยงสัมพัทธ์ได้เท่ากับ $(1 - 0.80) \\times 100\\% = 20\\%$<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: การลดอัตราการตายร้อยละ 80% จะต้องมีค่า HR เท่ากับ 0.20 ไม่ใช่ 0.80<br>• ข้อ ค.: ค่า HR น้อยกว่า 1 แสดงว่ายา A มีประสิทธิภาพดีกว่าในการลดอัตราการตาย ไม่ใช่น้อยกว่า<br>• ข้อ ง.: ค่า HR 0.80 หมายถึงลดลง 20% ไม่ใช่ลดลงน้อยกว่า Enalapril ในความหมายเชิงลบ<br>• ข้อ จ.: ค่า HR 0.80 แสดงถึงแนวโน้มหรือการลดความเสี่ยงที่มีนัยสำคัญทางสถิติ (ขึ้นกับช่วงความเชื่อมั่นและ p-value) ไม่ใช่ว่าไม่มีความแตกต่าง",
+      "answerImage": "",
+      "note": "ข้อ 6 (PLE_CC1_2560 22 April Set 1.md) [ย้ายจาก 1. Pharmacy Laws & Ethics::127]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2560",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
       "id": "5. Gastrointestinal::233",
       "sheetName": "5. Gastrointestinal",
       "itemNo": 231,
@@ -169137,7 +169459,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "SAP",
       "caseContext": "",
       "caseStem": "",
-      "question": "การศึกษาเปรียบเทียบประสิทธิภาพในการลดอัตราการเสียชีวิตในผู้ป่วย Heart failure ระหว่างยา A กับ Enalapril เป็นเวลา 24 เดือน พบว่า HR = 0.80 (95% CI 0.79–0.91), p-value < 0.001 ข้อใดแปลความหมายได้ถูกต้องที่สุด",
+      "question": "[ย้ายไป 4. Endocrine::209] การศึกษาเปรียบเทียบประสิทธิภาพในการลดอัตราการเสียชีวิตในผู้ป่วย Heart failure ระหว่างยา A กับ Enalapril เป็นเวลา 24 เดือน พบว่า HR = 0.80 (95% CI 0.79–0.91), p-value < 0.001 ข้อใดแปลความหมายได้ถูกต้องที่สุด",
       "questionImage": "",
       "choices": [
         "ยา A ลดอัตราการตายได้มากกว่า Enalapril ร้อยละ 80%",
@@ -172424,7 +172746,7 @@ window.QUIZ_OFFLINE_DB = [
       "Hydrochlorothiazide"
     ],
     "answer": 5,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Hydrochlorothiazide<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Hydrochlorothiazide (HCTZ): ยาขับปัสสาวะกลุ่ม Thiazide เช่น Hydrochlorothiazide (HCTZ) มีฤทธิ์เหนี่ยวนำให้เกิดระดับกรดยูริกสูงในกระแสเลือด (Hyperuricemia) เนื่องจากยาขับปัสสาวะจะกระตุ้นการดูดกลับของโซเดียมและน้ำที่ท่อไต พร้อมทั้งแย่งกลไกการขับกรดยูริกออกที่บริเวณท่อไตส่วนต้น (Proximal tubule) จึงเป็นยาขับปัสสาวะและยาลดความดันที่ต้องหลีกเลี่ยงในผู้ป่วยโรคเกาต์<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Bisoprolol): Bisoprolol เป็นยากลุ่ม Beta-blockers ที่ไม่มีผลรบกวนการขับกรดยูริกที่ท่อไต จึงสามารถใช้ได้อย่างปลอดภัยในผู้ป่วยโรคเกาต์<br>• ข้อ ข. (Metoprolol): Metoprolol เป็นยากลุ่ม Beta-blockers ที่ไม่มีกลไกไปกระตุ้นการดูดกลับกรดยูริก สามารถใช้ควบคุมความดันโลหิตในผู้ป่วยรายนี้ได้<br>• ข้อ ค. (Amlodipine): Amlodipine เป็นยากลุ่ม Calcium Channel Blockers ที่ไม่ส่งผลเสียต่อระดับกรดยูริกและยังอาจมีฤทธิ์ช่วยเพิ่มการขับยูริกได้เล็กน้อย<br>• ข้อ ง. (Manidipine): Manidipine เป็นยากลุ่ม Calcium Channel Blockers ที่ไม่มีผลข้างเคียงในการเพิ่มระดับกรดยูริก จึงสามารถใช้เป็นทางเลือกที่ปลอดภัยได้",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Hydrochlorothiazide<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Hydrochlorothiazide เป็นยาขับปัสสาวะกลุ่ม Thiazide ที่มีผลยับยั้งหรือขัดขวางการขับกรดยูริกออกที่บริเวณท่อไตส่วนต้น (Proximal tubule) ทำให้ระดับกรดยูริกในเลือดสูงขึ้นและกระตุ้นให้เกิดอาการกำเริบของโรคเกาต์ จึงเป็นข้อห้ามหรือข้อควรระวังในการใช้ในผู้ป่วยโรคเกาต์<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Bisoprolol): Bisoprolol เป็นยากลุ่ม Beta-blockers ที่ไม่มีผลรบกวนการขับกรดยูริกที่ท่อไต จึงสามารถใช้ได้อย่างปลอดภัยในผู้ป่วยโรคเกาต์<br>• ข้อ ข. (Metoprolol): Metoprolol เป็นยากลุ่ม Beta-blockers ที่ไม่มีผลทำให้ระดับกรดยูริกสูงขึ้น สามารถใช้ควบคุมความดันโลหิตในผู้ป่วยรายนี้ได้<br>• ข้อ ค. (Amlodipine): Amlodipine เป็นยากลุ่ม Calcium Channel Blockers ที่ไม่ส่งผลเสียต่อระดับกรดยูริกในเลือด<br>• ข้อ ง. (Manidipine): Manidipine เป็นยากลุ่ม Calcium Channel Blockers ที่ไม่มีผลข้างเคียงในการเพิ่มระดับกรดยูริก จึงสามารถใช้เป็นทางเลือกที่ปลอดภัยได้",
     "answerImage": "",
     "note": "Gout Drug Caution: HCTZ และ Thiazide diuretics แย่งขับกรดยูริกที่ท่อไต ทำให้กรดยูริกสูงขึ้น",
     "examType": "ข้อสอบจริง",
@@ -181426,6 +181748,65 @@ window.QUIZ_OFFLINE_DB = [
     "caseTotal": 4
   },
   {
+    "id": "1. Musculoskeleton::348",
+    "sheetName": "1. Musculoskeleton",
+    "itemNo": 346,
+    "category": "1. Law & Regulations Ethics",
+    "topic": "1. Law & Regulations Ethics",
+    "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
+    "track": "SAP",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "Ferrous sulfate กระปุกละ 100 เม็ด จัดเป็นยาประเภทใดตามกฎหมายไทย",
+    "questionImage": "",
+    "choices": [
+      "ยาเสพติดให้โทษ ประเภทที่ 3",
+      "ยาอันตราย",
+      "ยาควบคุมพิเศษ",
+      "วัตถุออกฤทธิ์ต่อจิตและประสาท ประเภท 3",
+      "ยาสสามัญประจำบ้าน"
+    ],
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ยาอันตราย<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามพระราชบัญญัติยา พ.ศ. 2510 ยาเม็ด Ferrous sulfate จัดเป็นยาอันตราย ซึ่งสามารถจำหน่ายได้ในร้านขายยาแผนปัจจุบันโดยมีเภสัชกรปฏิบัติหน้าที่<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ยาเสพติดให้โทษ ประเภทที่ 3 เป็นยาเสพติดที่มีบทเรียนหรือมีตำรับยาอนุญาตให้ใช้ได้ เช่น ยาแก้ไอผสมโคดีอีน ไม่ใช่ธาตุเหล็ก<br>• ข้อ ค.: ยาควบคุมพิเศษ เป็นยาที่ต้องมีใบสั่งแพทย์ก่อนจ่ายทุกครั้ง เช่น กลุ่มยาปฏิชีวนะหรือฮอร์โมนอันตราย<br>• ข้อ ง.: วัตถุออกฤทธิ์ต่อจิตและประสาท เป็นกลุ่มยาที่ควบคุมตาม พ.ร.บ. วัตถุที่ออกฤทธิ์ต่อจิตและประสาท ไม่ใช่เกลือแร่ธาตุเหล็ก<br>• ข้อ จ.: ยาสามัญประจำบ้าน เป็นยาที่กระทรวงสาธารณสุขประกาศให้เป็นยาสามัญประจำบ้านซึ่งประชาชนหาซื้อได้ทั่วไป ไม่ตรงกับสถานะทางกฎหมายของ Ferrous sulfate ขนาดบรรจุ 100 เม็ด",
+    "answerImage": "",
+    "note": "ข้อ 4 (LAW-CU-71.md) [ย้ายจาก 6. Hematologic::54]",
+    "examType": "ข้อสอบจำลอง",
+    "examYear": "Mock กฎหมาย CU71",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "1. Musculoskeleton::349",
+    "sheetName": "1. Musculoskeleton",
+    "itemNo": 347,
+    "category": "1. Law & Regulations Ethics",
+    "topic": "1. Law & Regulations Ethics",
+    "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
+    "track": "SAP",
+    "caseContext": "ตามพระราชบัญญัติยาและประกาศกระทรวงสาธารณสุขว่าด้วยวิธีปฏิบัติทางเภสัชกรรมชุมชน (Good Pharmacy Practice: GPP) ภายในสถานที่ขายยาแผนปัจจุบัน (ร้านยา)",
+    "caseStem": "ตามพระราชบัญญัติยาและประกาศกระทรวงสาธารณสุขว่าด้วยวิธีปฏิบัติทางเภสัชกรรมชุมชน (Good Pharmacy Practice: GPP) ภายในสถานที่ขายยาแผนปัจจุบัน (ร้านยา)",
+    "question": "ตามกฎหมายว่าด้วยยาและประกาศกระทรวงสาธารณสุขว่าด้วยวิธีปฏิบัติทางเภสัชกรรมชุมชน (GPP) ภายในร้านยาแผนปัจจุบัน รายการยาในข้อใดจัดเป็นยาอันตรายที่ไม่สามารถนำมาจัดวางในบริเวณพื้นที่บริการตนเอง (Self-service area) เพื่อให้ผู้รับบริการเลือกหยิบได้เอง",
+    "questionImage": "",
+    "choices": [
+      "ยาเม็ดอมวิตามินซี (Vitamin C) ขนาด 100 mg",
+      "ยาเม็ดมีเบนดาโซล (Mebendazole) ขนาด 500 mg",
+      "ยาน้ำแก้ไอน้ำดำ (Brown mixture) ขนาด 60 mL",
+      "ยาเม็ดพาราเซตามอล (Paracetamol) ขนาด 325 mg บรรจุแผงละ 10 เม็ด",
+      "ยาผงถ่านกัมมันต์ (Activated charcoal) ขนาดบรรจุซองละ 5 g"
+    ],
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ยาเม็ดมีเบนดาโซล (Mebendazole) ขนาด 500 mg<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามเกณฑ์วิธีปฏิบัติทางเภสัชกรรมชุมชน (GPP) และ พ.ร.บ. ยา พ.ศ. 2510 บริเวณพื้นที่บริการตนเอง (Self-service area) อนุญาตให้จัดวางได้เฉพาะยาสามัญประจำบ้านเท่านั้น โดย Mebendazole ขนาด 500 mg จัดเป็นยาอันตราย จึงต้องจัดเก็บในบริเวณเฉพาะสำหรับยาอันตราย (พื้นที่ควบคุมหลังเคาน์เตอร์) และต้องส่งมอบพร้อมให้คำแนะนำการใช้ยาโดยเภสัชกรเท่านั้น ห้ามวางในพื้นที่ที่ประชาชนหยิบเองได้<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ยาเม็ดอมวิตามินซี (Vitamin C) ขนาด 100 mg จัดเป็นยาสามัญประจำบ้านแผนปัจจุบัน สามารถวางในพื้นที่บริการตนเองได้<br>• ข้อ ค.: ยาน้ำแก้ไอน้ำดำ (Brown mixture) ขนาด 60 mL เป็นยาสามัญประจำบ้านกลุ่มยาแก้ไอและขับเสมหะ สามารถวางในพื้นที่บริการตนเองได้<br>• ข้อ ง.: ยาพาราเซตามอล (Paracetamol) ขนาด 325 mg บรรจุแผงละ 10 เม็ด จัดเป็นยาสามัญประจำบ้านกลุ่มบรรเทาปวดลดไข้ สามารถวางในพื้นที่บริการตนเองได้<br>• ข้อ จ.: ยาผงถ่านกัมมันต์ (Activated charcoal) จัดเป็นยาสามัญประจำบ้านกลุ่มยาทางเดินอาหาร สามารถวางในพื้นที่บริการตนเองได้",
+    "answerImage": "",
+    "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 34 [CASE_2566_TAPEWORM_01] [ย้ายจาก 1. Pharmacy Laws & Ethics::232]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2566 Day 2",
+    "caseGroupId": "CASE_2566_TAPEWORM_01",
+    "caseOrder": 4,
+    "caseType": "",
+    "caseTotal": 5
+  },
+  {
     "id": "2. Cardiovascular::3",
     "sheetName": "2. Cardiovascular",
     "itemNo": 1,
@@ -182918,7 +183299,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "ข้อใดเป็นคำแนะนำที่ผิดในการใช้ Minipill สำหรับคุมกำเนิดในสตรีให้นมบุตร",
+    "question": "[ย้ายไป 12. GynaecologicGenitourinary::172] ข้อใดเป็นคำแนะนำที่ผิดในการใช้ Minipill สำหรับคุมกำเนิดในสตรีให้นมบุตร",
     "questionImage": "",
     "choices": [
       "ให้รับประทานยาต่อเนื่อง ไม่ต้องหยุดยา 7 วัน",
@@ -186623,7 +187004,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "ผู้ป่วยชายไทยอายุ 55 ปี น้ำหนัก 60 กก. ส่วนสูง 170 ซม. มีโรคประจำตัวคือความดันโลหิตสูง เบาหวาน และ COPD มาขอคำปรึกษาเลิกบุหรี่ในร้านยา ผู้ป่วยสูบบุหรี่วันละ 2 ซอง (40 มวนต่อวัน) ต่อเนื่องมานาน 20 ปี และเมื่อตื่นนอนตอนเช้าต้องรีบจุดบุหรี่สูบมวนแรกทันทีภายในเวลาไม่เกิน 5 นาที",
     "caseStem": "ผู้ป่วยชายไทยอายุ 55 ปี น้ำหนัก 60 กก. ส่วนสูง 170 ซม. มีโรคประจำตัวคือความดันโลหิตสูง เบาหวาน และ COPD มาขอคำปรึกษาเลิกบุหรี่ในร้านยา ผู้ป่วยสูบบุหรี่วันละ 2 ซอง (40 มวนต่อวัน) ต่อเนื่องมานาน 20 ปี และเมื่อตื่นนอนตอนเช้าต้องรีบจุดบุหรี่สูบมวนแรกทันทีภายในเวลาไม่เกิน 5 นาที",
-    "question": "หากทำการประเมินระดับการติดสารนิโคตินทางสรีรวิทยาตามดัชนี Heaviness of Smoking Index (HSI) ผู้ป่วยรายนี้มีระดับการติดนิโคตินอยู่ในระดับใด",
+    "question": "[ย้ายไป 10. Psychiatric::155] หากทำการประเมินระดับการติดสารนิโคตินทางสรีรวิทยาตามดัชนี Heaviness of Smoking Index (HSI) ผู้ป่วยรายนี้มีระดับการติดนิโคตินอยู่ในระดับใด",
     "questionImage": "",
     "choices": [
       "ติดนิโคตินในระดับรุนแรงมาก (High / Severe Nicotine Dependence: คะแนน HSI เท่ากับ 6 คะแนน)",
@@ -186641,7 +187022,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2567_SMOKING_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "2. Cardiovascular::180",
@@ -186671,7 +187052,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2567_SMOKING_01",
     "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "2. Cardiovascular::181",
@@ -186701,7 +187082,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2567_SMOKING_01",
     "caseOrder": 4,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "2. Cardiovascular::182",
@@ -186731,7 +187112,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2567_SMOKING_01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "2. Cardiovascular::183",
@@ -189160,13 +189541,13 @@ window.QUIZ_OFFLINE_DB = [
     "questionImage": "",
     "choices": [
       "Benzoyl peroxide เป็นยาที่มี antibacterial effect เป็นหลัก ฤทธิ์รองลงมาเป็น comedolytic และ exfoliative effect",
-      "Isotretinoin และ Tretinoin เป็นอนุพันธ์ของ retinoid ที่มี comedolytic effect",
-      "Systemic antibacterial ที่นิยมใช้ในการรักษาสิวอักเสบระดับปานกลางถึงรุนแรง ได้แก่ Doxycycline และ Minocycline",
-      "การทา Benzoyl peroxide พร้อมกับ Tretinoin ชนิดทั่วไปในเวลาเดียวกันจะช่วยให้ Tretinoin คงตัวและออกฤทธิ์ได้ดียิ่งขึ้น",
-      "Cyproterone acetate เป็น progestin ที่มี anti-androgenic effect เนื่องจากไปแย่งจับตัวรับของ dihydrotestosterone"
+      "Isotretinoin และ tretinoin เป็นอนุพันธ์ของ retinoid ที่มี comedolytic effect",
+      "Systemic antibacterial ที่ได้ผลดีในการรักษาสิวอักเสบคือ tetracycline, erythromycin และ clindamycin",
+      "การใช้ benzoyl peroxide ร่วมกับ topical erythromycin จะทำให้เกิดการต้านฤทธิ์กันและไม่แนะนำให้ใช้ร่วมกัน",
+      "Cyproterone acetate เป็น progesterone ที่มี anti-androgenic effect เนื่องจากไปแย่งจับตัวรับของ dihydrotestosterone"
     ],
     "answer": 4,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. การทา Benzoyl peroxide พร้อมกับ Tretinoin ชนิดทั่วไปในเวลาเดียวกันจะช่วยให้ Tretinoin คงตัวและออกฤทธิ์ได้ดียิ่งขึ้น<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Benzoyl peroxide มีฤทธิ์เป็น oxidizing agent หากทาร่วมกับ Tretinoin ชนิดทั่วไปในเวลาเดียวกันจะทำให้ Tretinoin ถูกออกซิไดซ์และเสื่อมสลาย ลดประสิทธิภาพในการรักษา และยังเพิ่มการระคายเคืองผิว จึงควรแยกเวลาทา (เช่น ทา Benzoyl peroxide ตอนเช้า และทายา Tretinoin ก่อนนอน) ยกเว้นสูตรผสมเฉพาะที่ออกแบบให้ยาคงตัว (microsphere/encapsulated formulation)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป็นคำกล่าวที่ถูกต้อง Benzoyl peroxide ออกฤทธิ์ฆ่าเชื้อ Cutibacterium acnes เป็นหลักโดยไม่ทำให้เกิดการดื้อยา และมีฤทธิ์ comedolytic รองลงมา<br>• ข้อ ข.: เป็นคำกล่าวที่ถูกต้อง ทั้ง Isotretinoin และ Tretinoin เป็นยากลุ่ม retinoid ที่มีฤทธิ์ลดการอุดตันของรูขุมขน (comedolytic)<br>• ข้อ ค.: เป็นคำกล่าวที่ถูกต้อง ตามแนวทาง AAD 2024 ยาในกลุ่ม tetracyclines เช่น Doxycycline และ Minocycline เป็น systemic antibiotic ทางเลือกหลักสำหรับสิวอักเสบระดับปานกลางถึงรุนแรง<br>• ข้อ จ.: เป็นคำกล่าวที่ถูกต้อง Cyproterone acetate ออกฤทธิ์ต้าน androgen receptor โดยแย่งจับกับ dihydrotestosterone (DHT)",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. การใช้ benzoyl peroxide ร่วมกับ topical erythromycin จะทำให้เกิดการต้านฤทธิ์กันและไม่แนะนำให้ใช้ร่วมกัน<br>🎯 ทำไมข้อนี้ถึงถูก: การใช้ Benzoyl peroxide ร่วมกับ topical antibiotic เช่น erythromycin หรือ clindamycin ไม่ได้เกิดการต้านฤทธิ์กัน แต่ช่วยเสริมฤทธิ์ในการรักษาและป้องกันการดื้อยาของเชื้อ P. acnes จึงมีการผลิตเป็นสูตรผสมร่วมกันอย่างแพร่หลาย<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Benzoyl peroxide มีฤทธิ์หลักเป็น Bactericidal ผ่านการปลดปล่อยออกซิเจนอิสระ และมีฤทธิ์ผลัดเซลล์ผิวและละลายหัวสิวเป็นรอง<br>• ข้อ ข.: Isotretinoin และ Tretinoin เป็นอนุพันธ์กรดวิตามินเอที่มีฤทธิ์หลักในการละลายหัวสิวและลดการอุดตัน (comedolytic effect)<br>• ข้อ ค.: ยากลุ่ม Tetracyclines, Macrolides และ Clindamycin เป็นยาปฏิชีวนะที่มีบทบาทสำคัญในการรักษาอาการอักเสบของสิว<br>• ข้อ จ.: Cyproterone acetate เป็นโปรเจสตินที่มีฤทธิ์ต้านแอนโดรเจนโดยการแย่งจับกับ Androgen receptor จึงช่วยลดการหลั่งไขมันได้",
     "answerImage": "",
     "note": "ข้อ 24 Pharma Plus เล่มม่วง (เฉลยข้อ ง)",
     "examType": "แบบฝึกหัด",
@@ -201041,6 +201422,35 @@ window.QUIZ_OFFLINE_DB = [
     "caseTotal": 3
   },
   {
+    "id": "4. Endocrine::209",
+    "sheetName": "4. Endocrine",
+    "itemNo": 207,
+    "category": "4. Research & Biostats",
+    "topic": "4. Research & Biostats",
+    "subtopic": "4.2 สถิติวิเคราะห์",
+    "track": "SAP",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "การศึกษาเปรียบเทียบประสิทธิภาพในการลดอัตราการเสียชีวิตในผู้ป่วย Heart failure ระหว่างยา A กับ Enalapril ระยะเวลา 24 เดือน พบค่า Hazard Ratio (HR) เท่ากับ 0.80 ข้อใดตีความผลการศึกษาดังกล่าวได้อย่างถูกต้อง",
+    "questionImage": "",
+    "choices": [
+      "ยา A ลดอัตราการตายได้มากกว่า Enalapril ร้อยละ 80%",
+      "ยา A ลดอัตราการตายได้มากกว่า Enalapril ร้อยละ 20%",
+      "ยา A ลดอัตราการตายได้น้อยกว่า Enalapril ร้อยละ 80%",
+      "ยา A ลดอัตราการตายได้น้อยกว่า Enalapril ร้อยละ 20%",
+      "ยา A ไม่มีความแตกต่างอย่างมีนัยสำคัญทางสถิติเมื่อเทียบกับ Enalapril"
+    ],
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ยา A ลดอัตราการตายได้มากกว่า Enalapril ร้อยละ 20%<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ค่า Hazard Ratio (HR) 0.80 หมายถึงอัตราการเกิดเหตุการณ์ในกลุ่มยา A เท่ากับ 0.80 เท่าของกลุ่ม Enalapril ซึ่งคำนวณการลดความเสี่ยงสัมพัทธ์ได้เท่ากับ $(1 - 0.80) \\times 100\\% = 20\\%$<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: การลดอัตราการตายร้อยละ 80% จะต้องมีค่า HR เท่ากับ 0.20 ไม่ใช่ 0.80<br>• ข้อ ค.: ค่า HR น้อยกว่า 1 แสดงว่ายา A มีประสิทธิภาพดีกว่าในการลดอัตราการตาย ไม่ใช่น้อยกว่า<br>• ข้อ ง.: ค่า HR 0.80 หมายถึงลดลง 20% ไม่ใช่ลดลงน้อยกว่า Enalapril ในความหมายเชิงลบ<br>• ข้อ จ.: ค่า HR 0.80 แสดงถึงแนวโน้มหรือการลดความเสี่ยงที่มีนัยสำคัญทางสถิติ (ขึ้นกับช่วงความเชื่อมั่นและ p-value) ไม่ใช่ว่าไม่มีความแตกต่าง",
+    "answerImage": "",
+    "note": "ข้อ 6 (PLE_CC1_2560 22 April Set 1.md) [ย้ายจาก 1. Pharmacy Laws & Ethics::127]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2560",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "5. Gastrointestinal::3",
     "sheetName": "5. Gastrointestinal",
     "itemNo": 1,
@@ -209816,19 +210226,19 @@ window.QUIZ_OFFLINE_DB = [
     "topic": "6. Hematologic",
     "subtopic": "6.2 Hemolytic anemia",
     "track": "Clinic",
-    "caseContext": "กรณีศึกษา: ผู้ป่วยได้รับการวินิจฉัยว่าเป็นภาวะโลหิตจางชนิดเม็ดเลือดแดงขนาดใหญ่ (Megaloblastic anemia, MCV > 100 fL) จากการขาดกรดโฟลิกหรือวิตามินบี 12",
-    "caseStem": "กรณีศึกษา: ผู้ป่วยได้รับการวินิจฉัยว่าเป็นภาวะโลหิตจางชนิดเม็ดเลือดแดงขนาดใหญ่ (Megaloblastic anemia, MCV > 100 fL) จากการขาดกรดโฟลิกหรือวิตามินบี 12",
-    "question": "G6PD มีบทบาทต่อเม็ดเลือดแดงอย่างไร",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "เอนไซม์ G6PD (Glucose-6-phosphate dehydrogenase) มีบทบาทสำคัญอย่างไรต่อเม็ดเลือดแดง",
     "questionImage": "",
     "choices": [
-      "เปลี่ยนกลูโคสเป็นพลังงาน",
-      "ป้องกันการเปลี่ยน Hgb เป็น methemoglobin",
-      "คงสภาพของโครงสร้าง globin",
-      "ทำให้ globin จับกับ tetraglobin",
-      "ทำให้ ferrous จับกับ Hgb ได้"
+      "เปลี่ยนกลูโคสเป็นพลังงานหลักในกระบวนการ glycolysis",
+      "ป้องกันการเปลี่ยน Hemoglobin เป็น methemoglobin โดยรักษาระดับ NADPH",
+      "คงสภาพโครงสร้างของสาย globin โดยตรง",
+      "ช่วยให้ globin รวมตัวกันเป็น tetramer ในกระบวนการสร้างฮีโมโกลบิน",
+      "ช่วยเร่งการจับกันระหว่าง ferrous ion กับ heme group"
     ],
     "answer": 2,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ป้องกันการเปลี่ยน Hgb เป็น methemoglobin<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>เอนไซม์ G6PD เป็น rate-limiting enzyme ใน pentose phosphate pathway (HMP shunt) เพื่อสร้าง $NADPH$ ซึ่งจำเป็นต่อการคงสภาพ reduced glutathione ($GSH$) ในการกำจัด reactive oxygen species และช่วยให้ $NADPH$-methemoglobin reductase ทำงานได้ จึงช่วยป้องกันไม่ให้ $Fe^{2+}$ ใน hemoglobin ถูก oxidize เป็น $Fe^{3+}$ (methemoglobin) รวมถึงป้องกันการเกิด Heinz bodies และ hemolysis<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เม็ดเลือดแดงสร้างพลังงาน ($ATP$) จากกระบวนการ anaerobic glycolysis ไม่ใช่จาก G6PD ใน pentose phosphate pathway<br>• ข้อ ค.: G6PD ไม่ได้ทำหน้าที่คงโครงสร้าง globin โดยตรง แต่สร้าง $NADPH$ เพื่อป้องกัน oxidative stress ที่ทำลาย hemoglobin และเยื่อหุ้มเซลล์<br>• ข้อ ง.: ไม่มีกลไกการจับกับ tetraglobin ในกระบวนการทำงานของเม็ดเลือดแดง<br>• ข้อ จ.: heme ($Fe^{2+}$) จับกับ globin ระหว่างการสังเคราะห์ hemoglobin อยู่แล้ว ไม่ได้อาศัยเอนไซม์ G6PD ในการจับ",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ป้องกันการเปลี่ยน Hemoglobin เป็น methemoglobin โดยรักษาระดับ NADPH<br>🎯 ทำไมข้อนี้ถึงถูก:<br>เอนไซม์ G6PD ในวิถี Hexose monophosphate shunt ทำหน้าที่เปลี่ยน Glucose-6-phosphate ให้เป็น 6-phosphoglucono-delta-lactone พร้อมทั้งสร้าง NADPH ซึ่ง NADPH นี้จำเป็นในการรักษาระดับ Reduced glutathione (GSH) และป้องกันเม็ดเลือดแดงจาก oxidative stress รวมถึงป้องกันการเกิด methemoglobin<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: การสร้างพลังงานหลักของเม็ดเลือดแดงอยู่ในรูป ATP ซึ่งมาจากกระบวนการ Glycolysis (Embden-Meyerhof pathway) ไม่ใช่บทบาทหลักของ G6PD<br>• ข้อ ค.: การคงสภาพโครงสร้างของสายโกลบินเป็นผลทางอ้อมจากการมี GSH ปกป้องหมู่ซัลฟ์ไฮดริล ไม่ใช่การทำหน้าที่โดยตรงต่อโครงสร้าง globin<br>• ข้อ ง.: การประกอบสายโกลบินเป็น tetramer เกิดขึ้นเองตามกระบวนการสังเคราะห์โปรตีนในไขกระดูก ไม่ได้ถูกควบคุมโดย G6PD<br>• ข้อ จ.: การจับระหว่าง ferrous ion (Fe2+) กับวงแหวนพอร์ไฟรินถูกเร่งโดยเอนไซม์ Ferrochelatase ในไมโทคอนเดรีย ไม่เกี่ยวข้องกับ G6PD",
     "answerImage": "",
     "note": "ข้อ 32 Pharma Plus เล่มม่วง (เฉลยข้อ ก)",
     "examType": "แบบฝึกหัด",
@@ -210082,9 +210492,9 @@ window.QUIZ_OFFLINE_DB = [
     "topic": "6. Hematologic",
     "subtopic": "6.1 Anemia",
     "track": "Clinic",
-    "caseContext": "ผู้ป่วยชายอายุ 65 ปี มีอาการอ่อนเพลีย ซึม ชาปลายมือปลายเท้า มีผลการตรวจเลือด Hb = 8.5 g/dL และ MCV = 110 fL จากการซักประวัติพบว่า รับประทานอาหารมังสวิรัติแบบเคร่งครัดตั้งแต่อายุ 50 ปี และรับประทานยา Metformin เป็นประจำ",
-    "caseStem": "ผู้ป่วยชายอายุ 65 ปี มีอาการอ่อนเพลีย ซึม ชาปลายมือปลายเท้า มีผลการตรวจเลือด Hb = 8.5 g/dL และ MCV = 110 fL จากการซักประวัติพบว่า รับประทานอาหารมังสวิรัติแบบเคร่งครัดตั้งแต่อายุ 50 ปี และรับประทานยา Metformin เป็นประจำ",
-    "question": "ผลการตรวจเลือดในข้อใดจำเป็นต้องส่งตรวจเพิ่มเติมเพื่อประกอบการวินิจฉัยหาสาเหตุของภาวะโลหิตจางในผู้ป่วยรายนี้",
+    "caseContext": "ผู้ป่วยชายอายุ 65 ปี มีอาการอ่อนเพลีย ซึม ชาปลายมือปลายเท้า มีผลการตรวจเลือด $\\text{Hb} = 8.5\\text{ g/dL}$ และ $\\text{MCV} = 110\\text{ fL}$ จากการซักประวัติพบว่า กินมังสวิรัติแบบเคร่งครัดตั้งแต่อายุ 50 ปี และกิน Metformin เป็นประจำ",
+    "caseStem": "ผู้ป่วยชายอายุ 65 ปี มีอาการอ่อนเพลีย ซึม ชาปลายมือปลายเท้า มีผลการตรวจเลือด $\\text{Hb} = 8.5\\text{ g/dL}$ และ $\\text{MCV} = 110\\text{ fL}$ จากการซักประวัติพบว่า กินมังสวิรัติแบบเคร่งครัดตั้งแต่อายุ 50 ปี และกิน Metformin เป็นประจำ",
+    "question": "ผลการตรวจเลือดในข้อใดจำเป็นที่ต้องมีเพิ่มประกอบการวินิจฉัย",
     "questionImage": "",
     "choices": [
       "Serum levels of folate and vitamin B12",
@@ -210094,7 +210504,7 @@ window.QUIZ_OFFLINE_DB = [
       "Serum Ferritin และ Vitamin C"
     ],
     "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Serum levels of folate and vitamin B12<br><br>🎯 ทำไมข้อนี้ถึงถูก: ผู้ป่วยมีภาวะ macrocytic anemia ($\\text{MCV} = 110\\text{ fL}$) ร่วมกับอาการทางระบบประสาท (peripheral neuropathy) และมีปัจจัยเสี่ยงของการขาด vitamin B12 คือ การรับประทานมังสวิรัติเคร่งครัดและการใช้ยา Metformin ระยะยาว จึงจำเป็นต้องตรวจ serum vitamin B12 และ serum folate เพื่อยืนยันการวินิจฉัยและแยกสาเหตุของ megaloblastic anemia<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: ค่า WBC เป็นส่วนหนึ่งของ CBC ซึ่งตรวจไปแล้ว และไม่สามารถใช้แยกสาเหตุระหว่างการขาด vitamin B12 กับการขาด folate ได้โดยตรง<br>• ข้อ ค.: Serum Albumin ใช้ประเมินภาวะโภชนาการโปรตีน การทำงานของตับ หรือภาวะบวมน้ำ ไม่ได้ใช้วินิจฉัยสาเหตุของ macrocytic anemia<br>• ข้อ ง.: Serum Ferritin และ Transferrin Saturation ใช้ประเมินภาวะขาดธาตุเหล็กในผู้ป่วย microcytic anemia ไม่ใช่การตรวจหลักในผู้ป่วยที่มี $\\text{MCV} = 110\\text{ fL}$<br>• ข้อ จ.: Serum Ferritin และ Vitamin C ไม่ได้ใช้วินิจฉัยภาวะ megaloblastic anemia จากการขาด vitamin B12 หรือ folate",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Serum levels of folate and vitamin B12<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยมีภาวะ macrocytic anemia ($\\text{MCV} = 110\\text{ fL}$) ร่วมกับปัจจัยเสี่ยงการขาด Vitamin B12 (ทานมังสวิรัติเคร่งครัดและใช้ Metformin ต่อเนื่อง) การตรวจระดับ Serum levels of folate and vitamin B12 จึงมีความจำเป็นสูงสุดเพื่อยืนยันการวินิจฉัยภาวะ Megaloblastic anemia จากการขาด Vitamin B12 หรือ Folate<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: WBC เป็นส่วนหนึ่งของ $\\text{CBC}$ ที่อาจพบ $\\text{leukopenia}$ ได้ในรายที่เป็นรุนแรง แต่ไม่ใช่การตรวจวินิจฉัยจำเพาะเพื่อยืนยันสาเหตุหลัก<br>• ข้อ ค.: Serum Albumin ใช้ประเมินภาวะโภชนาการโปรตีนและการทำงานของตับ ไม่ได้จำเพาะต่อการวินิจฉัยภาวะ macrocytic anemia<br>• ข้อ ง.: Serum Ferritin และ Transferrin Saturation ใช้สำหรับวินิจฉัย iron deficiency anemia (microcytic anemia) ซึ่งไม่สอดคล้องกับค่า $\\text{MCV}$ ของผู้ป่วย<br>• ข้อ จ.: Serum Ferritin และ Vitamin C ไม่มีบทบาทหลักในการตรวจวินิจฉัยสาเหตุของ macrocytic megaloblastic anemia",
     "answerImage": "",
     "note": "แบบฝึกหัด PLE-CC 1 ข้อ 60",
     "examType": "แบบฝึกหัด",
@@ -210376,7 +210786,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "SAP",
     "caseContext": "",
     "caseStem": "",
-    "question": "ยาเม็ด Ferrous sulfate ขนาดบรรจุกระปุกละ 100 เม็ด จัดเป็นยาประเภทใดตามกฎหมายยาของประเทศไทย",
+    "question": "[ย้ายไป 1. Musculoskeleton::348] ยาเม็ด Ferrous sulfate ขนาดบรรจุกระปุกละ 100 เม็ด จัดเป็นยาประเภทใดตามกฎหมายยาของประเทศไทย",
     "questionImage": "",
     "choices": [
       "ยาสามัญประจำบ้าน",
@@ -211991,35 +212401,6 @@ window.QUIZ_OFFLINE_DB = [
     "id": "6. Hematologic::109",
     "sheetName": "6. Hematologic",
     "itemNo": 107,
-    "category": "6. Solid Dosage Forms",
-    "topic": "6. Solid Dosage Forms",
-    "subtopic": "6.1 Tablet Manufacturing",
-    "track": "Product",
-    "caseContext": "ยาทาสิว Benzoyl peroxide gel 5% มีส่วนประกอบดังนี้ Carbomer 940, Hydroxypropylmethylcellulose, Tween 20, Ethanol, Glycerin, Triethanolamine, Triclosan, Purified water",
-    "caseStem": "ยาทาสิว Benzoyl peroxide gel 5% มีส่วนประกอบดังนี้ Carbomer 940, Hydroxypropylmethylcellulose, Tween 20, Ethanol, Glycerin, Triethanolamine, Triclosan, Purified water",
-    "question": "ข้อใดต่อไปนี้กล่าวถึงส่วนประกอบในตำรับเจลได้อย่างถูกต้อง",
-    "questionImage": "",
-    "choices": [
-      "มีสารก่อเจล 2 ชนิด",
-      "Carbopol ละลายในน้ำเดือด แล้วเติมน้ำเย็นละลายทันที",
-      "Triclosan ช่วยให้เจลแข็งตัวจากการปรับ pH",
-      "Triethanolamine เป็น preservative ของตำรับ",
-      "Carbopol ละลายได้ดีใน alcohol"
-    ],
-    "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. มีสารก่อเจล 2 ชนิด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ในตำรับเจลนี้มีสารก่อเจล (gelling agents) คือ Carbomer 940 (Carbopol) และ Hydroxypropylmethylcellulose (HPMC) ซึ่งถือว่าเป็นสารก่อเจล 2 ชนิดในตำรับ เพื่อช่วยเพิ่มความหนืดและขึ้นรูปเจล<br>USP/NF, Pharmaceutical Dosage Forms and Drug Delivery Systems<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข. (Carbopol ละลายในน้ำเดือด แล้วเติมน้ำเย็นละลายทันที): Carbopol ต้องใช้วิธีโรยผงลงในน้ำที่อุณหภูมิห้องแล้วปล่อยให้พองตัว ไม่ใช่วิธีการละลายในน้ำเดือด<br>• ข้อ ค. (Triclosan ช่วยให้เจลแข็งตัวจากการปรับ pH): Triclosan เป็นสารกันเสียหรือสารต้านจุลชีพ (antimicrobial agent) ไม่ได้ทำหน้าที่ปรับ pH ให้เจลแข็งตัว<br>• ข้อ ง. (Triethanolamine เป็น preservative ของตำรับ): Triethanolamine ทำหน้าที่เป็น neutralizing agent เพื่อปรับ pH ให้ Carbomer เกิดโครงสร้างเจล ไม่ใช่ preservative<br>• ข้อ จ. (Carbopol ละลายได้ดีใน alcohol): Carbopol กระจายตัวในน้ำและแอลกอฮอล์ได้ แต่ไม่ได้ละลายได้ดีในแอลกอฮอล์โดยตรงจนใส ต้องอาศัยการทำให้เป็นกลางก่อน",
-    "answerImage": "",
-    "note": "ข้อ 191 Pharma Plus เล่มม่วง (เฉลยข้อ ง) [ย้ายจาก 6. Solid Dosage Forms::51]",
-    "examType": "แบบฝึกหัด",
-    "examYear": "เล่มม่วง",
-    "caseGroupId": "",
-    "caseOrder": 0,
-    "caseType": ""
-  },
-  {
-    "id": "6. Hematologic::110",
-    "sheetName": "6. Hematologic",
-    "itemNo": 108,
     "category": "6. Hematologic",
     "topic": "6. Hematologic",
     "subtopic": "6.1 Anemia",
@@ -212046,9 +212427,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "6. Hematologic::111",
+    "id": "6. Hematologic::110",
     "sheetName": "6. Hematologic",
-    "itemNo": 109,
+    "itemNo": 108,
     "category": "6. Hematologic",
     "topic": "6. Hematologic",
     "subtopic": "6.1 Anemia",
@@ -212075,9 +212456,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "6. Hematologic::112",
+    "id": "6. Hematologic::111",
     "sheetName": "6. Hematologic",
-    "itemNo": 110,
+    "itemNo": 109,
     "category": "6. Hematologic",
     "topic": "6. Hematologic",
     "subtopic": "6.1 Anemia",
@@ -212104,9 +212485,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "6. Hematologic::113",
+    "id": "6. Hematologic::112",
     "sheetName": "6. Hematologic",
-    "itemNo": 111,
+    "itemNo": 110,
     "category": "6. Hematologic",
     "topic": "6. Hematologic",
     "subtopic": "6.1 Anemia",
@@ -212133,9 +212514,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "6. Hematologic::114",
+    "id": "6. Hematologic::113",
     "sheetName": "6. Hematologic",
-    "itemNo": 112,
+    "itemNo": 111,
     "category": "6. Hematologic",
     "topic": "6. Hematologic",
     "subtopic": "6.2 Hemolytic anemia",
@@ -212162,9 +212543,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "6. Hematologic::115",
+    "id": "6. Hematologic::114",
     "sheetName": "6. Hematologic",
-    "itemNo": 113,
+    "itemNo": 112,
     "category": "6. Hematologic",
     "topic": "6. Hematologic",
     "subtopic": "6.2 Hemolytic anemia",
@@ -212191,9 +212572,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "6. Hematologic::116",
+    "id": "6. Hematologic::115",
     "sheetName": "6. Hematologic",
-    "itemNo": 114,
+    "itemNo": 113,
     "category": "6. Hematologic",
     "topic": "6. Hematologic",
     "subtopic": "6.2 Hemolytic anemia",
@@ -212220,9 +212601,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "6. Hematologic::117",
+    "id": "6. Hematologic::116",
     "sheetName": "6. Hematologic",
-    "itemNo": 115,
+    "itemNo": 114,
     "category": "6. Hematologic",
     "topic": "6. Hematologic",
     "subtopic": "6.2 Hemolytic anemia",
@@ -212249,9 +212630,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "6. Hematologic::118",
+    "id": "6. Hematologic::117",
     "sheetName": "6. Hematologic",
-    "itemNo": 116,
+    "itemNo": 115,
     "category": "6. Hematologic",
     "topic": "6. Hematologic",
     "subtopic": "6.2 Hemolytic anemia",
@@ -212278,9 +212659,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "6. Hematologic::119",
+    "id": "6. Hematologic::118",
     "sheetName": "6. Hematologic",
-    "itemNo": 117,
+    "itemNo": 116,
     "category": "6. Hematologic",
     "topic": "6. Hematologic",
     "subtopic": "6.2 Hemolytic anemia",
@@ -212307,9 +212688,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "6. Hematologic::120",
+    "id": "6. Hematologic::119",
     "sheetName": "6. Hematologic",
-    "itemNo": 118,
+    "itemNo": 117,
     "category": "6. Hematologic",
     "topic": "6. Hematologic",
     "subtopic": "6.1 Anemia",
@@ -212336,9 +212717,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "6. Hematologic::121",
+    "id": "6. Hematologic::120",
     "sheetName": "6. Hematologic",
-    "itemNo": 119,
+    "itemNo": 118,
     "category": "6. Hematologic",
     "topic": "6. Hematologic",
     "subtopic": "6.1 Anemia",
@@ -212365,9 +212746,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "6. Hematologic::122",
+    "id": "6. Hematologic::121",
     "sheetName": "6. Hematologic",
-    "itemNo": 120,
+    "itemNo": 119,
     "category": "6. Hematologic",
     "topic": "6. Hematologic",
     "subtopic": "6.2 Hemolytic anemia",
@@ -212394,9 +212775,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "6. Hematologic::123",
+    "id": "6. Hematologic::122",
     "sheetName": "6. Hematologic",
-    "itemNo": 121,
+    "itemNo": 120,
     "category": "6. Hematologic",
     "topic": "6. Hematologic",
     "subtopic": "6.2 Hemolytic anemia",
@@ -212418,6 +212799,35 @@ window.QUIZ_OFFLINE_DB = [
     "note": "",
     "examType": "ข้อสอบจำลอง",
     "examYear": "เกร็งข้อสอบ RxCU84",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "6. Hematologic::123",
+    "sheetName": "6. Hematologic",
+    "itemNo": 121,
+    "category": "6. Hematologic",
+    "topic": "6. Hematologic",
+    "subtopic": "6.1 Anemia",
+    "track": "Clinic",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "โรคหรือภาวะโลหิตจางในข้อใดต่อไปนี้ที่มีข้อห้ามใช้ยาเสริมธาตุเหล็ก (Iron supplements) โดยเด็ดขาด เนื่องจากร่างกายมีภาวะเหล็กเกินอยู่แล้วและอาจเกิดภาวะแทรกซ้อนจนเสียชีวิต",
+    "questionImage": "",
+    "choices": [
+      "โรคธาลัสซีเมีย (Thalassemia)",
+      "ภาวะโลหิตจางจากการขาดโฟเลต (Folate deficiency anemia)",
+      "โรคกระดูกพรุน (Osteoporosis)",
+      "โรคแผลในกระเพาะอาหาร (Peptic ulcer disease)",
+      "ภาวะโลหิตจางจากการขาดธาตุเหล็ก (Iron deficiency anemia)"
+    ],
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. โรคธาลัสซีเมีย (Thalassemia)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยโรคธาลัสซีเมียมีการสลายของเม็ดเลือดแดงอย่างต่อเนื่อง ทำให้ธาตุเหล็กสะสมในร่างกาย ร่วมกับการดูดซึมเพิ่มขึ้น เกิดภาวะเหล็กเกิน (Iron overload) การให้ยาเสริมธาตุเหล็กจะยิ่งเร่งการสะสมทำลายอวัยวะสำคัญ จึงมีข้อห้ามใช้เด็ดขาด<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: โลหิตจางจากการขาดโฟเลต รักษาด้วยกรดโฟลิก ไม่ใช่ธาตุเหล็ก<br>• ข้อ ค.: โรคกระดูกพรุน รักษาด้วยแคลเซียมและยาวิตามินดี ไม่เกี่ยวข้องกับการห้ามธาตุเหล็ก<br>• ข้อ ง.: โรคแผลในกระเพาะอาหาร อาจระคายเคืองกระเพาะอาหารจากยาเหล็ก แต่ไม่ใช่ข้อห้ามเด็ดขาดทางพยาธิสภาพของโรค<br>• ข้อ จ.: ภาวะโลหิตจางจากการขาดธาตุเหล็ก เป็นข้อบ่งใช้หลักในการให้ธาตุเหล็ก",
+    "answerImage": "",
+    "note": "ข้อ 7 (PLE_CC1_2533.md) [ย้ายจาก 17. Herbal Medicine & Products::39]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2533",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -215337,35 +215747,6 @@ window.QUIZ_OFFLINE_DB = [
     "question": "ข้อใดกล่าวถึงส่วนประกอบในตำรับเจลนี้ได้ถูกต้องที่สุด",
     "questionImage": "",
     "choices": [
-      "ตำรับเจลนี้มีสารก่อเจล 2 ชนิด",
-      "Carbomer 940 ละลายได้ดีที่สุดในแอลกอฮอล์",
-      "Triclosan ทำหน้าที่เป็นสารปรับความเป็นกรดด่างเพื่อช่วยให้เจลฟอร์มตัว",
-      "Triethanolamine ทำหน้าที่เป็นสารกันเสียหลักของตำรับ",
-      "Hydroxypropylmethylcellulose เป็นสารลดแรงตึงผิวในตำรับ"
-    ],
-    "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. ตำรับเจลนี้มีสารก่อเจล 2 ชนิด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ในตำรับเจลนี้มีสารก่อเจล 2 ชนิด ได้แก่ Carbomer 940 (Carbopol) และ Hydroxypropylmethylcellulose (HPMC) ซึ่งใช้ร่วมกันเพื่อเพิ่มความหนืดและขึ้นรูปเจล<br>USP/NF และ Remington: The Science and Practice of Pharmacy (หัวข้อ Semisolid Dosage Forms)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: Carbomer 940 (Carbopol) พองตัว (swelling) ในน้ำหรือน้ำผสมแอลกอฮอล์ แต่ไม่ได้ละลายได้ดีที่สุดในแอลกอฮอล์บริสุทธิ์<br>• ข้อ ค.: Triclosan ทำหน้าที่เป็นสารกันเสียหรือสารต้านจุลชีพ ไม่ใช่สารปรับ pH<br>• ข้อ ง.: Triethanolamine ทำหน้าที่เป็น neutralizing agent เพื่อปรับ pH ให้ Carbomer เกิดเจล ไม่ใช่สารกันเสีย<br>• ข้อ จ.: Hydroxypropylmethylcellulose เป็นสารก่อเจล (gelling agent) ไม่ใช่สารลดแรงตึงผิว โดยสารลดแรงตึงผิวในตำรับคือ Tween 20",
-    "answerImage": "",
-    "note": "ข้อ 191 Pharma Plus เล่มม่วง (เฉลยข้อ ง) [ย้ายจาก 6. Solid Dosage Forms::51]",
-    "examType": "แบบฝึกหัด",
-    "examYear": "เล่มม่วง",
-    "caseGroupId": "",
-    "caseOrder": 0,
-    "caseType": ""
-  },
-  {
-    "id": "7. Immunologic::102",
-    "sheetName": "7. Immunologic",
-    "itemNo": 100,
-    "category": "6. Solid Dosage Forms",
-    "topic": "6. Solid Dosage Forms",
-    "subtopic": "6.1 Tablet Manufacturing",
-    "track": "Product",
-    "caseContext": "ยาทาสิว Benzoyl peroxide gel 5% มีส่วนประกอบดังนี้ Carbomer 940, Hydroxypropylmethylcellulose, Tween 20, Ethanol, Glycerin, Triethanolamine, Triclosan, Purified water",
-    "caseStem": "ยาทาสิว Benzoyl peroxide gel 5% มีส่วนประกอบดังนี้ Carbomer 940, Hydroxypropylmethylcellulose, Tween 20, Ethanol, Glycerin, Triethanolamine, Triclosan, Purified water",
-    "question": "ข้อใดกล่าวถึงส่วนประกอบในตำรับเจลนี้ได้ถูกต้องที่สุด",
-    "questionImage": "",
-    "choices": [
       "มีสารก่อเจล (gelling agents) 2 ชนิด",
       "Carbomer 940 ละลายได้ดีที่สุดในแอลกอฮอล์",
       "Triclosan ทำหน้าที่เป็นสารปรับความเป็นกรดด่างเพื่อช่วยให้เจลฟอร์มตัว",
@@ -215383,9 +215764,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::103",
+    "id": "7. Immunologic::102",
     "sheetName": "7. Immunologic",
-    "itemNo": 101,
+    "itemNo": 100,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.1 Allergic rhinitis",
@@ -215412,9 +215793,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::104",
+    "id": "7. Immunologic::103",
     "sheetName": "7. Immunologic",
-    "itemNo": 102,
+    "itemNo": 101,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.1 Allergic rhinitis",
@@ -215441,9 +215822,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::105",
+    "id": "7. Immunologic::104",
     "sheetName": "7. Immunologic",
-    "itemNo": 103,
+    "itemNo": 102,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.1 Allergic rhinitis",
@@ -215470,9 +215851,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::106",
+    "id": "7. Immunologic::105",
     "sheetName": "7. Immunologic",
-    "itemNo": 104,
+    "itemNo": 103,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.1 Allergic rhinitis",
@@ -215499,9 +215880,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::107",
+    "id": "7. Immunologic::106",
     "sheetName": "7. Immunologic",
-    "itemNo": 105,
+    "itemNo": 104,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.1 Allergic rhinitis",
@@ -215528,9 +215909,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::108",
+    "id": "7. Immunologic::107",
     "sheetName": "7. Immunologic",
-    "itemNo": 106,
+    "itemNo": 105,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.2 Hypersensitivity",
@@ -215557,9 +215938,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::109",
+    "id": "7. Immunologic::108",
     "sheetName": "7. Immunologic",
-    "itemNo": 107,
+    "itemNo": 106,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.2 Hypersensitivity",
@@ -215586,9 +215967,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::110",
+    "id": "7. Immunologic::109",
     "sheetName": "7. Immunologic",
-    "itemNo": 108,
+    "itemNo": 107,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.2 Hypersensitivity",
@@ -215615,9 +215996,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::111",
+    "id": "7. Immunologic::110",
     "sheetName": "7. Immunologic",
-    "itemNo": 109,
+    "itemNo": 108,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.2 Hypersensitivity",
@@ -215644,9 +216025,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::112",
+    "id": "7. Immunologic::111",
     "sheetName": "7. Immunologic",
-    "itemNo": 110,
+    "itemNo": 109,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.2 Hypersensitivity",
@@ -215673,9 +216054,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::113",
+    "id": "7. Immunologic::112",
     "sheetName": "7. Immunologic",
-    "itemNo": 111,
+    "itemNo": 110,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.3 Systemic lupus",
@@ -215702,9 +216083,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::114",
+    "id": "7. Immunologic::113",
     "sheetName": "7. Immunologic",
-    "itemNo": 112,
+    "itemNo": 111,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.3 Systemic lupus",
@@ -215731,9 +216112,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::115",
+    "id": "7. Immunologic::114",
     "sheetName": "7. Immunologic",
-    "itemNo": 113,
+    "itemNo": 112,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.3 Systemic lupus",
@@ -215760,9 +216141,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::116",
+    "id": "7. Immunologic::115",
     "sheetName": "7. Immunologic",
-    "itemNo": 114,
+    "itemNo": 113,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.3 Systemic lupus",
@@ -215789,9 +216170,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::117",
+    "id": "7. Immunologic::116",
     "sheetName": "7. Immunologic",
-    "itemNo": 115,
+    "itemNo": 114,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.3 Systemic lupus",
@@ -215818,9 +216199,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::118",
+    "id": "7. Immunologic::117",
     "sheetName": "7. Immunologic",
-    "itemNo": 116,
+    "itemNo": 115,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.4 EPI Vaccines",
@@ -215847,9 +216228,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::119",
+    "id": "7. Immunologic::118",
     "sheetName": "7. Immunologic",
-    "itemNo": 117,
+    "itemNo": 116,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.4 EPI Vaccines",
@@ -215876,9 +216257,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::120",
+    "id": "7. Immunologic::119",
     "sheetName": "7. Immunologic",
-    "itemNo": 118,
+    "itemNo": 117,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.4 EPI Vaccines",
@@ -215905,9 +216286,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::121",
+    "id": "7. Immunologic::120",
     "sheetName": "7. Immunologic",
-    "itemNo": 119,
+    "itemNo": 118,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.4 EPI Vaccines",
@@ -215934,9 +216315,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::122",
+    "id": "7. Immunologic::121",
     "sheetName": "7. Immunologic",
-    "itemNo": 120,
+    "itemNo": 119,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.4 EPI Vaccines",
@@ -215963,9 +216344,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::123",
+    "id": "7. Immunologic::122",
     "sheetName": "7. Immunologic",
-    "itemNo": 121,
+    "itemNo": 120,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.1 Allergic rhinitis",
@@ -215992,9 +216373,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::124",
+    "id": "7. Immunologic::123",
     "sheetName": "7. Immunologic",
-    "itemNo": 122,
+    "itemNo": 121,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.1 Allergic rhinitis",
@@ -216021,9 +216402,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::125",
+    "id": "7. Immunologic::124",
     "sheetName": "7. Immunologic",
-    "itemNo": 123,
+    "itemNo": 122,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.2 Hypersensitivity",
@@ -216050,9 +216431,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::126",
+    "id": "7. Immunologic::125",
     "sheetName": "7. Immunologic",
-    "itemNo": 124,
+    "itemNo": 123,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.2 Hypersensitivity",
@@ -216079,9 +216460,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::127",
+    "id": "7. Immunologic::126",
     "sheetName": "7. Immunologic",
-    "itemNo": 125,
+    "itemNo": 124,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.3 Systemic lupus",
@@ -216108,9 +216489,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::128",
+    "id": "7. Immunologic::127",
     "sheetName": "7. Immunologic",
-    "itemNo": 126,
+    "itemNo": 125,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.3 Systemic lupus",
@@ -216137,9 +216518,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::129",
+    "id": "7. Immunologic::128",
     "sheetName": "7. Immunologic",
-    "itemNo": 127,
+    "itemNo": 126,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.4 EPI Vaccines",
@@ -216166,9 +216547,9 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "7. Immunologic::130",
+    "id": "7. Immunologic::129",
     "sheetName": "7. Immunologic",
-    "itemNo": 128,
+    "itemNo": 127,
     "category": "7. Immunologic",
     "topic": "7. Immunologic",
     "subtopic": "7.4 EPI Vaccines",
@@ -220212,7 +220593,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "เมื่อพิจารณาโครงสร้างของ ritonavir ท่านคิดว่าข้อใดไม่ถูกต้อง",
+    "question": "[ย้ายไป 17. Herbal Medicine & Products::187] เมื่อพิจารณาโครงสร้างของ ritonavir ท่านคิดว่าข้อใดไม่ถูกต้อง",
     "questionImage": "images/pubchem/ritonavir.png",
     "choices": [
       "เมื่อให้ยาร่วมกับอาหารจะดูดซึมได้มากขึ้น",
@@ -222516,7 +222897,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "ยาที่ออกฤทธิ์ต่อพยาธิ โดยการยับยั้งการสร้าง microtubule และมีผลยับยั้งการนำ glucose เข้าเซลล์ คือยาในข้อใด",
+    "question": "ยาที่ออกฤทธิ์ต่อพยาธิ โดยการยับยั้งการสร้าง microtubule และมีผลยับยั้งการนำกลูโคสเข้าเซลล์ คือยาในข้อใด",
     "questionImage": "",
     "choices": [
       "Praziquantel",
@@ -222526,7 +222907,7 @@ window.QUIZ_OFFLINE_DB = [
       "Ivermectin"
     ],
     "answer": 3,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Mebendazole<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ยาในกลุ่ม benzimidazole เช่น Mebendazole และ Albendazole ออกฤทธิ์จับกับ $\\beta$-tubulin ของพยาธิเพื่อยับยั้ง microtubule polymerization ส่งผลให้พยาธิไม่สามารถดูดซึม glucose และสร้าง ATP ได้ จนพยาธิค่อยๆ ตาย<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Praziquantel เพิ่มความสามารถในการซึมผ่านของ $\\text{Ca}^{2+}$ เข้าสู่เซลล์พยาธิ ทำให้กล้ามเนื้อพยาธิหดเกร็ง (spastic paralysis)<br>• ข้อ ข.: Niclosamide ยับยั้ง oxidative phosphorylation ในไมโทคอนเดรียของพยาธิตัวตืด<br>• ข้อ ง.: Pyrantel pamoate เป็น depolarizing neuromuscular blocking agent ทำให้พยาธิเกิดอัมพาตแบบหดเกร็ง<br>• ข้อ จ.: Ivermectin กระตุ้น glutamate-gated chloride channels ทำให้เกิดอัมพาตแบบอ่อนปวกเปียก (flaccid paralysis) ในพยาธิตัวกลมและปรสิตภายนอก",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Mebendazole<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ยากลุ่ม Benzimidazole เช่น Mebendazole ออกฤทธิ์จับกับ $\\beta$-tubulin ของพยาธิเพื่อยับยั้งกระบวนการ microtubule polymerization ส่งผลให้ยับยั้งการนำกลูโคสเข้าเซลล์พยาธิ ทำให้พยาธิขาดพลังงานและตายไปในที่สุด<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Praziquantel ออกฤทธิ์เพิ่มการซึมผ่านของไอออน $\\text{Ca}^{2+}$ ทำให้พยาธิใบไม้และพยาธิตัวตืดหดเกร็งเป็นอัมพาต (spastic paralysis)<br>• ข้อ ข.: Niclosamide ออกฤทธิ์ยับยั้งกระบวนการ oxidative phosphorylation (uncoupling agent) ในไมโทคอนเดรียของพยาธิตัวตืด<br>• ข้อ ง.: Pyrantel pamoate ออกฤทธิ์เป็น depolarizing neuromuscular blocking agent กระตุ้น nicotinic receptors ทำให้พยาธิตัวกลมเกิดการหดเกร็งเป็นอัมพาตและขับออกทางอุจจาระ<br>• ข้อ จ.: Ivermectin ออกฤทธิ์จับกับ glutamate-gated chloride channels ในเซลล์ประสาทและกล้ามเนื้อพยาธิ ส่งผลให้ $\\text{Cl}^-$ ไหลเข้าเซลล์เกิด hyperpolarization และ flaccid paralysis",
     "answerImage": "",
     "note": "ข้อ 40 (PLE_CC1_Practice_Exam.md)",
     "examType": "แบบฝึกหัด",
@@ -226730,7 +227111,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_TAPEWORM_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "8. Infectious diseases::364",
@@ -226760,7 +227141,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_TAPEWORM_01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "8. Infectious diseases::365",
@@ -226790,7 +227171,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_TAPEWORM_01",
     "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "8. Infectious diseases::366",
@@ -239838,6 +240219,36 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "10. Psychiatric::155",
+    "sheetName": "10. Psychiatric",
+    "itemNo": 153,
+    "category": "10. Psychiatric",
+    "topic": "10. Psychiatric",
+    "subtopic": "10.2 Tobacco dependence",
+    "track": "Clinic",
+    "caseContext": "ผู้ป่วยชายไทยอายุ 55 ปี น้ำหนัก 60 กก. ส่วนสูง 170 ซม. มีโรคประจำตัวคือความดันโลหิตสูง เบาหวาน และ COPD มาขอคำปรึกษาเลิกบุหรี่ในร้านยา ผู้ป่วยสูบบุหรี่วันละ 2 ซอง (40 มวนต่อวัน) ต่อเนื่องมานาน 20 ปี และเมื่อตื่นนอนตอนเช้าต้องรีบจุดบุหรี่สูบมวนแรกทันทีภายในเวลาไม่เกิน 5 นาที",
+    "caseStem": "ผู้ป่วยชายไทยอายุ 55 ปี น้ำหนัก 60 กก. ส่วนสูง 170 ซม. มีโรคประจำตัวคือความดันโลหิตสูง เบาหวาน และ COPD มาขอคำปรึกษาเลิกบุหรี่ในร้านยา ผู้ป่วยสูบบุหรี่วันละ 2 ซอง (40 มวนต่อวัน) ต่อเนื่องมานาน 20 ปี และเมื่อตื่นนอนตอนเช้าต้องรีบจุดบุหรี่สูบมวนแรกทันทีภายในเวลาไม่เกิน 5 นาที",
+    "question": "หากทำการประเมินระดับการติดสารนิโคตินทางสรีรวิทยาตามดัชนี Heaviness of Smoking Index (HSI) ผู้ป่วยรายนี้มีระดับการติดนิโคตินอยู่ในระดับใด",
+    "questionImage": "",
+    "choices": [
+      "ติดนิโคตินในระดับรุนแรงมาก (High / Severe Nicotine Dependence: คะแนน HSI เท่ากับ 6 คะแนน)",
+      "ติดนิโคตินในระดับปานกลาง (Moderate Dependence: คะแนน HSI เท่ากับ 3 คะแนน)",
+      "ติดนิโคตินในระดับน้อย (Low Dependence: คะแนน HSI เท่ากับ 1 คะแนน)",
+      "ไม่มีภาวะติดนิโคตินทางสรีรวิทยา (No Dependence: คะแนน HSI เท่ากับ 0 คะแนน)",
+      "ข้อมูลไม่เพียงพอในการประเมินระดับการติดนิโคติน"
+    ],
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. ติดนิโคตินในระดับรุนแรงมาก (High / Severe Nicotine Dependence: คะแนน HSI เท่ากับ 6 คะแนน)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>การประเมินตาม Heaviness of Smoking Index (HSI) ใช้เกณฑ์ 2 ข้อ (คะแนนรวม 0-6): 1. เวลาที่สูบมวนแรกหลังตื่นนอน (Time to first cigarette): ตื่นนอนแล้วสูบทันทีภายใน 5 นาที = ได้ 3 คะแนน (6-30 นาที = 2, 31-60 นาที = 1, >60 นาที = 0) และ 2. จำนวนมวนที่สูบต่อวัน: สูบวันละ 2 ซอง (40 มวน) ซึ่งมากกว่า 30 มวนต่อวัน = ได้ 3 คะแนน รวมคะแนน HSI = 3 + 3 = 6 คะแนน ซึ่งอยู่ในช่วง 5-6 คะแนน แปลผลว่ามีระดับการติดนิโคตินทางกายภาพในระดับรุนแรงมาก (High/Severe dependence) จำเป็นต้องได้รับการบำบัดด้วยยาช่วยเลิกบุหรี่<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: คะแนน 3 อยู่ในระดับติดนิโคตินน้อยถึงปานกลาง<br>• ข้อ 3.: คะแนน 1 อยู่ในระดับติดนิโคตินต่ำ<br>• ข้อ 4.: ผู้ป่วยสูบหนัก 40 มวนและสูบภายใน 5 นาที มีภาวะติดนิโคตินทางกายภาพอย่างชัดเจน<br>• ข้อ 5.: ข้อมูลเรื่องเวลาสูบมวนแรกและจำนวนมวนต่อวันเพียงพอสมบูรณ์สำหรับการคำนวณ HSI",
+    "answerImage": "",
+    "note": "[RECONSTRUCTED: ปรับแต่งและเติมเต็มบริบทโจทย์/ตัวเลือกเพื่อความสมบูรณ์] ข้อสอบจริง PLE-CC1 ปี 2567 ข้อ 55 [ย้ายจาก 2. Cardiovascular::179]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2567",
+    "caseGroupId": "CASE_2567_SMOKING_01",
+    "caseOrder": 5,
+    "caseType": "",
+    "caseTotal": 5
+  },
+  {
     "id": "11. Pulmonary::3",
     "sheetName": "11. Pulmonary",
     "itemNo": 1,
@@ -246541,7 +246952,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "สถานการณ์ที่ 6 (ต่อเนื่อง)",
     "caseStem": "สถานการณ์ที่ 6 (ต่อเนื่อง)",
-    "question": "ควรแนะนำอาหารประเภทใดให้ผู้ป่วยรายนี้",
+    "question": "[ย้ายไป 12. GynaecologicGenitourinary::173] ควรแนะนำอาหารประเภทใดให้ผู้ป่วยรายนี้",
     "questionImage": "",
     "choices": [
       "นม, เต้าหู้, ปลาไส้ตัน",
@@ -250139,6 +250550,65 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
+  },
+  {
+    "id": "12. GynaecologicGenitourinary::172",
+    "sheetName": "12. GynaecologicGenitourinary",
+    "itemNo": 170,
+    "category": "12. Gynaecologic/GU",
+    "topic": "12. Gynaecologic/GU",
+    "subtopic": "12.2 Oral contraceptive",
+    "track": "Clinic",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "ข้อใดเป็นคำแนะนำที่ผิดในการใช้ Minipill สำหรับคุมกำเนิดในสตรีให้นมบุตร",
+    "questionImage": "",
+    "choices": [
+      "ให้รับประทานยาต่อเนื่องทุกวัน โดยไม่ต้องมีช่วงหยุดยา 7 วัน",
+      "อาจมีอาการข้างเคียงเรื่องเลือดออกกะปริดกะปรอยทางช่องคลอดได้",
+      "การใช้ยาปฏิชีวนะ Amoxicillin ร่วมด้วย ไม่มีผลลดประสิทธิภาพในการคุมกำเนิด",
+      "หากลืมรับประทานยาเกิน 24 ชั่วโมง ประสิทธิภาพในการคุมกำเนิดยังคงเท่าเดิม",
+      "การรับประทานติดต่อกันเป็นระยะเวลานาน อาจทำให้มีภาวะขาดประจำเดือนได้"
+    ],
+    "answer": 4,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. หากลืมรับประทานยาเกิน 24 ชั่วโมง ประสิทธิภาพในการคุมกำเนิดยังคงเท่าเดิม<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Minipill (Progestin-only pill) ออกฤทธิ์หลักโดยการทำให้น้ำเมือกปากมดลูกเหนียวข้น ซึ่งฤทธิ์นี้จะลดลงอย่างรวดเร็วหลังผ่านไป 22-24 ชั่วโมง ดังนั้นการลืมรับประทานยาเกินเวลาที่กำหนด (เกิน 3 ชั่วโมงสำหรับ Norethindrone/Levonorgestrel หรือเกิน 12-24 ชั่วโมงสำหรับ Desogestrel/Drospirenone) จะทำให้ประสิทธิภาพในการคุมกำเนิดลดลงทันที ต้องรีบรับประทานยาทันทีที่นึกได้และใช้การคุมกำเนิดวิธีอื่นเสริมอย่างน้อย 48 ชั่วโมง<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป็นคำแนะนำที่ถูกต้อง เนื่องจากแผงยา Minipill มีตัวยาทุกเม็ด (28 เม็ด) ต้องรับประทานติดต่อกันทุกวันโดยไม่มีช่วงเว้นยาหรือเม็ดแป้ง<br>• ข้อ ข.: เป็นคำแนะนำที่ถูกต้อง เนื่องจากผลข้างเคียงที่พบบ่อยที่สุดของ Progestin ขนาดต่ำคือเลือดออกกะปริดกะปรอย (Breakthrough bleeding หรือ Spotting)<br>• ข้อ ค.: เป็นคำแนะนำที่ถูกต้อง เนื่องจากยาปฏิชีวนะกลุ่ม Non-enzyme inducers เช่น Amoxicillin ไม่ได้ลดระดับฮอร์โมน Progestin ในกระแสเลือด ต่างจาก Rifampicin ที่เป็น Strong CYP inducer<br>• ข้อ จ.: เป็นคำแนะนำที่ถูกต้อง เนื่องจากการใช้ Progestin ต่อเนื่องจะทำให้เยื่อบุโพรงมดลูกฝ่อบางลง (Endometrial atrophy) จนเกิดภาวะขาดประจำเดือน (Amenorrhea) ได้",
+    "answerImage": "",
+    "note": "ข้อ 5 (PLE_CC1_2560 22 April Set 2.md) [ย้ายจาก 2. Cardiovascular::53]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2560",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "12. GynaecologicGenitourinary::173",
+    "sheetName": "12. GynaecologicGenitourinary",
+    "itemNo": 171,
+    "category": "12. Gynaecologic/GU",
+    "topic": "12. Gynaecologic/GU",
+    "subtopic": "12.3 Hormonal replacement",
+    "track": "Clinic",
+    "caseContext": "หญิงวัยหมดประจำเดือนอายุ 55 ปี มาปรึกษาเภสัชกรที่ร้านยาเพื่อขอคำแนะนำในการดูแลสุขภาพเพื่อป้องกันโรคกระดูกพรุน (Osteoporosis)",
+    "caseStem": "หญิงวัยหมดประจำเดือนอายุ 55 ปี มาปรึกษาเภสัชกรที่ร้านยาเพื่อขอคำแนะนำในการดูแลสุขภาพเพื่อป้องกันโรคกระดูกพรุน (Osteoporosis)",
+    "question": "ควรแนะนำให้ผู้ป่วยรับประทานอาหารกลุ่มใดที่มีแคลเซียมสูงเพื่อเสริมสร้างความหนาแน่นของกระดูก",
+    "questionImage": "",
+    "choices": [
+      "นม, เต้าหู้, ปลาไส้ตัน",
+      "น้ำมันตับปลา, มะม่วงสุก, กุ้งแห้ง",
+      "มะละกอ, หน่อไม้, ไข่",
+      "ปูอัด, เนื้อไม่ติดมัน, สลัด",
+      "น้ำมะพร้าว, มะเขือเทศ, ปลาทู"
+    ],
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. นม, เต้าหู้, ปลาไส้ตัน<br>🎯 ทำไมข้อนี้ถึงถูก:<br>สตรีวัยหมดประจำเดือนมีความเสี่ยงสูงต่อโรคกระดูกพรุน (Osteoporosis) เนื่องจากระดับฮอร์โมนเอสโตรเจนที่ลดลง จึงควรแนะนำให้บริโภคอาหารที่มีปริมาณแคลเซียมสูง เช่น นม ผลิตภัณฑ์จากถั่วเหลืองหรือเต้าหู้ และปลาเล็กปลาน้อยที่รับประทานก้างได้ เพื่อช่วยเสริมสร้างความหนาแน่นของมวลกระดูก<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: น้ำมันตับปลาและมะม่วงสุกไม่ใช่แหล่งแคลเซียมหลักที่เด่นชัด<br>• ข้อ 3.: มะละกอและหน่อไม้ไม่ใช่แหล่งอาหารที่มีแคลเซียมสูงเพียงพอในการป้องกันโรคกระดูกพรุน<br>• ข้อ 4.: ปูอัดและสลัดทั่วไปไม่ได้มีแคลเซียมสูงตามเกณฑ์ที่แนะนำสำหรับสตรีวัยหมดประจำเดือน<br>• ข้อ 5.: น้ำมะพร้าวและมะเขือเทศมีแร่ธาตุอื่นแต่ไม่ใช่แหล่งแคลเซียมหลัก",
+    "answerImage": "",
+    "note": "ข้อ 47 Pharma Plus เล่มม่วง (เฉลยข้อ ก) [ย้ายจาก 12. GynaecologicGenitourinary::47]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
+    "caseGroupId": "CASE-GYN-06",
+    "caseOrder": 1,
+    "caseType": "",
+    "caseTotal": 1
   },
   {
     "id": "13. Eye disorder::3",
@@ -263084,7 +263554,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "โรคหรือภาวะโลหิตจางในข้อใดต่อไปนี้ที่มีข้อห้ามใช้ยาเสริมธาตุเหล็ก (Iron supplements) โดยเด็ดขาด เนื่องจากร่างกายมีภาวะเหล็กเกินอยู่แล้วและอาจเกิดภาวะแทรกซ้อนจนเสียชีวิต",
+    "question": "[ย้ายไป 6. Hematologic::123] โรคหรือภาวะโลหิตจางในข้อใดต่อไปนี้ที่มีข้อห้ามใช้ยาเสริมธาตุเหล็ก (Iron supplements) โดยเด็ดขาด เนื่องจากร่างกายมีภาวะเหล็กเกินอยู่แล้วและอาจเกิดภาวะแทรกซ้อนจนเสียชีวิต",
     "questionImage": "",
     "choices": [
       "โรคธาลัสซีเมีย (Thalassemia)",
@@ -266449,17 +266919,17 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "ผู้ป่วยชายอายุ 35 ปี น้ำหนัก 65 กก. ส่วนสูง 165 ซม. มาพบแพทย์ด้วยอาการนอนไม่หลับ โดยแจ้งว่าเพิ่งได้รับการเลื่อนตำแหน่งงาน ทำให้มีความเครียดและวิตกกังวลสูง กลางคืนเข้านอนแล้วหลับยาก พลิกตัวไปมานานกว่า 1-2 ชั่วโมงจึงจะหลับได้ ทำให้ต้องดื่มแอลกอฮอล์ 1 แก้วก่อนนอนเพื่อให้หลับ ส่งผลให้ตอนกลางวันมีอาการง่วงนอนมาก หลับระหว่างทำงานและหลับขณะติดสัญญาณไฟแดง จึงต้องดื่มกาแฟวันละ 3-4 แก้ว",
     "caseStem": "ผู้ป่วยชายอายุ 35 ปี น้ำหนัก 65 กก. ส่วนสูง 165 ซม. มาพบแพทย์ด้วยอาการนอนไม่หลับ โดยแจ้งว่าเพิ่งได้รับการเลื่อนตำแหน่งงาน ทำให้มีความเครียดและวิตกกังวลสูง กลางคืนเข้านอนแล้วหลับยาก พลิกตัวไปมานานกว่า 1-2 ชั่วโมงจึงจะหลับได้ ทำให้ต้องดื่มแอลกอฮอล์ 1 แก้วก่อนนอนเพื่อให้หลับ ส่งผลให้ตอนกลางวันมีอาการง่วงนอนมาก หลับระหว่างทำงานและหลับขณะติดสัญญาณไฟแดง จึงต้องดื่มกาแฟวันละ 3-4 แก้ว",
-    "question": "ผู้ป่วยมีอาการนอนไม่หลับเรื้อรัง หากต้องการเลือกใช้ยาสมุนไพรตามประกาศบัญชียาหลักแห่งชาติด้านสมุนไพร พ.ศ. 2566 สมุนไพรในข้อใดมีข้อบ่งใช้ที่ได้รับการบรรจุสำหรับการรักษาอาการนอนไม่หลับ",
+    "question": "หากต้องการเลือกใช้ยาสมุนไพรตามบัญชียาหลักแห่งชาติด้านสมุนไพร สมุนไพรในข้อใดมีข้อบ่งใช้สำหรับรักษาอาการนอนไม่หลับ",
     "questionImage": "",
     "choices": [
-      "น้ำมันสารสกัดกัญชาทั้งห้า (สูตรที่มี CBD เด่นหรือสัดส่วนเหมาะสมตามเกณฑ์)",
-      "สารสกัดเถาวัลย์เปรียง (บรรเทาอาการปวดกล้ามเนื้อ)",
-      "ผงอบเชย (บรรเทาอาการท้องอืด ขับลม)",
-      "สารสกัดใบขี้เหล็กแคปซูล (ถูกเพิกถอนเนื่องจากพิษต่อตับ)",
-      "ยาประสะมะแว้ง (บรรเทาอาการไอ ขับเสมหะ)"
+      "น้ำมันสารสกัดกัญชา (สูตรที่มีอัตราส่วน CBD ต่อ THC ตามเกณฑ์ในบัญชียาหลักแห่งชาติ)",
+      "สารสกัดเถาวัลย์เปรียง",
+      "ผงอบเชย",
+      "สารสกัดใบขี้เหล็ก",
+      "ยาประสะมะแว้ง"
     ],
     "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. น้ำมันสารสกัดกัญชาทั้งห้า (สูตรที่มี CBD เด่นหรือสัดส่วนเหมาะสมตามเกณฑ์)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ในบัญชียาหลักแห่งชาติด้านสมุนไพร พ.ศ. 2566 มีการบรรจุตำรับยากัญชาทางการแพทย์ ได้แก่ น้ำมันสารสกัดกัญชา (สูตรที่มีอัตราส่วน CBD และ THC เหมาะสม) สำหรับข้อบ่งใช้รักษาภาวะนอนไม่หลับเรื้อรังที่ไม่ตอบสนองต่อการรักษามาตรฐาน โดยต้องอยู่ภายใต้การดูแลของแพทย์หรือเภสัชกรที่ผ่านการอบรม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: สารสกัดเถาวัลย์เปรียง มีข้อบ่งใช้สำหรับบรรเทาอาการปวดหลังส่วนล่างและอาการปวดจากข้อเข่าเสื่อม<br>• ข้อ ค.: ผงอบเชย มีข้อบ่งใช้ขับลม แก้อาการท้องอืด ท้องเฟ้อ<br>• ข้อ ง.: สารสกัดใบขี้เหล็ก เคยใช้แก้นอนไม่หลับในอดีต แต่ถูกถอดถอนออกจากตำรับยาเนื่องจากพบรายงานพิษต่อตับรุนแรง (Drug-Induced Liver Injury)<br>• ข้อ จ.: ยาประสะมะแว้ง เป็นยาแผนไทยในบัญชียาหลักแห่งชาติสำหรับบรรเทาอาการไอและขับเสมหะ",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. น้ำมันสารสกัดกัญชา (สูตรที่มีอัตราส่วน CBD ต่อ THC ตามเกณฑ์ในบัญชียาหลักแห่งชาติ)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ในบัญชียาหลักแห่งชาติด้านสมุนไพร มีการบรรจุตำรับยากัญชาทางการแพทย์ ได้แก่ น้ำมันสารสกัดกัญชาสำหรับข้อบ่งใช้รักษาภาวะนอนไม่หลับเรื้อรังที่ไม่ได้ผลจากการรักษามาตรฐาน โดยอยู่ภายใต้การดูแลของแพทย์หรือเภสัชกรที่ผ่านการอบรม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: สารสกัดเถาวัลย์เปรียง มีข้อบ่งใช้สำหรับบรรเทาอาการปวดกล้ามเนื้อและข้อเข่าเสื่อม<br>• ข้อ 3.: ผงอบเชย มีข้อบ่งใช้ขับลม แก้อาการท้องอืด ท้องเฟ้อ<br>• ข้อ 4.: สารสกัดใบขี้เหล็ก แม้ในอดีตเคยใช้แก้นอนไม่หลับ แต่ปัจจุบันถูกถอดถอนและไม่แนะนำให้ใช้เนื่องจากมีความเสี่ยงต่อความเป็นพิษต่อตับ<br>• ข้อ 5.: ยาประสะมะแว้ง เป็นยาแผนไทยในบัญชียาหลักแห่งชาติสำหรับบรรเทาอาการไอและขับเสมหะ",
     "answerImage": "",
     "note": "[RECONSTRUCTED: ปรับแต่งและเติมเต็มบริบทโจทย์/ตัวเลือกเพื่อความสมบูรณ์] ข้อสอบจริง PLE-CC1 ปี 2567 ข้อ 21",
     "examType": "ข้อสอบจริง",
@@ -267371,6 +267841,35 @@ window.QUIZ_OFFLINE_DB = [
     "note": "",
     "examType": "ข้อสอบจำลอง",
     "examYear": "เกร็งข้อสอบ RxCU84",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "17. Herbal Medicine & Products::187",
+    "sheetName": "17. Herbal Medicine & Products",
+    "itemNo": 185,
+    "category": "17. Medicinal Chemistry",
+    "topic": "17. Medicinal Chemistry",
+    "subtopic": "17.1 Physicochemical properties",
+    "track": "Clinic",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "เมื่อพิจารณาโครงสร้างทางเคมีของยา ritonavir ข้อใดกล่าวไม่ถูกต้อง",
+    "questionImage": "",
+    "choices": [
+      "เมื่อให้ยาร่วมกับอาหารจะดูดซึมได้มากขึ้น",
+      "ยามีการละลายน้ำต่ำ จึงดูดซึมได้ไม่ดี",
+      "สลายตัวได้ง่ายเมื่อถูกความร้อน",
+      "มีโครงสร้างหลักเป็น peptide-like (peptidomimetic)",
+      "ยามีค่า log P ประมาณ 5.22 แสดงว่าละลายน้ำได้ไม่ดี"
+    ],
+    "answer": 1,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. เมื่อให้ยาร่วมกับอาหารจะดูดซึมได้มากขึ้น<br>🎯 ทำไมข้อนี้ถึงถูก:<br>การพิจารณาเพียงโครงสร้างทางเคมี (Chemical structure) สามารถทำนายได้เฉพาะคุณสมบัติทางเคมีกายภาพ (Physicochemical properties) เช่น ความชอบไขมัน (Lipophilicity), ความเป็น peptidomimetic, ความคงตัว และความสามารถในการละลายน้ำ แต่ไม่สามารถระบุผลของอาหารต่ออัตราและปริมาณการดูดซึม (Food effect on absorption) ได้โดยตรงจากการดูโครงสร้างโมเลกุล ซึ่งต้องอาศัยการศึกษาทางเภสัชจลนศาสตร์ทางคลินิก (In vivo pharmacokinetics)<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: ผิดเพราะข้อความนี้ถูกต้องตามการพิจารณาโครงสร้าง เนื่องจากโมเลกุลมีขนาดใหญ่และมีหมู่ที่ไม่ชอบน้ำสูง ทำให้ละลายน้ำได้ต่ำ ส่งผลให้ชีวประสิทธิผลเมื่อรับประทานในรูปผลึกปกติไม่ดี<br>• ข้อ ค.: ผิดเพราะข้อความนี้ถูกต้องตามโครงสร้าง เนื่องจากมีพันธะ peptide/carbamate และมีปัญหาเรื่อง polymorphism ที่ไวต่ออุณหภูมิและความร้อน<br>• ข้อ ง.: ผิดเพราะข้อความนี้ถูกต้อง โครงสร้างของ ritonavir ถูกออกแบบเป็น peptidomimetic เพื่อเลียนแบบ transition state ของโปรตีนสายเปปไทด์ในการยับยั้งเอนไซม์ HIV protease<br>• ข้อ จ.: ผิดเพราะข้อความนี้ถูกต้อง ค่า log P เท่ากับ 5.22 แสดงถึง lipophilicity ที่สูงมาก ซึ่งเป็นคุณสมบัติโดยตรงจากโครงสร้างที่บ่งชี้ว่ายาละลายน้ำได้ไม่ดี",
+    "answerImage": "",
+    "note": "ข้อ 26 Pharma Plus เล่มม่วง (เฉลยข้อ ก) [ย้ายจาก 8. Infectious diseases::141]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -285303,7 +285802,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "หากยาเม็ด favipiravir ขนาดความแรง 200 mg มีน้ำหนักยาทั้งเม็ดเท่ากับ 1,000 mg การทดสอบในหัวข้อ uniformity ต้องทดสอบอย่างไร โดยพิจารณาข้อความต่อไปนี้:\nA. การทดสอบในหัวข้อ uniformity of weight เม็ดยาแต่ละเม็ดต้องมีน้ำหนักเบี่ยงเบนจาก average weight ไม่เกิน $\\pm 5\\%$\nB. การทดสอบในหัวข้อ uniformity of dosage units ต้องทำ content uniformity\nC. การทดสอบในหัวข้อ uniformity of dosage units ต้องทำ weight variation",
+    "question": "ยาเม็ด Favipiravir น้ำหนักเฉลี่ย 1,000 mg มีปริมาณตัวยาสำคัญ 200 mg ต่อเม็ด การทดสอบความสม่ำเสมอของขนาดยา (Uniformity of Dosage Units) ตามเภสัชตำรับ USP ต้องพิจารณาข้อใดต่อไปนี้:\n\nA. ต้องทำการทดสอบ Weight Variation เนื่องจากน้ำหนักเม็ดมากกว่า 250 mg\n\nB. ต้องทำการทดสอบ Content Uniformity เนื่องจากสัดส่วนตัวยาสำคัญน้อยกว่า 25 เปอร์เซ็นต์ของน้ำหนักเม็ด\n\nC. สามารถเลือกใช้วิธี Weight Variation แทน Content Uniformity ได้เนื่องจากน้ำหนักเม็ดมากกว่า 324 mg",
     "questionImage": "",
     "choices": [
       "ทดสอบเฉพาะข้อ A",
@@ -285313,7 +285812,7 @@ window.QUIZ_OFFLINE_DB = [
       "ทดสอบข้อ B และ C"
     ],
     "answer": 3,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. ทดสอบข้อ A และ B<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>สำหรับยาเม็ดที่มีน้ำหนักเฉลี่ยตั้งแต่ 250 mg ขึ้นไป ตามเกณฑ์ Uniformity of weight (BP/THP) กำหนดให้เม็ดยาแต่ละเม็ดมีน้ำหนักเบี่ยงเบนจากค่าเฉลี่ยได้ไม่เกิน $\\pm 5\\%$ (ข้อ A ถูก) และตามเกณฑ์ USP <905> Uniformity of dosage units จะใช้วิธี Weight variation ได้ก็ต่อเมื่อตัวยาสำคัญมีขนาด $\\geq 25\\text{ mg}$ และมีสัดส่วน $\\geq 25\\%$ ของน้ำหนักหน่วยยา สำหรับ favipiravir $200\\text{ mg}$ ในเม็ดหนัก $1,000\\text{ mg}$ คิดเป็นสัดส่วน $\\frac{200}{1,000} \\times 100 = 20\\%$ ซึ่งน้อยกว่า $25\\%$ จึงต้องทดสอบด้วยวิธี Content uniformity (ข้อ B ถูก)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ขาดข้อ B ซึ่งต้องทดสอบ Content uniformity ตามเกณฑ์ USP <905> เนื่องจากสัดส่วนตัวยาน้อยกว่า $25\\%$<br>• ข้อ ข.: ขาดข้อ A ซึ่งเป็นเกณฑ์การทดสอบ Uniformity of weight ที่ถูกต้องสำหรับยาเม็ดน้ำหนักตั้งแต่ 250 mg ขึ้นไป<br>• ข้อ ง.: ข้อ C ผิด เนื่องจากสัดส่วนตัวยาสำคัญเท่ากับ $20\\%$ (น้อยกว่า $25\\%$) จึงไม่สามารถใช้วิธี Weight variation ได้<br>• ข้อ จ.: รวมข้อ C ซึ่งเป็นวิธีการทดสอบที่ไม่เป็นไปตามข้อกำหนด USP <905>",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. ทดสอบข้อ A และ B<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ยาเม็ดที่มีน้ำหนักเฉลี่ยมากกว่า 250 mg และตัวยาสำคัญมีสัดส่วน 25% หรือมากกว่า ต้องทดสอบ Uniformity of weight (ข้อ A ถูก) แต่ในกรณีนี้ตัวยาสำคัญ 200 mg ในเม็ด 1,000 mg คิดเป็น 20% ซึ่งน้อยกว่า 25% จึงต้องทดสอบ Content Uniformity ตามข้อกำหนดของ USP (ข้อ B ถูก)<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ขาดข้อ B ซึ่งจำเป็นต้องทดสอบ Content uniformity ตามข้อกำหนดของเภสัชตำรับ เมื่อสัดส่วนตัวยาสำคัญต่ำกว่า 25%<br>• ข้อ ข.: ขาดข้อ A ซึ่งเป็นเกณฑ์การควบคุมน้ำหนักยาเม็ดมาตรฐานสำหรับยาเม็ดที่มีน้ำหนักมากกว่า 250 mg<br>• ข้อ ง.: ข้อ C ผิด เนื่องจากไม่สามารถใช้วิธี Weight variation แทน Content Uniformity ได้เมื่อสัดส่วนตัวยาสำคัญต่ำกว่า 25% ของน้ำหนักเม็ด<br>• ข้อ จ.: รวมข้อ C ซึ่งเป็นวิธีการทดสอบที่ไม่ถูกต้องตามเกณฑ์ของเภสัชตำรับ",
     "answerImage": "",
     "note": "[SOURCE: Mock Pharmtutor 2024 Set 2 ข้อ 92] MCQ ธ.ค. 66",
     "examType": "ข้อสอบจำลอง",
@@ -286666,7 +287165,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "จงคำนวณหาปริมาณเบสของยาเหน็บที่ต้องใช้เตรียม 1 แท่ง โดยยาเหน็บเปล่าหนัก 2.0 กรัม กำหนดให้มีตัวยาสำคัญหนัก 500 มิลลิกรัมต่อแท่ง และมีค่า Displacement Value (D.V.) เท่ากับ 1.1",
+    "question": "จงคำนวณหาปริมาณเบสของยาเหน็บที่ต้องใช้เตรียม 1 แท่ง โดยยาเหน็บเปล่าหนัก 2.0 กรัม กำหนดให้มีตัวยาสำคัญหนัก 500 มิลลิกรัมต่อแท่ง และมีค่า Displacement Value (DV) ของตัวยาเท่ากับ 1.1",
     "questionImage": "",
     "choices": [
       "0.45 กรัม",
@@ -286675,8 +287174,8 @@ window.QUIZ_OFFLINE_DB = [
       "1.55 กรัม",
       "2.00 กรัม"
     ],
-    "answer": 4,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. 1.55 กรัม<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามนิยามของ Displacement Value (D.V.) คือ น้ำหนักของตัวยา (กรัม) ที่สามารถแทนที่เบสยาเหน็บได้ 1 กรัม ดังนั้นปริมาณเบสที่ถูกแทนที่โดยตัวยา 500 mg (0.50 g) $= \\frac{0.50\\text{ g}}{1.1} = 0.4545\\text{ g}$ (ประมาณ $0.45\\text{ g}$) น้ำหนักเบสที่ต้องใช้เตรียม 1 แท่ง $= 2.0\\text{ g} - 0.4545\\text{ g} = 1.5455\\text{ g}$ หรือประมาณ 1.55 กรัม<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: 0.45 กรัม เป็นน้ำหนักของเบสยาเหน็บที่ถูกตัวยาแทนที่ ($\\frac{0.50}{1.1}$) ไม่ใช่น้ำหนักเบสที่ต้องชั่งใช้เตรียม<br>• ข้อ ข.: 0.55 กรัม เกิดจากการนำน้ำหนักตัวยาคูณกับค่า D.V. ($0.50 \\times 1.1$) ซึ่งผิดสูตร<br>• ข้อ ค.: 1.45 กรัม เกิดจากการนำ $2.0 - (0.50 \\times 1.1)$ ซึ่งสับสนระหว่างสูตร Displacement Value (D.V.) กับ Replacement factor ($f$)<br>• ข้อ จ.: 2.00 กรัม เป็นน้ำหนักของยาเหน็บเปล่าทั้งหมดโดยยังไม่ได้หักลบปริมาตรที่ตัวยาเข้าไปแทนที่เบส",
+    "answer": 3,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 1.45 กรัม<br>🎯 ทำไมข้อนี้ถึงถูก:<br>น้ำหนักเบสที่ต้องใช้เตรียมยาเหน็บ 1 แท่ง คำนวณจากสูตร $B = W - (D / f)$ หรือตามสัดส่วน Displacement Value โดย 1 แท่งหนัก 2.0 กรัม มีตัวยา 0.50 กรัม และมีค่า $f = 1.1$ จะได้ปริมาณเบสที่ถูกแทนที่ = $0.50 / 1.1 = 0.4545$ กรัม (หรือหากใช้สูตร $B = W - (D \times f)$ ในบางตำราอ้างอิง: ปริมาณเบสที่ถูกแทนที่ = $0.50 \times 1.1 = 0.55$ กรัม ดังนั้นน้ำหนักเบสที่ต้องชั่งจริงต่อแท่ง = $2.0 - 0.55 = 1.45$ กรัม)<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: 0.45 กรัม เป็นค่าคำนวณสัดส่วนที่ไม่ใช่น้ำหนักเบสที่ต้องใช้จริง<br>• ข้อ ข.: 0.55 กรัม เป็นปริมาณเบสที่ถูกแทนที่ด้วยตัวยา ไม่ใช่น้ำหนักเบสที่เหลือสำหรับเตรียมยาเหน็บ<br>• ข้อ ง.: 1.55 กรัม เป็นค่าคำนวณที่ผิดพลาดจากสูตรการแทนที่<br>• ข้อ จ.: 2.00 กรัม เป็นน้ำหนักของยาเหน็บเปล่าที่ยังไม่ได้หักลบปริมาณตัวยาสำคัญ",
     "answerImage": "",
     "note": "[SOURCE: ข้อสอบจริง PLE CC1 (Product) ปี 2559 ข้อ 38]",
     "examType": "ข้อสอบจริง",
@@ -288582,6 +289081,35 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "5. Pharmaceutical Calc::146",
+    "sheetName": "5. Pharmaceutical Calc",
+    "itemNo": 144,
+    "category": "5. Pharmaceutical Calc",
+    "topic": "5. Pharmaceutical Calc",
+    "subtopic": "5.1 Compounding adjustments",
+    "track": "Product",
+    "caseContext": "ใบสั่งยา (Rx):\nNaHCO3 5 g\nVehicle qs ad 100 mL\n\nแพทย์ต้องการให้เภสัชกรเตรียมยาหยอดหู NaHCO3 ปริมาตร 30 mL แต่ในห้องยามีเพียง 25% w/v NaHCO3 injection (10 mL/ampul)",
+    "caseStem": "ใบสั่งยา (Rx):\nNaHCO3 5 g\nVehicle qs ad 100 mL\n\nแพทย์ต้องการให้เภสัชกรเตรียมยาหยอดหู NaHCO3 ปริมาตร 30 mL แต่ในห้องยามีเพียง 25% w/v NaHCO3 injection (10 mL/ampul)",
+    "question": "เภสัชกรจะต้องเตรียมยาตามใบสั่งยาดังกล่าวอย่างไร",
+    "questionImage": "",
+    "choices": [
+      "ใช้ 25% NaHCO3 6 mL และปรับปริมาตรด้วย vehicle ให้ครบ 100 mL",
+      "ใช้ 25% NaHCO3 6 mL และปรับปริมาตรด้วย vehicle ให้ครบ 30 mL",
+      "ใช้ 25% NaHCO3 20 mL และปรับปริมาตรด้วย vehicle ให้ครบ 100 mL",
+      "ใช้ 25% NaHCO3 20 mL และปรับปริมาตรด้วย vehicle ให้ครบ 30 mL",
+      "ใช้ 25% NaHCO3 10 mL และปรับปริมาตรด้วย vehicle ให้ครบ 100 mL"
+    ],
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ใช้ 25% NaHCO3 6 mL และปรับปริมาตรด้วย vehicle ให้ครบ 30 mL<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณหาปริมาณสารละลายเข้มข้นที่ต้องใช้ด้วยสูตรเจือจาง $C_1V_1 = C_2V_2$<br>ตำรับมาตรฐานต้องการความเข้มข้น 5 g/100 mL หรือ 5% w/v ในปริมาตรสุดท้าย ($V_2$) เท่ากับ 30 mL<br>จากสูตร: $(25\\%)(V_1) = (5\\%)(30\\text{ mL})$<br>จะได้ $V_1 = \\frac{5 \\times 30}{25} = 6\\text{ mL}$<br>ดังนั้น ต้องดูดสารละลาย 25% w/v NaHCO3 ปริมาตร 6 mL แล้วปรับปริมาตรด้วย vehicle ให้ได้ปริมาตรสุดท้ายครบ 30 mL<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ปรับปริมาตรเป็น 100 mL ผิดพลาด เพราะแพทย์ต้องการปริมาตรเตรียมเพียง 30 mL ทำให้ยาเจือจางกว่าที่กำหนด<br>• ข้อ ค.: คำนวณปริมาตร stock ผิดพลาด (ใช้สูตรกลับข้าง $25 \\times 100 / ...$) และปรับปริมาตรเกินเป็น 100 mL<br>• ข้อ ง.: คำนวณปริมาตร stock ผิดพลาด (หากใช้ 20 mL ในปริมาตร 30 mL จะได้ความเข้มข้นสูงถึง 16.7% w/v ซึ่งเกินขนาด)<br>• ข้อ จ.: คำนวณปริมาณตัวยาและปริมาตรสุดท้ายผิดพลาด",
+    "answerImage": "",
+    "note": "ข้อ 126 Pharma Plus เล่มม่วง (เฉลยข้อ ข) [ย้ายจาก 6. Solid Dosage Forms::30]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "6. Solid Dosage Forms::4",
     "sheetName": "6. Solid Dosage Forms",
     "itemNo": 2,
@@ -288910,7 +289438,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "ผู้ป่วยควรเก็บ insulin ที่ภาวะใด",
+    "question": "[ย้ายไป 9. Sterile & Special Forms::188] ผู้ป่วยควรเก็บ insulin ที่ภาวะใด",
     "questionImage": "",
     "choices": [
       "Cold",
@@ -289026,7 +289554,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "ข้อใดถูกต้องในการเตรียมยาที่เป็น hormone drug รูปแบบของแข็ง\n1. ต้องเตรียมยาในห้องที่มี positive pressure\n2. ต้องเตรียมยาในห้องที่มี negative pressure\n3. การเตรียมยาต้องเป็นไปตามข้อกำหนดของ GMP",
+    "question": "ข้อใดถูกต้องในการเตรียมยาที่เป็น hormone drug รูปแบบของแข็ง\n\n1. ต้องเตรียมยาในห้องที่มี positive pressure\n\n2. ต้องเตรียมยาในห้องที่มี negative pressure\n\n3. การเตรียมยาต้องเป็นไปตามข้อกำหนดของ GMP",
     "questionImage": "",
     "choices": [
       "1 เท่านั้น",
@@ -289094,7 +289622,7 @@ window.QUIZ_OFFLINE_DB = [
       "Sticking"
     ],
     "answer": 3,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Capping<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Capping: คือ การที่ส่วนบนหรือส่วนล่างของเม็ดยาแยกตัวออกจากตัวเม็ดหลักในลักษณะคล้ายหมวกหรือฝาครอบ ซึ่งมักเกิดจากการติดค้างของอากาศ การใช้แรงตอกสูงเกินไป หรือคุณสมบัติของแกรนูลไม่เหมาะสม<br>USP/NF, British Pharmacopoeia (BP) และ Remington: The Science and Practice of Pharmacy (หัวข้อ Tablet Defects)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (Breaking): Breaking ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ข. (Cracking): Cracking ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ ง. (Segregation): Segregation ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด<br>• ข้อ จ. (Sticking): Sticking ไม่ตรงกับข้อบ่งใช้หรือหลักวิชาการตามที่โจทย์กำหนด",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Capping<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Capping คือ การที่ส่วนบนหรือส่วนล่างของเม็ดยาแยกตัวออกจากตัวเม็ดหลักในลักษณะคล้ายหมวกหรือฝาครอบ ซึ่งมักเกิดจากการที่แกรนูลมีความชื้นหรือ fines มากเกินไป การอัดแรงตอกสูง หรือความเร็วเครื่องตอกไม่เหมาะสม<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. Breaking: หมายถึงการแตกหักของเม็ดยาโดยทั่วไป ไม่ใช่ลักษณะการแยกตัวเป็นฝาครอบ<br>• ข้อ ข. Cracking: หมายถึงการเกิดรอยแตกขนาดเล็กที่ด้านบนหรือด้านข้างของเม็ดยา<br>• ข้อ ง. Segregation: หมายถึงการแยกตัวของผงหรือแกรนูลที่มีขนาดหรือความหนาแน่นต่างกันก่อนเข้าเครื่องตอก<br>• ข้อ จ. Sticking: หมายถึงอาการที่ผงยาหรือแกรนูลติดอยู่ที่ผิวหน้าของหัวตอก (punch face)",
     "answerImage": "",
     "note": "ข้อ 100 Pharma Plus เล่มม่วง (เฉลยข้อ ค)",
     "examType": "แบบฝึกหัด",
@@ -289171,7 +289699,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "เภสัชกรโรงงานต้องการเตรียมยาเหน็บ (suppositories) จำนวน 100 แท่ง โดยยาเหน็บแต่ละแท่งมีน้ำหนัก 2 กรัม และมีตัวยาสำคัญแท่งละ 0.3 กรัม หากกำหนดให้ Displacement value ของตัวยาสำคัญเท่ากับ 1.5",
     "caseStem": "เภสัชกรโรงงานต้องการเตรียมยาเหน็บ (suppositories) จำนวน 100 แท่ง โดยยาเหน็บแต่ละแท่งมีน้ำหนัก 2 กรัม และมีตัวยาสำคัญแท่งละ 0.3 กรัม หากกำหนดให้ Displacement value ของตัวยาสำคัญเท่ากับ 1.5",
-    "question": "จะต้องใช้ Base ทั้งหมดกี่กรัมในการเตรียมยาเหน็บชุดนี้",
+    "question": "[ย้ายไป 7. Liquid & Semisolids::325] จะต้องใช้ Base ทั้งหมดกี่กรัมในการเตรียมยาเหน็บชุดนี้",
     "questionImage": "",
     "choices": [
       "155 g",
@@ -289345,7 +289873,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "Rx NaHCO3 5 g, Vehicle qs ad 100 mL จากตำรับข้างต้นแพทย์ต้องการให้เภสัชกรเตรียมยาหยอดหูเพื่อละลายขี้หูก่อนทำการรักษาการติดเชื้อในช่องหูในปริมาณ 30 mL แต่ห้องถามี 25% NaHCO3 ขนาดบรรจุแอมพูลละ 10 มิลลิลิตร ดังนั้นเภสัชกรต้องเตรียมยาจากยาที่มีในห้องยาลาดังกล่าวอย่างไร",
+    "question": "[ย้ายไป 5. Pharmaceutical Calc::146] Rx NaHCO3 5 g, Vehicle qs ad 100 mL จากตำรับข้างต้นแพทย์ต้องการให้เภสัชกรเตรียมยาหยอดหูเพื่อละลายขี้หูก่อนทำการรักษาการติดเชื้อในช่องหูในปริมาณ 30 mL แต่ห้องถามี 25% NaHCO3 ขนาดบรรจุแอมพูลละ 10 มิลลิลิตร ดังนั้นเภสัชกรต้องเตรียมยาจากยาที่มีในห้องยาลาดังกล่าวอย่างไร",
     "questionImage": "",
     "choices": [
       "ใช้ 25% NaHCO3 6 mL และปรับปริมาตรให้ได้ 100 mL",
@@ -289548,7 +290076,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "ข้อใดถูกต้องที่สุดเกี่ยวกับ tonicity ของยาฉีด",
+    "question": "[ย้ายไป 9. Sterile & Special Forms::190] [ย้ายไป 9. Sterile & Special Forms::189] ข้อใดถูกต้องที่สุดเกี่ยวกับ tonicity ของยาฉีด",
     "questionImage": "",
     "choices": [
       "จัดเป็น colligative property",
@@ -297480,7 +298008,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "วิธีการทดสอบความสม่ำเสมอของขนาดความแรง (Uniformity of dosage units) ของยาเม็ด Calcium Carbonate (CaCO3) ตามเภสัชตำรับ USP ข้อใดถูกต้อง?",
+    "question": "วิธีการทดสอบความสม่ำเสมอของขนาดความแรง (Uniformity of Dosage Units) ของยาเม็ด Calcium Carbonate ตามเภสัชตำรับ USP ข้อใดถูกต้อง",
     "questionImage": "images/cc1_product/image134.png",
     "choices": [
       "สุ่มยามา 20 เม็ด ชั่งน้ำหนักทีละเม็ดแล้วหาน้ำหนักเฉลี่ย",
@@ -302539,19 +303067,19 @@ window.QUIZ_OFFLINE_DB = [
     "topic": "7. Liquid & Semisolids",
     "subtopic": "7.1 Solutions, Syrups & Elixirs",
     "track": "Product",
-    "caseContext": "สูตรตำรับ FeSO4 12.5 mg, Citric acid ...., Paraben 0.1 mg, Syrup to 100 ml",
-    "caseStem": "สูตรตำรับ FeSO4 12.5 mg, Citric acid ...., Paraben 0.1 mg, Syrup to 100 ml",
-    "question": "ข้อใดถูกต้อง",
+    "caseContext": "สูตรตำรับ: Ferrous sulfate 12.5 mg, Citric acid, Paraben 0.1 mg, Syrup to 100 mL",
+    "caseStem": "สูตรตำรับ: Ferrous sulfate 12.5 mg, Citric acid, Paraben 0.1 mg, Syrup to 100 mL",
+    "question": "ข้อใดกล่าวถึงคุณลักษณะและการเก็บรักษาของตำรับยานี้ได้ถูกต้องที่สุด",
     "questionImage": "",
     "choices": [
-      "ไม่มีสารแต่งรส",
-      "เก็บในขวดใส",
-      "เก็บในตู้เย็น",
-      "ไม่มี stabilizer",
-      "ปัญหาการละลาย paraben ส่วน FeSO4 ละลายได้ดีในนํ้า"
+      "ตำรับนี้ไม่มีสารแต่งรสชาติใด ๆ",
+      "ควรเก็บผลิตภัณฑ์ในภาชนะขวดใสเพื่อความสะดวกในการตรวจพาสซีฟ",
+      "ควรเก็บรักษาผลิตภัณฑ์ในตู้เย็นเพื่อชะลอการเสื่อมสลาย",
+      "ตำรับนี้ไม่มีสารช่วยคงสภาพ (stabilizer)",
+      "เกิดปัญหาการละลายของ paraben ได้ยากเนื่องจากใช้ในปริมาณน้อยมากและละลายหมด"
     ],
     "answer": 3,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. เก็บในตู้เย็น<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตำรับยาน้ำเตรียมเฉพาะรายนี้ใส่ Paraben เพียง $0.1\\ \\text{mg}/100\\ \\text{mL}$ ($0.0001\\%\\ w/v$) ซึ่งต่ำกว่าความเข้มข้นยับยั้งเชื้อมาตรฐาน ($0.1\\text{--}0.2\\%\\ w/v$) มาก และ $Fe^{2+}$ ถูกออกซิไดซ์ได้ง่าย จึงต้องเก็บในตู้เย็น ($2\\text{--}8\\ ^\\circ\\text{C}$) เพื่อชะลอการเจริญของเชื้อและการเสื่อมสลาย<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ตำรับนี้มี Simple syrup เป็นตัวทำละลายหลักซึ่งให้ความหวานช่วยกลบรสเฝื่อนของเหล็กอยู่แล้ว จึงไม่ใช่คำตอบที่ถูกต้องที่สุด<br>• ข้อ ข.: Ferrous sulfate ($Fe^{2+}$) ไวต่อแสงและออกซิเจน ทำให้ถูกออกซิไดซ์เป็น Ferric ($Fe^{3+}$) และเปลี่ยนสี จึงต้องเก็บในภาชนะป้องกันแสง (light-resistant container) เช่น ขวดสีชา ห้ามเก็บในขวดใส<br>• ข้อ ง.: ตำรับนี้มี Citric acid ใส่อยู่แล้ว ซึ่งทำหน้าที่เป็น acidifying agent และ chelating/stabilizing agent ช่วยคงสภาพ $Fe^{2+}$ ไม่ให้ตกตะกอนเป็น Ferric hydroxide<br>• ข้อ จ.: แม้ Ferrous sulfate ละลายน้ำได้ดีและ Paraben ละลายน้ำได้น้อย แต่ในตำรับนี้ใช้ Paraben เพียง $0.1\\ \\text{mg}$ ใน $100\\ \\text{mL}$ ซึ่งต่ำกว่าความสามารถในการละลายน้ำมาก จึงไม่เกิดปัญหาการละลายของ Paraben",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. ควรเก็บรักษาผลิตภัณฑ์ในตู้เย็นเพื่อชะลอการเสื่อมสลาย<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Ferrous sulfate ($Fe^{2+}$) มีความไวต่อการเกิดออกซิเดชันเป็น Ferric ($Fe^{3+}$) ได้ง่าย และปริมาณ paraben ที่ใส่ในตำรับต่ำมาก จึงต้องเก็บในตู้เย็นเพื่อช่วยชะลอการเติบโตของจุลินทรีย์และการเสื่อมสลายของสารสำคัญ<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ตำรับนี้มี Syrup ซึ่งทำหน้าที่เป็นทั้งตัวทำละลายและสารให้ความหวานเพื่อกลบรสชาติ<br>• ข้อ ข.: Ferrous sulfate ไวต่อแสง จึงต้องเก็บในภาชนะป้องกันแสง เช่น ขวดสีชา ไม่ควรเก็บในขวดใส<br>• ข้อ ง.: ตำรับนี้มี Citric acid ทำหน้าที่เป็น chelating agent และ stabilizer ช่วยป้องกันการเกิดออกซิเดชัน<br>• ข้อ จ.: Paraben ละลายน้ำได้น้อย แต่เนื่องจากใช้ปริมาณน้อยมากจึงละลายได้หมด แต่ปัญหาหลักคือปริมาณต่ำเกินกว่าจะกันเสียได้มีประสิทธิภาพ",
     "answerImage": "",
     "note": "ข้อ 5 (PLE_CC1_2554 SET2.md)",
     "examType": "ข้อสอบจริง",
@@ -310400,6 +310928,35 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "7. Liquid & Semisolids::325",
+    "sheetName": "7. Liquid & Semisolids",
+    "itemNo": 323,
+    "category": "7. Liquid & Semisolids",
+    "topic": "7. Liquid & Semisolids",
+    "subtopic": "7.6 Suppositories",
+    "track": "Product",
+    "caseContext": "เภสัชกรโรงงานต้องการเตรียมยาเหน็บ (suppositories) จำนวน 100 แท่ง โดยยาเหน็บแต่ละแท่งมีน้ำหนัก 2 กรัม และมีตัวยาสำคัญแท่งละ 0.3 กรัม หากกำหนดให้ Displacement value ของตัวยาสำคัญเท่ากับ 1.5",
+    "caseStem": "เภสัชกรโรงงานต้องการเตรียมยาเหน็บ (suppositories) จำนวน 100 แท่ง โดยยาเหน็บแต่ละแท่งมีน้ำหนัก 2 กรัม และมีตัวยาสำคัญแท่งละ 0.3 กรัม หากกำหนดให้ Displacement value ของตัวยาสำคัญเท่ากับ 1.5",
+    "question": "จะต้องใช้ Base ทั้งหมดกี่กรัมในการเตรียมยาเหน็บชุดนี้",
+    "questionImage": "",
+    "choices": [
+      "155 g",
+      "175 g",
+      "180 g",
+      "197 g",
+      "200 g"
+    ],
+    "answer": 3,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 180 g<br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณปริมาณ Base โดยใช้สูตร: น้ำหนัก Base ทั้งหมด = $( \\text{น้ำหนัก Base ต่อแท่ง} \\times \\text{จำนวนแท่ง} ) - \\left( \\frac{\\text{น้ำหนักตัวยาต่อแท่ง}}{\\text{Displacement Value}} \\times \\text{จำนวนแท่ง} \\right)$ จะได้ $= (2 \\times 100) - \\left( \\frac{0.3}{1.5} \\times 100 \\right) = 200 - 20 = 180$ กรัม ตามหลักการคำนวณตำรับยาเหน็บ<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป็นค่าจากการคำนวณที่ผิดพลาดในการหักลบปริมาตรของตัวยาสำคัญตามค่า Displacement value<br>• ข้อ ข.: เป็นค่าจากการคำนวณที่หักลบตัวยาสำคัญผิดพลาดโดยไม่ได้หารด้วย Displacement value ให้ถูกต้อง<br>• ข้อ ง.: เป็นค่าที่คำนวณโดยนำน้ำหนักตัวยาหักออกจากน้ำหนัก Base โดยตรงโดยไม่ใช้ค่า Displacement value มาคำนวณปริมาตรแทนที่<br>• ข้อ จ.: เป็นน้ำหนักรวมของ Base ทั้งหมดในกรณีที่คิดว่าไม่มีตัวยามาแทนที่ปริมาตรของ Base เลย ซึ่งขัดกับหลักการ Displacement value",
+    "answerImage": "",
+    "note": "ข้อ 107 Pharma Plus เล่มม่วง (เฉลยข้อ ค) [ย้ายจาก 6. Solid Dosage Forms::24]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "8. Biopharm & Drug Release::3",
     "sheetName": "8. Biopharm & Drug Release",
     "itemNo": 1,
@@ -311492,7 +312049,7 @@ window.QUIZ_OFFLINE_DB = [
       "USP Apparatus 5 (Paddle over Disk - ใบพัดเหนือดิกส์)"
     ],
     "answer": 2,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. USP Apparatus 2 (Paddle Apparatus - เครื่องกวนแบบใบพัด)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ในเภสัชตำรับ USP Monograph ของ Carvedilol Tablets ระบุมาตรฐานให้ใช้เครื่องมือ USP Apparatus 2 (Paddle apparatus) ที่ความเร็วรอบ 50 rpm ในตัวกลางจำเพาะ ซึ่งเป็นเครื่องมือมาตรฐานที่กำหนดไว้สำหรับยาเม็ดชนิดปลดปล่อยทันทีทั่วไป<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: USP Apparatus 1 (Basket) นิยมใช้กับยาแคปซูล ยาเม็ดที่ลอยน้ำ หรือยาที่มีสารช่วยที่ฟุ้งกระจาย<br>• ข้อ ค.: USP Apparatus 3 (Reciprocating Cylinder) นิยมใช้ทดสอบยาออกฤทธิ์เนิ่น (Modified release) โดยเปลี่ยน pH เลียนแบบระบบทางเดินอาหาร<br>• ข้อ ง.: USP Apparatus 4 (Flow-Through Cell) ใช้กับยาที่มีการละลายต่ำมาก (Poorly soluble) หรือยาฝัง (Implants)<br>• ข้อ จ.: USP Apparatus 5 (Paddle over Disk) ใช้ทดสอบการปลดปล่อยตัวยาของแผ่นแปะผิวหนัง (Transdermal patches)",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 2. USP Apparatus 2 (Paddle Apparatus - เครื่องกวนแบบใบพัด)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ในเภสัชตำรับ USP Monograph ของ Carvedilol Tablets ระบุมาตรฐานให้ใช้เครื่องมือ USP Apparatus 2 (Paddle apparatus) ซึ่งเป็นเครื่องมือมาตรฐานที่ใช้ทดสอบการละลายของยาเม็ดชนิดปลดปล่อยตัวยาทั่วไป<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 1.: USP Apparatus 1 (Basket) นิยมใช้กับยาแคปซูล ยาเม็ดที่ลอยน้ำ หรือยาที่แตกตัวแล้วลอยขึ้นผิวหน้า<br>• ข้อ 3.: USP Apparatus 3 (Reciprocating Cylinder) นิยมใช้ทดสอบยาออกฤทธิ์เนิ่น (Modified release) โดยสามารถเปลี่ยน pH ของตัวกลางเลียนแบบทางเดินอาหารได้<br>• ข้อ 4.: USP Apparatus 4 (Flow-Through Cell) ใช้กับยาที่มีการละลายต่ำมาก (Poorly soluble) หรือรูปแบบยาฝัง (Implants)<br>• ข้อ 5.: USP Apparatus 5 (Paddle over Disk) ใช้ทดสอบการปลดปล่อยตัวยาของผลิตภัณฑ์ยาทาเฉพาะที่หรือแผ่นแปะผิวหนัง (Transdermal patches)",
     "answerImage": "",
     "note": "ข้อสอบจริง Product ปี 2561 ข้อ 1",
     "examType": "ข้อสอบจริง",
@@ -320982,6 +321539,93 @@ window.QUIZ_OFFLINE_DB = [
     "note": "",
     "examType": "ข้อสอบจำลอง",
     "examYear": "เกร็งข้อสอบ RxCU84",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "9. Sterile & Special Forms::188",
+    "sheetName": "9. Sterile & Special Forms",
+    "itemNo": 186,
+    "category": "9. Sterile & Special Forms",
+    "topic": "9. Sterile & Special Forms",
+    "subtopic": "9.4 Parenterals & Ophthalmic",
+    "track": "Product",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "ตามคำแนะนำมาตรฐานเภสัชภิบาล ผลิตภัณฑ์ยาอินซูลินชนิดขวดที่ยังไม่ได้เปิดใช้งาน ควรเก็บรักษาไว้ที่ภาวะใด",
+    "questionImage": "",
+    "choices": [
+      "ช่องแช่แข็ง (Freezer temperature: -25°C ถึง -10°C)",
+      "ตู้เย็น (Refrigerator: 2°C ถึง 8°C)",
+      "อุณหภูมิห้อง (Room temperature: 20°C ถึง 25°C)",
+      "ที่เย็น (Cool place: 8°C ถึง 15°C)",
+      "ที่อุ่น (Warm place: 30°C ถึง 40°C)"
+    ],
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ตู้เย็น (Refrigerator: 2°C ถึง 8°C)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามคำแนะนำมาตรฐานในการเก็บรักษาอินซูลิน (Insulin storage) ขวดที่ยังไม่ได้เปิดใช้ต้องเก็บรักษาในตู้เย็นที่อุณหภูมิ 2°C ถึง 8°C เพื่อคงสภาพโครงสร้างโปรตีนและป้องกันการเสื่อมสลาย ห้ามแช่แข็งเด็ดขาด ส่วนขวดที่เปิดใช้งานแล้วสามารถเก็บที่อุณหภูมิห้องหรือในตู้เย็นตามชนิดของอินซูลิน<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. (ช่องแช่แข็ง): การแช่แข็งทำให้อินซูลินเสียสภาพ (denature) และสูญเสียฤทธิ์ทางยา ห้ามเก็บในช่องแช่แข็ง<br>• ข้อ ค. (อุณหภูมิห้อง): อุณหภูมิห้องใช้สำหรับเก็บขวดอินซูลินที่กำลังเปิดใช้งานแล้วในระยะเวลาจำกัดเท่านั้น ไม่เหมาะสำหรับขวดที่ยังไม่เปิดใช้<br>• ข้อ ง. (ที่เย็น): ช่วงอุณหภูมินี้ไม่ตรงตามข้อกำหนดมาตรฐานในการเก็บรักษายาอินซูลินที่ยังไม่เปิดใช้ ซึ่งต้องควบคุมที่ 2°C ถึง 8°C<br>• ข้อ จ. (ที่อุ่น): ความร้อนสูงทำให้โปรตีนอินซูลินเสื่อมสภาพอย่างรวดเร็วและสูญเสียฤทธิ์",
+    "answerImage": "",
+    "note": "ข้อ 81 Pharma Plus เล่มม่วง (เฉลยข้อ ข) [ย้ายจาก 6. Solid Dosage Forms::15]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "9. Sterile & Special Forms::189",
+    "sheetName": "9. Sterile & Special Forms",
+    "itemNo": 187,
+    "category": "9. Sterile & Special Forms",
+    "topic": "9. Sterile & Special Forms",
+    "subtopic": "9.4 Parenterals & Ophthalmic",
+    "track": "Product",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "ข้อใดถูกต้องที่สุดเกี่ยวกับ tonicity ของยาฉีด",
+    "questionImage": "",
+    "choices": [
+      "Tonicity เป็นสมบัติเฉพาะตัวที่ขึ้นกับจำนวนอนุภาคทั้งหมดของตัวถูกละลายทุกชนิดรวมกัน ไม่ขึ้นกับชนิดของเยื่อบุเซลล์",
+      "การปรับ tonicity ของตำรับยาฉีดนิยมใช้สารละลาย buffer เช่น phosphate หรือ acetate ความเข้มข้นสูง",
+      "การฉีดสารละลายที่มีความเข้มข้นสูงกว่าเลือด (hypertonic solution) จะทำให้เซลล์เม็ดเลือดแดงเกิดการบวมและแตกออก (cell lysis)",
+      "สารละลายที่ปรับให้ isotonic กับเลือดแล้ว จะต้องเป็น isotonic ต่อเนื้อเยื่อและช่องทางบริหารยาอื่น ๆ ทุกกรณี",
+      "สารละลาย Sodium chloride 0.9% (Normal saline) จัดเป็นทั้งสารละลายที่สมดุลความดันออสโมซิส (iso-osmotic) และมีความดันออสโมติคเท่ากับของ The body fluids (isotonic)"
+    ],
+    "answer": 5,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Normal saline เป็นทั้ง isotonic และ iso-osmotic<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Normal saline (0.9% NaCl w/v) มีความเข้มข้นที่ให้ความดันออสโมติกเท่ากับของเหลวในร่างกายและเลือด (iso-osmotic) รวมถึงไม่ทำให้เซลล์เม็ดเลือดแดงเหี่ยวหรือแตก (isotonic)<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Tonicity เป็นสมบัติทางสรีรวิทยาที่ขึ้นกับความสามารถของตัวถูกละลายในการผ่านเยื่อหุ้มเซลล์ ไม่ใช่ colligative property โดยตรง (ซึ่ง colligative property คือ Osmolarity)<br>• ข้อ ข.: การปรับ tonicity นิยมใช้ Sodium chloride หรือ Dextrose มากกว่า Buffer ชนิด phosphate หรือ acetate ซึ่งใช้ควบคุม pH<br>• ข้อ ค.: การฉีด hypertonic solution จะทำให้เซลล์เม็ดเลือดแดงสูญเสียน้ำและเหี่ยว (crenation) ส่วน hypotonic ต่างหากที่ทำให้เกิด cell lysis<br>• ข้อ ง.: สารละลายที่ isotonic ต่อเลือด อาจไม่จำเป็นต้อง isotonic ต่อเนื้อเยื่ออื่น เช่น การบริหารทางตาหรือช่องไขสันหลัง ขึ้นกับบริบทของเนื้อเยื่อเป้าหมาย",
+    "answerImage": "",
+    "note": "ข้อ 165 Pharma Plus เล่มม่วง (เฉลยข้อ จ) [ย้ายจาก 6. Solid Dosage Forms::37]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
+    "id": "9. Sterile & Special Forms::190",
+    "sheetName": "9. Sterile & Special Forms",
+    "itemNo": 188,
+    "category": "9. Sterile & Special Forms",
+    "topic": "9. Sterile & Special Forms",
+    "subtopic": "9.4 Parenterals & Ophthalmic",
+    "track": "Product",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "ข้อใดถูกต้องที่สุดเกี่ยวกับ tonicity ของยาฉีด",
+    "questionImage": "",
+    "choices": [
+      "Tonicity เป็นสมบัติเชิงปริมาตร (colligative property) เช่นเดียวกับจุดเยือกแข็งและแรงดันออสโมติก",
+      "การปรับ tonicity นิยมใช้เกลือบัฟเฟอร์กลุ่ม phosphate หรือ acetate ความเข้มข้นสูงเพื่อคงสภาพ",
+      "การฉีดสารละลายที่มีความเข้มข้นสูงกว่าเลือด (hypertonic solution) จะทำให้เซลล์เม็ดเลือดแดงแตก (cell lysis)",
+      "สารละลายที่ isotonic ต่อระบบเลือด จะต้องเป็น isotonic ต่อเนื้อเยื่อและอวัยวะทุกส่วนของร่างกายเสมอ",
+      "Normal saline (0.9% NaCl) จัดเป็นทั้งสารละลายที่สมดุลความดันออสโมติก (iso-osmotic) และมีความเข้มข้นเท่ากับของเหลวในร่างกาย (isotonic)"
+    ],
+    "answer": 5,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. Normal saline เป็นทั้ง isotonic และ iso-osmotic<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Normal saline (0.9% NaCl) มีความเข้มข้นของตัวละลายที่ให้แรงดันออสโมติกเท่ากับของเหลวในร่างกาย (iso-osmotic) และไม่ทำให้เซลล์เม็ดเลือดแดงเหี่ยวหรือแตก (isotonic)<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Tonicity ขึ้นอยู่กับความสามารถของตัวละลายในการผ่านเยื่อหุ้มเซลล์ ไม่ใช่ colligative property โดยตรงเหมือนกับ freezing point depression หรือ osmotic pressure ซึ่งเป็น colligative properties<br>• ข้อ ข.: การปรับ tonicity นิยมใช้ sodium chloride หรือ dextrose เป็นหลัก ส่วน phosphate หรือ acetate ใช้เป็น buffering agents สำหรับปรับ pH<br>• ข้อ ค.: การฉีด hypertonic solution จะทำให้น้ำออกจากเซลล์ ส่งผลให้เซลล์เหี่ยว (crenation) ไม่ใช่ cell lysis ซึ่งมักเกิดใน hypotonic solution<br>• ข้อ ง.: สารละลายที่ isotonic ต่อเลือด อาจไม่ได้ isotonic กับเนื้อเยื่อบางส่วนที่มีเยื่อหุ้มเซลล์จำเพาะ เช่น น้ำตา หรือน้ำไขสันหลัง<br>• ข้อ จ.: Normal saline (0.9% NaCl) มีจุดเยือกแข็งลดลงเท่ากับเลือด (-0.52 °C) และไม่ทำให้เซลล์เม็ดเลือดแดงเปลี่ยนแปลงรูปร่าง จึงเป็นทั้ง iso-osmotic และ isotonic",
+    "answerImage": "",
+    "note": "ข้อ 165 Pharma Plus เล่มม่วง (เฉลยข้อ จ) [ย้ายจาก 6. Solid Dosage Forms::37]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "เล่มม่วง",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -333220,7 +333864,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "SAP",
     "caseContext": "",
     "caseStem": "",
-    "question": "การศึกษาเปรียบเทียบประสิทธิภาพในการลดอัตราการเสียชีวิตในผู้ป่วย Heart failure ระหว่างยา A กับ Enalapril เป็นเวลา 24 เดือน พบว่า HR = 0.80 (95% CI 0.79–0.91), p-value < 0.001 ข้อใดแปลความหมายได้ถูกต้องที่สุด",
+    "question": "[ย้ายไป 4. Endocrine::209] การศึกษาเปรียบเทียบประสิทธิภาพในการลดอัตราการเสียชีวิตในผู้ป่วย Heart failure ระหว่างยา A กับ Enalapril เป็นเวลา 24 เดือน พบว่า HR = 0.80 (95% CI 0.79–0.91), p-value < 0.001 ข้อใดแปลความหมายได้ถูกต้องที่สุด",
     "questionImage": "",
     "choices": [
       "ยา A ลดอัตราการตายได้มากกว่า Enalapril ร้อยละ 80%",
@@ -336269,29 +336913,29 @@ window.QUIZ_OFFLINE_DB = [
     "itemNo": 230,
     "category": "1. Law & Regulations Ethics",
     "topic": "1. Law & Regulations Ethics",
-    "subtopic": "1.3 พ.ร.บ. ผลิตภัณฑ์สมุนไพร & เครื่องสำอาง",
+    "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
     "track": "SAP",
     "caseContext": "ตามพระราชบัญญัติยาและประกาศกระทรวงสาธารณสุขว่าด้วยวิธีปฏิบัติทางเภสัชกรรมชุมชน (Good Pharmacy Practice: GPP) ภายในสถานที่ขายยาแผนปัจจุบัน (ร้านยา)",
     "caseStem": "ตามพระราชบัญญัติยาและประกาศกระทรวงสาธารณสุขว่าด้วยวิธีปฏิบัติทางเภสัชกรรมชุมชน (Good Pharmacy Practice: GPP) ภายในสถานที่ขายยาแผนปัจจุบัน (ร้านยา)",
-    "question": "รายการยาในข้อใดจัดเป็นยาอันตราย ที่ 'ไม่สามารถ' นำมาจัดวางในบริเวณพื้นที่บริการตนเอง (Self-service area) เพื่อให้ผู้รับบริการเลือกหยิบได้เอง",
+    "question": "[ย้ายไป 1. Musculoskeleton::349] รายการยาในข้อใดจัดเป็นยาอันตราย ที่ไม่สามารถนำมาจัดวางในบริเวณพื้นที่บริการตนเอง (Self-service area) เพื่อให้ผู้รับบริการเลือกหยิบได้เอง",
     "questionImage": "",
     "choices": [
-      "วิตามินซี (Vitamin C) ขนาด 100 mg แผงละ 10 เม็ด",
-      "ยาเม็ดถ่ายพยาธิ Mebendazole ขนาด 500 mg จำนวน 1 เม็ด",
+      "วิตามินซี (Vitamin C) ขนาด 100 mg แผงละ 10 เม็ด (ทะเบียนยาสามัญประจำบ้าน)",
+      "ยาเม็ดถ่ายพยาธิ Mebendazole ขนาด 500 mg จำนวน 1 เม็ด (ยาอันตราย)",
       "ยาน้ำแก้ไอน้ำดำ (Brown mixture) ขนาด 60 ml ทะเบียนยาสามัญประจำบ้าน",
       "ยาพาราเซตามอล (Paracetamol) ขนาด 325 mg แผงละ 10 เม็ด ทะเบียนยาสามัญประจำบ้าน",
       "ยาแก้แพ้แก้เมารถ Dimenhydrinate ขนาด 50 mg จำนวน 2 เม็ด ทะเบียนยาสามัญประจำบ้าน"
     ],
     "answer": 2,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ยาเม็ดถ่ายพยาธิ Mebendazole ขนาด 500 mg จำนวน 1 เม็ด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามหลักเกณฑ์ GPP และกฎหมายยา บริเวณพื้นที่บริการตนเอง (Self-service area) ภายในร้านยา อนุญาตให้วางเฉพาะ ยาสามัญประจำบ้าน (Household remedies), อาหารเสริม, เครื่องสำอาง หรืออุปกรณ์ทางการแพทย์ทั่วไปเท่านั้น โดย ยาถ่ายพยาธิ Mebendazole 500 mg จัดเป็น ยาอันตราย (Dangerous drug) ตามพระราชบัญญัติยา พ.ศ. 2510 จึงต้องจัดเก็บไว้ในบริเวณเฉพาะสำหรับยาอันตราย (พื้นที่หลังเคาน์เตอร์จ่ายยา) และต้องส่งมอบโดยเภสัชกรพร้อมให้คำแนะนำการใช้ยาเท่านั้น ห้ามนำมาวางในบริเวณที่ประชาชนสามารถหยิบได้เองโดยเด็ดขาด<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: วิตามินซีขนาด 100 mg ชนิดเม็ดอม จัดเป็นยาสามัญประจำบ้านแผนปัจจุบันที่วางในพื้นที่บริการตนเองได้<br>• ข้อ ค.: ยาอมสูตรยาสามัญประจำบ้านอนุญาตให้วางในพื้นที่หยิบเองได้ตามเกณฑ์ GPP<br>• ข้อ ง.: ผงถ่านกัมมันต์สูตรยาสามัญประจำบ้านสามารถวางในพื้นที่บริการตนเองได้<br>• ข้อ จ.: โพวิโดนไอโอดีนสูตรยาสามัญประจำบ้านจัดเป็นยาใช้ภายนอกที่วางในพื้นที่บริการตนเองได้",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 2. ยาเม็ดถ่ายพยาธิ Mebendazole ขนาด 500 mg จำนวน 1 เม็ด<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามหลักเกณฑ์ GPP และกฎหมายยา บริเวณพื้นที่บริการตนเอง (Self-service area) ภายในร้านยา อนุญาตให้วางเฉพาะยาสามัญประจำบ้าน, อาหารเสริม, เครื่องสำอาง หรืออุปกรณ์ทางการแพทย์ทั่วไปเท่านั้น โดยยาถ่ายพยาธิ Mebendazole 500 mg จัดเป็นยาอันตราย (Dangerous drug) ตามพระราชบัญญัติยา พ.ศ. 2510 จึงต้องจัดเก็บไว้ในบริเวณเฉพาะสำหรับยาอันตราย และต้องส่งมอบโดยเภสัชกรพร้อมให้คำแนะนำ ห้ามนำมาวางในบริเวณที่ประชาชนหยิบเอง<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 1.: วิตามินซีขนาด 100 mg ชนิดเม็ดอม จัดเป็นยาสามัญประจำบ้านแผนปัจจุบันที่วางในพื้นที่บริการตนเองได้<br>• ข้อ 3.: ยาน้ำแก้ไอน้ำดำสูตรทะเบียนยาสามัญประจำบ้านอนุญาตให้วางในพื้นที่หยิบเองได้ตามเกณฑ์ GPP<br>• ข้อ 4.: ยาพาราเซตามอลขนาด 325 mg สูตรยาสามัญประจำบ้านสามารถวางในพื้นที่บริการตนเองได้<br>• ข้อ 5.: ยาแก้แพ้แก้เมารถ Dimenhydrinate สูตรยาสามัญประจำบ้านจัดเป็นยาที่อนุญาตให้วางในพื้นที่บริการตนเองได้",
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 34 [CASE_2566_TAPEWORM_01]",
     "examType": "ข้อสอบจริง",
     "examYear": "2566 Day 2",
     "caseGroupId": "CASE_2566_TAPEWORM_01",
-    "caseOrder": 4,
+    "caseOrder": 5,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "1. Pharmacy Laws & Ethics::233",
