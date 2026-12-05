@@ -6610,7 +6610,7 @@
     /* Full-Scale Responsive Battle Stage (Aligned to Painted Arena Pads) */
     .battle-stage {
       position: relative;
-      height: clamp(248px, 40vh, 360px);
+      height: clamp(280px, 48vh, 430px);
       background-color: #86efac;
       background-image: url('./images/battle_bg/bg_meadow.jpg');
       background-size: cover;
@@ -6709,8 +6709,9 @@
     /* Sprites Aligned Directly to Arena Stand Pads */
     .battle-sprite-enemy {
       position: absolute;
-      right: 17%;
-      top: 19%;
+      right: 19%;
+      top: auto;
+      bottom: 32%;
       width: clamp(98px, 14vw, 152px);
       height: clamp(98px, 14vw, 152px);
       object-fit: contain;
@@ -6722,8 +6723,8 @@
     }
     .battle-sprite-player {
       position: absolute;
-      left: 14%;
-      bottom: 4%;
+      left: 13%;
+      bottom: 8%;
       width: clamp(112px, 16vw, 172px);
       height: clamp(112px, 16vw, 172px);
       object-fit: contain;
@@ -6948,6 +6949,13 @@
       image-rendering: pixelated;
       animation: evoGlowPulse 0.7s ease-in-out infinite;
     }
+    .battle-evo-overlay.is-evolving { background:radial-gradient(circle at center,rgba(250,204,21,.97),rgba(37,99,235,.96) 58%,rgba(15,23,42,.98)); }
+    .battle-evo-overlay.is-evolving .battle-evo-sprite { animation:evolutionTransform 1.15s ease-in-out infinite; }
+    .battle-evo-overlay.is-evolving #battleEvoActions { visibility:hidden; }
+    @keyframes evolutionTransform {
+      0%,100% { opacity:.38; transform:scale(.72) rotate(-7deg); filter:brightness(2.5) drop-shadow(0 0 8px #fff); }
+      45%,55% { opacity:1; transform:scale(1.28) rotate(5deg); filter:brightness(3.2) drop-shadow(0 0 28px #fff); }
+    }
     .battle-heal-btn {
       padding: 8px 16px;
       min-height: 40px;
@@ -7140,6 +7148,34 @@
     }
     .battle-starter-card.selected { border-color: #2563eb; background: #eff6ff; }
     .battle-starter-card img { width: 52px; height: 52px; object-fit: contain; image-rendering: pixelated; }
+    .onboard-carousel {
+      display:flex; align-items:center; justify-content:center; gap:clamp(0px,1.5vw,14px);
+      width:min(100%,740px); min-height:160px; padding:4px 0; overflow:hidden;
+      touch-action:pan-y; user-select:none;
+    }
+    .onboard-carousel-card {
+      flex:0 0 clamp(76px,14vw,126px); min-width:0; min-height:116px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+      padding:6px; border:1.5px solid rgba(191,219,254,.55); border-radius:16px;
+      color:#f8fafc; background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(15,23,42,.64));
+      cursor:pointer; opacity:.48; transform:scale(.76); filter:saturate(.65);
+      transition:transform .24s ease,opacity .24s ease,filter .24s ease,background .24s ease,border-color .24s ease;
+    }
+    .onboard-carousel-card img { width:clamp(46px,8vw,72px); height:clamp(46px,8vw,72px); object-fit:contain; image-rendering:pixelated; }
+    .onboard-carousel-card span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; font-weight:700; }
+    .onboard-carousel-card[data-position="-1"], .onboard-carousel-card[data-position="1"] { opacity:.76; transform:scale(.88); filter:saturate(.82); }
+    .onboard-carousel-card[data-position="0"] {
+      flex-basis:clamp(118px,19vw,166px); min-height:152px; opacity:1; transform:scale(1.04);
+      filter:none; border:2px solid #facc15; color:#fff; background:linear-gradient(180deg,rgba(59,130,246,.76),rgba(15,39,92,.92));
+      box-shadow:0 0 0 4px rgba(250,204,21,.18),0 12px 28px rgba(0,0,0,.3); z-index:1;
+    }
+    .onboard-carousel-card[data-position="0"] img { width:clamp(78px,12vw,108px); height:clamp(78px,12vw,108px); }
+    .onboard-carousel-nav { width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid #bfdbfe;background:rgba(255,255,255,.94);color:#1d4ed8;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 3px 10px rgba(15,23,42,.25); }
+    .onboard-carousel-nav:hover { transform:scale(1.06); }
+    .onboard-carousel-stage { display:flex;align-items:center;justify-content:center;gap:8px;width:100%; }
+    .onboard-carousel-meta { display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;max-width:100%; }
+    .onboard-carousel-meta strong { font-size:17px;color:#fde047; }
+    .onboard-carousel-meta span { font-size:12px;color:#e2e8f0; }
 
     .poke-stat-box {
       margin-top: 10px;
@@ -7201,6 +7237,11 @@
       transform: translateY(-1px);
     }
     .gba-move-pill-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pokemon-type-icon { display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;min-width:34px;min-height:16px;vertical-align:middle; }
+    .pokemon-type-icon img { display:block;width:42px;height:16px;object-fit:contain; }
+    .pokemon-type-icon span { color:inherit;font-size:10px;font-weight:800;line-height:1.2; }
+    .battle-type-icon img { width:58px;height:22px; }
+    .gba-move-pill .pokemon-type-icon img { width:36px;height:15px; }
     .gba-move-pill-meta {
       font-size: 10px;
       font-weight: 700;
@@ -7354,15 +7395,15 @@
       .battle-stage:has(.battle-onboarding-overlay.show) { min-height: 360px; height: auto; }
       .battle-hud { padding: 5px 8px; width: 152px; }
       .battle-hud.player { width: 160px; }
-      .battle-sprite-enemy { right: 11%; top: 18%; width: 84px; height: 84px; }
-      .battle-sprite-player { left: 10%; bottom: 4%; width: 96px; height: 96px; }
+      .battle-sprite-enemy { right: 10%; top: auto; bottom: 30%; width: 84px; height: 84px; }
+      .battle-sprite-player { left: 8%; bottom: 7%; width: 96px; height: 96px; }
       .battle-trainer-cutin { max-width: 186px; top: 6px; right: 6px; padding: 5px 7px; }
       .gba-deck { padding: 8px 8px 10px; gap: 6px; }
       .gba-status-banner { padding: 6px 10px; font-size: 12px; }
       .gba-question-box { padding: 10px 12px; }
     }
 
-    /* Pokémon MODE v201 — bright reference-inspired surface and full-screen subviews */
+    /* Pokémon MODE v202 — full-resolution battlefields and game-colored command menu */
     .quiz-battle-arena .battle-frame {
       background: #eaf4ff;
       border: 2px solid #74a9f8;
@@ -7388,7 +7429,14 @@
     .quiz-battle-arena .battle-stage {
       border-bottom: 2px solid #8bb8f7;
       background-color:#b7dcff;
-      background-position:center 58%;
+      background-position:center bottom;
+      background-size:cover;
+    }
+    @media (min-width:641px) {
+      .quiz-battle-arena .battle-sprite-enemy { bottom:41%; }
+    }
+    @media (max-width:640px) {
+      .quiz-battle-arena .battle-sprite-enemy { bottom:25%; }
     }
     .quiz-battle-arena .battle-hud {
       border:2px solid #8ab5f7;
@@ -7422,11 +7470,16 @@
       border-color:#1b4fa9;
       box-shadow:0 4px 12px rgba(37,99,235,.28);
     }
-    .quiz-battle-arena .gba-cmd-btn.cmd-fight,
-    .quiz-battle-arena .gba-cmd-btn.cmd-bag,
-    .quiz-battle-arena .gba-cmd-btn.cmd-pokemon,
-    .quiz-battle-arena .gba-cmd-btn.cmd-mart,
-    .quiz-battle-arena .gba-cmd-btn.cmd-trainer { color:#17458f; }
+    .quiz-battle-arena .gba-cmd-btn.cmd-fight { color:#be123c; background:linear-gradient(180deg,#fff7f8,#ffe4e8); border-color:#f7a5b4; }
+    .quiz-battle-arena .gba-cmd-btn.cmd-bag { color:#a65300; background:linear-gradient(180deg,#fffdf2,#fff0c2); border-color:#efca62; }
+    .quiz-battle-arena .gba-cmd-btn.cmd-pokemon { color:#047857; background:linear-gradient(180deg,#f2fff8,#d5f8e6); border-color:#8addb3; }
+    .quiz-battle-arena .gba-cmd-btn.cmd-mart { color:#1d4ed8; background:linear-gradient(180deg,#f5f9ff,#dceaff); border-color:#9abcf6; }
+    .quiz-battle-arena .gba-cmd-btn.cmd-trainer { color:#6d28d9; background:linear-gradient(180deg,#fbf8ff,#eadeff); border-color:#bea2f4; }
+    .quiz-battle-arena .gba-cmd-btn.cmd-fight.active-tab { background:linear-gradient(180deg,#fb7185,#e11d48); border-color:#9f1239; color:#fff; box-shadow:0 4px 12px rgba(225,29,72,.3); }
+    .quiz-battle-arena .gba-cmd-btn.cmd-bag.active-tab { background:linear-gradient(180deg,#fbbf24,#d97706); border-color:#92400e; color:#fff; box-shadow:0 4px 12px rgba(217,119,6,.3); }
+    .quiz-battle-arena .gba-cmd-btn.cmd-pokemon.active-tab { background:linear-gradient(180deg,#34d399,#059669); border-color:#065f46; color:#fff; box-shadow:0 4px 12px rgba(5,150,105,.3); }
+    .quiz-battle-arena .gba-cmd-btn.cmd-mart.active-tab { background:linear-gradient(180deg,#60a5fa,#2563eb); border-color:#1e40af; color:#fff; box-shadow:0 4px 12px rgba(37,99,235,.3); }
+    .quiz-battle-arena .gba-cmd-btn.cmd-trainer.active-tab { background:linear-gradient(180deg,#a78bfa,#7c3aed); border-color:#5b21b6; color:#fff; box-shadow:0 4px 12px rgba(124,58,237,.3); }
     .quiz-battle-arena .gba-question-box,
     .quiz-battle-arena .gba-action-panel {
       border:1.5px solid #a9c8f3;
@@ -7499,7 +7552,7 @@
       background:rgba(226,240,255,.88);
       backdrop-filter:blur(7px);
     }
-    .quiz-battle-arena #battleOnboardTitle { color:#17458f !important; }
+    .quiz-battle-arena #battleOnboardTitle { color:#fff !important; text-shadow:0 2px 4px rgba(10,34,84,.8); }
     .quiz-battle-arena #battleOnboardBody > div {
       color:#284a7d !important;
       border-color:#a9c8f3 !important;
@@ -7508,6 +7561,20 @@
     }
     .quiz-battle-arena #battleOnboardBody div[style*="text-align:left"] div { color:#284a7d !important; }
     .quiz-battle-arena #battleOnboardBody div[style*="text-align:left"] div:first-child { color:#17458f !important; }
+    .quiz-battle-arena .battle-onboarding-overlay { background:linear-gradient(135deg,rgba(10,34,84,.78),rgba(21,72,143,.72)); }
+    .quiz-battle-arena #battleOnboardBody > .onboard-carousel-stage,
+    .quiz-battle-arena #battleOnboardBody > .onboard-carousel-meta {
+      background:transparent !important;border:0 !important;box-shadow:none !important;padding:0 !important;
+    }
+    .quiz-battle-arena .battle-onboarding-overlay > div:first-child { max-width:100%; overflow-wrap:anywhere; }
+    .quiz-battle-arena .gba-question-box *,
+    .quiz-battle-arena .gba-action-panel *,
+    .quiz-battle-arena .battle-subview-heading * { min-width:0; }
+    .quiz-battle-arena .gba-q-text,
+    .quiz-battle-arena .gba-move-btn,
+    .quiz-battle-arena .gba-item-card,
+    .quiz-battle-arena .battle-onboarding-overlay,
+    .quiz-battle-arena .battle-evo-overlay { overflow-wrap:anywhere; word-break:normal; }
     .battle-subview-heading { display:none; }
     .battle-subview-heading-title { color:#173873; font-size:15px; font-weight:800; }
     .battle-subview-heading .gba-item-btn { min-height:36px; margin:0; }
@@ -7523,7 +7590,7 @@
       flex:1;
       min-height:0;
       overflow:auto;
-      background-image:linear-gradient(180deg,rgba(239,247,255,.86),rgba(219,234,254,.93)),url('./images/battle_bg/ref_sky.jpg');
+      background-image:linear-gradient(180deg,rgba(239,247,255,.78),rgba(219,234,254,.86)),url('./images/battle_bg/bg_meadow.jpg');
       background-size:cover;
       background-position:center;
     }
@@ -7568,7 +7635,7 @@
       padding:12px 14px;
       border:1px solid #a5c6f4;
       border-radius:16px;
-      background-image:linear-gradient(90deg,rgba(229,241,255,.96),rgba(229,241,255,.6)),url('./images/battle_bg/ref_sky.jpg');
+      background-image:linear-gradient(90deg,rgba(229,241,255,.88),rgba(229,241,255,.38)),url('./images/battle_bg/bg_meadow.jpg');
       background-size:cover;
       background-position:center 42%;
     }
@@ -7629,6 +7696,21 @@
       .quiz-battle-arena.battle-arena--subview .gba-deck { padding:8px; }
       .quiz-battle-arena.battle-arena--subview .gba-action-panel { padding:10px; }
       .quiz-battle-arena .gba-cmd-btn { border-radius:10px; min-height:42px; font-size:10.5px; }
+      .onboard-carousel { min-height:128px; gap:0; }
+      .onboard-carousel-card { flex-basis:64px; min-height:100px; padding:3px; border-radius:12px; }
+      .onboard-carousel-card img { width:42px;height:42px; }
+      .onboard-carousel-card span { font-size:9px; }
+      .onboard-carousel-card[data-position="0"] { flex-basis:112px;min-height:126px; }
+      .onboard-carousel-card[data-position="0"] img { width:78px;height:78px; }
+      .onboard-carousel-card[data-position="-2"], .onboard-carousel-card[data-position="2"] { display:none; }
+      .onboard-carousel-nav { width:32px;height:32px;flex-basis:32px;font-size:19px; }
+      .onboard-carousel-meta strong { font-size:15px; }
+      .onboard-carousel-meta span { font-size:11px; }
+      .quiz-battle-arena .battle-onboarding-overlay { padding:10px 8px; gap:6px; }
+      .quiz-battle-arena .battle-evo-sprite { width:96px;height:96px; }
+      .quiz-battle-arena .gba-question-box { padding:9px 10px; }
+      .quiz-battle-arena .gba-q-text { font-size:14px;line-height:1.5; }
+      .quiz-battle-arena .gba-move-btn { padding:8px 9px;font-size:12px; }
       .battle-fly-modal-card { padding:10px !important; border-radius:17px !important; }
       #battleFlyZonesList { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px !important; }
       .battle-fly-card-art { min-height:82px; }
@@ -8518,7 +8600,7 @@
             <div style="font-size:15px; font-weight:700; color:#fde047;" id="battleEvoTitle">กำลังจะวิวัฒนาการ!</div>
             <img class="battle-evo-sprite" id="battleEvoSprite" src="" alt="Evolution">
             <div style="font-size:13px; color:#e2e8f0;" id="battleEvoDesc">ต้องการให้วิวัฒนาการเป็นร่างใหม่หรือไม่?</div>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+            <div id="battleEvoActions" style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
               <button type="button" class="battle-heal-btn" style="background:#16a34a; border-color:#86efac;" onclick="confirmPendingEvolution(true)">วิวัฒนาการ</button>
               <button type="button" class="battle-heal-btn" style="background:#334155; border-color:#94a3b8;" onclick="confirmPendingEvolution(false)">ยกเลิก</button>
             </div>
@@ -27272,6 +27354,22 @@ const TYPE_LEARNSETS = {
   Fairy: [{ lv: 5, move: 'Psybeam' }, { lv: 10, move: 'Calm Mind' }, { lv: 16, move: 'Dazzling Gleam' }, { lv: 24, move: 'Moonblast' }, { lv: 34, move: 'Recover' }]
 };
 
+const TYPE_ICON_ID = {
+  Normal: 1, Fighting: 2, Flying: 3, Poison: 4, Ground: 5, Rock: 6,
+  Bug: 7, Ghost: 8, Steel: 9, Fire: 10, Water: 11, Grass: 12,
+  Electric: 13, Psychic: 14, Ice: 15, Dragon: 16, Dark: 17, Fairy: 18
+};
+const TYPE_ICON_URL = typeName => {
+  const type = String(typeName || 'Normal').split('/')[0].trim();
+  const id = TYPE_ICON_ID[type] || 1;
+  return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-ix/scarlet-violet/${id}.png`;
+};
+function typeIconMarkup(typeName, extraClass = '') {
+  const type = String(typeName || 'Normal').split('/')[0].trim();
+  const text = escapeHtml(type);
+  return `<span class="pokemon-type-icon${extraClass ? ` ${extraClass}` : ''}" title="${text}"><img src="${TYPE_ICON_URL(type)}" alt="${text}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false;"><span hidden>${text}</span></span>`;
+}
+
 const TYPE_STYLE_MAP = {
   Normal: { bg: '#f1f5f9', border: '#94a3b8', text: '#334155', active: '#475569' },
   Fire: { bg: '#fff7ed', border: '#f97316', text: '#c2410c', active: '#ea580c' },
@@ -28182,9 +28280,12 @@ function getBattleFlyArtwork(city, regionIdx, cityIdx) {
 }
 
 function getBattleStageArtwork(stageMeta) {
-  if (!stageMeta) return 'ref_route.jpg';
-  if (stageMeta.mode === 'league' || stageMeta.mode === 'gym') return 'ref_arena.jpg';
-  return getBattleFlyArtwork(stageMeta.city, stageMeta.regionIdx, stageMeta.cityIdx);
+  if (!stageMeta) return 'bg_meadow.jpg';
+  if (stageMeta.mode === 'league') return 'bg_league.jpg';
+  if (stageMeta.mode === 'gym') return 'bg_gym.jpg';
+  const supportedBattlefields = new Set(['bg_meadow.jpg', 'bg_forest.jpg', 'bg_lake.jpg', 'bg_cave.jpg']);
+  const biome = String(stageMeta.biome || (stageMeta.city && stageMeta.city.biome) || 'bg_meadow.jpg');
+  return supportedBattlefields.has(biome) ? biome : 'bg_meadow.jpg';
 }
 
 function openBattleFlyModal() {
@@ -28893,6 +28994,53 @@ function previewOnboardStarter(id) {
   syncBattleModeUI();
 }
 
+function renderOnboardCarousel(items, selectedIndex, onSelect) {
+  if (!Array.isArray(items) || !items.length) return '';
+  const total = items.length;
+  const radius = Math.min(2, Math.floor((total - 1) / 2));
+  const cards = [];
+  for (let offset = -radius; offset <= radius; offset++) {
+    const idx = (selectedIndex + offset + total) % total;
+    const item = items[idx];
+    cards.push(`<button type="button" class="onboard-carousel-card${offset === 0 ? ' selected' : ''}" data-position="${offset}" aria-label="เลือก ${item.name}" onclick="${onSelect(item)}">
+      <img src="${item.sprite}" alt="${item.name}" onerror="this.onerror=null;this.style.visibility='hidden';">
+      <span>${item.name}</span>
+    </button>`);
+  }
+  return `<div class="onboard-carousel-stage"><button type="button" class="onboard-carousel-nav" aria-label="ก่อนหน้า" onclick="shiftOnboardCarousel(-1)">‹</button><div class="onboard-carousel" aria-label="เลื่อนเลือกตัวละคร" ontouchstart="beginOnboardCarouselTouch(event)" ontouchend="endOnboardCarouselTouch(event)">${cards.join('')}</div><button type="button" class="onboard-carousel-nav" aria-label="ถัดไป" onclick="shiftOnboardCarousel(1)">›</button></div>`;
+}
+
+let _onboardCarouselTouchX = null;
+function beginOnboardCarouselTouch(event) {
+  _onboardCarouselTouchX = event.changedTouches && event.changedTouches[0] ? event.changedTouches[0].clientX : null;
+}
+function endOnboardCarouselTouch(event) {
+  if (_onboardCarouselTouchX == null) return;
+  const endX = event.changedTouches && event.changedTouches[0] ? event.changedTouches[0].clientX : _onboardCarouselTouchX;
+  const deltaX = endX - _onboardCarouselTouchX;
+  _onboardCarouselTouchX = null;
+  if (Math.abs(deltaX) >= 32) {
+    event.preventDefault();
+    shiftOnboardCarousel(deltaX < 0 ? 1 : -1);
+  }
+}
+
+function shiftOnboardCarousel(direction) {
+  const step = battleState.onboardStep || 1;
+  if (step === 1) {
+    const avatars = TRAINER_AVATARS;
+    const current = Math.max(0, avatars.findIndex(a => a.slug === battleState.trainerAvatar));
+    const next = (current + direction + avatars.length) % avatars.length;
+    selectOnboardAvatar(avatars[next].slug);
+    return;
+  }
+  const region = battleState.onboardRegionFilter || 'Kanto';
+  const starters = REGIONAL_STARTERS.filter(s => s.region === region);
+  const current = Math.max(0, starters.findIndex(s => s.id === battleState.previewStarterId));
+  const next = (current + direction + starters.length) % starters.length;
+  if (starters[next]) previewOnboardStarter(starters[next].id);
+}
+
 function chooseFirstStarter(id) {
   const s = REGIONAL_STARTERS.find(x => x.id === id);
   if (!s || battleState.starterChosen) return;
@@ -28961,16 +29109,12 @@ function syncBattleModeUI() {
         if (step === 1) {
           if (titleEl) titleEl.textContent = 'ขั้นตอน 1/2: เลือกตัวละคร Trainer ของคุณ';
           const curAv = TRAINER_AVATARS.find(a => a.slug === battleState.trainerAvatar) || TRAINER_AVATARS[0];
-          const avatarsHtml = TRAINER_AVATARS.map(a => `
-            <button type="button" class="battle-starter-card${battleState.trainerAvatar === a.slug ? ' selected' : ''}" style="padding:3px;" onclick="selectOnboardAvatar('${a.slug}')">
-              <img src="${TRAINER_SPRITE(a.slug)}" alt="${a.name}" style="width:30px;height:30px;">
-              <span style="font-size:10px;">${a.name}</span>
-            </button>`).join('');
-          body.innerHTML = `<div style="display:flex;align-items:center;gap:12px;padding:5px 14px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:10px;">
-              <img src="${TRAINER_SPRITE(curAv.slug)}" alt="${curAv.name}" style="width:58px;height:58px;image-rendering:pixelated;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.5));">
-              <div style="text-align:left;"><div style="font-size:14px;font-weight:700;color:#fde047;">Trainer ${curAv.name}</div><div style="font-size:11px;color:#cbd5e1;">พร้อมออกผจญภัยกับคู่หู Lv.1</div></div>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(5,minmax(56px,1fr));gap:5px;width:100%;max-width:500px;">${avatarsHtml}</div>
+          const avatarIndex = Math.max(0, TRAINER_AVATARS.findIndex(a => a.slug === curAv.slug));
+          const carouselHtml = renderOnboardCarousel(TRAINER_AVATARS.map(a => ({
+            id: a.slug, name: a.name, sprite: TRAINER_SPRITE(a.slug)
+          })), avatarIndex, item => `selectOnboardAvatar('${item.id}')`);
+          body.innerHTML = `${carouselHtml}
+            <div class="onboard-carousel-meta"><strong>Trainer ${curAv.name}</strong><span>พร้อมออกผจญภัยกับคู่หู Lv.1</span></div>
             <button type="button" class="battle-heal-btn" style="background:#2563eb;border-color:#93c5fd;padding:6px 14px;min-height:36px;" onclick="setOnboardStep(2)">ถัดไป: เลือก Starter →</button>`;
         } else {
           if (titleEl) titleEl.textContent = 'ขั้นตอน 2/2: เลือก Starter คู่หูตัวแรก (Gen 1–9)';
@@ -28978,33 +29122,21 @@ function syncBattleModeUI() {
           const curReg = battleState.onboardRegionFilter || 'Kanto';
           const regStarters = REGIONAL_STARTERS.filter(s => s.region === curReg);
           const previewMon = REGIONAL_STARTERS.find(s => s.id === battleState.previewStarterId) || regStarters[0];
-          const isGen1to5 = previewMon.id <= 649;
-          const previewSpriteUrl = isGen1to5
-            ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/animated/${previewMon.id}.gif`
-            : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/${previewMon.id}.gif`;
-          const fallbackPng = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${previewMon.id}.png`;
-
           const regTabsHtml = regList.map((r, idx) => `
             <button type="button" class="gba-item-btn${curReg === r ? ' primary' : ''}" style="margin:0;padding:3px 8px;font-size:11px;min-height:28px;" onclick="setOnboardRegion('${r}')">G${idx + 1} ${r}</button>`).join('');
-          const startersHtml = regStarters.map(s => `
-            <button type="button" class="battle-starter-card${s.id === previewMon.id ? ' selected' : ''}" style="padding:5px;" onclick="previewOnboardStarter(${s.id})">
-              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${s.id}.png" alt="${s.name}" style="width:40px;height:40px;">
-              <span>${s.name}</span>
-            </button>`).join('');
+          const starterIndex = Math.max(0, regStarters.findIndex(s => s.id === previewMon.id));
+          const starterCarouselHtml = renderOnboardCarousel(regStarters.map(s => ({
+            id: s.id, name: s.name,
+            sprite: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${s.id}.png`
+          })), starterIndex, item => `previewOnboardStarter(${item.id})`);
 
-          body.innerHTML = `<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;">${regTabsHtml}</div>
-            <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:6px 14px;background:radial-gradient(circle,rgba(250,204,21,0.18),rgba(15,23,42,0.5));border:1px solid rgba(250,204,21,0.45);border-radius:12px;">
-              <img src="${previewSpriteUrl}" onerror="this.onerror=null;this.src='${fallbackPng}';" alt="${previewMon.name}" style="width:92px;height:92px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 8px 12px rgba(0,0,0,0.5));">
-              <div style="text-align:left;">
-                <div style="font-size:16px;font-weight:800;color:#fde047;">${previewMon.name} <span style="font-size:11.5px;color:#e2e8f0;">Lv.1</span></div>
-                <div style="font-size:12px;color:#cbd5e1;">ธาตุ: <b>${previewMon.type}</b> · ภาค ${previewMon.region}</div>
-                <div style="display:flex;gap:6px;margin-top:8px;">
-                  <button type="button" class="gba-item-btn" style="margin:0;" onclick="setOnboardStep(1)">← เปลี่ยนตัวละคร</button>
-                  <button type="button" class="battle-heal-btn" style="background:#16a34a;border-color:#86efac;padding:6px 14px;min-height:34px;" onclick="chooseFirstStarter(${previewMon.id})">เลือก ${previewMon.name}!</button>
-                </div>
-              </div>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(3,minmax(88px,120px));gap:8px;justify-content:center;">${startersHtml}</div>`;
+          body.innerHTML = `<div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:center;width:100%;">${regTabsHtml}</div>
+            ${starterCarouselHtml}
+            <div class="onboard-carousel-meta"><strong>${previewMon.name} <span style="font-size:12px;color:#e2e8f0;">Lv.1</span></strong><span>ธาตุ: ${previewMon.type} · ภาค ${previewMon.region}</span></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:2px;">
+              <button type="button" class="gba-item-btn" style="margin:0;" onclick="setOnboardStep(1)">← เปลี่ยนตัวละคร</button>
+              <button type="button" class="battle-heal-btn" style="background:#16a34a;border-color:#86efac;padding:6px 14px;min-height:34px;" onclick="chooseFirstStarter(${previewMon.id})">เลือก ${previewMon.name}!</button>
+            </div>`;
         }
       }
     }
@@ -29093,7 +29225,7 @@ function syncBattleModeUI() {
 
   document.getElementById('battlePlayerName').textContent = mon.name;
   document.getElementById('battlePlayerLv').textContent = `Lv.${mon.level}`;
-  document.getElementById('battlePlayerType').textContent = mon.type || 'Normal';
+  document.getElementById('battlePlayerType').innerHTML = typeIconMarkup(mon.type, 'battle-type-icon');
   const pFill = document.getElementById('battlePlayerHpFill');
   pFill.style.width = `${pPct}%`;
   pFill.className = getHpBarClass(pPct);
@@ -29105,7 +29237,7 @@ function syncBattleModeUI() {
 
   document.getElementById('battleEnemyName').textContent = e.ownerLabel ? `${e.ownerLabel}: ${e.name}` : e.name;
   document.getElementById('battleEnemyLv').textContent = `Lv.${e.level}`;
-  document.getElementById('battleEnemyType').textContent = e.type || 'Normal';
+  document.getElementById('battleEnemyType').innerHTML = typeIconMarkup(e.type, 'battle-type-icon');
   const eShiny = document.getElementById('battleEnemyShiny');
   if (eShiny) eShiny.style.display = e.isShiny ? 'inline-block' : 'none';
   const rBadge = document.getElementById('battleEnemyRarity');
@@ -29267,6 +29399,7 @@ function renderGbaActiveTabContent() {
       const st = TYPE_STYLE_MAP[m.type] || TYPE_STYLE_MAP.Normal;
       const pillStyle = `--mv-bg:${st.bg};--mv-border:${st.border};--mv-text:${st.text};--mv-active:${st.active};${m.pp <= 0 ? 'opacity:0.55;' : ''}`;
       moveStripHtml += `<button type="button" class="gba-move-pill${isAct ? ' active' : ''}" style="${pillStyle}" onclick="selectPartnerMove(${idx})" title="${m.desc || `${m.type} · Power ${m.power}`}">
+        ${typeIconMarkup(m.type)}
         <span class="gba-move-pill-name">${m.name}</span>
         <span class="gba-move-pill-meta">${meta}</span>
       </button>`;
@@ -29378,7 +29511,7 @@ function renderGbaActiveTabContent() {
     const switchNote = (activeMon && activeMon.hp > 0 && !isCurrentActive) ? 'เปลี่ยนตัว (ศัตรูตีฟรี 1 เทิร์น)' : 'ส่งลงสู้';
     const upcomingMoves = inspMon ? getUpcomingMovesForMon(inspMon) : [];
     const upcomingHtml = upcomingMoves.length
-      ? `<div style="margin-top:4px;padding-top:4px;border-top:1px dashed #cbd5e1;color:#475569;"><b>ท่าที่กำลังจะได้เรียน:</b> ${upcomingMoves.map(u => `Lv.${u.lv} <b>${u.move.name}</b> (${u.move.type}${u.move.power ? ` · Pow ${u.move.power}` : ''}: ${u.move.desc || ''})`).join(' · ')}</div>`
+      ? `<div style="margin-top:4px;padding-top:4px;border-top:1px dashed #cbd5e1;color:#475569;"><b>ท่าที่กำลังจะได้เรียน:</b> ${upcomingMoves.map(u => `Lv.${u.lv} ${typeIconMarkup(u.move.type)} <b>${u.move.name}</b>${u.move.power ? ` · Pow ${u.move.power}` : ''}: ${u.move.desc || ''}`).join(' · ')}</div>`
       : '';
     const statHtml = inspMon ? `<div class="poke-stat-box">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
@@ -29403,7 +29536,7 @@ function renderGbaActiveTabContent() {
       </div>
       <div style="font-size:11px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:6px 8px;display:grid;gap:3px;">
         <div style="font-weight:700;color:#0f172a;">ท่าที่จำได้ (${getMonMoves(inspMon).length}/4) · Exp. Share 50%</div>
-        ${getMonMoves(inspMon).map(mv => { const info = formatDetailedMoveDesc(mv, battleState.enemy && battleState.enemy.type); return `<div>• <b>${mv.name}</b> (${mv.type}) — <span style="color:#475569;">${info.baseLine}</span><br><span style="color:#64748b;padding-left:10px;">${info.detail}</span></div>`; }).join('')}
+        ${getMonMoves(inspMon).map(mv => { const info = formatDetailedMoveDesc(mv, battleState.enemy && battleState.enemy.type); return `<div>• ${typeIconMarkup(mv.type)} <b>${mv.name}</b> — <span style="color:#475569;">${info.baseLine}</span><br><span style="color:#64748b;padding-left:10px;">${info.detail}</span></div>`; }).join('')}
         ${upcomingHtml}
       </div>
       <button type="button" class="gba-item-btn primary" ${isCurrentActive || inspMon.hp <= 0 ? 'disabled' : ''} onclick="switchActiveParty(${battleState.inspectedPartyIdx})">${isCurrentActive ? 'กำลังสู้ในสนาม' : (inspMon.hp <= 0 ? 'หมดสติ' : switchNote)}</button>
@@ -29987,27 +30120,51 @@ function showEvolutionPrompt(partyIdx, mon, target) {
 
 function confirmPendingEvolution(accept) {
   const overlay = document.getElementById('battleEvoOverlay');
-  if (overlay) overlay.classList.remove('show');
   if (!_pendingEvolution) return;
-  const mon = battleState.party[_pendingEvolution.partyIdx];
-  if (mon) {
-    if (accept) {
-      mon.id = _pendingEvolution.toId;
-      mon.name = _pendingEvolution.toName;
+  const pending = _pendingEvolution;
+  const mon = battleState.party[pending.partyIdx];
+  if (!mon) {
+    if (overlay) overlay.classList.remove('show', 'is-evolving');
+    _pendingEvolution = null;
+    return;
+  }
+  if (accept) {
+    if (!overlay || overlay.classList.contains('is-evolving')) return;
+    const sprite = document.getElementById('battleEvoSprite');
+    const title = document.getElementById('battleEvoTitle');
+    const desc = document.getElementById('battleEvoDesc');
+    overlay.classList.add('is-evolving');
+    if (title) title.textContent = `${pending.fromName} กำลังเปลี่ยนร่าง!`;
+    if (desc) desc.textContent = 'แสงแห่งวิวัฒนาการกำลังสว่างขึ้น';
+    playBattleSfx('victory');
+    setTimeout(() => {
+      if (_pendingEvolution !== pending || !sprite) return;
+      sprite.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pending.toId}.png`;
+      if (title) title.textContent = `วิวัฒนาการเป็น ${pending.toName} สำเร็จ!`;
+      if (desc) desc.textContent = 'รูปร่างใหม่พร้อมออกผจญภัยแล้ว';
+    }, 650);
+    setTimeout(() => {
+      if (_pendingEvolution !== pending) return;
+      mon.id = pending.toId;
+      mon.name = pending.toName;
       ensureMonStats(mon);
       mon.hp = mon.maxHp;
       battleState.caughtMap[mon.id] = { id: mon.id, name: mon.name, type: mon.type };
       markPokemonSeen(mon.id, mon.name, mon.type);
       prefetchEvoChainForId(mon.id);
       prefetchPokeApiMovesForId(mon.id, mon.type);
-      playBattleSfx('victory');
       playPokemonCry(mon.id);
-      setBattleDialog(`ยินดีด้วย! ${_pendingEvolution.fromName} วิวัฒนาการเป็น ${mon.name} แล้ว!`);
-    } else {
-      mon.declinedEvoLv = mon.level;
-      setBattleDialog(`${mon.name} ยกเลิกการวิวัฒนาการในเลเวลนี้`);
-    }
+      setBattleDialog(`ยินดีด้วย! ${pending.fromName} วิวัฒนาการเป็น ${mon.name} แล้ว!`);
+      overlay.classList.remove('show', 'is-evolving');
+      _pendingEvolution = null;
+      saveBattleState();
+      syncBattleModeUI();
+    }, 1750);
+    return;
   }
+  if (overlay) overlay.classList.remove('show', 'is-evolving');
+  mon.declinedEvoLv = mon.level;
+  setBattleDialog(`${mon.name} ยกเลิกการวิวัฒนาการในเลเวลนี้`);
   _pendingEvolution = null;
   saveBattleState();
   syncBattleModeUI();
@@ -30034,7 +30191,7 @@ function openMonZoomModal(source, idx) {
     <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;background:radial-gradient(circle,#eff6ff 0%,#e2e8f0 100%);border-radius:12px;border:1px solid #cbd5e1;">
       <img id="monZoomAnimSprite" src="${MINI_FALLBACK(mon.id)}" alt="${mon.name}" style="width:136px;height:136px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 8px 12px rgba(15,23,42,0.25));">
       <div style="margin-top:6px;display:flex;align-items:center;gap:8px;font-size:12px;color:#334155;flex-wrap:wrap;justify-content:center;">
-        <span>ธาตุ: <b>${typesStr}</b>${bst ? ` · BST ${bst}` : ''} · ${(POKEMON_NATURES.find(n => n.name === mon.nature) || {}).label || mon.nature || 'Hardy'}</span>
+        <span>ธาตุ: ${typesStr.split('/').map(t => typeIconMarkup(t)).join(' ')} <b>${typesStr}</b>${bst ? ` · BST ${bst}` : ''} · ${(POKEMON_NATURES.find(n => n.name === mon.nature) || {}).label || mon.nature || 'Hardy'}</span>
         <button type="button" class="gba-item-btn" style="margin:0;padding:2px 8px;font-size:11px;min-height:24px;" onclick="playPokemonCry(${mon.id})">ฟังเสียงร้อง</button>
       </div>
       <div style="font-size:11px;color:#475569;margin-top:2px;">Ability: <b>${(ABILITY_META[mon.ability] || {}).name || mon.ability}</b> — ${(ABILITY_META[mon.ability] || {}).desc || ''}</div>
@@ -30049,7 +30206,7 @@ function openMonZoomModal(source, idx) {
     </div>
     <div style="font-size:11.5px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px;display:grid;gap:4px;max-height:160px;overflow-y:auto;">
       <b style="color:#0f172a;">ท่าที่จำได้ (${getMonMoves(mon).length}/4)</b>
-      ${getMonMoves(mon).map(mv => { const info = formatDetailedMoveDesc(mv, battleState.enemy && battleState.enemy.type); return `<div>• <b>${mv.name}</b> (${mv.type}) — ${info.baseLine}<br><span style="color:#64748b;padding-left:10px;">${info.detail}</span></div>`; }).join('')}
+      ${getMonMoves(mon).map(mv => { const info = formatDetailedMoveDesc(mv, battleState.enemy && battleState.enemy.type); return `<div>• ${typeIconMarkup(mv.type)} <b>${mv.name}</b> — ${info.baseLine}<br><span style="color:#64748b;padding-left:10px;">${info.detail}</span></div>`; }).join('')}
     </div>
     ${source === 'box' ? `<button type="button" class="gba-item-btn primary" onclick="closeMonZoomModal();swapBoxWithParty(${idx});">ย้าย ${mon.name} เข้าทีมปัจจุบัน</button>` : ''}`;
   modal.style.display = 'flex';
@@ -30076,7 +30233,7 @@ function showMoveLearnOverlay(partyIdx, mon, newMove) {
   title.textContent = `${mon.name} ต้องการเรียนรู้ท่า ${newMove.name}!`;
   desc.innerHTML = `<div style="background:rgba(255,255,255,0.12);border:1.5px solid rgba(250,204,21,0.7);border-radius:8px;padding:8px 10px;margin:4px 0 6px;text-align:left;">
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        <span style="padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;background:${stNew.active};color:#fff;">${newMove.type}</span>
+        <span style="padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;background:${stNew.active};color:#fff;display:inline-flex;align-items:center;gap:4px;">${typeIconMarkup(newMove.type)} ${newMove.type}</span>
         <b style="color:#fff;">${newMove.name}</b>
       </div>
       <div style="font-size:11px;color:#fde047;margin-top:3px;">${newInfo.baseLine}</div>
@@ -30086,7 +30243,7 @@ function showMoveLearnOverlay(partyIdx, mon, newMove) {
   slots.innerHTML = mon.moves.map((m, i) => {
     const mInfo = formatDetailedMoveDesc(m, enemyType);
     return `<button type="button" class="gba-item-btn" style="margin:0;padding:8px;text-align:left;" onclick="learnMoveInSlot(${i})">
-      <b>${m.name}</b> <span style="font-size:10px;color:#475569;">(${m.type})</span><br>
+      ${typeIconMarkup(m.type)} <b>${m.name}</b> <span style="font-size:10px;color:#475569;">${m.type}</span><br>
       <span style="font-size:10px;color:#334155;">${mInfo.baseLine}</span><br>
       <span style="font-size:10.5px;color:#64748b;">${mInfo.detail}</span>
     </button>`;
