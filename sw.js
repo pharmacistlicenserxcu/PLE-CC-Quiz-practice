@@ -1,8 +1,23 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v216';
+const CACHE_NAME = 'ple-cc-quiz-practice-v217';
 const GYM_BADGE_REGIONS = ['kanto', 'johto', 'hoenn', 'sinnoh', 'unova', 'kalos', 'alola', 'galar', 'paldea'];
+const CHAOS_PURPLE_ASSETS = [
+  ...Array.from({ length: 34 }, (_, i) => `./assets/chaos_purple/battle_platforms/plat_${String(i).padStart(3, '0')}.png`),
+  ...Array.from({ length: 21 }, (_, i) => `./assets/chaos_purple/items/item_${String(i).padStart(3, '0')}.png`),
+  ...Array.from({ length: 53 }, (_, i) => `./assets/chaos_purple/party_icons/poke_${String(i).padStart(3, '0')}.png`),
+  ...Array.from({ length: 40 }, (_, i) => `./assets/chaos_purple/sfx/sfx_${String(i + 1).padStart(2, '0')}_000.wav`),
+  ...[
+    'anime_theme.json', 'gym_battle.json', 'pallet_town.json', 'pokemon_center.json', 'route_1.json', 'title_screen.json',
+    'bike_theme.mid', 'crystal_gym.mid', 'dppt_route_201.mid', 'frlg_gym_guitar.mid', 'frlg_gym_leader.mid',
+    'frlg_gym_piano.mid', 'frlg_gym_theme_piano.mid', 'frlg_route1_adv.mid', 'goldenrod_city.mid',
+    'goldenrod_violin.mid', 'oras_ending.mid', 'pokemon_classic.mid', 'pokemon_snap.mid', 'pokemon_theme_classic.mid',
+    'route_100.mid', 'violet_city.mid'
+  ].map(file => `./assets/chaos_purple/bgm/${file}`),
+  './assets/chaos_purple/battle_bgm_notes.json'
+];
 const ASSETS = [
   './',
   './index.html',
+  ...CHAOS_PURPLE_ASSETS,
   './assets/pokemon-mode.css',
   './assets/pokemon-mode.js',
   './assets/pokemon-cloud.js',

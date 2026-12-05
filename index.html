@@ -7665,6 +7665,28 @@
       .battle-fly-card, .quiz-battle-arena .gba-cmd-btn { transition:none; }
     }
 
+    #pokemonSaveNotice {
+      width: min(92vw, 470px); max-height: min(86dvh, 620px); padding: 0;
+      border: 1px solid rgba(255,255,255,.86); border-radius: 22px;
+      color: #18325b; background: linear-gradient(160deg, #f8fcff, #e7f2ff);
+      box-shadow: 0 24px 80px rgba(10,35,82,.34); overflow: auto;
+    }
+    #pokemonSaveNotice::backdrop { background: rgba(9,25,54,.58); backdrop-filter: blur(5px); }
+    #pokemonSaveNotice > form { margin: 0; padding: 17px 20px; color: #fff; background: linear-gradient(115deg,#165bb4,#387fe0); }
+    #pokemonSaveNotice > form header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    #pokemonSaveNotice h2 { margin:0; font-size: clamp(18px,4vw,22px); }
+    #pokemonSaveNotice > form button { border:0; color:#fff; background:transparent; font-size:20px; cursor:pointer; }
+    .pokemon-save-notice-copy { padding: 18px 22px 8px; font-size: 15px; line-height: 1.65; }
+    .pokemon-save-notice-copy p { margin: 0 0 10px; }
+    .pokemon-save-notice-copy ol { margin: 8px 0 12px; padding-left: 23px; }
+    .pokemon-save-notice-copy li { padding: 2px 0; }
+    .pokemon-save-notice-note { padding: 10px 12px; border-radius: 12px; background: #fff5d8; color: #674900; font-size: 13px; }
+    .pokemon-save-notice-actions { display:flex; justify-content:flex-end; gap:10px; padding: 8px 20px 18px; flex-wrap:wrap; }
+    @media (max-width: 480px) {
+      .pokemon-save-notice-copy { padding: 15px 17px 5px; font-size: 14px; }
+      .pokemon-save-notice-actions { padding: 8px 16px 16px; }
+      .pokemon-save-notice-actions button { flex:1 1 100%; min-height:44px; }
+    }
   </style>
 
   <link rel="stylesheet" href="assets/pokemon-mode.css">
@@ -7745,7 +7767,7 @@
 
         <label class="auth-cloud-option">
           <input type="checkbox" id="siPokemonCloud">
-          <span>เปิดเซฟ Pokémon ข้ามเครื่องให้บัญชีนี้<br><small>เปิดครั้งแรกใช้รหัสผ่านอย่างน้อย 10 ตัวอักษร</small></span>
+          <span>ใช้บัญชี Cloud สำหรับเซฟ Pokémon ข้ามเครื่อง<br><small>ต้องเป็นบัญชี Cloud ที่สมัครไว้แล้ว · การเข้าสู่ระบบจะไม่สร้างบัญชี</small></span>
         </label>
         <button class="submit-btn" id="signinBtn" onclick="doSignIn()" style="background:var(--clinic);">
 
@@ -7789,7 +7811,7 @@
 
           <div class="input-wrap">
 
-            <input class="form-input has-icon" type="password" id="suPassword" placeholder="อย่างน้อย 6 ตัวอักษร">
+            <input class="form-input has-icon" type="password" id="suPassword" placeholder="ตั้งรหัสผ่านตามต้องการ">
 
             <button class="input-icon" type="button" onclick="togglePasswordVisibility('suPassword')">
 
@@ -7811,7 +7833,7 @@
 
         <label class="auth-cloud-option">
           <input type="checkbox" id="suPokemonCloud">
-          <span>เปิดเซฟ Pokémon ข้ามเครื่องให้บัญชีนี้<br><small>ใช้รหัสผ่านอย่างน้อย 10 ตัวอักษร</small></span>
+          <span>สมัคร Cloud และเปิดเซฟ Pokémon ข้ามเครื่อง<br><small>ใช้รหัสผ่านเดียวกับที่ตั้งในแบบฟอร์มนี้</small></span>
         </label>
         <button class="submit-btn" id="signupBtn" onclick="doSignUp()" style="background:var(--clinic);">
 
@@ -8640,6 +8662,22 @@
       </div>
     </div>
 
+    <dialog class="duel-dialog" id="pokemonSaveNotice" aria-labelledby="pokemonSaveNoticeTitle">
+      <form method="dialog"><header><h2 id="pokemonSaveNoticeTitle">ก่อนเริ่ม Pokémon MODE</h2><button aria-label="ปิด">✕</button></header></form>
+      <div class="pokemon-save-notice-copy">
+        <p><strong>เซฟเกมผูกกับบัญชีเพื่อเล่นต่อข้ามอุปกรณ์</strong></p>
+        <ol>
+          <li>ใช้บัญชีที่สมัครพร้อมเปิดเซฟออนไลน์ หรือเข้าสู่บัญชี Cloud เดิม</li>
+          <li>ถ้าระบบพบเซฟในเครื่อง ให้เลือก <strong>“นำเซฟเครื่องนี้ขึ้นออนไลน์”</strong> เพื่อเก็บความคืบหน้าเดิม</li>
+          <li>รอจนเห็นสถานะบันทึกออนไลน์ก่อนปิดหน้า และอย่าล้างข้อมูลเบราว์เซอร์จนกว่าจะซิงก์สำเร็จ</li>
+        </ol>
+        <p class="pokemon-save-notice-note"><strong>มีเซฟเดิมที่ยังไม่เคยผูก Cloud?</strong> เล่นต่อจากเบราว์เซอร์เครื่องเดิม และอย่าออกจากระบบหรือล้างข้อมูลก่อนย้ายเซฟสำเร็จ เพราะเซฟเครื่องเดิมยังย้ายอัตโนมัติไม่ได้</p>
+      </div>
+      <div class="pokemon-save-notice-actions">
+        <button type="button" class="pk-button" onclick="acknowledgePokemonSaveNotice(false)">รับทราบ เข้าเกม</button>
+        <button type="button" class="pk-button primary" onclick="acknowledgePokemonSaveNotice(true)">ไม่ต้องเตือนอีก</button>
+      </div>
+    </dialog>
     <dialog class="duel-dialog" id="duelSettings" aria-labelledby="duelSettingsTitle">
       <form method="dialog"><header><h2 id="duelSettingsTitle">ตั้งค่าหน้าต่อสู้</h2><button aria-label="ปิด">✕</button></header></form>
       <button type="button" class="duel-setting" id="btnBattleLayout" onclick="toggleBattleLayout()">แบ่งจอซ้ายและขวา</button>
@@ -8709,6 +8747,22 @@
         <div id="battleFlyZonesList" style="overflow-y:auto; display:grid; gap:8px; padding-right:2px;"></div>
       </div>
     </div>
+
+    <dialog id="battleFlyPokemonModal" class="pk-dex-dialog pk-fly-dex-dialog" aria-labelledby="flyPokemonTitle" onclick="if(event.target===this)closeFlyPokemonModal();" onclose="finishFlyPokemonModalClose()">
+      <div class="pk-dex-shell">
+        <header class="pk-dex-header">
+          <div>
+            <h2 id="flyPokemonTitle">Pokémon ในพื้นที่</h2>
+            <p id="flyPokemonSubtitle"></p>
+          </div>
+          <button type="button" class="pk-button" id="flyPokemonClose" onclick="closeFlyPokemonModal()" aria-label="ปิดรายชื่อ Pokémon">✕ ปิด</button>
+        </header>
+        <div class="pk-dex-scroll">
+          <div class="pk-dex-grid" id="flyPokemonGrid"></div>
+        </div>
+        <footer id="flyPokemonSummary" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:9px 12px;border-top:1px solid #c6dcf1;background:#f8fbff;color:#4c6382;font-size:12px;"></footer>
+      </div>
+    </dialog>
 
     <!-- Pokémon Animated Zoom Modal -->
     <div id="battleMonZoomModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.82); align-items:center; justify-content:center; padding:14px;" onclick="if(event.target===this)closeMonZoomModal();">
@@ -13899,20 +13953,31 @@ async function submitQuizLogin(signup) {
   button.disabled = true;
   label.textContent = 'กำลังตรวจสอบบัญชี…';
   try {
-    const cloud = signup && !enable ? { ok: false, code: 'local_only' } : await authenticatePokemonCloud(u, p, enable);
+    // Sign-up may create a Cloud account only when explicitly selected. Sign-in verifies
+    // Cloud credentials for Cloud users/new devices; existing local-only users stay local.
+    const useCloud = signup ? enable : (enable || local?.cloud || !local);
+    const cloud = useCloud ? await authenticatePokemonCloud(u, p, signup && enable) : { ok: false, code: 'local_only' };
     if (signup && cloud.ok && !cloud.created) {
       return showQuizAuthError(err, 'Username นี้เปิดเซฟข้ามเครื่องแล้ว กรุณาเข้าสู่ระบบ');
     }
     if (!cloud.ok) {
       const errors = {
         credentials: 'Username หรือ Password ไม่ถูกต้อง',
+        account_missing: local?.pass && !local.cloud
+          ? 'บัญชีนี้เป็นเซฟในเครื่อง เข้าสู่ระบบได้โดยปิดตัวเลือก Cloud และใช้เบราว์เซอร์เดิม'
+          : 'ยังไม่มีบัญชีนี้ กรุณาสมัครสมาชิกก่อนเข้าสู่ระบบ',
         retry_later: 'ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่',
-        short_password: 'เปิดเซฟข้ามเครื่องครั้งแรกต้องใช้รหัสผ่านอย่างน้อย 10 ตัวอักษร',
         username: 'Username สำหรับเซฟข้ามเครื่องต้องมี 3–40 ตัว ใช้ a–z, 0–9, จุด, ขีด หรือขีดล่าง'
       };
       if (errors[cloud.code] && (cloud.code !== 'username' || enable)) return showQuizAuthError(err, errors[cloud.code]);
       if (enable || local?.cloud) return showQuizAuthError(err, 'เชื่อมต่อบัญชี Pokémon ไม่สำเร็จ กรุณาลองอีกครั้งเมื่อออนไลน์');
       if (local?.pass && local.pass !== p) return showQuizAuthError(err, 'Password ไม่ถูกต้อง');
+    }
+    if (!signup && !local && !cloud.ok) {
+      const message = cloud.code === 'username'
+        ? 'Username นี้ใช้กับบัญชี Cloud ไม่ได้ กรุณาตรวจชื่อบัญชี'
+        : 'ตรวจสอบบัญชีไม่ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่';
+      return showQuizAuthError(err, message);
     }
     const displayName = signup ? document.getElementById('suDisplayName').value.trim() || u :
       (u === 'maxnux' || u === 'maxnum') ? 'Maxnum (ประธานโครงการ) 👑' :
@@ -27338,19 +27403,19 @@ const TYPE_STYLE_MAP = {
 };
 
 const BATTLE_BGM_TRACKS = {
-  wild: { file: './assets/bgm/battle_bgm.json', label: 'Battle Theme' },
-  gym: { file: './assets/bgm/gym_battle.json', label: 'Gym Battle' },
+  wild: { file: './assets/chaos_purple/battle_bgm_notes.json', label: 'Battle Theme' },
+  gym: { file: './assets/chaos_purple/bgm/gym_battle.json', label: 'Gym Battle' },
   frlg_gym: { file: './assets/bgm/frlg_gym_leader.json', label: 'FRLG Gym Leader' },
   frlg_gym_guitar: { file: './assets/bgm/frlg_gym_guitar.json', label: 'FRLG Gym (Guitar)' },
   frlg_gym_piano: { file: './assets/bgm/frlg_gym_piano.json', label: 'FRLG Gym (Piano Duet)' },
   frlg_gym_theme_piano: { file: './assets/bgm/frlg_gym_theme_piano.json', label: 'FireRed Gym (Piano)' },
   crystal_gym: { file: './assets/bgm/crystal_gym.json', label: 'Crystal Gym Theme' },
-  route: { file: './assets/bgm/route_1.json', label: 'Route 1' },
+  route: { file: './assets/chaos_purple/bgm/route_1.json', label: 'Route 1' },
   frlg_route1_adv: { file: './assets/bgm/frlg_route1_adv.json', label: 'FRLG Route 1 (Adv)' },
   route_100: { file: './assets/bgm/route_100.json', label: 'Liquid Crystal Route 100' },
   dppt_route_201: { file: './assets/bgm/dppt_route_201.json', label: 'DPPt Route 201' },
-  center: { file: './assets/bgm/pokemon_center.json', label: 'Pokémon Center' },
-  town: { file: './assets/bgm/pallet_town.json', label: 'Pallet Town' },
+  center: { file: './assets/chaos_purple/bgm/pokemon_center.json', label: 'Pokémon Center' },
+  town: { file: './assets/chaos_purple/bgm/pallet_town.json', label: 'Pallet Town' },
   violet: { file: './assets/bgm/violet_city.json', label: 'Violet City (Johto)' },
   goldenrod: { file: './assets/bgm/goldenrod_city.json', label: 'Goldenrod City' },
   goldenrod_violin: { file: './assets/bgm/goldenrod_violin.json', label: 'Goldenrod City (Violin)' },
@@ -27359,8 +27424,24 @@ const BATTLE_BGM_TRACKS = {
   oras_ending: { file: './assets/bgm/oras_ending.json', label: 'ORAS Ending Theme' },
   pokemon_classic: { file: './assets/bgm/pokemon_classic.json', label: 'Pokémon Game Classic' },
   pokemon_theme_classic: { file: './assets/bgm/pokemon_theme_classic.json', label: 'Pokémon Theme (Classic)' },
-  title: { file: './assets/bgm/title_screen.json', label: 'Title Screen' },
-  league: { file: './assets/bgm/anime_theme.json', label: 'League / Champion' }
+  title: { file: './assets/chaos_purple/bgm/title_screen.json', label: 'Title Screen' },
+  league: { file: './assets/chaos_purple/bgm/anime_theme.json', label: 'League / Champion' },
+  purple_bike: { file: './assets/chaos_purple/bgm/bike_theme.mid', label: 'Purple Chaos · Bicycle Theme', format: 'midi' },
+  purple_crystal_gym: { file: './assets/chaos_purple/bgm/crystal_gym.mid', label: 'Purple Chaos · Crystal Gym', format: 'midi' },
+  purple_dppt_route: { file: './assets/chaos_purple/bgm/dppt_route_201.mid', label: 'Purple Chaos · Route 201', format: 'midi' },
+  purple_frlg_gym_guitar: { file: './assets/chaos_purple/bgm/frlg_gym_guitar.mid', label: 'Purple Chaos · FRLG Gym Guitar', format: 'midi' },
+  purple_frlg_gym_leader: { file: './assets/chaos_purple/bgm/frlg_gym_leader.mid', label: 'Purple Chaos · FRLG Gym Leader', format: 'midi' },
+  purple_frlg_gym_piano: { file: './assets/chaos_purple/bgm/frlg_gym_piano.mid', label: 'Purple Chaos · FRLG Gym Piano', format: 'midi' },
+  purple_frlg_gym_theme: { file: './assets/chaos_purple/bgm/frlg_gym_theme_piano.mid', label: 'Purple Chaos · FireRed Gym Piano', format: 'midi' },
+  purple_frlg_route: { file: './assets/chaos_purple/bgm/frlg_route1_adv.mid', label: 'Purple Chaos · FRLG Route 1', format: 'midi' },
+  purple_goldenrod: { file: './assets/chaos_purple/bgm/goldenrod_city.mid', label: 'Purple Chaos · Goldenrod City', format: 'midi' },
+  purple_goldenrod_violin: { file: './assets/chaos_purple/bgm/goldenrod_violin.mid', label: 'Purple Chaos · Goldenrod City Violin', format: 'midi' },
+  purple_oras_ending: { file: './assets/chaos_purple/bgm/oras_ending.mid', label: 'Purple Chaos · ORAS Ending', format: 'midi' },
+  purple_classic: { file: './assets/chaos_purple/bgm/pokemon_classic.mid', label: 'Purple Chaos · Pokémon Classic', format: 'midi' },
+  purple_snap: { file: './assets/chaos_purple/bgm/pokemon_snap.mid', label: 'Purple Chaos · Pokémon Snap', format: 'midi' },
+  purple_theme_classic: { file: './assets/chaos_purple/bgm/pokemon_theme_classic.mid', label: 'Purple Chaos · Classic Theme', format: 'midi' },
+  purple_route_100: { file: './assets/chaos_purple/bgm/route_100.mid', label: 'Purple Chaos · Route 100', format: 'midi' },
+  purple_violet: { file: './assets/chaos_purple/bgm/violet_city.mid', label: 'Purple Chaos · Violet City', format: 'midi' }
 };
 
 const POKEAPI_EVO_CACHE_KEY = 'ple_pokeapi_evo_cache_v1';
@@ -27379,6 +27460,8 @@ let battleState = {
   bgmTrackMode: 'auto',
   starterChosen: false,
   trainerAvatar: 'red',
+  trainerName: '',
+  leaderboardOptIn: false,
   onboardRegionFilter: 'Kanto',
   season: 1,
   regionIdx: 0,
@@ -28117,6 +28200,8 @@ function resetBattleStateDefaults() {
   battleState.onboardStep = 1;
   battleState.previewStarterId = null;
   battleState.trainerAvatar = 'red';
+  battleState.trainerName = '';
+  battleState.leaderboardOptIn = false;
   battleState.onboardRegionFilter = 'Kanto';
   battleState.season = 1;
   battleState.regionIdx = 0;
@@ -28171,6 +28256,10 @@ function loadBattleState() {
       battleState.bgmTrackMode = (p.bgmTrackMode && (p.bgmTrackMode === 'auto' || BATTLE_BGM_TRACKS[p.bgmTrackMode])) ? p.bgmTrackMode : 'auto';
       battleState.starterChosen = !!p.starterChosen;
       battleState.trainerAvatar = TRAINER_AVATARS.some(a => a.slug === p.trainerAvatar) ? p.trainerAvatar : 'red';
+      battleState.trainerName = (typeof p.trainerName === 'string' && p.trainerName.trim())
+        ? Array.from(p.trainerName.trim()).slice(0, 24).join('')
+        : String(currentUser?.displayName || currentUser?.username || 'Trainer').slice(0, 24);
+      battleState.leaderboardOptIn = p.leaderboardOptIn === true;
       battleState.season = Math.max(1, Number(p.season) || 1);
       battleState.regionIdx = Math.max(0, Number(p.regionIdx) || 0) % BATTLE_REGIONS.length;
       battleState.cityIdx = Math.max(0, Number(p.cityIdx) || 0);
@@ -28220,6 +28309,8 @@ function saveBattleState() {
       bgmTrackMode: battleState.bgmTrackMode,
       starterChosen: battleState.starterChosen,
       trainerAvatar: battleState.trainerAvatar,
+      trainerName: battleState.trainerName || currentUser?.displayName || currentUser?.username || 'Trainer',
+      leaderboardOptIn: battleState.leaderboardOptIn === true,
       season: battleState.season,
       regionIdx: battleState.regionIdx,
       cityIdx: battleState.cityIdx,
@@ -28267,7 +28358,6 @@ function getZonePreviewIds(biome) {
 
 let _flyRegionFilter = 'all';
 let _flyMissingOnly = false;
-let _flyExpandedZone = null;
 
 const BIOME_TYPES_MAP = {
   'bg_lake.jpg': ['Water', 'Ice'],
@@ -28306,19 +28396,67 @@ function getZoneWildPool(regionIdx, biome) {
 
 function setFlyRegionFilter(regVal) {
   _flyRegionFilter = regVal;
-  _flyExpandedZone = null;
   openBattleFlyModal();
 }
 
 function toggleFlyMissingFilter() {
   _flyMissingOnly = !_flyMissingOnly;
-  _flyExpandedZone = null;
   openBattleFlyModal();
 }
 
-function toggleFlyZoneExpand(zKey) {
-  _flyExpandedZone = (_flyExpandedZone === zKey) ? null : zKey;
-  openBattleFlyModal();
+let _flyPokemonModalTrigger = null;
+
+function openFlyPokemonModal(zKey) {
+  const [rStr, cStr] = String(zKey || '').split(':');
+  const regionIdx = Number(rStr);
+  const cityIdx = Number(cStr);
+  const region = BATTLE_REGIONS[regionIdx];
+  const city = region?.cities[cityIdx];
+  const dialog = document.getElementById('battleFlyPokemonModal');
+  const grid = document.getElementById('flyPokemonGrid');
+  if (!dialog || !grid || !city) return;
+
+  _flyPokemonModalTrigger = document.activeElement;
+  const pool = getZoneWildPool(regionIdx, city.biome);
+  const caughtMap = battleState.caughtMap || {};
+  const seenMap = battleState.seenMap || {};
+  const revealed = pool.filter(({ id }) => caughtMap[id] || seenMap[id]).length;
+  const caught = pool.filter(({ id }) => caughtMap[id]).length;
+  document.getElementById('flyPokemonSubtitle').textContent = `${region.name} · ${city.name} · Pokémon ในพื้นที่ ${pool.length} ชนิด`;
+  document.getElementById('flyPokemonSummary').innerHTML = `<span>เคยพบ <b>${revealed}/${pool.length}</b></span><span>จับแล้ว <b>${caught}/${pool.length}</b></span><span>เงาดำ = ยังไม่เคยพบ</span>`;
+  grid.innerHTML = pool.map(({ id }) => {
+    const key = String(id);
+    const data = _pokedexStatsDb?.[key];
+    const caughtMon = caughtMap[key];
+    const seenMon = seenMap[key];
+    const status = caughtMon ? 'caught' : seenMon ? 'seen' : 'unknown';
+    const known = status !== 'unknown';
+    const types = data?.t?.length ? data.t : [caughtMon?.type || seenMon?.type || 'Normal'];
+    const name = known ? (data?.n || caughtMon?.name || seenMon?.name || `#${id}`) : 'ยังไม่พบ';
+    const color = known ? (pokemonDexPalette?.[types[0]] || '#d2dcdc') : '#e0e8f3';
+    const spriteStyle = known ? 'filter:none;opacity:1;' : 'filter:brightness(0) saturate(100%);opacity:.42;';
+    return `<article class="pk-dex-card is-${status}${status === 'unknown' ? ' is-visible' : ''}" data-dex-entry="${id}">
+      <span class="pk-dex-art" style="--pk-dex-color:${color}">
+        <span class="pk-dex-number">#${String(id).padStart(4, '0')}</span>
+        <img src="${MINI_FALLBACK(id)}" alt="" loading="lazy" decoding="async" style="${spriteStyle}">
+      </span>
+      <span class="pk-dex-card-info"><strong>${escapeHtml(name)}</strong>
+        <span>${known ? types.map(type => typeIconMarkup(type)).join(' ') : '???'}</span>
+      </span>
+    </article>`;
+  }).join('');
+  if (!dialog.open) dialog.showModal();
+  document.getElementById('flyPokemonClose').focus({ preventScroll: true });
+}
+
+function closeFlyPokemonModal() {
+  document.getElementById('battleFlyPokemonModal')?.close();
+}
+
+function finishFlyPokemonModalClose() {
+  document.getElementById('flyPokemonGrid')?.replaceChildren();
+  if (_flyPokemonModalTrigger?.isConnected) _flyPokemonModalTrigger.focus({ preventScroll: true });
+  _flyPokemonModalTrigger = null;
 }
 
 const BATTLE_CITY_ART = {
@@ -28425,19 +28563,6 @@ function openBattleFlyModal() {
       return `<img src="${MINI_ICON(p.id)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(p.id)}';" title="${nm}" style="width:26px;height:26px;image-rendering:pixelated;${caughtMap[p.id] ? '' : 'opacity:0.7;'}">`;
     }).join('');
 
-    const isExpanded = _flyExpandedZone === zKey;
-    const expandedHtml = isExpanded ? `<div style="width:100%;margin-top:6px;padding-top:6px;border-top:1px dashed #cbd5e1;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px;max-height:150px;overflow-y:auto;">
-      ${pool.map(p => {
-        const db = _pokedexStatsDb && _pokedexStatsDb[String(p.id)];
-        const nm = db ? db.n : `#${p.id}`;
-        const has = !!caughtMap[p.id];
-        return `<div style="display:flex;align-items:center;gap:4px;font-size:10px;padding:2px 4px;border-radius:5px;background:${has ? '#ecfdf5' : '#fff'};border:1px solid ${has ? '#6ee7b7' : '#e2e8f0'};color:${has ? '#065f46' : '#475569'};">
-          <img src="${MINI_ICON(p.id)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(p.id)}';" style="width:20px;height:20px;image-rendering:pixelated;flex-shrink:0;">
-          <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${nm}</span>
-        </div>`;
-      }).join('')}
-    </div>` : '';
-
     return `<article class="battle-fly-card${isHere ? ' is-here' : ''}">
       <div class="battle-fly-card-art" style="background-image:linear-gradient(180deg,rgba(12,39,84,.06),rgba(12,39,84,.25)),url('./images/battle_bg/${artwork}')">
         <span class="battle-fly-card-art-label">${reg.name}</span>
@@ -28447,8 +28572,7 @@ function openBattleFlyModal() {
         <div class="battle-fly-card-title">${city.name}${cIdx === 0 ? ' <span class="pk-fly-gateway">เมืองเริ่มต้น</span>' : ''}${zKey === latestKey ? ' <span style="color:#178151;">· จุดล่าสุด</span>' : ''}</div>
         <div class="battle-fly-card-meta">${biomeTypes} · จับแล้ว <b>${caughtInZone}/${pool.length}</b> ตัว</div>
         <div class="battle-fly-card-preview">${previewHtml}</div>
-        <button type="button" class="gba-item-btn" onclick="toggleFlyZoneExpand('${zKey}')">${isExpanded ? 'ซ่อนรายชื่อ' : `ดูรายชื่อ (${pool.length})`}</button>
-        ${expandedHtml}
+        <button type="button" class="gba-item-btn" onclick="openFlyPokemonModal('${zKey}')">ดู Pokémon ทั้งหมด (${pool.length})</button>
         <button type="button" class="gba-item-btn ${isHere ? '' : 'primary'}" ${isHere ? 'disabled' : ''} onclick="flyToZone('${zKey}')">${isHere ? 'อยู่ที่นี่' : '✦ บินไปที่นี่'}</button>
       </div>
     </article>`;
@@ -28956,11 +29080,122 @@ function resolveDesiredBgmTrack() {
   return 'wild';
 }
 
+function parseBgmMidi(buffer, label) {
+  const bytes = new Uint8Array(buffer);
+  let offset = 0;
+  const readText = (length) => {
+    const text = String.fromCharCode(...bytes.subarray(offset, offset + length));
+    offset += length;
+    return text;
+  };
+  const readU32 = () => {
+    const value = ((bytes[offset] << 24) | (bytes[offset + 1] << 16) | (bytes[offset + 2] << 8) | bytes[offset + 3]) >>> 0;
+    offset += 4;
+    return value;
+  };
+  const readVar = (end) => {
+    let value = 0;
+    let byte = 0;
+    do {
+      if (offset >= end) throw new Error('Invalid MIDI variable-length value');
+      byte = bytes[offset++];
+      value = (value << 7) | (byte & 0x7f);
+    } while (byte & 0x80);
+    return value;
+  };
+
+  if (readText(4) !== 'MThd') throw new Error('Invalid MIDI header');
+  const headerLength = readU32();
+  if (headerLength < 6 || offset + headerLength > bytes.length) throw new Error('Invalid MIDI header length');
+  offset += 2; // MIDI format
+  const trackCount = (bytes[offset] << 8) | bytes[offset + 1];
+  offset += 2;
+  const division = (bytes[offset] << 8) | bytes[offset + 1];
+  offset += 2;
+  if (!division || (division & 0x8000)) throw new Error('Unsupported MIDI time division');
+  offset = 8 + headerLength;
+
+  const events = [];
+  const tempos = [{ tick: 0, microsPerQuarter: 500000 }];
+  for (let track = 0; track < trackCount && offset + 8 <= bytes.length; track++) {
+    const chunkType = readText(4);
+    const chunkLength = readU32();
+    const end = Math.min(bytes.length, offset + chunkLength);
+    if (chunkType !== 'MTrk') { offset = end; continue; }
+    let tick = 0;
+    let runningStatus = 0;
+    while (offset < end) {
+      tick += readVar(end);
+      let status = bytes[offset];
+      if (status & 0x80) {
+        offset++;
+        if (status < 0xf0) runningStatus = status;
+      } else {
+        if (!runningStatus) throw new Error('Invalid MIDI running status');
+        status = runningStatus;
+      }
+      if (status === 0xff) {
+        const metaType = bytes[offset++];
+        const length = readVar(end);
+        if (metaType === 0x51 && length === 3 && offset + 3 <= end) {
+          tempos.push({ tick, microsPerQuarter: (bytes[offset] << 16) | (bytes[offset + 1] << 8) | bytes[offset + 2] });
+        }
+        offset = Math.min(end, offset + length);
+        runningStatus = 0;
+        continue;
+      }
+      if (status === 0xf0 || status === 0xf7) {
+        offset = Math.min(end, offset + readVar(end));
+        runningStatus = 0;
+        continue;
+      }
+      if (status >= 0xf0) throw new Error('Unsupported MIDI system event');
+      const command = status & 0xf0;
+      const channel = status & 0x0f;
+      const data1 = bytes[offset++] & 0x7f;
+      const data2 = command === 0xc0 || command === 0xd0 ? 0 : bytes[offset++] & 0x7f;
+      if (command === 0x90 && data2 > 0) events.push({ tick, midi: data1, channel });
+    }
+    offset = end;
+  }
+
+  tempos.sort((a, b) => a.tick - b.tick);
+  const uniqueTempos = tempos.filter((entry, index) => index === 0 || entry.tick !== tempos[index - 1].tick);
+  const toSeconds = (targetTick) => {
+    let seconds = 0;
+    let cursor = 0;
+    let microsPerQuarter = 500000;
+    for (const tempo of uniqueTempos) {
+      if (tempo.tick >= targetTick) break;
+      seconds += (tempo.tick - cursor) * microsPerQuarter / (division * 1000000);
+      cursor = tempo.tick;
+      microsPerQuarter = tempo.microsPerQuarter;
+    }
+    return seconds + (targetTick - cursor) * microsPerQuarter / (division * 1000000);
+  };
+  const tickSec = 0.06;
+  const tickMap = new Map();
+  let maxTick = 1;
+  events.forEach((event) => {
+    const tick = Math.max(0, Math.round(toSeconds(event.tick) / tickSec));
+    maxTick = Math.max(maxTick, tick);
+    if (!tickMap.has(tick)) tickMap.set(tick, []);
+    tickMap.get(tick).push([event.midi, event.channel]);
+  });
+  if (!tickMap.size) throw new Error('MIDI track has no playable notes');
+  return { name: label, tickSec, tickMap, maxTick };
+}
+
 async function loadBgmTrackJson(trackKey) {
   if (_bgmParsedCache[trackKey]) return _bgmParsedCache[trackKey];
   const meta = BATTLE_BGM_TRACKS[trackKey] || BATTLE_BGM_TRACKS.wild;
   const res = await fetch(meta.file);
   if (!res.ok) throw new Error('BGM HTTP ' + res.status);
+  if (meta.format === 'midi') {
+    const parsedMidi = parseBgmMidi(await res.arrayBuffer(), meta.label);
+    _bgmParsedCache[trackKey] = parsedMidi;
+    return parsedMidi;
+  }
   const raw = await res.json();
   const tickMap = new Map();
   let maxTick = 0;
@@ -29468,11 +29703,27 @@ function syncBattleModeUI() {
 
 function toggleBattleMode() {
   if (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam') return;
+  if (!battleState.enabled && !localStorage.getItem('plePokemonSaveNoticeDismissed_v1')) {
+    document.getElementById('pokemonSaveNotice')?.showModal();
+    return;
+  }
   battleState.enabled = !battleState.enabled;
   if (battleState.enabled && !battleState.enemy) spawnCurrentStageEnemy(false);
   saveBattleState();
   updateBattleBgmTheme();
   syncBattleModeUI();
+}
+
+function acknowledgePokemonSaveNotice(dismissForever) {
+  if (dismissForever) localStorage.setItem('plePokemonSaveNoticeDismissed_v1', '1');
+  document.getElementById('pokemonSaveNotice')?.close();
+  if (!battleState.enabled) {
+    battleState.enabled = true;
+    if (!battleState.enemy) spawnCurrentStageEnemy(false);
+    saveBattleState();
+    updateBattleBgmTheme();
+    syncBattleModeUI();
+  }
 }
 
 function toggleBattleLayout() {
@@ -29629,33 +29880,13 @@ function renderGbaActiveTabContent() {
       const meta = effStr ? `${effStr} · ${ppTxt}` : ppTxt;
       const st = TYPE_STYLE_MAP[m.type] || TYPE_STYLE_MAP.Normal;
       const pillStyle = `--mv-bg:${st.bg};--mv-border:${st.border};--mv-text:${st.text};--mv-active:${st.active};${m.pp <= 0 ? 'opacity:0.55;' : ''}`;
-      moveStripHtml += `<button type="button" class="gba-move-pill${isAct ? ' active' : ''}" id="pk-move-choice-${idx}" aria-pressed="${isAct}" style="${pillStyle}" onclick="selectPartnerMove(${idx}, true)" title="${escapeHtml(m.desc || `${m.type} · Power ${m.power}`)}">
+      moveStripHtml += `<button type="button" class="gba-move-pill${isAct ? ' active' : ''}" id="pk-move-choice-${idx}" aria-pressed="${isAct}" style="${pillStyle}" onclick="selectPartnerMove(${idx}, true)" title="เลือกท่า ${escapeHtml(m.name)}">
         ${typeIconMarkup(m.type)}
         <span class="gba-move-pill-name">${m.name}</span>
         <span class="gba-move-pill-meta">${meta}</span>
       </button>`;
     });
     moveStripHtml += '</div>';
-
-    const curMove = monMoves[selMoveIdx] || monMoves[0];
-    if (curMove) {
-      const stCur = TYPE_STYLE_MAP[curMove.type] || TYPE_STYLE_MAP.Normal;
-      const catLabel = curMove.kind === 'buff' ? 'บัฟ' : (curMove.kind === 'crit' ? 'คริติคอล' : (curMove.kind === 'heal' ? 'ฟื้นฟู' : (curMove.kind === 'status' ? 'สถานะ' : 'โจมตี')));
-      const effCur = (battleState.enemy && (!curMove.kind || curMove.kind === 'dmg')) ? getTypeMultiplier(curMove.type, battleState.enemy) : 1;
-      const effBadge = (!curMove.kind || curMove.kind === 'dmg')
-        ? ` · <b style="color:${effCur > 1 ? '#15803d' : effCur < 1 ? '#b91c1c' : '#475569'};">${formatBattleTypeEffect(effCur)}</b>`
-        : '';
-      const pwrTxt = (!curMove.kind || curMove.kind === 'dmg') ? `Power ${curMove.power || 25}` : catLabel;
-      const accTxt = `Acc ${curMove.acc || 100}% · PP ${curMove.pp != null ? curMove.pp : (curMove.maxPp || 15)}/${curMove.maxPp || 15}`;
-      moveStripHtml += `<div class="gba-move-info-bar" id="gbaMoveInfoBar" style="--type-bg:${stCur.bg};--type-border:${stCur.border};--type-text:${stCur.text};--type-active:${stCur.active}">
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <span class="gba-move-type-badge">${curMove.type}</span>
-          <b>${curMove.name}</b>
-          <span style="color:#64748b;">(${pwrTxt} · ${accTxt}${effBadge})</span>
-        </div>
-        <div style="color:#475569;font-weight:600;">${curMove.desc || 'ท่าโจมตีมาตรฐาน'}</div>
-      </div>`;
-    }
 
     let html = (monMoves.length ? `<section class="pk-move-picker" aria-label="เลือกท่าที่จะใช้">
       <h3>${pokemonUiIcon('fight')} เลือกท่า</h3>${moveStripHtml}
@@ -29928,8 +30159,32 @@ function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle) {
   const canvas = document.getElementById('battleVfxCanvas');
   if (!canvas || !_showdownAnims || !moveName) return false;
   const key = String(moveName).toLowerCase().replace(/[^a-z0-9]/g, '');
-  const anim = _showdownAnims[key];
-  if (!anim || (!anim.s.length && !anim.bg)) return false;
+  const moveSlug = String(moveName).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const moveMeta = MOVE_DEX[moveName] || KNOWN_MOVE_THAI_DESC[moveName] || _pokeMoveDetailCache[moveSlug] || {};
+  const moveType = String(moveMeta.type || '').toLowerCase();
+  const statusCode = String((moveMeta.statusEffect && moveMeta.statusEffect.code) || '').toUpperCase();
+  const typeAnimation = {
+    normal: 'tackle', fighting: 'doublekick', flying: 'wingattack', poison: 'sludgebomb',
+    ground: 'mudshot', rock: 'rockthrow', bug: 'bugbite', ghost: 'shadowball', steel: 'metalclaw',
+    fire: 'ember', water: 'watergun', grass: 'razorleaf', electric: 'thundershock', psychic: 'confusion',
+    ice: 'icebeam', dragon: 'dragonbreath', dark: 'bite', fairy: 'dazzlinggleam'
+  };
+  const statusAnimation = { PSN: 'toxic', BRN: 'willowisp', PAR: 'thunderwave', SLP: 'sleeppowder', FRZ: 'icebeam', CONFUSE: 'confusion' };
+  const styleAnimation = { fire: 'ember', beam: 'watergun', bolt: 'thundershock', slash: 'tackle', shadow: 'confusion' };
+  const fallbackKeys = [
+    moveMeta.kind === 'heal' ? (moveType === 'grass' ? 'synthesis' : 'recover') : '',
+    statusAnimation[statusCode] || '',
+    typeAnimation[moveType] || '',
+    styleAnimation[String(fallbackStyle || '').toLowerCase()] || '',
+    'tackle'
+  ];
+  const animKey = [key, ...fallbackKeys].find(candidate => {
+    const entry = _showdownAnims[candidate];
+    return entry && ((Array.isArray(entry.s) && entry.s.length) || entry.bg);
+  });
+  const anim = animKey ? _showdownAnims[animKey] : null;
+  const animSteps = anim && Array.isArray(anim.s) ? anim.s : [];
+  if (!anim || (!animSteps.length && !anim.bg)) return false;
 
   const rect = canvas.getBoundingClientRect();
   if (!rect.width || !rect.height) return false;
@@ -29945,18 +30200,19 @@ function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle) {
 
   const colorForFx = (fx) => {
     const f = String(fx || '').toLowerCase();
-    if (f.includes('fire') || f.includes('flame') || f.includes('ember') || f.includes('burn') || f.includes('wisp')) return '#f97316';
-    if (f.includes('light') || f.includes('thunder') || f.includes('elec') || f.includes('spark') || f.includes('bolt')) return '#facc15';
     if (f.includes('water') || f.includes('hydro') || f.includes('bubble') || f.includes('aqua') || f.includes('surf')) return '#38bdf8';
     if (f.includes('ice') || f.includes('frost') || f.includes('snow') || f.includes('blizzard')) return '#67e8f9';
     if (f.includes('leaf') || f.includes('petal') || f.includes('solar') || f.includes('grass') || f.includes('vine')) return '#4ade80';
     if (f.includes('shadow') || f.includes('dark') || f.includes('ghost') || f.includes('poison') || f.includes('sludge')) return '#a855f7';
     if (f.includes('psychic') || f.includes('psy') || f.includes('fairy') || f.includes('moon') || f.includes('heart')) return '#f472b6';
+    if (f.includes('purple')) return '#c084fc';
+    if (f.includes('light') || f.includes('thunder') || f.includes('elec') || f.includes('spark') || f.includes('bolt')) return '#facc15';
+    if (f.includes('fire') || f.includes('flame') || f.includes('ember') || f.includes('burn') || f === 'wisp') return '#f97316';
     if (f.includes('rock') || f.includes('stone') || f.includes('earth') || f.includes('mud')) return '#d97706';
     return '#ffffff';
   };
 
-  const steps = anim.s.length ? anim.s : [[fallbackStyle || 'hit', 'a', 'd', 0, 380, 1]];
+  const steps = animSteps.length ? animSteps : [[fallbackStyle || 'hit', 'a', 'd', 0, 380, 1]];
   const maxDur = Math.min(1100, Math.max(420, ...steps.map(st => Number(st[4]) || 380)));
   const startMs = performance.now();
 
@@ -29978,13 +30234,14 @@ function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle) {
       const pEnd = to === 'a' ? attPt : defPt;
       const cx = pStart.x + (pEnd.x - pStart.x) * p;
       const cy = pStart.y + (pEnd.y - pStart.y) * p;
-      const col = colorForFx(fx);
+      const fxKey = String(fx || '').toLowerCase();
+      const col = colorForFx(fxKey);
       const r = 14 * (Number(sc) || 1);
       ctx.save();
       ctx.globalAlpha = 1 - p * 0.65;
       ctx.strokeStyle = col;
       ctx.fillStyle = col;
-      if (fx.includes('light') || fx.includes('thunder')) {
+      if (fxKey.includes('light') || fxKey.includes('thunder') || fxKey.includes('elec')) {
         ctx.lineWidth = 3.5;
         ctx.beginPath();
         ctx.moveTo(defPt.x + (Math.random() - 0.5) * 18, 8);
@@ -29992,7 +30249,62 @@ function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle) {
         ctx.lineTo(defPt.x + 8, defPt.y * 0.75);
         ctx.lineTo(defPt.x, defPt.y);
         ctx.stroke();
-      } else if (fx.includes('sword') || fx.includes('slash') || fx.includes('claw') || fx.includes('cut')) {
+      } else if (fxKey.includes('leaf')) {
+        const angle = Math.atan2(pEnd.y - pStart.y, pEnd.x - pStart.x) + (fxKey.endsWith('2') ? 0.65 : -0.4) + p * 0.9;
+        const leafLength = Math.max(10, r * 1.35);
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+        const leafGrad = ctx.createLinearGradient(-leafLength, 0, leafLength, 0);
+        leafGrad.addColorStop(0, '#15803d');
+        leafGrad.addColorStop(0.48, '#86efac');
+        leafGrad.addColorStop(1, '#22c55e');
+        ctx.fillStyle = leafGrad;
+        ctx.strokeStyle = '#166534';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-leafLength, 0);
+        ctx.quadraticCurveTo(-leafLength * 0.2, -r * 1.05, leafLength, 0);
+        ctx.quadraticCurveTo(-leafLength * 0.15, r * 1.05, -leafLength, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-leafLength * 0.75, 0);
+        ctx.quadraticCurveTo(0, -r * 0.08, leafLength * 0.8, 0);
+        ctx.strokeStyle = '#dcfce7';
+        ctx.lineWidth = 1.25;
+        ctx.stroke();
+      } else if (fxKey.includes('petal')) {
+        ctx.translate(cx, cy);
+        ctx.rotate(p * 5 + Number(t0) / 180);
+        ctx.fillStyle = '#f9a8d4';
+        ctx.strokeStyle = '#db2777';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 0.58, r * 1.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else if (fxKey.includes('impact') || fxKey.includes('contactattack') || fxKey.includes('fastattack')) {
+        const hitX = pEnd.x;
+        const hitY = pEnd.y;
+        const hitScale = Math.sin(Math.min(1, p) * Math.PI) || 0.25;
+        ctx.translate(hitX, hitY);
+        ctx.scale(hitScale, hitScale);
+        ctx.fillStyle = 'rgba(255,255,255,.9)';
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let i = 0; i < 12; i++) {
+          const a = (Math.PI * 2 * i) / 12;
+          const radius = i % 2 ? r * 0.52 : r * 1.2;
+          const x = Math.cos(a) * radius;
+          const y = Math.sin(a) * radius;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (fxKey.includes('sword') || fxKey.includes('slash') || fxKey.includes('claw') || fxKey.includes('cut')) {
         ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.moveTo(cx - r * 1.4, cy - r);

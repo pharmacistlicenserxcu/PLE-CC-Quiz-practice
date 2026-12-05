@@ -5,6 +5,7 @@ const ITEM_SECTIONS = [
   { id: 'medicine', label: 'รักษาสถานะ', icon: 'antidote', items: ['antidote', 'fullHeal'] },
   { id: 'battle', label: 'ไอเทมต่อสู้', icon: 'x-attack', items: ['xAttack', 'xDefense'] },
   { id: 'balls', label: 'Poké Balls', icon: 'great-ball', items: ['pokeball', 'greatball', 'ultraball', 'quickball', 'duskball', 'timerball', 'masterball'] },
+  { id: 'evolution', label: 'วิวัฒนาการ', icon: 'thunder-stone', evolution: true },
   { id: 'berries', label: 'Berries', icon: 'oran-berry', items: ['oranBerry', 'sitrusBerry'] },
   { id: 'held', label: 'ไอเทมถือ', icon: 'leftovers', items: ['leftovers', 'focusSash'] },
   { id: 'other', label: 'อื่น ๆ', icon: 'rare-candy', items: ['rareCandy'] }
@@ -20,7 +21,8 @@ const BAG_ITEM_SUMMARIES = {
   ether: 'ฟื้น PP +10', elixir: 'ฟื้น PP ทุกท่า', rareCandy: 'เพิ่ม 1 เลเวล',
   oranBerry: 'ฟื้น HP 25%', sitrusBerry: 'ฟื้น HP 50%', leftovers: 'ฟื้น HP ทุกเทิร์น', focusSash: 'ป้องกันการ KO',
   pokeball: 'จับโปเกมอนป่า', greatball: 'อัตราจับ 1.5×', ultraball: 'อัตราจับ 2×',
-  quickball: 'เหมาะกับเทิร์นแรก', duskball: 'เหมาะกับถ้ำ / กลางคืน', timerball: 'ยิ่งสู้นานยิ่งดี', masterball: 'จับสำเร็จ 100%'
+  quickball: 'เหมาะกับเทิร์นแรก', duskball: 'เหมาะกับถ้ำ / กลางคืน', timerball: 'ยิ่งสู้นานยิ่งดี', masterball: 'จับสำเร็จ 100%',
+  sootheBell: 'เพิ่ม Bond ที่ได้รับ'
 };
 
 function pokemonMenuIcon(slug, css = '') {
@@ -86,6 +88,7 @@ function getItemMenuAction(item, isMart, count, isFull) {
   let reason = '';
   if (!count) reason = 'ไม่มีไอเทมนี้ในกระเป๋า';
   else if (!mon) reason = 'ยังไม่มีโปเกมอนลงสนาม';
+  else if (item.evolution && !getEvolutionItemTargets(item.id, battleState.activePartyIdx).length) reason = 'คู่หูที่ลงสนามยังใช้ไอเทมนี้วิวัฒนาการไม่ได้';
   else if (isBall && battleState.enemy?.kind !== 'wild') reason = 'ใช้จับได้เฉพาะโปเกมอนป่า';
   else if (isBall && _battleCatchInProgress) reason = 'กำลังจับโปเกมอน';
   else if (item.id === 'antidote' && mon.status !== 'PSN') reason = 'คู่หูไม่ได้ติดพิษ';
@@ -108,7 +111,7 @@ function renderPokemonItemMenu(el, tab) {
   const previousGrid = el.querySelector('.pk-item-grid');
   const scrollTop = previousGrid?.dataset.category === selection.category ? previousGrid.scrollTop : 0;
   const section = ITEM_SECTIONS.find(s => s.id === selection.category) || ITEM_SECTIONS[0];
-  const items = MART_CATALOG.filter(item => (!section.items || section.items.includes(item.id)) &&
+  const items = MART_CATALOG.filter(item => (section.evolution ? !!item.evolution : (!section.items || section.items.includes(item.id))) &&
     (isMart || (Number(bag[item.id]) || 0) > 0));
   if (!items.length) {
     el.innerHTML = `<section class="pk-scene pk-inventory">
@@ -152,6 +155,45 @@ function pokemonMeter(value, max, color, label) {
   return `<span class="pk-meter" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="--pk-progress:${percent}%;--pk-meter-color:${color}"></span></span>`;
 }
 
+function renderPokemonBondPanel(mon) {
+  const value = Math.max(0, Math.min(255, Number(mon?.friendship) || 0));
+  const label = value >= 220 ? 'ผูกพันมาก' : value >= 160 ? 'สนิท' : value >= 100 ? 'เริ่มไว้ใจ' : 'กำลังทำความรู้จัก';
+  return `<section class="pk-bond-panel" aria-label="ระดับ Bond">
+    <div class="pk-bond-copy"><strong>${pokemonUiIcon('heart')} Bond · ${label}</strong><span>${value}/255</span></div>
+    ${pokemonMeter(value, 255, '#e64f86', 'Bond')}
+    <small>เพิ่มจากการตอบคำถามถูก การต่อสู้ และการเลเวลอัป</small>
+  </section>`;
+}
+
+function renderPokemonEvolutionPanel(mon, partyIdx) {
+  if (typeof getEvolutionRulesForMon !== 'function') return '';
+  const rules = getEvolutionRulesForMon(mon);
+  if (!rules.length) return '';
+  const visibleRules = rules.slice(0, 12);
+  const ruleRows = visibleRules.map(rule => {
+    const status = getEvolutionRuleStatus(mon, rule);
+    const target = rule.toForm || rule.toName;
+    let action = '';
+    if (rule.trigger === 'Use item' && rule.item) {
+      const itemId = getEvolutionItemId(rule.item);
+      const owned = Number(battleState.bag[itemId]) || 0;
+      action = `<button type="button" class="pk-button pk-evo-use" ${!owned || !status.eligible ? 'disabled' : ''} onclick="useEvolutionItemForParty(${partyIdx}, '${itemId}')">${owned ? `ใช้ ${escapeHtml(rule.item)} ×${owned}` : `ต้องมี ${escapeHtml(rule.item)}`}</button>`;
+    } else if (rule.trigger === 'Trade or Linking Cord') {
+      const cordId = getEvolutionItemId('Linking Cord');
+      const owned = Number(battleState.bag[cordId]) || 0;
+      action = `<button type="button" class="pk-button pk-evo-use" ${!owned || !status.eligible ? 'disabled' : ''} onclick="useEvolutionItemForParty(${partyIdx}, '${cordId}')">${owned ? `ใช้ Linking Cord ×${owned}` : 'ต้องมี Linking Cord'}</button>`;
+    } else if (rule.trigger === 'Spin') {
+      action = `<button type="button" class="pk-button pk-evo-use" onclick="performSpecialEvolutionAction(${partyIdx}, 'spin')">เลือกท่าหมุน</button>`;
+    }
+    return `<li class="pk-evo-option"><div><strong>${escapeHtml(target)}</strong><small>${escapeHtml(rule.condition || rule.trigger)}</small><span class="pk-evo-state${status.eligible ? ' ready' : ''}">${escapeHtml(status.label)}</span></div>${action}</li>`;
+  }).join('');
+  const hiddenCount = rules.length - visibleRules.length;
+  return `<details class="pk-panel pk-evolution-panel">
+    <summary><span>${pokemonUiIcon('streak')} เส้นทางวิวัฒนาการ (${rules.length})</span><small>เงื่อนไขตามข้อมูลเกม</small></summary>
+    <ul>${ruleRows}</ul>${hiddenCount ? `<small class="pk-evo-more">อีก ${hiddenCount} ฟอร์ม ดูใน Pokédex</small>` : ''}
+  </details>`;
+}
+
 function renderPokemonTeam(el) {
   const inspected = battleState.party[battleState.inspectedPartyIdx] || battleState.party[0];
   if (!inspected) return;
@@ -191,7 +233,9 @@ function renderPokemonTeam(el) {
           <div class="pk-stat-grid">${stats.map(([label, value, max, color, icon]) => `<div><span style="--pk-stat-color:${color}">${pokemonUiIcon(icon)} ${label}</span><strong>${label === 'HP' ? `${value}/${max}` : value}</strong>${pokemonMeter(value, max, color, label)}</div>`).join('')}</div>
         </div>
       </div>
+      ${renderPokemonBondPanel(mon)}
     </section>
+    ${renderPokemonEvolutionPanel(mon, index)}
     <section class="pk-panel pk-moves">
       ${pokemonSectionTitle(`ท่าที่จำได้ (${moves.length}/4)`, 'fight', '<span class="pk-tag">Exp. Share 50%</span>')}
       ${moves.map(move => {
@@ -363,6 +407,137 @@ function selectPokemonBadgeRegion(value) {
   document.getElementById('pk-badge-region')?.focus({ preventScroll: true });
 }
 
+
+let pokemonLeaderboardData = { status: 'idle', entries: [], myEntry: null, fetchedAt: 0, pending: null };
+
+function pokemonLeaderboardProgress(entry) {
+  const region = BATTLE_REGIONS[entry.regionIdx] || BATTLE_REGIONS[0];
+  const city = region.cities[Math.min(entry.cityIdx, region.cities.length - 1)];
+  const stageNames = ['ป่าช่วง 1', 'ป่าช่วง 2', 'ป่าช่วง 3', 'Trainer', 'Gym'];
+  const stage = entry.badges >= region.cities.length
+    ? 'League ' + Math.min(entry.stageStep + 1, region.league.length)
+    : (city?.name || region.name) + ' · ' + stageNames[Math.min(entry.stageStep, stageNames.length - 1)];
+  return 'รอบ ' + entry.season + ' · ' + region.name + ' · ' + entry.badges + '/' + region.cities.length + ' badges · ' + stage + ' · แชมป์ลีก ' + entry.leagueWins;
+}
+
+function pokemonLeaderboardEntryMarkup(entry, isCurrent = false) {
+  const avatarSlug = TRAINER_AVATARS.some(a => a.slug === entry.trainerAvatar) ? entry.trainerAvatar : 'red';
+  const avatar = TRAINER_AVATARS.find(a => a.slug === avatarSlug) || TRAINER_AVATARS[0];
+  const rank = Math.max(1, Number(entry.rank) || 1);
+  const team = Array.from({ length: 6 }, (_, index) => {
+    const mon = entry.party?.[index];
+    if (!mon) return '<span class="pk-lb-mon is-empty" aria-label="ช่องทีมว่าง"><span>＋</span></span>';
+    const id = Math.max(1, Math.min(1025, Number(mon.id) || 1));
+    const dexName = _pokedexStatsDb?.[String(id)]?.n || ('#' + id);
+    const title = dexName + ' Lv.' + mon.level + (mon.shiny ? ' · Shiny' : '');
+    return '<span class="pk-lb-mon' + (mon.shiny ? ' is-shiny' : '') + '" title="' + escapeHtml(title) + '">' +
+      '<img src="' + MINI_ICON(id) + '" data-fallback="' + MINI_FALLBACK(id) + '" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="' + escapeHtml(dexName) + '" loading="lazy">' +
+      '<small>Lv.' + Math.max(1, Math.min(100, Number(mon.level) || 1)) + (mon.shiny ? ' ✦' : '') + '</small></span>';
+  }).join('');
+  const rankLabel = rank <= 3 ? ['🥇', '🥈', '🥉'][rank - 1] : '#' + rank;
+  return '<article class="pk-lb-row' + (isCurrent ? ' is-current' : '') + '">' +
+    '<span class="pk-lb-rank rank-' + Math.min(rank, 4) + '">' + rankLabel + '</span>' +
+    '<img class="pk-lb-avatar" src="' + TRAINER_SPRITE(avatarSlug) + '" alt="' + escapeHtml(avatar.name) + '" loading="lazy">' +
+    '<div class="pk-lb-identity"><strong>' + escapeHtml(entry.trainerName || 'Trainer') + (isCurrent ? ' <small>คุณ</small>' : '') + '</strong>' +
+    '<span>' + escapeHtml(pokemonLeaderboardProgress(entry)) + '</span></div>' +
+    '<div class="pk-lb-team" aria-label="ทีม Pokémon 6 ช่อง">' + team + '</div></article>';
+}
+
+function renderPokemonLeaderboardPanel() {
+  const list = document.getElementById('pk-leaderboard-rows');
+  const statusEl = document.getElementById('pk-leaderboard-status');
+  const countEl = document.getElementById('pk-leaderboard-count');
+  if (!list) return;
+  const data = pokemonLeaderboardData;
+  const entries = Array.isArray(data.entries) ? data.entries : [];
+  const shown = entries.map(entry => pokemonLeaderboardEntryMarkup(entry, entry.rank === data.myEntry?.rank));
+  if (data.myEntry && !entries.some(entry => entry.rank === data.myEntry.rank)) {
+    shown.push(pokemonLeaderboardEntryMarkup(data.myEntry, true));
+  }
+  list.innerHTML = shown.join('') || (data.status === 'error'
+    ? '<p class="pk-empty">โหลด Leaderboard ไม่สำเร็จ · ลองเปิดหน้า Trainer ใหม่</p>'
+    : data.status === 'loading'
+      ? '<p class="pk-empty" role="status">กำลังโหลดอันดับ Trainer…</p>'
+      : '<p class="pk-empty">ยังไม่มี Trainer เปิดแชร์อันดับ · คุณเริ่มเป็นคนแรกได้</p>');
+  if (countEl) countEl.textContent = entries.length ? 'Top ' + entries.length : 'ยังไม่มีอันดับ';
+  if (statusEl) {
+    const cloudLogin = typeof pokemonCloudLogin === 'function' ? pokemonCloudLogin() : null;
+    if (battleState.leaderboardOptIn && !cloudLogin) {
+      statusEl.textContent = 'เปิดแชร์ไว้ในเซฟเครื่องนี้ · เข้าสู่ระบบ Cloud เพื่อเผยแพร่โปรไฟล์';
+    } else if (battleState.leaderboardOptIn) {
+      const cloudState = typeof pokemonCloud !== 'undefined' ? pokemonCloud : null;
+      statusEl.textContent = cloudState?.status === 'saving'
+        ? 'กำลังซิงก์โปรไฟล์ขึ้น Leaderboard…'
+        : 'เปิดแชร์แล้ว · ระบบอัปเดตโปรไฟล์เมื่อเซฟ Cloud สำเร็จ';
+    } else {
+      statusEl.textContent = 'ปิดแชร์อยู่ · ข้อมูลทีมจะแสดงต่อสาธารณะเมื่อคุณเปิดแชร์เท่านั้น';
+    }
+    if (data.status === 'loading') statusEl.textContent += ' · กำลังโหลดอันดับ';
+    else if (data.status === 'error') statusEl.textContent += ' · เชื่อมต่อ Leaderboard ไม่ได้';
+  }
+}
+
+function refreshPokemonLeaderboard(force = false) {
+  if (pokemonLeaderboardData.pending) return pokemonLeaderboardData.pending;
+  if (!force && pokemonLeaderboardData.fetchedAt && Date.now() - pokemonLeaderboardData.fetchedAt < 60000) {
+    renderPokemonLeaderboardPanel();
+    return Promise.resolve(pokemonLeaderboardData);
+  }
+  if (typeof pokemonCloudLeaderboardGet !== 'function') {
+    pokemonLeaderboardData.status = 'error';
+    renderPokemonLeaderboardPanel();
+    return Promise.resolve(pokemonLeaderboardData);
+  }
+  pokemonLeaderboardData.status = 'loading';
+  renderPokemonLeaderboardPanel();
+  pokemonLeaderboardData.pending = pokemonCloudLeaderboardGet().then(result => {
+    if (!result?.ok || !Array.isArray(result.entries)) throw new Error('Leaderboard unavailable');
+    pokemonLeaderboardData = {
+      status: 'ready', entries: result.entries, myEntry: result.myEntry || null,
+      fetchedAt: Date.now(), pending: null
+    };
+    renderPokemonLeaderboardPanel();
+    return pokemonLeaderboardData;
+  }).catch(() => {
+    pokemonLeaderboardData = { ...pokemonLeaderboardData, status: 'error', fetchedAt: 0, pending: null };
+    renderPokemonLeaderboardPanel();
+    return pokemonLeaderboardData;
+  });
+  return pokemonLeaderboardData.pending;
+}
+
+window.addEventListener('pokemon-cloud-save', () => {
+  pokemonLeaderboardData.fetchedAt = 0;
+  if (battleState.activeTab === 'trainer') refreshPokemonLeaderboard(true);
+});
+
+function savePokemonTrainerProfile() {
+  const nameInput = document.getElementById('pk-trainer-public-name');
+  const shareInput = document.getElementById('pk-trainer-share-leaderboard');
+  const cleanName = String(nameInput?.value || '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  const name = Array.from(cleanName).slice(0, 24).join('');
+  if (!name) {
+    if (nameInput) {
+      nameInput.setCustomValidity('กรุณาใส่ชื่อ Trainer');
+      nameInput.reportValidity();
+      nameInput.focus();
+    }
+    return;
+  }
+  nameInput?.setCustomValidity('');
+  battleState.trainerName = name;
+  battleState.leaderboardOptIn = !!shareInput?.checked;
+  saveBattleState();
+  const heading = document.querySelector('.pk-trainer-main h4');
+  if (heading) heading.textContent = name;
+  renderPokemonLeaderboardPanel();
+  if (battleState.leaderboardOptIn && typeof pokemonCloudLogin === 'function' && pokemonCloudLogin()) {
+    setTimeout(() => {
+      if (battleState.activeTab === 'trainer') refreshPokemonLeaderboard(true);
+    }, 2200);
+  }
+}
+
 function renderPokemonTrainer(el) {
   const currentRegion = battleState.regionIdx % BATTLE_REGIONS.length;
   const region = BATTLE_REGIONS[currentRegion];
@@ -378,13 +553,20 @@ function renderPokemonTrainer(el) {
     .sort((a, b) => (progress.earned[b.id] || '').localeCompare(progress.earned[a.id] || ''));
   const visibleGoals = fullAchievementList ? ACHIEVEMENTS : achieved.slice(0, 3);
   const accuracy = progress.answers ? `${(100 * progress.right / progress.answers).toFixed(1)}%` : '—';
+  const trainerName = battleState.trainerName || currentUser?.displayName || getTrainerUsername();
+  const trainerLeagueMarkup = '<section class="pk-panel pk-trainer-leaderboard">' +
+    pokemonSectionTitle('Trainer League', 'trophy', '<span class="pk-tag" id="pk-leaderboard-count">กำลังโหลด</span>') +
+    '<div class="pk-lb-share"><label>ชื่อ Trainer <input id="pk-trainer-public-name" maxlength="24" autocomplete="nickname" value="' + escapeHtml(trainerName) + '"></label>' +
+    '<label class="pk-lb-optin"><input type="checkbox" id="pk-trainer-share-leaderboard"' + (battleState.leaderboardOptIn ? ' checked' : '') + '> แสดงชื่อและทีมใน Leaderboard สาธารณะ</label>' +
+    '<button type="button" class="pk-button pk-primary" onclick="savePokemonTrainerProfile()">บันทึกโปรไฟล์</button></div>' +
+    '<p id="pk-leaderboard-status" class="pk-lb-status" aria-live="polite"></p><div id="pk-leaderboard-rows" class="pk-lb-list" aria-label="อันดับ Trainer"></div></section>';
   el.innerHTML = `<section class="pk-scene pk-profile">
     <div class="pk-profile-top">
       <section class="pk-panel pk-trainer-card">
         ${pokemonSectionTitle('Trainer Profile', 'trainer', '<button type="button" class="pk-button" onclick="switchGbaTab(\'fight\')">← กลับสนาม</button>')}
         <div class="pk-trainer-main">
           <div class="pk-pedestal"><img src="${TRAINER_SPRITE(avatar.slug)}" alt="${escapeHtml(avatar.name)}"></div>
-          <div><h4>${escapeHtml(getTrainerUsername())}</h4><span class="pk-tag">${region.name} Trainer</span>
+          <div><h4>${escapeHtml(battleState.trainerName || currentUser?.displayName || getTrainerUsername())}</h4><span class="pk-tag">${region.name} Trainer</span>
             <p>${escapeHtml(getCurrentStageMeta().chip)}</p><p>ขีดจำกัด Lv.${getCurrentLevelCap()} · แชมป์ ${battleState.leagueWins} สมัย</p>
           </div>
         </div>
@@ -405,6 +587,7 @@ function renderPokemonTrainer(el) {
         return `<article class="${earned ? 'is-earned' : ''}" aria-label="${escapeHtml(gym.badge)} ${earned ? 'ได้รับแล้ว' : 'ยังไม่ได้รับ'}"><img class="pk-medal" src="images/gym_badges/${badgeRegion.name.toLowerCase()}-${index + 1}.webp" alt="" loading="lazy"><strong>${escapeHtml(gym.badge)}</strong><span>${escapeHtml(gym.leader)}</span></article>`;
       }).join('')}</div>
     </section>
+    ${trainerLeagueMarkup}
     <div class="pk-profile-bottom">
       <div class="pk-profile-column">
         <section class="pk-panel">
@@ -444,6 +627,7 @@ function renderPokemonTrainer(el) {
       </div>
     </div>
   </section>`;
+  refreshPokemonLeaderboard();
 }
 
 const POKEDEX_GEN_RANGES = {

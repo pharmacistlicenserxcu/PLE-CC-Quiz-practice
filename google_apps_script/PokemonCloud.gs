@@ -6,6 +6,7 @@ var POKEMON_CLOUD_CHUNKS = 23;
 function handlePokemonCloud_(data) {
   try {
     if (data.action === 'pokemonCloudStatus') return { ok: true, version: 1 };
+    if (data.action === 'pokemonCloudLeaderboardGet') return pokemonCloudLeaderboardGet_(data);
     if (data.action === 'pokemonCloudSignIn' || data.action === 'pokemonCloudCreate') {
       return pokemonCloudAuth_(data, data.action === 'pokemonCloudCreate');
     }
@@ -27,7 +28,15 @@ function handlePokemonCloud_(data) {
     }
     return pokemonCloudLocked_(() => {
       const current = pokemonCloudLoad_(saves, owner);
-      if (current.revision !== data.expectedRevision) return { ok: false, code: 'conflict', ...current };
+      if (current.revision !== data.expectedRevision) {
+        if (current.save === data.save) {
+          const synced = pokemonCloudUpdateLeaderboard_(db, owner, JSON.parse(current.save), current.savedAt);
+          return synced
+            ? { ok: true, revision: current.revision, savedAt: current.savedAt, leaderboardSynced: true }
+            : { ok: false, code: 'unavailable', revision: current.revision, savedAt: current.savedAt };
+        }
+        return { ok: false, code: 'conflict', ...current };
+      }
       const revision = current.revision + 1;
       const savedAt = new Date().toISOString();
       const row = pokemonCloudRow_(saves, owner) || saves.getLastRow() + 1;
@@ -36,7 +45,10 @@ function handlePokemonCloud_(data) {
         return chunk ? 'b:' + chunk : '';
       });
       saves.getRange(row, 1, 1, cells.length + 3).setValues([[owner, revision, savedAt, ...cells]]);
-      return { ok: true, revision, savedAt };
+      if (!pokemonCloudUpdateLeaderboard_(db, owner, JSON.parse(data.save), savedAt)) {
+        return { ok: false, code: 'unavailable', revision, savedAt };
+      }
+      return { ok: true, revision, savedAt, leaderboardSynced: true };
     });
   } catch (_) {
     // Auth credentials, session tokens and save contents must never appear in logs.
@@ -66,6 +78,8 @@ function pokemonCloudBook_(create) {
     .appendRow(['Username key', 'Owner ID', 'Salt', 'Password hash']);
   book.insertSheet('Pokemon Saves')
     .appendRow(['Owner ID', 'Revision', 'Saved at', ...Array.from({ length: POKEMON_CLOUD_CHUNKS }, (_, i) => 'Save part ' + (i + 1))]);
+  book.insertSheet('Pokemon Leaderboard')
+    .appendRow(['Owner ID', 'Trainer name', 'Trainer avatar', 'Season', 'Region index', 'City index', 'Stage step', 'Badges', 'League wins', 'Wins', 'Party JSON', 'Updated at']);
   props.setProperties({
     POKEMON_CLOUD_SHEET_ID: book.getId(),
     POKEMON_CLOUD_SECRET: Utilities.getUuid() + Utilities.getUuid()
@@ -166,4 +180,131 @@ function pokemonCloudLoad_(sheet, owner) {
   const compressed = Utilities.newBlob(Utilities.base64Decode(payload), 'application/gzip');
   const save = Utilities.ungzip(compressed).getDataAsString('UTF-8');
   return { revision: Number(revision), savedAt: new Date(savedAt).toISOString(), save };
+}
+
+/**
+ * Public trainer ranking. The private save/account sheets are never returned.
+ * Only accounts that explicitly enable leaderboard sharing receive a public row.
+ */
+function pokemonCloudUpdateLeaderboard_(book, owner, save, savedAt) {
+  try {
+    let sheet = book.getSheetByName('Pokemon Leaderboard');
+    if (!sheet) {
+      sheet = book.insertSheet('Pokemon Leaderboard');
+      sheet.appendRow(['Owner ID', 'Trainer name', 'Trainer avatar', 'Season', 'Region index', 'City index', 'Stage step', 'Badges', 'League wins', 'Wins', 'Party JSON', 'Updated at']);
+    }
+    const row = pokemonCloudRow_(sheet, owner);
+    if (!save || save.leaderboardOptIn !== true || save.starterChosen !== true) {
+      if (row) sheet.deleteRow(row);
+      CacheService.getScriptCache().remove('pokemon_public_leaderboard_v1');
+      return true;
+    }
+
+    const trainerName = Array.from(String(save.trainerName || '').replace(/[\u0000-\u001f\u007f]/g, '').trim()).slice(0, 24).join('');
+    const trainerAvatar = /^[a-z0-9_-]{1,32}$/i.test(String(save.trainerAvatar || '')) ? String(save.trainerAvatar) : 'red';
+    const regionIdx = Math.max(0, Math.min(8, Math.floor(Number(save.regionIdx) || 0)));
+    const season = Math.max(1, Math.min(9999, Math.floor(Number(save.season) || 1)));
+    const party = (Array.isArray(save.party) ? save.party : []).slice(0, 6).map(mon => ({
+      id: Math.max(1, Math.min(1025, Math.floor(Number(mon && mon.id) || 1))),
+      level: Math.max(1, Math.min(100, Math.floor(Number(mon && mon.level) || 1))),
+      shiny: !!(mon && mon.isShiny)
+    }));
+    const fields = [
+      owner, trainerName || 'Trainer', trainerAvatar, season, regionIdx,
+      Math.max(0, Math.min(9, Math.floor(Number(save.cityIdx) || 0))),
+      Math.max(0, Math.min(4, Math.floor(Number(save.stageStep) || 0))),
+      Math.max(0, Math.min(9, Array.isArray(save.badges) ? save.badges.length : 0)),
+      Math.max(0, Math.floor(Number(save.leagueWins) || 0)),
+      Math.max(0, Math.floor(Number(save.wins) || 0)),
+      JSON.stringify(party), savedAt || new Date().toISOString()
+    ];
+    const targetRow = row || sheet.getLastRow() + 1;
+    sheet.getRange(targetRow, 1, 1, fields.length).setValues([fields]);
+    CacheService.getScriptCache().remove('pokemon_public_leaderboard_v1');
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+function pokemonCloudLeaderboardGet_(data) {
+  try {
+    const book = pokemonCloudBook_(false);
+    if (!book) return { ok: true, entries: [], myEntry: null };
+    let sheet = book.getSheetByName('Pokemon Leaderboard');
+    if (!sheet) return { ok: true, entries: [], myEntry: null };
+    const cache = CacheService.getScriptCache();
+    const cacheKey = 'pokemon_public_leaderboard_v1';
+    let profiles = null;
+    const cached = cache.get(cacheKey);
+    if (cached) {
+      try { profiles = JSON.parse(cached); } catch (_) {}
+    }
+    if (!profiles) {
+      profiles = [];
+      const last = sheet.getLastRow();
+      if (last > 1) {
+        const rows = sheet.getRange(2, 1, last - 1, 12).getValues();
+        rows.forEach(row => {
+          const owner = String(row[0] || '');
+          const trainerName = String(row[1] || '').trim().slice(0, 24);
+          if (!owner || !trainerName) return;
+          let party = [];
+          try { party = JSON.parse(String(row[10] || '[]')); } catch (_) {}
+          party = (Array.isArray(party) ? party : []).slice(0, 6).map(mon => ({
+            id: Math.max(1, Math.min(1025, Math.floor(Number(mon && mon.id) || 1))),
+            level: Math.max(1, Math.min(100, Math.floor(Number(mon && mon.level) || 1))),
+            shiny: !!(mon && mon.shiny)
+          }));
+          const season = Math.max(1, Math.min(9999, Math.floor(Number(row[3]) || 1)));
+          const regionIdx = Math.max(0, Math.min(8, Math.floor(Number(row[4]) || 0)));
+          const cityIdx = Math.max(0, Math.min(9, Math.floor(Number(row[5]) || 0)));
+          const stageStep = Math.max(0, Math.min(4, Math.floor(Number(row[6]) || 0)));
+          profiles.push({
+            owner, trainerName,
+            trainerAvatar: /^[a-z0-9_-]{1,32}$/i.test(String(row[2] || '')) ? String(row[2]) : 'red',
+            season, regionIdx, cityIdx, stageStep,
+            badges: Math.max(0, Math.min(9, Math.floor(Number(row[7]) || 0))),
+            leagueWins: Math.max(0, Math.floor(Number(row[8]) || 0)),
+            wins: Math.max(0, Math.floor(Number(row[9]) || 0)),
+            party, updatedAt: String(row[11] || '')
+          });
+        });
+      }
+      profiles.sort((a, b) =>
+        (((b.season - 1) * 9 + b.regionIdx) - ((a.season - 1) * 9 + a.regionIdx)) ||
+        ((b.cityIdx * 5 + b.stageStep) - (a.cityIdx * 5 + a.stageStep)) ||
+        (b.leagueWins - a.leagueWins) || (b.wins - a.wins) ||
+        String(b.updatedAt).localeCompare(String(a.updatedAt))
+      );
+      profiles.forEach((profile, index) => { profile.rank = index + 1; });
+      try { cache.put(cacheKey, JSON.stringify(profiles), 60); } catch (_) {}
+    }
+
+    let myOwner = null;
+    const secret = PropertiesService.getScriptProperties().getProperty('POKEMON_CLOUD_SECRET');
+    if (data && data.token && secret) myOwner = pokemonCloudReadToken_(secret, data.token);
+    const publicEntry = profile => {
+      if (!profile) return null;
+      return {
+        rank: profile.rank,
+        trainerName: profile.trainerName,
+        trainerAvatar: profile.trainerAvatar,
+        season: profile.season,
+        regionIdx: profile.regionIdx,
+        cityIdx: profile.cityIdx,
+        stageStep: profile.stageStep,
+        badges: profile.badges,
+        leagueWins: profile.leagueWins,
+        party: profile.party
+      };
+    };
+    return {
+      ok: true,
+      entries: profiles.slice(0, 50).map(publicEntry),
+      myEntry: myOwner ? publicEntry(profiles.find(profile => profile.owner === myOwner)) : null
+    };
+  } catch (_) {
+    return { ok: false, code: 'unavailable' };
+  }
 }

@@ -34,6 +34,11 @@ async function pokemonCloudRequest(action, fields, keepalive = false) {
   }
 }
 
+async function pokemonCloudLeaderboardGet() {
+  const login = pokemonCloudLogin();
+  return pokemonCloudRequest('LeaderboardGet', login ? { token: login.token } : {});
+}
+
 async function authenticatePokemonCloud(username, password, enable) {
   if (!canUsePokemonCloud(username)) return { ok: false, code: 'username' };
   if (!window.crypto?.subtle || !navigator.onLine) return { ok: false, code: 'unavailable' };
@@ -45,7 +50,6 @@ async function authenticatePokemonCloud(username, password, enable) {
   const fields = { username, verifier: Array.from(new Uint8Array(bits), n => n.toString(16).padStart(2, '0')).join('') };
   let result = await pokemonCloudRequest('SignIn', fields);
   if (enable && result.code === 'account_missing') {
-    if (password.length < 10) return { ok: false, code: 'short_password' };
     result = await pokemonCloudRequest('Create', fields);
     if (result.code === 'already_registered') result = await pokemonCloudRequest('SignIn', fields);
   }
@@ -186,6 +190,9 @@ async function writePokemonCloud(state, keepalive = false) {
     setPokemonCloudMeta(state, changed);
     state.status = 'ready';
     if (changed) schedulePokemonCloudWrite(state);
+    window.dispatchEvent(new CustomEvent('pokemon-cloud-save', {
+      detail: { leaderboardSynced: result.leaderboardSynced !== false }
+    }));
   } else if (result.code === 'conflict') {
     state.revision = result.revision;
     state.savedAt = result.savedAt;
