@@ -594,9 +594,10 @@ button.pk-dex-card:hover { border-color: #447fd0; }
 .pk-dex-number { position: absolute; left: 8px; top: 7px; z-index: 2; font-size: 11px; font-weight: 750; color: #223b62; background: #ffffffaf; padding: 2px 6px; border-radius: 999px; }
 .pk-dex-art img { grid-area: 1 / 1; width: 78%; height: 88%; object-fit: contain; image-rendering: pixelated; }
 .pk-dex-art:has(.pk-dex-animated:not([hidden])) img:not(.pk-dex-animated) { visibility: hidden; }
-.pk-dex-card:not(.is-caught) .pk-dex-art img { filter: brightness(0) saturate(100%); opacity: .42; }
-.pk-dex-card.is-visible:not(.is-caught) .pk-dex-art img { animation: pk-dex-shadow-motion 2.7s ease-in-out infinite; }
-.pk-dex-card:nth-child(3n).is-visible .pk-dex-art img { animation-delay: -1s; }
+.pk-dex-card.is-unknown .pk-dex-art img:not(.pk-dex-animated) { filter: brightness(0) saturate(100%); opacity: .42; }
+.pk-dex-card.is-seen .pk-dex-art img:not(.pk-dex-animated) { filter: none; opacity: 1; }
+.pk-dex-card.is-visible.is-unknown .pk-dex-art img:not(.pk-dex-animated) { animation: pk-dex-shadow-motion 2.7s ease-in-out infinite; }
+.pk-dex-card:nth-child(3n).is-visible.is-unknown .pk-dex-art img:not(.pk-dex-animated) { animation-delay: -1s; }
 @keyframes pk-dex-shadow-motion { 50% { transform: translateY(-4px) rotate(-2deg); } }
 .pk-dex-card-info { display: grid; gap: 3px; padding: 7px 9px; overflow-wrap: anywhere; }
 .pk-dex-card-info > span { font-size: 12px; color: var(--pk-muted); }

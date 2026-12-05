@@ -572,7 +572,7 @@ function appendPokemonDexEntries() {
     const isCaught = status === 'caught';
     const tag = isCaught ? 'button' : 'article';
     const button = isCaught ? ` type="button" onclick="openPokemonDexEntry(${id})"` : '';
-    const color = isCaught ? pokemonDexPalette[types[0]] || pokemonDexPalette.Normal : '#e0e8f3';
+    const color = status !== 'unknown' ? (pokemonDexPalette[types[0]] || pokemonDexPalette.Normal) : '#e0e8f3';
     return `<${tag}${button} class="pk-dex-card is-${status}" id="pkDexEntry-${id}" data-dex-entry="${id}">
       <span class="pk-dex-art" style="--pk-dex-color:${color}">
         <span class="pk-dex-number">#${String(id).padStart(4, '0')}</span>
