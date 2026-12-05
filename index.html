@@ -802,6 +802,15 @@
     }
 
     .auth-error.show { display: block; }
+    .auth-cloud-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 12px 0;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .auth-cloud-option input { margin-top: 4px; }
 
     
 
@@ -7702,6 +7711,10 @@
 
         </div>
 
+        <label class="auth-cloud-option">
+          <input type="checkbox" id="siPokemonCloud">
+          <span>เปิดเซฟ Pokémon ข้ามเครื่องให้บัญชีนี้<br><small>เปิดครั้งแรกใช้รหัสผ่านอย่างน้อย 10 ตัวอักษร</small></span>
+        </label>
         <button class="submit-btn" id="signinBtn" onclick="doSignIn()" style="background:var(--clinic);">
 
           <span id="signinBtnText">เข้าสู่ระบบ</span>
@@ -7764,6 +7777,10 @@
 
         </div>
 
+        <label class="auth-cloud-option">
+          <input type="checkbox" id="suPokemonCloud">
+          <span>เปิดเซฟ Pokémon ข้ามเครื่องให้บัญชีนี้<br><small>ใช้รหัสผ่านอย่างน้อย 10 ตัวอักษร</small></span>
+        </label>
         <button class="submit-btn" id="signupBtn" onclick="doSignUp()" style="background:var(--clinic);">
 
           <span id="signupBtnText">สร้างบัญชี</span>
@@ -13755,6 +13772,9 @@ function showApp() {
 
   if (typeof syncCurrentUserProfile === 'function') syncCurrentUserProfile();
 
+  if (battleStateLoadedKey !== getBattleStorageKey()) loadBattleState();
+  startPokemonCloudSync();
+
 }
 
 
@@ -13783,148 +13803,92 @@ function togglePasswordVisibility(id) {
 
 
 
-function doSignIn() {
-
-  const u = document.getElementById('siUsername').value.trim().toLowerCase();
-
-  const p = document.getElementById('siPassword').value.trim();
-
-  const errEl = document.getElementById('signinError');
-
-  errEl.classList.remove('show');
-
-
-
-  if (!u || !p) {
-
-    errEl.textContent = 'กรุณากรอก Username และ Password';
-
-    errEl.classList.add('show');
-
-    return;
-
-  }
-
-
-
-  const users = getLocalUsers();
-
-  if (users[u] && users[u].pass && users[u].pass !== p) {
-
-    errEl.textContent = 'Password ไม่ถูกต้อง';
-
-    errEl.classList.add('show');
-
-    return;
-
-  }
-
-
-
-  const disp = (u === 'maxnux' || u === 'maxnum') ? 'Maxnum (ประธานโครงการ) 👑' : (users[u] ? users[u].displayName : (u.charAt(0).toUpperCase() + u.slice(1)));
-
-  if (!users[u]) {
-
-    users[u] = { username: u, displayName: disp, pass: p };
-
-    saveLocalUsers(users);
-
-  }
-
-
-
-  const token = 'tok_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
-
+function finishQuizLogin(u, disp) {
+  const token = 'tok_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
   const sessions = JSON.parse(localStorage.getItem(SESSIONS_STORAGE_KEY) || '{}');
-
   sessions[token] = { username: u, displayName: disp, time: Date.now() };
-
   localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(sessions));
-
   localStorage.setItem(LS_SESSION_KEY, token);
-
-
-
   sessionToken = token;
-
   currentUser = { username: u, displayName: disp };
-
   showApp();
-
 }
 
+let quizLoginInProgress = false;
 
+function showQuizAuthError(el, message) {
+  el.textContent = message;
+  el.classList.add('show');
+}
 
-function doSignUp() {
+async function doSignIn() {
+  await submitQuizLogin(false);
+}
 
-  const u = document.getElementById('suUsername').value.trim().toLowerCase();
+async function doSignUp() {
+  await submitQuizLogin(true);
+}
 
-  const dn = document.getElementById('suDisplayName').value.trim() || u;
+async function submitQuizLogin(signup) {
+  if (quizLoginInProgress) return;
+  const prefix = signup ? 'su' : 'si';
+  const u = document.getElementById(prefix + 'Username').value.trim().toLowerCase();
+  const p = document.getElementById(prefix + 'Password').value.trim();
+  const err = document.getElementById(signup ? 'signupError' : 'signinError');
+  const enable = document.getElementById(prefix + 'PokemonCloud').checked;
+  err.classList.remove('show');
 
-  const p = document.getElementById('suPassword').value.trim();
-
-  const c = document.getElementById('suConfirm').value.trim();
-
-  const errEl = document.getElementById('signupError');
-
-  errEl.classList.remove('show');
-
-
-
-  if (!u || !p || !c) {
-
-    errEl.textContent = 'กรุณากรอกข้อมูลให้ครบถ้วน';
-
-    errEl.classList.add('show');
-
-    return;
-
+  if (!u || !p) return showQuizAuthError(err, 'กรุณากรอก Username และ Password');
+  if (signup && p !== document.getElementById('suConfirm').value.trim()) {
+    return showQuizAuthError(err, 'รหัสผ่านไม่ตรงกัน');
   }
-
-  if (p !== c) {
-
-    errEl.textContent = 'รหัสผ่านไม่ตรงกัน';
-
-    errEl.classList.add('show');
-
-    return;
-
-  }
-
-
-
   const users = getLocalUsers();
+  const local = Object.hasOwn(users, u) ? users[u] : null;
+  if (signup && local) return showQuizAuthError(err, 'Username นี้มีบัญชีในเครื่องแล้ว กรุณาเข้าสู่ระบบ');
+  if (enable && local?.pass && local.pass !== p) return showQuizAuthError(err, 'Password ไม่ถูกต้อง');
 
-  users[u] = { username: u, displayName: dn, pass: p };
-
-  saveLocalUsers(users);
-
-
-
-  const token = 'tok_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
-
-  const sessions = JSON.parse(localStorage.getItem(SESSIONS_STORAGE_KEY) || '{}');
-
-  sessions[token] = { username: u, displayName: dn, time: Date.now() };
-
-  localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(sessions));
-
-  localStorage.setItem(LS_SESSION_KEY, token);
-
-
-
-  sessionToken = token;
-
-  currentUser = { username: u, displayName: dn };
-
-  showApp();
-
+  const button = document.getElementById(signup ? 'signupBtn' : 'signinBtn');
+  const label = button.querySelector('span');
+  const original = label.textContent;
+  quizLoginInProgress = true;
+  button.disabled = true;
+  label.textContent = 'กำลังตรวจสอบบัญชี…';
+  try {
+    const cloud = signup && !enable ? { ok: false, code: 'local_only' } : await authenticatePokemonCloud(u, p, enable);
+    if (signup && cloud.ok && !cloud.created) {
+      return showQuizAuthError(err, 'Username นี้เปิดเซฟข้ามเครื่องแล้ว กรุณาเข้าสู่ระบบ');
+    }
+    if (!cloud.ok) {
+      const errors = {
+        credentials: 'Username หรือ Password ไม่ถูกต้อง',
+        retry_later: 'ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่',
+        short_password: 'เปิดเซฟข้ามเครื่องครั้งแรกต้องใช้รหัสผ่านอย่างน้อย 10 ตัวอักษร',
+        username: 'Username สำหรับเซฟข้ามเครื่องต้องมี 3–40 ตัว ใช้ a–z, 0–9, จุด, ขีด หรือขีดล่าง'
+      };
+      if (errors[cloud.code] && (cloud.code !== 'username' || enable)) return showQuizAuthError(err, errors[cloud.code]);
+      if (enable || local?.cloud) return showQuizAuthError(err, 'เชื่อมต่อบัญชี Pokémon ไม่สำเร็จ กรุณาลองอีกครั้งเมื่อออนไลน์');
+      if (local?.pass && local.pass !== p) return showQuizAuthError(err, 'Password ไม่ถูกต้อง');
+    }
+    const displayName = signup ? document.getElementById('suDisplayName').value.trim() || u :
+      (u === 'maxnux' || u === 'maxnum') ? 'Maxnum (ประธานโครงการ) 👑' :
+      local?.displayName || u.charAt(0).toUpperCase() + u.slice(1);
+    if (cloud.ok || !local) {
+      saveLocalUsers({ ...users, [u]: { username: u, displayName, ...(cloud.ok ? { cloud: true } : { pass: p }) } });
+    }
+    if (cloud.ok) setPokemonCloudLogin(u, cloud);
+    finishQuizLogin(u, displayName);
+  } catch (_) {
+    showQuizAuthError(err, 'เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง');
+  } finally {
+    quizLoginInProgress = false;
+    button.disabled = false;
+    label.textContent = original;
+  }
 }
-
-
 
 function doAnonymousLogin() {
 
+  if (quizLoginInProgress) return;
   sessionToken = null;
 
   currentUser = { username: 'anonymous', displayName: 'บุคคลทั่วไป' };
@@ -13955,7 +13919,8 @@ function doLogout() {
 
     currentUser = null;
 
-    showAuth();
+    stopPokemonCloudSync();
+    location.reload();
 
   }
 
@@ -26649,6 +26614,7 @@ updateDbTimestampUI();
   </div>
 </div>
 
+<script src="assets/pokemon-cloud.js"></script>
 <script src="assets/pokemon-mode.js"></script>
 <script>
 let _wpTrackFilter = 'all';
@@ -28031,7 +27997,10 @@ function resetBattleStateDefaults() {
   battleState.enemy = null;
 }
 
+let battleStateLoadedKey;
+
 function loadBattleState() {
+  battleStateLoadedKey = getBattleStorageKey();
   resetBattleStateDefaults();
   try {
     const raw = localStorage.getItem(getBattleStorageKey());
@@ -28080,9 +28049,11 @@ function loadBattleState() {
 }
 
 function saveBattleState() {
+  const key = getBattleStorageKey();
+  if (battleStateLoadedKey !== key) return;
   refreshPokemonAchievements();
   try {
-    localStorage.setItem(getBattleStorageKey(), JSON.stringify({
+    const snapshot = JSON.stringify({
       enabled: battleState.enabled,
       muted: battleState.muted,
       bgmEnabled: battleState.bgmEnabled,
@@ -28113,7 +28084,10 @@ function saveBattleState() {
       seenMap: battleState.seenMap,
       unlockedZones: battleState.unlockedZones,
       flyZoneId: battleState.flyZoneId
-    }));
+    });
+    if (localStorage.getItem(key) === snapshot) return;
+    localStorage.setItem(key, snapshot);
+    notePokemonCloudSave(snapshot);
   } catch (e) {}
 }
 

@@ -410,6 +410,10 @@ function renderPokemonTrainer(el) {
           <dl><div><dt>${pokemonUiIcon('dex')} Pokédex</dt><dd>${metrics.dex}/1,025</dd></div><div><dt>${pokemonUiIcon('pokemon')} เคยพบ</dt><dd>${metrics.seen}</dd></div><div><dt>${pokemonUiIcon('coin')} เงิน</dt><dd>₽${battleState.money.toLocaleString('th-TH')}</dd></div></dl>
           <button type="button" class="pk-button" onclick="openBattlePokedexModal()">เปิด Pokédex</button>
         </section>
+        <section class="pk-panel">
+          ${pokemonSectionTitle('เซฟข้ามเครื่อง', 'dex')}
+          <div id="pokemonCloudStatus" class="pk-cloud-status" aria-live="polite">${pokemonCloudPanelContent()}</div>
+        </section>
         <section class="pk-panel pk-settings">
           ${pokemonSectionTitle('ตั้งค่าเกม', 'settings')}
           <div><span>เสียงเอฟเฟกต์</span><button type="button" class="pk-button" aria-pressed="${!battleState.muted}" onclick="toggleBattleMute()">${battleState.muted ? 'ปิด' : 'เปิด'}</button></div>

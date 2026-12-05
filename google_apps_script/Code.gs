@@ -668,6 +668,9 @@ function doPost(e) {
     }
 
     const action = data.action || '';
+    if (typeof action === 'string' && action.startsWith('pokemonCloud')) {
+      return jsonResponse_(handlePokemonCloud_(data));
+    }
 
     // ════════════════════════════════════════════════════════════════════════
     // ✏️ อัปเดตและแก้ไขข้อสอบแบบ Real-time (Admin Only) พร้อม Audit Trail

@@ -446,6 +446,8 @@
 .pk-quick dt .pk-ui-icon { padding: 4px; background: #e3effe; border-radius: 50%; color: #275990; width: 26px; height: 26px; margin-inline-end: 3px; }
 .pk-quick dd { font-size: clamp(15px, 2.2cqw, 23px); font-variant-numeric: tabular-nums; }
 .pk-quick > button { margin-top: 8px; }
+.pk-cloud-status { display: flex; flex-wrap: wrap; gap: 8px; align-items: start; }
+.pk-cloud-status p { flex-basis: 100%; margin: 0; line-height: 1.5; }
 .pk-settings select { max-width: 100%; border: 1px solid var(--pk-border); border-radius: 8px; background: #f6faff; padding: 4px; color: var(--pk-ink); }
 .pk-settings button[aria-pressed] { display:flex; min-width:65px; align-items:center; justify-content:space-between; gap:5px; }
 .pk-settings button[aria-pressed]::after { content:''; width:26px; height:14px; border-radius:20px; background: radial-gradient(circle at 7px center, #fff 4px, transparent 4.5px), #8ca8ca; }
