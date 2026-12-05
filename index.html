@@ -7435,32 +7435,52 @@
       border-radius:14px;
       box-shadow:0 4px 10px rgba(29,78,216,.18);
     }
-    .quiz-battle-arena .gba-cmd-bar { gap:7px; }
+    .quiz-battle-arena .gba-cmd-bar {
+      gap: clamp(4px, .8cqw, 9px);
+      padding: 8px;
+      border: 2px solid #75533f;
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg, rgba(255,248,220,.12), transparent 34%),
+        repeating-linear-gradient(90deg, #4b332d 0, #594033 14px, #4d352e 28px);
+      box-shadow: inset 0 2px 0 #d4b28a, inset 0 -3px 0 #302932, 0 4px 9px #192a3b35;
+    }
     .quiz-battle-arena .gba-cmd-btn {
-      min-height:44px;
-      border:1.5px solid #a9c9f5;
-      border-bottom-width:3px;
-      border-radius:13px;
-      color:#17458f;
-      background:linear-gradient(180deg,#fff,#eaf3ff);
-      box-shadow:0 3px 8px rgba(30,64,175,.10);
+      min-height:48px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      padding:6px 10px;
+      border:2px solid #44313a;
+      border-bottom-width:4px;
+      border-radius:999px;
+      color:#fff9e9;
+      text-shadow:0 1px 2px #18131b85;
+      box-shadow:inset 0 2px 0 #ffffff65, 0 2px 2px #161c2860;
+      transition:filter .16s ease, transform .16s ease, box-shadow .16s ease;
     }
     .quiz-battle-arena .gba-cmd-btn.active-tab {
-      color:#fff;
-      background:linear-gradient(180deg,#4386f2,#225dc1);
-      border-color:#1b4fa9;
-      box-shadow:0 4px 12px rgba(37,99,235,.28);
+      transform:translateY(-2px);
+      filter:brightness(1.12);
+      box-shadow:inset 0 2px 0 #ffffff85, 0 0 0 2px #fff0c8, 0 5px 10px #161c2860;
     }
-    .quiz-battle-arena .gba-cmd-btn.cmd-fight { color:#be123c; background:linear-gradient(180deg,#fff7f8,#ffe4e8); border-color:#f7a5b4; }
-    .quiz-battle-arena .gba-cmd-btn.cmd-bag { color:#a65300; background:linear-gradient(180deg,#fffdf2,#fff0c2); border-color:#efca62; }
-    .quiz-battle-arena .gba-cmd-btn.cmd-pokemon { color:#047857; background:linear-gradient(180deg,#f2fff8,#d5f8e6); border-color:#8addb3; }
-    .quiz-battle-arena .gba-cmd-btn.cmd-mart { color:#1d4ed8; background:linear-gradient(180deg,#f5f9ff,#dceaff); border-color:#9abcf6; }
-    .quiz-battle-arena .gba-cmd-btn.cmd-trainer { color:#6d28d9; background:linear-gradient(180deg,#fbf8ff,#eadeff); border-color:#bea2f4; }
-    .quiz-battle-arena .gba-cmd-btn.cmd-fight.active-tab { background:linear-gradient(180deg,#fb7185,#e11d48); border-color:#9f1239; color:#fff; box-shadow:0 4px 12px rgba(225,29,72,.3); }
-    .quiz-battle-arena .gba-cmd-btn.cmd-bag.active-tab { background:linear-gradient(180deg,#fbbf24,#d97706); border-color:#92400e; color:#fff; box-shadow:0 4px 12px rgba(217,119,6,.3); }
-    .quiz-battle-arena .gba-cmd-btn.cmd-pokemon.active-tab { background:linear-gradient(180deg,#34d399,#059669); border-color:#065f46; color:#fff; box-shadow:0 4px 12px rgba(5,150,105,.3); }
-    .quiz-battle-arena .gba-cmd-btn.cmd-mart.active-tab { background:linear-gradient(180deg,#60a5fa,#2563eb); border-color:#1e40af; color:#fff; box-shadow:0 4px 12px rgba(37,99,235,.3); }
-    .quiz-battle-arena .gba-cmd-btn.cmd-trainer.active-tab { background:linear-gradient(180deg,#a78bfa,#7c3aed); border-color:#5b21b6; color:#fff; box-shadow:0 4px 12px rgba(124,58,237,.3); }
+    .quiz-battle-arena .gba-cmd-btn.cmd-fight { --pk-command:#b93648; background:linear-gradient(180deg,#ec6c67,#ad293e); }
+    .quiz-battle-arena .gba-cmd-btn.cmd-bag { --pk-command:#307bc2; background:linear-gradient(180deg,#55b4ec,#2565ad); }
+    .quiz-battle-arena .gba-cmd-btn.cmd-pokemon { --pk-command:#238f6c; background:linear-gradient(180deg,#5ac790,#197b60); }
+    .quiz-battle-arena .gba-cmd-btn.cmd-mart { --pk-command:#c18a22; background:linear-gradient(180deg,#f4cb51,#c1841e); }
+    .quiz-battle-arena .gba-cmd-btn.cmd-trainer { --pk-command:#80519a; background:linear-gradient(180deg,#b377cb,#70418f); }
+    .quiz-battle-arena .gba-cmd-btn .pk-ui-icon {
+      width:19px;
+      height:19px;
+      box-sizing:content-box;
+      padding:4px;
+      border:1px solid #ffffffaa;
+      border-radius:50%;
+      color:var(--pk-command);
+      background:linear-gradient(180deg,#fffdf2,#e9e0cd);
+      filter:drop-shadow(0 1px 1px #382b3c55);
+    }
     .quiz-battle-arena .gba-question-box,
     .quiz-battle-arena .gba-action-panel {
       border:1.5px solid #a9c8f3;
@@ -7608,7 +7628,19 @@
     }
     @media (max-width: 640px) {
       .quiz-battle-arena .battle-frame { border-radius:15px; }
-      .quiz-battle-arena .gba-cmd-btn { border-radius:10px; min-height:42px; font-size:10.5px; }
+      .quiz-battle-arena .gba-cmd-bar { gap:3px; padding:5px; border-radius:16px; }
+      .quiz-battle-arena .gba-cmd-bar .gba-cmd-btn {
+        min-height:40px;
+        gap:2px;
+        padding:4px 2px;
+        border-radius:999px;
+        font-size:clamp(8px, 2.35cqw, 10px);
+      }
+      .quiz-battle-arena .gba-cmd-bar .gba-cmd-btn .pk-ui-icon {
+        width:14px;
+        height:14px;
+        padding:3px;
+      }
       .onboard-carousel { min-height:128px; gap:0; }
       .onboard-carousel-card { flex-basis:64px; min-height:100px; padding:3px; border-radius:12px; }
       .onboard-carousel-card img { width:42px;height:42px; }

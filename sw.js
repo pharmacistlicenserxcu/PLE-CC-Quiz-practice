@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v207';
+const CACHE_NAME = 'ple-cc-quiz-practice-v208';
 const GYM_BADGE_REGIONS = ['kanto', 'johto', 'hoenn', 'sinnoh', 'unova', 'kalos', 'alola', 'galar', 'paldea'];
 const ASSETS = [
   './',
