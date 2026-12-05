@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'ple-cc-quiz-practice-v199';
+﻿const CACHE_NAME = 'ple-cc-quiz-practice-v201';
 const ASSETS = [
   './',
   './index.html',
@@ -18,6 +18,18 @@ const ASSETS = [
   './images/battle_bg/bg_cave.jpg',
   './images/battle_bg/bg_gym.jpg',
   './images/battle_bg/bg_league.jpg',
+  './images/battle_bg/ref_town.jpg',
+  './images/battle_bg/ref_route.jpg',
+  './images/battle_bg/ref_coast.jpg',
+  './images/battle_bg/ref_forest.jpg',
+  './images/battle_bg/ref_mountain.jpg',
+  './images/battle_bg/ref_city.jpg',
+  './images/battle_bg/ref_cave.jpg',
+  './images/battle_bg/ref_night.jpg',
+  './images/battle_bg/ref_sky.jpg',
+  './images/battle_bg/ref_ruins.jpg',
+  './images/battle_bg/ref_sakura.jpg',
+  './images/battle_bg/ref_arena.jpg',
   './assets/vfx/showdown-anims.json',
   './assets/pokedex-stats.json',
   './assets/audio/sfx/manifest.json',

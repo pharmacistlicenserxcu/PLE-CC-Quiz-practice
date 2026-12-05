@@ -7362,6 +7362,282 @@
       .gba-question-box { padding: 10px 12px; }
     }
 
+    /* Pokémon MODE v201 — bright reference-inspired surface and full-screen subviews */
+    .quiz-battle-arena .battle-frame {
+      background: #eaf4ff;
+      border: 2px solid #74a9f8;
+      border-radius: 20px;
+      box-shadow: 0 16px 42px rgba(37, 99, 235, .18), inset 0 0 0 3px rgba(255,255,255,.62);
+    }
+    .quiz-battle-arena .battle-toolbar {
+      color: #12336f;
+      background: linear-gradient(180deg, #eff7ff, #dbeafe);
+      border-bottom: 1px solid #9cc2fa;
+      padding: 9px 14px;
+    }
+    .quiz-battle-arena .battle-chip {
+      border-radius: 999px;
+      color: #173873;
+      background: rgba(255,255,255,.86);
+      border-color: #a9c9fa;
+      box-shadow: 0 2px 5px rgba(30,64,175,.08);
+    }
+    .quiz-battle-arena .battle-chip.stage { color:#173873; background:#fff; border-color:#8db7f8; }
+    .quiz-battle-arena .battle-chip.money { color:#08784c; background:#e8fff4; border-color:#81dfb3; }
+    .quiz-battle-arena .battle-chip.streak { color:#9a5600; background:#fff7dc; border-color:#f4cf69; }
+    .quiz-battle-arena .battle-stage {
+      border-bottom: 2px solid #8bb8f7;
+      background-color:#b7dcff;
+      background-position:center 58%;
+    }
+    .quiz-battle-arena .battle-hud {
+      border:2px solid #8ab5f7;
+      border-radius:15px;
+      box-shadow:0 5px 14px rgba(30,64,175,.16);
+    }
+    .quiz-battle-arena .battle-hp-row { background:#24477f; }
+    .quiz-battle-arena .gba-deck {
+      background:linear-gradient(180deg,#eef7ff,#d9eaff);
+      padding:12px;
+    }
+    .quiz-battle-arena .gba-status-banner {
+      background:linear-gradient(180deg,#2d65c7,#174ca7);
+      border:1px solid #80adf5;
+      border-radius:14px;
+      box-shadow:0 4px 10px rgba(29,78,216,.18);
+    }
+    .quiz-battle-arena .gba-cmd-bar { gap:7px; }
+    .quiz-battle-arena .gba-cmd-btn {
+      min-height:44px;
+      border:1.5px solid #a9c9f5;
+      border-bottom-width:3px;
+      border-radius:13px;
+      color:#17458f;
+      background:linear-gradient(180deg,#fff,#eaf3ff);
+      box-shadow:0 3px 8px rgba(30,64,175,.10);
+    }
+    .quiz-battle-arena .gba-cmd-btn.active-tab {
+      color:#fff;
+      background:linear-gradient(180deg,#4386f2,#225dc1);
+      border-color:#1b4fa9;
+      box-shadow:0 4px 12px rgba(37,99,235,.28);
+    }
+    .quiz-battle-arena .gba-cmd-btn.cmd-fight,
+    .quiz-battle-arena .gba-cmd-btn.cmd-bag,
+    .quiz-battle-arena .gba-cmd-btn.cmd-pokemon,
+    .quiz-battle-arena .gba-cmd-btn.cmd-mart,
+    .quiz-battle-arena .gba-cmd-btn.cmd-trainer { color:#17458f; }
+    .quiz-battle-arena .gba-question-box,
+    .quiz-battle-arena .gba-action-panel {
+      border:1.5px solid #a9c8f3;
+      border-radius:16px;
+      background:rgba(255,255,255,.94);
+      box-shadow:0 4px 14px rgba(30,64,175,.09);
+    }
+    .quiz-battle-arena .gba-question-box { padding:14px 16px; }
+    .quiz-battle-arena .gba-action-panel { padding:14px; }
+    .quiz-battle-arena .gba-move-btn {
+      border-radius:13px;
+      border-color:#b5cbed;
+      background:linear-gradient(180deg,#fff,#f2f7ff);
+      box-shadow:0 2px 5px rgba(30,64,175,.07);
+    }
+    .quiz-battle-arena .gba-move-btn.selected:not(.correct):not(.wrong) {
+      border-color:#3b82f6;
+      background:#eaf3ff;
+      box-shadow:0 0 0 2px rgba(37,99,235,.15);
+    }
+    .quiz-battle-arena .gba-move-letter {
+      border-radius:50%;
+      width:28px;height:28px;
+      color:#194d9c;
+      background:linear-gradient(180deg,#fff,#e6f0ff);
+      border:1px solid #a9c7f2;
+      box-shadow:0 2px 4px rgba(30,64,175,.12);
+    }
+    .quiz-battle-arena .gba-confirm-btn {
+      min-height:46px;
+      border-radius:999px;
+      padding:9px 24px;
+      background:linear-gradient(180deg,#ffdf58,#ffbd24);
+      border:2px solid #fff3b0;
+      color:#573700;
+      box-shadow:0 4px 10px rgba(217,119,6,.2);
+    }
+    .quiz-battle-arena .gba-confirm-btn.next {
+      color:#fff;
+      background:linear-gradient(180deg,#4386f2,#225dc1);
+      border-color:#b8d4ff;
+    }
+    .quiz-battle-arena .gba-item-card,
+    .quiz-battle-arena .battle-starter-card,
+    .quiz-battle-arena .poke-stat-box,
+    .quiz-battle-arena .trainer-badge-slot {
+      border-color:#b3cef3;
+      border-radius:14px;
+      background:linear-gradient(180deg,#fff,#f1f7ff);
+      box-shadow:0 2px 7px rgba(30,64,175,.07);
+    }
+    .quiz-battle-arena .battle-starter-card.selected,
+    .quiz-battle-arena .trainer-badge-slot.earned {
+      border-color:#f0c54a;
+      background:linear-gradient(180deg,#fffdf2,#fff5c9);
+    }
+    .quiz-battle-arena .gba-item-btn {
+      border-color:#a9c6ef;
+      border-radius:10px;
+      color:#17458f;
+      background:linear-gradient(180deg,#fff,#edf5ff);
+    }
+    .quiz-battle-arena .gba-item-btn.primary {
+      color:#fff;
+      border-color:#1d55b0;
+      background:linear-gradient(180deg,#4386f2,#225dc1);
+    }
+    .quiz-battle-arena .battle-onboarding-overlay {
+      border-radius:14px;
+      background:rgba(226,240,255,.88);
+      backdrop-filter:blur(7px);
+    }
+    .quiz-battle-arena #battleOnboardTitle { color:#17458f !important; }
+    .quiz-battle-arena #battleOnboardBody > div {
+      color:#284a7d !important;
+      border-color:#a9c8f3 !important;
+      background:rgba(255,255,255,.9) !important;
+      box-shadow:0 5px 16px rgba(30,64,175,.12);
+    }
+    .quiz-battle-arena #battleOnboardBody div[style*="text-align:left"] div { color:#284a7d !important; }
+    .quiz-battle-arena #battleOnboardBody div[style*="text-align:left"] div:first-child { color:#17458f !important; }
+    .battle-subview-heading { display:none; }
+    .battle-subview-heading-title { color:#173873; font-size:15px; font-weight:800; }
+    .battle-subview-heading .gba-item-btn { min-height:36px; margin:0; }
+    .quiz-battle-arena.battle-arena--subview .battle-frame {
+      height:min(88dvh, 920px);
+      min-height:420px;
+      overflow:hidden;
+    }
+    .quiz-battle-arena.battle-arena--subview .battle-stage,
+    .quiz-battle-arena.battle-arena--subview .gba-status-banner,
+    .quiz-battle-arena.battle-arena--subview .gba-question-box { display:none !important; }
+    .quiz-battle-arena.battle-arena--subview .gba-deck {
+      flex:1;
+      min-height:0;
+      overflow:auto;
+      background-image:linear-gradient(180deg,rgba(239,247,255,.86),rgba(219,234,254,.93)),url('./images/battle_bg/ref_sky.jpg');
+      background-size:cover;
+      background-position:center;
+    }
+    .quiz-battle-arena.battle-arena--subview .gba-cmd-bar {
+      position:sticky;
+      top:0;
+      z-index:20;
+      padding:4px 2px 7px;
+      background:rgba(232,243,255,.94);
+      backdrop-filter:blur(10px);
+    }
+    .quiz-battle-arena.battle-arena--subview .battle-subview-heading {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:8px 12px;
+      border:1px solid #a9c8f3;
+      border-radius:14px;
+      background:rgba(255,255,255,.82);
+    }
+    .quiz-battle-arena.battle-arena--subview .gba-action-panel {
+      flex:1;
+      min-height:0;
+      overflow:auto;
+      padding:14px;
+      background:rgba(255,255,255,.88);
+      backdrop-filter:blur(7px);
+    }
+    .battle-fly-modal-card {
+      width:min(1120px,100%);
+      max-height:calc(100dvh - 24px) !important;
+      min-height:0;
+      box-sizing:border-box;
+      padding:18px !important;
+      border:2px solid #8eb8f5;
+      border-radius:22px !important;
+      background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(235,245,255,.97)) !important;
+      box-shadow:0 24px 64px rgba(10,48,115,.32) !important;
+    }
+    .battle-fly-modal-card > div:first-child {
+      padding:12px 14px;
+      border:1px solid #a5c6f4;
+      border-radius:16px;
+      background-image:linear-gradient(90deg,rgba(229,241,255,.96),rgba(229,241,255,.6)),url('./images/battle_bg/ref_sky.jpg');
+      background-size:cover;
+      background-position:center 42%;
+    }
+    #battleFlyZonesList {
+      grid-template-columns:repeat(4,minmax(0,1fr));
+      flex:1;
+      min-height:0;
+      gap:12px !important;
+      padding:3px 4px 6px !important;
+      overflow:auto;
+      overscroll-behavior:contain;
+    }
+    .battle-fly-card {
+      min-width:0;
+      overflow:hidden;
+      border:1.5px solid #a8c6f0;
+      border-radius:17px;
+      background:rgba(255,255,255,.94);
+      box-shadow:0 4px 12px rgba(30,64,175,.1);
+      transition:transform .16s ease, box-shadow .16s ease;
+    }
+    .battle-fly-card:hover { transform:translateY(-2px); box-shadow:0 8px 18px rgba(30,64,175,.16); }
+    .battle-fly-card.is-here { border:2px solid #4386f2; box-shadow:0 0 0 3px rgba(59,130,246,.13); }
+    .battle-fly-card-art {
+      min-height:106px;
+      padding:8px;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:6px;
+      color:#fff;
+      background-size:cover;
+      background-position:center;
+      text-shadow:0 1px 3px rgba(12,35,75,.65);
+    }
+    .battle-fly-card-art-label,
+    .battle-fly-card-here {
+      border:1px solid rgba(255,255,255,.68);
+      border-radius:999px;
+      padding:3px 8px;
+      background:rgba(23,56,115,.7);
+      backdrop-filter:blur(5px);
+      font-size:10px;
+      font-weight:800;
+    }
+    .battle-fly-card-body { display:grid; gap:6px; padding:9px; }
+    .battle-fly-card-title { min-height:34px; color:#173873; font-size:12px; font-weight:800; line-height:1.35; }
+    .battle-fly-card-meta { color:#536b91; font-size:10px; line-height:1.4; }
+    .battle-fly-card-preview { display:flex; align-items:center; gap:2px; min-height:27px; }
+    .battle-fly-card-preview img { width:22px !important;height:22px !important; }
+    .battle-fly-card-body .gba-item-btn { width:100%; min-height:34px; margin:0 !important; }
+    @media (max-width: 900px) {
+      #battleFlyZonesList { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+    @media (max-width: 640px) {
+      .quiz-battle-arena .battle-frame { border-radius:15px; }
+      .quiz-battle-arena.battle-arena--subview .battle-frame { height:min(86dvh, 900px); min-height:390px; }
+      .quiz-battle-arena.battle-arena--subview .gba-deck { padding:8px; }
+      .quiz-battle-arena.battle-arena--subview .gba-action-panel { padding:10px; }
+      .quiz-battle-arena .gba-cmd-btn { border-radius:10px; min-height:42px; font-size:10.5px; }
+      .battle-fly-modal-card { padding:10px !important; border-radius:17px !important; }
+      #battleFlyZonesList { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px !important; }
+      .battle-fly-card-art { min-height:82px; }
+      .battle-fly-card-body { padding:7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .battle-fly-card, .quiz-battle-arena .gba-cmd-btn { transition:none; }
+    }
+
   </style>
 
 </head>
@@ -8311,6 +8587,10 @@
 
           <!-- Dynamic Sub-Panel -->
           <div class="gba-action-panel" id="gbaActionPanel">
+            <div class="battle-subview-heading">
+              <span class="battle-subview-heading-title" id="gbaSubviewTitle">Pokémon</span>
+              <button type="button" class="gba-item-btn primary" onclick="switchGbaTab('fight')" aria-label="กลับไปหน้าต่อสู้">← กลับหน้าสู้</button>
+            </div>
             <div id="gbaPanelFight"></div>
             <div id="gbaPanelBag" style="display:none;"></div>
             <div id="gbaPanelPokemon" style="display:none;"></div>
@@ -8360,7 +8640,7 @@
 
     <!-- FLY / MAP Modal -->
     <div id="battleFlyModal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(15,23,42,0.75); align-items:center; justify-content:center; padding:12px;">
-      <div style="background:#fff; border-radius:14px; width:100%; max-width:680px; padding:14px; box-shadow:0 20px 45px rgba(0,0,0,0.35); display:flex; flex-direction:column; gap:10px; max-height:86vh;">
+      <div class="battle-fly-modal-card" style="background:#fff; border-radius:14px; width:100%; max-width:680px; padding:14px; box-shadow:0 20px 45px rgba(0,0,0,0.35); display:flex; flex-direction:column; gap:10px; max-height:86vh;">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
           <div>
             <b style="font-size:15px; color:#0f172a; display:inline-flex; align-items:center; gap:6px;"><img class="game-ico" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/town-map.png" alt="">แผนที่ & บินย้ายโซน (FLY / MAP)</b>
@@ -27884,6 +28164,29 @@ function toggleFlyZoneExpand(zKey) {
   openBattleFlyModal();
 }
 
+function getBattleFlyArtwork(city, regionIdx, cityIdx) {
+  const name = String(city && city.name || '').toLowerCase();
+  if (/league|plateau|stadium|arena/.test(name)) return 'ref_arena.jpg';
+  if (/snow|ice|glaseado|mountain|mt\.?\s|summit/.test(name)) return 'ref_mountain.jpg';
+  if (/ruin|ancient|relic|temple/.test(name)) return 'ref_ruins.jpg';
+  if (/sakura|ecruteak|johto|shrine|kimono/.test(name)) return 'ref_sakura.jpg';
+  if (/city|saffron|celadon|goldenrod|castelia|lumiose|nimbasa|mesagoza|levincia|motostoke|hau.?oli/.test(name)) return 'ref_city.jpg';
+  if (/town|pallet|pewter|cerulean|starter/.test(name)) return 'ref_town.jpg';
+  if (/sky|island|cloud|floating/.test(name)) return 'ref_sky.jpg';
+  if (/night|moon|lilycove|vermilion/.test(name)) return 'ref_night.jpg';
+  const biome = String(city && city.biome || 'bg_meadow.jpg');
+  if (biome === 'bg_forest.jpg') return 'ref_forest.jpg';
+  if (biome === 'bg_lake.jpg') return 'ref_coast.jpg';
+  if (biome === 'bg_cave.jpg') return 'ref_cave.jpg';
+  return ((Number(regionIdx || 0) + Number(cityIdx || 0)) % 3 === 0) ? 'ref_town.jpg' : 'ref_route.jpg';
+}
+
+function getBattleStageArtwork(stageMeta) {
+  if (!stageMeta) return 'ref_route.jpg';
+  if (stageMeta.mode === 'league' || stageMeta.mode === 'gym') return 'ref_arena.jpg';
+  return getBattleFlyArtwork(stageMeta.city, stageMeta.regionIdx, stageMeta.cityIdx);
+}
+
 function openBattleFlyModal() {
   recordCurrentZoneUnlocked();
   const modal = document.getElementById('battleFlyModal');
@@ -27930,6 +28233,7 @@ function openBattleFlyModal() {
 
     const isHere = battleState.flyZoneId ? (battleState.flyZoneId === zKey) : (zKey === latestKey);
     const biomeTypes = (BIOME_TYPES_MAP[city.biome] || ['Normal']).slice(0, 3).join(' / ');
+    const artwork = getBattleFlyArtwork(city, rIdx, cIdx);
     const featured = pool.slice(0, 5);
     const previewHtml = featured.map(p => {
       const db = _pokedexStatsDb && _pokedexStatsDb[String(p.id)];
@@ -27950,18 +28254,20 @@ function openBattleFlyModal() {
       }).join('')}
     </div>` : '';
 
-    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1.5px solid ${isHere ? '#2563eb' : '#cbd5e1'};background:${isHere ? '#eff6ff' : '#f8fafc'};border-radius:10px;flex-wrap:wrap;">
-      <div style="min-width:0;flex:1;">
-        <div style="font-size:13px;font-weight:700;color:#0f172a;">${reg.name} · ${city.name} ${zKey === latestKey ? '<span style="font-size:10px;background:#dcfce7;color:#166534;padding:1px 6px;border-radius:999px;">จุดล่าสุด</span>' : ''}</div>
-        <div style="font-size:11px;color:#64748b;">${biomeTypes} · จับแล้ว <b>${caughtInZone}/${pool.length}</b> ตัว</div>
-        <div style="display:flex;align-items:center;gap:4px;margin-top:3px;flex-wrap:wrap;">
-          ${previewHtml}
-          <button type="button" class="gba-item-btn" style="margin:0;padding:2px 7px;font-size:10px;min-height:22px;" onclick="toggleFlyZoneExpand('${zKey}')">${isExpanded ? 'ซ่อนรายชื่อ' : `ดูรายชื่อทั้งหมด (${pool.length})`}</button>
-        </div>
+    return `<article class="battle-fly-card${isHere ? ' is-here' : ''}">
+      <div class="battle-fly-card-art" style="background-image:linear-gradient(180deg,rgba(12,39,84,.06),rgba(12,39,84,.25)),url('./images/battle_bg/${artwork}')">
+        <span class="battle-fly-card-art-label">${reg.name}</span>
+        ${isHere ? '<span class="battle-fly-card-here">อยู่ที่นี่</span>' : ''}
       </div>
-      <button type="button" class="gba-item-btn ${isHere ? '' : 'primary'}" style="margin:0;" ${isHere ? 'disabled' : ''} onclick="flyToZone('${zKey}')">${isHere ? 'อยู่ที่นี่' : 'Fly ไปที่นี่'}</button>
-      ${expandedHtml}
-    </div>`;
+      <div class="battle-fly-card-body">
+        <div class="battle-fly-card-title">${city.name}${zKey === latestKey ? ' <span style="color:#178151;">· จุดล่าสุด</span>' : ''}</div>
+        <div class="battle-fly-card-meta">${biomeTypes} · จับแล้ว <b>${caughtInZone}/${pool.length}</b> ตัว</div>
+        <div class="battle-fly-card-preview">${previewHtml}</div>
+        <button type="button" class="gba-item-btn" onclick="toggleFlyZoneExpand('${zKey}')">${isExpanded ? 'ซ่อนรายชื่อ' : `ดูรายชื่อ (${pool.length})`}</button>
+        ${expandedHtml}
+        <button type="button" class="gba-item-btn ${isHere ? '' : 'primary'}" ${isHere ? 'disabled' : ''} onclick="flyToZone('${zKey}')">${isHere ? 'อยู่ที่นี่' : '✦ บินไปที่นี่'}</button>
+      </div>
+    </article>`;
   }).filter(Boolean);
 
   listEl.innerHTML = cards.length ? cards.join('') : '<div style="text-align:center;color:#64748b;padding:20px;font-size:12.5px;">ไม่พบเมืองที่ยังมีตัวใหม่ในตัวกรองนี้</div>';
@@ -28081,7 +28387,7 @@ function toggleRetreatOrChallenge() {
 function preloadBattleBiomes() {
   if (_biomesPreloaded) return;
   _biomesPreloaded = true;
-  ['bg_meadow.jpg', 'bg_forest.jpg', 'bg_lake.jpg', 'bg_cave.jpg', 'bg_gym.jpg', 'bg_league.jpg'].forEach(f => {
+  ['bg_meadow.jpg', 'bg_forest.jpg', 'bg_lake.jpg', 'bg_cave.jpg', 'bg_gym.jpg', 'bg_league.jpg', 'ref_town.jpg', 'ref_route.jpg', 'ref_coast.jpg', 'ref_forest.jpg', 'ref_mountain.jpg', 'ref_city.jpg', 'ref_cave.jpg', 'ref_night.jpg', 'ref_sky.jpg', 'ref_ruins.jpg', 'ref_sakura.jpg', 'ref_arena.jpg'].forEach(f => {
     const img = new Image();
     img.src = `./images/battle_bg/${f}`;
   });
@@ -28094,6 +28400,12 @@ async function cacheBattleAssetsOffline() {
     './images/battle_bg/bg_meadow.jpg', './images/battle_bg/bg_forest.jpg',
     './images/battle_bg/bg_lake.jpg', './images/battle_bg/bg_cave.jpg',
     './images/battle_bg/bg_gym.jpg', './images/battle_bg/bg_league.jpg',
+    './images/battle_bg/ref_town.jpg', './images/battle_bg/ref_route.jpg',
+    './images/battle_bg/ref_coast.jpg', './images/battle_bg/ref_forest.jpg',
+    './images/battle_bg/ref_mountain.jpg', './images/battle_bg/ref_city.jpg',
+    './images/battle_bg/ref_cave.jpg', './images/battle_bg/ref_night.jpg',
+    './images/battle_bg/ref_sky.jpg', './images/battle_bg/ref_ruins.jpg',
+    './images/battle_bg/ref_sakura.jpg', './images/battle_bg/ref_arena.jpg',
     './assets/vfx/showdown-anims.json',
     './assets/pokedex-stats.json',
     './assets/bgm/battle_bgm.json', './assets/bgm/gym_battle.json',
@@ -28623,9 +28935,14 @@ function syncBattleModeUI() {
     toggleBtn.classList.toggle('active', active);
   }
   if (!arena) return;
-  if (!active) { arena.classList.remove('show'); stopBattleBgm(); return; }
+  if (!active) { arena.classList.remove('show', 'battle-arena--subview'); stopBattleBgm(); return; }
 
   arena.classList.add('show');
+  const isSubview = battleState.activeTab !== 'fight' && !!battleState.starterChosen;
+  arena.classList.toggle('battle-arena--subview', isSubview);
+  const subviewTitle = document.getElementById('gbaSubviewTitle');
+  const subviewTitles = { bag: 'Item Bag', pokemon: 'Pokémon Team', mart: 'PokéMart & Pokémon Center', trainer: 'Trainer Profile' };
+  if (subviewTitle) subviewTitle.textContent = subviewTitles[battleState.activeTab] || 'Pokémon';
   preloadBattleBiomes();
   if (!_assetsAutoCached) {
     const runCache = () => cacheBattleAssetsOffline();
@@ -28700,7 +29017,7 @@ function syncBattleModeUI() {
 
   const stageMeta = getCurrentStageMeta();
   const stageEl = document.getElementById('battleStage');
-  if (stageEl) stageEl.style.backgroundImage = `url('./images/battle_bg/${stageMeta.biome}')`;
+  if (stageEl) stageEl.style.backgroundImage = `url('./images/battle_bg/${getBattleStageArtwork(stageMeta)}')`;
 
   // Retreat / Challenge toggle button
   const retreatBtn = document.getElementById('btnBattleRetreatOrChallenge');
@@ -28841,6 +29158,12 @@ function setBattleDialog(msg) {
 
 function switchGbaTab(tab) {
   battleState.activeTab = tab;
+  const arena = document.getElementById('quizBattleArena');
+  const isSubview = tab !== 'fight' && !!battleState.starterChosen;
+  if (arena) arena.classList.toggle('battle-arena--subview', isSubview);
+  const subviewTitle = document.getElementById('gbaSubviewTitle');
+  const subviewTitles = { bag: 'Item Bag', pokemon: 'Pokémon Team', mart: 'PokéMart & Pokémon Center', trainer: 'Trainer Profile' };
+  if (subviewTitle) subviewTitle.textContent = subviewTitles[tab] || 'Pokémon';
   ['fight', 'bag', 'pokemon', 'mart', 'trainer'].forEach(t => {
     const btn = document.getElementById('gbaTab' + capWord(t));
     const panel = document.getElementById('gbaPanel' + capWord(t));
