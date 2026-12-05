@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v211';
+const CACHE_NAME = 'ple-cc-quiz-practice-v213';
 const GYM_BADGE_REGIONS = ['kanto', 'johto', 'hoenn', 'sinnoh', 'unova', 'kalos', 'alola', 'galar', 'paldea'];
 const ASSETS = [
   './',
@@ -59,6 +59,7 @@ const ASSETS = [
   './assets/audio/sfx/ball_shake.wav',
   './assets/audio/sfx/ball_caught.wav',
   './assets/audio/sfx/ball_break.wav',
+  './assets/audio/sfx/wrong.wav',
   './assets/bgm/battle_bgm.json',
   './assets/bgm/gym_battle.json',
   './assets/bgm/pokemon_center.json',

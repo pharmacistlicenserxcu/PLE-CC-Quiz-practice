@@ -27425,10 +27425,56 @@ fetch('./assets/vfx/manifest.json').then(r => r.ok ? r.json() : []).then(arr => 
   if (Array.isArray(arr)) arr.forEach(s => _availableVfxGifs.add(String(s).toLowerCase().replace(/\.gif$/i, '')));
 }).catch(() => {});
 let _availableSfxWavs = new Set();
-fetch('./assets/audio/sfx/manifest.json').then(r => r.ok ? r.json() : []).then(arr => {
-  if (Array.isArray(arr)) arr.forEach(s => _availableSfxWavs.add(String(s).toLowerCase().replace(/\.wav$/i, '')));
-}).catch(() => {});
+const _battleSfxBuffers = new Map();
+const _battleSfxAudioFallbacks = new Map();
+let _battleSfxPreloadPromise = null;
+const _pokemonCryAudioCache = new Map();
 let _battleAudioCtx = null;
+function getBattleAudioContext() {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+  if (!_battleAudioCtx || _battleAudioCtx.state === 'closed') _battleAudioCtx = new AudioCtx();
+  return _battleAudioCtx;
+}
+function getBattleSfxAudioFallback(type) {
+  if (_battleSfxAudioFallbacks.has(type)) return _battleSfxAudioFallbacks.get(type);
+  const audio = new Audio(`./assets/audio/sfx/${type}.wav`);
+  audio.preload = 'auto';
+  audio.volume = 0.45;
+  _battleSfxAudioFallbacks.set(type, audio);
+  try { audio.load(); } catch (_) {}
+  return audio;
+}
+async function preloadBattleSfx() {
+  if (_battleSfxPreloadPromise) return _battleSfxPreloadPromise;
+  _battleSfxPreloadPromise = (async () => {
+    try {
+      const manifestRes = await fetch('./assets/audio/sfx/manifest.json');
+      const manifest = manifestRes.ok ? await manifestRes.json() : ['launch', 'hit', 'crit', 'faint', 'victory', 'heal', 'ball_absorb', 'ball_shake', 'ball_caught', 'ball_break', 'wrong'];
+      if (!Array.isArray(manifest)) throw new Error('Invalid SFX manifest');
+      _availableSfxWavs = new Set(manifest.map(s => String(s).toLowerCase().replace(/\.wav$/i, '')));
+      let ctx = null;
+      try { ctx = getBattleAudioContext(); } catch (_) {}
+      if (!ctx) {
+        [..._availableSfxWavs].forEach(type => getBattleSfxAudioFallback(type));
+        return;
+      }
+      await Promise.all([..._availableSfxWavs].map(async type => {
+        try {
+          const response = await fetch(`./assets/audio/sfx/${type}.wav`);
+          if (!response.ok) { getBattleSfxAudioFallback(type); return; }
+          const encoded = await response.arrayBuffer();
+          const buffer = await ctx.decodeAudioData(encoded.slice(0));
+          _battleSfxBuffers.set(type, buffer);
+        } catch (_) { getBattleSfxAudioFallback(type); }
+      }));
+    } catch (_) {
+      _battleSfxPreloadPromise = null;
+    }
+  })();
+  return _battleSfxPreloadPromise;
+}
+preloadBattleSfx();
 let _bgmInterval = null;
 let _bgmStep = 0;
 const _bgmParsedCache = {};
@@ -28814,17 +28860,87 @@ function spawnCurrentStageEnemy(playCry = true) {
   updateBattleBgmTheme();
 }
 
+function getPokemonCryAudio(id) {
+  const key = String(id);
+  if (_pokemonCryAudioCache.has(key)) {
+    const cached = _pokemonCryAudioCache.get(key);
+    _pokemonCryAudioCache.delete(key);
+    _pokemonCryAudioCache.set(key, cached);
+    return cached;
+  }
+  const audio = new Audio(`https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${key}.ogg`);
+  audio.preload = 'auto';
+  audio.volume = 0.25;
+  audio.dataset.pokemonCryLegacy = 'false';
+  audio.dataset.pokemonCryPendingPlay = 'false';
+  audio.dataset.pokemonCryRetryWaiting = 'false';
+  audio.addEventListener('error', () => {
+    if (audio.dataset.pokemonCryLegacy === 'true') {
+      audio.dataset.pokemonCryPendingPlay = 'false';
+      audio.dataset.pokemonCryRetryWaiting = 'false';
+      return;
+    }
+    switchPokemonCryToLegacy(audio, key);
+  });
+  _pokemonCryAudioCache.set(key, audio);
+  try { audio.load(); } catch (_) {}
+  while (_pokemonCryAudioCache.size > 8) {
+    const oldestKey = _pokemonCryAudioCache.keys().next().value;
+    const oldest = _pokemonCryAudioCache.get(oldestKey);
+    oldest?.pause();
+    if (oldest) { oldest.removeAttribute('src'); try { oldest.load(); } catch (_) {} }
+    _pokemonCryAudioCache.delete(oldestKey);
+  }
+  return audio;
+}
+
+function queuePokemonCryRetry(audio) {
+  if (audio.dataset.pokemonCryRetryWaiting === 'true') return;
+  audio.dataset.pokemonCryRetryWaiting = 'true';
+  audio.addEventListener('canplay', () => {
+    audio.dataset.pokemonCryRetryWaiting = 'false';
+    if (audio.dataset.pokemonCryPendingPlay !== 'true') return;
+    audio.play().then(() => { audio.dataset.pokemonCryPendingPlay = 'false'; }).catch(() => {
+      audio.dataset.pokemonCryPendingPlay = 'false';
+    });
+  }, { once: true });
+}
+
+function switchPokemonCryToLegacy(audio, id) {
+  if (audio.dataset.pokemonCryLegacy === 'true') return;
+  audio.dataset.pokemonCryLegacy = 'true';
+  audio.src = `https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/legacy/${id}.ogg`;
+  audio.load();
+  if (audio.dataset.pokemonCryPendingPlay === 'true') queuePokemonCryRetry(audio);
+}
+
+function preloadPokemonCry(id) {
+  if (battleState.muted || !id) return;
+  const audio = getPokemonCryAudio(id);
+  if (audio.networkState === HTMLMediaElement.NETWORK_EMPTY) {
+    try { audio.load(); } catch (_) {}
+  }
+}
+
 function playPokemonCry(id) {
   if (battleState.muted || !id) return;
+  const audio = getPokemonCryAudio(id);
+  audio.dataset.pokemonCryPendingPlay = 'true';
+  try { audio.currentTime = 0; } catch (_) {}
   try {
-    const audio = new Audio(`https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${id}.ogg`);
-    audio.volume = 0.25;
-    audio.play().catch(() => {
-      const legacy = new Audio(`https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/legacy/${id}.ogg`);
-      legacy.volume = 0.22;
-      legacy.play().catch(() => {});
+    const playback = audio.play();
+    if (playback?.then) playback.then(() => {
+      audio.dataset.pokemonCryPendingPlay = 'false';
+    }).catch(() => {
+      if (audio.error && audio.dataset.pokemonCryLegacy !== 'true') {
+        switchPokemonCryToLegacy(audio, id);
+      } else if (audio.dataset.pokemonCryLegacy === 'true' && audio.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) {
+        queuePokemonCryRetry(audio);
+      } else {
+        audio.dataset.pokemonCryPendingPlay = 'false';
+      }
     });
-  } catch (e) {}
+  } catch (_) { audio.dataset.pokemonCryPendingPlay = 'false'; }
 }
 
 function resolveDesiredBgmTrack() {
@@ -29206,6 +29322,12 @@ function syncBattleModeUI() {
   }
 
   if (!battleState.enemy) spawnCurrentStageEnemy(false);
+
+  const activeCryMon = getActiveMon();
+  if (activeCryMon) preloadPokemonCry(activeCryMon.id);
+  if (battleState.enemy) preloadPokemonCry(battleState.enemy.id);
+  const nextEnemyCry = battleState.enemyTeam?.[(battleState.enemyTeamIdx || 0) + 1];
+  if (nextEnemyCry) preloadPokemonCry(nextEnemyCry.id);
 
   const stageMeta = getCurrentStageMeta();
   const stageEl = document.getElementById('battleStage');
@@ -29939,41 +30061,42 @@ function triggerBattleAnim(el, animClass, durationMs = 450) {
   if (animClass !== 'anim-faint-drop') setTimeout(() => el.classList.remove(animClass), durationMs);
 }
 
-function playPokemonCry(id) {
-  if (battleState.muted || !id) return;
-  try {
-    const audio = new Audio(`https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${id}.ogg`);
-    audio.volume = 0.25;
-    audio.play().catch(() => {});
-  } catch (e) {}
-}
-
 function playBattleSfx(type) {
   if (battleState.muted) return;
-  if (_availableSfxWavs.has(type)) {
+  const buffer = _battleSfxBuffers.get(type);
+  let audioCtx = null;
+  try { audioCtx = getBattleAudioContext(); } catch (_) {}
+  if (buffer && audioCtx) {
     try {
-      const wav = new Audio(`./assets/audio/sfx/${type}.wav`);
-      wav.volume = 0.45;
-      wav.play().catch(() => {});
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      const source = audioCtx.createBufferSource();
+      const gain = audioCtx.createGain();
+      source.buffer = buffer;
+      gain.gain.value = 0.45;
+      source.connect(gain);
+      gain.connect(audioCtx.destination);
+      source.start(0);
       return;
-    } catch (e) {}
+    } catch (_) {}
+  }
+  if (!audioCtx) {
+    const audio = getBattleSfxAudioFallback(type);
+    try { audio.pause(); audio.currentTime = 0; audio.play().catch(() => {}); } catch (_) {}
+    return;
   }
   try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    if (!_battleAudioCtx) _battleAudioCtx = new AudioCtx();
-    if (_battleAudioCtx.state === 'suspended') _battleAudioCtx.resume();
-    const now = _battleAudioCtx.currentTime;
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    const now = audioCtx.currentTime;
     const playTone = (freq, startOffset, dur, wave = 'square', vol = 0.05, endFreq = null) => {
-      const osc = _battleAudioCtx.createOscillator();
-      const gain = _battleAudioCtx.createGain();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
       osc.type = wave;
       osc.frequency.setValueAtTime(freq, now + startOffset);
       if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + startOffset + dur);
       gain.gain.setValueAtTime(vol, now + startOffset);
       gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + dur);
       osc.connect(gain);
-      gain.connect(_battleAudioCtx.destination);
+      gain.connect(audioCtx.destination);
       osc.start(now + startOffset);
       osc.stop(now + startOffset + dur);
     };
@@ -29993,6 +30116,7 @@ function playBattleSfx(type) {
       playTone(1046, 0.34, 0.24, 'square', 0.065);
     }
     else if (type === 'ball_break') { playTone(360, 0, 0.18, 'sawtooth', 0.06, 150); }
+    else if (type === 'wrong') { playTone(520, 0, 0.075, 'triangle', 0.035); playTone(390, 0.085, 0.11, 'triangle', 0.03); }
   } catch (e) {}
 }
 
@@ -30851,6 +30975,7 @@ function onBattleModeAnswer(isCorrect, question) {
       syncBattleModeUI();
     }, battleDelay(180));
   } else {
+    playBattleSfx('wrong');
     battleState.turnCount = (battleState.turnCount || 0) + 1;
     battleState.streak = 0;
     saveBattleState();
