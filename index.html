@@ -30084,7 +30084,7 @@ function triggerEnemyCounterattack(prefixMsg) {
     }
     mon.hp = Math.max(0, mon.hp - enemyDmg);
     triggerBattleAnim(pSprite, 'anim-hit-shake');
-    spawnBattleVfx('player', 'slash', typeMult === 0 ? 'IMMUNE!' : `-${enemyDmg}`, typeMult > 1, false);
+    spawnBattleVfx('player', enemyMove?.style || 'slash', typeMult === 0 ? 'IMMUNE!' : `-${enemyDmg}`, typeMult > 1, false, enemyMove?.name || e.move, { type: enemyMoveType });
     playBattleSfx(mon.hp <= 0 ? 'faint' : 'hit');
 
     let statusNote = '';
@@ -30166,13 +30166,34 @@ function swapBoxWithParty(boxIdx) {
   syncBattleModeUI();
 }
 
-function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle) {
+const battleCanvasEffects = [];
+let battleCanvasFrame = null;
+
+function drawBattleCanvasEffects(now) {
   const canvas = document.getElementById('battleVfxCanvas');
-  if (!canvas || !_showdownAnims || !moveName) return false;
+  const ctx = canvas?.getContext('2d');
+  battleCanvasFrame = null;
+  if (!ctx || !canvas.clientWidth || !canvas.clientHeight) {
+    battleCanvasEffects.length = 0;
+    if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    return;
+  }
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (let i = 0; i < battleCanvasEffects.length;) {
+    if (battleCanvasEffects[i](now)) i++;
+    else battleCanvasEffects.splice(i, 1);
+  }
+  if (battleCanvasEffects.length) battleCanvasFrame = requestAnimationFrame(drawBattleCanvasEffects);
+}
+
+function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle, options = {}) {
+  const canvas = document.getElementById('battleVfxCanvas');
+  if (!canvas || !moveName) return false;
   const key = String(moveName).toLowerCase().replace(/[^a-z0-9]/g, '');
   const moveSlug = String(moveName).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const moveMeta = MOVE_DEX[moveName] || KNOWN_MOVE_THAI_DESC[moveName] || _pokeMoveDetailCache[moveSlug] || {};
-  const moveType = String(moveMeta.type || '').toLowerCase();
+  const moveType = String(options.type || moveMeta.type || '').toLowerCase();
   const statusCode = String((moveMeta.statusEffect && moveMeta.statusEffect.code) || '').toUpperCase();
   const typeAnimation = {
     normal: 'tackle', fighting: 'doublekick', flying: 'wingattack', poison: 'sludgebomb',
@@ -30190,56 +30211,85 @@ function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle) {
     'tackle'
   ];
   const animKey = [key, ...fallbackKeys].find(candidate => {
-    const entry = _showdownAnims[candidate];
+    const entry = _showdownAnims && _showdownAnims[candidate];
     return entry && ((Array.isArray(entry.s) && entry.s.length) || entry.bg);
   });
-  const anim = animKey ? _showdownAnims[animKey] : null;
+  const anim = animKey && _showdownAnims ? _showdownAnims[animKey] : null;
   const animSteps = anim && Array.isArray(anim.s) ? anim.s : [];
-  if (!anim || (!animSteps.length && !anim.bg)) return false;
+  const moveSpecificSteps = {
+    flamewheel: [
+      ['firewheel', 'a', 'a', 0, 430, 1.7],
+      ['firewheel', 'a', 'd', 300, 760, 1.55],
+      ['fireball', 'd', 'd', 580, 850, 1.15],
+      ['impact', 'd', 'd', 620, 900, 1.15]
+    ],
+    firefang: [
+      ['bite', 'd', 'd', 90, 500, 1.35],
+      ['fireball', 'd', 'd', 380, 690, 1.05],
+      ['impact', 'd', 'd', 420, 720, 0.95]
+    ]
+  };
+  const steps = moveSpecificSteps[key] || animSteps;
 
   const rect = canvas.getBoundingClientRect();
   if (!rect.width || !rect.height) return false;
-  canvas.width = rect.width;
-  canvas.height = rect.height;
+  const width = Math.max(1, Math.round(rect.width));
+  const height = Math.max(1, Math.round(rect.height));
+  if (canvas.width !== width) canvas.width = width;
+  if (canvas.height !== height) canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) return false;
 
-  const pPt = { x: rect.width * 0.22, y: rect.height * 0.72 };
-  const ePt = { x: rect.width * 0.77, y: rect.height * 0.34 };
-  const attPt = targetSide === 'enemy' ? pPt : ePt;
-  const defPt = targetSide === 'enemy' ? ePt : pPt;
+  const getSpritePoint = (id, x, y) => {
+    const sprite = document.getElementById(id)?.getBoundingClientRect();
+    if (!sprite?.width || !sprite.height) return { x: width * x, y: height * y };
+    return {
+      x: (sprite.left + sprite.width / 2 - rect.left) * width / rect.width,
+      y: (sprite.top + sprite.height / 2 - rect.top) * height / rect.height
+    };
+  };
+  const points = {
+    player: getSpritePoint('battlePlayerSprite', 0.22, 0.72),
+    enemy: getSpritePoint('battleEnemySprite', 0.77, 0.34)
+  };
+  const attPt = points[options.sourceSide || (targetSide === 'enemy' ? 'player' : 'enemy')];
+  const defPt = points[targetSide];
 
   const colorForFx = (fx) => {
     const f = String(fx || '').toLowerCase();
     if (f.includes('water') || f.includes('hydro') || f.includes('bubble') || f.includes('aqua') || f.includes('surf')) return '#38bdf8';
     if (f.includes('ice') || f.includes('frost') || f.includes('snow') || f.includes('blizzard')) return '#67e8f9';
     if (f.includes('leaf') || f.includes('petal') || f.includes('solar') || f.includes('grass') || f.includes('vine')) return '#4ade80';
-    if (f.includes('shadow') || f.includes('dark') || f.includes('ghost') || f.includes('poison') || f.includes('sludge')) return '#a855f7';
-    if (f.includes('psychic') || f.includes('psy') || f.includes('fairy') || f.includes('moon') || f.includes('heart')) return '#f472b6';
-    if (f.includes('purple')) return '#c084fc';
-    if (f.includes('light') || f.includes('thunder') || f.includes('elec') || f.includes('spark') || f.includes('bolt')) return '#facc15';
+    if (f.includes('shadow') || f.includes('dark') || f.includes('ghost') || f.includes('poison') || f.includes('sludge') || f.includes('purple') || f.includes('black')) return '#a855f7';
+    if (f.includes('psychic') || f.includes('psy') || f.includes('fairy') || f.includes('moon') || f.includes('heart') || f.includes('pink')) return '#f472b6';
+    if (f.includes('light') || f.includes('thunder') || f.includes('elec') || f.includes('spark') || f.includes('bolt') || f.includes('shine') || f.includes('flare')) return '#facc15';
     if (f.includes('fire') || f.includes('flame') || f.includes('ember') || f.includes('burn') || f === 'wisp') return '#f97316';
-    if (f.includes('rock') || f.includes('stone') || f.includes('earth') || f.includes('mud')) return '#d97706';
-    return '#ffffff';
+    if (f.includes('rock') || f.includes('stone') || f.includes('earth') || f.includes('mud') || f.includes('bone') || f.includes('caltrop')) return '#d97706';
+    if (f.includes('sound')) return '#818cf8';
+    return '#e2e8f0';
   };
 
-  const steps = animSteps.length ? animSteps : [[fallbackStyle || 'hit', 'a', 'd', 0, 380, 1]];
-  const maxDur = Math.min(1100, Math.max(420, ...steps.map(st => Number(st[4]) || 380)));
+  const fallbackEffect = { fire: 'fireball', water: 'waterwisp', grass: 'leaf1', electric: 'electroball', ice: 'iceball', ground: 'mudwisp', rock: 'rock1', bug: 'leaf1', ghost: 'shadowball', dark: 'shadowball', psychic: 'purplewisp', fairy: 'shine', dragon: 'energyball', steel: 'sword', fighting: 'fist' }[moveType] || (fallbackStyle === 'fire' ? 'fireball' : 'impact');
+  const renderSteps = steps.length ? steps : [[fallbackEffect, 'a', 'd', 0, 420, 1], ['impact', 'd', 'd', 340, 620, 0.9]];
+  const timelineDuration = Math.max(420, ...renderSteps.map(([, , , start, end]) => Math.max(start, end)));
+  // Fit the entire effect into a turn. Cutting off the end skips late impact effects.
+  const playbackRate = Math.max(1, timelineDuration / 1000);
+  const tailDuration = 90;
   const startMs = performance.now();
-
   const drawFrame = (now) => {
-    const elapsed = now - startMs;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    if (anim.bg && elapsed < maxDur * 0.75) {
+    const elapsed = Math.max(0, now - startMs) * playbackRate;
+    if (elapsed >= timelineDuration + tailDuration * playbackRate) return false;
+    const tintDuration = timelineDuration * 0.75;
+    if (anim?.bg && elapsed < tintDuration) {
       ctx.save();
-      ctx.globalAlpha = 0.16 * (1 - elapsed / (maxDur * 0.75));
+      ctx.globalAlpha = 0.16 * (1 - elapsed / tintDuration);
       ctx.fillStyle = anim.bg;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.restore();
     }
 
-    steps.forEach(([fx, from, to, t0, t1, sc]) => {
-      if (elapsed < t0 || elapsed > t1 + 120) return;
+    renderSteps.forEach(([fx, from, to, t0, t1, sc]) => {
+      if (elapsed < t0 || elapsed > t1 + tailDuration * playbackRate) return;
       const p = Math.min(1, Math.max(0, (elapsed - t0) / Math.max(80, t1 - t0)));
       const pStart = from === 'a' ? attPt : defPt;
       const pEnd = to === 'a' ? attPt : defPt;
@@ -30252,7 +30302,163 @@ function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle) {
       ctx.globalAlpha = 1 - p * 0.65;
       ctx.strokeStyle = col;
       ctx.fillStyle = col;
-      if (fxKey.includes('light') || fxKey.includes('thunder') || fxKey.includes('elec')) {
+      if (fxKey.includes('firewheel')) {
+        ctx.translate(cx, cy);
+        ctx.rotate(elapsed * 0.018);
+        const radius = r * (0.9 + 0.12 * Math.sin(elapsed * 0.025));
+        const flame = ctx.createLinearGradient(-radius, -radius, radius, radius);
+        flame.addColorStop(0, '#fff7ad');
+        flame.addColorStop(0.34, '#fb923c');
+        flame.addColorStop(1, '#dc2626');
+        ctx.strokeStyle = flame;
+        ctx.lineWidth = Math.max(4, r * 0.34);
+        ctx.shadowColor = '#fb923c';
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, radius * 1.2, radius * 0.62, 0, -0.25, Math.PI * 1.75);
+        ctx.stroke();
+        for (let i = 0; i < 7; i++) {
+          const a = (Math.PI * 2 * i) / 7;
+          const fx = Math.cos(a) * radius;
+          const fy = Math.sin(a) * radius * 0.6;
+          ctx.fillStyle = i % 2 ? '#f97316' : '#fef08a';
+          ctx.beginPath();
+          ctx.ellipse(fx, fy, Math.max(3, r * 0.18), Math.max(5, r * 0.34), a, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (fxKey.includes('bite')) {
+        ctx.translate(cx, cy);
+        const jaw = r * 1.2;
+        const closing = Math.min(1, p * 1.7);
+        const gap = jaw * (0.72 - 0.58 * closing);
+        const jawSides = fxKey === 'topbite' ? [-1] : fxKey === 'bottombite' ? [1] : [-1, 1];
+        ctx.lineWidth = Math.max(3, r * 0.18);
+        ctx.strokeStyle = '#7f1d1d';
+        ctx.fillStyle = '#fff7ed';
+        ctx.shadowColor = '#fb923c';
+        ctx.shadowBlur = 12;
+        for (const side of jawSides) {
+          const y = side * gap;
+          ctx.beginPath();
+          ctx.moveTo(-jaw, y);
+          ctx.quadraticCurveTo(0, y + side * jaw * 0.42, jaw, y);
+          ctx.stroke();
+          for (const x of [-0.68, -0.25, 0.25, 0.68]) {
+            const toothY = y + side * jaw * (0.21 * (1 - x * x));
+            ctx.beginPath();
+            ctx.moveTo((x - 0.16) * jaw, toothY);
+            ctx.lineTo(x * jaw, toothY - side * jaw * 0.34);
+            ctx.lineTo((x + 0.16) * jaw, toothY);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+      } else if (fxKey.includes('fireball') || fxKey.includes('flareball')) {
+        ctx.translate(cx, cy);
+        ctx.rotate(Math.atan2(pEnd.y - pStart.y, pEnd.x - pStart.x));
+        const flameR = Math.max(8, r * 0.78);
+        const fireGrad = ctx.createRadialGradient(-flameR * 0.28, 0, 1, 0, 0, flameR * 1.45);
+        fireGrad.addColorStop(0, '#fffde7');
+        fireGrad.addColorStop(0.22, '#fde047');
+        fireGrad.addColorStop(0.58, '#f97316');
+        fireGrad.addColorStop(1, 'rgba(220,38,38,0)');
+        ctx.fillStyle = fireGrad;
+        ctx.shadowColor = '#f97316';
+        ctx.shadowBlur = 16;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, flameR * 1.35, flameR * 0.78, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff7ae';
+        ctx.beginPath();
+        ctx.ellipse(-flameR * 0.18, 0, flameR * 0.64, flameR * 0.32, 0, 0, Math.PI * 2);
+        ctx.fill();
+        for (let i = 0; i < 3; i++) {
+          const flicker = Math.sin(elapsed * 0.03 + i * 2.1);
+          ctx.fillStyle = i % 2 ? '#ef4444' : '#fbbf24';
+          ctx.beginPath();
+          ctx.ellipse(-flameR * (0.55 + i * 0.28), flicker * flameR * 0.32, flameR * 0.2, flameR * 0.42, -0.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (/^(wisp|purplewisp|blackwisp|mistball|waterwisp|mudwisp|energyball|electroball|shadowball|iceball|icicle|pinkicicle|bluefireball|hydroshot)$/.test(fxKey)) {
+        ctx.translate(cx, cy);
+        const angle = Math.atan2(pEnd.y - pStart.y, pEnd.x - pStart.x);
+        ctx.rotate(angle);
+        const orb = Math.max(6, r * (fxKey.includes('icicle') ? 0.95 : 0.78));
+        const aura = ctx.createRadialGradient(-orb * 0.2, 0, 1, 0, 0, orb * 1.65);
+        aura.addColorStop(0, '#ffffff');
+        aura.addColorStop(0.24, col);
+        aura.addColorStop(1, 'rgba(15,23,42,0)');
+        ctx.fillStyle = aura;
+        ctx.shadowColor = col;
+        ctx.shadowBlur = 14;
+        if (fxKey.includes('icicle')) {
+          ctx.beginPath();
+          ctx.moveTo(orb * 1.7, 0);
+          ctx.lineTo(-orb * 0.35, -orb * 0.68);
+          ctx.lineTo(-orb * 0.1, 0);
+          ctx.lineTo(-orb * 0.35, orb * 0.68);
+          ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = '#ecfeff'; ctx.lineWidth = 1.5; ctx.stroke();
+        } else {
+          ctx.beginPath(); ctx.ellipse(0, 0, orb * (fxKey === 'wisp' ? 0.65 : 1.1), orb * 0.82, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ffffff'; ctx.globalAlpha *= 0.85;
+          ctx.beginPath(); ctx.ellipse(-orb * 0.18, -orb * 0.12, orb * 0.36, orb * 0.25, -0.3, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha /= 0.85;
+          if (fxKey.includes('shadow') || fxKey.includes('purple') || fxKey.includes('black') || fxKey.includes('mist')) {
+            ctx.strokeStyle = col; ctx.lineWidth = Math.max(2, orb * 0.14);
+            ctx.beginPath(); ctx.arc(0, 0, orb * 1.22, elapsed * 0.012, elapsed * 0.012 + Math.PI * 1.35); ctx.stroke();
+          } else {
+            ctx.fillStyle = col;
+            for (let i=0;i<3;i++) { const flick=Math.sin(elapsed*0.028+i*2.1); ctx.beginPath(); ctx.ellipse(-orb*(0.5+i*0.22), flick*orb*0.28, orb*0.16, orb*0.34, -0.5,0,Math.PI*2); ctx.fill(); }
+          }
+        }
+      } else if (/^(fist|fist1|punchattack|foot|kick|rightchop|leftchop|spinattack|sneakattack)$/.test(fxKey)) {
+        ctx.translate(cx, cy);
+        const punch = Math.sin(p * Math.PI);
+        ctx.rotate(Math.atan2(pEnd.y-pStart.y,pEnd.x-pStart.x) + (fxKey.includes('chop') ? 0.55 : 0));
+        const size = Math.max(9, r * 0.88);
+        ctx.fillStyle = fxKey.includes('foot') || fxKey.includes('kick') ? '#f8fafc' : '#fcd34d';
+        ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = Math.max(1.5,size*0.12);
+        ctx.beginPath(); ctx.ellipse(0,0,size*(1.05+punch*.25),size*.68,0,0,Math.PI*2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fff7ed';
+        for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(size*(-.42+i*.38),-size*.15,size*.17,0,Math.PI*2);ctx.fill();}
+        ctx.strokeStyle = '#fff7ed'; ctx.lineWidth = Math.max(2,size*.15);
+        for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-size*(1.2+i*.25),-size*(.5-i*.18));ctx.lineTo(-size*(.65+i*.2),-size*(.4-i*.18));ctx.stroke();}
+      } else if (/^(rock[123]?|rocks|bone|shell|caltrop|poisoncaltrop)$/.test(fxKey)) {
+        ctx.translate(cx,cy); ctx.rotate(elapsed*.004 + Number(t0)*.01);
+        const size=Math.max(7,r*.72); ctx.fillStyle=col; ctx.strokeStyle='#713f12'; ctx.lineWidth=Math.max(1.5,size*.12);
+        const points=fxKey.includes('shell')?8:fxKey.includes('bone')?10:6;
+        ctx.beginPath();
+        for(let i=0;i<points;i++){const a=(Math.PI*2*i)/points;const rr=size*(i%2?.72:1.12);const x=Math.cos(a)*rr,y=Math.sin(a)*rr*.8;if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
+        ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.fillStyle='rgba(255,255,255,.45)';ctx.beginPath();ctx.ellipse(-size*.22,-size*.2,size*.23,size*.12,-.4,0,Math.PI*2);ctx.fill();
+      } else if (/^(leftslash|rightslash|sword|clawattack|slashattack)$/.test(fxKey)) {
+        ctx.translate(cx,cy); ctx.rotate((fxKey.includes('left')?-1:1)*(0.4+p*.7));
+        ctx.lineCap='round'; ctx.lineWidth=Math.max(3,r*.2); ctx.strokeStyle='#f8fafc'; ctx.shadowColor=col; ctx.shadowBlur=10;
+        for(let i=0;i<(fxKey.includes('claw')?3:2);i++){ctx.beginPath();ctx.moveTo(-r*1.2, -r*(.65-i*.45));ctx.quadraticCurveTo(0,-r*(.95-i*.45),r*1.35,r*(.35-i*.45));ctx.stroke();}
+      } else if (/^(shine|rainbow|heart|moon|pokeball|pointer|angry|stare|shake|dance|flight|web|gear|selfstatus|lightstatus|chargestatus|bidecharge|consume|drain|xattack|sound|feather)$/.test(fxKey)) {
+        ctx.translate(cx,cy); const pulse=.72+.28*Math.sin(elapsed*.025+Number(t0));
+        if(fxKey==='rainbow'){
+          for(let i=0;i<4;i++){ctx.beginPath();ctx.strokeStyle=['#fb7185','#facc15','#4ade80','#60a5fa'][i];ctx.lineWidth=Math.max(2,r*.12);ctx.arc(0,r*.25,r*(.48+i*.2),Math.PI,Math.PI*2);ctx.stroke();}
+        } else if(fxKey==='web'){
+          ctx.strokeStyle=col;ctx.lineWidth=1.5;for(let i=0;i<8;i++){const a=Math.PI*i/4;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);ctx.stroke();}for(let k=1;k<=3;k++){ctx.beginPath();for(let i=0;i<=8;i++){const a=Math.PI*i/4,rr=r*k/3;if(!i)ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);else ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}ctx.stroke();}
+        } else if(fxKey==='sound'){
+          ctx.strokeStyle=col;ctx.lineWidth=3;for(let i=1;i<=3;i++){ctx.beginPath();ctx.arc(-r*.2,0,r*i*.32,-.85,.85);ctx.stroke();}
+        } else if(fxKey==='feather'){
+          ctx.rotate(p*2);ctx.fillStyle='#f8fafc';ctx.strokeStyle=col;ctx.beginPath();ctx.ellipse(0,0,r*.34,r*1.25,-.45,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(-r*.7,r*.8);ctx.lineTo(r*.5,-r*.8);ctx.stroke();
+        } else {
+          ctx.fillStyle=fxKey==='heart'?'#fb7185':fxKey==='pokeball'?'#ef4444':fxKey==='moon'?'#fde68a':fxKey==='shine'?'#fff7ad':col;
+          ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=Math.max(1.5,r*.1);ctx.shadowColor=col;ctx.shadowBlur=12;
+          ctx.beginPath();
+          if(fxKey==='heart'){ctx.moveTo(0,r*.75);ctx.bezierCurveTo(-r*1.4,-r*.1,-r*.75,-r*1.1,0,-r*.42);ctx.bezierCurveTo(r*.75,-r*1.1,r*1.4,-r*.1,0,r*.75);}
+          else if(fxKey==='moon'){ctx.arc(0,0,r*.72,.6,Math.PI*1.65);ctx.arc(r*.35,-r*.2,r*.62,Math.PI*1.65,.6,true);}
+          else if(fxKey==='pokeball'){ctx.arc(0,0,r*.62,0,Math.PI*2);ctx.moveTo(-r*.62,0);ctx.lineTo(r*.62,0);}
+          else if(fxKey==='gear'){ctx.arc(0,0,r*.55,0,Math.PI*2);ctx.arc(0,0,r*.2,0,Math.PI*2);}
+          else if(fxKey==='pointer'||fxKey==='angry'||fxKey==='stare'){ctx.moveTo(-r*.35,-r*.7);ctx.lineTo(r*.55,0);ctx.lineTo(-r*.35,r*.7);ctx.closePath();}
+          else {for(let i=0;i<8;i++){const a=Math.PI*i/4,rr=i%2?r*.25:r*.8;if(!i)ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);else ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}ctx.closePath();}
+          ctx.globalAlpha*=pulse;ctx.fill();ctx.stroke();
+        }
+      } else if (fxKey.includes('light') || fxKey.includes('thunder') || fxKey.includes('elec')) {
         ctx.lineWidth = 3.5;
         ctx.beginPath();
         ctx.moveTo(defPt.x + (Math.random() - 0.5) * 18, 8);
@@ -30336,17 +30542,14 @@ function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle) {
       ctx.restore();
     });
 
-    if (elapsed < maxDur + 80) {
-      requestAnimationFrame(drawFrame);
-    } else {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
+    return true;
   };
-  requestAnimationFrame(drawFrame);
+  battleCanvasEffects.push(drawFrame);
+  if (battleCanvasFrame === null) battleCanvasFrame = requestAnimationFrame(drawBattleCanvasEffects);
   return true;
 }
 
-function spawnBattleVfx(targetSide, style, dmgText, isCrit, isHeal, moveName) {
+function spawnBattleVfx(targetSide, style, dmgText, isCrit, isHeal, moveName, options) {
   const layer = document.getElementById('battleVfxLayer');
   if (!layer) return;
 
@@ -30367,12 +30570,12 @@ function spawnBattleVfx(targetSide, style, dmgText, isCrit, isHeal, moveName) {
     else { gif.style.left = '14%'; gif.style.bottom = '12%'; }
     gif.onerror = function () {
       this.remove();
-      if (!playShowdownCanvasAnim(moveName, targetSide, style)) triggerCssBurst();
+      if (!playShowdownCanvasAnim(moveName, targetSide, style, options)) triggerCssBurst();
     };
     gif.src = `./assets/vfx/${slug}.gif`;
     layer.appendChild(gif);
     setTimeout(() => { if (gif.parentNode) gif.remove(); }, 850);
-  } else if (!playShowdownCanvasAnim(moveName, targetSide, style)) {
+  } else if (!playShowdownCanvasAnim(moveName, targetSide, style, options)) {
     triggerCssBurst();
   }
 
@@ -31161,7 +31364,7 @@ function onBattleModeAnswer(isCorrect, question) {
         if (applied && e.ability === 'Synchronize' && ['PSN', 'BRN', 'PAR'].includes(move.statusEffect.code)) {
           if (applyStatusToTarget(mon, move.statusEffect.code)) syncNote = ` (Synchronize สะท้อน ${move.statusEffect.code}!)`;
         }
-        spawnBattleVfx('enemy', move.style, applied ? move.statusEffect.code : 'MISS', applied, false, move.name);
+        spawnBattleVfx('enemy', move.style, applied ? move.statusEffect.code : 'MISS', applied, false, move.name, { type: move.type });
         setBattleDialog(applied
           ? `${mon.name} ใช้ ${move.name}! ${e.name} ติดสถานะ ${move.statusEffect.code}!${syncNote} (+15 EXP, +₽50)`
           : `${mon.name} ใช้ ${move.name}! แต่ ${e.name} มีสถานะอยู่แล้ว (+15 EXP, +₽50)`);
@@ -31185,16 +31388,17 @@ function onBattleModeAnswer(isCorrect, question) {
           changeStatStage(mon, 'spAtk', 1);
           buffTxt = 'ATK/Sp.ATK Stage +1!';
         }
-        spawnBattleVfx('player', move.style, buffTxt, false, true, move.name);
+        const targetSide = ['Growl', 'Tail Whip', 'Leer'].includes(move.name) ? 'enemy' : 'player';
+        spawnBattleVfx(targetSide, move.style, buffTxt, false, targetSide === 'player', move.name, { sourceSide: 'player', type: move.type });
         setBattleDialog(`${mon.name} ใช้ ${move.name}! ${buffTxt} (+15 EXP, +₽50)`);
       } else if (move.kind === 'crit') {
         mon.nextCritGuaranteed = true;
-        spawnBattleVfx('player', move.style, 'CRIT READY!', false, true, move.name);
+        spawnBattleVfx('player', move.style, 'CRIT READY!', false, true, move.name, { sourceSide: 'player', type: move.type });
         setBattleDialog(`${mon.name} ใช้ ${move.name}! ครั้งถัดไปการันตี Critical! (+15 EXP, +₽50)`);
       } else {
         const healAmt = Math.round(mon.maxHp * 0.35);
         mon.hp = Math.min(mon.maxHp, mon.hp + healAmt);
-        spawnBattleVfx('player', move.style, `+${healAmt} HP`, false, true, move.name);
+        spawnBattleVfx('player', move.style, `+${healAmt} HP`, false, true, move.name, { sourceSide: 'player', type: move.type });
         setBattleDialog(`${mon.name} ใช้ ${move.name}! ฟื้นฟู +${healAmt} HP (+15 EXP, +₽50)`);
       }
       mon.selectedMoveIdx = pickBestDefaultMoveIdx(mon, e);
@@ -31250,7 +31454,7 @@ function onBattleModeAnswer(isCorrect, question) {
       e.hp = Math.max(0, e.hp - dmg);
       triggerBattleAnim(eSprite, 'anim-hit-shake');
       playBattleSfx(isCrit ? 'crit' : 'hit');
-      spawnBattleVfx('enemy', move.style, typeMult === 0 ? 'IMMUNE!' : `-${dmg}${typeMult !== 1 ? ` (${typeMult}×)` : ''}`, typeMult > 0 && (isCrit || typeMult > 1), false, move.name);
+      spawnBattleVfx('enemy', move.style, typeMult === 0 ? 'IMMUNE!' : `-${dmg}${typeMult !== 1 ? ` (${typeMult}×)` : ''}`, typeMult > 0 && (isCrit || typeMult > 1), false, move.name, { type: move.type });
 
       let statusNote = '';
       if (e.hp > 0 && dmg > 0 && move.statusEffect && Math.random() < (move.statusEffect.chance || 0)) {
