@@ -1,7 +1,7 @@
 /**
  * 📝 PLE-CC Quiz Practice -- Auto-compiled Offline Database (v2.1 Pro Edition)
- * Total Questions: 7320 across 35 Categories
- * Build Timestamp: 2026-12-06 22:43:06 (UTC+7)
+ * Total Questions: 7321 across 35 Categories
+ * Build Timestamp: 2026-12-07 04:24:52 (UTC+7)
  * Build Source: Google Sheets (Live Sync)
  * Google Sheet ID: 1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w
  */
@@ -9,19 +9,19 @@
 window.QUIZ_GOOGLE_SHEET_ID = "1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w";
 window.QUIZ_GAS_SCRIPT_ID = '1LB8brFu49jQwb5xR3WeeyW2Su_M8e1X2XX3mxD6sxlO7yVwWpDPwG-tS';
 window.QUIZ_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycby14F6sdMW67mOv2D6EzRW3NMP6rVnzUHKWjwr_8i10y3NWTOrQPvqmmy6p9LIITNrM/exec';
-window.QUIZ_BUILD_TIMESTAMP = "2026-12-06 22:43:06";
+window.QUIZ_BUILD_TIMESTAMP = "2026-12-07 04:24:52";
 window.QUIZ_BUILD_SOURCE = "Google Sheets (Live Sync)";
-window.QUIZ_TOTAL_QUESTIONS = 7320;
+window.QUIZ_TOTAL_QUESTIONS = 7321;
 
 window.QUIZ_OFFLINE_CATEGORIES = [
   {
     "name": "1. Musculoskeletal",
-    "count": 422,
+    "count": 423,
     "track": "Clinic"
   },
   {
     "name": "2. Cardiovascular",
-    "count": 341,
+    "count": 340,
     "track": "Clinic"
   },
   {
@@ -41,7 +41,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "6. Hematologic",
-    "count": 137,
+    "count": 138,
     "track": "Clinic"
   },
   {
@@ -136,12 +136,12 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "6. Solid Dosage Forms",
-    "count": 439,
+    "count": 437,
     "track": "Product"
   },
   {
     "name": "7. Liquid & Semisolids",
-    "count": 341,
+    "count": 342,
     "track": "Product"
   },
   {
@@ -171,7 +171,7 @@ window.QUIZ_OFFLINE_CATEGORIES = [
   },
   {
     "name": "1. Law & Regulations Ethics",
-    "count": 276,
+    "count": 277,
     "track": "SAP"
   },
   {
@@ -6598,7 +6598,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างทางเคมีของยา Celecoxib ข้อใดกล่าวถูกต้องเกี่ยวกับการเกิดปฏิกิริยาแพ้ข้ามกลุ่มกับยาปฏิชีวนะกลุ่ม Sulfonamides (Sulfonamide cross-hypersensitivity)?",
-      "questionImage": "",
+      "questionImage": "images/pubchem/celecoxib.png",
       "choices": [
         "ไม่เกิดปฏิกิริยาแพ้ข้ามกลุ่มอย่างมีนัยสำคัญทางคลินิก เนื่องจากไม่มีหมู่ N4-arylamine และ N1-heterocyclic ring",
         "เกิดปฏิกิริยาแพ้ข้ามกลุ่มในอัตราสูงเสมอ เนื่องจากมีหมู่ N4-arylamine เช่นเดียวกับ Sulfamethoxazole",
@@ -8157,7 +8157,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "จากกรณีข้างต้น หากมีผู้ป่วยหญิงอีกรายได้รับการวินิจฉัยว่าเป็นโรค RA เช่นเดียวกัน แต่ผู้ป่วยรายนี้กำลังตั้งครรภ์ได้ 5 เดือน (Second trimester) ยาสูตรใดที่ปลอดภัยและเหมาะสมในการเริ่มรักษา",
+      "question": "[ย้ายไป 1. Musculoskeleton::424] จากกรณีข้างต้น หากมีผู้ป่วยหญิงอีกรายได้รับการวินิจฉัยว่าเป็นโรค RA เช่นเดียวกัน แต่ผู้ป่วยรายนี้กำลังตั้งครรภ์ได้ 5 เดือน (Second trimester) ยาสูตรใดที่ปลอดภัยและเหมาะสมในการเริ่มรักษา",
       "questionImage": "",
       "choices": [
         "Leflunomide + Prednisolone",
@@ -9386,7 +9386,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "ในกระบวนการ bone remodeling ข้อใดอธิบายบทบาทของระบบ RANK/RANKL/OPG ได้ถูกต้องที่สุด",
+      "question": "[ย้ายไป 5. Pharmaceutical Calc::175] ในกระบวนการ bone remodeling ข้อใดอธิบายบทบาทของระบบ RANK/RANKL/OPG ได้ถูกต้องที่สุด",
       "questionImage": "",
       "choices": [
         "Osteoclast สร้าง OPG เพื่อกระตุ้นการทำงานของ osteoblast ในการสร้างกระดูกใหม่",
@@ -12539,6 +12539,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
+      "id": "1. Musculoskeleton::424",
+      "sheetName": "1. Musculoskeleton",
+      "itemNo": 422,
+      "category": "1. Musculoskeletal",
+      "topic": "1. Musculoskeletal",
+      "subtopic": "1.3 Rheumatoid arthritis",
+      "track": "Clinic",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "ผู้ป่วยหญิงได้รับการวินิจฉัยว่าเป็นโรค Rheumatoid arthritis และปัจจุบันกำลังตั้งครรภ์ได้ 5 เดือน (Second trimester) ยาสูตรใดมีความปลอดภัยและสามารถพิจารณาใช้รักษาในผู้ป่วยรายนี้ได้",
+      "questionImage": "",
+      "choices": [
+        "Leflunomide + Prednisolone",
+        "Sulfasalazine + Prednisolone",
+        "Methotrexate + Prednisolone",
+        "Tofacitinib + Prednisolone",
+        "Etoricoxib + Prednisolone"
+      ],
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Sulfasalazine + Prednisolone<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Sulfasalazine (และ Hydroxychloroquine) ร่วมกับ Low-dose Prednisolone จัดเป็น conventional synthetic DMARDs (csDMARDs) ที่มีความปลอดภัยและยอมรับให้ใช้ได้ในสตรีมีครรภ์ที่เป็นโรค RA โดยต้องเสริม Folic acid ร่วมด้วยเสมอ<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Leflunomide มีฤทธิ์ teratogenic รุนแรง ห้ามใช้ในสตรีมีครรภ์เด็ดขาด<br>• ข้อ ค.: Methotrexate เป็น teratogen และทำให้เกิดความพิการแต่กำเนิด ห้ามใช้ในสตรีมีครรภ์เด็ดขาด<br>• ข้อ ง.: Tofacitinib ยังไม่มีข้อมูลความปลอดภัยเพียงพอและจัดเป็นข้อห้ามใช้ในสตรีมีครรภ์<br>• ข้อ จ.: Etoricoxib ซึ่งเป็น NSAID/COX-2 inhibitor มีข้อห้ามใช้ในช่วงไตรมาสที่สามเพราะทำให้ ductus arteriosus ปิดก่อนกำหนด และควรหลีกเลี่ยงในไตรมาสอื่นหากมีทางเลือกอื่นที่ปลอดภัยกว่า",
+      "answerImage": "",
+      "note": "รุ่น RxCU83 [ย้ายจาก 1. Musculoskeleton::273]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "Quiz เตรียมสอบ CC1 RxCU83",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
       "id": "🧩 Integrated Case-Based::10",
       "sheetName": "🧩 Integrated Case-Based",
       "itemNo": 8,
@@ -13058,7 +13087,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากการพิจารณาคุณสมบัติทางเคมีและโครงสร้างของยากลุ่ม Statins เมื่อบริหารร่วมกับ Cholestyramine ข้อใดสรุปได้ถูกต้องตามหลักเภสัชวิทยา",
-      "questionImage": "",
+      "questionImage": "images/purple2/simvastatin_pravastatin_q15_16.png",
       "choices": [
         "Cholestyramine ลดการดูดซึมยา Simvastatin เนื่องจาก Simvastatin มี Lactone ring ในโครงสร้าง",
         "Cholestyramine ลดการดูดซึมยา Pravastatin เนื่องจาก Pravastatin มีหมู่ Carboxylic acid ที่แตกตัวเป็นประจุลบในโครงสร้าง",
@@ -13558,7 +13587,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "โครงสร้างทางเคมีของ Simvastatin เป็นยาในรูปแบบ Pro-drug ที่ยังไม่ออกฤทธิ์ ปฏิกิริยาเคมีใดในร่างกายที่เปลี่ยนโครงสร้างของ Simvastatin ให้กลายเป็นรูปที่ออกฤทธิ์ทางชีวภาพ (Active form)",
-      "questionImage": "",
+      "questionImage": "images/pubchem/simvastatin.png",
       "choices": [
         "Hydrolysis ของวงแหวน Lactone ring กลายเป็น Beta-hydroxy acid",
         "Oxidation ของวงแหวน Decalin ring ด้วย CYP3A4",
@@ -14155,7 +14184,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "ผู้ป่วยชายไทย อายุ 60 ปี มาด้วยอาการหอบเหนื่อย นอนราบไม่ได้ มีภาวะน้ำคั่งที่ปอด โรคประจำตัวคือความดันโลหิตสูงและเคยมีประวัติกล้ามเนื้อหัวใจขาดเลือดมาก่อน Current meds: ASA 81 mg, Atenolol 100 mg, Enalapril 20 mg ผลตรวจ: BP 138/80 mmHg, HR 68 bpm, BUN 10 mg/dL, SCr 1.0 mg/dL, LVEF 22% ต่อมาอีก 3 ปี ผู้ป่วยได้รับการวินิจฉัยเป็น Atrial Fibrillation (AF) และได้รับยา Warfarin 3 mg 1 tab hs",
       "caseStem": "ผู้ป่วยชายไทย อายุ 60 ปี มาด้วยอาการหอบเหนื่อย นอนราบไม่ได้ มีภาวะน้ำคั่งที่ปอด โรคประจำตัวคือความดันโลหิตสูงและเคยมีประวัติกล้ามเนื้อหัวใจขาดเลือดมาก่อน Current meds: ASA 81 mg, Atenolol 100 mg, Enalapril 20 mg ผลตรวจ: BP 138/80 mmHg, HR 68 bpm, BUN 10 mg/dL, SCr 1.0 mg/dL, LVEF 22% ต่อมาอีก 3 ปี ผู้ป่วยได้รับการวินิจฉัยเป็น Atrial Fibrillation (AF) และได้รับยา Warfarin 3 mg 1 tab hs",
       "question": "ข้อใดกล่าวถูกต้องเกี่ยวกับลักษณะโครงสร้างทางเคมีและคุณสมบัติทางแสงของยา Warfarin",
-      "questionImage": "",
+      "questionImage": "images/pubchem/warfarin.png",
       "choices": [
         "Racemic mixture หมุน polarize ไม่ได้",
         "มี chiral carbon 2 atom",
@@ -15332,7 +15361,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2564_HTN_DM_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 8
+      "caseTotal": 7
     },
     {
       "id": "2. Cardiovascular::94",
@@ -15362,7 +15391,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2564_HTN_DM_01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 8
+      "caseTotal": 7
     },
     {
       "id": "2. Cardiovascular::95",
@@ -15392,7 +15421,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2564_HTN_DM_01",
       "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 8
+      "caseTotal": 7
     },
     {
       "id": "2. Cardiovascular::96",
@@ -15422,7 +15451,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2564_HTN_DM_01",
       "caseOrder": 4,
       "caseType": "",
-      "caseTotal": 8
+      "caseTotal": 7
     },
     {
       "id": "2. Cardiovascular::97",
@@ -15452,7 +15481,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2564_HTN_DM_01",
       "caseOrder": 5,
       "caseType": "",
-      "caseTotal": 8
+      "caseTotal": 7
     },
     {
       "id": "2. Cardiovascular::98",
@@ -15801,36 +15830,6 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
-    },
-    {
-      "id": "2. Cardiovascular::110",
-      "sheetName": "2. Cardiovascular",
-      "itemNo": 108,
-      "category": "2. Cardiovascular",
-      "topic": "2. Cardiovascular",
-      "subtopic": "2.4 Dyslipidemias",
-      "track": "Clinic",
-      "caseContext": "[สถานการณ์]\nผู้ป่วยความดันโลหิตสูง ตรวจวัดได้ 150-160/100 mmHg มีโรคร่วมคือโรคเบาหวานชนิดที่ 2 และมีความเสี่ยงโรคหัวใจและหลอดเลือด (ASCVD risk) สูง ได้รับยา Enalapril 20 mg/day, Glipizide 5 mg/day",
-      "caseStem": "[สถานการณ์]\nผู้ป่วยความดันโลหิตสูง ตรวจวัดได้ 150-160/100 mmHg มีโรคร่วมคือโรคเบาหวานชนิดที่ 2 และมีความเสี่ยงโรคหัวใจและหลอดเลือด (ASCVD risk) สูง ได้รับยา Enalapril 20 mg/day, Glipizide 5 mg/day",
-      "question": "หญิงไทย อายุ 50 ปี น้ำหนัก 70 kg สูง 170 cm เป็น type 2 diabetes mellitus มา 10 ปี ร่วมกับโรคความดันโลหิตสูงและไขมันในเลือดสูง ได้รับยา metformin 500 mg bid pc, glipizide 5 mg bid pc, atorvastatin 20 mg od hs, และ losartan 50 mg od Lab: FBS 170 mg/dL, TC 120 mg/dL, TG 150 mg/dL เป้าหมายของระดับ LDL-C ของผู้ป่วยรายนี้ควรน้อยกว่าเท่าใด",
-      "questionImage": "",
-      "choices": [
-        "55 mg/dL",
-        "70 mg/dL",
-        "100 mg/dL",
-        "130 mg/dL",
-        "160 mg/dL"
-      ],
-      "answer": 2,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. 70 mg/dL<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยเบาหวานชนิดที่ 2 ที่มีระยะเวลาเป็นโรค $\\geq 10$ ปี ร่วมกับมีปัจจัยเสี่ยงโรคหัวใจและหลอดเลือดอื่น (hypertension และ dyslipidemia) โดยยังไม่มี established ASCVD หรือ severe target organ damage จัดอยู่ในกลุ่ม High Cardiovascular Risk ตามแนวทาง ESC 2023 และแนวทางเวชปฏิบัติไทย ซึ่งกำหนดเป้าหมาย LDL-C $< 70\\text{ mg/dL}$<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป้าหมาย $< 55\\text{ mg/dL}$ ใช้สำหรับกลุ่ม Very High Risk เช่น ผู้ที่มี established ASCVD หรือ severe target organ damage<br>• ข้อ ค.: เป้าหมาย $< 100\\text{ mg/dL}$ ใช้สำหรับผู้ป่วยเบาหวานกลุ่ม Moderate Risk ที่ไม่มีปัจจัยเสี่ยงอื่นร่วมและเป็นโรคมา $< 10$ ปี<br>• ข้อ ง.: เป้าหมาย $< 130\\text{ mg/dL}$ สูงเกินไปสำหรับผู้ป่วยเบาหวานที่มีปัจจัยเสี่ยงโรคหัวใจและหลอดเลือดร่วมด้วย<br>• ข้อ จ.: เป้าหมาย $< 160\\text{ mg/dL}$ สูงเกินไป ไม่ใช่เป้าหมายการรักษาในผู้ป่วยเบาหวาน",
-      "answerImage": "",
-      "note": "[SOURCE: Pharma Plus เล่มม่วง 2 - ข้อสอบย้อนหลัง PLE-CC1 ปี 2564 วันที่ 2 ข้อ 22]",
-      "examType": "ข้อสอบจริง",
-      "examYear": "2564",
-      "caseGroupId": "CASE_2564_HTN_DM_01",
-      "caseOrder": 6,
-      "caseType": "",
-      "caseTotal": 8
     },
     {
       "id": "2. Cardiovascular::111",
@@ -16871,7 +16870,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยาในกลุ่ม Calcium Channel Blockers (CCBs) ออกฤทธิ์ยับยั้งแคลเซียมแชนแนลชนิดใด และกลุ่มย่อยใดที่มีความจำเพาะในการขยายหลอดเลือดแดงส่วนปลาย (Vasodilation) สูงที่สุด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image7.png",
       "choices": [
         "L-type calcium channels และกลุ่ม Dihydropyridines",
         "L-type calcium channels และกลุ่ม Non-dihydropyridines",
@@ -22993,7 +22992,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "กรณีศึกษา: นางสาวสมหญิง นักศึกษาชั้นปีที่ 1 มหาวิทยาลัย มีปัญหาสิวอักเสบรุนแรงเรื้อรัง (Severe nodulocystic acne) มีตุ่มหนองและก้อนซีสต์บวมแดงจำนวนมากบริเวณใบหน้าและลำคอ เข้ามาปรึกษาเภสัชกรที่ร้านยาเพื่อขอซื้อยา Isotretinoin ชนิดรับประทาน",
       "caseStem": "กรณีศึกษา: นางสาวสมหญิง นักศึกษาชั้นปีที่ 1 มหาวิทยาลัย มีปัญหาสิวอักเสบรุนแรงเรื้อรัง (Severe nodulocystic acne) มีตุ่มหนองและก้อนซีสต์บวมแดงจำนวนมากบริเวณใบหน้าและลำคอ เข้ามาปรึกษาเภสัชกรที่ร้านยาเพื่อขอซื้อยา Isotretinoin ชนิดรับประทาน",
       "question": "ยา isotretinoin มีสูตรโครงสร้างทางเคมีจัดอยู่ในกลุ่มสารประกอบประเภทใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/isotretinoin.png",
       "choices": [
         "Alkaloid",
         "Flavonoid",
@@ -33493,7 +33492,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยาลดระดับน้ำตาลในเลือดที่มีสูตรโครงสร้างประกอบด้วยหมู่ 5-chloro-2-methoxybenzamide เชื่อมผ่านสายโซ่เอทิลกับหมู่ phenylsulfonylurea และวง cyclohexyl คือยาในข้อใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/unlabeled_glibenclamide.png",
       "choices": [
         "Glibenclamide",
         "Metformin",
@@ -33698,7 +33697,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "ผู้ป่วยหญิงได้รับการวินิจฉัยว่าเป็นภาวะต่อมไทรอยด์ทำงานเกิน (Hyperthyroidism / Toxic Goiter) และเริ่มได้รับการรักษาด้วยยาต้านไทรอยด์ Propylthiouracil (PTU) 50 mg รับประทานครั้งละ 2 เม็ด วันละ 3 ครั้ง ร่วมกับยา Propranolol 10 mg วันละ 3 ครั้ง เพื่อควบคุมอาการใจสั่นและมือสั่น",
       "caseStem": "ผู้ป่วยหญิงได้รับการวินิจฉัยว่าเป็นภาวะต่อมไทรอยด์ทำงานเกิน (Hyperthyroidism / Toxic Goiter) และเริ่มได้รับการรักษาด้วยยาต้านไทรอยด์ Propylthiouracil (PTU) 50 mg รับประทานครั้งละ 2 เม็ด วันละ 3 ครั้ง ร่วมกับยา Propranolol 10 mg วันละ 3 ครั้ง เพื่อควบคุมอาการใจสั่นและมือสั่น",
       "question": "ข้อใดต่อไปนี้กล่าวถูกต้องเกี่ยวกับคุณสมบัติและกลไกการออกฤทธิ์ของยา Propylthiouracil (PTU)?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image24.png",
       "choices": [
         "เป็นอนุพันธ์ของ thiourea",
         "ยับยั้งการหลั่งของ thyroid hormone",
@@ -35497,9 +35496,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจริง",
       "examYear": "2564",
       "caseGroupId": "CASE_2564_HTN_DM_01",
-      "caseOrder": 7,
+      "caseOrder": 6,
       "caseType": "",
-      "caseTotal": 8
+      "caseTotal": 7
     },
     {
       "id": "4. Endocrine::126",
@@ -35527,9 +35526,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจริง",
       "examYear": "2564",
       "caseGroupId": "CASE_2564_HTN_DM_01",
-      "caseOrder": 8,
+      "caseOrder": 7,
       "caseType": "",
-      "caseTotal": 8
+      "caseTotal": 7
     },
     {
       "id": "4. Endocrine::127",
@@ -35719,7 +35718,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดคือกลไกการออกฤทธิ์ของยา Glipizide",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set1_q76.png",
       "choices": [
         "กระตุ้นเอนไซม์ AMPK ในเซลล์ตับ",
         "ลดการดูดซึมกลูโคสบริเวณลำไส้",
@@ -36073,7 +36072,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากความสัมพันธ์ระหว่างโครงสร้างและการออกฤทธิ์ (SAR) ของยาลดระดับน้ำตาลในเลือดกลุ่ม Thiazolidinediones (TZDs เช่น Pioglitazone) ข้อใดกล่าวถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p15_img1.png",
       "choices": [
         "กลไกหลักคือเข้าจับและกระตุ้นตัวรับ PPAR-gamma ในเซลล์ไขมันและกล้ามเนื้อ",
         "โครงสร้าง Thiazolidinedione ring ไม่มีความสำคัญต่อการออกฤทธิ์ลดน้ำตาล",
@@ -40416,7 +40415,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Clinic",
       "caseContext": "",
       "caseStem": "",
-      "question": "สมุนไพรในข้อใด มีฤทธิ์รักษาโรคแผลในกระเพาะอาหารได้ดีจนพัฒนาไปเป็นยาแผนปัจจุบัน และสารสำคัญของพืชดังกล่าวคืออะไร",
+      "question": "สมุนไพรในข้อใดมีฤทธิ์รักษาโรคแผลในกระเพาะอาหารจนพัฒนาเป็นยาแผนปัจจุบัน และสารสำคัญของพืชดังกล่าวคืออะไร",
       "questionImage": "",
       "choices": [
         "มังคุด - plaunotol",
@@ -40426,7 +40425,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "เปล้าน้อย - plaunotol"
       ],
       "answer": 5,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. เปล้าน้อย - plaunotol<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>เปล้าน้อย (Croton stellatopilosus หรือ Croton sublyratus) มีสารสำคัญคือ plaunotol ซึ่งมีฤทธิ์กระตุ้นการสร้างเมือกและการไหลเวียนเลือดในเยื่อบุกระเพาะอาหาร ช่วยสมานแผลในกระเพาะอาหาร (peptic ulcer) จนได้รับการพัฒนาเป็นยาแผนปัจจุบัน<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. มังคุด - plaunotol: สารสำคัญในเปลือกมังคุดคือ xanthones (เช่น alpha-mangostin) ไม่ใช่ plaunotol<br>• ข้อ ข. มะขามแขก - sennoside: สารสำคัญถูกต้อง แต่ sennosides มีฤทธิ์เป็น stimulant laxative รักษาอาการท้องผูก ไม่ใช่รักษาแผลในกระเพาะอาหาร<br>• ข้อ ค. เปล้าน้อย - curcuminoids: จับคู่สารสำคัญผิด เพราะ curcuminoids เป็นสารสำคัญของขมิ้นชัน ไม่ใช่เปล้าน้อย<br>• ข้อ ง. ขมิ้นชัน - curcuminoids: ขมิ้นชันมีสารสำคัญคือ curcuminoids ใช้บรรเทาอาการท้องอืดเฟ้อและอาหารไม่ย่อยในบัญชียาหลักแห่งชาติ แต่ไม่ได้พัฒนาเป็นยาแผนปัจจุบันชนิดสารเดี่ยวรักษาแผลในกระเพาะอาหารเช่น plaunotol",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. เปล้าน้อย - plaunotol<br>🎯 ทำไมข้อนี้ถึงถูก:<br>เปล้าน้อย (Croton stellatopilosus) มีสารสำคัญคือ plaunotol ซึ่งออกฤทธิ์ปกป้องเยื่อบุกระเพาะอาหารและสมานแผลในกระเพาะอาหาร โดยได้รับการพัฒนาเป็นยาแผนปัจจุบันสำหรับรักษาแผลในกระเพาะอาหาร<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. มังคุด - plaunotol: มังคุดมีสารสำคัญคือ xanthones มีฤทธิ์ต้านอนุมูลอิสระและต้านการอักเสบ ไม่ใช่ plaunotol<br>• ข้อ ข. มะขามแขก - sennoside: สาร sennosides มีฤทธิ์เป็นยาระบายกระตุ้นการบีบตัวของลำไส้ ใช้รักษาอาการท้องผูก ไม่ใช่รักษาแผลในกระเพาะอาหาร<br>• ข้อ ค. เปล้าน้อย - curcuminoids: จับคู่พืชกับสารสำคัญผิด เนื่องจาก curcuminoids เป็นสารสำคัญที่พบในขมิ้นชัน<br>• ข้อ ง. ขมิ้นชัน - curcuminoids: ขมิ้นชันมีสาร curcuminoids ใช้บรรเทาอาการแน่นจุกเสียดและอาการ dyspepsia ตามบัญชียาหลักแห่งชาติ แต่ไม่ได้ถูกพัฒนาเป็นยาแผนปัจจุบันชนิดสารเดี่ยวเพื่อรักษาแผลในกระเพาะอาหารเช่นเดียวกับ plaunotol จากเปล้าน้อย",
       "answerImage": "",
       "note": "ข้อ 15 Pharma Plus เล่มม่วง (เฉลยข้อ จ)",
       "examType": "แบบฝึกหัด",
@@ -43056,7 +43055,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยาในกลุ่ม Proton Pump Inhibitors (PPIs) ในข้อใดที่จัดอยู่ใน Pregnancy Category C (ตามเกณฑ์ดั้งเดิมของ US-FDA) และไม่แนะนำให้เลือกใช้เป็นอันดับแรกในหญิงตั้งครรภ์หากมียาตัวอื่นที่ปลอดภัยกว่า",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p30_img5.png",
       "choices": [
         "Omeprazole (Category C)",
         "Lansoprazole (Category B)",
@@ -54101,6 +54100,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
+    },
+    {
+      "id": "5. Pharmaceutical Calc::175",
+      "sheetName": "5. Pharmaceutical Calc",
+      "itemNo": 173,
+      "category": "6. Hematologic",
+      "topic": "6. Hematologic",
+      "subtopic": "6.1 Anemia",
+      "track": "Clinic",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "4% w/v Ferrous sulfate syrup จำนวน 5 mL จะมีปริมาณ elemental iron (ธาตุเหล็กอิสระ) ที่ผู้ป่วยได้รับเท่ากับเท่าใด (กำหนดให้ atomic weight: Fe = 56, S = 32, O = 16, H = 1 และน้ำหนักโมเลกุลของ $FeSO_4 \\cdot 7H_2O = 278$)",
+      "questionImage": "",
+      "choices": [
+        "20 mg",
+        "40 mg",
+        "56 mg",
+        "100 mg",
+        "200 mg"
+      ],
+      "answer": 2,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 2. 40 mg<br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณจากความเข้มข้น 4% w/v Ferrous sulfate หมายถึงมีตัวยา 4 g ใน 100 mL ดังนั้นใน 5 mL จะมีตัวยา $4 \\times \\frac{5}{100} = 0.2$ g หรือ 200 mg ของเกลือ $FeSO_4 \\cdot 7H_2O$ เมื่อคำนวณปริมาณ elemental iron จากสัดส่วนน้ำหนักโมเลกุล $\\frac{56}{278} \\times 200 \\text{ mg} \\approx 40.28$ mg หรือคิดเป็นร้อยละ 20 ของเกลือ จะได้ประมาณ 40 mg<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 1. (20 mg): เป็นค่าที่คำนวณผิดพลาดโดยคิดปริมาณเกลือเป็นครึ่งหนึ่งหรือคำนวณสัดส่วนผิด<br>• ข้อ 2. (40 mg): เป็นปริมาณ elemental iron ที่ถูกต้องจากการคำนวณตามสัดส่วนน้ำหนักโมเลกุลของเกลือเฟอรัสซัลเฟตเฮปตาไฮเดรตในปริมาตร 5 mL<br>• ข้อ 3. (56 mg): เป็นค่า atomic weight ของธาตุเหล็ก (Fe) โดยตรง ไม่ใช่มูลค่าของธาตุเหล็กในตำรับ<br>• ข้อ 4. (100 mg): เป็นค่าตัวเลขลวงจากการคำนวณคลาดเคลื่อน ไม่สอดคล้องกับสัดส่วนความเข้มข้น<br>• ข้อ 5. (200 mg): เป็นปริมาณเกลือ Ferrous sulfate heptahydrate ทั้งหมดใน 5 mL ไม่ใช่ปริมาณธาตุเหล็กอิสระ (elemental iron)",
+      "answerImage": "",
+      "note": "[ย้ายจาก 1. Musculoskeleton::315]",
+      "examType": "แบบฝึกหัด",
+      "examYear": "พื้นฐาน",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
     }
   ],
   "7. Immunologic": [
@@ -56127,7 +56155,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ผู้ป่วยมีประวัติได้รับยา Amoxicillin แล้วเกิดอาการแพ้ยาเฉียบพลันรุนแรงแบบ Type I Hypersensitivity (Anaphylaxis) โดยมีผื่นคัน บวมแดง ปากบวม และหายใจลำบาก ในฐานะเภสัชกรควรหลีกเลี่ยงการจ่ายยาที่มีโครงสร้างแกนหลัก Beta-lactam ring ชนิดใดต่อไปนี้",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set1_q68.png",
       "choices": [
         "Azithromycin",
         "Clindamycin",
@@ -60094,7 +60122,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_INT_04",
       "caseOrder": 1,
       "caseType": "INT",
-      "caseTotal": 7
+      "caseTotal": 8
     }
   ],
   "8. Infectious diseases": [
@@ -61965,7 +61993,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "N3 หรือ Azido group จากโครงสร้างของ AZT มีผลทำให้เกิดสิ่งใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/zidovudine.png",
       "choices": [
         "เพิ่มค่าครึ่งชีวิตให้ยาวขึ้น",
         "เพิ่มการดูดซึม",
@@ -63479,7 +63507,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "คุณสมบัติของยา Erythromycin (กลุ่ม Macrolide) ข้อใดผิด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/unlabeled_erythromycin.png",
       "choices": [
         "ยาละลายในน้ำได้น้อยมาก",
         "ออกฤทธิ์แบบ concentration-dependent",
@@ -63595,7 +63623,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างยา Itraconazole สารนี้มีคุณสมบัติเป็นอย่างไร",
-      "questionImage": "",
+      "questionImage": "images/pubchem/itraconazole.png",
       "choices": [
         "เป็นกรดอ่อน",
         "เป็นเบสอ่อน",
@@ -64473,7 +64501,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "พิจารณาโครงสร้างทางเคมีและสมบัติทางเภสัชจลนศาสตร์ของยา Ritonavir ข้อใดต่อไปนี้ไม่ถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/pubchem/ritonavir.png",
       "choices": [
         "เมื่อให้ยาร่วมกับอาหาร การดูดซึมยาจะช้าลง (delayed Tmax)",
         "ยามีค่าการละลายน้ำต่ำมาก จึงมีปัญหาเรื่องการดูดซึมในทางเดินอาหาร",
@@ -66421,7 +66449,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[]\nจากกราฟความสัมพันธ์ระหว่างเวลาและระดับแอนติบอดี (Serum titre of antibodies) เส้นประแสดงการตอบสนองแรก และเส้นทึบแสดงการตอบสนองหลัง reinfection",
       "caseStem": "[]\nจากกราฟความสัมพันธ์ระหว่างเวลาและระดับแอนติบอดี (Serum titre of antibodies) เส้นประแสดงการตอบสนองแรก และเส้นทึบแสดงการตอบสนองหลัง reinfection",
       "question": "จากรูป เส้นประ และ เส้นทึบ คืออะไร",
-      "questionImage": "",
+      "questionImage": "images/diagrams/immune_response_igm_igg.png",
       "choices": [
         "IgM / IgG",
         "IgG / IgA",
@@ -66450,7 +66478,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากกราฟการตอบสนองของระบบภูมิคุ้มกันต่อการได้รับ antigen (Primary และ Secondary immune response) การฉีดวัคซีนเข็มกระตุ้น (booster dose) อาศัยหลักการใดจึงเกิดประโยชน์สูงสุด",
-      "questionImage": "",
+      "questionImage": "images/diagrams/immune_response_igm_igg.png",
       "choices": [
         "ฉีดวัคซีนซ้ำเพื่อกระตุ้น memory B cells ให้สร้าง IgG antibody เพิ่มขึ้นอย่างรวดเร็วและสูงขึ้น",
         "ฉีดวัคซีนซ้ำเพื่อให้ร่างกายเริ่มสร้าง IgM antibody ใหม่ทั้งหมดเหมือนการสัมผัสครั้งแรก",
@@ -79627,7 +79655,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดกล่าวถูกต้องเกี่ยวกับโครงสร้างเคมีและสมบัติทางเคมีฟิสิกส์ของ Ergotamine",
-      "questionImage": "",
+      "questionImage": "images/pubchem/ergotamine.png",
       "choices": [
         "มี Chiral carbon 4 ตำแหน่ง",
         "ละลายน้ำได้ดี",
@@ -87475,7 +87503,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพโครงสร้างทางเคมีของ Nicotine ที่เป็นสารออกฤทธิ์ในหมากฝรั่งช่วยเลิกบุหรี่ (Nicotine gum) สารเคมีหรือปฏิกิริยาในข้อใดเหมาะสมที่สุดในการตรวจพิสูจน์เอกลักษณ์ (Identification test)",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q86.png",
       "choices": [
         "Shinoda's test",
         "Dragendorff's reagent",
@@ -88026,7 +88054,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "Oxazepam มีอัตราเร็วในการเริ่มออกฤทธิ์ช้ากว่า Diazepam เมื่อรับประทานทางปาก (Slower onset of action) เนื่องจากโครงสร้างโมเลกุลมีความแตกต่างกันในจุดใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/oxazepam_vs_diazepam.png",
       "choices": [
         "Oxazepam มีหมู่ 3-Hydroxyl ทำให้มีขั้วสูงขึ้นและผ่าน Blood-Brain Barrier ได้ช้ากว่า",
         "Oxazepam มีหมู่ 7-Nitro ที่ทำให้ยาถูกทำลายในกระเพาะอาหารอย่างรวดเร็ว",
@@ -89687,7 +89715,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างยาแก้ปวด/ต้านชัก/ไมเกรนหรือยาที่มีหมู่ Sulfonamide moiety (-SO2NH2) ในโมเลกุล ควรระมัดระวังเป็นพิเศษในผู้ป่วยประเภทใด\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p32_img5.png\">",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p32_img5.png",
       "choices": [
         "ผู้ป่วยที่แพ้ยาปฏิชีวนะกลุ่ม Sulfonamides",
         "ผู้ป่วยที่ได้รับยา CYP3A4 inhibitors",
@@ -94627,7 +94655,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของ salbutamol ที่กำหนดให้ หมู่ฟังก์ชั่นใดที่ทำให้ salbutamol ออกฤทธิ์จำเพาะต่อ β receptor",
-      "questionImage": "",
+      "questionImage": "images/pubchem/salbutamol.png",
       "choices": [
         "A – hydroxyl group",
         "B – methanol group",
@@ -95468,7 +95496,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "จากโครงสร้าง salmeterol และ formoterol ซึ่งเป็นยากลุ่ม long-acting beta-2 agonist",
       "caseStem": "จากโครงสร้าง salmeterol และ formoterol ซึ่งเป็นยากลุ่ม long-acting beta-2 agonist",
       "question": "ข้อใดถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/pubchem/formoterol_vs_salmeterol.png",
       "choices": [
         "Salmeterol ออกฤทธิ์เร็วกว่า formoterol เพราะ lipophilicity สูงกว่า",
         "Salmeterol ออกฤทธิ์เร็วกว่า formoterol เพราะ lipophilicity ต่ำกว่า",
@@ -96471,7 +96499,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดกล่าวผิดเกี่ยวกับคุณสมบัติและเทคนิคการใช้ยาพ่นชนิดหลอดกด (Metered-Dose Inhalers: MDIs)",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p30_img4.png",
       "choices": [
         "การกดยาและการสูดหายใจเข้าต้องทำพร้อมกันอย่างสัมพันธ์กัน (Hand-breath coordination)",
         "ตัวยาละลายหรือแขวนลอยอยู่ในรูปของเหลวภายในหลอดโลหะ",
@@ -98788,7 +98816,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_INT_04",
       "caseOrder": 2,
       "caseType": "INT",
-      "caseTotal": 7
+      "caseTotal": 8
     },
     {
       "id": "🧩 Integrated Case-Based::25",
@@ -98818,7 +98846,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_INT_04",
       "caseOrder": 3,
       "caseType": "INT",
-      "caseTotal": 7
+      "caseTotal": 8
     }
   ],
   "12. Gynaecologic/GU": [
@@ -118138,7 +118166,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากสูตรโครงสร้างของ cimetidine และ ranitidine พบว่า ranitidine มีฤทธิ์แรงกว่า cimetidine ถึง 10 เท่า เนื่องจาก ranitidine มีโครงสร้างที่เรียกว่าอะไรแทนที่โครงสร้าง imidazole ring ใน cimetidine",
-      "questionImage": "",
+      "questionImage": "images/qimg_medchem_r3_c2.png",
       "choices": [
         "Methyl cyanide",
         "Nitro",
@@ -118167,7 +118195,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างทางเคมีของยา Praziquantel แกนวงแหวนหลักที่เป็นระบบวงแหวนผสมซึ่งประกอบด้วยวงเบนซีนหลอมรวมกับวงที่มีไนโตรเจนจัดเป็นอนุพันธ์ของโครงสร้างใด และอะตอมไนโตรเจนในโมเลกุลของ Praziquantel มีคุณสมบัติทางกรด-เบสอย่างไร",
-      "questionImage": "",
+      "questionImage": "images/pubchem/praziquantel.png",
       "choices": [
         "Quinoline และมีคุณสมบัติเป็นเบส (basic amine)",
         "Isoquinoline และมีคุณสมบัติเป็นกลาง (neutral amide)",
@@ -118196,7 +118224,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้าง Simvastatin และ Pravastatin ข้อใดถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/purple2/simvastatin_pravastatin_q15_16.png",
       "choices": [
         "Cholestyramine ลดการดูดซึมของยา simvastatin เพราะโครงสร้าง Simvastatin มี lactone ring",
         "Cholestyramine ลดการดูดซึมของยา pravastatin เพราะโครงสร้าง Pravastatin มี carboxylic acid",
@@ -118225,7 +118253,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "โครงสร้างของยา Simvastatin และ Pravastatin สัมพันธ์กับการออกฤทธิ์ของยาอย่างไร",
-      "questionImage": "",
+      "questionImage": "images/purple2/simvastatin_pravastatin_q15_16.png",
       "choices": [
         "Pravastatin เป็น prodrug",
         "Pravastatin และ simvastatin เป็น prodrug",
@@ -118254,7 +118282,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดอธิบายลักษณะโครงสร้างทางเคมีและความสัมพันธ์ระหว่างโครงสร้างกับการออกฤทธิ์ (SAR) ของยา Dexamethasone ได้ถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/pubchem/dexamethasone.png",
       "choices": [
         "เป็นโครงสร้าง glucocorticoid ที่มีแกน pregnane, พันธะคู่ C1=C2, หมู่ 9α-fluoro และหมู่ 16α-methyl",
         "เป็นโครงสร้าง mineralocorticoid ที่ไม่มีพันธะคู่ C1=C2 และมีหมู่ 18-aldehyde แทนหมู่ 18-methyl",
@@ -118283,7 +118311,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของ vitamin A ข้อใดต่อไปนี้ถูกต้องเกี่ยวกับ SAR",
-      "questionImage": "",
+      "questionImage": "images/pubchem/retinol.png",
       "choices": [
         "Conjugated double bond เพิ่มขึ้น ทำให้ activity ของ vitamin A ลดลง",
         "Conjugated double bond ลดลง ทำให้ activity ของ vitamin A เพิ่มขึ้น",
@@ -118312,7 +118340,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของ Vitamin A (Retinol) หากเกิดปฏิกิริยาออกซิเดชันเปลี่ยนจากหมู่ไฮดรอกซิล (-OH) เป็นหมู่คาร์บอกซิลิก (-COOH) จะได้เป็นสารออกฤทธิ์ทางเภสัชกรรมในข้อใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/retinol.png",
       "choices": [
         "Tretinoin",
         "Isotretinoin",
@@ -118341,7 +118369,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของยา Gemcitabine เป็นอนุพันธ์ของอะไร",
-      "questionImage": "",
+      "questionImage": "images/pubchem/gemcitabine.png",
       "choices": [
         "Acyclonucleoside analog",
         "Pyrimidine nucleoside analog",
@@ -118370,7 +118398,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากรูป ยา A คือ tetracycline และยา B คือ doxycycline ข้อใดถูกต้องเกี่ยวกับยา B เมื่อเปรียบเทียบการให้ยารับประทานตามปกติ",
-      "questionImage": "",
+      "questionImage": "images/pubchem/drug_a_tetracycline_vs_drug_b_doxycycline.png",
       "choices": [
         "ฤทธิ์ต้านแบคทีเรียลดลงอย่างมีนัยสำคัญ",
         "ความสามารถในการละลายน้ำไม่เปลี่ยนแปลง",
@@ -118399,7 +118427,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "โครงสร้างส่วนใดของยากลุ่ม Anthracyclines (เช่น Doxorubicin และ Daunorubicin) ที่ทำหน้าที่หลักในการสอดแทรก (intercalation) เข้าไประหว่างคู่เบสของสาย DNA เพื่อยับยั้งการทำงานของ Topoisomerase II",
-      "questionImage": "",
+      "questionImage": "images/pubchem/doxorubicin.png",
       "choices": [
         "Anthracycline ring",
         "-NH2 group",
@@ -118428,7 +118456,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "โครงสร้างของยา Zidovudine (AZT) ซึ่งประกอบด้วยเบส Thymine เชื่อมต่อกับน้ำตาล 3'-azido-2',3'-dideoxyribose โดยไม่มีหมู่ phosphate ester จัดเป็นสารประเภทใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/unlabeled_zidovudine.png",
       "choices": [
         "Nucleotide ของ Purine",
         "Nucleotide ของ Pyridine",
@@ -118457,7 +118485,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดกล่าวถูกต้องเกี่ยวกับการพัฒนาโครงสร้างทางเคมีจาก Cisplatin เป็น Carboplatin",
-      "questionImage": "",
+      "questionImage": "images/pubchem/cisplatin_to_carboplatin.png",
       "choices": [
         "เปลี่ยน leaving group จาก chloride เป็น bidentate chelate ligand เพื่อช่วยลดอาการไม่พึงประสงค์จากยา",
         "ทำให้โครงสร้างมีเสถียรภาพมากขึ้นและเกิด steric hindrance ลดการถูกทำลายหรือเกิดปฏิกิริยาก่อนถึงเป้าหมาย",
@@ -118486,7 +118514,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดไม่ถูกต้องเกี่ยวกับคุณสมบัติทางเภสัชเคมีและเภสัชวิทยาของยา Warfarin",
-      "questionImage": "",
+      "questionImage": "images/pubchem/unlabeled_warfarin.png",
       "choices": [
         "(S)-Warfarin มีฤทธิ์แรงกว่า (R)-Warfarin",
         "มีโครงสร้างหลักอยู่ในกลุ่ม 4-hydroxycoumarin",
@@ -118515,7 +118543,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดไม่ถูกต้องเกี่ยวกับโครงสร้างทางเคมีและกลไกการออกฤทธิ์ของยากลุ่ม Cardiac glycosides ชนิด Cardenolide",
-      "questionImage": "",
+      "questionImage": "images/pubchem/unlabeled_digoxin.png",
       "choices": [
         "ตัวอย่างยาในกลุ่มนี้คือ Digoxin",
         "Lactone ring ที่ตำแหน่ง C17 เป็นประเภท bufadienolide",
@@ -118544,7 +118572,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "N3 หรือ Azido group จากสูตรโครงสร้างของ AZT มีผลให้เกิดสิ่งใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/zidovudine.png",
       "choices": [
         "เพิ่มความสามารถในการจับกับโปรตีน albumin",
         "ช่วยเพิ่มการดูดซึมของยา",
@@ -118573,7 +118601,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยาต้านไวรัสที่มีโครงสร้างทางเคมีเป็น Guanine base เชื่อมต่อกับสายโซ่เปิด (acyclic chain) คือ 2-hydroxyethoxymethyl (9-[(2-hydroxyethoxy)methyl]guanine) หมายถึงยาชนิดใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/unlabeled_acyclovir.png",
       "choices": [
         "Zidovudine",
         "Cotrimoxazole",
@@ -118631,7 +118659,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "สูตรโครงสร้างของยาปฏิชีวนะ Amoxicillin ประกอบด้วยหมู่ฟังก์ชันสำคัญหลายตำแหน่ง: ตำแหน่งที่ 1 = พันธะเอไมด์นอกวง (exocyclic amide linkage), ตำแหน่งที่ 2 = หมู่ฟีนอลิกไฮดรอกซิล (-OH) บนวงเบนซีน, ตำแหน่งที่ 3 = หมู่คาร์บอนิล (C=O) ภายในวงเบต้า-แลกแทม (beta-lactam ring), ตำแหน่งที่ 4 = หมู่อะมิโนอิสระ (-NH2) บนสายข้าง, ตำแหน่งที่ 5 = หมู่คาร์บอกซิล (-COOH) บนวงไทอาโซลิดีน",
       "caseStem": "สูตรโครงสร้างของยาปฏิชีวนะ Amoxicillin ประกอบด้วยหมู่ฟังก์ชันสำคัญหลายตำแหน่ง: ตำแหน่งที่ 1 = พันธะเอไมด์นอกวง (exocyclic amide linkage), ตำแหน่งที่ 2 = หมู่ฟีนอลิกไฮดรอกซิล (-OH) บนวงเบนซีน, ตำแหน่งที่ 3 = หมู่คาร์บอนิล (C=O) ภายในวงเบต้า-แลกแทม (beta-lactam ring), ตำแหน่งที่ 4 = หมู่อะมิโนอิสระ (-NH2) บนสายข้าง, ตำแหน่งที่ 5 = หมู่คาร์บอกซิล (-COOH) บนวงไทอาโซลิดีน",
       "question": "จากสูตรโครงสร้างของยา Amoxicillin ดังกล่าว ตำแหน่งใดเป็นจุดที่ถูกทำลายได้ง่ายที่สุดโดยเอนไซม์ Beta-lactamase ของเชื้อแบคทีเรีย ซึ่งส่งผลให้เกิดปัญหาการดื้อยา",
-      "questionImage": "",
+      "questionImage": "images/pubchem/amoxicillin.png",
       "choices": [
         "ตำแหน่งที่ 1",
         "ตำแหน่งที่ 2",
@@ -118689,7 +118717,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "Doxycycline จัดเป็นยาปฏิชีวนะในกลุ่มเดียวกับยาใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/doxycycline.png",
       "choices": [
         "Tetracycline",
         "Penicillin",
@@ -118718,7 +118746,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดไม่ถูกต้องเกี่ยวกับความสัมพันธ์ระหว่างโครงสร้างเคมีกับการออกฤทธิ์ (SAR) ของยาต้านมาลาเรียกลุ่ม 8-aminoquinoline (เช่น Primaquine)",
-      "questionImage": "",
+      "questionImage": "images/pubchem/unlabeled_primaquine.png",
       "choices": [
         "เป็นอนุพันธ์ที่มีหมู่อะมิโนเชื่อมต่อที่ตำแหน่ง C-8 ของวง Quinoline",
         "ตัวอย่างยาในกลุ่มนี้ได้แก่ Primaquine",
@@ -118747,7 +118775,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดกล่าวไม่ถูกต้องเกี่ยวกับ Folic acid",
-      "questionImage": "",
+      "questionImage": "images/pubchem/folic_acid.png",
       "choices": [
         "เป็น water-soluble vitamin",
         "เรียกอีกอย่างหนึ่งว่า Vitamin B9",
@@ -118776,7 +118804,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยา Glibenclamide มีโครงสร้างแกนกลางเป็น Aryl sulfonylurea ซึ่งมีหมู่ฟังก์ชัน Sulfonamide (-SO2-NH-) โครงสร้างนี้ห้ามใช้ในผู้ป่วยกลุ่มใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/unlabeled_glibenclamide.png",
       "choices": [
         "Pediatric",
         "Cirrhosis/Hepatitis",
@@ -118805,7 +118833,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของยา Glibenclamide ข้อใดเป็นเหตุผลที่ทำให้ระยะเวลาการออกฤทธิ์ (duration of action) นานขึ้น",
-      "questionImage": "",
+      "questionImage": "images/pubchem/glibenclamide.png",
       "choices": [
         "สามารถหมุนระนาบแสง polarized ได้",
         "สามารถวิเคราะห์ได้โดยใช้วิธี HPLC-UV detection",
@@ -118834,7 +118862,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากสูตรโครงสร้างต่อไปนี้ของยา glipizide จัดว่าเป็นยากลุ่มใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/glipizide.png",
       "choices": [
         "Biguanides",
         "Nicotinic acids",
@@ -118863,7 +118891,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยาที่มีโครงสร้างประกอบด้วยหน่วย Guanidine 2 หน่วยเชื่อมต่อกันผ่านอะตอมไนโตรเจน (H2N-C(=NH)-NH-C(=NH)-NH2 โดยมีหมู่แทนที่บนไนโตรเจน เช่น สองหมู่เมทิลใน Metformin) เป็นโครงสร้างของยากลุ่มใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/unlabeled_metformin.png",
       "choices": [
         "Iodoperoxidase inhibitor",
         "Sulfonylurea",
@@ -118892,7 +118920,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ชื่อเรียกทั่วไปของยาที่มีโครงสร้างในรูป คือ (ยา PTU)",
-      "questionImage": "",
+      "questionImage": "images/pubchem/unlabeled_propylthiouracil.png",
       "choices": [
         "6 propyl 3 thiouracil",
         "1 propyl 5 thiouracil",
@@ -118921,7 +118949,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "จากโครงสร้างของยา 3 ชนิด (methimazole, carbimazole และ propylthiouracil)",
       "caseStem": "จากโครงสร้างของยา 3 ชนิด (methimazole, carbimazole และ propylthiouracil)",
       "question": "ข้อใดถูกต้องเกี่ยวกับเมแทบอลิซึมของยาต้านไทรอยด์ Methimazole, Carbimazole และ Propylthiouracil",
-      "questionImage": "",
+      "questionImage": "images/pubchem/antithyroid_3drugs.png",
       "choices": [
         "Methimazole, Carbimazole และ Propylthiouracil ต้องถูก metabolize โดยปฏิกิริยา desulfuration ก่อนจึงจะได้สารที่มีฤทธิ์ทางเภสัชวิทยา",
         "Propylthiouracil ต้องถูก metabolize โดยปฏิกิริยา dealkylation ตัดหมู่ propyl ออกก่อนจึงจะได้สารที่มีฤทธิ์ทางเภสัชวิทยา",
@@ -119066,7 +119094,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในทางเคมีทางการแพทย์ ตำแหน่งโครงสร้างใดของ Salbutamol ที่แตกต่างจาก Epinephrine และมีบทบาทสำคัญทำให้ยามีความจำเพาะสูงต่อ Beta-2 adrenergic receptor และออกฤทธิ์ได้นานขึ้น",
-      "questionImage": "",
+      "questionImage": "images/pubchem/salbutamol_vs_epinephrine.png",
       "choices": [
         "หมู่ Hydroxymethyl ที่ตำแหน่ง C-3 ของวงแหวนเบนซีน และหมู่ tert-butyl บนหมู่อะมิโน",
         "หมู่ Catechol ที่ตำแหน่ง 3,4 บนวงแหวนเบนซีน และหมู่ N-methyl บนหมู่อะมิโน",
@@ -119095,7 +119123,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในทางเคมีทางการแพทย์และเมแทบอลิซึมของยา การเปลี่ยนแปลงทางโครงสร้างข้อใดที่เปลี่ยนยา Hydroxyzine ให้กลายเป็นยา Cetirizine ซึ่งส่งผลให้ยาลดอาการง่วงซึมลงอย่างมีนัยสำคัญ",
-      "questionImage": "",
+      "questionImage": "images/pubchem/hydroxyzine_to_cetirizine.png",
       "choices": [
         "การเกิด Phase I Oxidation เปลี่ยนหมู่ -CH2OH ปลายสายเป็นหมู่ Carboxylic acid",
         "การเกิด Phase II Glucuronidation ที่ตำแหน่งไนโตรเจนของวงแหวน Piperazine",
@@ -119182,7 +119210,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "สารสำคัญกลุ่ม Sennosides (Anthraquinone glycosides) ที่พบในใบมะขามแขก มีขั้วสูงเนื่องจากมีหมู่ฟังก์ชันไฮดรอกซิลและน้ำตาลหลายตำแหน่ง ควรเลือกใช้ตัวทำละลายใดในการสกัดที่เหมาะสมที่สุด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image6.png",
       "choices": [
         "Ethyl acetate",
         "Hexane",
@@ -119211,7 +119239,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างโมเลกุลของสารแอลคาลอยด์ Nicotine ที่มีวง Pyrrolidine และวง Pyridine ข้อใดต่อไปนี้ระบุตำแหน่งของหมู่ฟังก์ชันและคุณสมบัติความเป็นเบสที่ทำปฏิกิริยากับกรดในการตรวจวิเคราะห์ทางเคมีได้ถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/pubchem/nicotine.png",
       "choices": [
         "ไนโตรเจนชนิด Tertiary amine บนวง Pyrrolidine เป็นเบสแรงกว่าวง Pyridine จึงรับโปรตอนก่อน",
         "ไนโตรเจนบนวง Pyridine เป็นเบสที่แรงกว่าวง Pyrrolidine เนื่องจากมีผลจาก Resonance",
@@ -119356,7 +119384,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[กรณีศึกษา 1]\nโครงสร้างยา enalapril ดังภาพ",
       "caseStem": "[กรณีศึกษา 1]\nโครงสร้างยา enalapril ดังภาพ",
       "question": "ในสภาวะที่มีความชื้นหรือด่าง พันธะ Ester ของยา Enalapril จะเสื่อมสลายได้เป็น Enalaprilat ด้วยกลไกใดเป็นหลัก",
-      "questionImage": "",
+      "questionImage": "images/pubchem/enalapril.png",
       "choices": [
         "Epimerization",
         "Dimerization",
@@ -119385,7 +119413,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[]\nจากโครงสร้าง L-dopa ถูกเปลี่ยนเป็น dopamine ด้วยกระบวนการใด (แสดงโครงสร้างทางเคมีของ Levodopa)",
       "caseStem": "[]\nจากโครงสร้าง L-dopa ถูกเปลี่ยนเป็น dopamine ด้วยกระบวนการใด (แสดงโครงสร้างทางเคมีของ Levodopa)",
       "question": "จากโครงสร้าง L-dopa ถูกเปลี่ยนเป็น dopamine ด้วยกระบวนการใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/ldopa_to_dopamine.png",
       "choices": [
         "Decarboxylation",
         "Demethylation",
@@ -119414,7 +119442,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[]\nโครงสร้างยา Amphotericin B ดังภาพ",
       "caseStem": "[]\nโครงสร้างยา Amphotericin B ดังภาพ",
       "question": "ข้อใดผิดเกี่ยวกับโครงสร้างยา",
-      "questionImage": "",
+      "questionImage": "images/pubchem/unlabeled_amphotericin_b.png",
       "choices": [
         "โครงสร้างเป็น amphoteric drug",
         "โครงสร้างเป็นกลุ่ม macrolide ring",
@@ -119443,7 +119471,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[]\nจากโครงสร้างยานี้ (Zidovudine / AZT)",
       "caseStem": "[]\nจากโครงสร้างยานี้ (Zidovudine / AZT)",
       "question": "จากโครงสร้างยา Zidovudine (AZT) ข้อใดไม่ถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/pubchem/unlabeled_zidovudine.png",
       "choices": [
         "โครงสร้างเป็น thymidine analog",
         "ยาออกฤทธิ์ต่อ retrovirus",
@@ -119501,7 +119529,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[]\nโครงสร้างเคมี spironolactone ถูก metabolism กลายเป็น canrenone (สูตรโครงสร้าง steroid ที่มี 17-lactone ring)",
       "caseStem": "[]\nโครงสร้างเคมี spironolactone ถูก metabolism กลายเป็น canrenone (สูตรโครงสร้าง steroid ที่มี 17-lactone ring)",
       "question": "ข้อใดถูกเกี่ยวกับโครงสร้างยา spironolactone กับ canrenone",
-      "questionImage": "",
+      "questionImage": "images/pubchem/spironolactone_vs_canrenone.png",
       "choices": [
         "ตัวยาออกฤทธิ์โดยจับกับ receptor ภายนอกของ Henle loop",
         "ถ้า lactone ring เปิดออก จะได้สารที่มีฤทธิ์",
@@ -119530,7 +119558,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[กรณีศึกษา 1]\nผู้หญิงอายุ 45 อ้วน เพิ่งได้ เลื่อนตำแหน่งเป็นผู้จัดการฝ่ายขาย นอนไม่หลับมา 1 เดือน นอนหลับยาก 1-2 ชม.กว่าจะหลับ (ปกติ 30 นาทีหลับ) ตื่นกลางดึกหลายครั้ง พ่อเพิ่งตายหกเดือน แม่เป็น เบาหวานกับความดัน ไม่สูบบุหรี่ ดื่มชาให้หลับ งีบหลับกลางวัน ออกกำลังก่อนนอน 1 ชม.",
       "caseStem": "[กรณีศึกษา 1]\nผู้หญิงอายุ 45 อ้วน เพิ่งได้ เลื่อนตำแหน่งเป็นผู้จัดการฝ่ายขาย นอนไม่หลับมา 1 เดือน นอนหลับยาก 1-2 ชม.กว่าจะหลับ (ปกติ 30 นาทีหลับ) ตื่นกลางดึกหลายครั้ง พ่อเพิ่งตายหกเดือน แม่เป็น เบาหวานกับความดัน ไม่สูบบุหรี่ ดื่มชาให้หลับ งีบหลับกลางวัน ออกกำลังก่อนนอน 1 ชม.",
       "question": "พัฒนาโครงสร้างยานอนหลับกลุ่ม BZD อย่างไร เพื่อเพิ่มการออกฤทธิ์ [ภาพโครงสร้าง 1,4-benzodiazepine core: วง A (เบนซีนที่มีตำแหน่ง 7, 8, 9), วง B (ไดอะซีปีน 1-NH, 2=O, 3, 4=N, 5), วง C (5-phenyl ring ตำแหน่ง 1' ถึง 6')]",
-      "questionImage": "",
+      "questionImage": "images/pubchem/benzodiazepine_core.png",
       "choices": [
         "เปลี่ยน carbonyl",
         "เปลี่ยน N=C เป็น N-C",
@@ -119559,7 +119587,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[]\nภาพสูตรโครงสร้าง amoxicillin (โครงสร้างบน: aminopenicillin ที่มี p-hydroxy) และ clavulanic acid (โครงสร้างล่าง: oxapenam/beta-lactamase inhibitor)",
       "caseStem": "[]\nภาพสูตรโครงสร้าง amoxicillin (โครงสร้างบน: aminopenicillin ที่มี p-hydroxy) และ clavulanic acid (โครงสร้างล่าง: oxapenam/beta-lactamase inhibitor)",
       "question": "ข้อใดไม่ถูกต้องเกี่ยวกับ amoxicillin/clavulanic acid [แสดงภาพโครงสร้าง amoxicillin และ clavulanic acid]",
-      "questionImage": "",
+      "questionImage": "images/pubchem/amoxicillin_vs_clavulanic_acid.png",
       "choices": [
         "ไม่ถูกทำลายโดย beta lactamase",
         "เกิดปฏิกิริยา hydrolysis",
@@ -119588,7 +119616,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยาในข้อใดมีหมู่ฟังก์ชันเป็น primary sulfonamide (-SO2NH2) ซึ่งจัดเป็น non-arylamine sulfonamide ที่ต้องเฝ้าระวังในผู้ป่วยที่มีประวัติแพ้ยาซัลฟา",
-      "questionImage": "",
+      "questionImage": "images/pubchem/sulfa_5panel_a_to_e.png",
       "choices": [
         "Indomethacin (อนุพันธ์ indole acetic acid)",
         "Alminoprofen (อนุพันธ์ propionic acid)",
@@ -119646,7 +119674,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "โครงสร้างในข้อใดที่ไม่สามารถให้โดยการรับประทานได้",
-      "questionImage": "",
+      "questionImage": "images/pubchem/oral_betalactam_5panel.png",
       "choices": [
         "Ampicillin",
         "Phenoxymethylpenicillin",
@@ -119878,7 +119906,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[กรณีศึกษา]\nโครงสร้างทางเคมีของยาต้านเชื้อรากลุ่ม polyene macrolide (เช่น amphotericin B หรือ nystatin)",
       "caseStem": "[กรณีศึกษา]\nโครงสร้างทางเคมีของยาต้านเชื้อรากลุ่ม polyene macrolide (เช่น amphotericin B หรือ nystatin)",
       "question": "ยาในโครงสร้างกลุ่ม polyene macrolide มีกลไกอย่างไร",
-      "questionImage": "",
+      "questionImage": "images/pubchem/amphotericin_b.png",
       "choices": [
         "เป็นพิษต่อ cell",
         "มีผลต่อ cell wall",
@@ -119907,7 +119935,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[กรณีศึกษา]\nโครงสร้างทางเคมีของ naproxen แสดงหมู่ -CH(CH3)COOH บนวง naphthalene",
       "caseStem": "[กรณีศึกษา]\nโครงสร้างทางเคมีของ naproxen แสดงหมู่ -CH(CH3)COOH บนวง naphthalene",
       "question": "โครงสร้าง naproxen มีหมู่อนุพันธ์กรดอินทรีย์หรือ functional group ใดเป็นแกนหลัก",
-      "questionImage": "",
+      "questionImage": "images/pubchem/naproxen.png",
       "choices": [
         "Sulfone",
         "Isobutyric acid",
@@ -119994,7 +120022,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[ความคงตัวของยา Enalapril]\nพิจารณาโครงสร้างทางเคมีของยา Enalapril ซึ่งเป็น ethyl ester prodrug",
       "caseStem": "[ความคงตัวของยา Enalapril]\nพิจารณาโครงสร้างทางเคมีของยา Enalapril ซึ่งเป็น ethyl ester prodrug",
       "question": "โครงสร้างยานี้ สลายตัวด้วยปฏิกิริยาใด (โครงสร้างยา Enalapril)",
-      "questionImage": "",
+      "questionImage": "images/pubchem/enalapril.png",
       "choices": [
         "Hydrolysis",
         "Oxidation",
@@ -120023,7 +120051,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[เคมีทางยาของยาขับปัสสาวะ Thiazides]\nการสังเคราะห์อนุพันธ์ยา Hydrochlorothiazide (HCTZ) จากสารตั้งต้น Chlorothiazide",
       "caseStem": "[เคมีทางยาของยาขับปัสสาวะ Thiazides]\nการสังเคราะห์อนุพันธ์ยา Hydrochlorothiazide (HCTZ) จากสารตั้งต้น Chlorothiazide",
       "question": "การสังเคราะห์ยา HCTZ จาก chlorothiazide ด้วยปฏิกิริยาใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/chlorothiazide_to_hctz.png",
       "choices": [
         "Reduction",
         "Oxidation",
@@ -120052,7 +120080,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[เคมีทางยาของยา Simvastatin]\nกลไกการกระตุ้นสารออกฤทธิ์ทางชีวภาพของ Simvastatin ซึ่งเป็น prodrug",
       "caseStem": "[เคมีทางยาของยา Simvastatin]\nกลไกการกระตุ้นสารออกฤทธิ์ทางชีวภาพของ Simvastatin ซึ่งเป็น prodrug",
       "question": "Simvastatin ซึ่งเป็น prodrug ถามว่าจะต้องทำปฏิกิริยาที่โครงสร้างตรงไหนจึงจะออกฤทธิ์",
-      "questionImage": "",
+      "questionImage": "images/pubchem/simvastatin.png",
       "choices": [
         "ตำแหน่ง 1 (ester side chain)",
         "ตำแหน่ง 2 (lactone ring carbonyl)",
@@ -120110,7 +120138,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[เคมีทางยาของยา Ergotamine]\nพิจารณาโครงสร้างโมเลกุลของ Ergotamine เพื่อระบุตำแหน่งที่เป็นเบสและสามารถทำปฏิกิริยากับกรดเกิดเป็นเกลือยา (Salt formation)",
       "caseStem": "[เคมีทางยาของยา Ergotamine]\nพิจารณาโครงสร้างโมเลกุลของ Ergotamine เพื่อระบุตำแหน่งที่เป็นเบสและสามารถทำปฏิกิริยากับกรดเกิดเป็นเกลือยา (Salt formation)",
       "question": "จากโครงสร้างของ Ergotamine ตรงไหนจับแล้วทำให้เกิดเกลือ",
-      "questionImage": "",
+      "questionImage": "images/pubchem/ergotamine.png",
       "choices": [
         "ตำแหน่ง 1 (indole NH)",
         "ตำแหน่ง 2 (indole aromatic ring)",
@@ -120139,7 +120167,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[สถานการณ์]\nผู้ป่วยชายมีอาการปวดฟันบริเวณฟันคุดและเหงือกบวม ได้รับประทานยา Ibuprofen หลังจากนั้น 2 ชั่วโมง เกิดผื่นแดงราบสลับนูน (Maculopapular rash) และมีประวัติเคยใช้ Diclofenac gel ทาภายนอกแล้วมีผื่นคัน",
       "caseStem": "[สถานการณ์]\nผู้ป่วยชายมีอาการปวดฟันบริเวณฟันคุดและเหงือกบวม ได้รับประทานยา Ibuprofen หลังจากนั้น 2 ชั่วโมง เกิดผื่นแดงราบสลับนูน (Maculopapular rash) และมีประวัติเคยใช้ Diclofenac gel ทาภายนอกแล้วมีผื่นคัน",
       "question": "ข้อใดเป็นโครงสร้างของยาที่ผู้ป่วยรับประทานในครั้งนี้จนเกิดผื่นแพ้แบบ maculopapular rash",
-      "questionImage": "",
+      "questionImage": "images/pubchem/nsaid_allergy_5panel.png",
       "choices": [
         "โครงสร้าง Celecoxib (4-[5-(4-methylphenyl)-3-(trifluoromethyl)pyrazol-1-yl]benzenesulfonamide)",
         "โครงสร้าง Ibuprofen (2-(4-isobutylphenyl)propanoic acid)",
@@ -120168,7 +120196,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[กรณีศึกษา]\nจากรูปโครงสร้าง Nicotine และ Cotinine",
       "caseStem": "[กรณีศึกษา]\nจากรูปโครงสร้าง Nicotine และ Cotinine",
       "question": "จากรูปข้อใดถูก",
-      "questionImage": "",
+      "questionImage": "images/pubchem/nicotine_to_cotinine.png",
       "choices": [
         "Nicotine เป็นกรดอ่อน มี pKa 8.0",
         "Cotinine เป็น major metabolite ของ nicotine",
@@ -120226,7 +120254,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยา salbutamol ประกอบด้วยรูปแบบ R-salbutamol และ S-salbutamol ในอัตราส่วน 50:50 ลักษณะของส่วนผสมดังกล่าวเรียกว่าอะไร",
-      "questionImage": "",
+      "questionImage": "images/pubchem/salbutamol.png",
       "choices": [
         "Mirror mixture",
         "Chiral mixture",
@@ -120255,7 +120283,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "โครงสร้างใดกระตุ้นการเกิด rhabdomyolysis น้อยที่สุด (พิจารณาจากภาพโครงสร้างยากลุ่ม HMG-CoA reductase inhibitors ในตัวเลือก)",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set1_q10.png",
       "choices": [
         "Simvastatin (โครงสร้าง ก)",
         "Pravastatin (โครงสร้าง ข)",
@@ -120284,7 +120312,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของ dexamethasone บริเวณใดไม่จัดเป็น essential pharmacophore ที่จำเป็นต่อการออกฤทธิ์ glucocorticoid activity",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set1_q18.png",
       "choices": [
         "A: หมู่ 3-carbonyl (C3=O) บนวง A",
         "B: พันธะคู่ระหว่างตำแหน่ง C4 และ C5 (C4=C5 double bond) บนวง A",
@@ -120313,7 +120341,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยาต้านไวรัส HIV ในข้อใดออกฤทธิ์ยับยั้งเอนไซม์ reverse transcriptase แบบ DNA chain termination",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set1_q34.png",
       "choices": [
         "Zidovudine (อนุพันธ์ thymidine ที่ไม่มีหมู่ $3'$-hydroxyl บนวงน้ำตาล)",
         "Efavirenz (อนุพันธ์ benzoxazinone)",
@@ -120342,7 +120370,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "โครงสร้างยาในข้อใดเข้าจับกับ binding site บน $GABA_A$ receptor ที่ตำแหน่งแตกต่างจากพวก",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set1_q59.png",
       "choices": [
         "Phenobarbital (มีวงแกน barbituric acid / pyrimidinetrione)",
         "Diazepam (มีวงแกน 1,4-benzodiazepine)",
@@ -120371,7 +120399,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของ glucocorticosteroids หากต้องการเพิ่มประสิทธิภาพของฤทธิ์ต้านการอักเสบ (anti-inflammatory potency) ควรดัดแปลงโครงสร้างที่ตำแหน่งใดบ้าง (กำหนด A: การลดรูปพันธะคู่ C4=C5, B: การเพิ่มพันธะคู่ C1=C2, C: การเติมหมู่ $9\\alpha$-fluoro)",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set1_q63.png",
       "choices": [
         "A และ B",
         "A และ C",
@@ -120400,7 +120428,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "โครงสร้างของฮอร์โมนหรือยาในข้อใดไม่สามารถเข้าจับกับ estrogen receptor (ER) ได้",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set1_q70.png",
       "choices": [
         "$17\\beta$-Estradiol (วงแหวน A เป็น aromatic ring ที่มีหมู่ 3-phenolic hydroxyl และหมู่ $17\\beta$-hydroxyl)",
         "Progesterone (วงแหวน A เป็น cyclohexenone ที่มีหมู่ 3-ketone และพันธะคู่ C4=C5 ไม่ใช่วงแหวน aromatic)",
@@ -120429,7 +120457,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของ chlorpropamide และ glipizide ความแตกต่างที่บริเวณใดทำให้ glipizide มีค่าครึ่งชีวิตสั้นลงและเกิด prolonged hypoglycemia น้อยกว่า (กำหนด 1: หมู่แทนที่ตำแหน่ง para บนวง benzene, 2: วงแหวน benzene หลัก, 3: แกน sulfonylurea $-SO_2NHCONH-$)",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set1_q77.png",
       "choices": [
         "1",
         "2",
@@ -120458,7 +120486,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างยา Digoxin ข้างต้น หากต้องการทดสอบสารสำคัญตามวงกลมในภาพ (โครงสร้าง cyclopentanoperhydrophenanthrene หรือ steroid nucleus) ควรใช้การทดสอบใดเพื่อพิสูจน์เอกลักษณ์สารดังกล่าว",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set1_q91.png",
       "choices": [
         "Folin-Ciocalteu Content",
         "DPPH assay",
@@ -120516,7 +120544,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างที่กำหนดให้ ข้อใดไม่มีฤทธิ์ต้านการอักเสบ",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q20.png",
       "choices": [
         "โครงสร้าง A (Dexamethasone/Betamethasone)",
         "โครงสร้าง B (Prednisolone)",
@@ -120545,7 +120573,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของ omeprazole ตำแหน่งใดที่เกิดปฏิกิริยาสร้างพันธะโควาเลนต์เข้าจับกับ proton pump ($H^+/K^+$-ATPase) หลังถูกกระตุ้นในสภาวะกรด (กำหนด A: หมู่ methoxy บนวง benzimidazole, B: อะตอม sulfur ของหมู่ sulfoxide, C: หมู่ methyl บนวง pyridine)",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q23.png",
       "choices": [
         "A",
         "B",
@@ -120574,7 +120602,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของยากลุ่ม Integrase Strand Transfer Inhibitors (INSTIs เช่น dolutegravir) บริเวณใดบ้างที่เป็น pharmacophore สำคัญต่อการออกฤทธิ์ยับยั้งเอนไซม์ (กำหนด A: หมู่ปรับสมบัติเภสัชจลนศาสตร์นอกแกนจับโลหะ, B: ส่วน coplanar oxygen triad, C: ส่วน hydrophobic halobenzyl moiety)",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q35.png",
       "choices": [
         "A: หมู่ปรับสมบัติเภสัชจลนศาสตร์นอกแกนจับโลหะ",
         "B: ส่วน coplanar oxygen triad",
@@ -120603,7 +120631,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดกล่าวผิดเกี่ยวกับคุณสมบัติทางเภสัชจลนศาสตร์และเมแทบอลิซึมของ diazepam และ oxazepam",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q57.png",
       "choices": [
         "Diazepam ผ่านกระบวนการ demethylation และ hydroxylation ได้ oxazepam",
         "Oxazepam มีค่าครึ่งชีวิตต่ำกว่า diazepam",
@@ -120632,7 +120660,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของ salbutamol ที่กำหนดให้ หมู่ฟังก์ชั่นใดที่ทำให้ salbutamol ออกฤทธิ์จำเพาะต่อ beta receptor",
-      "questionImage": "",
+      "questionImage": "images/pubchem/salbutamol.png",
       "choices": [
         "A - hydroxyl group",
         "B - methanol group",
@@ -120661,7 +120689,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "โครงสร้างในข้อใดมีความจำเพาะกับ progesterone receptor มากที่สุด",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q68.png",
       "choices": [
         "โครงสร้าง A",
         "โครงสร้าง B",
@@ -120719,7 +120747,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดคือ active form ของ cyclophosphamide (MCQ ธ.ค. 66)",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q81.png",
       "choices": [
         "4-Hydroxycyclophosphamide (ดูภาพประกอบ)",
         "Aldophosphamide (ดูภาพประกอบ)",
@@ -120748,7 +120776,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดต่อไปนี้ถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q85.png",
       "choices": [
         "Fexofenadine เป็น active metabolite ของ Terfenadine",
         "Fexofenadine เป็น racemic mixture ของ Terfenadine",
@@ -120777,7 +120805,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ผู้ป่วยชาย อายุ 35 ปี มาขอซื้อยารักษาไซนัสอักเสบ ยาปฏิชีวนะในข้อใดไม่คงตัวในสภาวะกรดของกระเพาะอาหาร เนื่องจากโครงสร้างโมเลกุลสามารถเกิดปฏิกิริยา acid-catalyzed internal ketal formation ได้",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image1.png",
       "choices": [
         "Erythromycin (กลุ่ม Macrolides)",
         "Doxycycline (กลุ่ม Tetracyclines)",
@@ -120806,7 +120834,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดคือโครงสร้างทางเคมีของยาต้านเชื้อรากลุ่ม Azole ที่มี Imidazole ring ซึ่งใช้รักษาโรคติดเชื้อราที่ผิวหนัง (กลากและเกลื้อน)",
-      "questionImage": "",
+      "questionImage": "images/pubchem/clotrimazole.png",
       "choices": [
         "Clotrimazole (มีวงแหวน Imidazole)",
         "Fluconazole (มีวงแหวน Triazole)",
@@ -120835,7 +120863,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในโครงสร้างทางเคมีของ Hypromellose (HPMC) หมู่ฟังก์ชันใดมีบทบาทสำคัญที่สุดในการสร้างพันธะไฮโดรเจนกับน้ำเพื่อกักเก็บความชุ่มชื้นในดวงตา",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image3.png",
       "choices": [
         "Hydrocarbon side chain",
         "Ester group",
@@ -120864,7 +120892,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยารักษาโรคเกาต์ในข้อใดมีโครงสร้างทางเคมีเป็นอนุพันธ์ของ Purine และออกฤทธิ์ยับยั้งเอนไซม์ Xanthine oxidase เพื่อลดการสร้างกรดยูริกในร่างกาย",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image4.png",
       "choices": [
         "Allopurinol",
         "Febuxostat",
@@ -120893,7 +120921,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดต่อไปนี้คือรูปแบบโครงสร้างทางเคมีของสารในรูปแบบที่ออกฤทธิ์ (active form) ของยา Tenofovir alafenamide (TAF) หลังจากเข้าสู่เซลล์เป้าหมายในร่างกาย",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image5.png",
       "choices": [
         "Tenofovir diphosphate (Tenofovir-DP)",
         "Tenofovir monophosphate (Tenofovir-MP)",
@@ -120922,7 +120950,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในโครงสร้างทางเคมีของ Triamcinolone acetonide หมู่ฟังก์ชันในตำแหน่งหมายเลข 5 (หมู่ 16-alpha, 17-alpha acetonide) มีบทบาทสำคัญที่สุดในการเพิ่มสมบัติใดของโมเลกุลยา",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image7.png",
       "choices": [
         "เพิ่มความชอบน้ำ (Hydrophilicity) เพื่อให้ละลายน้ำได้ดีขึ้น",
         "เพิ่มความชอบไขมัน (Lipophilicity) เพื่อเพิ่มการซึมผ่านผิวหนังและเยื่อบุ",
@@ -120980,7 +121008,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในการตรวจพิสูจน์เอกลักษณ์ทางเคมีของ Nicotine ซึ่งเป็นสารออกฤทธิ์ในหมากฝรั่งอดบุหรี่ (Nicotine gum) สารทดสอบ (Reagent) ในข้อใดมีความจำเพาะต่อโครงสร้างของสารดังกล่าว",
-      "questionImage": "",
+      "questionImage": "images/pubchem/nicotine.png",
       "choices": [
         "Shinoda test",
         "Dragendorff reagent",
@@ -121009,7 +121037,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "ผู้ป่วยมีประวัติแพ้ยา Ibuprofen เกิดผื่นแบบ urticaria จากการวิเคราะห์โครงสร้างทางเคมียา",
       "caseStem": "ผู้ป่วยมีประวัติแพ้ยา Ibuprofen เกิดผื่นแบบ urticaria จากการวิเคราะห์โครงสร้างทางเคมียา",
       "question": "ข้อใดคือโครงสร้างหลัก (Core structure) ของยากลุ่ม Arylpropionic acid derivative ที่เป็นยา Ibuprofen",
-      "questionImage": "",
+      "questionImage": "images/pubchem/ibuprofen.png",
       "choices": [
         "โครงสร้างที่มี 2-(4-isobutylphenyl)propanoic acid",
         "โครงสร้างที่มี 2-(2,6-dichlorophenylamino)phenylacetic acid",
@@ -121038,7 +121066,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างทางเคมีของฮอร์โมนโปรเจสติน Levonorgestrel หมู่แทนที่ในตำแหน่งใดเป็นความแตกต่างสำคัญเมื่อเปรียบเทียบกับอนุพันธ์รุ่นแรกอย่าง Norethindrone ที่ช่วยเพิ่มความแรงในการจับกับ progesterone receptor (Progestational potency) ให้สูงขึ้น",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image13.png",
       "choices": [
         "หมู่ Ethynyl (-C≡CH) ที่ตำแหน่ง C-17alpha",
         "หมู่ Hydroxyl (-OH) ที่ตำแหน่ง C-17beta",
@@ -121067,7 +121095,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างทางเคมีของยา Loratadine (Second-generation antihistamine) โครงสร้างส่วนใดทำหน้าที่สำคัญในการสร้างแรงยึดจับที่จำเพาะเจาะจงกับ Histamine H1-receptor",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image14.png",
       "choices": [
         "วงแหวน Pyridine และ Benzocycloheptene",
         "หมู่ Carbethoxy ester ที่ต่อกับวง Piperidine",
@@ -121096,7 +121124,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากข้อมูลคุณสมบัติทางเภสัชวิทยาและเคมีของ Nicotine และเมแทบอไลต์ ข้อใดต่อไปนี้กล่าวถูกต้องเกี่ยวกับ Nicotine และ Cotinine",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image17.png",
       "choices": [
         "Nicotine แสดงคุณสมบัติเป็นกรดอ่อน มีค่า pKa เท่ากับ 8.0 ในสารละลาย",
         "Nicotine ในรูปแตกตัวเป็นไอออนสามารถแพร่ผ่านเยื่อหุ้มเซลล์ได้ดีกว่ารูปไม่แตกตัว",
@@ -121154,7 +121182,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างทางเคมีของยากลุ่ม Proton pump inhibitor หากค่า pKa ของอะตอมไนโตรเจนบนวงแหวน Pyridine (pKa1) มีค่าลดลง จะส่งผลต่อคุณสมบัติและการออกฤทธิ์ของยาอย่างไร",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image18.png",
       "choices": [
         "ยาถูกกักเก็บในรูป protonated น้อยลงและเปลี่ยนเป็น active sulfenamide ช้าลง",
         "ยาจะจับกับเอนไซม์เป้าหมายได้แน่นขึ้นและออกฤทธิ์ยับยั้งกรดได้นานขึ้น",
@@ -121183,7 +121211,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยาพ่นขยายหลอดลม Salbutamol (Albuterol) มีไครัลเซนเตอร์ในโครงสร้าง จึงประกอบด้วย (R)-salbutamol และ (S)-salbutamol ข้อใดต่อไปนี้กล่าวถูกต้องเกี่ยวกับสารผสมในอัตราส่วน 50:50 ระหว่างอีแนนทิโอเมอร์ทั้งสองชนิด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/salbutamol.png",
       "choices": [
         "Cis/Trans mixture",
         "Chiral diastereomer mixture",
@@ -121212,7 +121240,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "โมเลกุลยาชนิดหนึ่งมีหมู่ฟังก์ชันที่ให้ประจุ 2 ตำแหน่ง โดยตำแหน่ง A เป็นกรดอ่อนมีค่า pKa เท่ากับ 4.5 และตำแหน่ง B เป็นเบสอ่อนมีค่า pKa เท่ากับ 10 หากโมเลกุลนี้อยู่ในสารละลายที่มีสภาวะ pH เท่ากับ 4.5 สัดส่วนการแตกตัวของตำแหน่ง A และ B จะเป็นไปตามข้อใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image70.png",
       "choices": [
         "หมู่ A แตกตัว 100% และหมู่ B แตกตัว 0%",
         "หมู่ A แตกตัว 50% และหมู่ B แตกตัว 0%",
@@ -121270,7 +121298,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "รูปโครงสร้าง allopurinol ข้อใดถูกต้องที่สุด\n[ภาพโครงสร้าง Allopurinol]\n1. เป็น purine analog คล้าย hypoxanthine ยับยั้งเอนไซม์ xanthine oxidase\n2. log P มีค่าเป็นลบ (-1.8) แปลว่าชอบน้ำ (hydrophilic) สูง ผ่านเยื่อหุ้มเซลล์ด้วยการแพร่ผ่านได้ไม่ดี\n3. pKa ประมาณ 10.2 เมื่ออยู่ใน physiological pH 7.4 จะอยู่ในรูปที่ไม่แตกตัว (unionized form)",
-      "questionImage": "",
+      "questionImage": "images/mock_rxcu83/page_3_Im1.png",
       "choices": [
         "ข้อ 1 ถูก",
         "ข้อ 2 และ 3 ถูก",
@@ -121299,7 +121327,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "Cetirizine เป็นสารผสมราซิมิก (Racemate R/S อัตราส่วน 1:1) โดยพบว่า Levocetirizine ซึ่งเป็น (R)-enantiomer บริสุทธิ์ มีสัมพรรคภาพในการจับกับตัวรับฮิสตามีน H1 สูงกว่า Cetirizine ประมาณ 2 เท่า (และสูงกว่า (S)-enantiomer ประมาณ 30 เท่า) ข้อใดกล่าวถึงคุณสมบัติทางสเตอริโอเคมีของยาทั้งสองชนิดนี้ได้ถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/pubchem/cetirizine.png",
       "choices": [
         "Levocetirizine คือ (R)-enantiomer ที่หมุนแสงโพลาไรซ์ไปทางซ้ายและจับ H1 receptor",
         "Levocetirizine มีขนาดยาที่ใช้ในการรักษาเท่ากับ Cetirizine คือ 10 mg วันละครั้ง",
@@ -121357,7 +121385,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างทางเคมีและความสัมพันธ์ระหว่างโครงสร้างกับฤทธิ์ (SAR) ของยา Dolutegravir (Integrase inhibitor) บริเวณโครงสร้างส่วนใดที่ทำหน้าที่สำคัญที่สุดในการจับคีเลตกับไอออนโลหะคู่ (Mg²⁺ chelation) บริเวณตำแหน่งเร่งของเอนไซม์ Integrase",
-      "questionImage": "",
+      "questionImage": "images/mock2_rxcu83/page_2_Im2.png",
       "choices": [
         "แกนกลางวงแหวน Tricyclic carbamoyl pyridone ที่มีออกซิเจนเรียงตัว 3 ตำแหน่ง",
         "หมู่วงแหวน 2,4-Difluorophenyl ที่ยื่นออกจากด้านข้างของโครงสร้างหลัก",
@@ -121386,7 +121414,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างทางเคมีของยา Efavirenz (Non-nucleoside reverse transcriptase inhibitor: NNRTI) หมู่ฟังก์ชันหรือส่วนของโครงสร้างในข้อใดที่เป็นลักษณะเฉพาะสำคัญที่ช่วยให้ยาจับใน Allosteric pocket (NNRTI binding pocket) ได้อย่างแนบแน่น",
-      "questionImage": "",
+      "questionImage": "images/mock2_rxcu83/page_2_Im3.png",
       "choices": [
         "หมู่ Cyclopropylacetylene และ Trifluoromethyl",
         "หมู่น้ำตาล Deoxyribose",
@@ -121415,7 +121443,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "การพัฒนาโครงสร้างจาก Tenofovir disoproxil fumarate (TDF) ไปเป็น Tenofovir alafenamide (TAF) ส่งผลให้ยามีพิษต่อไตและกระดูก (Renal and bone toxicity) ลดลงอย่างมาก เหตุผลเชิงโครงสร้างและเภสัชจลนศาสตร์ระดับโมเลกุลในข้อใดอธิบายปรากฏการณ์นี้ได้ถูกต้องที่สุด",
-      "questionImage": "",
+      "questionImage": "images/mock2_rxcu83/page_2_Im4.png",
       "choices": [
         "TAF คงตัวในพลาสมาสูงกว่า TDF จึงมีระดับ Free Tenofovir ในเลือดต่ำกว่าร้อยละ 90",
         "TAF ไม่ถูกเปลี่ยนเป็น Tenofovir diphosphate จึงไม่มีผลต่อเซลล์ท่อไต",
@@ -121444,7 +121472,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในผู้ป่วยที่รับประทานยา Calcium carbonate ร่วมกับยา Ciprofloxacin เกิดปัญหาการดูดซึมยา Ciprofloxacin ลดลงอย่างมาก (Reduced oral bioavailability) ส่วนของโครงสร้างทางเคมี (Functional groups) ในข้อใดของโมเลกุล Ciprofloxacin ที่ทำปฏิกิริยาคีเลชันกับไอออนแคลเซียม (Ca²⁺ chelation)",
-      "questionImage": "",
+      "questionImage": "images/mock2_rxcu83/page_4_Im1.png",
       "choices": [
         "หมู่ 3-Carboxylic acid และ 4-Keto oxygen บนวงแหวน Quinolone",
         "วงแหวน Piperazine ที่ตำแหน่ง 7 บนวงแหวน Quinolone",
@@ -121560,7 +121588,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างและกลไกของยาต้านไวรัส Acyclovir triphosphate เอนไซม์เป้าหมายหลักที่ยานี้เข้าไปยับยั้งการทำงานคือเอนไซม์ใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/acyclovir_triphosphate.png",
       "choices": [
         "Viral RNA polymerase",
         "Host DNA topoisomerase",
@@ -121589,7 +121617,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากความสัมพันธ์ระหว่างโครงสร้างและการออกฤทธิ์ (SAR) ของสารกลุ่ม Corticosteroid หมู่ฟังก์ชันใดบนโครงสร้างสเตียรอยด์ที่ไม่จำเป็นต่อการเข้าจับกับ Glucocorticoid receptor",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/corticosteroid_structure_p9.png",
       "choices": [
         "3-carbonyl group",
         "Double bond ตำแหน่งที่ 4-5 (4,5-alkene)",
@@ -121618,7 +121646,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยาต้านฮิสตามีนชนิดไม่ง่วงรุ่นที่สองในข้อใดที่ได้รับการพัฒนามาจากสารเมแทบอไลต์หรือโครงสร้างของยา Hydroxyzine",
-      "questionImage": "",
+      "questionImage": "images/pubchem/hydroxyzine.png",
       "choices": [
         "Loratadine",
         "Cetirizine",
@@ -121647,7 +121675,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "หมู่ฟังก์ชันใดบนโครงสร้างของ Corticosteroids ที่ไม่จำเป็นสำหรับการจับกับ Glucocorticoid receptor และการออกฤทธิ์ลดการอักเสบ",
-      "questionImage": "",
+      "questionImage": "images/pubchem/dexamethasone.png",
       "choices": [
         "3-carbonyl",
         "Double bond ตำแหน่งที่ 4-5",
@@ -121676,7 +121704,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของยากลุ่ม Beta-2 adrenergic agonists โครงสร้างใดจัดเป็น Long-Acting Beta-2 Agonist (LABA) ที่มีสายยาวช่วยจับกับ Exosite บนรีเซปเตอร์\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p30_img2.png\">",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p30_img2.png",
       "choices": [
         "Terbutaline",
         "Formoterol",
@@ -121705,7 +121733,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของ Cimetidine (H2-receptor antagonist) ข้อใดกล่าวผิดเกี่ยวกับคุณสมบัติทางเภสัชวิทยาและเคมี\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p30_img4.png\">",
-      "questionImage": "",
+      "questionImage": "images/pubchem/cimetidine.png",
       "choices": [
         "จัดอยู่ในกลุ่ม H2 receptor antagonist",
         "มีฤทธิ์เป็น CYP450 enzyme inhibitor",
@@ -121763,7 +121791,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของยา Misoprostol ข้อใดกล่าวผิด\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p30_img6.png\">",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p30_img6.png",
       "choices": [
         "โครงสร้างของยาเป็น Analogue ของ PGE1",
         "ยาอยู่ในรูป Prodrug",
@@ -121792,7 +121820,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ส่วนประกอบใดในโครงสร้างของยา Cephalosporins รุ่นที่สองและสาม (เช่น Cefamandole, Cefotetan, Cefoperazone) ที่เป็นสาเหตุทำให้เกิดภาวะเลือดออกผิดปกติ (Hypoprothrombinemia) และ Disulfiram-like reaction\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p31_img1.png\">",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p31_img1.png",
       "choices": [
         "หมู่ N-methylthiotetrazole ที่ตำแหน่ง C3",
         "หมู่ 7-methoxy group บนวงเบต้าแลกแทม",
@@ -121821,7 +121849,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของยากลุ่ม Fluoroquinolones (เช่น Ciprofloxacin) บริเวณใดของโครงสร้างที่ทำหน้าที่จับกับเอนไซม์เป้าหมาย (DNA gyrase และ Topoisomerase IV) ร่วมกับคีเลตของไอออนโลหะ\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p31_img3.png\">",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p31_img3.png",
       "choices": [
         "บริเวณ A (วง Piperazine ที่ C7)",
         "บริเวณ B (หมู่ Fluorine ที่ C6)",
@@ -121850,7 +121878,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพโครงสร้างของยา Pioglitazone (ยากลุ่ม Thiazolidinedione: TZD) ข้อใดกล่าวถูกต้อง\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p31_img7.png\">",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p31_img7.png",
       "choices": [
         "กลไกการออกฤทธิ์ของยา คือ กระตุ้น PPAR-gamma receptor ในเซลล์ไขมันและกล้ามเนื้อ",
         "ออกฤทธิ์โดยตรงในการกระตุ้นการหลั่งอินซูลินจากตับอ่อนเหมือนยากลุ่ม Sulfonylurea",
@@ -121879,7 +121907,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของ Estradiol ข้อใดถูกต้อง\nA) ระยะห่างระหว่างหมู่ Hydroxyl สองหมู่ที่เหมาะสม (3-OH ถึง 17-beta-OH) ส่งผลต่อการจับกับ Estrogen receptor\nB) การเติมหมู่ 17-alpha-alkyl (เช่น 17-alpha-ethinyl) ที่โครงสร้างจะป้องกันการเกิด oxidation ที่ตำแหน่ง 17 ทำให้สามารถบริหารโดยการรับประทานได้ (เช่น Ethinyl estradiol)\nC) Estradiol เมื่อถูก Metabolism จะได้ Estrone และ Estriol ซึ่ง Estriol มีความแรงมากกว่า Estrone\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p31_img9.png\">",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p31_img9.png",
       "choices": [
         "ข้อ A และ C ถูก",
         "ข้อ A และ B ถูก",
@@ -121908,7 +121936,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างของ Morphine (โครงสร้าง 1: 3-OH, 6-OH), Codeine (โครงสร้าง 2: 3-OCH3, 6-OH) และ Heroin (โครงสร้าง 3: 3-OCOCH3, 6-OCOCH3) ข้อใดเรียงลำดับความแรงในการออกฤทธิ์ระงับปวด (Analgesic potency) จากมากไปน้อยได้ถูกต้อง\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p32_img1.png\">",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p32_img1.png",
       "choices": [
         "1 > 2 > 3",
         "2 > 1 > 3",
@@ -121937,7 +121965,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดกล่าวผิดเกี่ยวกับความสัมพันธ์ระหว่างโครงสร้างและการออกฤทธิ์ของยา Dicloxacillin และ Amoxicillin\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p32_img3.png\">",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p32_img3.png",
       "choices": [
         "หมายเลข 1 ในโครงสร้างของยา Dicloxacillin และ Amoxicillin คือ Thiazolidine ring",
         "หมายเลข 3 ในโครงสร้างของยา Dicloxacillin คือ Isoxazolyl ring ซึ่งวางตัวเกะกะ (Steric hindrance) ขัดขวางไม่ให้ Beta-lactamase enzyme เข้าจับได้",
@@ -121966,7 +121994,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "ชายอายุ 35 ปี ได้รับการวินิจฉัยว่าเป็นโรคไซนัสอักเสบเฉียบพลันจากแบคทีเรีย (Acute Bacterial Rhinosinusitis: ABRS) โดยผลเพาะเชื้อพบ Streptococcus pneumoniae สายพันธุ์ดื้อต่อยา Penicillin และผู้ป่วยมีประวัติทางการแพทย์ระบุว่า เคยแพ้ยา Amoxicillin อย่างรุนแรงแบบ Type 1 Hypersensitivity (มีอาการผื่นลมพิษ หลอดลมเกร็งตัว และบวมบริเวณใบหน้าเฉียบพลัน)",
       "caseStem": "ชายอายุ 35 ปี ได้รับการวินิจฉัยว่าเป็นโรคไซนัสอักเสบเฉียบพลันจากแบคทีเรีย (Acute Bacterial Rhinosinusitis: ABRS) โดยผลเพาะเชื้อพบ Streptococcus pneumoniae สายพันธุ์ดื้อต่อยา Penicillin และผู้ป่วยมีประวัติทางการแพทย์ระบุว่า เคยแพ้ยา Amoxicillin อย่างรุนแรงแบบ Type 1 Hypersensitivity (มีอาการผื่นลมพิษ หลอดลมเกร็งตัว และบวมบริเวณใบหน้าเฉียบพลัน)",
       "question": "ในทางเคมีทางการแพทย์ (Medicinal Chemistry) ตัวยาปฏิชีวนะชนิดใดที่มีความ ไม่คงตัวในสภาวะกรดของกระเพาะอาหาร (Acid Instability) เนื่องจากเกิดปฏิกิริยาภายในโมเลกุลแบบ Acid-catalyzed Internal Ketal Formation (เกิดสารมัธยันต์ Hemiketal และ Spiroketal ที่ไม่มีฤทธิ์และกระตุ้นการบีบตัวของทางเดินอาหาร)",
-      "questionImage": "",
+      "questionImage": "images/2567/q36_acid_stability.png",
       "choices": [
         "Erythromycin (ยากลุ่ม Macrolides รุ่นแรก)",
         "Doxycycline (ยากลุ่ม Tetracyclines)",
@@ -121995,7 +122023,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในโครงสร้างทางเคมีของสารพอลิเมอร์ Hypromellose (Hydroxypropyl Methylcellulose: HPMC) ที่นิยมใช้เป็นสารเพิ่มความหนืดและสารหล่อลื่นในน้ำตาเทียม หมู่ฟังก์ชัน (Functional group) ชนิดใดในโมเลกุลที่มีบทบาทสำคัญที่สุดในการสร้างพันธะไฮโดรเจนกับโมเลกุลของน้ำและเยื่อบุผิวกระจกตา เพื่อช่วยคงความชุ่มชื้นในดวงตา",
-      "questionImage": "",
+      "questionImage": "images/2567/q65_hypromellose.png",
       "choices": [
         "Hydroxyl group (-OH)",
         "Ether linkage (-O-)",
@@ -122024,7 +122052,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "ผู้ป่วยหญิงอายุ 65 ปี มาโรงพยาบาลด้วยอาการปวด บวม แดง ร้อนอย่างรุนแรงที่บริเวณข้อนิ้วหัวแม่เท้าข้างขวา (First Metatarsophalangeal Joint: Podagra) เป็นมา 12 ชั่วโมง แพทย์วินิจฉัยว่าเป็นภาวะข้ออักเสบเกาต์เฉียบพลัน (Acute Gout Flare) ผลตรวจระดับกรดยูริกในเลือดพบ Serum Uric Acid = 8.5 mg/dL ผู้ป่วยไม่มีโรคประจำตัว ค่าการทำงานของไตและตับปกติ ไม่มีประวัติแพ้ยา",
       "caseStem": "ผู้ป่วยหญิงอายุ 65 ปี มาโรงพยาบาลด้วยอาการปวด บวม แดง ร้อนอย่างรุนแรงที่บริเวณข้อนิ้วหัวแม่เท้าข้างขวา (First Metatarsophalangeal Joint: Podagra) เป็นมา 12 ชั่วโมง แพทย์วินิจฉัยว่าเป็นภาวะข้ออักเสบเกาต์เฉียบพลัน (Acute Gout Flare) ผลตรวจระดับกรดยูริกในเลือดพบ Serum Uric Acid = 8.5 mg/dL ผู้ป่วยไม่มีโรคประจำตัว ค่าการทำงานของไตและตับปกติ ไม่มีประวัติแพ้ยา",
       "question": "ยาลดกรดยูริกชนิดใดที่มีโครงสร้างทางเคมีเป็น สารอนุพันธ์พิวรีน (Purine-base Analog) โดยมีโครงสร้างเลียนแบบ Hypoxanthine และออกฤทธิ์เป็นตัวยับยั้งเอนไซม์ Xanthine Oxidase",
-      "questionImage": "",
+      "questionImage": "images/2567/q74_purine_structure.png",
       "choices": [
         "Allopurinol",
         "Febuxostat",
@@ -122053,7 +122081,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "Tenofovir alafenamide (TAF) เป็นยาต้านไวรัสเอชไอวีในรูปแบบ Prodrug ของยากลุ่ม Nucleotide Reverse Transcriptase Inhibitors (NtRTIs) เมื่อยาถูกดูดซึมและนำส่งเข้าสู่เซลล์เป้าหมาย (Lymphocytes และ Macrophages) ยาจะถูกเอนไซม์ Cathepsin A และเอนไซม์ Kinase ภายในเซลล์เปลี่ยนสภาพให้กลายเป็นรูปที่ออกฤทธิ์ทางชีวภาพ (Active metabolite) ในการยับยั้งเอนไซม์ HIV Reverse Transcriptase สารเมแทบอไลต์ในข้อใดคือ Active form ของยา TAF",
-      "questionImage": "",
+      "questionImage": "images/2567/q80_taf_structure.png",
       "choices": [
         "Tenofovir diphosphate (TFV-DP)",
         "Tenofovir monophosphate (TFV-MP)",
@@ -122082,7 +122110,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพโครงสร้างสารประกอบอนุพันธ์แอนทราควิโนนไกลโคไซด์ (Sennoside) ที่กำหนดให้ หากต้องการสกัดสารสำคัญนี้ออกจากใบหรือฝักมะขามแขก ควรเลือกใช้ตัวทำละลายใดที่มีความเหมาะสมที่สุดในการสกัด",
-      "questionImage": "",
+      "questionImage": "images/2567/q90_sennoside_structure.png",
       "choices": [
         "Water",
         "Hexane",
@@ -122111,7 +122139,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพโครงสร้างโมเลกุลของยา Triamcinolone acetonide ที่กำหนดให้ ตำแหน่งวงแหวน acetonide ketal ที่คาร์บอนตำแหน่ง C-16 และ C-17 มีบทบาทสำคัญในด้านใด",
-      "questionImage": "",
+      "questionImage": "images/2567/q95_triamcinolone.png",
       "choices": [
         "เพิ่มคุณสมบัติ lipophilicity ช่วยเพิ่มการดูดซึมผ่านผิวหนัง",
         "ลดการดูดซึมผ่านผิวหนังเพื่อให้ออกฤทธิ์เฉพาะที่ผิวหนังชั้นนอกสุดเท่านั้น",
@@ -122343,7 +122371,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "จากโครงสร้างทางเคมีของยา Simvastatin ซึ่งมีวงแหวนแลกโทน (Lactone ring) อยู่ในโมเลกุล",
       "caseStem": "จากโครงสร้างทางเคมีของยา Simvastatin ซึ่งมีวงแหวนแลกโทน (Lactone ring) อยู่ในโมเลกุล",
       "question": "ยา Simvastatin จะเปลี่ยนสภาพกลายเป็นรูปออกฤทธิ์ทางเภสัชวิทยา (Active metabolite) เพื่อยับยั้งเอนไซม์ HMG-CoA reductase ด้วยปฏิกิริยาเคมีข้อใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/simvastatin.png",
       "choices": [
         "Demethylation",
         "Hydrolysis",
@@ -122401,7 +122429,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "ยา Cetirizine จัดเป็นยาต้านฮิสตามีนรุ่นที่ 2 (Second-generation H1-antihistamine) ซึ่งพัฒนามาจากโครงสร้างของ Hydroxyzine โดยการเปลี่ยนหมู่ Primary alcohol (-CH2OH) ปลายสายให้กลายเป็นหมู่ Carboxylic acid (-COOH)",
       "caseStem": "ยา Cetirizine จัดเป็นยาต้านฮิสตามีนรุ่นที่ 2 (Second-generation H1-antihistamine) ซึ่งพัฒนามาจากโครงสร้างของ Hydroxyzine โดยการเปลี่ยนหมู่ Primary alcohol (-CH2OH) ปลายสายให้กลายเป็นหมู่ Carboxylic acid (-COOH)",
       "question": "ที่ระดับความเป็นกรด-ด่างของร่างกาย (Physiological pH 7.4) โมเลกุลของ Cetirizine จะมีลักษณะทางเคมีกายภาพอย่างไรที่ส่งผลให้ยาไม่ผ่าน Blood-Brain Barrier",
-      "questionImage": "",
+      "questionImage": "images/pubchem/cetirizine.png",
       "choices": [
         "โมเลกุลไม่มีขั้วอย่างสมบูรณ์ทำให้ไม่สามารถละลายในไขมันได้",
         "โมเลกุลแตกตัวอยู่ในรูป Zwitterion ที่มีทั้งประจุบวกและประจุลบ",
@@ -123563,7 +123591,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "เมื่อพิจารณาโครงสร้างของ ritonavir ท่านคิดว่าข้อใดไม่ถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/pubchem/ritonavir.png",
       "choices": [
         "เมื่อให้ยาร่วมกับอาหารจะดูดซึมได้มากขึ้น",
         "ยามีการละลายน้ำต่ำ จึงดูดซึมไม่ดี",
@@ -123621,7 +123649,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "ผู้ป่วยโรคมะเร็งตับอ่อน (Pancreatic Cancer) มีแผนการรักษาด้วยยาเคมีบำบัด Gemcitabine ทางหลอดเลือดดำ",
       "caseStem": "ผู้ป่วยโรคมะเร็งตับอ่อน (Pancreatic Cancer) มีแผนการรักษาด้วยยาเคมีบำบัด Gemcitabine ทางหลอดเลือดดำ",
       "question": "จากโครงสร้างทางเคมีของยารักษามะเร็ง Gemcitabine จัดเป็นสารอนุพันธ์ในกลุ่มใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/gemcitabine.png",
       "choices": [
         "Acyclonucleoside analog",
         "Pyrimidine nucleoside analog",
@@ -128573,7 +128601,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างทางเคมีของ Nicotine ข้อใดคือวิธีการทดสอบเอกลักษณ์ที่เหมาะสม (MCQ ธ.ค. 66)",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q86.png",
       "choices": [
         "Dragendorff's test",
         "Folin-Ciocalteu assay",
@@ -128660,7 +128688,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "โครงสร้างทางเคมีของสารในข้อใดต่อไปนี้ ไม่จัดเป็นสารกลุ่ม Phytoestrogen และไม่ช่วยบรรเทาอาการร้อนวูบวาบ (Vasomotor symptoms) ในสตรีวัยหมดประจำเดือน",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image53.png",
       "choices": [
         "Coumestan",
         "Anthraquinone",
@@ -129211,7 +129239,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "สมุนไพรในข้อใดที่มีข้อควรระวังสำคัญคือไม่ควรแนะนำให้ใช้ในผู้ป่วยโรคเบาหวาน เนื่องจากอาจส่งผลรบกวนระดับน้ำตาลในเลือด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image100.png",
       "choices": [
         "เถาวัลย์เปรียง",
         "รางจืด",
@@ -131762,7 +131790,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างยาเคมีบำบัดกลุ่ม Anthracycline (Doxorubicin) ยาดังกล่าวมีกลไกการออกฤทธิ์ต่อเซลล์มะเร็งอย่างไร",
-      "questionImage": "",
+      "questionImage": "images/pubchem/doxorubicin.png",
       "choices": [
         "ยับยั้งเอนไซม์ Topoisomerase II และแทรกตัวระหว่างคู่เบสของ DNA",
         "ยับยั้งการสร้างผนังเซลล์ของเซลล์มะเร็ง",
@@ -131791,7 +131819,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างยาเคมีบำบัดกลุ่ม Anthracycline (Doxorubicin) ยาดังกล่าวมีกลไกการออกฤทธิ์ต่อเซลล์มะเร็งอย่างไร",
-      "questionImage": "",
+      "questionImage": "images/pubchem/doxorubicin.png",
       "choices": [
         "มีผลต่อ DNA",
         "มีผลต่อผนังเซลล์ (Cell wall)",
@@ -135320,7 +135348,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในการตรวจวิเคราะห์หาปริมาณแคลเซียมคาร์บอเนต (Calcium Carbonate raw material) ตามเภสัชตำรับ USP/BP กำหนดให้ละลายตัวยาในกรดเจือจาง ปรับสภาวะเป็นด่างรุนแรง (pH ประมาณ 12-13 ด้วย NaOH) เพื่อตกตะกอนแมกนีเซียม แล้วไตเตรทด้วยสารละลายมาตรฐาน Disodium EDTA การวิเคราะห์นี้ใช้อินดิเคเตอร์ชนิดใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image92.png",
       "choices": [
         "Hydroxynaphthol blue",
         "Phenolphthalein",
@@ -136538,7 +136566,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "จากข้อกำหนดในเภสัชตำรับหัวข้อการหาปริมาณ Aspirin ระบุว่า:\nนำตัวยา 1.5 กรัมใส่ในขวดรูปชมพู่ เติม 0.5 N NaOH 50 mL ต้มให้เดือดเบาๆ 10 นาที เติม Phenolphthalein แล้วไทเทรตสารละลายด่างส่วนเกินด้วย 0.5 N H2SO4",
       "caseStem": "จากข้อกำหนดในเภสัชตำรับหัวข้อการหาปริมาณ Aspirin ระบุว่า:\nนำตัวยา 1.5 กรัมใส่ในขวดรูปชมพู่ เติม 0.5 N NaOH 50 mL ต้มให้เดือดเบาๆ 10 นาที เติม Phenolphthalein แล้วไทเทรตสารละลายด่างส่วนเกินด้วย 0.5 N H2SO4",
       "question": "การวิเคราะห์หาปริมาณตัวยาสำคัญดังกล่าวจัดเป็นเทคนิคการไทเทรตชนิดใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image80.png",
       "choices": [
         "Direct titration โดยมี Sodium hydroxide เป็น Titrant",
         "Direct titration โดยมี Sulfuric acid เป็น Titrant",
@@ -136567,7 +136595,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากการตรวจวิเคราะห์ปริมาณตัวยา Salbutamol sulfate (มวลโมเลกุล 576.70 กรัมต่อโมล) ด้วยวิธี Non-aqueous titration โดยการไตเตรตด้วย 0.1 N Perchloric acid สารละลาย 0.1 N Perchloric acid 1 มิลลิลิตร จะเทียบเท่ากับ Salbutamol sulfate กี่มิลลิกรัม",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image81.png",
       "choices": [
         "14.42 มิลลิกรัม",
         "28.84 มิลลิกรัม",
@@ -136625,7 +136653,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "จากข้อกำหนดในเภสัชตำรับ USP หัวข้อการหาปริมาณ Aluminum hydroxide gel ระบุว่า:\nนำตัวอย่างมาละลายในกรด เติม 0.05 M Disodium EDTA ปริมาณมากเกินพอ ปรับ pH เป็น 4.5 ด้วย Acetate buffer ต้ม 5 นาที แล้วไทเทรตสารละลาย EDTA ส่วนเกินด้วย 0.05 M Zinc sulfate โดยใช้ Xylenol orange เป็นอินดิเคเตอร์",
       "caseStem": "จากข้อกำหนดในเภสัชตำรับ USP หัวข้อการหาปริมาณ Aluminum hydroxide gel ระบุว่า:\nนำตัวอย่างมาละลายในกรด เติม 0.05 M Disodium EDTA ปริมาณมากเกินพอ ปรับ pH เป็น 4.5 ด้วย Acetate buffer ต้ม 5 นาที แล้วไทเทรตสารละลาย EDTA ส่วนเกินด้วย 0.05 M Zinc sulfate โดยใช้ Xylenol orange เป็นอินดิเคเตอร์",
       "question": "การวิเคราะห์หาปริมาณตัวยาสำคัญดังกล่าวจัดเป็นเทคนิคการไทเทรตชนิดใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image80.png",
       "choices": [
         "Direct complexometric titration",
         "Displacement titration",
@@ -136712,7 +136740,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "การตรวจหาปริมาณ Sodium chloride (NaCl) โดยการทำปฏิกิริยากับสารละลายมาตรฐาน Silver nitrate (AgNO3) เกิดเป็นตะกอนสีขาวของ Silver chloride (AgCl) จัดเป็นการวิเคราะห์โดยการไทเทรตประเภทใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image90.png",
       "choices": [
         "Karl Fischer titration",
         "Oxidation-reduction titration",
@@ -138753,7 +138781,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "จากการพิจารณาคุณสมบัติทางเคมีและโครงสร้างของยา Febuxostat ซึ่งเป็นสารอินทรีย์โมเลกุลขนาดเล็กที่มีวงแหวน Thiazole และ Carboxylic acid ละลายได้ดีในตัวทำละลายอินทรีย์กึ่งมีขั้ว",
       "caseStem": "จากการพิจารณาคุณสมบัติทางเคมีและโครงสร้างของยา Febuxostat ซึ่งเป็นสารอินทรีย์โมเลกุลขนาดเล็กที่มีวงแหวน Thiazole และ Carboxylic acid ละลายได้ดีในตัวทำละลายอินทรีย์กึ่งมีขั้ว",
       "question": "เทคนิคเครื่องมือวิเคราะห์ในข้อใดต่อไปนี้มีความเหมาะสมสูงสุดสำหรับการตรวจวิเคราะห์หาปริมาณตัวยาสำคัญ (Assay) ของ Febuxostat ในวัตถุดิบและยาเม็ดตามเภสัชตำรับสากล",
-      "questionImage": "",
+      "questionImage": "images/pubchem/febuxostat.png",
       "choices": [
         "Atomic Absorption Spectroscopy (AAS)",
         "High-Performance Liquid Chromatography ควบคู่กับ UV detector (HPLC-UV)",
@@ -139507,7 +139535,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "หากต้องการแยกอนุพันธ์สารประกอบสเตียรอยด์ (Steroid derivatives) ในรูปภาพ ซึ่งมีความแตกต่างกันที่หมู่แทนที่บนวงแหวนคาร์บอน เทคนิคการวิเคราะห์ที่ดีที่สุดคือข้อใด?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image94.png",
       "choices": [
         "High-Performance Liquid Chromatography (HPLC)",
         "Infrared Spectroscopy (FTIR)",
@@ -139536,7 +139564,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในการควบคุมคุณภาพและการหาปริมาณตัวยาสำคัญ (Assay) ของวัตถุดิบตัวยาสำคัญที่มีโครงสร้างทางเคมีซับซ้อนตามรูปภาพ เทคนิคการวิเคราะห์มาตรฐานที่ให้ความถูกต้องและความจำเพาะเจาะจงสูงสุดตามเภสัชตำรับคือข้อใด?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image95.png",
       "choices": [
         "High-Performance Liquid Chromatography (HPLC)",
         "Confocal Laser Scanning Microscopy",
@@ -139797,7 +139825,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพแผนผังระบบการวิเคราะห์ทางเครื่องมือ ที่ประกอบด้วย Solvent reservoirs, Degasser, High-pressure pump, Autosampler, Column compartment, และ UV/Vis Photodiode Array Detector จัดเป็นเครื่องมือวิเคราะห์ชนิดใด?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image115.png",
       "choices": [
         "High-Performance Liquid Chromatography (HPLC)",
         "Gas Chromatography (GC)",
@@ -139884,7 +139912,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "หากต้องการเพิ่มประสิทธิภาพเทคนิคการวิเคราะห์ High-performance liquid chromatography ข้อใดไม่ควรปฏิบัติ",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q89.png",
       "choices": [
         "เพิ่มความยาว column",
         "ลด flow rate",
@@ -139913,7 +139941,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากการวิเคราะห์ system suitability ของยาชนิดหนึ่งด้วยวิธี high performance liquid chromatography พบว่าพีคของยามีพารามิเตอร์ดังต่อไปนี้: Retention time ($t_R$) = $20.0\\ \\text{min}$, ความสูงของพีค = $25\\ \\text{cm}$, ความกว้างของพีคที่ฐาน ($W$) = $2.0\\ \\text{min}$, ความกว้างของพีคที่ความสูงครึ่งหนึ่ง ($W_{1/2}$) = $1.0\\ \\text{min}$ หากค่ามาตรฐานของ theoretical plate number ($N$) คือต้องไม่น้อยกว่า $2000$ การวิเคราะห์ system suitability ครั้งนี้ผ่านหรือไม่ กำหนดความยาวของคอลัมน์ ($L$) เท่ากับ $25\\ \\text{cm}$ สูตรการคำนวณ $N = 16 \\times \\left(\\frac{t_R}{W}\\right)^2$ และ $H = \\frac{L}{N}$",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q90.png",
       "choices": [
         "ผ่าน เนื่องจากมี theoretical plate number ผ่านเกณฑ์",
         "ผ่าน เนื่องจากมี plate height ผ่านเกณฑ์",
@@ -140087,7 +140115,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "นำตัวอย่างยา Metronidazole และเมแทบอไลต์ 2 ชนิด ได้แก่ Metronidazole metabolite ที่มีหมู่ carboxyl เพิ่มขึ้น และ metabolite ที่มีทั้งหมู่ hydroxyl และ carboxyl เพิ่มขึ้น ไปวิเคราะห์ด้วย TLC โดยใช้ Silica gel เป็น stationary phase และ Chloroform : Methanol (9:1) เป็น mobile phase จงเรียงลำดับค่า Rf จากน้อยไปมาก",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image20.png",
       "choices": [
         "Metronidazole < Metronidazole + carboxyl < Metronidazole + hydroxyl + carboxyl",
         "Metronidazole + hydroxyl + carboxyl < Metronidazole + carboxyl < Metronidazole",
@@ -140145,7 +140173,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพเครื่องมือที่มีส่วนประกอบของ Autosampler, Solvent delivery pump, คอลัมน์บรรจุสารแบบของเหลว และ UV-Vis Detector เครื่องมือดังกล่าวคือเครื่องมือวิเคราะห์ชนิดใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image72.png",
       "choices": [
         "Gas Chromatography",
         "Gas-Liquid Chromatography",
@@ -140203,7 +140231,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในการทดสอบความเหมาะสมของระบบโครมาโทกราฟี (System Suitability Testing; SST) สำหรับการวิเคราะห์ด้วยเครื่อง HPLC ค่าการแยกจำแนกพีค (Resolution; Rs) ระหว่างสองพีคที่อยู่ติดกันตามข้อกำหนดมาตรฐานทั่วไปในเภสัชตำรับ USP ควรมีค่าไม่น้อยกว่าเท่าใดเพื่อให้การแยกสมบูรณ์แบบ Baseline separation",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image78.png",
       "choices": [
         "ไม่น้อยกว่า 1.0",
         "ไม่น้อยกว่า 1.5",
@@ -140290,7 +140318,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพโครมาโตแกรมที่แสดงพีคการแยกของสารอนุพันธ์ต่างๆ โดยมีแกน X เป็น Retention time และแกน Y เป็น Absorbance ภาพดังกล่าวเป็นผลที่ได้จากการแยกวิเคราะห์ด้วยเทคนิคเครื่องมือชนิดใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image83.png",
       "choices": [
         "High Performance Liquid Chromatography",
         "Capillary electrophoresis",
@@ -140348,7 +140376,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพโครมาโทแกรมที่มีแกน X แสดงเวลาที่ใช้ในการชะสาร (Retention time; นาที) และแกน Y แสดงค่าการดูดกลืนแสง (Absorbance / mV) โดยปรากฏพีคแหลมคมแยกออกจากกันอย่างชัดเจนตามลำดับเวลา การวิเคราะห์นี้ใช้เครื่องมือใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image89.png",
       "choices": [
         "Differential Scanning Calorimetry (DSC)",
         "UV-Visible Spectrophotometer แบบสแกนความยาวคลื่น",
@@ -140406,7 +140434,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "หากต้องการแยกสารอนุพันธ์และวิเคราะห์ปริมาณตัวยาสำคัญ โดยผลการวิเคราะห์แสดงพีคของสารต่างๆ ตามเวลาที่สารชะออกจากคอลัมน์ (Retention time) ดังแสดงในโครมาโทแกรมตามภาพ การวิเคราะห์ดังกล่าวอาศัยเครื่องมือและวิธีวิเคราะห์ใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image94.png",
       "choices": [
         "High Performance Liquid Chromatography (HPLC)",
         "Capillary Electrophoresis (CE)",
@@ -140435,7 +140463,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างโมเลกุลของตัวยาที่กำหนดให้ในภาพ วิธีวิเคราะห์มาตรฐานที่เหมาะสมที่สุดในการควบคุมคุณภาพเพื่อแยกและหาปริมาณตัวยาสำคัญ (Assay) พร้อมทั้งตรวจวัดสิ่งเจือปนที่เกี่ยวข้อง (Related substances) คือวิธีใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image95.png",
       "choices": [
         "Confocal microscope",
         "Immunohistochemistry",
@@ -140667,7 +140695,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "ในการตรวจวิเคราะห์ยา Omeprazole และ Omeprazole Related Compound A ด้วยคอลัมน์ HPLC ได้ผลการทดสอบดังนี้:\n• Omeprazole: Retention time ($t_{R1}$) = 8.5 นาที, ความกว้างฐานพีค ($W_1$) = 0.8 นาที\n• Omeprazole Related Compound A: Retention time ($t_{R2}$) = 10.5 นาที, ความกว้างฐานพีค ($W_2$) = 1.2 นาที",
       "caseStem": "ในการตรวจวิเคราะห์ยา Omeprazole และ Omeprazole Related Compound A ด้วยคอลัมน์ HPLC ได้ผลการทดสอบดังนี้:\n• Omeprazole: Retention time ($t_{R1}$) = 8.5 นาที, ความกว้างฐานพีค ($W_1$) = 0.8 นาที\n• Omeprazole Related Compound A: Retention time ($t_{R2}$) = 10.5 นาที, ความกว้างฐานพีค ($W_2$) = 1.2 นาที",
       "question": "จงคำนวณหาค่า Resolution ($R_s$) ระหว่างพีคของสารทั้งสองชนิด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image109.png",
       "choices": [
         "1.0",
         "1.5",
@@ -140754,7 +140782,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากกราฟการวิเคราะห์เปรียบเทียบระหว่างตัวยาสำคัญ A และสารมาตรฐานภายใน B (Internal standard) ด้วยเทคนิค HPLC (แสดงเส้นตรง Calibration curve ที่มีค่า R ยกกำลังสอง = 0.9999) ข้อใดกล่าวถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image112.png",
       "choices": [
         "ความเข้มข้นของสาร B มีผลทำให้ความชันของกราฟแปรเปลี่ยนไปในแต่ละจุดวิเคราะห์",
         "ความเข้มข้นของสาร A มีผลโดยตรงต่อการกำหนดจุดตัดแกนตั้ง",
@@ -140783,7 +140811,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพแผนผังการทำงานของระบบเครื่องมือวิเคราะห์ (ประกอบด้วย Solvent reservoirs, Degasser, High-pressure pump, Autosampler injector, Analytical column, และ UV/Vis Detector) เป็นการวิเคราะห์โดยใช้เครื่องมือชนิดใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image115.png",
       "choices": [
         "High Performance Liquid Chromatography (HPLC)",
         "Gas chromatography (GC)",
@@ -140870,7 +140898,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในการตรวจวิเคราะห์สารสลายตัวและสารปนเปื้อน (Related substances / Impurities) ของวัตถุดิบยา Acyclovir ด้วยเทคนิค HPLC กำหนดเกณฑ์มาตรฐานว่า ต้องพบ Guanine ไม่เกิน 2.0% และสารปนเปื้อนอื่นแต่ละตัวไม่เกิน 0.5% หากผลการทดสอบพบพื้นที่ใต้พีค (Peak Area) ของ Guanine = 500, Acyclovir = 19,300 และ Impurity อื่น = 200 (พื้นที่รวมทั้งหมด = 20,000) ผลการทดสอบนี้สรุปได้ตามข้อใด",
-      "questionImage": "",
+      "questionImage": "images/mock_rxcu83/page_31_Im4.jpg",
       "choices": [
         "Guanine คิดเป็น 2.5% และ Impurity อื่นคิดเป็น 1.0% จึงสรุปว่า ไม่ผ่านเกณฑ์มาตรฐาน",
         "Guanine คิดเป็น 1.5% และ Impurity อื่นคิดเป็น 0.3% จึงสรุปว่า ผ่านเกณฑ์มาตรฐาน",
@@ -140899,7 +140927,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างทางเคมีของตัวยาสำคัญดังกล่าว ซึ่งมีหมู่วงแหวนอะโรมาติกคอนจูเกต (Conjugated chromophore) และตรวจวิเคราะห์ด้วยเทคนิคโครมาโทกราฟีของเหลวสมรรถนะสูง ข้อใดกล่าวถูกต้องที่สุดเกี่ยวกับข้อกำหนดและการตรวจวิเคราะห์คุณภาพยาตามเภสัชตำรับ",
-      "questionImage": "",
+      "questionImage": "images/mock2_rxcu83/page_6_Im1.png",
       "choices": [
         "ใช้ค่า Retention time จากการทดสอบ Assay ด้วย HPLC เทียบกับสารมาตรฐานเพื่อตรวจเอกลักษณ์ได้",
         "ไม่สามารถใช้วิธี HPLC-UV ในการตรวจเอกลักษณ์ได้เนื่องจากไม่มีพันธะคู่",
@@ -140928,7 +140956,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพแสดงกลไกการแยกสารโดยคอลัมน์ที่มีประจุบวกหรือประจุลบบนผิว stationary phase และมีไอออนที่มีประจุตรงข้ามมาแย่งจับและชะหลุดออกมา แสดงถึงวิธีการวิเคราะห์ด้วยเทคนิคโครมาโทกราฟีแบบใด\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p26_img2.png\">",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p26_img2.png",
       "choices": [
         "Adsorption chromatography",
         "Ion-exchange chromatography",
@@ -141105,7 +141133,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "การตรวจวิเคราะห์ทางห้องปฏิบัติการควบคุมคุณภาพยาที่ให้ผลการแสดงกราฟิกเป็น 'โครมาโทแกรม' (Chromatogram) ที่แสดงค่า Retention time บนแกนแนวนอน และค่า Response / Peak area (mAU) บนแกนแนวตั้ง",
       "caseStem": "การตรวจวิเคราะห์ทางห้องปฏิบัติการควบคุมคุณภาพยาที่ให้ผลการแสดงกราฟิกเป็น 'โครมาโทแกรม' (Chromatogram) ที่แสดงค่า Retention time บนแกนแนวนอน และค่า Response / Peak area (mAU) บนแกนแนวตั้ง",
       "question": "จัดเป็นผลที่ได้จากเครื่องมือวิเคราะห์ทางเภสัชกรรมชนิดใด",
-      "questionImage": "",
+      "questionImage": "images/diagrams/hplc_chromatogram_unlabeled.png",
       "choices": [
         "Infrared Spectrophotometer (FTIR)",
         "UV-Visible Spectrophotometer",
@@ -142798,7 +142826,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากการตรวจวิเคราะห์เอกลักษณ์ของตัวยาสำคัญด้วย Infrared Spectroscopy (IR Spectrum) พบพีคการดูดกลืนแสงที่คมชัดและรุนแรง (Strong sharp band) ที่เลขคลื่นประมาณ 1,700 cm⁻¹ (1690 - 1750 cm⁻¹) พีคดังกล่าวแสดงถึงการสั่นแบบยืดตัว (Stretching vibration) ของหมู่ฟังก์ชันใดในโครงสร้างโมเลกุล",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image53.png",
       "choices": [
         "Carbonyl group (C=O stretching เช่น ใน ketone, ester, carboxylic acid)",
         "Hydroxyl group (O-H stretching ใน alcohol หรือ phenol)",
@@ -142827,7 +142855,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากสูตรโครงสร้างของยาต้านวัณโรค Ethambutol ซึ่งมี Chiral centers จำนวน 2 ตำแหน่งในโมเลกุล ข้อใดต่อไปนี้กล่าวถูกต้องเกี่ยวกับไอโซเมอร์ที่นำมาใช้เป็นยารักษาโรค",
-      "questionImage": "",
+      "questionImage": "images/pubchem/ethambutol.png",
       "choices": [
         "ใช้เฉพาะ (S,S)-(+)-Ethambutol เพราะมีฤทธิ์ต้านวัณโรคสูงและพิษต่อตาน้อย",
         "ใช้รูปผสม Racemic mixture (50:50) เพราะออกฤทธิ์ได้เท่ากัน",
@@ -142856,7 +142884,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากสูตรโครงสร้างของยา Triprolidine โครงสร้างหรือส่วนใดของโมเลกุลทำหน้าที่เป็น Chromophore ที่ทำให้สารสามารถตรวจวิเคราะห์ได้ด้วยเทคนิค UV-Vis Spectrophotometry",
-      "questionImage": "",
+      "questionImage": "images/pubchem/triprolidine.png",
       "choices": [
         "Phenyl และ Pyridyl ring ที่มีระบบ conjugated",
         "Pyrrolidine ring ชนิด aliphatic heterocyclic",
@@ -142944,7 +142972,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "ผู้ป่วยหญิงไทย อายุ 50 ปี ได้รับการวินิจฉัยว่าเป็น Pulmonary tuberculosis และมีภาวะตับอักเสบเรื้อรัง (Chronic liver disease) ร่วมด้วย โดยแพทย์และเภสัชกรกำลังวางแผนการรักษาด้วยสูตรยาต้านวัณโรคและควบคุมคุณภาพตัวยาสำคัญ",
       "caseStem": "ผู้ป่วยหญิงไทย อายุ 50 ปี ได้รับการวินิจฉัยว่าเป็น Pulmonary tuberculosis และมีภาวะตับอักเสบเรื้อรัง (Chronic liver disease) ร่วมด้วย โดยแพทย์และเภสัชกรกำลังวางแผนการรักษาด้วยสูตรยาต้านวัณโรคและควบคุมคุณภาพตัวยาสำคัญ",
       "question": "โครงสร้างของยาต้านวัณโรคในข้อใดต่อไปนี้ สามารถใช้ค่าการหมุนจำเพาะของแสง (Specific Optical Rotation: $[\\alpha]_D$) ในการตรวจพิสูจน์เอกลักษณ์ (Identification) หรือทดสอบความบริสุทธิ์ทางแสง (Optical purity) ได้",
-      "questionImage": "",
+      "questionImage": "images/pubchem/ethambutol.png",
       "choices": [
         "(S,S)-Ethambutol dihydrochloride (มี Chiral centers 2 ตำแหน่งและเป็น Optically active compound)",
         "Isoniazid (โมเลกุลระนาบแบน ไม่มี Chiral center จัดเป็น Achiral molecule)",
@@ -143235,7 +143263,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากใบรายงานผลการวิเคราะห์ (COA) ของวัตถุดิบ Raltegravir potassium พบว่าค่า Assay เท่ากับ 99.5% (เกณฑ์ 98.0–102.0%) และ Impurities ทุกตัวอยู่ในเกณฑ์มาตรฐาน แต่ผลการทดสอบเอกลักษณ์ด้วยเครื่อง FTIR ไม่ตรงกับ Reference standard สรุปผลการประเมินคุณภาพคือข้อใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image124.png",
       "choices": [
         "ปฏิเสธการรับวัตถุดิบ เนื่องจากผลการทดสอบ FTIR ไม่สอดคล้องกับสารมาตรฐาน",
         "อนุมัติรับวัตถุดิบเพื่อใช้ในการผลิตได้ เนื่องจากค่า Assay และ Impurities ผ่านเกณฑ์มาตรฐาน",
@@ -143322,7 +143350,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างทางเคมีของ Griseofulvin การตรวจวิเคราะห์คุณภาพตามเภสัชตำรับเพื่อยืนยัน Stereochemistry และแยก Active enantiomer ออกจากไอโซเมอร์ที่ไม่ออกฤทธิ์ ต้องใช้เครื่องมือใด?",
-      "questionImage": "",
+      "questionImage": "images/pubchem/griseofulvin.png",
       "choices": [
         "Polarimeter",
         "Proton NMR Spectrometer",
@@ -143351,7 +143379,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "พิจารณาแผนผังโครงสร้างของระบบนำส่งยาผ่านผิวหนังชนิดแผ่นแปะ (Transdermal patch) [📷 มีรูปภาพประกอบ: image104.png] ซึ่งประกอบด้วยชั้นต่างๆ ได้แก่ Backing layer, Drug reservoir (ของเหลวหรือเจลบรรจุตัวยา), Rate-controlling membrane, และ Adhesive layer",
       "caseStem": "พิจารณาแผนผังโครงสร้างของระบบนำส่งยาผ่านผิวหนังชนิดแผ่นแปะ (Transdermal patch) [📷 มีรูปภาพประกอบ: image104.png] ซึ่งประกอบด้วยชั้นต่างๆ ได้แก่ Backing layer, Drug reservoir (ของเหลวหรือเจลบรรจุตัวยา), Rate-controlling membrane, และ Adhesive layer",
       "question": "ระบบนำส่งยาผ่านผิวหนังชนิดแผ่นแปะในภาพโครงสร้างข้างต้น จัดเป็นระบบแผ่นแปะประเภทใด?",
-      "questionImage": "",
+      "questionImage": "images/diagrams/transdermal_reservoir_patch.png",
       "choices": [
         "Membrane-controlled reservoir system",
         "Monolithic matrix dispersion system",
@@ -143381,7 +143409,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "พิจารณาแผนผังโครงสร้างของระบบนำส่งยาผ่านผิวหนังชนิดแผ่นแปะ (Transdermal patch) [📷 มีรูปภาพประกอบ: image104.png] ซึ่งประกอบด้วยชั้นต่างๆ ได้แก่ Backing layer, Drug reservoir (ของเหลวหรือเจลบรรจุตัวยา), Rate-controlling membrane, และ Adhesive layer",
       "caseStem": "พิจารณาแผนผังโครงสร้างของระบบนำส่งยาผ่านผิวหนังชนิดแผ่นแปะ (Transdermal patch) [📷 มีรูปภาพประกอบ: image104.png] ซึ่งประกอบด้วยชั้นต่างๆ ได้แก่ Backing layer, Drug reservoir (ของเหลวหรือเจลบรรจุตัวยา), Rate-controlling membrane, และ Adhesive layer",
       "question": "จากโครงสร้างของระบบแผ่นแปะส่งยาผ่านผิวหนังข้างต้น ตัวยาสำคัญจะถูกกักเก็บและบรรจุอยู่ในชั้นใดของโครงสร้าง?",
-      "questionImage": "",
+      "questionImage": "images/diagrams/transdermal_reservoir_patch.png",
       "choices": [
         "ชั้นกระเปาะบรรจุยา (Drug reservoir layer)",
         "ชั้นแผ่นฟิล์มลอกออกก่อนใช้งาน (Release liner)",
@@ -143469,7 +143497,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "หากต้องการควบคุมคุณภาพวัตถุดิบ Griseofulvin ให้เป็นไอโซเมอร์ที่มีโครงสร้าง 3 มิติถูกต้องตามเภสัชตำรับ ควรเลือกใช้เครื่องมือวิเคราะห์ชนิดใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image110.png",
       "choices": [
         "Polarimeter (ตรวจวัดค่า Specific Optical Rotation)",
         "Refractometer (ตรวจวัดค่า Refractive index)",
@@ -143498,7 +143526,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากข้อมูลความคงตัวและความสามารถในการละลายของยา Furosemide ซึ่งพบว่าตัวยาละลายได้ดีในสภาวะด่าง ($pH > 7.0$) และมีความคงตัวดีที่สุดในสภาวะด่างอ่อน หากต้องการเตรียมเป็นยาน้ำรับประทาน ควรเลือกสูตรตำรับในข้อใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image111.png",
       "choices": [
         "ยาน้ำใสหรืออีลิกเซอร์บัฟเฟอร์ด่างอ่อน (Elixir pH 7.5 - 8.5)",
         "ยาน้ำเชื่อมสภาวะกรดจัด (Syrup pH 3.0)",
@@ -143817,7 +143845,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "จากการวิเคราะห์โครงสร้างโมเลกุลด้วย Infrared Spectroscopy (Bruker IR Spectrum) พบพีคการดูดกลืนแสงที่เด่นลึกและแหลมคมอย่างชัดเจนที่ตำแหน่งเลขคลื่น 1685.16 cm⁻¹",
       "caseStem": "จากการวิเคราะห์โครงสร้างโมเลกุลด้วย Infrared Spectroscopy (Bruker IR Spectrum) พบพีคการดูดกลืนแสงที่เด่นลึกและแหลมคมอย่างชัดเจนที่ตำแหน่งเลขคลื่น 1685.16 cm⁻¹",
       "question": "จากข้อมูล IR spectrum ดังกล่าว พีคที่ตำแหน่ง 1685.16 cm⁻¹ แสดงถึงการสั่นของหมู่ฟังก์ชัน (Functional group) ในข้อใด",
-      "questionImage": "",
+      "questionImage": "images/diagrams/ir_spectrum_1685.png",
       "choices": [
         "-C=O",
         "-C=C-",
@@ -143875,7 +143903,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "จากการพิจารณาสูตรโครงสร้างทางเคมีของยาต้านวัณโรค Rifampicin ซึ่งมีระบบพันธะคู่สลับพันธะเดี่ยวแบบต่อเนื่อง (Conjugated double bond system) และวงแหวนแอโรมาติกที่ทำหน้าที่เป็น Chromophore ดูดกลืนแสงได้ดี",
       "caseStem": "จากการพิจารณาสูตรโครงสร้างทางเคมีของยาต้านวัณโรค Rifampicin ซึ่งมีระบบพันธะคู่สลับพันธะเดี่ยวแบบต่อเนื่อง (Conjugated double bond system) และวงแหวนแอโรมาติกที่ทำหน้าที่เป็น Chromophore ดูดกลืนแสงได้ดี",
       "question": "เครื่องมือวิเคราะห์ทางสเปกโทรสโกปีในข้อใด เหมาะสมที่สุดสำหรับการตรวจหาปริมาณตัวยาสำคัญ (Assay) ของ Rifampicin ในสารละลายตัวอย่าง",
-      "questionImage": "",
+      "questionImage": "images/pubchem/rifampicin.png",
       "choices": [
         "UV-visible spectrophotometer",
         "Infrared spectroscope",
@@ -143904,7 +143932,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "จากการตรวจวิเคราะห์ทางเภสัชกรรม ได้รับกราฟสเปกตรัมที่แสดงความสัมพันธ์ระหว่างค่าร้อยละการส่องผ่านแสง (% Transmittance) บนแกน Y และเลขคลื่น (Wavenumber, cm⁻¹) บนแกน X",
       "caseStem": "จากการตรวจวิเคราะห์ทางเภสัชกรรม ได้รับกราฟสเปกตรัมที่แสดงความสัมพันธ์ระหว่างค่าร้อยละการส่องผ่านแสง (% Transmittance) บนแกน Y และเลขคลื่น (Wavenumber, cm⁻¹) บนแกน X",
       "question": "กราฟผลการวิเคราะห์ดังกล่าว เป็นสเปกตรัมที่ให้ข้อมูลเกี่ยวกับคุณสมบัติใดของตัวอย่างยา",
-      "questionImage": "",
+      "questionImage": "images/diagrams/ir_spectrum_1685.png",
       "choices": [
         "หมู่ฟังก์ชัน",
         "มวลโมเลกุล",
@@ -143933,7 +143961,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ผลการวิเคราะห์ใดเหมาะสำหรับการระบุเอกลักษณ์ของยา phenytoin",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set1_q95.png",
       "choices": [
         "FTIR absorption spectrum",
         "UV absorption spectrum เดียว",
@@ -143962,7 +143990,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จาก spectrum ของ nicotine ที่กำหนดให้ สามารถแสดงถึงข้อมูลใดได้บ้าง (MCQ ธ.ค. 66)",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q88.png",
       "choices": [
         "Plane polarized light",
         "Molecular weight",
@@ -144136,7 +144164,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในการตรวจพิสูจน์เอกลักษณ์และหาปริมาณตัวยาสำคัญของยาเม็ด Paracetamol ตามมาตรฐานเภสัชตำรับ USP/BP ในขั้นตอนทดสอบเบื้องต้นระดับห้องปฏิบัติการทั่วไป นิยมใช้เครื่องมือวิเคราะห์ชนิดใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image71.png",
       "choices": [
         "Fluorescence spectrophotometer",
         "High Performance Liquid Chromatography",
@@ -144194,7 +144222,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "สเปกตรัมที่ได้จากการตรวจวิเคราะห์ด้วยเครื่องมืออินฟราเรดสเปกโทรสโกปี (Infrared Spectroscopy; IR) ตามมาตรฐานสากล แกน X และแกน Y ของกราฟแสดงผลคือค่าพารามิเตอร์ใดตามลำดับ",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image76.png",
       "choices": [
         "แกน X คือ Absorbance และแกน Y คือ Wavelength",
         "แกน X คือ Percent Transmittance และแกน Y คือ Wavenumber",
@@ -144223,7 +144251,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "เครื่องมือวิเคราะห์ทางเคมีชนิดใดที่สามารถระบุมวลโมเลกุลที่แม่นยำ (Accurate molecular weight) และรูปแบบการแตกหักของโครงสร้างโมเลกุล (Fragmentation pattern) เพื่อใช้ในการยืนยันโครงสร้างทางเคมีของสารสังเคราะห์และสารสกัดสมุนไพร",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image82.png",
       "choices": [
         "UV-Vis spectrophotometer",
         "Mass spectrometer",
@@ -144252,7 +144280,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างโมเลกุลของยา Griseofulvin ซึ่งมี Chiral centers ในโครงสร้าง การตรวจสอบควบคุมคุณภาพในข้อใดช่วยยืนยันเอกลักษณ์เฉพาะของโครงสร้างสเตอริโอไอโซเมอร์ที่ออกฤทธิ์ทางชีวภาพ (Active stereoisomer)",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image87.png",
       "choices": [
         "Refractive index (ดัชนีหักเหของแสง)",
         "Infrared (IR) spectroscopy",
@@ -144281,7 +144309,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากการตรวจวิเคราะห์สารด้วยเทคนิค Infrared (IR) spectroscopy พบพีคการดูดกลืนแสงที่ชัดเจนและรุนแรงที่เลขคลื่น 1685.16 cm⁻¹ พีคดังกล่าวแสดงถึงการสั่นของพันธะเคมีหรือหมู่ฟังก์ชันใดในโครงสร้างโมเลกุล",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image88.png",
       "choices": [
         "หมู่คาร์บอนิล (-C=O stretch)",
         "พันธะคู่ระหว่างคาร์บอน (-C=C- stretch)",
@@ -144310,7 +144338,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างโมเลกุลของยาต้านวัณโรค Rifampicin ซึ่งมีระบบพันธะคู่คอนจูเกตขนาดใหญ่ (Extensive conjugated chromophore) และสารละลายมีสีส้มแดงเข้มชัดเจน เครื่องมือวิเคราะห์สเปกโทรสโกปีชนิดใดเหมาะสมที่สุดในการหาปริมาณยาสำคัญได้อย่างสะดวกรวดเร็วตามกฎของ Beer-Lambert",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image92.png",
       "choices": [
         "UV-Visible Spectrophotometer",
         "Fourier-Transform Infrared Spectrometer (FT-IR)",
@@ -144339,7 +144367,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากข้อมูลสเปกตรัมของเครื่องมือวิเคราะห์ที่กำหนดให้ในภาพ (เครื่องมือ A แสดงสัญญาณเคมิคอลชิฟต์ของไฮโดรเจน/คาร์บอน, เครื่องมือ B แสดงการแตกตัวของไอออนตามอัตราส่วนมวลต่อประจุ m/z, เครื่องมือ C แสดงการดูดกลืนรังสีอินฟราเรดของหมู่ฟังก์ชัน) การตรวจวิเคราะห์ด้วยเครื่องมือคู่ใดร่วมกันที่สามารถนำมาใช้ระบุมวลโมเลกุลที่แน่นอนและพิสูจน์โครงสร้างทางเคมีที่สมบูรณ์ของสารได้อย่างชัดเจนที่สุด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image96.png",
       "choices": [
         "เครื่องมือ A เท่านั้น",
         "เครื่องมือ B เท่านั้น",
@@ -144397,7 +144425,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างทางเคมีของยา Griseofulvin ซึ่งมี chiral center การตรวจสอบคุณภาพทางเภสัชวิเคราะห์หัวข้อใดที่ใช้ตรวจวัดคุณสมบัติเฉพาะที่เกี่ยวข้องกับ optical isomer ที่ออกฤทธิ์ทางชีวภาพ",
-      "questionImage": "",
+      "questionImage": "images/pubchem/griseofulvin.png",
       "choices": [
         "1H-NMR",
         "Polarimeter",
@@ -144600,7 +144628,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากการพิจารณาคุณสมบัติโครงสร้างของยา febuxostat วิธีการข้อใด ไม่เหมาะสมที่สุด ในการพัฒนาวิธีวิเคราะห์เพื่อควบคุมคุณภาพยา (หาปริมาณตัวยาสำคัญ หรือ พิสูจน์อัตลักษณ์)",
-      "questionImage": "",
+      "questionImage": "images/pubchem/febuxostat.png",
       "choices": [
         "HPLC-UV",
         "Mass spectrometry",
@@ -144832,7 +144860,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "พิจารณาจากโครงสร้างของโมเลกุลยาที่มี Chiral center (สาร chiral molecule ที่เป็น single enantiomer) หากต้องการตรวจสอบและควบคุมสัดส่วนการปนเปื้อนของ enantiomer อีกรูปหนึ่ง (chiral impurity) ในปริมาณน้อยอย่างแม่นยำ หัวข้อการทดสอบใดมีความเหมาะสมและจำเพาะที่สุดสำหรับการควบคุมคุณภาพยานี้",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p25_img3.png",
       "choices": [
         "Optical rotation",
         "Enantiomeric purity",
@@ -145931,19 +145959,19 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "topic": "3. Spectroscopy & Optics",
       "subtopic": "3.5 Refractometry",
       "track": "Product",
-      "caseContext": "ฝ่าย QC ตรวจสอบความเข้มข้นของน้ำเชื่อมซูโครส (Simple Syrup) ด้วยเทคนิค Refractometry ที่ $20^\\\\circ\\\\text{C}$ โดยใช้แสง Sodium D-line ($\\\\lambda = 589\\\\text{ nm}$) พบว่าสารละลายมาตรฐานซูโครสความเข้มข้น $50^\\\\circ\\\\text{Brix}$ มีค่า $n_D^{20} = 1.4200$ และ $60^\\\\circ\\\\text{Brix}$ มีค่า $n_D^{20} = 1.4420$ เมื่อวัดตัวอย่างยาน้ำเชื่อมจากสายการผลิตได้ค่า $n_D^{20} = 1.4354$",
-      "caseStem": "ฝ่าย QC ตรวจสอบความเข้มข้นของน้ำเชื่อมซูโครส (Simple Syrup) ด้วยเทคนิค Refractometry ที่ $20^\\\\circ\\\\text{C}$ โดยใช้แสง Sodium D-line ($\\\\lambda = 589\\\\text{ nm}$) พบว่าสารละลายมาตรฐานซูโครสความเข้มข้น $50^\\\\circ\\\\text{Brix}$ มีค่า $n_D^{20} = 1.4200$ และ $60^\\\\circ\\\\text{Brix}$ มีค่า $n_D^{20} = 1.4420$ เมื่อวัดตัวอย่างยาน้ำเชื่อมจากสายการผลิตได้ค่า $n_D^{20} = 1.4354$",
-      "question": "ตัวอย่างยาน้ำเชื่อมมีความเข้มข้นประมาณกี่องศาบริกซ์ ($^\\\\circ\\\\text{Brix}$) และข้อใดกล่าวถูกต้องเกี่ยวกับผลของความยาวคลื่นแสงต่อค่า refractive index ($n$)",
+      "caseContext": "ฝ่าย QC ตรวจสอบความเข้มข้นของน้ำเชื่อมซูโครส (Simple Syrup) ด้วยเทคนิค Refractometry ที่ $20^\\circ\\text{C}$ โดยใช้แสง Sodium D-line ($\\lambda = 589\\text{ nm}$) พบว่าสารละลายมาตรฐานซูโครสความเข้มข้น $50^\\circ\\text{Brix}$ มีค่า $n_D^{20} = 1.4200$ และ $60^\\circ\\text{Brix}$ มีค่า $n_D^{20} = 1.4420$ เมื่อวัดตัวอย่างยาน้ำเชื่อมจากสายการผลิตได้ค่า $n_D^{20} = 1.4354$",
+      "caseStem": "ฝ่าย QC ตรวจสอบความเข้มข้นของน้ำเชื่อมซูโครส (Simple Syrup) ด้วยเทคนิค Refractometry ที่ $20^\\circ\\text{C}$ โดยใช้แสง Sodium D-line ($\\lambda = 589\\text{ nm}$) พบว่าสารละลายมาตรฐานซูโครสความเข้มข้น $50^\\circ\\text{Brix}$ มีค่า $n_D^{20} = 1.4200$ และ $60^\\circ\\text{Brix}$ มีค่า $n_D^{20} = 1.4420$ เมื่อวัดตัวอย่างยาน้ำเชื่อมจากสายการผลิตได้ค่า $n_D^{20} = 1.4354$",
+      "question": "ตัวอย่างยาน้ำเชื่อมมีความเข้มข้นประมาณกี่องศาบริกซ์ ($^\\circ\\text{Brix}$) และข้อใดกล่าวถูกต้องเกี่ยวกับผลของความยาวคลื่นแสงต่อค่า refractive index",
       "questionImage": "",
       "choices": [
-        "$53^\\\\circ\\\\text{Brix}$ และค่า $n$ จะเพิ่มขึ้นเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\\\text{ nm}$)",
-        "$57^\\\\circ\\\\text{Brix}$ และค่า $n$ จะเพิ่มขึ้นเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\\\text{ nm}$)",
-        "$57^\\\\circ\\\\text{Brix}$ และค่า $n$ จะลดลงเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\\\text{ nm}$)",
-        "$55^\\\\circ\\\\text{Brix}$ และค่า $n$ จะลดลงเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\\\text{ nm}$)",
-        "$53^\\\\circ\\\\text{Brix}$ และค่า $n$ จะไม่ขึ้นกับความยาวคลื่นของแสงแต่ขึ้นกับอุณหภูมิเท่านั้น"
+        "$53^\\circ\\text{Brix}$ และค่า $n$ จะเพิ่มขึ้นเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\text{ nm}$)",
+        "$57^\\circ\\text{Brix}$ และค่า $n$ จะเพิ่มขึ้นเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\text{ nm}$)",
+        "$57^\\circ\\text{Brix}$ และค่า $n$ จะลดลงเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\text{ nm}$)",
+        "$55^\\circ\\text{Brix}$ และค่า $n$ จะลดลงเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\text{ nm}$)",
+        "$53^\\circ\\text{Brix}$ และค่า $n$ จะไม่ขึ้นกับความยาวคลื่นของแสงแต่ขึ้นกับอุณหภูมิเท่านั้น"
       ],
       "answer": 2,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. $57^\\\\circ\\\\text{Brix}$ และค่า $n$ จะเพิ่มขึ้นเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\\\text{ nm}$)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณความเข้มข้นเชิงเส้นได้จาก $\\\\%\\\\text{Brix} = 50 + \\\\frac{1.4354 - 1.4200}{1.4420 - 1.4200} \\\\times (60 - 50) = 50 + \\\\frac{0.0154}{0.0220} \\\\times 10 = 57^\\\\circ\\\\text{Brix}$ (คิดเป็น $\\\\%\\\\text{w/w}$ ของ total soluble solids) และตามหลักการ optical dispersion เมื่อความยาวคลื่นแสง $\\\\lambda$ สั้นลง ค่า refractive index ($n$) จะเพิ่มขึ้น จึงต้องกำหนดมาตรฐานที่ $\\\\lambda = 589\\\\text{ nm}$ เสมอ<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: คำนวณระยะห่างจากจุดอ้างอิงสลับฝั่ง ($60 - 7 = 53^\\\\circ\\\\text{Brix}$) ทำให้ค่าความเข้มข้นผิดพลาดแม้หลักการความยาวคลื่นจะถูก<br>• ข้อ ค.: คำนวณ $57^\\\\circ\\\\text{Brix}$ ถูกต้อง แต่ระบุแนวโน้ม optical dispersion กลับด้าน เนื่องจากแสงความยาวคลื่นสั้นมีค่า $n$ สูงกว่าแสงความยาวคลื่นยาว<br>• ข้อ ง.: ประมาณค่ากึ่งกลางช่วงเป็น $55^\\\\circ\\\\text{Brix}$ โดยไม่ได้คำนวณสัดส่วน และระบุผลของความยาวคลื่นต่อค่า $n$ ผิดทิศทาง<br>• ข้อ จ.: คำนวณความเข้มข้นผิดเป็น $53^\\\\circ\\\\text{Brix}$ และค่า $n$ ขึ้นกับทั้งอุณหภูมิและความยาวคลื่นของแสงที่ใช้ในการวัด",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. $57^\\circ\\text{Brix}$ และค่า $n$ จะเพิ่มขึ้นเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\text{ nm}$)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณความเข้มข้นเชิงเส้นได้จาก $\\%\\text{Brix} = 50 + \\frac{1.4354 - 1.4200}{1.4420 - 1.4200} \\times (60 - 50) = 50 + \\frac{0.0154}{0.0220} \\times 10 = 57^\\circ\\text{Brix}$ และตามหลักการ optical dispersion เมื่อความยาวคลื่นแสง $\\lambda$ สั้นลง ค่า refractive index ($n$) จะเพิ่มขึ้น<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: คำนวณความเข้มข้นผิดพลาด แม้หลักการความยาวคลื่นจะถูกต้อง<br>• ข้อ ค.: คำนวณความเข้มข้นถูกต้อง แต่ระบุแนวโน้ม optical dispersion กลับด้าน เนื่องจากแสงความยาวคลื่นสั้นมีค่า $n$ สูงกว่า<br>• ข้อ ง.: ประมาณค่ากึ่งกลางช่วงโดยไม่ได้คำนวณสัดส่วน และระบุผลของความยาวคลื่นต่อค่า $n$ ผิดทิศทาง<br>• ข้อ จ.: คำนวณความเข้มข้นผิด และค่า $n$ ขึ้นกับทั้งความยาวคลื่นและอุณหภูมิ",
       "answerImage": "",
       "note": "",
       "examType": "แบบฝึกหัด",
@@ -145963,7 +145991,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างทางเคมีของยา Hydrochlorothiazide (HCTZ) สามารถวิเคราะห์เอกลักษณ์ของหมู่ฟังก์ชันและพันธะเคมีในโมเลกุลได้ดีที่สุดด้วยวิธีใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/hydrochlorothiazide.png",
       "choices": [
         "Infrared (IR) Spectroscopy (ดู Fingerprint region และหมู่ฟังก์ชัน)",
         "Thin Layer Chromatography (TLC)",
@@ -146146,7 +146174,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "+108.0°"
       ],
       "answer": 2,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. -108.0°<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามสมการ Specific rotation ของ USP <781> สำหรับสารละลาย คือ $[\\alpha]_D^{25} = \\frac{100 \\times \\alpha}{l \\times c}$ โดยความยาวหลอด $l$ ต้องใช้หน่วย decimeter ($200\\text{ mm} = 20\\text{ cm} = 2.0\\text{ dm}$) และความเข้มข้น $c$ ในหน่วย $\\text{g/100 mL}$ คือ $c = \\frac{1.25\\text{ g}}{25.0\\text{ mL}} \\times 100 = 5.0\\text{ g/100 mL}$ แทนค่าได้ $[\\alpha]_D^{25} = \\frac{100 \\times (-10.80)}{2.0 \\times 5.0} = -108.0^\\circ$<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เกิดจากการลืมแปลงความยาวหลอดจาก $200\\text{ mm}$ ($2.0\\text{ dm}$) โดยนำไปแทนค่าเป็น $l = 1.0\\text{ dm}$ ทำให้ค่าสูงเกินจริง 2 เท่า<br>• ข้อ ค.: เกิดจากการคำนวณความเข้มข้นผิดเป็น $10.0\\text{ g/100 mL}$ หรือหารด้วยแฟกเตอร์ 2 เกินมาอีกหนึ่งครั้ง<br>• ข้อ ง.: เกิดจากการนำความยาวหลอด $l = 20\\text{ cm}$ มาแทนค่าโดยตรงโดยไม่ได้แปลงเป็นหน่วย $\\text{dm}$ ($\\frac{100 \\times (-10.80)}{20 \\times 5.0} = -10.8^\\circ$)<br>• ข้อ จ.: เกิดจากการละเลยเครื่องหมายลบของสารกลุ่ม Levorotatory ซึ่งหมุนระนาบแสงโพลาไรซ์ไปทางซ้าย (ทวนเข็มนาฬิกา)",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. -108.0°<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามสมการ Specific rotation ของ USP สำหรับสารละลาย คือ $[\\alpha]_D^{25} = \\frac{100 \\times \\alpha}{l \\times c}$ โดยความยาวหลอด $l$ ต้องใช้หน่วย decimeter ($200\\text{ mm} = 2.0\\text{ dm}$) และความเข้มข้น $c$ ในหน่วย $\\text{g/100 mL}$ คือ $c = \\frac{1.25\\text{ g}}{25.0\\text{ mL}} \\times 100 = 5.0\\text{ g/100 mL}$ แทนค่าได้ $[\\alpha]_D^{25} = \\frac{100 \\times (-10.80)}{2.0 \\times 5.0} = -108.0^\\circ$<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เกิดจากการลืมแปลงความยาวหลอดจาก $200\\text{ mm}$ ($2.0\\text{ dm}$) โดยนำไปแทนค่าเป็น $l = 1.0\\text{ dm}$ ทำให้ค่าสูงเกินจริง 2 เท่า<br>• ข้อ ค.: เกิดจากการคำนวณความเข้มข้นผิดเป็น $10.0\\text{ g/100 mL}$ หรือหารด้วยแฟกเตอร์ 2 เกินมาอีกหนึ่งครั้ง<br>• ข้อ ง.: เกิดจากการนำความยาวหลอด $l = 20\\text{ cm}$ มาแทนค่าโดยตรงโดยไม่ได้แปลงเป็นหน่วย $\\text{dm}$ ($\\frac{100 \\times (-10.80)}{20 \\times 5.0} = -10.8^\\circ$)<br>• ข้อ จ.: เกิดจากการละเลยเครื่องหมายลบของสารกลุ่ม Levorotatory ซึ่งหมุนระนาบแสงโพลาไรซ์ไปทางซ้าย (ทวนเข็มนาฬิกา)",
       "answerImage": "",
       "note": "",
       "examType": "ข้อสอบจำลอง",
@@ -146403,7 +146431,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างทางเคมี L-dopa ถูกเปลี่ยนเป็น dopamine ในร่างกายด้วยปฏิกิริยาใด",
-      "questionImage": "",
+      "questionImage": "images/pubchem/ldopa_to_dopamine.png",
       "choices": [
         "Decarboxylation",
         "Demethylation",
@@ -148781,7 +148809,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[กรณีศึกษา]\nGriseofulvin มี chiral centers ในโครงสร้างและมีฤทธิ์ทางชีวภาพจำเพาะตาม stereochemistry",
       "caseStem": "[กรณีศึกษา]\nGriseofulvin มี chiral centers ในโครงสร้างและมีฤทธิ์ทางชีวภาพจำเพาะตาม stereochemistry",
       "question": "จากโครงสร้างของ griseofulvin การตรวจสอบคุณภาพใด ทำให้ได้ลักษณะเฉพาะที่ออกฤทธิ์ (optical isomer / active enantiomer)",
-      "questionImage": "",
+      "questionImage": "images/pubchem/griseofulvin.png",
       "choices": [
         "Refractive Index",
         "IR",
@@ -149361,7 +149389,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จงประเมิน Certificate of Analysis (CoA) ของยา favipiravir ขนาด 200 mg (MCQ ธ.ค. 66)",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q91.png",
       "choices": [
         "ผ่านเกณฑ์ทุกข้อ",
         "ไม่ผ่าน เนื่องจากปริมาณสารสำคัญไม่อยู่ในช่วงมาตรฐาน",
@@ -149506,7 +149534,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากกราฟการสลายตัวของยาชนิดหนึ่ง ข้อใดคืออันดับปฏิกิริยาของยาชนิดนี้ (MCQ ธ.ค. 66)",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q119.png",
       "choices": [
         "Zero order",
         "First order",
@@ -150086,7 +150114,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากกราฟความสัมพันธ์ระหว่างค่าคงที่อัตราการสลายตัวของยาในรูป log k กับค่า pH ของสารละลาย (pH-rate profile) ข้อใดต่อไปนี้กล่าวถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image24.png",
       "choices": [
         "กราฟนี้แสดงความสัมพันธ์ของความสามารถในการละลาย (Solubility) กับ pH",
         "ปฏิกิริยาการสลายตัวของยานี้เป็นปฏิกิริยาอันดับศูนย์ (Zero-order reaction) ในทุกช่วง pH",
@@ -150608,7 +150636,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากโครงสร้างทางเคมีของโมเลกุลยาที่แสดงในภาพ ซึ่งมีหมู่ฟังก์ชัน Ester เป็นแกนหลักสำคัญในโครงสร้าง ปฏิกิริยาการสลายตัวทางเคมี (Chemical degradation pathway) ที่มีโอกาสเกิดขึ้นได้ง่ายที่สุดเมื่อสัมผัสกับน้ำหรือความชื้นคือปฏิกิริยาใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image98.png",
       "choices": [
         "Hydrolysis",
         "Oxidation",
@@ -150985,7 +151013,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากตารางผลการทดสอบความคงตัวของยาสำเร็จรูป โดยกำหนดให้เกณฑ์มาตรฐานปริมาณตัวยาสำคัญไม่ต่ำกว่า 90.0% of label claim (%LA): ข้อมูลพบว่า ที่ 3 เดือนได้ 101%, ที่ 6 เดือนได้ 99%, ที่ 1 ปีได้ 98%, ที่ 2 ปีได้ 88%, ที่ 3 ปีได้ 87% ยานี้จะมีอายุการเก็บรักษา (shelf-life) ได้นานเท่าใดตามเกณฑ์เภสัชตำรับ",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image107.png",
       "choices": [
         "3 เดือน",
         "6 เดือน",
@@ -151043,7 +151071,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากใบรับรองผลการวิเคราะห์ (COA) ของยา Cloxacillin capsules: Appearance ผ่าน, Identification ผ่าน, Assay ได้ 99.0% (เกณฑ์ 90.0 ถึง 120.0%), Average weight ผ่าน, Weight variation %RSD ได้ 5.0% (เกณฑ์ไม่เกิน ±7.5%), Disintegration ได้ 8 นาที (เกณฑ์ไม่เกิน 15 นาที), Dissolution ทุกหน่วยมากกว่า 80% ที่ 45 นาที (เกณฑ์ Q = 75%), Water content ได้ 4.2% (เกณฑ์ไม่เกิน 5.0%) ดังภาพ ข้อใดสรุปผลการวิเคราะห์ได้ถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image108.png",
       "choices": [
         "ยาผ่านเกณฑ์การทดสอบคุณภาพในทุกหัวข้อ",
         "การแตกตัวไม่ผ่าน เพราะใช้เวลาน้อยกว่า 15 นาที",
@@ -151710,7 +151738,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากใบรายงานผลการวิเคราะห์ (Certificate of Analysis: COA) ของยาเม็ดทั่วไป ข้อใดกล่าวถึงหลักการอ่านและแปลผลที่ถูกต้อง?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image124.png",
       "choices": [
         "ผลการทดสอบ Dissolution จะตัดสินว่าผ่านเกณฑ์ในการทดสอบขั้นแรก (S1) ได้ทันทีเมื่อค่าเฉลี่ยของยาทั้ง 6 เม็ดมากกว่าหรือเท่ากับ Q",
         "ผลการทดสอบ Disintegration จะถือว่าผ่านเกณฑ์หากเม็ดยาทั้งหมดละลายจนเป็นสารละลายใสไม่มีตะกอนภายในเวลาที่กำหนด",
@@ -151826,7 +151854,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากกราฟแสดงจลนศาสตร์การเสื่อมสลายของสารละลาย Losartan เมื่อได้รับแสงอย่างต่อเนื่อง พบว่าความเข้มข้นของ Losartan ลดลงแบบเอ็กซ์โพเนนเชียลตามเวลา และมีสารสลายตัว (Degradation products Compound 2 และ 3) เพิ่มขึ้นอย่างเป็นสัดส่วน ข้อสรุปใดถูกต้องที่สุดเกี่ยวกับอันดับของปฏิกิริยานี้",
-      "questionImage": "",
+      "questionImage": "images/mock2_rxcu83/page_1_Im1.png",
       "choices": [
         "การเสื่อมสลายของยา Losartan เป็นไปตามปฏิกิริยาอันดับศูนย์ (Zero-order kinetics)",
         "การเสื่อมสลายของยา Losartan ไม่เป็นไปตามปฏิกิริยาอันดับศูนย์ (Non zero-order kinetics)",
@@ -151884,7 +151912,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพ แสดงภาชนะบรรจุที่มีแถบพลาสติกหดรัดฝาขวด (Shrink band / Tear-strip) ซึ่งจะฉีกขาดเมื่อมีการเปิด จัดเป็นภาชนะบรรจุชนิดใด\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p28_img1.png\">",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p28_img1.png",
       "choices": [
         "Tight container",
         "Well-closed container",
@@ -153707,7 +153735,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_INT_04",
       "caseOrder": 4,
       "caseType": "INT",
-      "caseTotal": 7
+      "caseTotal": 8
     },
     {
       "id": "🧩 Integrated Case-Based::64",
@@ -154682,7 +154710,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ตำรับ Aluminum hydroxide (AH) gel ปริมาตร 100 mL มีปริมาณเทียบเท่ากับ Aluminum oxide อยู่ 4 g หากต้องการเตรียมตำรับ AH gel ปริมาตร 500 mL โดยใช้วัตถุดิบ Aluminum hydroxide compressed gel (AHC compressed gel) ที่มี Aluminum oxide อยู่ 10% w/w จะต้องใช้วัตถุดิบ AHC compressed gel ปริมาณกี่กรัม",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image10.png",
       "choices": [
         "20 g",
         "200 g",
@@ -154943,7 +154971,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "สารละลาย Adrenaline (Epinephrine) ความเข้มข้น 0.01% w/v มีความหมายตรงกับความเข้มข้นในข้อใดต่อไปนี้",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image26.png",
       "choices": [
         "0.1 mg/mL (หรืออัตราส่วน 1:10,000)",
         "1.0 mg/mL (หรืออัตราส่วน 1:1,000)",
@@ -154972,7 +155000,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "หากผู้ป่วยได้รับยา Aminophylline ทางหลอดเลือดดำ (IV) วัดระดับยาในเลือดเริ่มต้นได้ 68 mcg/ml ถ้า Aminophylline มี Half-life เท่ากับ 7 ชั่วโมง อยากทราบว่าจะมีระดับยาเหลือเท่าใดเมื่อเวลาผ่านไป 28 ชั่วโมง",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image68.png",
       "choices": [
         "2.125 mcg/ml",
         "4.25 mcg/ml",
@@ -155059,7 +155087,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อมูลการทดสอบความสม่ำเสมอของหน่วยยา (Uniformity of dosage units) ของยาเม็ด Meloxicam 10 mg ตามข้อกำหนด USP บท 905 ในขั้นที่ 1 (จำนวน 10 เม็ด) พบว่ามีค่าเฉลี่ยของปริมาณตัวยาสำคัญเท่ากับ 99.5% ของฉลาก อยากทราบว่าค่าตัวแปร k และค่าเป้าหมาย M ที่ต้องนำมาใช้คำนวณหาค่าการยอมรับ (Acceptance Value; AV) มีค่าเท่าใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image74.png",
       "choices": [
         "k เท่ากับ 2.4 และ M เท่ากับ 98.5%",
         "k เท่ากับ 2.4 และ M เท่ากับ 101.5%",
@@ -155146,7 +155174,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "การวิเคราะห์ปริมาณตัวยาสำคัญในยาเม็ด A (ระบุความแรง 40 มิลลิกรัมต่อเม็ด) โดยสุ่มตัวอย่างยาเม็ด A จำนวน 20 เม็ดมาชั่งน้ำหนักรวมได้ 1.000 กรัม จากนั้นนำมาบดเป็นผงละเอียดแล้วชั่งผงยามา 0.0125 กรัม นำมาละลายและปรับปริมาตรเป็น 100 มิลลิลิตร แล้วปิเปตต์สารละลายมา 1 มิลลิลิตร มาเจือจางเป็น 10 มิลลิลิตร เพื่อวัดค่าการดูดกลืนแสง จากสมการเส้นมาตรฐาน $y = 0.05x$ พบว่าตัวอย่างมีความเข้มข้นที่วัดได้เท่ากับ 11 ไมโครกรัมต่อมิลลิลิตร อยากทราบว่ายานี้มีปริมาณตัวยาสำคัญคิดเป็นกี่เปอร์เซ็นต์ของที่ระบุบนฉลาก (% Label amount)",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image79.png",
       "choices": [
         "120%",
         "110%",
@@ -155233,7 +155261,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ผงยา X หนัก 150 มิลลิกรัม ตรวจวิเคราะห์พบว่ามีปริมาณตัวยาสำคัญอยู่ 142 มิลลิกรัม และมีปริมาณความชื้น (Water content) เท่ากับ 4.72% อยากทราบว่าผงยานี้มีปริมาณตัวยาสำคัญคิดเทียบกับน้ำหนักแห้งปราศจากน้ำ (on the dried basis) เท่ากับกี่เปอร์เซ็นต์",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image84.png",
       "choices": [
         "90.4%",
         "94.7%",
@@ -155291,7 +155319,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากข้อกำหนด USP Monograph: Acyclovir contains not less than 98.5 percent and not more than 101.0 percent of C8H11N5O3, calculated on the anhydrous basis. หากนำผงตัวอย่างมาชั่งหนัก 150 mg ตรวจพบปริมาณ Acyclovir เท่ากับ 140 mg และมีความชื้น (Water content) เท่ากับ 4.27% ตัวอย่างนี้ผ่านเกณฑ์มาตรฐานหรือไม่ และมีปริมาณร้อยละของตัวยาสำคัญต่อน้ำหนักผงแห้งเท่าใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image86.png",
       "choices": [
         "ผ่านเกณฑ์มาตรฐาน เพราะมีปริมาณตัวยาสำคัญ 98.8% on anhydrous basis",
         "ผ่านเกณฑ์มาตรฐาน เพราะมีปริมาณตัวยาสำคัญ 99.6% on anhydrous basis",
@@ -155378,7 +155406,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ตามเกณฑ์มาตรฐาน USP monograph ระบุว่า Acyclovir contains not less than 98.0 percent and not more than 101.0 percent of C8H11N5O3, calculated on the anhydrous basis. หากชั่งผงตัวอย่างยามาหนัก 150 mg ตรวจพบปริมาณ Acyclovir เท่ากับ 140 mg และมีความชื้น 4.27% จงคำนวณหาร้อยละของปริมาณ Acyclovir ต่อน้ำหนักผงแห้ง (Anhydrous basis)",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image86.png",
       "choices": [
         "90.00%",
         "90.40%",
@@ -156161,7 +156189,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากข้อมูลการควบคุมคุณภาพยาเม็ดขนาด 400 mg ซึ่งกำหนดเกณฑ์มาตรฐาน % Labeled amount อยู่ที่ 97.0% - 101.0% เมื่อนำตัวอย่าง 2 รุ่นการผลิตมาตรวจหาปริมาณตัวยาสำคัญ (Assay) พบว่า Lot 1 ตรวจพบ 390 mg และ Lot 2 ตรวจพบ 385 mg ข้อใดต่อไปนี้สรุปถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image118.png",
       "choices": [
         "Lot 1 ผ่านเกณฑ์มาตรฐาน และ Lot 2 ผ่านเกณฑ์มาตรฐาน",
         "Lot 1 ผ่านเกณฑ์มาตรฐาน และ Lot 2 ไม่ผ่านเกณฑ์มาตรฐาน",
@@ -156219,7 +156247,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จงคำนวณหาค่า Required HLB (rHLB) ของสูตรตำรับครีมหรืออิมัลชันต่อไปนี้\nRx.\nMineral Oil: 30 g (rHLB = 12)\nWool fat: 1.5 g (rHLB = 10)\nCetyl alcohol: 1.0 g (rHLB = 15)\nEmulsifier: qs\nWater: qs ad 90 mL",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image145.png",
       "choices": [
         "10",
         "12",
@@ -156248,7 +156276,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "หากต้องการเตรียมอิมัลชันที่มีค่า rHLB เป้าหมายเท่ากับ 12.0 โดยการเลือกใช้สารลดแรงตึงผิวคู่ผสมระหว่าง Tween (HLB = 14.9) และ Span (HLB = 4.7) จะต้องผสมสารลดแรงตึงผิวทั้งสองตัวในอัตราส่วน (Tween:Span) เท่าใด?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image146.png",
       "choices": [
         "Tween:Span = 7.3 : 2.9",
         "Tween:Span = 2.9 : 7.3",
@@ -156277,7 +156305,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในการจัดเตรียมตำรับยาเหน็บช่องคลอดจำนวน 10 แท่ง แต่ละแท่งประกอบด้วยตัวยาสำคัญ 200 mg หากพิมพ์ยาเหน็บนี้มีน้ำหนักเมื่อหล่อด้วยยาพื้นโกโก้บัตเตอร์ (Cocoa butter) บริสุทธิ์เท่ากับ 2.0 กรัมต่อแท่ง กำหนดให้ค่าแทนที่ (Displacement value: DV) ของตัวยาสำคัญเทียบกับโกโก้บัตเตอร์เท่ากับ 0.8 โกโก้บัตเตอร์มีค่า Specific gravity เท่ากับ 0.92 และยาพื้น PEG Base ที่นำมาใช้จริงมีค่า Specific gravity เท่ากับ 1.25 จะต้องชั่งใช้ยาพื้น PEG Base กี่กรัมต่อยาเหน็บ 1 แท่ง?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image149.png",
       "choices": [
         "2.19 g",
         "2.38 g",
@@ -160593,7 +160621,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "การทดสอบการละลาย (Dissolution test) ตามเภสัชตำรับ USP <711> ที่กำหนดให้ทดสอบ 2 ขั้นตอน ได้แก่ Acid stage (สภาวะกรด 2 ชั่วโมง) แล้วตามด้วย Buffer stage (pH 6.8) เป็นการทดสอบสำหรับยารูปแบบใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image75.png",
       "choices": [
         "Immediate-release tablets",
         "Extended-release tablets",
@@ -161869,7 +161897,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากรูปภาพแสดงโครงสร้างภาคตัดขวางของเม็ด Omeprazole enteric-coated pellet ส่วนประกอบชั้นที่ 1, ชั้นที่ 2 และชั้นที่ 3 เรียงลำดับจากชั้นในสุดไปสู่ชั้นนอกสุดคือข้อใด?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image106.png",
       "choices": [
         "ชั้นที่ 1: Omeprazole drug core / ชั้นที่ 2: HPMC subcoating barrier / ชั้นที่ 3: Methacrylic acid enteric coat",
         "ชั้นที่ 1: HPMC subcoating barrier / ชั้นที่ 2: Omeprazole drug core / ชั้นที่ 3: Methacrylic acid enteric coat",
@@ -162246,7 +162274,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ระบบนำส่งยาในรูปภาพ ที่ประกอบด้วย Semi-permeable membrane, Drug layer, Push layer และ Laser-drilled orifice จัดเป็นระบบนำส่งยาชนิดควบคุมการปลดปล่อยแบบใด?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image113.png",
       "choices": [
         "ระบบปั๊มออสโมติกชนิดผลักดันสองชั้น (Osmotic-controlled release system / Push-Pull Osmotic Pump: OROS)",
         "ระบบเมทริกซ์ชนิดไม่ละลายน้ำ (Insoluble inert matrix system)",
@@ -162275,7 +162303,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "เมื่อนำยาเม็ด Enalapril maleate ไปทดสอบการแตกตัวด้วยเครื่องมือทดสอบการแตกตัว (Disintegration tester) ตามเกณฑ์เภสัชตำรับ พบว่าเมื่อเวลาผ่านไปครบตามเกณฑ์มาตรฐาน เม็ดยายังไม่มีการแตกตัวออก ควรปรับปรุงสูตรตำรับโดยการเพิ่มสารช่วยในกลุ่มใด?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image114.png",
       "choices": [
         "สารช่วยแตกตัวประสิทธิภาพสูง (Superdisintegrant เช่น Croscarmellose sodium หรือ SSG)",
         "สารช่วยหล่อลื่นชนิดไม่ชอบน้ำ (Hydrophobic lubricant เช่น Magnesium stearate)",
@@ -163471,7 +163499,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "[กรณีศึกษา]\nจากภาพยาเม็ดเกิดปัญหาการกะเทาะที่ขอบ (edge damage/chipping)",
       "caseStem": "[กรณีศึกษา]\nจากภาพยาเม็ดเกิดปัญหาการกะเทาะที่ขอบ (edge damage/chipping)",
       "question": "ยาเม็ดดังภาพเกิดปัญหาใด",
-      "questionImage": "",
+      "questionImage": "images/diagrams/tablet_defect_chipping.png",
       "choices": [
         "Capping",
         "Chipping",
@@ -164286,7 +164314,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพปัญหาข้อบกพร่องของยาเม็ดที่พบว่ามีผงยาบางส่วนติดอยู่กับผิวหน้าสากตอกหรือผนังเบ้าตอก (Die wall) ทำให้ผิวหน้าเม็ดยาเป็นหลุมขรุขระ ไม่เรียบเงา (Sticking and Picking) วิธีการแก้ไขปัญหาที่เหมาะสมที่สุดคือข้อใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image22.png",
       "choices": [
         "เติมสารยึดเกาะ (Binder) เพิ่มขึ้นในสูตรตำรับ",
         "เติมสารต้านการติดสาก (Anti-adherent) หรือเพิ่มสารหล่อลื่น (Lubricant)",
@@ -164315,7 +164343,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพข้อบกพร่องของยาเม็ดที่พบว่าส่วนยอดหรือผิวด้านบนของเม็ดยาเกิดการกะเทาะแยกตัวหลุดออกจากส่วนล่างของเม็ดยาในแนวขวาง ปัญหานี้มีชื่อเรียกว่าอย่างไร",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image23.png",
       "choices": [
         "Capping",
         "Lamination",
@@ -164692,7 +164720,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ปัญหาข้อบกพร่องของยาเม็ด (Tablet defect) ที่เนื้อผงยาติดกับพื้นผิวของสลักตอกตัวบน (Upper punch) ทำให้รอยตัวอักษรหรือตราสัญลักษณ์ที่ปั๊มบนหน้าเม็ดยาแหว่งหรือไม่สมบูรณ์ เรียกชื่อข้อบกพร่องนี้ว่าอย่างไร",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image91.png",
       "choices": [
         "Capping",
         "Lamination",
@@ -166463,7 +166491,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "สูตรตำรับยา Isotretinoin 20 mg:\nตัวยาสำคัญและส่วนประกอบภายใน: Isotretinoin 20 mg, Hydrogenated vegetable oil 64 mg, White wax 18 mg, Disodium edetate 0.6 mg, BHA 0.032 mg, Soybean oil 180 mg\nเปลือกแคปซูล: Gelatin, Glycerin, Methyl and Propyl paraben, FD&C Red No. 3, FD&C Blue No. 1, Titanium dioxide",
       "caseStem": "สูตรตำรับยา Isotretinoin 20 mg:\nตัวยาสำคัญและส่วนประกอบภายใน: Isotretinoin 20 mg, Hydrogenated vegetable oil 64 mg, White wax 18 mg, Disodium edetate 0.6 mg, BHA 0.032 mg, Soybean oil 180 mg\nเปลือกแคปซูล: Gelatin, Glycerin, Methyl and Propyl paraben, FD&C Red No. 3, FD&C Blue No. 1, Titanium dioxide",
       "question": "จากสูตรตำรับข้างต้น เป็นข้อบ่งชี้หรือรูปแบบเภสัชภัณฑ์ (Pharmaceutical Dosage Form) ชนิดใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image105.png",
       "choices": [
         "Cream",
         "Ointment",
@@ -166552,7 +166580,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพหน้าตัดของ Omeprazole enteric pellet ส่วนประกอบชั้นที่ 1 (แกนกลางในสุด), ชั้นที่ 2 (ชั้นกลาง) และชั้นที่ 3 (ชั้นนอกสุด) คือส่วนประกอบใดตามลำดับ",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image106.png",
       "choices": [
         "Omeprazole / Methacrylic acid copolymer / HPMC",
         "HPMC / Omeprazole / Methacrylic acid copolymer",
@@ -167006,35 +167034,6 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
-      "id": "6. Solid Dosage Forms::282",
-      "sheetName": "6. Solid Dosage Forms",
-      "itemNo": 280,
-      "category": "6. Solid Dosage Forms",
-      "topic": "6. Solid Dosage Forms",
-      "subtopic": "6.1 Tablet Manufacturing",
-      "track": "Product",
-      "caseContext": "",
-      "caseStem": "",
-      "question": "สารช่วยทางเภสัชกรรมในข้อใดช่วยให้ยาเม็ด Antihistamine tablet แตกตัวได้อย่างรวดเร็ว (Superdisintegrant)",
-      "questionImage": "",
-      "choices": [
-        "PVP K90",
-        "Fumed silica",
-        "Crospovidone",
-        "Magnesium stearate",
-        "Lactose monohydrate"
-      ],
-      "answer": 3,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Crospovidone<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Crospovidone (Cross-linked Polyvinylpyrrolidone / Polyplasdone) เป็นสารช่วยแตกตัวยิ่งยวด (Superdisintegrant) ชนิดพอลิเมอร์ร่างแหไม่ละลายน้ำ มีกลไกการดูดซับน้ำเข้าสู่โครงสร้างเม็ดยาอย่างรวดเร็วผ่านแรงคาปิลลารี (Capillary action / Wicking) และคืนรูปพองตัวโดยไม่เกิดเจลหนืด จึงทำให้เม็ดยาแตกตัวกระจายตัวอย่างรวดเร็วภายในเวลาไม่กี่นาที<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: PVP K90 (Povidone K90) เป็นพอลิเมอร์น้ำหนักโมเลกุลสูงที่ทำหน้าที่เป็นสารยึดเกาะที่แข็งแรงมาก (Strong binder) การใส่จะทำให้เม็ดยาแข็งและแตกตัวช้าลง<br>• ข้อ ข.: Fumed silica (Aerosil) ทำหน้าที่เป็นสารช่วยการไหล (Glidant) ไม่ใช่สารช่วยแตกตัว<br>• ข้อ ง.: Magnesium stearate เป็นสารหล่อลื่นชนิดไม่ชอบน้ำ ซึ่งหากใส่มากเกินไปจะชะลอการแตกตัวของเม็ดยา<br>• ข้อ จ.: Lactose monohydrate ทำหน้าที่เป็นสารเติมเต็ม (Diluent) แม้ละลายน้ำได้แต่ไม่มีแรงผลักดันช่วยแตกตัวอย่างรวดเร็ว",
-      "answerImage": "",
-      "note": "[SOURCE: ข้อสอบจริง PLE CC1 (Product) ปี 2561 ข้อ 110]",
-      "examType": "ข้อสอบจริง",
-      "examYear": "2561",
-      "caseGroupId": "",
-      "caseOrder": 0,
-      "caseType": ""
-    },
-    {
       "id": "6. Solid Dosage Forms::283",
       "sheetName": "6. Solid Dosage Forms",
       "itemNo": 281,
@@ -167248,7 +167247,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "จากสูตรตำรับยาเม็ดต่อไปนี้\nRx.\nActive Ingredient AAA: 300 mg\nLactose: 500 mg\nCorn starch: 10%",
       "caseStem": "จากสูตรตำรับยาเม็ดต่อไปนี้\nRx.\nActive Ingredient AAA: 300 mg\nLactose: 500 mg\nCorn starch: 10%",
       "question": "หากตำรับยาเม็ดที่ตอกได้มีปัญหาการแตกตัวไม่ดี (Poor disintegration) ควรแก้ไขอย่างไร?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image125.png",
       "choices": [
         "เปลี่ยน Lactose เป็น Sodium starch glycolate",
         "เปลี่ยน Lactose เป็น Croscarmellose sodium",
@@ -167277,7 +167276,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยาเม็ดเมื่อเคลือบฟิล์มแล้วพบปัญหาฟิล์มฉีกขาดหรือลอกหลุดออกจากผิวเม็ดยา (Peeling) ควรแก้ไขอย่างไร?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image130.png",
       "choices": [
         "Spray น้ำยาเคลือบให้ช้าลง",
         "ลดปริมาณ Polymer ของตำรับ",
@@ -167306,7 +167305,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "วิธีการทดสอบความสม่ำเสมอของขนาดความแรง (Uniformity of Dosage Units) ของยาเม็ด Calcium Carbonate ตามเภสัชตำรับ USP ข้อใดถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image134.png",
       "choices": [
         "สุ่มยามา 20 เม็ด ชั่งน้ำหนักทีละเม็ดแล้วหาน้ำหนักเฉลี่ย",
         "สุ่มยามา 20 เม็ด บดรวมกันแล้วหาปริมาณสารสำคัญ (Assay)",
@@ -167335,7 +167334,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ตัวยา A มีความคงตัวทางเคมีได้ดีในสภาวะที่เป็นกรด (Acid-stable) หากต้องการพัฒนาเป็นยาเม็ดเคลือบฟิล์มทั่วไปเพื่อความสวยงามและป้องกันความชื้น ควรเลือกใช้สารเคลือบประเภทพอลิเมอร์ชนิดใด?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image140.png",
       "choices": [
         "Eudragit L",
         "Shellac",
@@ -167364,7 +167363,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยาเม็ด Calcium carbonate ที่ตอกขึ้นมาแล้วเกิดข้อบกพร่องประเภทหน้ำยาหลุดแยกตัวเป็นหมวกครึ่งวงกลม (Capping) ข้อใดต่อไปนี้ ไม่ใช่ แนวทางการแก้ไขปัญหาดังกล่าวที่ถูกต้อง?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image141.png",
       "choices": [
         "เพิ่มแรงตอกยารวดเดียว (Increase compression force)",
         "ลดอัตราเร็วหรือความเร็วในกระบวนการตอกยา (Decrease compression speed)",
@@ -167828,7 +167827,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากรูปภาพแผงบรรจุภัณฑ์ยาเม็ดต้านไวรัสเอชไอวีดังกล่าว ซึ่งเป็นแผงยาชนิด Aluminium-Aluminium Cold-Form Blister (Alu-Alu blister pack) ข้อใดกล่าวถูกต้องที่สุดเกี่ยวกับคุณลักษณะของบรรจุภัณฑ์ชนิดนี้",
-      "questionImage": "",
+      "questionImage": "images/mock2_rxcu83/page_2_Im1.png",
       "choices": [
         "บรรจุภัณฑ์ชนิดนี้ผลิตจากแผ่นพลาสติก PVC ใสประกบกับกระดาษกล่อง",
         "ใช้แผ่นอะลูมิเนียมฟอยล์ประกบโพลิเมอร์หลายชั้น กันแสงและความชื้นได้สมบูรณ์",
@@ -167840,35 +167839,6 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ใช้แผ่นอะลูมิเนียมฟอยล์ประกบโพลิเมอร์หลายชั้น กันแสงและความชื้นได้สมบูรณ์<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Alu-Alu blister เกิดจากการขึ้นรูปเย็น (Cold-forming) ของแผ่นลามิเนตหลายชั้น (OPA / Aluminium foil / PVC) ทั้งส่วนที่เป็นหลุม (Base web) และฝาปิด (Lidding foil) ซึ่งชั้นอะลูมิเนียมทำหน้าที่เป็นตัวกั้นสัมบูรณ์ (Total barrier) ป้องกันทั้งแสง ความชื้น ก๊าซออกซิเจน 100% เหมาะอย่างยิ่งสำหรับยาต้านไวรัสและยาที่มีความไวต่อสิ่งแวดล้อมสูง<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. ไม่ใช่ PVC หรือกระดาษ<br>• ข้อ ค. ป้องกันออกซิเจนได้ดีที่สุด (อัตราการซึมผ่านเกือบเป็นศูนย์)<br>• ข้อ ง. Alu-Alu เป็นแผ่นทึบแสงทั้งสองด้าน จึงไม่สามารถมองทะลุเห็นเม็ดยาภายในได้<br>• ข้อ จ. เหมาะสมที่สุดสำหรับยาที่ไวต่อสภาวะแวดล้อม",
       "answerImage": "",
       "note": "ข้อ 26 Mock RxCU83 ชุดที่ 2",
-      "examType": "ข้อสอบจำลอง",
-      "examYear": "Mock RxCU83 ชุดที่ 2",
-      "caseGroupId": "",
-      "caseOrder": 0,
-      "caseType": ""
-    },
-    {
-      "id": "6. Solid Dosage Forms::311",
-      "sheetName": "6. Solid Dosage Forms",
-      "itemNo": 309,
-      "category": "6. Solid Dosage Forms",
-      "topic": "6. Solid Dosage Forms",
-      "subtopic": "6.3 Tablet Coating",
-      "track": "Product",
-      "caseContext": "",
-      "caseStem": "",
-      "question": "ข้อใดต่อไปนี้ กล่าว ไม่ถูกต้อง เกี่ยวกับคุณลักษณะและวัตถุประสงค์ของการผลิตยาเม็ดเคลือบฟิล์ม (Film-coated tablets)",
-      "questionImage": "",
-      "choices": [
-        "ช่วยปกป้องตัวยาสำคัญจากแสง อากาศ และความชื้นได้",
-        "ช่วยเพิ่มน้ำหนักของเม็ดยาให้ใหญ่ขึ้นอย่างมากประมาณร้อยละ 50 ถึง 100",
-        "ช่วยกลบรสขมและกลิ่นที่ไม่พึงประสงค์ของตัวยาสำคัญ",
-        "สามารถออกแบบให้ช่วยควบคุมอัตราการปลดปล่อยตัวยาสำคัญได้",
-        "สามารถออกแบบให้ฟิล์มทนต่อกรดในกระเพาะอาหารเพื่อไปแตกตัวในลำไส้เล็กได้"
-      ],
-      "answer": 2,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ช่วยเพิ่มน้ำหนักของเม็ดยาให้ใหญ่ขึ้นอย่างมากประมาณร้อยละ 50 ถึง 100<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเคลือบฟิล์ม (Film coating) แผ่นฟิล์มพอลิเมอร์จะมีความบางมาก โดยมีน้ำหนักเพิ่มขึ้น (Weight gain) เพียงร้อยละ 2 ถึง 4 (2-4% w/w) ของน้ำหนักเม็ดยาเดิมเท่านั้น การเพิ่มน้ำหนักขึ้นอย่างมากถึงร้อยละ 50 ถึง 100 (50-100% weight gain) เป็นคุณลักษณะเฉพาะของการเคลือบน้ำตาล (Sugar coating)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป็นข้อดีที่ถูกต้องของการเคลือบฟิล์มในการป้องกันตัวยาสำคัญจากความชื้น แสง และออกซิเจนในอากาศ<br>• ข้อ ค.: เป็นข้อดีที่ถูกต้องของการเคลือบฟิล์มในการกลบรสขมและกลิ่นไม่พึงประสงค์ของตัวยา<br>• ข้อ ง.: เป็นข้อดีที่ถูกต้องของการเคลือบฟิล์มในการใส่สารแต่งสีเพื่อช่วยแยกแยะชนิดและความแรงของยา<br>• ข้อ จ.: เป็นข้อดีที่ถูกต้องของการเคลือบฟิล์มที่ช่วยให้ผิวเม็ดยาลื่นและกลืนง่ายขึ้น",
-      "answerImage": "",
-      "note": "ข้อ 38 Mock RxCU83 ชุดที่ 2",
       "examType": "ข้อสอบจำลอง",
       "examYear": "Mock RxCU83 ชุดที่ 2",
       "caseGroupId": "",
@@ -174578,21 +174548,21 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "itemNo": 101,
       "category": "7. Liquid & Semisolids",
       "topic": "7. Liquid & Semisolids",
-      "subtopic": "7.4 Gels",
+      "subtopic": "7.2 Suspensions",
       "track": "Product",
       "caseContext": "",
       "caseStem": "",
-      "question": "ในการเตรียมยาเจลใส Piroxicam Gel สารก่อเจล (Gelling Agent) ชนิดใดที่เมื่อกระจายตัวในน้ำแล้วต้องเติมสารละลายด่าง (เช่น Triethanolamine หรือ Diisopropanolamine) เพื่อสะเทินกรด จึงจะทำให้เกิดโครงสร้างเจลใสที่มีความหนืดสูง",
+      "question": "ยาน้ำแขวนตะกอน Hydrochlorothiazide (HCTZ) 50 mL ตั้งทิ้งไว้ 4 สัปดาห์ พบว่าได้ค่า F = 0.50 และ $\\beta = 1.0$ ต้องแก้ไขสูตรตำรับอย่างไร",
       "questionImage": "",
       "choices": [
-        "Carbomer (Carbopol 934 / 940)",
-        "Sodium Alginate",
-        "Methylcellulose",
-        "Hydroxypropyl Methylcellulose (HPMC)",
-        "Sodium Carboxymethylcellulose (NaCMC)"
+        "เพิ่ม Sodium metabisulfite",
+        "เพิ่ม Paraben concentration",
+        "เปลี่ยน Saccharin sodium เป็น Syrup",
+        "เพิ่มความเข้มข้นของ Sodium Carboxymethylcellulose (SCMC)",
+        "เป็นตำรับที่มีความคงตัวอยู่แล้ว ไม่ต้องแก้ไขสูตรตำรับ"
       ],
-      "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Carbomer (Carbopol 934 / 940)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Carbomer (Carbopol) เป็นผงพอลิเมอร์สังเคราะห์ของกรดพอลิอะคริลิก (Polyacrylic acid) เมื่อกระจายตัวในน้ำจะมีสภาวะเป็นกรดและโมเลกุลขดตัวเป็นสายสั้น เมื่อเติมด่างอินทรีย์ เช่น Triethanolamine (TEA) หรือด่างอนินทรีย์ สารจะแตกตัวเป็นไอออนลบลบล้างประจุ เกิดแรงผลักทางไฟฟ้าทำให้สายพอลิเมอร์คลายตัวและเหยียดตรง ก่อให้เกิดโครงสร้างโครงข่ายสามมิติที่อุ้มน้ำและกลายเป็นเจลใสที่มีความหนืดสูงทันที<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: Sodium Alginate เกิดโครงสร้างเจลเมื่อทำปฏิกิริยากับไอออนบวกสองประจุ เช่น $\\text{Ca}^{2+}$ ไม่ได้อาศัยการปรับสะเทินกรดด้วยสารละลายด่างอินทรีย์<br>• ข้อ ค.: Methylcellulose เป็นโพลิเมอร์แบบนอนไอออนิก เกิดเจลด้วยการกระจายตัวในน้ำร้อนและละลายในน้ำเย็น (Thermal gelation) ไม่ต้องปรับด่าง<br>• ข้อ ง.: HPMC เป็นเซลลูโลสโพลิเมอร์แบบนอนไอออนิก พองตัวและละลายในน้ำได้โดยตรงโดยไม่ต้องสะเทินกรด<br>• ข้อ จ.: NaCMC เป็นเกลือโซเดียมที่แตกตัวและละลายน้ำได้ทันทีโดยไม่ต้องสะเทินกรดด้วยเบส",
+      "answer": 4,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. เพิ่มความเข้มข้นของ Sodium Carboxymethylcellulose (SCMC)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ค่า $F = 0.50$ และ $\\beta = 1.0$ บ่งบอกถึงลักษณะของยาน้ำแขวนตะกอนที่มีการตกตะกอน (Sedimentation volume เป็นครึ่งหนึ่งของทั้งหมด) การแก้ไขเพื่อเพิ่มความคงตัวทางกายภาพ ลดอัตราการตกตะกอน และป้องกันการเกิด caking ทำได้โดยการเพิ่มความหนืดของ Continuous phase ด้วยการเพิ่มความเข้มข้นของ Suspending agent เช่น Sodium Carboxymethylcellulose (SCMC)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เพิ่ม Sodium metabisulfite เป็นสารต้านอนุมูลอิสระ ไม่ได้ช่วยแก้ปัญหาการตกตะกอนของอนุภาค<br>• ข้อ ข.: เพิ่ม Paraben concentration เป็นสารกันเสีย ไม่ได้ช่วยแก้ปัญหาทางกายภาพของยาน้ำแขวนตะกอน<br>• ข้อ ค.: เปลี่ยน Saccharin sodium เป็น Syrup เป็นการเปลี่ยนสารให้ความหวาน ไม่ได้ช่วยเพิ่มความหนืดหรือแก้ไขปัญหาการตกตะกอนของสูตรตำรับหลัก<br>• ข้อ จ.: เป็นตำรับที่มีความคงตัวอยู่แล้ว ไม่ต้องแก้ไขสูตรตำรับ เป็นข้อความที่ไม่ถูกต้องเนื่องจากค่า F ที่ 0.50 แสดงถึงการตกตะกอนที่รวดเร็วเกินไปซึ่งควรได้รับการปรับปรุงสูตรตำรับให้แขวนตะกอนได้นานขึ้น",
       "answerImage": "",
       "note": "ข้อสอบจริง Product ปี 2561 ข้อ 95",
       "examType": "ข้อสอบจริง",
@@ -175859,7 +175829,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากสูตรตำรับยาที่มี Carbomer (Carbopol 940) ปริมาณร้อยละ 1 w/w ร่วมกับ Triethanolamine ในกระสายยาน้ำบริสุทธิ์ โดยไม่มีการเติมน้ำมันหรือสารไขมันใดๆ ตำรับนี้จัดเป็นรูปแบบยาเตรียมกึ่งแข็งชนิดใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image12.png",
       "choices": [
         "Ointment",
         "Gel",
@@ -175888,7 +175858,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "หากต้องการเตรียมตำรับยาน้ำแขวนตะกอน Methimazole suspension ข้อใดต่อไปนี้ทำหน้าที่เป็น wetting agent ที่เหมาะสมที่สุดสำหรับช่วยให้ผงยากระจายตัวในเฟสน้ำ",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image26.png",
       "choices": [
         "Purified water",
         "Glycerin",
@@ -175975,7 +175945,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในสูตรตำรับ Hydrocortisone cream 1% ประกอบด้วย Hydrocortisone, Purified water, Mineral oil, Propylene glycol, Cetearyl palmitate, Cetearyl alcohol และ Sodium lauryl sulfate สารใดทำหน้าที่เป็น Stiffening agent ช่วยเพิ่มความคงรูปและความข้นหนืดของเนื้อครีม",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image50.png",
       "choices": [
         "Glycerin",
         "Propylene glycol",
@@ -177541,7 +177511,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "เมื่อทดสอบยาครีมชนิด O/W แบบ freeze-thaw cycle พบว่าตำรับเกิดการแยกชั้น (phase separation) ดังภาพ วิธีการแก้ไขปัญหาความไม่คงตัวของตำรับดังกล่าวคือข้อใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image103.png",
       "choices": [
         "เติม tragacanth ในตำรับ O/W",
         "เติม sodium chloride ในตำรับ O/W",
@@ -177744,7 +177714,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากข้อมูลความคงตัวของยา Furosemide (จากกราฟ Log P เทียบกับ pH) พบว่าตัวยามีความสามารถในการละลายและคงตัวได้ดีในสภาวะด่าง จากข้อมูลทางเคมีฟิสิกส์ดังกล่าว หากต้องการเตรียมยาในรูปแบบยาน้ำรับประทาน ควรเตรียมในรูปแบบใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image111.png",
       "choices": [
         "Syrup pH 4",
         "Elixir buffer ด่าง",
@@ -179078,7 +179048,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ในการพัฒนาสูตรตำรับยาน้ำแขวนตะกอน Fluticasone ประกอบด้วยตัวยา Fluticasone, สารก่อเจล Sodium carboxymethylcellulose (NaCMC), แป้ง (Starch), สารกันเสีย Benzalkonium chloride (BAK) และ Hydroxypropyl methylcellulose (HPMC) หลังเตรียมตำรับและตั้งทิ้งไว้ 30 วัน พบว่าขนาดอนุภาคเฉลี่ยของตัวยาเพิ่มขึ้นจาก 250 นาโนเมตรเป็น 500 นาโนเมตร ปรากฏการณ์ดังกล่าวเกิดจากสาเหตุใดมากที่สุด",
-      "questionImage": "",
+      "questionImage": "images/2567/q65_hypromellose.png",
       "choices": [
         "การรวมตัวกันแบบ Aggregation ของอนุภาคยา",
         "การละลายตัวแบบ Solubilization ของอนุภาคยา",
@@ -181454,6 +181424,36 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
+      "id": "7. Liquid & Semisolids::341",
+      "sheetName": "7. Liquid & Semisolids",
+      "itemNo": 339,
+      "category": "7. Liquid & Semisolids",
+      "topic": "7. Liquid & Semisolids",
+      "subtopic": "7.2 Suspensions",
+      "track": "Product",
+      "caseContext": "ผู้ป่วยหญิงไทย อายุ 34 ปี น้ำหนัก 58 kg ส่วนสูง 162 cm มาตรวจที่ห้องฉุกเฉินด้วยอาการหายใจลำบาก ไอแห้ง และมีเสียง wheezing มากขึ้นในช่วง 3 วันที่ผ่านมา หลังสัมผัสฝุ่น PM2.5 และทำความสะอาดห้องเก็บของ ร่วมกับมีอาการคัดจมูก น้ำมูกใส จามบ่อย และคันตาทั้งสองข้างต่อเนื่องมา 2 สัปดาห์ ผู้ป่วยได้รับการวินิจฉัยว่าเป็น Asthma และ Moderate-to-severe persistent Allergic Rhinitis มา 4 ปี ปัจจุบันใช้ Budesonide/Formoterol 160/4.5 mcg/dose (Turbuhaler, Dry Powder Inhaler) วันละ 2 ครั้ง ครั้งละ 1 puff เป็น maintenance therapy แต่ใช้ไม่สม่ำเสมอ และในช่วง 3 วันนี้ได้พ่น Salbutamol 100 mcg/puff (pMDI) วันละ 6-8 ครั้ง อาการดีขึ้นเพียงชั่วคราวแล้วกลับมาหอบใหม่ ตื่นกลางดึกจากอาการหอบ 2 คืนติดกัน สำหรับอาการทางจมูก ผู้ป่วยซื้อ Fluticasone propionate 50 mcg/spray (aqueous nasal suspension) จากร้านขายยาใกล้บ้านมาพ่นเฉพาะวันที่มีอาการคัดจมูก และรับประทาน Chlorpheniramine 4 mg ก่อนนอนเป็นครั้งคราว ผู้ป่วยมีประวัติแพ้ยา Aspirin (เกิด bronchospasm และ urticaria) ไม่มีโรคประจำตัวอื่น\n\nผลการตรวจร่างกายแรกรับ: BP 124/78 mmHg, HR 112 bpm (regular), RR 26 breaths/min, Temp 37.0 C, SpO2 94% (room air) ผู้ป่วยยังพูดเป็นประโยคได้ (speaks in phrases) ไม่พบการใช้กล้ามเนื้อช่วยหายใจอย่างรุนแรง ตรวจปอดพบ bilateral expiratory wheezing ตรวจโพรงจมูกพบ pale edematous turbinates และ clear watery discharge ค่า Peak Expiratory Flow Rate (PEFR) แรกรับ 280 L/min (ค่า personal best เดิมของผู้ป่วยคือ 400 L/min)\n\nผลตรวจทางห้องปฏิบัติการ: SCr 0.72 mg/dL (eGFR 108 mL/min/1.73m2), K+ 3.4 mEq/L, Na+ 139 mEq/L, FBS 96 mg/dL, HbA1c 5.3%, AST 22 U/L, ALT 19 U/L, WBC 8,400 cells/mm3 (Eosinophils 7%)\n\nข้อมูลด้านเภสัชภัณฑ์และบริบททางกฎหมาย:\n1. Salbutamol sulfate pMDI (100 mcg/actuation, 200 actuations/canister): สูตรตำรับประกอบด้วย micronized Salbutamol sulfate กระจายตัวในก๊าซขับดัน HFA-134a propellant ร่วมกับ oleic acid และ ethanol เป็น co-solvent บรรจุใน aluminum canister ปิดผนึกด้วย metering valve ที่มี EPDM elastomeric gasket และ actuator ที่มี orifice ขนาดเล็ก (0.25-0.30 mm) โดยแพทย์สั่งให้ใช้ร่วมกับ spacer เพื่อปรับปรุงการนำส่งยาเข้าสู่ทางเดินหายใจส่วนล่าง\n2. Fluticasone propionate aqueous nasal spray (50 mcg/spray): สูตรตำรับเป็น aqueous suspension ที่อนุภาค Fluticasone propionate มีเส้นผ่านศูนย์กลางเฉลี่ย $5\\ \\mu\\text{m}$ และความหนาแน่น $1.4\\ \\text{g/cm}^3$ กระจายตัวในน้ำกระสายยาที่มีความหนาแน่น $1.0\\ \\text{g/cm}^3$ และความหนืด $35\\ \\text{cP}$ ประกอบด้วย Microcrystalline cellulose/Carboxymethylcellulose sodium, Polysorbate 80, Benzalkonium chloride และ Phenylethyl alcohol บรรจุในขวดพลาสติกทึบแสง HDPE พร้อม metered-dose nasal spray pump\n3. บริบทการจ่ายยา: ระหว่างการซักประวัติ เภสัชกรพบว่าก่อนมาโรงพยาบาล ผู้ป่วยเคยไปซื้อ Salbutamol pMDI และ Fluticasone nasal spray จากร้านขายยาแผนปัจจุบันแห่งหนึ่ง (ข.ย. 1) ในช่วงเวลาที่ไม่มีเภสัชกรอยู่ปฏิบัติหน้าที่ โดยผู้ช่วยในร้านเป็นผู้หยิบยาทั้งสองรายการจำหน่ายให้แก่ผู้ป่วย",
+      "caseStem": "ผู้ป่วยหญิงไทย อายุ 34 ปี น้ำหนัก 58 kg ส่วนสูง 162 cm มาตรวจที่ห้องฉุกเฉินด้วยอาการหายใจลำบาก ไอแห้ง และมีเสียง wheezing มากขึ้นในช่วง 3 วันที่ผ่านมา หลังสัมผัสฝุ่น PM2.5 และทำความสะอาดห้องเก็บของ ร่วมกับมีอาการคัดจมูก น้ำมูกใส จามบ่อย และคันตาทั้งสองข้างต่อเนื่องมา 2 สัปดาห์ ผู้ป่วยได้รับการวินิจฉัยว่าเป็น Asthma และ Moderate-to-severe persistent Allergic Rhinitis มา 4 ปี ปัจจุบันใช้ Budesonide/Formoterol 160/4.5 mcg/dose (Turbuhaler, Dry Powder Inhaler) วันละ 2 ครั้ง ครั้งละ 1 puff เป็น maintenance therapy แต่ใช้ไม่สม่ำเสมอ และในช่วง 3 วันนี้ได้พ่น Salbutamol 100 mcg/puff (pMDI) วันละ 6-8 ครั้ง อาการดีขึ้นเพียงชั่วคราวแล้วกลับมาหอบใหม่ ตื่นกลางดึกจากอาการหอบ 2 คืนติดกัน สำหรับอาการทางจมูก ผู้ป่วยซื้อ Fluticasone propionate 50 mcg/spray (aqueous nasal suspension) จากร้านขายยาใกล้บ้านมาพ่นเฉพาะวันที่มีอาการคัดจมูก และรับประทาน Chlorpheniramine 4 mg ก่อนนอนเป็นครั้งคราว ผู้ป่วยมีประวัติแพ้ยา Aspirin (เกิด bronchospasm และ urticaria) ไม่มีโรคประจำตัวอื่น\n\nผลการตรวจร่างกายแรกรับ: BP 124/78 mmHg, HR 112 bpm (regular), RR 26 breaths/min, Temp 37.0 C, SpO2 94% (room air) ผู้ป่วยยังพูดเป็นประโยคได้ (speaks in phrases) ไม่พบการใช้กล้ามเนื้อช่วยหายใจอย่างรุนแรง ตรวจปอดพบ bilateral expiratory wheezing ตรวจโพรงจมูกพบ pale edematous turbinates และ clear watery discharge ค่า Peak Expiratory Flow Rate (PEFR) แรกรับ 280 L/min (ค่า personal best เดิมของผู้ป่วยคือ 400 L/min)\n\nผลตรวจทางห้องปฏิบัติการ: SCr 0.72 mg/dL (eGFR 108 mL/min/1.73m2), K+ 3.4 mEq/L, Na+ 139 mEq/L, FBS 96 mg/dL, HbA1c 5.3%, AST 22 U/L, ALT 19 U/L, WBC 8,400 cells/mm3 (Eosinophils 7%)\n\nข้อมูลด้านเภสัชภัณฑ์และบริบททางกฎหมาย:\n1. Salbutamol sulfate pMDI (100 mcg/actuation, 200 actuations/canister): สูตรตำรับประกอบด้วย micronized Salbutamol sulfate กระจายตัวในก๊าซขับดัน HFA-134a propellant ร่วมกับ oleic acid และ ethanol เป็น co-solvent บรรจุใน aluminum canister ปิดผนึกด้วย metering valve ที่มี EPDM elastomeric gasket และ actuator ที่มี orifice ขนาดเล็ก (0.25-0.30 mm) โดยแพทย์สั่งให้ใช้ร่วมกับ spacer เพื่อปรับปรุงการนำส่งยาเข้าสู่ทางเดินหายใจส่วนล่าง\n2. Fluticasone propionate aqueous nasal spray (50 mcg/spray): สูตรตำรับเป็น aqueous suspension ที่อนุภาค Fluticasone propionate มีเส้นผ่านศูนย์กลางเฉลี่ย $5\\ \\mu\\text{m}$ และความหนาแน่น $1.4\\ \\text{g/cm}^3$ กระจายตัวในน้ำกระสายยาที่มีความหนาแน่น $1.0\\ \\text{g/cm}^3$ และความหนืด $35\\ \\text{cP}$ ประกอบด้วย Microcrystalline cellulose/Carboxymethylcellulose sodium, Polysorbate 80, Benzalkonium chloride และ Phenylethyl alcohol บรรจุในขวดพลาสติกทึบแสง HDPE พร้อม metered-dose nasal spray pump\n3. บริบทการจ่ายยา: ระหว่างการซักประวัติ เภสัชกรพบว่าก่อนมาโรงพยาบาล ผู้ป่วยเคยไปซื้อ Salbutamol pMDI และ Fluticasone nasal spray จากร้านขายยาแผนปัจจุบันแห่งหนึ่ง (ข.ย. 1) ในช่วงเวลาที่ไม่มีเภสัชกรอยู่ปฏิบัติหน้าที่ โดยผู้ช่วยในร้านเป็นผู้หยิบยาทั้งสองรายการจำหน่ายให้แก่ผู้ป่วย",
+      "question": "จากข้อมูลสูตรตำรับ Fluticasone propionate aqueous nasal spray ในกรณีศึกษานี้ (กำหนดให้ค่าความเร่งโน้มถ่วง $g = 980\\ \\text{cm/s}^2$) อัตราเร็วการตกตะกอน (sedimentation rate) ตามกฎของสโตกส์ (Stokes' Law) มีค่าประมาณเท่าใด",
+      "questionImage": "",
+      "choices": [
+        "$1.56 \\times 10^{-7}\\ \\text{cm/s}$",
+        "$3.89 \\times 10^{-6}\\ \\text{cm/s}$",
+        "$1.56 \\times 10^{-5}\\ \\text{cm/s}$",
+        "$6.22 \\times 10^{-5}\\ \\text{cm/s}$",
+        "$3.11 \\times 10^{-2}\\ \\text{cm/s}$"
+      ],
+      "answer": 3,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. $1.56 \\times 10^{-5}\\ \\text{cm/s}<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณอัตราเร็วการตกตะกอนตามกฎของสโตกส์ (Stokes' Law) ในรูปเส้นผ่านศูนย์กลางของอนุภาค: $v = \\frac{d^2 (\\rho_s - \\rho_0) g}{18 \\eta}$<br>แปลงหน่วยให้อยู่ในระบบ CGS:<br>- $d = 5\\ \\mu\\text{m} = 5 \\times 10^{-4}\\ \\text{cm}$<br>- $\\rho_s - \\rho_0 = 1.4 - 1.0 = 0.4\\ \\text{g/cm}^3$<br>- $\\eta = 35\\ \\text{cP} = 0.35\\ \\text{Poise} = 0.35\\ \\text{g/(cm}\\cdot\\text{s)}$<br>- $g = 980\\ \\text{cm/s}^2$<br>แทนค่าในสมการ: $v = \\frac{(5 \\times 10^{-4}\\ \\text{cm})^2 \\times 0.4\\ \\text{g/cm}^3 \\times 980\\ \\text{cm/s}^2}{18 \\times 0.35\\ \\text{g/(cm}\\cdot\\text{s)}} = \\frac{9.8 \\times 10^{-5}}{6.3} \\approx 1.56 \\times 10^{-5}\\ \\text{cm/s}$<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ผิดเนื่องจากไม่ได้แปลงหน่วยความหนืดจาก $35\\ \\text{cP}$ เป็น $0.35\\ \\text{P}$ ทำให้ตัวส่วนมีค่ามากกว่าความเป็นจริง 100 เท่า<br>• ข้อ ข.: ผิดเนื่องจากนำค่ารัศมี $r = 2.5 \\times 10^{-4}\\ \\text{cm}$ ไปแทนในสูตรรูปเส้นผ่านศูนย์กลางที่มีตัวส่วนเป็น $18\\eta$ ส่งผลให้ได้ค่าน้อยกว่าความเป็นจริง 4 เท่า<br>• ข้อ ง.: ผิดเนื่องจากนำค่าเส้นผ่านศูนย์กลาง $d$ ไปแทนในสูตรรูปรัศมี $v = \\frac{2 r^2 (\\rho_s - \\rho_0) g}{9 \\eta}$ ส่งผลให้ได้ค่ามากกว่าความเป็นจริง 4 เท่า<br>• ข้อ จ.: ผิดเนื่องจากลืมยกกำลังสองของเส้นผ่านศูนย์กลางอนุภาค ($d$ แทนที่จะเป็น $d^2$)",
+      "answerImage": "",
+      "note": "[ย้ายจาก 🧩 Integrated Case-Based::28]",
+      "examType": "ข้อสอบจำลอง",
+      "examYear": "case-based",
+      "caseGroupId": "CASE_INT_04",
+      "caseOrder": 5,
+      "caseType": "INT",
+      "caseTotal": 8
+    },
+    {
       "id": "🧩 Integrated Case-Based::28",
       "sheetName": "🧩 Integrated Case-Based",
       "itemNo": 26,
@@ -181463,7 +181463,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "Product",
       "caseContext": "ผู้ป่วยหญิงไทย อายุ 34 ปี น้ำหนัก 58 kg ส่วนสูง 162 cm มาตรวจที่ห้องฉุกเฉินด้วยอาการหายใจลำบาก ไอแห้ง และมีเสียง wheezing มากขึ้นในช่วง 3 วันที่ผ่านมา หลังสัมผัสฝุ่น PM2.5 และทำความสะอาดห้องเก็บของ ร่วมกับมีอาการคัดจมูก น้ำมูกใส จามบ่อย และคันตาทั้งสองข้างต่อเนื่องมา 2 สัปดาห์ ผู้ป่วยได้รับการวินิจฉัยว่าเป็น Asthma และ Moderate-to-severe persistent Allergic Rhinitis มา 4 ปี ปัจจุบันใช้ Budesonide/Formoterol 160/4.5 mcg/dose (Turbuhaler, Dry Powder Inhaler) วันละ 2 ครั้ง ครั้งละ 1 puff เป็น maintenance therapy แต่ใช้ไม่สม่ำเสมอ และในช่วง 3 วันนี้ได้พ่น Salbutamol 100 mcg/puff (pMDI) วันละ 6-8 ครั้ง อาการดีขึ้นเพียงชั่วคราวแล้วกลับมาหอบใหม่ ตื่นกลางดึกจากอาการหอบ 2 คืนติดกัน สำหรับอาการทางจมูก ผู้ป่วยซื้อ Fluticasone propionate 50 mcg/spray (aqueous nasal suspension) จากร้านขายยาใกล้บ้านมาพ่นเฉพาะวันที่มีอาการคัดจมูก และรับประทาน Chlorpheniramine 4 mg ก่อนนอนเป็นครั้งคราว ผู้ป่วยมีประวัติแพ้ยา Aspirin (เกิด bronchospasm และ urticaria) ไม่มีโรคประจำตัวอื่น\n\n• ผลการตรวจร่างกายแรกรับ: BP 124/78 mmHg\n• HR 112 bpm (regular)\n• RR 26 breaths/min\n• Temp 37.0 C\n• SpO2 94% (room air) ผู้ป่วยยังพูดเป็นประโยคได้ (speaks in phrases) ไม่พบการใช้กล้ามเนื้อช่วยหายใจอย่างรุนแรง ตรวจปอดพบ bilateral expiratory wheezing ตรวจโพรงจมูกพบ pale edematous turbinates และ clear watery discharge ค่า Peak Expiratory Flow Rate (PEFR) แรกรับ 280 L/min (ค่า personal best เดิมของผู้ป่วยคือ 400 L/min)\n\n🔬 ผลตรวจทางห้องปฏิบัติการ:\n• SCr 0.72 mg/dL (eGFR 108 mL/min/1.73m2)\n• K+ 3.4 mEq/L\n• Na+ 139 mEq/L\n• FBS 96 mg/dL\n• HbA1c 5.3%\n• AST 22 U/L\n• ALT 19 U/L\n• WBC 8\n• 400 cells/mm3 (Eosinophils 7%)\n\nข้อมูลด้านเภสัชภัณฑ์และบริบททางกฎหมาย:\n1. Salbutamol sulfate pMDI (100 mcg/actuation, 200 actuations/canister): สูตรตำรับประกอบด้วย micronized Salbutamol sulfate กระจายตัวในก๊าซขับดัน HFA-134a propellant ร่วมกับ oleic acid และ ethanol เป็น co-solvent บรรจุใน aluminum canister ปิดผนึกด้วย metering valve ที่มี EPDM elastomeric gasket และ actuator ที่มี orifice ขนาดเล็ก (0.25-0.30 mm) โดยแพทย์สั่งให้ใช้ร่วมกับ spacer เพื่อปรับปรุงการนำส่งยาเข้าสู่ทางเดินหายใจส่วนล่าง\n2. Fluticasone propionate aqueous nasal spray (50 mcg/spray): สูตรตำรับเป็น aqueous suspension ที่อนุภาค Fluticasone propionate มีเส้นผ่านศูนย์กลางเฉลี่ย $5\\ \\mu\\text{m}$ และความหนาแน่น $1.4\\ \\text{g/cm}^3$ กระจายตัวในน้ำกระสายยาที่มีความหนาแน่น $1.0\\ \\text{g/cm}^3$ และความหนืด $35\\ \\text{cP}$ ประกอบด้วย Microcrystalline cellulose/Carboxymethylcellulose sodium, Polysorbate 80, Benzalkonium chloride และ Phenylethyl alcohol บรรจุในขวดพลาสติกทึบแสง HDPE พร้อม metered-dose nasal spray pump\n3. บริบทการจ่ายยา: ระหว่างการซักประวัติ เภสัชกรพบว่าก่อนมาโรงพยาบาล ผู้ป่วยเคยไปซื้อ Salbutamol pMDI และ Fluticasone nasal spray จากร้านขายยาแผนปัจจุบันแห่งหนึ่ง (ข.ย. 1) ในช่วงเวลาที่ไม่มีเภสัชกรอยู่ปฏิบัติหน้าที่ โดยผู้ช่วยในร้านเป็นผู้หยิบยาทั้งสองรายการจำหน่ายให้แก่ผู้ป่วย",
       "caseStem": "ผู้ป่วยหญิงไทย อายุ 34 ปี น้ำหนัก 58 kg ส่วนสูง 162 cm มาตรวจที่ห้องฉุกเฉินด้วยอาการหายใจลำบาก ไอแห้ง และมีเสียง wheezing มากขึ้นในช่วง 3 วันที่ผ่านมา หลังสัมผัสฝุ่น PM2.5 และทำความสะอาดห้องเก็บของ ร่วมกับมีอาการคัดจมูก น้ำมูกใส จามบ่อย และคันตาทั้งสองข้างต่อเนื่องมา 2 สัปดาห์ ผู้ป่วยได้รับการวินิจฉัยว่าเป็น Asthma และ Moderate-to-severe persistent Allergic Rhinitis มา 4 ปี ปัจจุบันใช้ Budesonide/Formoterol 160/4.5 mcg/dose (Turbuhaler, Dry Powder Inhaler) วันละ 2 ครั้ง ครั้งละ 1 puff เป็น maintenance therapy แต่ใช้ไม่สม่ำเสมอ และในช่วง 3 วันนี้ได้พ่น Salbutamol 100 mcg/puff (pMDI) วันละ 6-8 ครั้ง อาการดีขึ้นเพียงชั่วคราวแล้วกลับมาหอบใหม่ ตื่นกลางดึกจากอาการหอบ 2 คืนติดกัน สำหรับอาการทางจมูก ผู้ป่วยซื้อ Fluticasone propionate 50 mcg/spray (aqueous nasal suspension) จากร้านขายยาใกล้บ้านมาพ่นเฉพาะวันที่มีอาการคัดจมูก และรับประทาน Chlorpheniramine 4 mg ก่อนนอนเป็นครั้งคราว ผู้ป่วยมีประวัติแพ้ยา Aspirin (เกิด bronchospasm และ urticaria) ไม่มีโรคประจำตัวอื่น\n\n• ผลการตรวจร่างกายแรกรับ: BP 124/78 mmHg\n• HR 112 bpm (regular)\n• RR 26 breaths/min\n• Temp 37.0 C\n• SpO2 94% (room air) ผู้ป่วยยังพูดเป็นประโยคได้ (speaks in phrases) ไม่พบการใช้กล้ามเนื้อช่วยหายใจอย่างรุนแรง ตรวจปอดพบ bilateral expiratory wheezing ตรวจโพรงจมูกพบ pale edematous turbinates และ clear watery discharge ค่า Peak Expiratory Flow Rate (PEFR) แรกรับ 280 L/min (ค่า personal best เดิมของผู้ป่วยคือ 400 L/min)\n\n🔬 ผลตรวจทางห้องปฏิบัติการ:\n• SCr 0.72 mg/dL (eGFR 108 mL/min/1.73m2)\n• K+ 3.4 mEq/L\n• Na+ 139 mEq/L\n• FBS 96 mg/dL\n• HbA1c 5.3%\n• AST 22 U/L\n• ALT 19 U/L\n• WBC 8\n• 400 cells/mm3 (Eosinophils 7%)\n\nข้อมูลด้านเภสัชภัณฑ์และบริบททางกฎหมาย:\n1. Salbutamol sulfate pMDI (100 mcg/actuation, 200 actuations/canister): สูตรตำรับประกอบด้วย micronized Salbutamol sulfate กระจายตัวในก๊าซขับดัน HFA-134a propellant ร่วมกับ oleic acid และ ethanol เป็น co-solvent บรรจุใน aluminum canister ปิดผนึกด้วย metering valve ที่มี EPDM elastomeric gasket และ actuator ที่มี orifice ขนาดเล็ก (0.25-0.30 mm) โดยแพทย์สั่งให้ใช้ร่วมกับ spacer เพื่อปรับปรุงการนำส่งยาเข้าสู่ทางเดินหายใจส่วนล่าง\n2. Fluticasone propionate aqueous nasal spray (50 mcg/spray): สูตรตำรับเป็น aqueous suspension ที่อนุภาค Fluticasone propionate มีเส้นผ่านศูนย์กลางเฉลี่ย $5\\ \\mu\\text{m}$ และความหนาแน่น $1.4\\ \\text{g/cm}^3$ กระจายตัวในน้ำกระสายยาที่มีความหนาแน่น $1.0\\ \\text{g/cm}^3$ และความหนืด $35\\ \\text{cP}$ ประกอบด้วย Microcrystalline cellulose/Carboxymethylcellulose sodium, Polysorbate 80, Benzalkonium chloride และ Phenylethyl alcohol บรรจุในขวดพลาสติกทึบแสง HDPE พร้อม metered-dose nasal spray pump\n3. บริบทการจ่ายยา: ระหว่างการซักประวัติ เภสัชกรพบว่าก่อนมาโรงพยาบาล ผู้ป่วยเคยไปซื้อ Salbutamol pMDI และ Fluticasone nasal spray จากร้านขายยาแผนปัจจุบันแห่งหนึ่ง (ข.ย. 1) ในช่วงเวลาที่ไม่มีเภสัชกรอยู่ปฏิบัติหน้าที่ โดยผู้ช่วยในร้านเป็นผู้หยิบยาทั้งสองรายการจำหน่ายให้แก่ผู้ป่วย",
-      "question": "จากข้อมูลสูตรตำรับ Fluticasone propionate aqueous nasal spray ในกรณีศึกษานี้ (กำหนดให้ค่าความเร่งโน้มถ่วง $g = 980\\ \\text{cm/s}^2$) อัตราเร็วการตกตะกอน (sedimentation rate) เริ่มต้นของอนุภาคยาตามกฎของ Stokes' Law มีค่าประมาณเท่าใด",
+      "question": "[ย้ายไป 7. Liquid & Semisolids::341] จากข้อมูลสูตรตำรับ Fluticasone propionate aqueous nasal spray ในกรณีศึกษานี้ (กำหนดให้ค่าความเร่งโน้มถ่วง $g = 980\\ \\text{cm/s}^2$) อัตราเร็วการตกตะกอน (sedimentation rate) เริ่มต้นของอนุภาคยาตามกฎของ Stokes' Law มีค่าประมาณเท่าใด",
       "questionImage": "",
       "choices": [
         "$1.56 \\times 10^{-7}\\ \\text{cm/s}$",
@@ -181479,9 +181479,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจำลอง",
       "examYear": "case-based",
       "caseGroupId": "CASE_INT_04",
-      "caseOrder": 5,
+      "caseOrder": 6,
       "caseType": "INT",
-      "caseTotal": 7
+      "caseTotal": 8
     },
     {
       "id": "🧩 Integrated Case-Based::57",
@@ -183558,7 +183558,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากการตรวจสอบข้อกำหนดมาตรฐานในเภสัชตำรับ (USP monograph) ของยาเม็ดชนิดหนึ่ง ระบุว่า 'Dissolution: Medium 0.1 N HCl, 900 mL; Apparatus 2: 50 rpm; Time: 45 minutes; Tolerances: Not less than 75% (Q) of the labeled amount of the active drug is dissolved' ข้อใดต่อไปนี้กล่าวถูกต้องเกี่ยวกับการทดสอบนี้",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image15.png",
       "choices": [
         "การทดสอบนี้ใช้เครื่องมือทดสอบแบบตะกร้าหมุน (Rotating basket)",
         "เกณฑ์การผ่านเกณฑ์ขั้นต่ำในขั้น S1 คือยาทุกเม็ดต้องละลายได้อย่างน้อยเท่ากับ 75% พอดี",
@@ -183645,7 +183645,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "การให้ยาในรูปแบบแผ่นแปะผิวหนัง (Transdermal patch) มีข้อได้เปรียบที่แตกต่างอย่างเด่นชัดจากการให้ยาในรูปแบบรับประทาน (Oral dosage form) ในข้อใดต่อไปนี้",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image44.png",
       "choices": [
         "แผ่นแปะมีระดับการออกฤทธิ์ทางเภสัชวิทยารวดเร็วกว่าการฉีดเข้าเส้นเลือดดำ",
         "แผ่นแปะสามารถหลีกเลี่ยงกระบวนการทำลายยาผ่านตับในรอบแรก (Avoid hepatic first-pass metabolism)",
@@ -183848,7 +183848,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อกำหนดการทดสอบการละลาย (Dissolution test) ของยาเม็ด A ในเภสัชตำรับระบุว่า not less than 80% (Q) of the labeled amount of A is dissolved in 30 minutes ในการทดสอบขั้นที่หนึ่ง (Stage 1; S1 จำนวน 6 เม็ด) ผลการทดสอบในข้อใดถือว่าผ่านเกณฑ์การยอมรับตามมาตรฐาน USP",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image75.png",
       "choices": [
         "ค่าเฉลี่ยของการละลายทั้ง 6 เม็ด มากกว่าหรือเท่ากับ 80% ของปริมาณที่ระบุบนฉลาก",
         "ค่าเฉลี่ยของการละลายทั้ง 6 เม็ด มากกว่าหรือเท่ากับ 85% ของปริมาณที่ระบุบนฉลาก",
@@ -184196,7 +184196,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากกราฟความเข้มข้นของนิโคตินในพลาสมาเทียบกับเวลา (Plasma concentration-time profile) ที่แสดงในภาพ กราฟเส้นใดแสดงลักษณะทางเภสัชจลนศาสตร์ของ Nicotine chewing gum ขนาด 2 mg (1 ชิ้น) และ Nicotine transdermal patch ขนาด 21 mg (1 แผ่น) ตามลำดับได้อย่างถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image99.png",
       "choices": [
         "เส้น A และเส้น B ตามลำดับ",
         "เส้น B และเส้น C ตามลำดับ",
@@ -184457,7 +184457,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จาก monograph เภสัชตำรับของยา Carvedilol ข้อใดคือเครื่องมือที่ใช้ในการทดสอบหัวข้อการละลาย (Dissolution test)",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image102.png",
       "choices": [
         "Reciprocating cylinder",
         "Paddle apparatus",
@@ -184544,7 +184544,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "แผ่นแปะผิวหนังส่งผ่านยา (Transdermal delivery system) ที่มีโครงสร้างแยกเป็นชั้น Backing layer, Drug reservoir, Rate-controlling membrane และ Adhesive layer ดังภาพ จัดเป็นระบบนำส่งยาแบบใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image104.png",
       "choices": [
         "Reservoir system",
         "Microreservoir system",
@@ -184863,7 +184863,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ระบบนำส่งยาในภาพมีลักษณะเป็นถุงทรงกลมที่ประกอบด้วยชั้นฟอสโฟลิพิดสองชั้น (Phospholipid bilayer) ล้อมรอบแกนกลางที่เป็นสารละลายน้ำ จัดเป็นระบบนำส่งยาในรูปแบบใด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image113.png",
       "choices": [
         "Micelle",
         "Liposome",
@@ -184892,7 +184892,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากระบบนำส่งยา Liposome ดังภาพ ยาต้านเชื้อรากลุ่ม Azole (เช่น Ketoconazole หรือ Clotrimazole) ซึ่งมีคุณสมบัติไม่ชอบน้ำและละลายในไขมันได้ดี (Lipophilic drug) จะถูกกักเก็บอยู่ในตำแหน่งใดของระบบนำส่งยานี้ (ตำแหน่ง A: แกนกลางน้ำ, ตำแหน่ง B: ส่วนหัวฟอสเฟต, ตำแหน่ง C: ชั้นไขมัน Bilayer, ตำแหน่ง D: สารละลายน้ำภายนอก)",
-      "questionImage": "",
+      "questionImage": "images/diagrams/liposome_positions_a_to_d.png",
       "choices": [
         "ตำแหน่ง A",
         "ตำแหน่ง B",
@@ -185182,7 +185182,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ยาเม็ด Theophylline SR (Sustained Release) นิยมใช้สารใดในสูตรตำรับเพื่อช่วยควบคุมการปลดปล่อยตัวยา?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image131.png",
       "choices": [
         "Corn starch",
         "Hypromellose",
@@ -185240,7 +185240,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "เภสัชตำรับ USP กำหนดให้ยาเม็ดประเภทหนึ่งมีข้อกำหนดการละลายเป็น Q = 80% ณ เวลา 30 นาที ผลการทดสอบกรณีใดต่อไปนี้ถือว่า ผ่านเกณฑ์ (Pass) การยอมรับของการทดสอบขั้นที่ 2 (Stage 2: S2)?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image147.png",
       "choices": [
         "สุ่มตรวจในขั้น S1 จำนวน 6 เม็ด ค่าเฉลี่ยของการละลายเท่ากับ 80%",
         "สุ่มตรวจเพิ่มเติมในขั้น S2 รวมเป็น 12 เม็ด มีเม็ดหนึ่งตรวจพบการละลายเท่ากับ 60%",
@@ -185501,7 +185501,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "กลไกการปลดปล่อยตัวยาตามรูป (มีเม็ดเรซินที่มีหมู่อิออนแลกเปลี่ยนประจุกับตัวยาและไอออนในทางเดินอาหารเพื่อปล่อยยาออก) คือกลไกข้อใด\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p27_img1.png\">",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p27_img1.png",
       "choices": [
         "Diffusion controlled",
         "Dissolution controlled",
@@ -187238,8 +187238,8 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "topic": "8. Biopharm & Drug Release",
       "subtopic": "8.1 Diffusion & Fick's laws",
       "track": "Product",
-      "caseContext": "ในการทดลองวัดการซึมผ่านของตัวยาต้นแบบผ่านเยื่อเมมเบรนจำลองด้วย Franz diffusion cell ภายใต้สภาวะ Sink condition กำหนดให้พื้นที่ผิวหน้าตัดของเยื่อเมมเบรน A = 4.0 cm² ความหนาของเยื่อ h = 0.02 cm ค่าสัมประสิทธิ์การแพร่ D = 1.0 x 10^-7 cm²/s ค่า Partition coefficient K = 5.0 และความเข้มข้นของตัวยาใน Donor compartment เท่ากับ 10 mg/mL",
-      "caseStem": "ในการทดลองวัดการซึมผ่านของตัวยาต้นแบบผ่านเยื่อเมมเบรนจำลองด้วย Franz diffusion cell ภายใต้สภาวะ Sink condition กำหนดให้พื้นที่ผิวหน้าตัดของเยื่อเมมเบรน A = 4.0 cm² ความหนาของเยื่อ h = 0.02 cm ค่าสัมประสิทธิ์การแพร่ D = 1.0 x 10^-7 cm²/s ค่า Partition coefficient K = 5.0 และความเข้มข้นของตัวยาใน Donor compartment เท่ากับ 10 mg/mL",
+      "caseContext": "ในการทดลองวัดการซึมผ่านของตัวยาต้นแบบผ่านเยื่อเมมเบรนจำลองด้วย Franz diffusion cell ภายใต้สภาวะ Sink condition กำหนดให้พื้นที่ผิวหน้าตัดของเยื่อเมมเบรน A = 4.0 cm^2 ความหนาของเยื่อ h = 0.02 cm ค่าสัมประสิทธิ์การแพร่ D = 1.0 x 10^-7 cm^2/s ค่า Partition coefficient K = 5.0 และความเข้มข้นของตัวยาใน Donor compartment เท่ากับ 10 mg/mL",
+      "caseStem": "ในการทดลองวัดการซึมผ่านของตัวยาต้นแบบผ่านเยื่อเมมเบรนจำลองด้วย Franz diffusion cell ภายใต้สภาวะ Sink condition กำหนดให้พื้นที่ผิวหน้าตัดของเยื่อเมมเบรน A = 4.0 cm^2 ความหนาของเยื่อ h = 0.02 cm ค่าสัมประสิทธิ์การแพร่ D = 1.0 x 10^-7 cm^2/s ค่า Partition coefficient K = 5.0 และความเข้มข้นของตัวยาใน Donor compartment เท่ากับ 10 mg/mL",
       "question": "อัตราการซึมผ่านของตัวยาในสภาวะคงตัว (Steady-state permeation rate) มีค่าเท่าใด?",
       "questionImage": "",
       "choices": [
@@ -187250,7 +187250,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
         "7.20 mg/h"
       ],
       "answer": 4,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. 3.60 mg/h<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>จากกฎข้อที่ 1 ของ Fick ในสภาวะคงตัวและ Sink condition อัตราการซึมผ่านคือ $\\frac{dM}{dt} = \\frac{A \\cdot D \\cdot K \\cdot C_d}{h}$ เมื่อแปลงหน่วยเวลาของ $D = 1.0 \\times 10^{-7}\\text{ cm}^2/\\text{s} \\times 3600\\text{ s/h} = 3.6 \\times 10^{-4}\\text{ cm}^2/\\text{h}$ จะได้ $\\frac{dM}{dt} = \\frac{4.0 \\times (3.6 \\times 10^{-4}) \\times 5.0 \\times 10}{0.02} = 3.60\\text{ mg/h}$<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ค่า $0.72\\text{ mg/h}$ เกิดจากการลืมคูณค่า Partition coefficient ($K = 5.0$) ในสมการ ($\\frac{3.60}{5} = 0.72$)<br>• ข้อ ข.: ค่า $0.90\\text{ mg/h}$ เป็นค่า Flux ($J = \\frac{D \\cdot K \\cdot C_d}{h} = 0.90\\text{ mg/cm}^2\\text{/h}$) ซึ่งลืมคูณด้วยพื้นที่ผิว $A = 4.0\\text{ cm}^2$<br>• ข้อ ค.: ค่า $1.80\\text{ mg/h}$ เกิดจากการคำนวณสัดส่วนพื้นที่หรือความหนาผิดพลาดไปครึ่งหนึ่งของค่าจริง<br>• ข้อ จ.: ค่า $7.20\\text{ mg/h}$ เกิดจากการแทนค่าความหนาผิดพลาดเป็น $h = 0.01\\text{ cm}$ แทนที่จะเป็น $0.02\\text{ cm}$",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. 3.60 mg/h<br>🎯 ทำไมข้อนี้ถึงถูก:<br>จากกฎข้อที่ 1 ของ Fick ในสภาวะคงตัวและ Sink condition อัตราการซึมผ่านคือ $\\frac{dM}{dt} = \\frac{A \\cdot D \\cdot K \\cdot C_d}{h}$ เมื่อแปลงหน่วยเวลาของ $D = 1.0 \\times 10^{-7}\\text{ cm}^2/\\text{s} \\times 3600\\text{ s/h} = 3.6 \\times 10^{-4}\\text{ cm}^2/\\text{h}$ จะได้ $\\frac{dM}{dt} = \\frac{4.0 \\times (3.6 \\times 10^{-4}) \\times 5.0 \\times 10}{0.02} = 3.60\\text{ mg/h}$<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ค่า $0.72\\text{ mg/h}$ เกิดจากการลืมคูณค่า Partition coefficient ($K = 5.0$) ในสมการ<br>• ข้อ ข.: ค่า $0.90\\text{ mg/h}$ เป็นค่า Flux ซึ่งลืมคูณด้วยพื้นที่ผิว $A = 4.0\\text{ cm}^2$<br>• ข้อ ค.: ค่า $1.80\\text{ mg/h}$ เกิดจากการคำนวณสัดส่วนพื้นที่หรือความหนาผิดพลาดไปครึ่งหนึ่ง<br>• ข้อ จ.: ค่า $7.20\\text{ mg/h}$ เกิดจากการแทนค่าความหนาผิดพลาดเป็น $h = 0.01\\text{ cm}$",
       "answerImage": "",
       "note": "",
       "examType": "ข้อสอบจำลอง",
@@ -189276,7 +189276,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ส่วนประกอบใดของเครื่องพ่นยาชนิดอัดแก๊ส (Metered Dose Inhaler; MDI) ที่ทำหน้าที่ควบคุมปริมาตรยาและขนาดของละอองฝอยให้คงที่แน่นอนในแต่ละครั้งที่มีการกดพ่นยา",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image69.png",
       "choices": [
         "Actuator",
         "Metered valve",
@@ -189363,7 +189363,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "สารต้านออกซิเดชันหรือสารกันเสียในข้อใดที่มีรายงานทางการแพทย์ชัดเจนว่าสามารถกระตุ้นให้เกิดภาวะหลอดลมหดเกร็งรุนแรง (Bronchoconstriction) ในผู้ป่วยโรคหอบหืดและผู้ที่มีความไวต่อสารกลุ่มนี้",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image73.png",
       "choices": [
         "Sorbic acid",
         "Citric acid",
@@ -189450,7 +189450,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ตู้เตรียมยาปราศจากเชื้อชนิดลมเป่าทิศทางเดียว (Laminar Airflow Hood; LAFH) หรือบริเวณเตรียมยาปลอดเชื้อระดับ Class 100 ตามมาตรฐาน Federal Standard 209E เทียบเท่ากับมาตรฐานห้องสะอาดระดับใดตามระบบ ISO 14644-1",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image77.png",
       "choices": [
         "ISO Class 3",
         "ISO Class 4",
@@ -190755,7 +190755,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "การผสมยาฉีด Amphotericin B กับสารละลาย 0.9% NaCl (Normal Saline Solution: NSS) แล้วส่งผลให้เกิดการตกตะกอน เกิดขึ้นจากกลไกใด?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image128.png",
       "choices": [
         "Complexation",
         "Isomerization",
@@ -190784,7 +190784,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ขนาดอนุภาค (Aerodynamic diameter) ของผงยาพ่นสูดที่มีประสิทธิภาพสูงสุดในการลงไปถึงบริเวณถุงลมปอด (Alveoli) คือเท่าใด?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image132.png",
       "choices": [
         "น้อยกว่า 0.5 micron",
         "0.5 - 1 micron",
@@ -190813,7 +190813,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "ข้อใดกล่าวได้ถูกต้องเกี่ยวกับเครื่องมือพ่นยาชนิดละอองลอยกำหนดขนาดการสูดเข้าทางปาก (Metered-Dose Inhaler: MDI)?",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image133.png",
       "choices": [
         "ใช้ Lactose เป็นสารตัวพา (Carrier) เพื่อช่วยนำส่งยา",
         "ผู้ป่วยไม่จำเป็นต้องกดพ่นยาให้สัมพันธ์กับการสูดหายใจเข้า",
@@ -191656,16 +191656,16 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "ผู้ป่วยชายไทยอายุ 60 ปี ป่วยด้วยโรค COPD มีประวัติสูบบุหรี่จัด และสนใจจะใช้แผ่นแปะผิวหนังนิโคติน (Nicotine transdermal patch) เพื่อช่วยในการเลิกบุหรี่",
       "caseStem": "ผู้ป่วยชายไทยอายุ 60 ปี ป่วยด้วยโรค COPD มีประวัติสูบบุหรี่จัด และสนใจจะใช้แผ่นแปะผิวหนังนิโคติน (Nicotine transdermal patch) เพื่อช่วยในการเลิกบุหรี่",
       "question": "ระบบแผ่นแปะผิวหนัง (Transdermal drug delivery system) ชนิดใดที่ประกอบด้วยชั้นแผ่นรองด้านหลัง และชั้นกาวที่ผสมตัวยาเข้าด้วยกัน ทำหน้าที่ทั้งยึดติดและปลดปล่อยตัวยาในชั้นเดียว",
-      "questionImage": "",
+      "questionImage": "images/2566/2566_Day2_Q4.png",
       "choices": [
-        "รูปแบบ A (Single-layer Drug-in-adhesive)",
-        "รูปแบบ B (Multi-layer Drug-in-adhesive)",
-        "รูปแบบ C (Reservoir transdermal system)",
-        "รูปแบบ D (Matrix transdermal system)",
-        "รูปแบบ E (Vapor patch system)"
+        "Single-layer Drug-in-adhesive system",
+        "Multi-layer Drug-in-adhesive system",
+        "Reservoir transdermal system",
+        "Matrix transdermal system",
+        "Vapor patch system"
       ],
       "answer": 1,
-      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. รูปแบบ A (Single-layer Drug-in-adhesive)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามรูปแผนผังโครงสร้างของแผ่นแปะผิวหนัง รูปแบบ A เป็นระบบ Single-layer Drug-in-adhesive ซึ่งประกอบด้วยชั้นแผ่นรองด้านหลัง (Backing film), ชั้นกาวที่มีตัวยากระจายตัวผสมอยู่อย่างสม่ำเสมอ (Drug-containing adhesive layer) ซึ่งทำหน้าที่ทั้งยึดติดผิวหนังและปลดปล่อยตัวยาไปพร้อมกัน โดยมีแผ่นฟิล์มลอกออก (Release liner) ปิดทับอยู่ด้านล่างสุด ถือเป็นรูปแบบพื้นฐานของ Drug-in-adhesive patch<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: รูปแบบ B เป็น Multi-layer Drug-in-adhesive ซึ่งมีชั้นกาวผสมยาหลายชั้นซ้อนกัน หรือมีเยื่อเมมเบรนคั่นระหว่างชั้นกาว<br>• ข้อ ค.: รูปแบบ C เป็นระบบ Reservoir type ซึ่งมีกระเปาะบรรจุสารละลายยา (Drug reservoir) แยกจากชั้นกาว และมี Rate-controlling membrane ควบคุมการปลดปล่อยยา<br>• ข้อ ง.: รูปแบบ D เป็นระบบ Matrix type ซึ่งมีชั้น Polymer matrix บรรจุยาแยกต่างหากอยู่เหนือชั้นกาว (Adhesive layer)<br>• ข้อ จ.: รูปแบบ E ไม่ตรงกับโครงสร้างของ Drug-in-adhesive",
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. Single-layer Drug-in-adhesive system<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Single-layer Drug-in-adhesive system เป็นระบบแผ่นแปะผิวหนังที่ตัวยากระจายตัวผสมอยู่อย่างสม่ำเสมอในชั้นกาว (Drug-containing adhesive layer) โดยชั้นกาวนี้ทำหน้าที่ทั้งยึดติดผิวหนังและควบคุมการปลดปล่อยตัวยาไปพร้อมกัน ประกบด้วยแผ่นรองด้านหลัง (Backing film) และแผ่นฟิล์มลอกออก (Release liner)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: Multi-layer Drug-in-adhesive มีชั้นกาวผสมยาหลายชั้นซ้อนกันเพื่อควบคุมการปลดปล่อยยาให้จำเพาะมากขึ้น<br>• ข้อ 3.: Reservoir transdermal system มีกระเปาะบรรจุสารละลายหรือเจลยาแยกต่างหากจากชั้นกาว และต้องมีเยื่อเมมเบรนควบคุมการปลดปล่อยยา<br>• ข้อ 4.: Matrix transdermal system มีชั้นโพลิเมอร์เมทริกซ์บรรจุยาอยู่เหนือชั้นกาวที่ใช้แปะผิวหนัง<br>• ข้อ 5.: Vapor patch system เป็นระบบที่ออกแบบมาเพื่อปลดปล่อยไอระเหย เช่น สารหอมระเหย ไม่จัดเป็นระบบ Drug-in-adhesive ทั่วไป",
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 4 [CASE_2566_COPD_01]",
       "examType": "ข้อสอบจริง",
@@ -193411,9 +193411,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจำลอง",
       "examYear": "case-based",
       "caseGroupId": "CASE_INT_04",
-      "caseOrder": 6,
+      "caseOrder": 7,
       "caseType": "INT",
-      "caseTotal": 7
+      "caseTotal": 8
     },
     {
       "id": "🧩 Integrated Case-Based::70",
@@ -197128,7 +197128,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "หากต้องการตรวจสอบเอกลักษณ์และคุณภาพผงสมุนไพรส่วนใบ (Folia / Leaves) ด้วยวิธีการส่องกล้องจุลทรรศน์ (Microscopic examination) เนื้อเยื่อและองค์ประกอบทางกายวิภาคข้อใดที่บ่งชี้ว่าผงดังกล่าวมาจากส่วนใบของพืช",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image21.png",
       "choices": [
         "พบเซลล์คุม ปากใบ (Stomata) และเนื้อเยื่อพาลิเซด (Palisade mesophyll)",
         "พบเนื้อเยื่อคอร์ก (Cork) และแคมเบียม (Cambium) หนาแน่น",
@@ -197679,7 +197679,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "สารสำคัญกลุ่ม Sennosides (Anthraquinone glycosides) ที่พบในใบมะขามแขก มีขั้วสูงเนื่องจากมีหมู่ฟังก์ชันไฮดรอกซิลและน้ำตาลหลายตำแหน่ง ควรเลือกใช้ตัวทำละลายใดในการสกัดที่เหมาะสมที่สุด",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image6.png",
       "choices": [
         "Ethyl acetate",
         "Hexane",
@@ -197708,7 +197708,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "หากต้องการตรวจสอบเอกลักษณ์ทางเคมีเบื้องต้นของโครงสร้างวงแหวนสเตียรอยด์ (Steroid nucleus / Cyclopentanoperhydrophenanthrene) ในตำรับยา ควรเลือกใช้น้ำยาทดสอบในข้อใดต่อไปนี้",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image21.png",
       "choices": [
         "Liebermann-Burchard test",
         "Dragendorff's test",
@@ -201717,7 +201717,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "เภสัชกรผู้มีหน้าที่ปฏิบัติการในร้านขายยาแผนปัจจุบัน ไม่สวมเสื้อกาวน์และไม่ติดป้ายชื่อแสดงตนขณะส่งมอบยาและให้คำปรึกษาแก่ผู้รับบริการ ถือเป็นการกระทำที่ผิดต่อข้อบังคับและกฎหมายใด",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p24_img1.png",
       "choices": [
         "พระราชบัญญัติวิชาชีพเภสัชกรรม พ.ศ. 2537 และข้อบังคับจรรยาบรรณวิชาชีพ",
         "พระราชบัญญัติยาเสพติดให้โทษ พ.ศ. 2522 และประกาศกระทรวงสาธารณสุขที่เกี่ยวข้อง",
@@ -204511,7 +204511,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "track": "SAP",
       "caseContext": "",
       "caseStem": "",
-      "question": "ยาในข้อใดต่อไปนี้ที่ร้านขายส่ง (ผู้รับอนุญาตขายส่งยา) ไม่สามารถจำหน่ายให้แก่ร้านขายยาแผนปัจจุบัน (ข.ย.1) ได้",
+      "question": "[ย้ายไป 1. Pharmacy Laws & Ethics::276] ยาในข้อใดต่อไปนี้ที่ร้านขายส่ง (ผู้รับอนุญาตขายส่งยา) ไม่สามารถจำหน่ายให้แก่ร้านขายยาแผนปัจจุบัน (ข.ย.1) ได้",
       "questionImage": "",
       "choices": [
         "Sildenafil",
@@ -207180,6 +207180,35 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseType": ""
     },
     {
+      "id": "1. Pharmacy Laws & Ethics::276",
+      "sheetName": "1. Pharmacy Laws & Ethics",
+      "itemNo": 274,
+      "category": "1. Law & Regulations Ethics",
+      "topic": "1. Law & Regulations Ethics",
+      "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
+      "track": "SAP",
+      "caseContext": "",
+      "caseStem": "",
+      "question": "ข้อใดถูกต้องเกี่ยวกับเลขทะเบียนตำรับยา 2C12/60",
+      "questionImage": "",
+      "choices": [
+        "ยาแผนปัจจุบันสำหรับมนุษย์ถูกขึ้นทะเบียนในเดือนธันวาคม 2560",
+        "เลข 2 หมายถึง ยาแผนปัจจุบันสำหรับมนุษย์ที่มีตัวยาสำคัญมากกว่า 1 ชนิด",
+        "เลข 2 หมายถึง ยาเคมีภัณฑ์ควบคุม",
+        "ตัวอักษร C หมายถึง ยาแผนปัจจุบันที่แบ่งบรรจุภายในประเทศ",
+        "ตัวอักษร C หมายถึง ยาแผนปัจจุบันที่นำเข้าจากต่างประเทศ"
+      ],
+      "answer": 4,
+      "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. ตัวอักษร C หมายถึง ยาแผนปัจจุบันที่แบ่งบรรจุภายในประเทศ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามหลักการกำหนดเลขทะเบียนตำรับยาแผนปัจจุบัน ตัวอักษรภาษาอังกฤษตัวแรกหลังตัวเลขหมวดหมู่ยา (เช่น 2C...) จะบ่งบอกถึงสถานะการผลิต โดย C หมายถึง ยาแผนปัจจุบันที่แบ่งบรรจุภายในประเทศ (Contract packaging/Repacking)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ผิด เลข 60 หมายถึง ปีพุทธศักราชที่ออกทะเบียน (พ.ศ. 2560) แต่ตัวอักษรและตัวเลขกลุ่มแรกไม่ได้ระบุเดือนที่ขึ้นทะเบียน<br>• ข้อ ข.: ผิด ตัวเลขแรก (เลข 2) หมายถึง ยาแผนปัจจุบันสำหรับมนุษย์ (หากเป็นเลข 1 หมายถึง ยาแผนโบราณสำหรับมนุษย์ เป็นต้น)<br>• ข้อ ค.: ผิด เลข 2 ไม่ได้หมายถึงยาเคมีภัณฑ์ควบคุม<br>• ข้อ จ.: ผิด ตัวอักษร C หมายถึงแบ่งบรรจุภายในประเทศ ไม่ใช่การนำเข้าสำเร็จรูปจากต่างประเทศ (ซึ่งมักใช้ตัวอักษร I)",
+      "answerImage": "",
+      "note": "PLE_CC1_2567_Key ข้อ 81 [ย้ายจาก 1. Pharmacy Laws & Ethics::179]",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2567",
+      "caseGroupId": "",
+      "caseOrder": 0,
+      "caseType": ""
+    },
+    {
       "id": "🧩 Integrated Case-Based::16",
       "sheetName": "🧩 Integrated Case-Based",
       "itemNo": 14,
@@ -207235,9 +207264,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจำลอง",
       "examYear": "case-based",
       "caseGroupId": "CASE_INT_04",
-      "caseOrder": 7,
+      "caseOrder": 8,
       "caseType": "INT",
-      "caseTotal": 7
+      "caseTotal": 8
     },
     {
       "id": "🧩 Integrated Case-Based::37",
@@ -211358,7 +211387,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "จากการศึกษาวิจัยเพื่อเปรียบเทียบการติดเชื้อที่อวัยวะอื่นกับประวัติการเป็นโรคหวัด พบข้อมูลดังตาราง $2 \\times 2$:\n\nภาวะการติดเชื้อ | เป็นโรคหวัด | ไม่เป็นโรคหวัด | รวม\nติดเชื้อที่อวัยวะอื่น | 25 | 15 | 40\nไม่ติดเชื้อที่อวัยวะอื่น | 25 | 30 | 55",
       "caseStem": "จากการศึกษาวิจัยเพื่อเปรียบเทียบการติดเชื้อที่อวัยวะอื่นกับประวัติการเป็นโรคหวัด พบข้อมูลดังตาราง $2 \\times 2$:\n\nภาวะการติดเชื้อ | เป็นโรคหวัด | ไม่เป็นโรคหวัด | รวม\nติดเชื้อที่อวัยวะอื่น | 25 | 15 | 40\nไม่ติดเชื้อที่อวัยวะอื่น | 25 | 30 | 55",
       "question": "จากตารางการศึกษาข้างต้น จงคำนวณหาค่า Odds Ratio (OR) ของการติดเชื้อที่อวัยวะอื่นกับการเป็นโรคหวัด",
-      "questionImage": "",
+      "questionImage": "images/diagrams/biostats_or_2x2_table.png",
       "choices": [
         "1.2",
         "1.5",
@@ -212054,7 +212083,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากกราฟข้างต้นเป็นกราฟแสดงการกระจายรายได้ของคนไทยในปี 2545 จากกราฟข้างต้นสามารถสรุปได้ว่าอย่างไร",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set1_q117.png",
       "choices": [
         "การกระจายของข้อมูลเป็นแบบปกติ normal distribution",
         "การกระจายของข้อมูลเป็นแบบปกติ normal distribution (Mean > Mode)",
@@ -212112,7 +212141,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "จากการศึกษาผลของการใช้ยา Semaglutide ในการลดระดับน้ำตาลในเลือด",
       "caseStem": "จากการศึกษาผลของการใช้ยา Semaglutide ในการลดระดับน้ำตาลในเลือด",
       "question": "จากการศึกษาผลของการใช้ยา Semaglutide ในการลดระดับน้ำตาลในเลือด ข้อใดต่อไปนี้กล่าวถูกต้อง",
-      "questionImage": "",
+      "questionImage": "images/pharmtutor2024/set2_q111.png",
       "choices": [
         "การศึกษาการใช้ยา oral semaglutide เทียบกับ placebo พบว่าผลลัพธ์แตกต่างกันทางคลินิก แต่ไม่มีนัยสำคัญทางสถิติ",
         "ค่า I-squared ($I^2$) แสดงถึงความแตกต่างระหว่างการศึกษา หากมีค่ามากแสดงว่าการศึกษาแต่ละเรื่องไม่มีความแตกต่างกัน",
@@ -212141,7 +212170,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากการศึกษาแบบ Cohort study เกี่ยวกับความสัมพันธ์ระหว่างการใช้ยาลดความดันกลุ่ม ACEIs กับการเกิดอาการไอ โดยมีข้อมูลดังตาราง (ผู้ใช้ ACEIs เกิดอาการไอ 20 จาก 200 ราย, ผู้ไม่ใช้ ACEIs เกิดอาการไอ 15 จาก 500 ราย) จงหาค่า Relative Risk (RR) ของอาการไอกับการใช้ยา ACEIs",
-      "questionImage": "",
+      "questionImage": "images/cc1_product/image2.png",
       "choices": [
         "3.59",
         "3.33",
@@ -212460,7 +212489,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "",
       "caseStem": "",
       "question": "จากภาพแสดงผลลัพธ์ Forest plot ของการศึกษาอภิมาน (Meta-analysis) เกี่ยวกับความเสี่ยงการเกิดการเสียชีวิตจากโรคหัวใจและหลอดเลือดจากการใช้ยากลุ่ม macrolides (รวมผลการศึกษาทั้งหมดได้ค่า Summary Relative Risk = 1.34, 95% CI: 1.05 - 1.70) ข้อใดกล่าวถูกต้อง\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p25_img1.png\">",
-      "questionImage": "",
+      "questionImage": "images/quiz_cc1/quiz_cc1_p25_img1.png",
       "choices": [
         "การได้รับยาในกลุ่ม macrolides สามารถเพิ่มความเสี่ยงในการเกิดการเสียชีวิตจากโรคหัวใจและหลอดเลือดได้ 34% อย่างมีนัยสำคัญทางสถิติ",
         "การได้รับยาในกลุ่ม macrolides สามารถลดความเสี่ยงในการเกิดการเสียชีวิตจากโรคหัวใจและหลอดเลือดได้อย่างมีนัยสำคัญทางสถิติ",
@@ -212489,7 +212518,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseContext": "จากการศึกษาแบบติดตามไปข้างหน้า (Cohort Study) เพื่อประเมินความสัมพันธ์ระหว่างการใช้ยาลดความดันโลหิตกลุ่ม ACEIs กับการเกิดอาการไอแห้ง (Dry Cough) ได้ผลการศึกษาดังตาราง $2 \\times 2$:\n\nกลุ่มที่ศึกษา | เกิดอาการไอ | ไม่เกิดอาการไอ | รวม\nกลุ่มที่ได้รับยา ACEIs | 20 | 180 | 200\nกลุ่มที่ไม่ได้รับยา ACEIs | 15 | 485 | 500",
       "caseStem": "จากการศึกษาแบบติดตามไปข้างหน้า (Cohort Study) เพื่อประเมินความสัมพันธ์ระหว่างการใช้ยาลดความดันโลหิตกลุ่ม ACEIs กับการเกิดอาการไอแห้ง (Dry Cough) ได้ผลการศึกษาดังตาราง $2 \\times 2$:\n\nกลุ่มที่ศึกษา | เกิดอาการไอ | ไม่เกิดอาการไอ | รวม\nกลุ่มที่ได้รับยา ACEIs | 20 | 180 | 200\nกลุ่มที่ไม่ได้รับยา ACEIs | 15 | 485 | 500",
       "question": "จากข้อมูลผลการศึกษาข้างต้น ค่าความเสี่ยงสัมพัทธ์ (Relative Risk: RR) ของการเกิดอาการไอจากการใช้ยา ACEIs มีค่าเท่ากับเท่าใด",
-      "questionImage": "",
+      "questionImage": "images/2567/q38_cohort_table.png",
       "choices": [
         "3.33",
         "3.59",
@@ -220345,7 +220374,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างทางเคมีของยา Celecoxib ข้อใดกล่าวถูกต้องเกี่ยวกับการเกิดปฏิกิริยาแพ้ข้ามกลุ่มกับยาปฏิชีวนะกลุ่ม Sulfonamides (Sulfonamide cross-hypersensitivity)?",
-    "questionImage": "",
+    "questionImage": "images/pubchem/celecoxib.png",
     "choices": [
       "ไม่เกิดปฏิกิริยาแพ้ข้ามกลุ่มอย่างมีนัยสำคัญทางคลินิก เนื่องจากไม่มีหมู่ N4-arylamine และ N1-heterocyclic ring",
       "เกิดปฏิกิริยาแพ้ข้ามกลุ่มในอัตราสูงเสมอ เนื่องจากมีหมู่ N4-arylamine เช่นเดียวกับ Sulfamethoxazole",
@@ -221904,7 +221933,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "จากกรณีข้างต้น หากมีผู้ป่วยหญิงอีกรายได้รับการวินิจฉัยว่าเป็นโรค RA เช่นเดียวกัน แต่ผู้ป่วยรายนี้กำลังตั้งครรภ์ได้ 5 เดือน (Second trimester) ยาสูตรใดที่ปลอดภัยและเหมาะสมในการเริ่มรักษา",
+    "question": "[ย้ายไป 1. Musculoskeleton::424] จากกรณีข้างต้น หากมีผู้ป่วยหญิงอีกรายได้รับการวินิจฉัยว่าเป็นโรค RA เช่นเดียวกัน แต่ผู้ป่วยรายนี้กำลังตั้งครรภ์ได้ 5 เดือน (Second trimester) ยาสูตรใดที่ปลอดภัยและเหมาะสมในการเริ่มรักษา",
     "questionImage": "",
     "choices": [
       "Leflunomide + Prednisolone",
@@ -223133,7 +223162,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "ในกระบวนการ bone remodeling ข้อใดอธิบายบทบาทของระบบ RANK/RANKL/OPG ได้ถูกต้องที่สุด",
+    "question": "[ย้ายไป 5. Pharmaceutical Calc::175] ในกระบวนการ bone remodeling ข้อใดอธิบายบทบาทของระบบ RANK/RANKL/OPG ได้ถูกต้องที่สุด",
     "questionImage": "",
     "choices": [
       "Osteoclast สร้าง OPG เพื่อกระตุ้นการทำงานของ osteoblast ในการสร้างกระดูกใหม่",
@@ -226286,6 +226315,35 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "1. Musculoskeleton::424",
+    "sheetName": "1. Musculoskeleton",
+    "itemNo": 422,
+    "category": "1. Musculoskeletal",
+    "topic": "1. Musculoskeletal",
+    "subtopic": "1.3 Rheumatoid arthritis",
+    "track": "Clinic",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "ผู้ป่วยหญิงได้รับการวินิจฉัยว่าเป็นโรค Rheumatoid arthritis และปัจจุบันกำลังตั้งครรภ์ได้ 5 เดือน (Second trimester) ยาสูตรใดมีความปลอดภัยและสามารถพิจารณาใช้รักษาในผู้ป่วยรายนี้ได้",
+    "questionImage": "",
+    "choices": [
+      "Leflunomide + Prednisolone",
+      "Sulfasalazine + Prednisolone",
+      "Methotrexate + Prednisolone",
+      "Tofacitinib + Prednisolone",
+      "Etoricoxib + Prednisolone"
+    ],
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Sulfasalazine + Prednisolone<br>🎯 ทำไมข้อนี้ถึงถูก:<br>Sulfasalazine (และ Hydroxychloroquine) ร่วมกับ Low-dose Prednisolone จัดเป็น conventional synthetic DMARDs (csDMARDs) ที่มีความปลอดภัยและยอมรับให้ใช้ได้ในสตรีมีครรภ์ที่เป็นโรค RA โดยต้องเสริม Folic acid ร่วมด้วยเสมอ<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: Leflunomide มีฤทธิ์ teratogenic รุนแรง ห้ามใช้ในสตรีมีครรภ์เด็ดขาด<br>• ข้อ ค.: Methotrexate เป็น teratogen และทำให้เกิดความพิการแต่กำเนิด ห้ามใช้ในสตรีมีครรภ์เด็ดขาด<br>• ข้อ ง.: Tofacitinib ยังไม่มีข้อมูลความปลอดภัยเพียงพอและจัดเป็นข้อห้ามใช้ในสตรีมีครรภ์<br>• ข้อ จ.: Etoricoxib ซึ่งเป็น NSAID/COX-2 inhibitor มีข้อห้ามใช้ในช่วงไตรมาสที่สามเพราะทำให้ ductus arteriosus ปิดก่อนกำหนด และควรหลีกเลี่ยงในไตรมาสอื่นหากมีทางเลือกอื่นที่ปลอดภัยกว่า",
+    "answerImage": "",
+    "note": "รุ่น RxCU83 [ย้ายจาก 1. Musculoskeleton::273]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "Quiz เตรียมสอบ CC1 RxCU83",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "2. Cardiovascular::3",
     "sheetName": "2. Cardiovascular",
     "itemNo": 1,
@@ -226713,7 +226771,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากการพิจารณาคุณสมบัติทางเคมีและโครงสร้างของยากลุ่ม Statins เมื่อบริหารร่วมกับ Cholestyramine ข้อใดสรุปได้ถูกต้องตามหลักเภสัชวิทยา",
-    "questionImage": "",
+    "questionImage": "images/purple2/simvastatin_pravastatin_q15_16.png",
     "choices": [
       "Cholestyramine ลดการดูดซึมยา Simvastatin เนื่องจาก Simvastatin มี Lactone ring ในโครงสร้าง",
       "Cholestyramine ลดการดูดซึมยา Pravastatin เนื่องจาก Pravastatin มีหมู่ Carboxylic acid ที่แตกตัวเป็นประจุลบในโครงสร้าง",
@@ -227213,7 +227271,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "โครงสร้างทางเคมีของ Simvastatin เป็นยาในรูปแบบ Pro-drug ที่ยังไม่ออกฤทธิ์ ปฏิกิริยาเคมีใดในร่างกายที่เปลี่ยนโครงสร้างของ Simvastatin ให้กลายเป็นรูปที่ออกฤทธิ์ทางชีวภาพ (Active form)",
-    "questionImage": "",
+    "questionImage": "images/pubchem/simvastatin.png",
     "choices": [
       "Hydrolysis ของวงแหวน Lactone ring กลายเป็น Beta-hydroxy acid",
       "Oxidation ของวงแหวน Decalin ring ด้วย CYP3A4",
@@ -227810,7 +227868,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "ผู้ป่วยชายไทย อายุ 60 ปี มาด้วยอาการหอบเหนื่อย นอนราบไม่ได้ มีภาวะน้ำคั่งที่ปอด โรคประจำตัวคือความดันโลหิตสูงและเคยมีประวัติกล้ามเนื้อหัวใจขาดเลือดมาก่อน Current meds: ASA 81 mg, Atenolol 100 mg, Enalapril 20 mg ผลตรวจ: BP 138/80 mmHg, HR 68 bpm, BUN 10 mg/dL, SCr 1.0 mg/dL, LVEF 22% ต่อมาอีก 3 ปี ผู้ป่วยได้รับการวินิจฉัยเป็น Atrial Fibrillation (AF) และได้รับยา Warfarin 3 mg 1 tab hs",
     "caseStem": "ผู้ป่วยชายไทย อายุ 60 ปี มาด้วยอาการหอบเหนื่อย นอนราบไม่ได้ มีภาวะน้ำคั่งที่ปอด โรคประจำตัวคือความดันโลหิตสูงและเคยมีประวัติกล้ามเนื้อหัวใจขาดเลือดมาก่อน Current meds: ASA 81 mg, Atenolol 100 mg, Enalapril 20 mg ผลตรวจ: BP 138/80 mmHg, HR 68 bpm, BUN 10 mg/dL, SCr 1.0 mg/dL, LVEF 22% ต่อมาอีก 3 ปี ผู้ป่วยได้รับการวินิจฉัยเป็น Atrial Fibrillation (AF) และได้รับยา Warfarin 3 mg 1 tab hs",
     "question": "ข้อใดกล่าวถูกต้องเกี่ยวกับลักษณะโครงสร้างทางเคมีและคุณสมบัติทางแสงของยา Warfarin",
-    "questionImage": "",
+    "questionImage": "images/pubchem/warfarin.png",
     "choices": [
       "Racemic mixture หมุน polarize ไม่ได้",
       "มี chiral carbon 2 atom",
@@ -228987,7 +229045,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2564_HTN_DM_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 8
+    "caseTotal": 7
   },
   {
     "id": "2. Cardiovascular::94",
@@ -229017,7 +229075,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2564_HTN_DM_01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 8
+    "caseTotal": 7
   },
   {
     "id": "2. Cardiovascular::95",
@@ -229047,7 +229105,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2564_HTN_DM_01",
     "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 8
+    "caseTotal": 7
   },
   {
     "id": "2. Cardiovascular::96",
@@ -229077,7 +229135,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2564_HTN_DM_01",
     "caseOrder": 4,
     "caseType": "",
-    "caseTotal": 8
+    "caseTotal": 7
   },
   {
     "id": "2. Cardiovascular::97",
@@ -229107,7 +229165,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2564_HTN_DM_01",
     "caseOrder": 5,
     "caseType": "",
-    "caseTotal": 8
+    "caseTotal": 7
   },
   {
     "id": "2. Cardiovascular::98",
@@ -229456,36 +229514,6 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
-  },
-  {
-    "id": "2. Cardiovascular::110",
-    "sheetName": "2. Cardiovascular",
-    "itemNo": 108,
-    "category": "2. Cardiovascular",
-    "topic": "2. Cardiovascular",
-    "subtopic": "2.4 Dyslipidemias",
-    "track": "Clinic",
-    "caseContext": "[สถานการณ์]\nผู้ป่วยความดันโลหิตสูง ตรวจวัดได้ 150-160/100 mmHg มีโรคร่วมคือโรคเบาหวานชนิดที่ 2 และมีความเสี่ยงโรคหัวใจและหลอดเลือด (ASCVD risk) สูง ได้รับยา Enalapril 20 mg/day, Glipizide 5 mg/day",
-    "caseStem": "[สถานการณ์]\nผู้ป่วยความดันโลหิตสูง ตรวจวัดได้ 150-160/100 mmHg มีโรคร่วมคือโรคเบาหวานชนิดที่ 2 และมีความเสี่ยงโรคหัวใจและหลอดเลือด (ASCVD risk) สูง ได้รับยา Enalapril 20 mg/day, Glipizide 5 mg/day",
-    "question": "หญิงไทย อายุ 50 ปี น้ำหนัก 70 kg สูง 170 cm เป็น type 2 diabetes mellitus มา 10 ปี ร่วมกับโรคความดันโลหิตสูงและไขมันในเลือดสูง ได้รับยา metformin 500 mg bid pc, glipizide 5 mg bid pc, atorvastatin 20 mg od hs, และ losartan 50 mg od Lab: FBS 170 mg/dL, TC 120 mg/dL, TG 150 mg/dL เป้าหมายของระดับ LDL-C ของผู้ป่วยรายนี้ควรน้อยกว่าเท่าใด",
-    "questionImage": "",
-    "choices": [
-      "55 mg/dL",
-      "70 mg/dL",
-      "100 mg/dL",
-      "130 mg/dL",
-      "160 mg/dL"
-    ],
-    "answer": 2,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. 70 mg/dL<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ผู้ป่วยเบาหวานชนิดที่ 2 ที่มีระยะเวลาเป็นโรค $\\geq 10$ ปี ร่วมกับมีปัจจัยเสี่ยงโรคหัวใจและหลอดเลือดอื่น (hypertension และ dyslipidemia) โดยยังไม่มี established ASCVD หรือ severe target organ damage จัดอยู่ในกลุ่ม High Cardiovascular Risk ตามแนวทาง ESC 2023 และแนวทางเวชปฏิบัติไทย ซึ่งกำหนดเป้าหมาย LDL-C $< 70\\text{ mg/dL}$<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป้าหมาย $< 55\\text{ mg/dL}$ ใช้สำหรับกลุ่ม Very High Risk เช่น ผู้ที่มี established ASCVD หรือ severe target organ damage<br>• ข้อ ค.: เป้าหมาย $< 100\\text{ mg/dL}$ ใช้สำหรับผู้ป่วยเบาหวานกลุ่ม Moderate Risk ที่ไม่มีปัจจัยเสี่ยงอื่นร่วมและเป็นโรคมา $< 10$ ปี<br>• ข้อ ง.: เป้าหมาย $< 130\\text{ mg/dL}$ สูงเกินไปสำหรับผู้ป่วยเบาหวานที่มีปัจจัยเสี่ยงโรคหัวใจและหลอดเลือดร่วมด้วย<br>• ข้อ จ.: เป้าหมาย $< 160\\text{ mg/dL}$ สูงเกินไป ไม่ใช่เป้าหมายการรักษาในผู้ป่วยเบาหวาน",
-    "answerImage": "",
-    "note": "[SOURCE: Pharma Plus เล่มม่วง 2 - ข้อสอบย้อนหลัง PLE-CC1 ปี 2564 วันที่ 2 ข้อ 22]",
-    "examType": "ข้อสอบจริง",
-    "examYear": "2564",
-    "caseGroupId": "CASE_2564_HTN_DM_01",
-    "caseOrder": 6,
-    "caseType": "",
-    "caseTotal": 8
   },
   {
     "id": "2. Cardiovascular::111",
@@ -230526,7 +230554,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยาในกลุ่ม Calcium Channel Blockers (CCBs) ออกฤทธิ์ยับยั้งแคลเซียมแชนแนลชนิดใด และกลุ่มย่อยใดที่มีความจำเพาะในการขยายหลอดเลือดแดงส่วนปลาย (Vasodilation) สูงที่สุด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image7.png",
     "choices": [
       "L-type calcium channels และกลุ่ม Dihydropyridines",
       "L-type calcium channels และกลุ่ม Non-dihydropyridines",
@@ -236526,7 +236554,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "กรณีศึกษา: นางสาวสมหญิง นักศึกษาชั้นปีที่ 1 มหาวิทยาลัย มีปัญหาสิวอักเสบรุนแรงเรื้อรัง (Severe nodulocystic acne) มีตุ่มหนองและก้อนซีสต์บวมแดงจำนวนมากบริเวณใบหน้าและลำคอ เข้ามาปรึกษาเภสัชกรที่ร้านยาเพื่อขอซื้อยา Isotretinoin ชนิดรับประทาน",
     "caseStem": "กรณีศึกษา: นางสาวสมหญิง นักศึกษาชั้นปีที่ 1 มหาวิทยาลัย มีปัญหาสิวอักเสบรุนแรงเรื้อรัง (Severe nodulocystic acne) มีตุ่มหนองและก้อนซีสต์บวมแดงจำนวนมากบริเวณใบหน้าและลำคอ เข้ามาปรึกษาเภสัชกรที่ร้านยาเพื่อขอซื้อยา Isotretinoin ชนิดรับประทาน",
     "question": "ยา isotretinoin มีสูตรโครงสร้างทางเคมีจัดอยู่ในกลุ่มสารประกอบประเภทใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/isotretinoin.png",
     "choices": [
       "Alkaloid",
       "Flavonoid",
@@ -246964,7 +246992,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยาลดระดับน้ำตาลในเลือดที่มีสูตรโครงสร้างประกอบด้วยหมู่ 5-chloro-2-methoxybenzamide เชื่อมผ่านสายโซ่เอทิลกับหมู่ phenylsulfonylurea และวง cyclohexyl คือยาในข้อใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/unlabeled_glibenclamide.png",
     "choices": [
       "Glibenclamide",
       "Metformin",
@@ -247169,7 +247197,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "ผู้ป่วยหญิงได้รับการวินิจฉัยว่าเป็นภาวะต่อมไทรอยด์ทำงานเกิน (Hyperthyroidism / Toxic Goiter) และเริ่มได้รับการรักษาด้วยยาต้านไทรอยด์ Propylthiouracil (PTU) 50 mg รับประทานครั้งละ 2 เม็ด วันละ 3 ครั้ง ร่วมกับยา Propranolol 10 mg วันละ 3 ครั้ง เพื่อควบคุมอาการใจสั่นและมือสั่น",
     "caseStem": "ผู้ป่วยหญิงได้รับการวินิจฉัยว่าเป็นภาวะต่อมไทรอยด์ทำงานเกิน (Hyperthyroidism / Toxic Goiter) และเริ่มได้รับการรักษาด้วยยาต้านไทรอยด์ Propylthiouracil (PTU) 50 mg รับประทานครั้งละ 2 เม็ด วันละ 3 ครั้ง ร่วมกับยา Propranolol 10 mg วันละ 3 ครั้ง เพื่อควบคุมอาการใจสั่นและมือสั่น",
     "question": "ข้อใดต่อไปนี้กล่าวถูกต้องเกี่ยวกับคุณสมบัติและกลไกการออกฤทธิ์ของยา Propylthiouracil (PTU)?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image24.png",
     "choices": [
       "เป็นอนุพันธ์ของ thiourea",
       "ยับยั้งการหลั่งของ thyroid hormone",
@@ -248968,9 +248996,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจริง",
     "examYear": "2564",
     "caseGroupId": "CASE_2564_HTN_DM_01",
-    "caseOrder": 7,
+    "caseOrder": 6,
     "caseType": "",
-    "caseTotal": 8
+    "caseTotal": 7
   },
   {
     "id": "4. Endocrine::126",
@@ -248998,9 +249026,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจริง",
     "examYear": "2564",
     "caseGroupId": "CASE_2564_HTN_DM_01",
-    "caseOrder": 8,
+    "caseOrder": 7,
     "caseType": "",
-    "caseTotal": 8
+    "caseTotal": 7
   },
   {
     "id": "4. Endocrine::127",
@@ -249190,7 +249218,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดคือกลไกการออกฤทธิ์ของยา Glipizide",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set1_q76.png",
     "choices": [
       "กระตุ้นเอนไซม์ AMPK ในเซลล์ตับ",
       "ลดการดูดซึมกลูโคสบริเวณลำไส้",
@@ -249544,7 +249572,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากความสัมพันธ์ระหว่างโครงสร้างและการออกฤทธิ์ (SAR) ของยาลดระดับน้ำตาลในเลือดกลุ่ม Thiazolidinediones (TZDs เช่น Pioglitazone) ข้อใดกล่าวถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p15_img1.png",
     "choices": [
       "กลไกหลักคือเข้าจับและกระตุ้นตัวรับ PPAR-gamma ในเซลล์ไขมันและกล้ามเนื้อ",
       "โครงสร้าง Thiazolidinedione ring ไม่มีความสำคัญต่อการออกฤทธิ์ลดน้ำตาล",
@@ -253825,7 +253853,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Clinic",
     "caseContext": "",
     "caseStem": "",
-    "question": "สมุนไพรในข้อใด มีฤทธิ์รักษาโรคแผลในกระเพาะอาหารได้ดีจนพัฒนาไปเป็นยาแผนปัจจุบัน และสารสำคัญของพืชดังกล่าวคืออะไร",
+    "question": "สมุนไพรในข้อใดมีฤทธิ์รักษาโรคแผลในกระเพาะอาหารจนพัฒนาเป็นยาแผนปัจจุบัน และสารสำคัญของพืชดังกล่าวคืออะไร",
     "questionImage": "",
     "choices": [
       "มังคุด - plaunotol",
@@ -253835,7 +253863,7 @@ window.QUIZ_OFFLINE_DB = [
       "เปล้าน้อย - plaunotol"
     ],
     "answer": 5,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. เปล้าน้อย - plaunotol<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>เปล้าน้อย (Croton stellatopilosus หรือ Croton sublyratus) มีสารสำคัญคือ plaunotol ซึ่งมีฤทธิ์กระตุ้นการสร้างเมือกและการไหลเวียนเลือดในเยื่อบุกระเพาะอาหาร ช่วยสมานแผลในกระเพาะอาหาร (peptic ulcer) จนได้รับการพัฒนาเป็นยาแผนปัจจุบัน<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. มังคุด - plaunotol: สารสำคัญในเปลือกมังคุดคือ xanthones (เช่น alpha-mangostin) ไม่ใช่ plaunotol<br>• ข้อ ข. มะขามแขก - sennoside: สารสำคัญถูกต้อง แต่ sennosides มีฤทธิ์เป็น stimulant laxative รักษาอาการท้องผูก ไม่ใช่รักษาแผลในกระเพาะอาหาร<br>• ข้อ ค. เปล้าน้อย - curcuminoids: จับคู่สารสำคัญผิด เพราะ curcuminoids เป็นสารสำคัญของขมิ้นชัน ไม่ใช่เปล้าน้อย<br>• ข้อ ง. ขมิ้นชัน - curcuminoids: ขมิ้นชันมีสารสำคัญคือ curcuminoids ใช้บรรเทาอาการท้องอืดเฟ้อและอาหารไม่ย่อยในบัญชียาหลักแห่งชาติ แต่ไม่ได้พัฒนาเป็นยาแผนปัจจุบันชนิดสารเดี่ยวรักษาแผลในกระเพาะอาหารเช่น plaunotol",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. เปล้าน้อย - plaunotol<br>🎯 ทำไมข้อนี้ถึงถูก:<br>เปล้าน้อย (Croton stellatopilosus) มีสารสำคัญคือ plaunotol ซึ่งออกฤทธิ์ปกป้องเยื่อบุกระเพาะอาหารและสมานแผลในกระเพาะอาหาร โดยได้รับการพัฒนาเป็นยาแผนปัจจุบันสำหรับรักษาแผลในกระเพาะอาหาร<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. มังคุด - plaunotol: มังคุดมีสารสำคัญคือ xanthones มีฤทธิ์ต้านอนุมูลอิสระและต้านการอักเสบ ไม่ใช่ plaunotol<br>• ข้อ ข. มะขามแขก - sennoside: สาร sennosides มีฤทธิ์เป็นยาระบายกระตุ้นการบีบตัวของลำไส้ ใช้รักษาอาการท้องผูก ไม่ใช่รักษาแผลในกระเพาะอาหาร<br>• ข้อ ค. เปล้าน้อย - curcuminoids: จับคู่พืชกับสารสำคัญผิด เนื่องจาก curcuminoids เป็นสารสำคัญที่พบในขมิ้นชัน<br>• ข้อ ง. ขมิ้นชัน - curcuminoids: ขมิ้นชันมีสาร curcuminoids ใช้บรรเทาอาการแน่นจุกเสียดและอาการ dyspepsia ตามบัญชียาหลักแห่งชาติ แต่ไม่ได้ถูกพัฒนาเป็นยาแผนปัจจุบันชนิดสารเดี่ยวเพื่อรักษาแผลในกระเพาะอาหารเช่นเดียวกับ plaunotol จากเปล้าน้อย",
     "answerImage": "",
     "note": "ข้อ 15 Pharma Plus เล่มม่วง (เฉลยข้อ จ)",
     "examType": "แบบฝึกหัด",
@@ -256465,7 +256493,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยาในกลุ่ม Proton Pump Inhibitors (PPIs) ในข้อใดที่จัดอยู่ใน Pregnancy Category C (ตามเกณฑ์ดั้งเดิมของ US-FDA) และไม่แนะนำให้เลือกใช้เป็นอันดับแรกในหญิงตั้งครรภ์หากมียาตัวอื่นที่ปลอดภัยกว่า",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p30_img5.png",
     "choices": [
       "Omeprazole (Category C)",
       "Lansoprazole (Category B)",
@@ -269442,7 +269470,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ผู้ป่วยมีประวัติได้รับยา Amoxicillin แล้วเกิดอาการแพ้ยาเฉียบพลันรุนแรงแบบ Type I Hypersensitivity (Anaphylaxis) โดยมีผื่นคัน บวมแดง ปากบวม และหายใจลำบาก ในฐานะเภสัชกรควรหลีกเลี่ยงการจ่ายยาที่มีโครงสร้างแกนหลัก Beta-lactam ring ชนิดใดต่อไปนี้",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set1_q68.png",
     "choices": [
       "Azithromycin",
       "Clindamycin",
@@ -275218,7 +275246,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "N3 หรือ Azido group จากโครงสร้างของ AZT มีผลทำให้เกิดสิ่งใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/zidovudine.png",
     "choices": [
       "เพิ่มค่าครึ่งชีวิตให้ยาวขึ้น",
       "เพิ่มการดูดซึม",
@@ -276732,7 +276760,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "คุณสมบัติของยา Erythromycin (กลุ่ม Macrolide) ข้อใดผิด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/unlabeled_erythromycin.png",
     "choices": [
       "ยาละลายในน้ำได้น้อยมาก",
       "ออกฤทธิ์แบบ concentration-dependent",
@@ -276848,7 +276876,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างยา Itraconazole สารนี้มีคุณสมบัติเป็นอย่างไร",
-    "questionImage": "",
+    "questionImage": "images/pubchem/itraconazole.png",
     "choices": [
       "เป็นกรดอ่อน",
       "เป็นเบสอ่อน",
@@ -277726,7 +277754,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "พิจารณาโครงสร้างทางเคมีและสมบัติทางเภสัชจลนศาสตร์ของยา Ritonavir ข้อใดต่อไปนี้ไม่ถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/pubchem/ritonavir.png",
     "choices": [
       "เมื่อให้ยาร่วมกับอาหาร การดูดซึมยาจะช้าลง (delayed Tmax)",
       "ยามีค่าการละลายน้ำต่ำมาก จึงมีปัญหาเรื่องการดูดซึมในทางเดินอาหาร",
@@ -279674,7 +279702,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[]\nจากกราฟความสัมพันธ์ระหว่างเวลาและระดับแอนติบอดี (Serum titre of antibodies) เส้นประแสดงการตอบสนองแรก และเส้นทึบแสดงการตอบสนองหลัง reinfection",
     "caseStem": "[]\nจากกราฟความสัมพันธ์ระหว่างเวลาและระดับแอนติบอดี (Serum titre of antibodies) เส้นประแสดงการตอบสนองแรก และเส้นทึบแสดงการตอบสนองหลัง reinfection",
     "question": "จากรูป เส้นประ และ เส้นทึบ คืออะไร",
-    "questionImage": "",
+    "questionImage": "images/diagrams/immune_response_igm_igg.png",
     "choices": [
       "IgM / IgG",
       "IgG / IgA",
@@ -279703,7 +279731,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากกราฟการตอบสนองของระบบภูมิคุ้มกันต่อการได้รับ antigen (Primary และ Secondary immune response) การฉีดวัคซีนเข็มกระตุ้น (booster dose) อาศัยหลักการใดจึงเกิดประโยชน์สูงสุด",
-    "questionImage": "",
+    "questionImage": "images/diagrams/immune_response_igm_igg.png",
     "choices": [
       "ฉีดวัคซีนซ้ำเพื่อกระตุ้น memory B cells ให้สร้าง IgG antibody เพิ่มขึ้นอย่างรวดเร็วและสูงขึ้น",
       "ฉีดวัคซีนซ้ำเพื่อให้ร่างกายเริ่มสร้าง IgM antibody ใหม่ทั้งหมดเหมือนการสัมผัสครั้งแรก",
@@ -292668,7 +292696,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดกล่าวถูกต้องเกี่ยวกับโครงสร้างเคมีและสมบัติทางเคมีฟิสิกส์ของ Ergotamine",
-    "questionImage": "",
+    "questionImage": "images/pubchem/ergotamine.png",
     "choices": [
       "มี Chiral carbon 4 ตำแหน่ง",
       "ละลายน้ำได้ดี",
@@ -300454,7 +300482,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพโครงสร้างทางเคมีของ Nicotine ที่เป็นสารออกฤทธิ์ในหมากฝรั่งช่วยเลิกบุหรี่ (Nicotine gum) สารเคมีหรือปฏิกิริยาในข้อใดเหมาะสมที่สุดในการตรวจพิสูจน์เอกลักษณ์ (Identification test)",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q86.png",
     "choices": [
       "Shinoda's test",
       "Dragendorff's reagent",
@@ -301005,7 +301033,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "Oxazepam มีอัตราเร็วในการเริ่มออกฤทธิ์ช้ากว่า Diazepam เมื่อรับประทานทางปาก (Slower onset of action) เนื่องจากโครงสร้างโมเลกุลมีความแตกต่างกันในจุดใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/oxazepam_vs_diazepam.png",
     "choices": [
       "Oxazepam มีหมู่ 3-Hydroxyl ทำให้มีขั้วสูงขึ้นและผ่าน Blood-Brain Barrier ได้ช้ากว่า",
       "Oxazepam มีหมู่ 7-Nitro ที่ทำให้ยาถูกทำลายในกระเพาะอาหารอย่างรวดเร็ว",
@@ -302666,7 +302694,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างยาแก้ปวด/ต้านชัก/ไมเกรนหรือยาที่มีหมู่ Sulfonamide moiety (-SO2NH2) ในโมเลกุล ควรระมัดระวังเป็นพิเศษในผู้ป่วยประเภทใด\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p32_img5.png\">",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p32_img5.png",
     "choices": [
       "ผู้ป่วยที่แพ้ยาปฏิชีวนะกลุ่ม Sulfonamides",
       "ผู้ป่วยที่ได้รับยา CYP3A4 inhibitors",
@@ -307484,7 +307512,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของ salbutamol ที่กำหนดให้ หมู่ฟังก์ชั่นใดที่ทำให้ salbutamol ออกฤทธิ์จำเพาะต่อ β receptor",
-    "questionImage": "",
+    "questionImage": "images/pubchem/salbutamol.png",
     "choices": [
       "A – hydroxyl group",
       "B – methanol group",
@@ -308325,7 +308353,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "จากโครงสร้าง salmeterol และ formoterol ซึ่งเป็นยากลุ่ม long-acting beta-2 agonist",
     "caseStem": "จากโครงสร้าง salmeterol และ formoterol ซึ่งเป็นยากลุ่ม long-acting beta-2 agonist",
     "question": "ข้อใดถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/pubchem/formoterol_vs_salmeterol.png",
     "choices": [
       "Salmeterol ออกฤทธิ์เร็วกว่า formoterol เพราะ lipophilicity สูงกว่า",
       "Salmeterol ออกฤทธิ์เร็วกว่า formoterol เพราะ lipophilicity ต่ำกว่า",
@@ -309328,7 +309356,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดกล่าวผิดเกี่ยวกับคุณสมบัติและเทคนิคการใช้ยาพ่นชนิดหลอดกด (Metered-Dose Inhalers: MDIs)",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p30_img4.png",
     "choices": [
       "การกดยาและการสูดหายใจเข้าต้องทำพร้อมกันอย่างสัมพันธ์กัน (Hand-breath coordination)",
       "ตัวยาละลายหรือแขวนลอยอยู่ในรูปของเหลวภายในหลอดโลหะ",
@@ -324680,7 +324708,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างยาเคมีบำบัดกลุ่ม Anthracycline (Doxorubicin) ยาดังกล่าวมีกลไกการออกฤทธิ์ต่อเซลล์มะเร็งอย่างไร",
-    "questionImage": "",
+    "questionImage": "images/pubchem/doxorubicin.png",
     "choices": [
       "ยับยั้งเอนไซม์ Topoisomerase II และแทรกตัวระหว่างคู่เบสของ DNA",
       "ยับยั้งการสร้างผนังเซลล์ของเซลล์มะเร็ง",
@@ -324709,7 +324737,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างยาเคมีบำบัดกลุ่ม Anthracycline (Doxorubicin) ยาดังกล่าวมีกลไกการออกฤทธิ์ต่อเซลล์มะเร็งอย่างไร",
-    "questionImage": "",
+    "questionImage": "images/pubchem/doxorubicin.png",
     "choices": [
       "มีผลต่อ DNA",
       "มีผลต่อผนังเซลล์ (Cell wall)",
@@ -336789,7 +336817,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "หากต้องการตรวจสอบเอกลักษณ์และคุณภาพผงสมุนไพรส่วนใบ (Folia / Leaves) ด้วยวิธีการส่องกล้องจุลทรรศน์ (Microscopic examination) เนื้อเยื่อและองค์ประกอบทางกายวิภาคข้อใดที่บ่งชี้ว่าผงดังกล่าวมาจากส่วนใบของพืช",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image21.png",
     "choices": [
       "พบเซลล์คุม ปากใบ (Stomata) และเนื้อเยื่อพาลิเซด (Palisade mesophyll)",
       "พบเนื้อเยื่อคอร์ก (Cork) และแคมเบียม (Cambium) หนาแน่น",
@@ -339139,7 +339167,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างทางเคมีของ Nicotine ข้อใดคือวิธีการทดสอบเอกลักษณ์ที่เหมาะสม (MCQ ธ.ค. 66)",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q86.png",
     "choices": [
       "Dragendorff's test",
       "Folin-Ciocalteu assay",
@@ -339226,7 +339254,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "สารสำคัญกลุ่ม Sennosides (Anthraquinone glycosides) ที่พบในใบมะขามแขก มีขั้วสูงเนื่องจากมีหมู่ฟังก์ชันไฮดรอกซิลและน้ำตาลหลายตำแหน่ง ควรเลือกใช้ตัวทำละลายใดในการสกัดที่เหมาะสมที่สุด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image6.png",
     "choices": [
       "Ethyl acetate",
       "Hexane",
@@ -339255,7 +339283,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "โครงสร้างทางเคมีของสารในข้อใดต่อไปนี้ ไม่จัดเป็นสารกลุ่ม Phytoestrogen และไม่ช่วยบรรเทาอาการร้อนวูบวาบ (Vasomotor symptoms) ในสตรีวัยหมดประจำเดือน",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image53.png",
     "choices": [
       "Coumestan",
       "Anthraquinone",
@@ -339284,7 +339312,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "หากต้องการตรวจสอบเอกลักษณ์ทางเคมีเบื้องต้นของโครงสร้างวงแหวนสเตียรอยด์ (Steroid nucleus / Cyclopentanoperhydrophenanthrene) ในตำรับยา ควรเลือกใช้น้ำยาทดสอบในข้อใดต่อไปนี้",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image21.png",
     "choices": [
       "Liebermann-Burchard test",
       "Dragendorff's test",
@@ -340009,7 +340037,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "สมุนไพรในข้อใดที่มีข้อควรระวังสำคัญคือไม่ควรแนะนำให้ใช้ในผู้ป่วยโรคเบาหวาน เนื่องจากอาจส่งผลรบกวนระดับน้ำตาลในเลือด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image100.png",
     "choices": [
       "เถาวัลย์เปรียง",
       "รางจืด",
@@ -342862,7 +342890,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในการตรวจวิเคราะห์หาปริมาณแคลเซียมคาร์บอเนต (Calcium Carbonate raw material) ตามเภสัชตำรับ USP/BP กำหนดให้ละลายตัวยาในกรดเจือจาง ปรับสภาวะเป็นด่างรุนแรง (pH ประมาณ 12-13 ด้วย NaOH) เพื่อตกตะกอนแมกนีเซียม แล้วไตเตรทด้วยสารละลายมาตรฐาน Disodium EDTA การวิเคราะห์นี้ใช้อินดิเคเตอร์ชนิดใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image92.png",
     "choices": [
       "Hydroxynaphthol blue",
       "Phenolphthalein",
@@ -344080,7 +344108,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "จากข้อกำหนดในเภสัชตำรับหัวข้อการหาปริมาณ Aspirin ระบุว่า:\nนำตัวยา 1.5 กรัมใส่ในขวดรูปชมพู่ เติม 0.5 N NaOH 50 mL ต้มให้เดือดเบาๆ 10 นาที เติม Phenolphthalein แล้วไทเทรตสารละลายด่างส่วนเกินด้วย 0.5 N H2SO4",
     "caseStem": "จากข้อกำหนดในเภสัชตำรับหัวข้อการหาปริมาณ Aspirin ระบุว่า:\nนำตัวยา 1.5 กรัมใส่ในขวดรูปชมพู่ เติม 0.5 N NaOH 50 mL ต้มให้เดือดเบาๆ 10 นาที เติม Phenolphthalein แล้วไทเทรตสารละลายด่างส่วนเกินด้วย 0.5 N H2SO4",
     "question": "การวิเคราะห์หาปริมาณตัวยาสำคัญดังกล่าวจัดเป็นเทคนิคการไทเทรตชนิดใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image80.png",
     "choices": [
       "Direct titration โดยมี Sodium hydroxide เป็น Titrant",
       "Direct titration โดยมี Sulfuric acid เป็น Titrant",
@@ -344109,7 +344137,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากการตรวจวิเคราะห์ปริมาณตัวยา Salbutamol sulfate (มวลโมเลกุล 576.70 กรัมต่อโมล) ด้วยวิธี Non-aqueous titration โดยการไตเตรตด้วย 0.1 N Perchloric acid สารละลาย 0.1 N Perchloric acid 1 มิลลิลิตร จะเทียบเท่ากับ Salbutamol sulfate กี่มิลลิกรัม",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image81.png",
     "choices": [
       "14.42 มิลลิกรัม",
       "28.84 มิลลิกรัม",
@@ -344167,7 +344195,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "จากข้อกำหนดในเภสัชตำรับ USP หัวข้อการหาปริมาณ Aluminum hydroxide gel ระบุว่า:\nนำตัวอย่างมาละลายในกรด เติม 0.05 M Disodium EDTA ปริมาณมากเกินพอ ปรับ pH เป็น 4.5 ด้วย Acetate buffer ต้ม 5 นาที แล้วไทเทรตสารละลาย EDTA ส่วนเกินด้วย 0.05 M Zinc sulfate โดยใช้ Xylenol orange เป็นอินดิเคเตอร์",
     "caseStem": "จากข้อกำหนดในเภสัชตำรับ USP หัวข้อการหาปริมาณ Aluminum hydroxide gel ระบุว่า:\nนำตัวอย่างมาละลายในกรด เติม 0.05 M Disodium EDTA ปริมาณมากเกินพอ ปรับ pH เป็น 4.5 ด้วย Acetate buffer ต้ม 5 นาที แล้วไทเทรตสารละลาย EDTA ส่วนเกินด้วย 0.05 M Zinc sulfate โดยใช้ Xylenol orange เป็นอินดิเคเตอร์",
     "question": "การวิเคราะห์หาปริมาณตัวยาสำคัญดังกล่าวจัดเป็นเทคนิคการไทเทรตชนิดใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image80.png",
     "choices": [
       "Direct complexometric titration",
       "Displacement titration",
@@ -344254,7 +344282,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "การตรวจหาปริมาณ Sodium chloride (NaCl) โดยการทำปฏิกิริยากับสารละลายมาตรฐาน Silver nitrate (AgNO3) เกิดเป็นตะกอนสีขาวของ Silver chloride (AgCl) จัดเป็นการวิเคราะห์โดยการไทเทรตประเภทใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image90.png",
     "choices": [
       "Karl Fischer titration",
       "Oxidation-reduction titration",
@@ -346233,7 +346261,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "จากการพิจารณาคุณสมบัติทางเคมีและโครงสร้างของยา Febuxostat ซึ่งเป็นสารอินทรีย์โมเลกุลขนาดเล็กที่มีวงแหวน Thiazole และ Carboxylic acid ละลายได้ดีในตัวทำละลายอินทรีย์กึ่งมีขั้ว",
     "caseStem": "จากการพิจารณาคุณสมบัติทางเคมีและโครงสร้างของยา Febuxostat ซึ่งเป็นสารอินทรีย์โมเลกุลขนาดเล็กที่มีวงแหวน Thiazole และ Carboxylic acid ละลายได้ดีในตัวทำละลายอินทรีย์กึ่งมีขั้ว",
     "question": "เทคนิคเครื่องมือวิเคราะห์ในข้อใดต่อไปนี้มีความเหมาะสมสูงสุดสำหรับการตรวจวิเคราะห์หาปริมาณตัวยาสำคัญ (Assay) ของ Febuxostat ในวัตถุดิบและยาเม็ดตามเภสัชตำรับสากล",
-    "questionImage": "",
+    "questionImage": "images/pubchem/febuxostat.png",
     "choices": [
       "Atomic Absorption Spectroscopy (AAS)",
       "High-Performance Liquid Chromatography ควบคู่กับ UV detector (HPLC-UV)",
@@ -346987,7 +347015,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "หากต้องการแยกอนุพันธ์สารประกอบสเตียรอยด์ (Steroid derivatives) ในรูปภาพ ซึ่งมีความแตกต่างกันที่หมู่แทนที่บนวงแหวนคาร์บอน เทคนิคการวิเคราะห์ที่ดีที่สุดคือข้อใด?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image94.png",
     "choices": [
       "High-Performance Liquid Chromatography (HPLC)",
       "Infrared Spectroscopy (FTIR)",
@@ -347016,7 +347044,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในการควบคุมคุณภาพและการหาปริมาณตัวยาสำคัญ (Assay) ของวัตถุดิบตัวยาสำคัญที่มีโครงสร้างทางเคมีซับซ้อนตามรูปภาพ เทคนิคการวิเคราะห์มาตรฐานที่ให้ความถูกต้องและความจำเพาะเจาะจงสูงสุดตามเภสัชตำรับคือข้อใด?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image95.png",
     "choices": [
       "High-Performance Liquid Chromatography (HPLC)",
       "Confocal Laser Scanning Microscopy",
@@ -347277,7 +347305,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพแผนผังระบบการวิเคราะห์ทางเครื่องมือ ที่ประกอบด้วย Solvent reservoirs, Degasser, High-pressure pump, Autosampler, Column compartment, และ UV/Vis Photodiode Array Detector จัดเป็นเครื่องมือวิเคราะห์ชนิดใด?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image115.png",
     "choices": [
       "High-Performance Liquid Chromatography (HPLC)",
       "Gas Chromatography (GC)",
@@ -347364,7 +347392,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "หากต้องการเพิ่มประสิทธิภาพเทคนิคการวิเคราะห์ High-performance liquid chromatography ข้อใดไม่ควรปฏิบัติ",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q89.png",
     "choices": [
       "เพิ่มความยาว column",
       "ลด flow rate",
@@ -347393,7 +347421,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากการวิเคราะห์ system suitability ของยาชนิดหนึ่งด้วยวิธี high performance liquid chromatography พบว่าพีคของยามีพารามิเตอร์ดังต่อไปนี้: Retention time ($t_R$) = $20.0\\ \\text{min}$, ความสูงของพีค = $25\\ \\text{cm}$, ความกว้างของพีคที่ฐาน ($W$) = $2.0\\ \\text{min}$, ความกว้างของพีคที่ความสูงครึ่งหนึ่ง ($W_{1/2}$) = $1.0\\ \\text{min}$ หากค่ามาตรฐานของ theoretical plate number ($N$) คือต้องไม่น้อยกว่า $2000$ การวิเคราะห์ system suitability ครั้งนี้ผ่านหรือไม่ กำหนดความยาวของคอลัมน์ ($L$) เท่ากับ $25\\ \\text{cm}$ สูตรการคำนวณ $N = 16 \\times \\left(\\frac{t_R}{W}\\right)^2$ และ $H = \\frac{L}{N}$",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q90.png",
     "choices": [
       "ผ่าน เนื่องจากมี theoretical plate number ผ่านเกณฑ์",
       "ผ่าน เนื่องจากมี plate height ผ่านเกณฑ์",
@@ -347567,7 +347595,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "นำตัวอย่างยา Metronidazole และเมแทบอไลต์ 2 ชนิด ได้แก่ Metronidazole metabolite ที่มีหมู่ carboxyl เพิ่มขึ้น และ metabolite ที่มีทั้งหมู่ hydroxyl และ carboxyl เพิ่มขึ้น ไปวิเคราะห์ด้วย TLC โดยใช้ Silica gel เป็น stationary phase และ Chloroform : Methanol (9:1) เป็น mobile phase จงเรียงลำดับค่า Rf จากน้อยไปมาก",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image20.png",
     "choices": [
       "Metronidazole < Metronidazole + carboxyl < Metronidazole + hydroxyl + carboxyl",
       "Metronidazole + hydroxyl + carboxyl < Metronidazole + carboxyl < Metronidazole",
@@ -347625,7 +347653,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพเครื่องมือที่มีส่วนประกอบของ Autosampler, Solvent delivery pump, คอลัมน์บรรจุสารแบบของเหลว และ UV-Vis Detector เครื่องมือดังกล่าวคือเครื่องมือวิเคราะห์ชนิดใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image72.png",
     "choices": [
       "Gas Chromatography",
       "Gas-Liquid Chromatography",
@@ -347683,7 +347711,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในการทดสอบความเหมาะสมของระบบโครมาโทกราฟี (System Suitability Testing; SST) สำหรับการวิเคราะห์ด้วยเครื่อง HPLC ค่าการแยกจำแนกพีค (Resolution; Rs) ระหว่างสองพีคที่อยู่ติดกันตามข้อกำหนดมาตรฐานทั่วไปในเภสัชตำรับ USP ควรมีค่าไม่น้อยกว่าเท่าใดเพื่อให้การแยกสมบูรณ์แบบ Baseline separation",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image78.png",
     "choices": [
       "ไม่น้อยกว่า 1.0",
       "ไม่น้อยกว่า 1.5",
@@ -347770,7 +347798,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพโครมาโตแกรมที่แสดงพีคการแยกของสารอนุพันธ์ต่างๆ โดยมีแกน X เป็น Retention time และแกน Y เป็น Absorbance ภาพดังกล่าวเป็นผลที่ได้จากการแยกวิเคราะห์ด้วยเทคนิคเครื่องมือชนิดใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image83.png",
     "choices": [
       "High Performance Liquid Chromatography",
       "Capillary electrophoresis",
@@ -347828,7 +347856,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพโครมาโทแกรมที่มีแกน X แสดงเวลาที่ใช้ในการชะสาร (Retention time; นาที) และแกน Y แสดงค่าการดูดกลืนแสง (Absorbance / mV) โดยปรากฏพีคแหลมคมแยกออกจากกันอย่างชัดเจนตามลำดับเวลา การวิเคราะห์นี้ใช้เครื่องมือใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image89.png",
     "choices": [
       "Differential Scanning Calorimetry (DSC)",
       "UV-Visible Spectrophotometer แบบสแกนความยาวคลื่น",
@@ -347886,7 +347914,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "หากต้องการแยกสารอนุพันธ์และวิเคราะห์ปริมาณตัวยาสำคัญ โดยผลการวิเคราะห์แสดงพีคของสารต่างๆ ตามเวลาที่สารชะออกจากคอลัมน์ (Retention time) ดังแสดงในโครมาโทแกรมตามภาพ การวิเคราะห์ดังกล่าวอาศัยเครื่องมือและวิธีวิเคราะห์ใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image94.png",
     "choices": [
       "High Performance Liquid Chromatography (HPLC)",
       "Capillary Electrophoresis (CE)",
@@ -347915,7 +347943,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างโมเลกุลของตัวยาที่กำหนดให้ในภาพ วิธีวิเคราะห์มาตรฐานที่เหมาะสมที่สุดในการควบคุมคุณภาพเพื่อแยกและหาปริมาณตัวยาสำคัญ (Assay) พร้อมทั้งตรวจวัดสิ่งเจือปนที่เกี่ยวข้อง (Related substances) คือวิธีใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image95.png",
     "choices": [
       "Confocal microscope",
       "Immunohistochemistry",
@@ -348147,7 +348175,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "ในการตรวจวิเคราะห์ยา Omeprazole และ Omeprazole Related Compound A ด้วยคอลัมน์ HPLC ได้ผลการทดสอบดังนี้:\n• Omeprazole: Retention time ($t_{R1}$) = 8.5 นาที, ความกว้างฐานพีค ($W_1$) = 0.8 นาที\n• Omeprazole Related Compound A: Retention time ($t_{R2}$) = 10.5 นาที, ความกว้างฐานพีค ($W_2$) = 1.2 นาที",
     "caseStem": "ในการตรวจวิเคราะห์ยา Omeprazole และ Omeprazole Related Compound A ด้วยคอลัมน์ HPLC ได้ผลการทดสอบดังนี้:\n• Omeprazole: Retention time ($t_{R1}$) = 8.5 นาที, ความกว้างฐานพีค ($W_1$) = 0.8 นาที\n• Omeprazole Related Compound A: Retention time ($t_{R2}$) = 10.5 นาที, ความกว้างฐานพีค ($W_2$) = 1.2 นาที",
     "question": "จงคำนวณหาค่า Resolution ($R_s$) ระหว่างพีคของสารทั้งสองชนิด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image109.png",
     "choices": [
       "1.0",
       "1.5",
@@ -348234,7 +348262,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากกราฟการวิเคราะห์เปรียบเทียบระหว่างตัวยาสำคัญ A และสารมาตรฐานภายใน B (Internal standard) ด้วยเทคนิค HPLC (แสดงเส้นตรง Calibration curve ที่มีค่า R ยกกำลังสอง = 0.9999) ข้อใดกล่าวถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image112.png",
     "choices": [
       "ความเข้มข้นของสาร B มีผลทำให้ความชันของกราฟแปรเปลี่ยนไปในแต่ละจุดวิเคราะห์",
       "ความเข้มข้นของสาร A มีผลโดยตรงต่อการกำหนดจุดตัดแกนตั้ง",
@@ -348263,7 +348291,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพแผนผังการทำงานของระบบเครื่องมือวิเคราะห์ (ประกอบด้วย Solvent reservoirs, Degasser, High-pressure pump, Autosampler injector, Analytical column, และ UV/Vis Detector) เป็นการวิเคราะห์โดยใช้เครื่องมือชนิดใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image115.png",
     "choices": [
       "High Performance Liquid Chromatography (HPLC)",
       "Gas chromatography (GC)",
@@ -348350,7 +348378,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในการตรวจวิเคราะห์สารสลายตัวและสารปนเปื้อน (Related substances / Impurities) ของวัตถุดิบยา Acyclovir ด้วยเทคนิค HPLC กำหนดเกณฑ์มาตรฐานว่า ต้องพบ Guanine ไม่เกิน 2.0% และสารปนเปื้อนอื่นแต่ละตัวไม่เกิน 0.5% หากผลการทดสอบพบพื้นที่ใต้พีค (Peak Area) ของ Guanine = 500, Acyclovir = 19,300 และ Impurity อื่น = 200 (พื้นที่รวมทั้งหมด = 20,000) ผลการทดสอบนี้สรุปได้ตามข้อใด",
-    "questionImage": "",
+    "questionImage": "images/mock_rxcu83/page_31_Im4.jpg",
     "choices": [
       "Guanine คิดเป็น 2.5% และ Impurity อื่นคิดเป็น 1.0% จึงสรุปว่า ไม่ผ่านเกณฑ์มาตรฐาน",
       "Guanine คิดเป็น 1.5% และ Impurity อื่นคิดเป็น 0.3% จึงสรุปว่า ผ่านเกณฑ์มาตรฐาน",
@@ -348379,7 +348407,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างทางเคมีของตัวยาสำคัญดังกล่าว ซึ่งมีหมู่วงแหวนอะโรมาติกคอนจูเกต (Conjugated chromophore) และตรวจวิเคราะห์ด้วยเทคนิคโครมาโทกราฟีของเหลวสมรรถนะสูง ข้อใดกล่าวถูกต้องที่สุดเกี่ยวกับข้อกำหนดและการตรวจวิเคราะห์คุณภาพยาตามเภสัชตำรับ",
-    "questionImage": "",
+    "questionImage": "images/mock2_rxcu83/page_6_Im1.png",
     "choices": [
       "ใช้ค่า Retention time จากการทดสอบ Assay ด้วย HPLC เทียบกับสารมาตรฐานเพื่อตรวจเอกลักษณ์ได้",
       "ไม่สามารถใช้วิธี HPLC-UV ในการตรวจเอกลักษณ์ได้เนื่องจากไม่มีพันธะคู่",
@@ -348408,7 +348436,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพแสดงกลไกการแยกสารโดยคอลัมน์ที่มีประจุบวกหรือประจุลบบนผิว stationary phase และมีไอออนที่มีประจุตรงข้ามมาแย่งจับและชะหลุดออกมา แสดงถึงวิธีการวิเคราะห์ด้วยเทคนิคโครมาโทกราฟีแบบใด\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p26_img2.png\">",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p26_img2.png",
     "choices": [
       "Adsorption chromatography",
       "Ion-exchange chromatography",
@@ -348585,7 +348613,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "การตรวจวิเคราะห์ทางห้องปฏิบัติการควบคุมคุณภาพยาที่ให้ผลการแสดงกราฟิกเป็น 'โครมาโทแกรม' (Chromatogram) ที่แสดงค่า Retention time บนแกนแนวนอน และค่า Response / Peak area (mAU) บนแกนแนวตั้ง",
     "caseStem": "การตรวจวิเคราะห์ทางห้องปฏิบัติการควบคุมคุณภาพยาที่ให้ผลการแสดงกราฟิกเป็น 'โครมาโทแกรม' (Chromatogram) ที่แสดงค่า Retention time บนแกนแนวนอน และค่า Response / Peak area (mAU) บนแกนแนวตั้ง",
     "question": "จัดเป็นผลที่ได้จากเครื่องมือวิเคราะห์ทางเภสัชกรรมชนิดใด",
-    "questionImage": "",
+    "questionImage": "images/diagrams/hplc_chromatogram_unlabeled.png",
     "choices": [
       "Infrared Spectrophotometer (FTIR)",
       "UV-Visible Spectrophotometer",
@@ -350156,7 +350184,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากการตรวจวิเคราะห์เอกลักษณ์ของตัวยาสำคัญด้วย Infrared Spectroscopy (IR Spectrum) พบพีคการดูดกลืนแสงที่คมชัดและรุนแรง (Strong sharp band) ที่เลขคลื่นประมาณ 1,700 cm⁻¹ (1690 - 1750 cm⁻¹) พีคดังกล่าวแสดงถึงการสั่นแบบยืดตัว (Stretching vibration) ของหมู่ฟังก์ชันใดในโครงสร้างโมเลกุล",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image53.png",
     "choices": [
       "Carbonyl group (C=O stretching เช่น ใน ketone, ester, carboxylic acid)",
       "Hydroxyl group (O-H stretching ใน alcohol หรือ phenol)",
@@ -350185,7 +350213,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากสูตรโครงสร้างของยาต้านวัณโรค Ethambutol ซึ่งมี Chiral centers จำนวน 2 ตำแหน่งในโมเลกุล ข้อใดต่อไปนี้กล่าวถูกต้องเกี่ยวกับไอโซเมอร์ที่นำมาใช้เป็นยารักษาโรค",
-    "questionImage": "",
+    "questionImage": "images/pubchem/ethambutol.png",
     "choices": [
       "ใช้เฉพาะ (S,S)-(+)-Ethambutol เพราะมีฤทธิ์ต้านวัณโรคสูงและพิษต่อตาน้อย",
       "ใช้รูปผสม Racemic mixture (50:50) เพราะออกฤทธิ์ได้เท่ากัน",
@@ -350214,7 +350242,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากสูตรโครงสร้างของยา Triprolidine โครงสร้างหรือส่วนใดของโมเลกุลทำหน้าที่เป็น Chromophore ที่ทำให้สารสามารถตรวจวิเคราะห์ได้ด้วยเทคนิค UV-Vis Spectrophotometry",
-    "questionImage": "",
+    "questionImage": "images/pubchem/triprolidine.png",
     "choices": [
       "Phenyl และ Pyridyl ring ที่มีระบบ conjugated",
       "Pyrrolidine ring ชนิด aliphatic heterocyclic",
@@ -350302,7 +350330,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "ผู้ป่วยหญิงไทย อายุ 50 ปี ได้รับการวินิจฉัยว่าเป็น Pulmonary tuberculosis และมีภาวะตับอักเสบเรื้อรัง (Chronic liver disease) ร่วมด้วย โดยแพทย์และเภสัชกรกำลังวางแผนการรักษาด้วยสูตรยาต้านวัณโรคและควบคุมคุณภาพตัวยาสำคัญ",
     "caseStem": "ผู้ป่วยหญิงไทย อายุ 50 ปี ได้รับการวินิจฉัยว่าเป็น Pulmonary tuberculosis และมีภาวะตับอักเสบเรื้อรัง (Chronic liver disease) ร่วมด้วย โดยแพทย์และเภสัชกรกำลังวางแผนการรักษาด้วยสูตรยาต้านวัณโรคและควบคุมคุณภาพตัวยาสำคัญ",
     "question": "โครงสร้างของยาต้านวัณโรคในข้อใดต่อไปนี้ สามารถใช้ค่าการหมุนจำเพาะของแสง (Specific Optical Rotation: $[\\alpha]_D$) ในการตรวจพิสูจน์เอกลักษณ์ (Identification) หรือทดสอบความบริสุทธิ์ทางแสง (Optical purity) ได้",
-    "questionImage": "",
+    "questionImage": "images/pubchem/ethambutol.png",
     "choices": [
       "(S,S)-Ethambutol dihydrochloride (มี Chiral centers 2 ตำแหน่งและเป็น Optically active compound)",
       "Isoniazid (โมเลกุลระนาบแบน ไม่มี Chiral center จัดเป็น Achiral molecule)",
@@ -350593,7 +350621,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากใบรายงานผลการวิเคราะห์ (COA) ของวัตถุดิบ Raltegravir potassium พบว่าค่า Assay เท่ากับ 99.5% (เกณฑ์ 98.0–102.0%) และ Impurities ทุกตัวอยู่ในเกณฑ์มาตรฐาน แต่ผลการทดสอบเอกลักษณ์ด้วยเครื่อง FTIR ไม่ตรงกับ Reference standard สรุปผลการประเมินคุณภาพคือข้อใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image124.png",
     "choices": [
       "ปฏิเสธการรับวัตถุดิบ เนื่องจากผลการทดสอบ FTIR ไม่สอดคล้องกับสารมาตรฐาน",
       "อนุมัติรับวัตถุดิบเพื่อใช้ในการผลิตได้ เนื่องจากค่า Assay และ Impurities ผ่านเกณฑ์มาตรฐาน",
@@ -350680,7 +350708,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างทางเคมีของ Griseofulvin การตรวจวิเคราะห์คุณภาพตามเภสัชตำรับเพื่อยืนยัน Stereochemistry และแยก Active enantiomer ออกจากไอโซเมอร์ที่ไม่ออกฤทธิ์ ต้องใช้เครื่องมือใด?",
-    "questionImage": "",
+    "questionImage": "images/pubchem/griseofulvin.png",
     "choices": [
       "Polarimeter",
       "Proton NMR Spectrometer",
@@ -350709,7 +350737,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "พิจารณาแผนผังโครงสร้างของระบบนำส่งยาผ่านผิวหนังชนิดแผ่นแปะ (Transdermal patch) [📷 มีรูปภาพประกอบ: image104.png] ซึ่งประกอบด้วยชั้นต่างๆ ได้แก่ Backing layer, Drug reservoir (ของเหลวหรือเจลบรรจุตัวยา), Rate-controlling membrane, และ Adhesive layer",
     "caseStem": "พิจารณาแผนผังโครงสร้างของระบบนำส่งยาผ่านผิวหนังชนิดแผ่นแปะ (Transdermal patch) [📷 มีรูปภาพประกอบ: image104.png] ซึ่งประกอบด้วยชั้นต่างๆ ได้แก่ Backing layer, Drug reservoir (ของเหลวหรือเจลบรรจุตัวยา), Rate-controlling membrane, และ Adhesive layer",
     "question": "ระบบนำส่งยาผ่านผิวหนังชนิดแผ่นแปะในภาพโครงสร้างข้างต้น จัดเป็นระบบแผ่นแปะประเภทใด?",
-    "questionImage": "",
+    "questionImage": "images/diagrams/transdermal_reservoir_patch.png",
     "choices": [
       "Membrane-controlled reservoir system",
       "Monolithic matrix dispersion system",
@@ -350739,7 +350767,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "พิจารณาแผนผังโครงสร้างของระบบนำส่งยาผ่านผิวหนังชนิดแผ่นแปะ (Transdermal patch) [📷 มีรูปภาพประกอบ: image104.png] ซึ่งประกอบด้วยชั้นต่างๆ ได้แก่ Backing layer, Drug reservoir (ของเหลวหรือเจลบรรจุตัวยา), Rate-controlling membrane, และ Adhesive layer",
     "caseStem": "พิจารณาแผนผังโครงสร้างของระบบนำส่งยาผ่านผิวหนังชนิดแผ่นแปะ (Transdermal patch) [📷 มีรูปภาพประกอบ: image104.png] ซึ่งประกอบด้วยชั้นต่างๆ ได้แก่ Backing layer, Drug reservoir (ของเหลวหรือเจลบรรจุตัวยา), Rate-controlling membrane, และ Adhesive layer",
     "question": "จากโครงสร้างของระบบแผ่นแปะส่งยาผ่านผิวหนังข้างต้น ตัวยาสำคัญจะถูกกักเก็บและบรรจุอยู่ในชั้นใดของโครงสร้าง?",
-    "questionImage": "",
+    "questionImage": "images/diagrams/transdermal_reservoir_patch.png",
     "choices": [
       "ชั้นกระเปาะบรรจุยา (Drug reservoir layer)",
       "ชั้นแผ่นฟิล์มลอกออกก่อนใช้งาน (Release liner)",
@@ -350827,7 +350855,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "หากต้องการควบคุมคุณภาพวัตถุดิบ Griseofulvin ให้เป็นไอโซเมอร์ที่มีโครงสร้าง 3 มิติถูกต้องตามเภสัชตำรับ ควรเลือกใช้เครื่องมือวิเคราะห์ชนิดใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image110.png",
     "choices": [
       "Polarimeter (ตรวจวัดค่า Specific Optical Rotation)",
       "Refractometer (ตรวจวัดค่า Refractive index)",
@@ -350856,7 +350884,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากข้อมูลความคงตัวและความสามารถในการละลายของยา Furosemide ซึ่งพบว่าตัวยาละลายได้ดีในสภาวะด่าง ($pH > 7.0$) และมีความคงตัวดีที่สุดในสภาวะด่างอ่อน หากต้องการเตรียมเป็นยาน้ำรับประทาน ควรเลือกสูตรตำรับในข้อใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image111.png",
     "choices": [
       "ยาน้ำใสหรืออีลิกเซอร์บัฟเฟอร์ด่างอ่อน (Elixir pH 7.5 - 8.5)",
       "ยาน้ำเชื่อมสภาวะกรดจัด (Syrup pH 3.0)",
@@ -351175,7 +351203,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "จากการวิเคราะห์โครงสร้างโมเลกุลด้วย Infrared Spectroscopy (Bruker IR Spectrum) พบพีคการดูดกลืนแสงที่เด่นลึกและแหลมคมอย่างชัดเจนที่ตำแหน่งเลขคลื่น 1685.16 cm⁻¹",
     "caseStem": "จากการวิเคราะห์โครงสร้างโมเลกุลด้วย Infrared Spectroscopy (Bruker IR Spectrum) พบพีคการดูดกลืนแสงที่เด่นลึกและแหลมคมอย่างชัดเจนที่ตำแหน่งเลขคลื่น 1685.16 cm⁻¹",
     "question": "จากข้อมูล IR spectrum ดังกล่าว พีคที่ตำแหน่ง 1685.16 cm⁻¹ แสดงถึงการสั่นของหมู่ฟังก์ชัน (Functional group) ในข้อใด",
-    "questionImage": "",
+    "questionImage": "images/diagrams/ir_spectrum_1685.png",
     "choices": [
       "-C=O",
       "-C=C-",
@@ -351233,7 +351261,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "จากการพิจารณาสูตรโครงสร้างทางเคมีของยาต้านวัณโรค Rifampicin ซึ่งมีระบบพันธะคู่สลับพันธะเดี่ยวแบบต่อเนื่อง (Conjugated double bond system) และวงแหวนแอโรมาติกที่ทำหน้าที่เป็น Chromophore ดูดกลืนแสงได้ดี",
     "caseStem": "จากการพิจารณาสูตรโครงสร้างทางเคมีของยาต้านวัณโรค Rifampicin ซึ่งมีระบบพันธะคู่สลับพันธะเดี่ยวแบบต่อเนื่อง (Conjugated double bond system) และวงแหวนแอโรมาติกที่ทำหน้าที่เป็น Chromophore ดูดกลืนแสงได้ดี",
     "question": "เครื่องมือวิเคราะห์ทางสเปกโทรสโกปีในข้อใด เหมาะสมที่สุดสำหรับการตรวจหาปริมาณตัวยาสำคัญ (Assay) ของ Rifampicin ในสารละลายตัวอย่าง",
-    "questionImage": "",
+    "questionImage": "images/pubchem/rifampicin.png",
     "choices": [
       "UV-visible spectrophotometer",
       "Infrared spectroscope",
@@ -351262,7 +351290,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "จากการตรวจวิเคราะห์ทางเภสัชกรรม ได้รับกราฟสเปกตรัมที่แสดงความสัมพันธ์ระหว่างค่าร้อยละการส่องผ่านแสง (% Transmittance) บนแกน Y และเลขคลื่น (Wavenumber, cm⁻¹) บนแกน X",
     "caseStem": "จากการตรวจวิเคราะห์ทางเภสัชกรรม ได้รับกราฟสเปกตรัมที่แสดงความสัมพันธ์ระหว่างค่าร้อยละการส่องผ่านแสง (% Transmittance) บนแกน Y และเลขคลื่น (Wavenumber, cm⁻¹) บนแกน X",
     "question": "กราฟผลการวิเคราะห์ดังกล่าว เป็นสเปกตรัมที่ให้ข้อมูลเกี่ยวกับคุณสมบัติใดของตัวอย่างยา",
-    "questionImage": "",
+    "questionImage": "images/diagrams/ir_spectrum_1685.png",
     "choices": [
       "หมู่ฟังก์ชัน",
       "มวลโมเลกุล",
@@ -351291,7 +351319,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ผลการวิเคราะห์ใดเหมาะสำหรับการระบุเอกลักษณ์ของยา phenytoin",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set1_q95.png",
     "choices": [
       "FTIR absorption spectrum",
       "UV absorption spectrum เดียว",
@@ -351320,7 +351348,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จาก spectrum ของ nicotine ที่กำหนดให้ สามารถแสดงถึงข้อมูลใดได้บ้าง (MCQ ธ.ค. 66)",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q88.png",
     "choices": [
       "Plane polarized light",
       "Molecular weight",
@@ -351494,7 +351522,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในการตรวจพิสูจน์เอกลักษณ์และหาปริมาณตัวยาสำคัญของยาเม็ด Paracetamol ตามมาตรฐานเภสัชตำรับ USP/BP ในขั้นตอนทดสอบเบื้องต้นระดับห้องปฏิบัติการทั่วไป นิยมใช้เครื่องมือวิเคราะห์ชนิดใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image71.png",
     "choices": [
       "Fluorescence spectrophotometer",
       "High Performance Liquid Chromatography",
@@ -351552,7 +351580,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "สเปกตรัมที่ได้จากการตรวจวิเคราะห์ด้วยเครื่องมืออินฟราเรดสเปกโทรสโกปี (Infrared Spectroscopy; IR) ตามมาตรฐานสากล แกน X และแกน Y ของกราฟแสดงผลคือค่าพารามิเตอร์ใดตามลำดับ",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image76.png",
     "choices": [
       "แกน X คือ Absorbance และแกน Y คือ Wavelength",
       "แกน X คือ Percent Transmittance และแกน Y คือ Wavenumber",
@@ -351581,7 +351609,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "เครื่องมือวิเคราะห์ทางเคมีชนิดใดที่สามารถระบุมวลโมเลกุลที่แม่นยำ (Accurate molecular weight) และรูปแบบการแตกหักของโครงสร้างโมเลกุล (Fragmentation pattern) เพื่อใช้ในการยืนยันโครงสร้างทางเคมีของสารสังเคราะห์และสารสกัดสมุนไพร",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image82.png",
     "choices": [
       "UV-Vis spectrophotometer",
       "Mass spectrometer",
@@ -351610,7 +351638,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างโมเลกุลของยา Griseofulvin ซึ่งมี Chiral centers ในโครงสร้าง การตรวจสอบควบคุมคุณภาพในข้อใดช่วยยืนยันเอกลักษณ์เฉพาะของโครงสร้างสเตอริโอไอโซเมอร์ที่ออกฤทธิ์ทางชีวภาพ (Active stereoisomer)",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image87.png",
     "choices": [
       "Refractive index (ดัชนีหักเหของแสง)",
       "Infrared (IR) spectroscopy",
@@ -351639,7 +351667,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากการตรวจวิเคราะห์สารด้วยเทคนิค Infrared (IR) spectroscopy พบพีคการดูดกลืนแสงที่ชัดเจนและรุนแรงที่เลขคลื่น 1685.16 cm⁻¹ พีคดังกล่าวแสดงถึงการสั่นของพันธะเคมีหรือหมู่ฟังก์ชันใดในโครงสร้างโมเลกุล",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image88.png",
     "choices": [
       "หมู่คาร์บอนิล (-C=O stretch)",
       "พันธะคู่ระหว่างคาร์บอน (-C=C- stretch)",
@@ -351668,7 +351696,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างโมเลกุลของยาต้านวัณโรค Rifampicin ซึ่งมีระบบพันธะคู่คอนจูเกตขนาดใหญ่ (Extensive conjugated chromophore) และสารละลายมีสีส้มแดงเข้มชัดเจน เครื่องมือวิเคราะห์สเปกโทรสโกปีชนิดใดเหมาะสมที่สุดในการหาปริมาณยาสำคัญได้อย่างสะดวกรวดเร็วตามกฎของ Beer-Lambert",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image92.png",
     "choices": [
       "UV-Visible Spectrophotometer",
       "Fourier-Transform Infrared Spectrometer (FT-IR)",
@@ -351697,7 +351725,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากข้อมูลสเปกตรัมของเครื่องมือวิเคราะห์ที่กำหนดให้ในภาพ (เครื่องมือ A แสดงสัญญาณเคมิคอลชิฟต์ของไฮโดรเจน/คาร์บอน, เครื่องมือ B แสดงการแตกตัวของไอออนตามอัตราส่วนมวลต่อประจุ m/z, เครื่องมือ C แสดงการดูดกลืนรังสีอินฟราเรดของหมู่ฟังก์ชัน) การตรวจวิเคราะห์ด้วยเครื่องมือคู่ใดร่วมกันที่สามารถนำมาใช้ระบุมวลโมเลกุลที่แน่นอนและพิสูจน์โครงสร้างทางเคมีที่สมบูรณ์ของสารได้อย่างชัดเจนที่สุด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image96.png",
     "choices": [
       "เครื่องมือ A เท่านั้น",
       "เครื่องมือ B เท่านั้น",
@@ -351755,7 +351783,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างทางเคมีของยา Griseofulvin ซึ่งมี chiral center การตรวจสอบคุณภาพทางเภสัชวิเคราะห์หัวข้อใดที่ใช้ตรวจวัดคุณสมบัติเฉพาะที่เกี่ยวข้องกับ optical isomer ที่ออกฤทธิ์ทางชีวภาพ",
-    "questionImage": "",
+    "questionImage": "images/pubchem/griseofulvin.png",
     "choices": [
       "1H-NMR",
       "Polarimeter",
@@ -351958,7 +351986,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากการพิจารณาคุณสมบัติโครงสร้างของยา febuxostat วิธีการข้อใด ไม่เหมาะสมที่สุด ในการพัฒนาวิธีวิเคราะห์เพื่อควบคุมคุณภาพยา (หาปริมาณตัวยาสำคัญ หรือ พิสูจน์อัตลักษณ์)",
-    "questionImage": "",
+    "questionImage": "images/pubchem/febuxostat.png",
     "choices": [
       "HPLC-UV",
       "Mass spectrometry",
@@ -352190,7 +352218,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "พิจารณาจากโครงสร้างของโมเลกุลยาที่มี Chiral center (สาร chiral molecule ที่เป็น single enantiomer) หากต้องการตรวจสอบและควบคุมสัดส่วนการปนเปื้อนของ enantiomer อีกรูปหนึ่ง (chiral impurity) ในปริมาณน้อยอย่างแม่นยำ หัวข้อการทดสอบใดมีความเหมาะสมและจำเพาะที่สุดสำหรับการควบคุมคุณภาพยานี้",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p25_img3.png",
     "choices": [
       "Optical rotation",
       "Enantiomeric purity",
@@ -353289,19 +353317,19 @@ window.QUIZ_OFFLINE_DB = [
     "topic": "3. Spectroscopy & Optics",
     "subtopic": "3.5 Refractometry",
     "track": "Product",
-    "caseContext": "ฝ่าย QC ตรวจสอบความเข้มข้นของน้ำเชื่อมซูโครส (Simple Syrup) ด้วยเทคนิค Refractometry ที่ $20^\\\\circ\\\\text{C}$ โดยใช้แสง Sodium D-line ($\\\\lambda = 589\\\\text{ nm}$) พบว่าสารละลายมาตรฐานซูโครสความเข้มข้น $50^\\\\circ\\\\text{Brix}$ มีค่า $n_D^{20} = 1.4200$ และ $60^\\\\circ\\\\text{Brix}$ มีค่า $n_D^{20} = 1.4420$ เมื่อวัดตัวอย่างยาน้ำเชื่อมจากสายการผลิตได้ค่า $n_D^{20} = 1.4354$",
-    "caseStem": "ฝ่าย QC ตรวจสอบความเข้มข้นของน้ำเชื่อมซูโครส (Simple Syrup) ด้วยเทคนิค Refractometry ที่ $20^\\\\circ\\\\text{C}$ โดยใช้แสง Sodium D-line ($\\\\lambda = 589\\\\text{ nm}$) พบว่าสารละลายมาตรฐานซูโครสความเข้มข้น $50^\\\\circ\\\\text{Brix}$ มีค่า $n_D^{20} = 1.4200$ และ $60^\\\\circ\\\\text{Brix}$ มีค่า $n_D^{20} = 1.4420$ เมื่อวัดตัวอย่างยาน้ำเชื่อมจากสายการผลิตได้ค่า $n_D^{20} = 1.4354$",
-    "question": "ตัวอย่างยาน้ำเชื่อมมีความเข้มข้นประมาณกี่องศาบริกซ์ ($^\\\\circ\\\\text{Brix}$) และข้อใดกล่าวถูกต้องเกี่ยวกับผลของความยาวคลื่นแสงต่อค่า refractive index ($n$)",
+    "caseContext": "ฝ่าย QC ตรวจสอบความเข้มข้นของน้ำเชื่อมซูโครส (Simple Syrup) ด้วยเทคนิค Refractometry ที่ $20^\\circ\\text{C}$ โดยใช้แสง Sodium D-line ($\\lambda = 589\\text{ nm}$) พบว่าสารละลายมาตรฐานซูโครสความเข้มข้น $50^\\circ\\text{Brix}$ มีค่า $n_D^{20} = 1.4200$ และ $60^\\circ\\text{Brix}$ มีค่า $n_D^{20} = 1.4420$ เมื่อวัดตัวอย่างยาน้ำเชื่อมจากสายการผลิตได้ค่า $n_D^{20} = 1.4354$",
+    "caseStem": "ฝ่าย QC ตรวจสอบความเข้มข้นของน้ำเชื่อมซูโครส (Simple Syrup) ด้วยเทคนิค Refractometry ที่ $20^\\circ\\text{C}$ โดยใช้แสง Sodium D-line ($\\lambda = 589\\text{ nm}$) พบว่าสารละลายมาตรฐานซูโครสความเข้มข้น $50^\\circ\\text{Brix}$ มีค่า $n_D^{20} = 1.4200$ และ $60^\\circ\\text{Brix}$ มีค่า $n_D^{20} = 1.4420$ เมื่อวัดตัวอย่างยาน้ำเชื่อมจากสายการผลิตได้ค่า $n_D^{20} = 1.4354$",
+    "question": "ตัวอย่างยาน้ำเชื่อมมีความเข้มข้นประมาณกี่องศาบริกซ์ ($^\\circ\\text{Brix}$) และข้อใดกล่าวถูกต้องเกี่ยวกับผลของความยาวคลื่นแสงต่อค่า refractive index",
     "questionImage": "",
     "choices": [
-      "$53^\\\\circ\\\\text{Brix}$ และค่า $n$ จะเพิ่มขึ้นเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\\\text{ nm}$)",
-      "$57^\\\\circ\\\\text{Brix}$ และค่า $n$ จะเพิ่มขึ้นเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\\\text{ nm}$)",
-      "$57^\\\\circ\\\\text{Brix}$ และค่า $n$ จะลดลงเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\\\text{ nm}$)",
-      "$55^\\\\circ\\\\text{Brix}$ และค่า $n$ จะลดลงเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\\\text{ nm}$)",
-      "$53^\\\\circ\\\\text{Brix}$ และค่า $n$ จะไม่ขึ้นกับความยาวคลื่นของแสงแต่ขึ้นกับอุณหภูมิเท่านั้น"
+      "$53^\\circ\\text{Brix}$ และค่า $n$ จะเพิ่มขึ้นเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\text{ nm}$)",
+      "$57^\\circ\\text{Brix}$ และค่า $n$ จะเพิ่มขึ้นเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\text{ nm}$)",
+      "$57^\\circ\\text{Brix}$ และค่า $n$ จะลดลงเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\text{ nm}$)",
+      "$55^\\circ\\text{Brix}$ และค่า $n$ จะลดลงเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\text{ nm}$)",
+      "$53^\\circ\\text{Brix}$ และค่า $n$ จะไม่ขึ้นกับความยาวคลื่นของแสงแต่ขึ้นกับอุณหภูมิเท่านั้น"
     ],
     "answer": 2,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. $57^\\\\circ\\\\text{Brix}$ และค่า $n$ จะเพิ่มขึ้นเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\\\text{ nm}$)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณความเข้มข้นเชิงเส้นได้จาก $\\\\%\\\\text{Brix} = 50 + \\\\frac{1.4354 - 1.4200}{1.4420 - 1.4200} \\\\times (60 - 50) = 50 + \\\\frac{0.0154}{0.0220} \\\\times 10 = 57^\\\\circ\\\\text{Brix}$ (คิดเป็น $\\\\%\\\\text{w/w}$ ของ total soluble solids) และตามหลักการ optical dispersion เมื่อความยาวคลื่นแสง $\\\\lambda$ สั้นลง ค่า refractive index ($n$) จะเพิ่มขึ้น จึงต้องกำหนดมาตรฐานที่ $\\\\lambda = 589\\\\text{ nm}$ เสมอ<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: คำนวณระยะห่างจากจุดอ้างอิงสลับฝั่ง ($60 - 7 = 53^\\\\circ\\\\text{Brix}$) ทำให้ค่าความเข้มข้นผิดพลาดแม้หลักการความยาวคลื่นจะถูก<br>• ข้อ ค.: คำนวณ $57^\\\\circ\\\\text{Brix}$ ถูกต้อง แต่ระบุแนวโน้ม optical dispersion กลับด้าน เนื่องจากแสงความยาวคลื่นสั้นมีค่า $n$ สูงกว่าแสงความยาวคลื่นยาว<br>• ข้อ ง.: ประมาณค่ากึ่งกลางช่วงเป็น $55^\\\\circ\\\\text{Brix}$ โดยไม่ได้คำนวณสัดส่วน และระบุผลของความยาวคลื่นต่อค่า $n$ ผิดทิศทาง<br>• ข้อ จ.: คำนวณความเข้มข้นผิดเป็น $53^\\\\circ\\\\text{Brix}$ และค่า $n$ ขึ้นกับทั้งอุณหภูมิและความยาวคลื่นของแสงที่ใช้ในการวัด",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. $57^\\circ\\text{Brix}$ และค่า $n$ จะเพิ่มขึ้นเมื่อใช้แสงที่มีความยาวคลื่นสั้นลง (เช่น $486\\text{ nm}$)<br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณความเข้มข้นเชิงเส้นได้จาก $\\%\\text{Brix} = 50 + \\frac{1.4354 - 1.4200}{1.4420 - 1.4200} \\times (60 - 50) = 50 + \\frac{0.0154}{0.0220} \\times 10 = 57^\\circ\\text{Brix}$ และตามหลักการ optical dispersion เมื่อความยาวคลื่นแสง $\\lambda$ สั้นลง ค่า refractive index ($n$) จะเพิ่มขึ้น<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: คำนวณความเข้มข้นผิดพลาด แม้หลักการความยาวคลื่นจะถูกต้อง<br>• ข้อ ค.: คำนวณความเข้มข้นถูกต้อง แต่ระบุแนวโน้ม optical dispersion กลับด้าน เนื่องจากแสงความยาวคลื่นสั้นมีค่า $n$ สูงกว่า<br>• ข้อ ง.: ประมาณค่ากึ่งกลางช่วงโดยไม่ได้คำนวณสัดส่วน และระบุผลของความยาวคลื่นต่อค่า $n$ ผิดทิศทาง<br>• ข้อ จ.: คำนวณความเข้มข้นผิด และค่า $n$ ขึ้นกับทั้งความยาวคลื่นและอุณหภูมิ",
     "answerImage": "",
     "note": "",
     "examType": "แบบฝึกหัด",
@@ -353321,7 +353349,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างทางเคมีของยา Hydrochlorothiazide (HCTZ) สามารถวิเคราะห์เอกลักษณ์ของหมู่ฟังก์ชันและพันธะเคมีในโมเลกุลได้ดีที่สุดด้วยวิธีใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/hydrochlorothiazide.png",
     "choices": [
       "Infrared (IR) Spectroscopy (ดู Fingerprint region และหมู่ฟังก์ชัน)",
       "Thin Layer Chromatography (TLC)",
@@ -353504,7 +353532,7 @@ window.QUIZ_OFFLINE_DB = [
       "+108.0°"
     ],
     "answer": 2,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. -108.0°<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามสมการ Specific rotation ของ USP <781> สำหรับสารละลาย คือ $[\\alpha]_D^{25} = \\frac{100 \\times \\alpha}{l \\times c}$ โดยความยาวหลอด $l$ ต้องใช้หน่วย decimeter ($200\\text{ mm} = 20\\text{ cm} = 2.0\\text{ dm}$) และความเข้มข้น $c$ ในหน่วย $\\text{g/100 mL}$ คือ $c = \\frac{1.25\\text{ g}}{25.0\\text{ mL}} \\times 100 = 5.0\\text{ g/100 mL}$ แทนค่าได้ $[\\alpha]_D^{25} = \\frac{100 \\times (-10.80)}{2.0 \\times 5.0} = -108.0^\\circ$<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เกิดจากการลืมแปลงความยาวหลอดจาก $200\\text{ mm}$ ($2.0\\text{ dm}$) โดยนำไปแทนค่าเป็น $l = 1.0\\text{ dm}$ ทำให้ค่าสูงเกินจริง 2 เท่า<br>• ข้อ ค.: เกิดจากการคำนวณความเข้มข้นผิดเป็น $10.0\\text{ g/100 mL}$ หรือหารด้วยแฟกเตอร์ 2 เกินมาอีกหนึ่งครั้ง<br>• ข้อ ง.: เกิดจากการนำความยาวหลอด $l = 20\\text{ cm}$ มาแทนค่าโดยตรงโดยไม่ได้แปลงเป็นหน่วย $\\text{dm}$ ($\\frac{100 \\times (-10.80)}{20 \\times 5.0} = -10.8^\\circ$)<br>• ข้อ จ.: เกิดจากการละเลยเครื่องหมายลบของสารกลุ่ม Levorotatory ซึ่งหมุนระนาบแสงโพลาไรซ์ไปทางซ้าย (ทวนเข็มนาฬิกา)",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. -108.0°<br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามสมการ Specific rotation ของ USP สำหรับสารละลาย คือ $[\\alpha]_D^{25} = \\frac{100 \\times \\alpha}{l \\times c}$ โดยความยาวหลอด $l$ ต้องใช้หน่วย decimeter ($200\\text{ mm} = 2.0\\text{ dm}$) และความเข้มข้น $c$ ในหน่วย $\\text{g/100 mL}$ คือ $c = \\frac{1.25\\text{ g}}{25.0\\text{ mL}} \\times 100 = 5.0\\text{ g/100 mL}$ แทนค่าได้ $[\\alpha]_D^{25} = \\frac{100 \\times (-10.80)}{2.0 \\times 5.0} = -108.0^\\circ$<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เกิดจากการลืมแปลงความยาวหลอดจาก $200\\text{ mm}$ ($2.0\\text{ dm}$) โดยนำไปแทนค่าเป็น $l = 1.0\\text{ dm}$ ทำให้ค่าสูงเกินจริง 2 เท่า<br>• ข้อ ค.: เกิดจากการคำนวณความเข้มข้นผิดเป็น $10.0\\text{ g/100 mL}$ หรือหารด้วยแฟกเตอร์ 2 เกินมาอีกหนึ่งครั้ง<br>• ข้อ ง.: เกิดจากการนำความยาวหลอด $l = 20\\text{ cm}$ มาแทนค่าโดยตรงโดยไม่ได้แปลงเป็นหน่วย $\\text{dm}$ ($\\frac{100 \\times (-10.80)}{20 \\times 5.0} = -10.8^\\circ$)<br>• ข้อ จ.: เกิดจากการละเลยเครื่องหมายลบของสารกลุ่ม Levorotatory ซึ่งหมุนระนาบแสงโพลาไรซ์ไปทางซ้าย (ทวนเข็มนาฬิกา)",
     "answerImage": "",
     "note": "",
     "examType": "ข้อสอบจำลอง",
@@ -353669,7 +353697,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างทางเคมี L-dopa ถูกเปลี่ยนเป็น dopamine ในร่างกายด้วยปฏิกิริยาใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/ldopa_to_dopamine.png",
     "choices": [
       "Decarboxylation",
       "Demethylation",
@@ -356047,7 +356075,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[กรณีศึกษา]\nGriseofulvin มี chiral centers ในโครงสร้างและมีฤทธิ์ทางชีวภาพจำเพาะตาม stereochemistry",
     "caseStem": "[กรณีศึกษา]\nGriseofulvin มี chiral centers ในโครงสร้างและมีฤทธิ์ทางชีวภาพจำเพาะตาม stereochemistry",
     "question": "จากโครงสร้างของ griseofulvin การตรวจสอบคุณภาพใด ทำให้ได้ลักษณะเฉพาะที่ออกฤทธิ์ (optical isomer / active enantiomer)",
-    "questionImage": "",
+    "questionImage": "images/pubchem/griseofulvin.png",
     "choices": [
       "Refractive Index",
       "IR",
@@ -356627,7 +356655,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จงประเมิน Certificate of Analysis (CoA) ของยา favipiravir ขนาด 200 mg (MCQ ธ.ค. 66)",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q91.png",
     "choices": [
       "ผ่านเกณฑ์ทุกข้อ",
       "ไม่ผ่าน เนื่องจากปริมาณสารสำคัญไม่อยู่ในช่วงมาตรฐาน",
@@ -356772,7 +356800,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากกราฟการสลายตัวของยาชนิดหนึ่ง ข้อใดคืออันดับปฏิกิริยาของยาชนิดนี้ (MCQ ธ.ค. 66)",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q119.png",
     "choices": [
       "Zero order",
       "First order",
@@ -357352,7 +357380,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากกราฟความสัมพันธ์ระหว่างค่าคงที่อัตราการสลายตัวของยาในรูป log k กับค่า pH ของสารละลาย (pH-rate profile) ข้อใดต่อไปนี้กล่าวถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image24.png",
     "choices": [
       "กราฟนี้แสดงความสัมพันธ์ของความสามารถในการละลาย (Solubility) กับ pH",
       "ปฏิกิริยาการสลายตัวของยานี้เป็นปฏิกิริยาอันดับศูนย์ (Zero-order reaction) ในทุกช่วง pH",
@@ -357874,7 +357902,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างทางเคมีของโมเลกุลยาที่แสดงในภาพ ซึ่งมีหมู่ฟังก์ชัน Ester เป็นแกนหลักสำคัญในโครงสร้าง ปฏิกิริยาการสลายตัวทางเคมี (Chemical degradation pathway) ที่มีโอกาสเกิดขึ้นได้ง่ายที่สุดเมื่อสัมผัสกับน้ำหรือความชื้นคือปฏิกิริยาใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image98.png",
     "choices": [
       "Hydrolysis",
       "Oxidation",
@@ -358251,7 +358279,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากตารางผลการทดสอบความคงตัวของยาสำเร็จรูป โดยกำหนดให้เกณฑ์มาตรฐานปริมาณตัวยาสำคัญไม่ต่ำกว่า 90.0% of label claim (%LA): ข้อมูลพบว่า ที่ 3 เดือนได้ 101%, ที่ 6 เดือนได้ 99%, ที่ 1 ปีได้ 98%, ที่ 2 ปีได้ 88%, ที่ 3 ปีได้ 87% ยานี้จะมีอายุการเก็บรักษา (shelf-life) ได้นานเท่าใดตามเกณฑ์เภสัชตำรับ",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image107.png",
     "choices": [
       "3 เดือน",
       "6 เดือน",
@@ -358309,7 +358337,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากใบรับรองผลการวิเคราะห์ (COA) ของยา Cloxacillin capsules: Appearance ผ่าน, Identification ผ่าน, Assay ได้ 99.0% (เกณฑ์ 90.0 ถึง 120.0%), Average weight ผ่าน, Weight variation %RSD ได้ 5.0% (เกณฑ์ไม่เกิน ±7.5%), Disintegration ได้ 8 นาที (เกณฑ์ไม่เกิน 15 นาที), Dissolution ทุกหน่วยมากกว่า 80% ที่ 45 นาที (เกณฑ์ Q = 75%), Water content ได้ 4.2% (เกณฑ์ไม่เกิน 5.0%) ดังภาพ ข้อใดสรุปผลการวิเคราะห์ได้ถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image108.png",
     "choices": [
       "ยาผ่านเกณฑ์การทดสอบคุณภาพในทุกหัวข้อ",
       "การแตกตัวไม่ผ่าน เพราะใช้เวลาน้อยกว่า 15 นาที",
@@ -358976,7 +359004,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากใบรายงานผลการวิเคราะห์ (Certificate of Analysis: COA) ของยาเม็ดทั่วไป ข้อใดกล่าวถึงหลักการอ่านและแปลผลที่ถูกต้อง?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image124.png",
     "choices": [
       "ผลการทดสอบ Dissolution จะตัดสินว่าผ่านเกณฑ์ในการทดสอบขั้นแรก (S1) ได้ทันทีเมื่อค่าเฉลี่ยของยาทั้ง 6 เม็ดมากกว่าหรือเท่ากับ Q",
       "ผลการทดสอบ Disintegration จะถือว่าผ่านเกณฑ์หากเม็ดยาทั้งหมดละลายจนเป็นสารละลายใสไม่มีตะกอนภายในเวลาที่กำหนด",
@@ -359092,7 +359120,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากกราฟแสดงจลนศาสตร์การเสื่อมสลายของสารละลาย Losartan เมื่อได้รับแสงอย่างต่อเนื่อง พบว่าความเข้มข้นของ Losartan ลดลงแบบเอ็กซ์โพเนนเชียลตามเวลา และมีสารสลายตัว (Degradation products Compound 2 และ 3) เพิ่มขึ้นอย่างเป็นสัดส่วน ข้อสรุปใดถูกต้องที่สุดเกี่ยวกับอันดับของปฏิกิริยานี้",
-    "questionImage": "",
+    "questionImage": "images/mock2_rxcu83/page_1_Im1.png",
     "choices": [
       "การเสื่อมสลายของยา Losartan เป็นไปตามปฏิกิริยาอันดับศูนย์ (Zero-order kinetics)",
       "การเสื่อมสลายของยา Losartan ไม่เป็นไปตามปฏิกิริยาอันดับศูนย์ (Non zero-order kinetics)",
@@ -359150,7 +359178,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพ แสดงภาชนะบรรจุที่มีแถบพลาสติกหดรัดฝาขวด (Shrink band / Tear-strip) ซึ่งจะฉีกขาดเมื่อมีการเปิด จัดเป็นภาชนะบรรจุชนิดใด\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p28_img1.png\">",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p28_img1.png",
     "choices": [
       "Tight container",
       "Well-closed container",
@@ -361766,7 +361794,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ตำรับ Aluminum hydroxide (AH) gel ปริมาตร 100 mL มีปริมาณเทียบเท่ากับ Aluminum oxide อยู่ 4 g หากต้องการเตรียมตำรับ AH gel ปริมาตร 500 mL โดยใช้วัตถุดิบ Aluminum hydroxide compressed gel (AHC compressed gel) ที่มี Aluminum oxide อยู่ 10% w/w จะต้องใช้วัตถุดิบ AHC compressed gel ปริมาณกี่กรัม",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image10.png",
     "choices": [
       "20 g",
       "200 g",
@@ -362027,7 +362055,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "สารละลาย Adrenaline (Epinephrine) ความเข้มข้น 0.01% w/v มีความหมายตรงกับความเข้มข้นในข้อใดต่อไปนี้",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image26.png",
     "choices": [
       "0.1 mg/mL (หรืออัตราส่วน 1:10,000)",
       "1.0 mg/mL (หรืออัตราส่วน 1:1,000)",
@@ -362056,7 +362084,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "หากผู้ป่วยได้รับยา Aminophylline ทางหลอดเลือดดำ (IV) วัดระดับยาในเลือดเริ่มต้นได้ 68 mcg/ml ถ้า Aminophylline มี Half-life เท่ากับ 7 ชั่วโมง อยากทราบว่าจะมีระดับยาเหลือเท่าใดเมื่อเวลาผ่านไป 28 ชั่วโมง",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image68.png",
     "choices": [
       "2.125 mcg/ml",
       "4.25 mcg/ml",
@@ -362143,7 +362171,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อมูลการทดสอบความสม่ำเสมอของหน่วยยา (Uniformity of dosage units) ของยาเม็ด Meloxicam 10 mg ตามข้อกำหนด USP บท 905 ในขั้นที่ 1 (จำนวน 10 เม็ด) พบว่ามีค่าเฉลี่ยของปริมาณตัวยาสำคัญเท่ากับ 99.5% ของฉลาก อยากทราบว่าค่าตัวแปร k และค่าเป้าหมาย M ที่ต้องนำมาใช้คำนวณหาค่าการยอมรับ (Acceptance Value; AV) มีค่าเท่าใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image74.png",
     "choices": [
       "k เท่ากับ 2.4 และ M เท่ากับ 98.5%",
       "k เท่ากับ 2.4 และ M เท่ากับ 101.5%",
@@ -362230,7 +362258,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "การวิเคราะห์ปริมาณตัวยาสำคัญในยาเม็ด A (ระบุความแรง 40 มิลลิกรัมต่อเม็ด) โดยสุ่มตัวอย่างยาเม็ด A จำนวน 20 เม็ดมาชั่งน้ำหนักรวมได้ 1.000 กรัม จากนั้นนำมาบดเป็นผงละเอียดแล้วชั่งผงยามา 0.0125 กรัม นำมาละลายและปรับปริมาตรเป็น 100 มิลลิลิตร แล้วปิเปตต์สารละลายมา 1 มิลลิลิตร มาเจือจางเป็น 10 มิลลิลิตร เพื่อวัดค่าการดูดกลืนแสง จากสมการเส้นมาตรฐาน $y = 0.05x$ พบว่าตัวอย่างมีความเข้มข้นที่วัดได้เท่ากับ 11 ไมโครกรัมต่อมิลลิลิตร อยากทราบว่ายานี้มีปริมาณตัวยาสำคัญคิดเป็นกี่เปอร์เซ็นต์ของที่ระบุบนฉลาก (% Label amount)",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image79.png",
     "choices": [
       "120%",
       "110%",
@@ -362317,7 +362345,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ผงยา X หนัก 150 มิลลิกรัม ตรวจวิเคราะห์พบว่ามีปริมาณตัวยาสำคัญอยู่ 142 มิลลิกรัม และมีปริมาณความชื้น (Water content) เท่ากับ 4.72% อยากทราบว่าผงยานี้มีปริมาณตัวยาสำคัญคิดเทียบกับน้ำหนักแห้งปราศจากน้ำ (on the dried basis) เท่ากับกี่เปอร์เซ็นต์",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image84.png",
     "choices": [
       "90.4%",
       "94.7%",
@@ -362375,7 +362403,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากข้อกำหนด USP Monograph: Acyclovir contains not less than 98.5 percent and not more than 101.0 percent of C8H11N5O3, calculated on the anhydrous basis. หากนำผงตัวอย่างมาชั่งหนัก 150 mg ตรวจพบปริมาณ Acyclovir เท่ากับ 140 mg และมีความชื้น (Water content) เท่ากับ 4.27% ตัวอย่างนี้ผ่านเกณฑ์มาตรฐานหรือไม่ และมีปริมาณร้อยละของตัวยาสำคัญต่อน้ำหนักผงแห้งเท่าใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image86.png",
     "choices": [
       "ผ่านเกณฑ์มาตรฐาน เพราะมีปริมาณตัวยาสำคัญ 98.8% on anhydrous basis",
       "ผ่านเกณฑ์มาตรฐาน เพราะมีปริมาณตัวยาสำคัญ 99.6% on anhydrous basis",
@@ -362462,7 +362490,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ตามเกณฑ์มาตรฐาน USP monograph ระบุว่า Acyclovir contains not less than 98.0 percent and not more than 101.0 percent of C8H11N5O3, calculated on the anhydrous basis. หากชั่งผงตัวอย่างยามาหนัก 150 mg ตรวจพบปริมาณ Acyclovir เท่ากับ 140 mg และมีความชื้น 4.27% จงคำนวณหาร้อยละของปริมาณ Acyclovir ต่อน้ำหนักผงแห้ง (Anhydrous basis)",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image86.png",
     "choices": [
       "90.00%",
       "90.40%",
@@ -363245,7 +363273,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากข้อมูลการควบคุมคุณภาพยาเม็ดขนาด 400 mg ซึ่งกำหนดเกณฑ์มาตรฐาน % Labeled amount อยู่ที่ 97.0% - 101.0% เมื่อนำตัวอย่าง 2 รุ่นการผลิตมาตรวจหาปริมาณตัวยาสำคัญ (Assay) พบว่า Lot 1 ตรวจพบ 390 mg และ Lot 2 ตรวจพบ 385 mg ข้อใดต่อไปนี้สรุปถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image118.png",
     "choices": [
       "Lot 1 ผ่านเกณฑ์มาตรฐาน และ Lot 2 ผ่านเกณฑ์มาตรฐาน",
       "Lot 1 ผ่านเกณฑ์มาตรฐาน และ Lot 2 ไม่ผ่านเกณฑ์มาตรฐาน",
@@ -363303,7 +363331,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จงคำนวณหาค่า Required HLB (rHLB) ของสูตรตำรับครีมหรืออิมัลชันต่อไปนี้\nRx.\nMineral Oil: 30 g (rHLB = 12)\nWool fat: 1.5 g (rHLB = 10)\nCetyl alcohol: 1.0 g (rHLB = 15)\nEmulsifier: qs\nWater: qs ad 90 mL",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image145.png",
     "choices": [
       "10",
       "12",
@@ -363332,7 +363360,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "หากต้องการเตรียมอิมัลชันที่มีค่า rHLB เป้าหมายเท่ากับ 12.0 โดยการเลือกใช้สารลดแรงตึงผิวคู่ผสมระหว่าง Tween (HLB = 14.9) และ Span (HLB = 4.7) จะต้องผสมสารลดแรงตึงผิวทั้งสองตัวในอัตราส่วน (Tween:Span) เท่าใด?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image146.png",
     "choices": [
       "Tween:Span = 7.3 : 2.9",
       "Tween:Span = 2.9 : 7.3",
@@ -363361,7 +363389,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในการจัดเตรียมตำรับยาเหน็บช่องคลอดจำนวน 10 แท่ง แต่ละแท่งประกอบด้วยตัวยาสำคัญ 200 mg หากพิมพ์ยาเหน็บนี้มีน้ำหนักเมื่อหล่อด้วยยาพื้นโกโก้บัตเตอร์ (Cocoa butter) บริสุทธิ์เท่ากับ 2.0 กรัมต่อแท่ง กำหนดให้ค่าแทนที่ (Displacement value: DV) ของตัวยาสำคัญเทียบกับโกโก้บัตเตอร์เท่ากับ 0.8 โกโก้บัตเตอร์มีค่า Specific gravity เท่ากับ 0.92 และยาพื้น PEG Base ที่นำมาใช้จริงมีค่า Specific gravity เท่ากับ 1.25 จะต้องชั่งใช้ยาพื้น PEG Base กี่กรัมต่อยาเหน็บ 1 แท่ง?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image149.png",
     "choices": [
       "2.19 g",
       "2.38 g",
@@ -365833,6 +365861,35 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "5. Pharmaceutical Calc::175",
+    "sheetName": "5. Pharmaceutical Calc",
+    "itemNo": 173,
+    "category": "6. Hematologic",
+    "topic": "6. Hematologic",
+    "subtopic": "6.1 Anemia",
+    "track": "Clinic",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "4% w/v Ferrous sulfate syrup จำนวน 5 mL จะมีปริมาณ elemental iron (ธาตุเหล็กอิสระ) ที่ผู้ป่วยได้รับเท่ากับเท่าใด (กำหนดให้ atomic weight: Fe = 56, S = 32, O = 16, H = 1 และน้ำหนักโมเลกุลของ $FeSO_4 \\cdot 7H_2O = 278$)",
+    "questionImage": "",
+    "choices": [
+      "20 mg",
+      "40 mg",
+      "56 mg",
+      "100 mg",
+      "200 mg"
+    ],
+    "answer": 2,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 2. 40 mg<br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณจากความเข้มข้น 4% w/v Ferrous sulfate หมายถึงมีตัวยา 4 g ใน 100 mL ดังนั้นใน 5 mL จะมีตัวยา $4 \\times \\frac{5}{100} = 0.2$ g หรือ 200 mg ของเกลือ $FeSO_4 \\cdot 7H_2O$ เมื่อคำนวณปริมาณ elemental iron จากสัดส่วนน้ำหนักโมเลกุล $\\frac{56}{278} \\times 200 \\text{ mg} \\approx 40.28$ mg หรือคิดเป็นร้อยละ 20 ของเกลือ จะได้ประมาณ 40 mg<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 1. (20 mg): เป็นค่าที่คำนวณผิดพลาดโดยคิดปริมาณเกลือเป็นครึ่งหนึ่งหรือคำนวณสัดส่วนผิด<br>• ข้อ 2. (40 mg): เป็นปริมาณ elemental iron ที่ถูกต้องจากการคำนวณตามสัดส่วนน้ำหนักโมเลกุลของเกลือเฟอรัสซัลเฟตเฮปตาไฮเดรตในปริมาตร 5 mL<br>• ข้อ 3. (56 mg): เป็นค่า atomic weight ของธาตุเหล็ก (Fe) โดยตรง ไม่ใช่มูลค่าของธาตุเหล็กในตำรับ<br>• ข้อ 4. (100 mg): เป็นค่าตัวเลขลวงจากการคำนวณคลาดเคลื่อน ไม่สอดคล้องกับสัดส่วนความเข้มข้น<br>• ข้อ 5. (200 mg): เป็นปริมาณเกลือ Ferrous sulfate heptahydrate ทั้งหมดใน 5 mL ไม่ใช่ปริมาณธาตุเหล็กอิสระ (elemental iron)",
+    "answerImage": "",
+    "note": "[ย้ายจาก 1. Musculoskeleton::315]",
+    "examType": "แบบฝึกหัด",
+    "examYear": "พื้นฐาน",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "6. Solid Dosage Forms::3",
     "sheetName": "6. Solid Dosage Forms",
     "itemNo": 1,
@@ -367525,7 +367582,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "การทดสอบการละลาย (Dissolution test) ตามเภสัชตำรับ USP <711> ที่กำหนดให้ทดสอบ 2 ขั้นตอน ได้แก่ Acid stage (สภาวะกรด 2 ชั่วโมง) แล้วตามด้วย Buffer stage (pH 6.8) เป็นการทดสอบสำหรับยารูปแบบใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image75.png",
     "choices": [
       "Immediate-release tablets",
       "Extended-release tablets",
@@ -368801,7 +368858,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากรูปภาพแสดงโครงสร้างภาคตัดขวางของเม็ด Omeprazole enteric-coated pellet ส่วนประกอบชั้นที่ 1, ชั้นที่ 2 และชั้นที่ 3 เรียงลำดับจากชั้นในสุดไปสู่ชั้นนอกสุดคือข้อใด?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image106.png",
     "choices": [
       "ชั้นที่ 1: Omeprazole drug core / ชั้นที่ 2: HPMC subcoating barrier / ชั้นที่ 3: Methacrylic acid enteric coat",
       "ชั้นที่ 1: HPMC subcoating barrier / ชั้นที่ 2: Omeprazole drug core / ชั้นที่ 3: Methacrylic acid enteric coat",
@@ -369178,7 +369235,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ระบบนำส่งยาในรูปภาพ ที่ประกอบด้วย Semi-permeable membrane, Drug layer, Push layer และ Laser-drilled orifice จัดเป็นระบบนำส่งยาชนิดควบคุมการปลดปล่อยแบบใด?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image113.png",
     "choices": [
       "ระบบปั๊มออสโมติกชนิดผลักดันสองชั้น (Osmotic-controlled release system / Push-Pull Osmotic Pump: OROS)",
       "ระบบเมทริกซ์ชนิดไม่ละลายน้ำ (Insoluble inert matrix system)",
@@ -369207,7 +369264,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "เมื่อนำยาเม็ด Enalapril maleate ไปทดสอบการแตกตัวด้วยเครื่องมือทดสอบการแตกตัว (Disintegration tester) ตามเกณฑ์เภสัชตำรับ พบว่าเมื่อเวลาผ่านไปครบตามเกณฑ์มาตรฐาน เม็ดยายังไม่มีการแตกตัวออก ควรปรับปรุงสูตรตำรับโดยการเพิ่มสารช่วยในกลุ่มใด?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image114.png",
     "choices": [
       "สารช่วยแตกตัวประสิทธิภาพสูง (Superdisintegrant เช่น Croscarmellose sodium หรือ SSG)",
       "สารช่วยหล่อลื่นชนิดไม่ชอบน้ำ (Hydrophobic lubricant เช่น Magnesium stearate)",
@@ -370403,7 +370460,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[กรณีศึกษา]\nจากภาพยาเม็ดเกิดปัญหาการกะเทาะที่ขอบ (edge damage/chipping)",
     "caseStem": "[กรณีศึกษา]\nจากภาพยาเม็ดเกิดปัญหาการกะเทาะที่ขอบ (edge damage/chipping)",
     "question": "ยาเม็ดดังภาพเกิดปัญหาใด",
-    "questionImage": "",
+    "questionImage": "images/diagrams/tablet_defect_chipping.png",
     "choices": [
       "Capping",
       "Chipping",
@@ -371218,7 +371275,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพปัญหาข้อบกพร่องของยาเม็ดที่พบว่ามีผงยาบางส่วนติดอยู่กับผิวหน้าสากตอกหรือผนังเบ้าตอก (Die wall) ทำให้ผิวหน้าเม็ดยาเป็นหลุมขรุขระ ไม่เรียบเงา (Sticking and Picking) วิธีการแก้ไขปัญหาที่เหมาะสมที่สุดคือข้อใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image22.png",
     "choices": [
       "เติมสารยึดเกาะ (Binder) เพิ่มขึ้นในสูตรตำรับ",
       "เติมสารต้านการติดสาก (Anti-adherent) หรือเพิ่มสารหล่อลื่น (Lubricant)",
@@ -371247,7 +371304,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพข้อบกพร่องของยาเม็ดที่พบว่าส่วนยอดหรือผิวด้านบนของเม็ดยาเกิดการกะเทาะแยกตัวหลุดออกจากส่วนล่างของเม็ดยาในแนวขวาง ปัญหานี้มีชื่อเรียกว่าอย่างไร",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image23.png",
     "choices": [
       "Capping",
       "Lamination",
@@ -371624,7 +371681,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ปัญหาข้อบกพร่องของยาเม็ด (Tablet defect) ที่เนื้อผงยาติดกับพื้นผิวของสลักตอกตัวบน (Upper punch) ทำให้รอยตัวอักษรหรือตราสัญลักษณ์ที่ปั๊มบนหน้าเม็ดยาแหว่งหรือไม่สมบูรณ์ เรียกชื่อข้อบกพร่องนี้ว่าอย่างไร",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image91.png",
     "choices": [
       "Capping",
       "Lamination",
@@ -373395,7 +373452,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "สูตรตำรับยา Isotretinoin 20 mg:\nตัวยาสำคัญและส่วนประกอบภายใน: Isotretinoin 20 mg, Hydrogenated vegetable oil 64 mg, White wax 18 mg, Disodium edetate 0.6 mg, BHA 0.032 mg, Soybean oil 180 mg\nเปลือกแคปซูล: Gelatin, Glycerin, Methyl and Propyl paraben, FD&C Red No. 3, FD&C Blue No. 1, Titanium dioxide",
     "caseStem": "สูตรตำรับยา Isotretinoin 20 mg:\nตัวยาสำคัญและส่วนประกอบภายใน: Isotretinoin 20 mg, Hydrogenated vegetable oil 64 mg, White wax 18 mg, Disodium edetate 0.6 mg, BHA 0.032 mg, Soybean oil 180 mg\nเปลือกแคปซูล: Gelatin, Glycerin, Methyl and Propyl paraben, FD&C Red No. 3, FD&C Blue No. 1, Titanium dioxide",
     "question": "จากสูตรตำรับข้างต้น เป็นข้อบ่งชี้หรือรูปแบบเภสัชภัณฑ์ (Pharmaceutical Dosage Form) ชนิดใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image105.png",
     "choices": [
       "Cream",
       "Ointment",
@@ -373484,7 +373541,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพหน้าตัดของ Omeprazole enteric pellet ส่วนประกอบชั้นที่ 1 (แกนกลางในสุด), ชั้นที่ 2 (ชั้นกลาง) และชั้นที่ 3 (ชั้นนอกสุด) คือส่วนประกอบใดตามลำดับ",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image106.png",
     "choices": [
       "Omeprazole / Methacrylic acid copolymer / HPMC",
       "HPMC / Omeprazole / Methacrylic acid copolymer",
@@ -373938,35 +373995,6 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
-    "id": "6. Solid Dosage Forms::282",
-    "sheetName": "6. Solid Dosage Forms",
-    "itemNo": 280,
-    "category": "6. Solid Dosage Forms",
-    "topic": "6. Solid Dosage Forms",
-    "subtopic": "6.1 Tablet Manufacturing",
-    "track": "Product",
-    "caseContext": "",
-    "caseStem": "",
-    "question": "สารช่วยทางเภสัชกรรมในข้อใดช่วยให้ยาเม็ด Antihistamine tablet แตกตัวได้อย่างรวดเร็ว (Superdisintegrant)",
-    "questionImage": "",
-    "choices": [
-      "PVP K90",
-      "Fumed silica",
-      "Crospovidone",
-      "Magnesium stearate",
-      "Lactose monohydrate"
-    ],
-    "answer": 3,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. Crospovidone<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Crospovidone (Cross-linked Polyvinylpyrrolidone / Polyplasdone) เป็นสารช่วยแตกตัวยิ่งยวด (Superdisintegrant) ชนิดพอลิเมอร์ร่างแหไม่ละลายน้ำ มีกลไกการดูดซับน้ำเข้าสู่โครงสร้างเม็ดยาอย่างรวดเร็วผ่านแรงคาปิลลารี (Capillary action / Wicking) และคืนรูปพองตัวโดยไม่เกิดเจลหนืด จึงทำให้เม็ดยาแตกตัวกระจายตัวอย่างรวดเร็วภายในเวลาไม่กี่นาที<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: PVP K90 (Povidone K90) เป็นพอลิเมอร์น้ำหนักโมเลกุลสูงที่ทำหน้าที่เป็นสารยึดเกาะที่แข็งแรงมาก (Strong binder) การใส่จะทำให้เม็ดยาแข็งและแตกตัวช้าลง<br>• ข้อ ข.: Fumed silica (Aerosil) ทำหน้าที่เป็นสารช่วยการไหล (Glidant) ไม่ใช่สารช่วยแตกตัว<br>• ข้อ ง.: Magnesium stearate เป็นสารหล่อลื่นชนิดไม่ชอบน้ำ ซึ่งหากใส่มากเกินไปจะชะลอการแตกตัวของเม็ดยา<br>• ข้อ จ.: Lactose monohydrate ทำหน้าที่เป็นสารเติมเต็ม (Diluent) แม้ละลายน้ำได้แต่ไม่มีแรงผลักดันช่วยแตกตัวอย่างรวดเร็ว",
-    "answerImage": "",
-    "note": "[SOURCE: ข้อสอบจริง PLE CC1 (Product) ปี 2561 ข้อ 110]",
-    "examType": "ข้อสอบจริง",
-    "examYear": "2561",
-    "caseGroupId": "",
-    "caseOrder": 0,
-    "caseType": ""
-  },
-  {
     "id": "6. Solid Dosage Forms::283",
     "sheetName": "6. Solid Dosage Forms",
     "itemNo": 281,
@@ -374180,7 +374208,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "จากสูตรตำรับยาเม็ดต่อไปนี้\nRx.\nActive Ingredient AAA: 300 mg\nLactose: 500 mg\nCorn starch: 10%",
     "caseStem": "จากสูตรตำรับยาเม็ดต่อไปนี้\nRx.\nActive Ingredient AAA: 300 mg\nLactose: 500 mg\nCorn starch: 10%",
     "question": "หากตำรับยาเม็ดที่ตอกได้มีปัญหาการแตกตัวไม่ดี (Poor disintegration) ควรแก้ไขอย่างไร?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image125.png",
     "choices": [
       "เปลี่ยน Lactose เป็น Sodium starch glycolate",
       "เปลี่ยน Lactose เป็น Croscarmellose sodium",
@@ -374209,7 +374237,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยาเม็ดเมื่อเคลือบฟิล์มแล้วพบปัญหาฟิล์มฉีกขาดหรือลอกหลุดออกจากผิวเม็ดยา (Peeling) ควรแก้ไขอย่างไร?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image130.png",
     "choices": [
       "Spray น้ำยาเคลือบให้ช้าลง",
       "ลดปริมาณ Polymer ของตำรับ",
@@ -374238,7 +374266,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "วิธีการทดสอบความสม่ำเสมอของขนาดความแรง (Uniformity of Dosage Units) ของยาเม็ด Calcium Carbonate ตามเภสัชตำรับ USP ข้อใดถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image134.png",
     "choices": [
       "สุ่มยามา 20 เม็ด ชั่งน้ำหนักทีละเม็ดแล้วหาน้ำหนักเฉลี่ย",
       "สุ่มยามา 20 เม็ด บดรวมกันแล้วหาปริมาณสารสำคัญ (Assay)",
@@ -374267,7 +374295,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ตัวยา A มีความคงตัวทางเคมีได้ดีในสภาวะที่เป็นกรด (Acid-stable) หากต้องการพัฒนาเป็นยาเม็ดเคลือบฟิล์มทั่วไปเพื่อความสวยงามและป้องกันความชื้น ควรเลือกใช้สารเคลือบประเภทพอลิเมอร์ชนิดใด?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image140.png",
     "choices": [
       "Eudragit L",
       "Shellac",
@@ -374296,7 +374324,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยาเม็ด Calcium carbonate ที่ตอกขึ้นมาแล้วเกิดข้อบกพร่องประเภทหน้ำยาหลุดแยกตัวเป็นหมวกครึ่งวงกลม (Capping) ข้อใดต่อไปนี้ ไม่ใช่ แนวทางการแก้ไขปัญหาดังกล่าวที่ถูกต้อง?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image141.png",
     "choices": [
       "เพิ่มแรงตอกยารวดเดียว (Increase compression force)",
       "ลดอัตราเร็วหรือความเร็วในกระบวนการตอกยา (Decrease compression speed)",
@@ -374760,7 +374788,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากรูปภาพแผงบรรจุภัณฑ์ยาเม็ดต้านไวรัสเอชไอวีดังกล่าว ซึ่งเป็นแผงยาชนิด Aluminium-Aluminium Cold-Form Blister (Alu-Alu blister pack) ข้อใดกล่าวถูกต้องที่สุดเกี่ยวกับคุณลักษณะของบรรจุภัณฑ์ชนิดนี้",
-    "questionImage": "",
+    "questionImage": "images/mock2_rxcu83/page_2_Im1.png",
     "choices": [
       "บรรจุภัณฑ์ชนิดนี้ผลิตจากแผ่นพลาสติก PVC ใสประกบกับกระดาษกล่อง",
       "ใช้แผ่นอะลูมิเนียมฟอยล์ประกบโพลิเมอร์หลายชั้น กันแสงและความชื้นได้สมบูรณ์",
@@ -374772,35 +374800,6 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ใช้แผ่นอะลูมิเนียมฟอยล์ประกบโพลิเมอร์หลายชั้น กันแสงและความชื้นได้สมบูรณ์<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Alu-Alu blister เกิดจากการขึ้นรูปเย็น (Cold-forming) ของแผ่นลามิเนตหลายชั้น (OPA / Aluminium foil / PVC) ทั้งส่วนที่เป็นหลุม (Base web) และฝาปิด (Lidding foil) ซึ่งชั้นอะลูมิเนียมทำหน้าที่เป็นตัวกั้นสัมบูรณ์ (Total barrier) ป้องกันทั้งแสง ความชื้น ก๊าซออกซิเจน 100% เหมาะอย่างยิ่งสำหรับยาต้านไวรัสและยาที่มีความไวต่อสิ่งแวดล้อมสูง<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก. ไม่ใช่ PVC หรือกระดาษ<br>• ข้อ ค. ป้องกันออกซิเจนได้ดีที่สุด (อัตราการซึมผ่านเกือบเป็นศูนย์)<br>• ข้อ ง. Alu-Alu เป็นแผ่นทึบแสงทั้งสองด้าน จึงไม่สามารถมองทะลุเห็นเม็ดยาภายในได้<br>• ข้อ จ. เหมาะสมที่สุดสำหรับยาที่ไวต่อสภาวะแวดล้อม",
     "answerImage": "",
     "note": "ข้อ 26 Mock RxCU83 ชุดที่ 2",
-    "examType": "ข้อสอบจำลอง",
-    "examYear": "Mock RxCU83 ชุดที่ 2",
-    "caseGroupId": "",
-    "caseOrder": 0,
-    "caseType": ""
-  },
-  {
-    "id": "6. Solid Dosage Forms::311",
-    "sheetName": "6. Solid Dosage Forms",
-    "itemNo": 309,
-    "category": "6. Solid Dosage Forms",
-    "topic": "6. Solid Dosage Forms",
-    "subtopic": "6.3 Tablet Coating",
-    "track": "Product",
-    "caseContext": "",
-    "caseStem": "",
-    "question": "ข้อใดต่อไปนี้ กล่าว ไม่ถูกต้อง เกี่ยวกับคุณลักษณะและวัตถุประสงค์ของการผลิตยาเม็ดเคลือบฟิล์ม (Film-coated tablets)",
-    "questionImage": "",
-    "choices": [
-      "ช่วยปกป้องตัวยาสำคัญจากแสง อากาศ และความชื้นได้",
-      "ช่วยเพิ่มน้ำหนักของเม็ดยาให้ใหญ่ขึ้นอย่างมากประมาณร้อยละ 50 ถึง 100",
-      "ช่วยกลบรสขมและกลิ่นที่ไม่พึงประสงค์ของตัวยาสำคัญ",
-      "สามารถออกแบบให้ช่วยควบคุมอัตราการปลดปล่อยตัวยาสำคัญได้",
-      "สามารถออกแบบให้ฟิล์มทนต่อกรดในกระเพาะอาหารเพื่อไปแตกตัวในลำไส้เล็กได้"
-    ],
-    "answer": 2,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. ช่วยเพิ่มน้ำหนักของเม็ดยาให้ใหญ่ขึ้นอย่างมากประมาณร้อยละ 50 ถึง 100<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การเคลือบฟิล์ม (Film coating) แผ่นฟิล์มพอลิเมอร์จะมีความบางมาก โดยมีน้ำหนักเพิ่มขึ้น (Weight gain) เพียงร้อยละ 2 ถึง 4 (2-4% w/w) ของน้ำหนักเม็ดยาเดิมเท่านั้น การเพิ่มน้ำหนักขึ้นอย่างมากถึงร้อยละ 50 ถึง 100 (50-100% weight gain) เป็นคุณลักษณะเฉพาะของการเคลือบน้ำตาล (Sugar coating)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เป็นข้อดีที่ถูกต้องของการเคลือบฟิล์มในการป้องกันตัวยาสำคัญจากความชื้น แสง และออกซิเจนในอากาศ<br>• ข้อ ค.: เป็นข้อดีที่ถูกต้องของการเคลือบฟิล์มในการกลบรสขมและกลิ่นไม่พึงประสงค์ของตัวยา<br>• ข้อ ง.: เป็นข้อดีที่ถูกต้องของการเคลือบฟิล์มในการใส่สารแต่งสีเพื่อช่วยแยกแยะชนิดและความแรงของยา<br>• ข้อ จ.: เป็นข้อดีที่ถูกต้องของการเคลือบฟิล์มที่ช่วยให้ผิวเม็ดยาลื่นและกลืนง่ายขึ้น",
-    "answerImage": "",
-    "note": "ข้อ 38 Mock RxCU83 ชุดที่ 2",
     "examType": "ข้อสอบจำลอง",
     "examYear": "Mock RxCU83 ชุดที่ 2",
     "caseGroupId": "",
@@ -381298,21 +381297,21 @@ window.QUIZ_OFFLINE_DB = [
     "itemNo": 101,
     "category": "7. Liquid & Semisolids",
     "topic": "7. Liquid & Semisolids",
-    "subtopic": "7.4 Gels",
+    "subtopic": "7.2 Suspensions",
     "track": "Product",
     "caseContext": "",
     "caseStem": "",
-    "question": "ในการเตรียมยาเจลใส Piroxicam Gel สารก่อเจล (Gelling Agent) ชนิดใดที่เมื่อกระจายตัวในน้ำแล้วต้องเติมสารละลายด่าง (เช่น Triethanolamine หรือ Diisopropanolamine) เพื่อสะเทินกรด จึงจะทำให้เกิดโครงสร้างเจลใสที่มีความหนืดสูง",
+    "question": "ยาน้ำแขวนตะกอน Hydrochlorothiazide (HCTZ) 50 mL ตั้งทิ้งไว้ 4 สัปดาห์ พบว่าได้ค่า F = 0.50 และ $\\beta = 1.0$ ต้องแก้ไขสูตรตำรับอย่างไร",
     "questionImage": "",
     "choices": [
-      "Carbomer (Carbopol 934 / 940)",
-      "Sodium Alginate",
-      "Methylcellulose",
-      "Hydroxypropyl Methylcellulose (HPMC)",
-      "Sodium Carboxymethylcellulose (NaCMC)"
+      "เพิ่ม Sodium metabisulfite",
+      "เพิ่ม Paraben concentration",
+      "เปลี่ยน Saccharin sodium เป็น Syrup",
+      "เพิ่มความเข้มข้นของ Sodium Carboxymethylcellulose (SCMC)",
+      "เป็นตำรับที่มีความคงตัวอยู่แล้ว ไม่ต้องแก้ไขสูตรตำรับ"
     ],
-    "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. Carbomer (Carbopol 934 / 940)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Carbomer (Carbopol) เป็นผงพอลิเมอร์สังเคราะห์ของกรดพอลิอะคริลิก (Polyacrylic acid) เมื่อกระจายตัวในน้ำจะมีสภาวะเป็นกรดและโมเลกุลขดตัวเป็นสายสั้น เมื่อเติมด่างอินทรีย์ เช่น Triethanolamine (TEA) หรือด่างอนินทรีย์ สารจะแตกตัวเป็นไอออนลบลบล้างประจุ เกิดแรงผลักทางไฟฟ้าทำให้สายพอลิเมอร์คลายตัวและเหยียดตรง ก่อให้เกิดโครงสร้างโครงข่ายสามมิติที่อุ้มน้ำและกลายเป็นเจลใสที่มีความหนืดสูงทันที<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: Sodium Alginate เกิดโครงสร้างเจลเมื่อทำปฏิกิริยากับไอออนบวกสองประจุ เช่น $\\text{Ca}^{2+}$ ไม่ได้อาศัยการปรับสะเทินกรดด้วยสารละลายด่างอินทรีย์<br>• ข้อ ค.: Methylcellulose เป็นโพลิเมอร์แบบนอนไอออนิก เกิดเจลด้วยการกระจายตัวในน้ำร้อนและละลายในน้ำเย็น (Thermal gelation) ไม่ต้องปรับด่าง<br>• ข้อ ง.: HPMC เป็นเซลลูโลสโพลิเมอร์แบบนอนไอออนิก พองตัวและละลายในน้ำได้โดยตรงโดยไม่ต้องสะเทินกรด<br>• ข้อ จ.: NaCMC เป็นเกลือโซเดียมที่แตกตัวและละลายน้ำได้ทันทีโดยไม่ต้องสะเทินกรดด้วยเบส",
+    "answer": 4,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. เพิ่มความเข้มข้นของ Sodium Carboxymethylcellulose (SCMC)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ค่า $F = 0.50$ และ $\\beta = 1.0$ บ่งบอกถึงลักษณะของยาน้ำแขวนตะกอนที่มีการตกตะกอน (Sedimentation volume เป็นครึ่งหนึ่งของทั้งหมด) การแก้ไขเพื่อเพิ่มความคงตัวทางกายภาพ ลดอัตราการตกตะกอน และป้องกันการเกิด caking ทำได้โดยการเพิ่มความหนืดของ Continuous phase ด้วยการเพิ่มความเข้มข้นของ Suspending agent เช่น Sodium Carboxymethylcellulose (SCMC)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: เพิ่ม Sodium metabisulfite เป็นสารต้านอนุมูลอิสระ ไม่ได้ช่วยแก้ปัญหาการตกตะกอนของอนุภาค<br>• ข้อ ข.: เพิ่ม Paraben concentration เป็นสารกันเสีย ไม่ได้ช่วยแก้ปัญหาทางกายภาพของยาน้ำแขวนตะกอน<br>• ข้อ ค.: เปลี่ยน Saccharin sodium เป็น Syrup เป็นการเปลี่ยนสารให้ความหวาน ไม่ได้ช่วยเพิ่มความหนืดหรือแก้ไขปัญหาการตกตะกอนของสูตรตำรับหลัก<br>• ข้อ จ.: เป็นตำรับที่มีความคงตัวอยู่แล้ว ไม่ต้องแก้ไขสูตรตำรับ เป็นข้อความที่ไม่ถูกต้องเนื่องจากค่า F ที่ 0.50 แสดงถึงการตกตะกอนที่รวดเร็วเกินไปซึ่งควรได้รับการปรับปรุงสูตรตำรับให้แขวนตะกอนได้นานขึ้น",
     "answerImage": "",
     "note": "ข้อสอบจริง Product ปี 2561 ข้อ 95",
     "examType": "ข้อสอบจริง",
@@ -382579,7 +382578,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากสูตรตำรับยาที่มี Carbomer (Carbopol 940) ปริมาณร้อยละ 1 w/w ร่วมกับ Triethanolamine ในกระสายยาน้ำบริสุทธิ์ โดยไม่มีการเติมน้ำมันหรือสารไขมันใดๆ ตำรับนี้จัดเป็นรูปแบบยาเตรียมกึ่งแข็งชนิดใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image12.png",
     "choices": [
       "Ointment",
       "Gel",
@@ -382608,7 +382607,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "หากต้องการเตรียมตำรับยาน้ำแขวนตะกอน Methimazole suspension ข้อใดต่อไปนี้ทำหน้าที่เป็น wetting agent ที่เหมาะสมที่สุดสำหรับช่วยให้ผงยากระจายตัวในเฟสน้ำ",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image26.png",
     "choices": [
       "Purified water",
       "Glycerin",
@@ -382695,7 +382694,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในสูตรตำรับ Hydrocortisone cream 1% ประกอบด้วย Hydrocortisone, Purified water, Mineral oil, Propylene glycol, Cetearyl palmitate, Cetearyl alcohol และ Sodium lauryl sulfate สารใดทำหน้าที่เป็น Stiffening agent ช่วยเพิ่มความคงรูปและความข้นหนืดของเนื้อครีม",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image50.png",
     "choices": [
       "Glycerin",
       "Propylene glycol",
@@ -384261,7 +384260,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "เมื่อทดสอบยาครีมชนิด O/W แบบ freeze-thaw cycle พบว่าตำรับเกิดการแยกชั้น (phase separation) ดังภาพ วิธีการแก้ไขปัญหาความไม่คงตัวของตำรับดังกล่าวคือข้อใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image103.png",
     "choices": [
       "เติม tragacanth ในตำรับ O/W",
       "เติม sodium chloride ในตำรับ O/W",
@@ -384464,7 +384463,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากข้อมูลความคงตัวของยา Furosemide (จากกราฟ Log P เทียบกับ pH) พบว่าตัวยามีความสามารถในการละลายและคงตัวได้ดีในสภาวะด่าง จากข้อมูลทางเคมีฟิสิกส์ดังกล่าว หากต้องการเตรียมยาในรูปแบบยาน้ำรับประทาน ควรเตรียมในรูปแบบใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image111.png",
     "choices": [
       "Syrup pH 4",
       "Elixir buffer ด่าง",
@@ -385798,7 +385797,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในการพัฒนาสูตรตำรับยาน้ำแขวนตะกอน Fluticasone ประกอบด้วยตัวยา Fluticasone, สารก่อเจล Sodium carboxymethylcellulose (NaCMC), แป้ง (Starch), สารกันเสีย Benzalkonium chloride (BAK) และ Hydroxypropyl methylcellulose (HPMC) หลังเตรียมตำรับและตั้งทิ้งไว้ 30 วัน พบว่าขนาดอนุภาคเฉลี่ยของตัวยาเพิ่มขึ้นจาก 250 นาโนเมตรเป็น 500 นาโนเมตร ปรากฏการณ์ดังกล่าวเกิดจากสาเหตุใดมากที่สุด",
-    "questionImage": "",
+    "questionImage": "images/2567/q65_hypromellose.png",
     "choices": [
       "การรวมตัวกันแบบ Aggregation ของอนุภาคยา",
       "การละลายตัวแบบ Solubilization ของอนุภาคยา",
@@ -388174,6 +388173,36 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "7. Liquid & Semisolids::341",
+    "sheetName": "7. Liquid & Semisolids",
+    "itemNo": 339,
+    "category": "7. Liquid & Semisolids",
+    "topic": "7. Liquid & Semisolids",
+    "subtopic": "7.2 Suspensions",
+    "track": "Product",
+    "caseContext": "ผู้ป่วยหญิงไทย อายุ 34 ปี น้ำหนัก 58 kg ส่วนสูง 162 cm มาตรวจที่ห้องฉุกเฉินด้วยอาการหายใจลำบาก ไอแห้ง และมีเสียง wheezing มากขึ้นในช่วง 3 วันที่ผ่านมา หลังสัมผัสฝุ่น PM2.5 และทำความสะอาดห้องเก็บของ ร่วมกับมีอาการคัดจมูก น้ำมูกใส จามบ่อย และคันตาทั้งสองข้างต่อเนื่องมา 2 สัปดาห์ ผู้ป่วยได้รับการวินิจฉัยว่าเป็น Asthma และ Moderate-to-severe persistent Allergic Rhinitis มา 4 ปี ปัจจุบันใช้ Budesonide/Formoterol 160/4.5 mcg/dose (Turbuhaler, Dry Powder Inhaler) วันละ 2 ครั้ง ครั้งละ 1 puff เป็น maintenance therapy แต่ใช้ไม่สม่ำเสมอ และในช่วง 3 วันนี้ได้พ่น Salbutamol 100 mcg/puff (pMDI) วันละ 6-8 ครั้ง อาการดีขึ้นเพียงชั่วคราวแล้วกลับมาหอบใหม่ ตื่นกลางดึกจากอาการหอบ 2 คืนติดกัน สำหรับอาการทางจมูก ผู้ป่วยซื้อ Fluticasone propionate 50 mcg/spray (aqueous nasal suspension) จากร้านขายยาใกล้บ้านมาพ่นเฉพาะวันที่มีอาการคัดจมูก และรับประทาน Chlorpheniramine 4 mg ก่อนนอนเป็นครั้งคราว ผู้ป่วยมีประวัติแพ้ยา Aspirin (เกิด bronchospasm และ urticaria) ไม่มีโรคประจำตัวอื่น\n\nผลการตรวจร่างกายแรกรับ: BP 124/78 mmHg, HR 112 bpm (regular), RR 26 breaths/min, Temp 37.0 C, SpO2 94% (room air) ผู้ป่วยยังพูดเป็นประโยคได้ (speaks in phrases) ไม่พบการใช้กล้ามเนื้อช่วยหายใจอย่างรุนแรง ตรวจปอดพบ bilateral expiratory wheezing ตรวจโพรงจมูกพบ pale edematous turbinates และ clear watery discharge ค่า Peak Expiratory Flow Rate (PEFR) แรกรับ 280 L/min (ค่า personal best เดิมของผู้ป่วยคือ 400 L/min)\n\nผลตรวจทางห้องปฏิบัติการ: SCr 0.72 mg/dL (eGFR 108 mL/min/1.73m2), K+ 3.4 mEq/L, Na+ 139 mEq/L, FBS 96 mg/dL, HbA1c 5.3%, AST 22 U/L, ALT 19 U/L, WBC 8,400 cells/mm3 (Eosinophils 7%)\n\nข้อมูลด้านเภสัชภัณฑ์และบริบททางกฎหมาย:\n1. Salbutamol sulfate pMDI (100 mcg/actuation, 200 actuations/canister): สูตรตำรับประกอบด้วย micronized Salbutamol sulfate กระจายตัวในก๊าซขับดัน HFA-134a propellant ร่วมกับ oleic acid และ ethanol เป็น co-solvent บรรจุใน aluminum canister ปิดผนึกด้วย metering valve ที่มี EPDM elastomeric gasket และ actuator ที่มี orifice ขนาดเล็ก (0.25-0.30 mm) โดยแพทย์สั่งให้ใช้ร่วมกับ spacer เพื่อปรับปรุงการนำส่งยาเข้าสู่ทางเดินหายใจส่วนล่าง\n2. Fluticasone propionate aqueous nasal spray (50 mcg/spray): สูตรตำรับเป็น aqueous suspension ที่อนุภาค Fluticasone propionate มีเส้นผ่านศูนย์กลางเฉลี่ย $5\\ \\mu\\text{m}$ และความหนาแน่น $1.4\\ \\text{g/cm}^3$ กระจายตัวในน้ำกระสายยาที่มีความหนาแน่น $1.0\\ \\text{g/cm}^3$ และความหนืด $35\\ \\text{cP}$ ประกอบด้วย Microcrystalline cellulose/Carboxymethylcellulose sodium, Polysorbate 80, Benzalkonium chloride และ Phenylethyl alcohol บรรจุในขวดพลาสติกทึบแสง HDPE พร้อม metered-dose nasal spray pump\n3. บริบทการจ่ายยา: ระหว่างการซักประวัติ เภสัชกรพบว่าก่อนมาโรงพยาบาล ผู้ป่วยเคยไปซื้อ Salbutamol pMDI และ Fluticasone nasal spray จากร้านขายยาแผนปัจจุบันแห่งหนึ่ง (ข.ย. 1) ในช่วงเวลาที่ไม่มีเภสัชกรอยู่ปฏิบัติหน้าที่ โดยผู้ช่วยในร้านเป็นผู้หยิบยาทั้งสองรายการจำหน่ายให้แก่ผู้ป่วย",
+    "caseStem": "ผู้ป่วยหญิงไทย อายุ 34 ปี น้ำหนัก 58 kg ส่วนสูง 162 cm มาตรวจที่ห้องฉุกเฉินด้วยอาการหายใจลำบาก ไอแห้ง และมีเสียง wheezing มากขึ้นในช่วง 3 วันที่ผ่านมา หลังสัมผัสฝุ่น PM2.5 และทำความสะอาดห้องเก็บของ ร่วมกับมีอาการคัดจมูก น้ำมูกใส จามบ่อย และคันตาทั้งสองข้างต่อเนื่องมา 2 สัปดาห์ ผู้ป่วยได้รับการวินิจฉัยว่าเป็น Asthma และ Moderate-to-severe persistent Allergic Rhinitis มา 4 ปี ปัจจุบันใช้ Budesonide/Formoterol 160/4.5 mcg/dose (Turbuhaler, Dry Powder Inhaler) วันละ 2 ครั้ง ครั้งละ 1 puff เป็น maintenance therapy แต่ใช้ไม่สม่ำเสมอ และในช่วง 3 วันนี้ได้พ่น Salbutamol 100 mcg/puff (pMDI) วันละ 6-8 ครั้ง อาการดีขึ้นเพียงชั่วคราวแล้วกลับมาหอบใหม่ ตื่นกลางดึกจากอาการหอบ 2 คืนติดกัน สำหรับอาการทางจมูก ผู้ป่วยซื้อ Fluticasone propionate 50 mcg/spray (aqueous nasal suspension) จากร้านขายยาใกล้บ้านมาพ่นเฉพาะวันที่มีอาการคัดจมูก และรับประทาน Chlorpheniramine 4 mg ก่อนนอนเป็นครั้งคราว ผู้ป่วยมีประวัติแพ้ยา Aspirin (เกิด bronchospasm และ urticaria) ไม่มีโรคประจำตัวอื่น\n\nผลการตรวจร่างกายแรกรับ: BP 124/78 mmHg, HR 112 bpm (regular), RR 26 breaths/min, Temp 37.0 C, SpO2 94% (room air) ผู้ป่วยยังพูดเป็นประโยคได้ (speaks in phrases) ไม่พบการใช้กล้ามเนื้อช่วยหายใจอย่างรุนแรง ตรวจปอดพบ bilateral expiratory wheezing ตรวจโพรงจมูกพบ pale edematous turbinates และ clear watery discharge ค่า Peak Expiratory Flow Rate (PEFR) แรกรับ 280 L/min (ค่า personal best เดิมของผู้ป่วยคือ 400 L/min)\n\nผลตรวจทางห้องปฏิบัติการ: SCr 0.72 mg/dL (eGFR 108 mL/min/1.73m2), K+ 3.4 mEq/L, Na+ 139 mEq/L, FBS 96 mg/dL, HbA1c 5.3%, AST 22 U/L, ALT 19 U/L, WBC 8,400 cells/mm3 (Eosinophils 7%)\n\nข้อมูลด้านเภสัชภัณฑ์และบริบททางกฎหมาย:\n1. Salbutamol sulfate pMDI (100 mcg/actuation, 200 actuations/canister): สูตรตำรับประกอบด้วย micronized Salbutamol sulfate กระจายตัวในก๊าซขับดัน HFA-134a propellant ร่วมกับ oleic acid และ ethanol เป็น co-solvent บรรจุใน aluminum canister ปิดผนึกด้วย metering valve ที่มี EPDM elastomeric gasket และ actuator ที่มี orifice ขนาดเล็ก (0.25-0.30 mm) โดยแพทย์สั่งให้ใช้ร่วมกับ spacer เพื่อปรับปรุงการนำส่งยาเข้าสู่ทางเดินหายใจส่วนล่าง\n2. Fluticasone propionate aqueous nasal spray (50 mcg/spray): สูตรตำรับเป็น aqueous suspension ที่อนุภาค Fluticasone propionate มีเส้นผ่านศูนย์กลางเฉลี่ย $5\\ \\mu\\text{m}$ และความหนาแน่น $1.4\\ \\text{g/cm}^3$ กระจายตัวในน้ำกระสายยาที่มีความหนาแน่น $1.0\\ \\text{g/cm}^3$ และความหนืด $35\\ \\text{cP}$ ประกอบด้วย Microcrystalline cellulose/Carboxymethylcellulose sodium, Polysorbate 80, Benzalkonium chloride และ Phenylethyl alcohol บรรจุในขวดพลาสติกทึบแสง HDPE พร้อม metered-dose nasal spray pump\n3. บริบทการจ่ายยา: ระหว่างการซักประวัติ เภสัชกรพบว่าก่อนมาโรงพยาบาล ผู้ป่วยเคยไปซื้อ Salbutamol pMDI และ Fluticasone nasal spray จากร้านขายยาแผนปัจจุบันแห่งหนึ่ง (ข.ย. 1) ในช่วงเวลาที่ไม่มีเภสัชกรอยู่ปฏิบัติหน้าที่ โดยผู้ช่วยในร้านเป็นผู้หยิบยาทั้งสองรายการจำหน่ายให้แก่ผู้ป่วย",
+    "question": "จากข้อมูลสูตรตำรับ Fluticasone propionate aqueous nasal spray ในกรณีศึกษานี้ (กำหนดให้ค่าความเร่งโน้มถ่วง $g = 980\\ \\text{cm/s}^2$) อัตราเร็วการตกตะกอน (sedimentation rate) ตามกฎของสโตกส์ (Stokes' Law) มีค่าประมาณเท่าใด",
+    "questionImage": "",
+    "choices": [
+      "$1.56 \\times 10^{-7}\\ \\text{cm/s}$",
+      "$3.89 \\times 10^{-6}\\ \\text{cm/s}$",
+      "$1.56 \\times 10^{-5}\\ \\text{cm/s}$",
+      "$6.22 \\times 10^{-5}\\ \\text{cm/s}$",
+      "$3.11 \\times 10^{-2}\\ \\text{cm/s}$"
+    ],
+    "answer": 3,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. $1.56 \\times 10^{-5}\\ \\text{cm/s}<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>คำนวณอัตราเร็วการตกตะกอนตามกฎของสโตกส์ (Stokes' Law) ในรูปเส้นผ่านศูนย์กลางของอนุภาค: $v = \\frac{d^2 (\\rho_s - \\rho_0) g}{18 \\eta}$<br>แปลงหน่วยให้อยู่ในระบบ CGS:<br>- $d = 5\\ \\mu\\text{m} = 5 \\times 10^{-4}\\ \\text{cm}$<br>- $\\rho_s - \\rho_0 = 1.4 - 1.0 = 0.4\\ \\text{g/cm}^3$<br>- $\\eta = 35\\ \\text{cP} = 0.35\\ \\text{Poise} = 0.35\\ \\text{g/(cm}\\cdot\\text{s)}$<br>- $g = 980\\ \\text{cm/s}^2$<br>แทนค่าในสมการ: $v = \\frac{(5 \\times 10^{-4}\\ \\text{cm})^2 \\times 0.4\\ \\text{g/cm}^3 \\times 980\\ \\text{cm/s}^2}{18 \\times 0.35\\ \\text{g/(cm}\\cdot\\text{s)}} = \\frac{9.8 \\times 10^{-5}}{6.3} \\approx 1.56 \\times 10^{-5}\\ \\text{cm/s}$<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ผิดเนื่องจากไม่ได้แปลงหน่วยความหนืดจาก $35\\ \\text{cP}$ เป็น $0.35\\ \\text{P}$ ทำให้ตัวส่วนมีค่ามากกว่าความเป็นจริง 100 เท่า<br>• ข้อ ข.: ผิดเนื่องจากนำค่ารัศมี $r = 2.5 \\times 10^{-4}\\ \\text{cm}$ ไปแทนในสูตรรูปเส้นผ่านศูนย์กลางที่มีตัวส่วนเป็น $18\\eta$ ส่งผลให้ได้ค่าน้อยกว่าความเป็นจริง 4 เท่า<br>• ข้อ ง.: ผิดเนื่องจากนำค่าเส้นผ่านศูนย์กลาง $d$ ไปแทนในสูตรรูปรัศมี $v = \\frac{2 r^2 (\\rho_s - \\rho_0) g}{9 \\eta}$ ส่งผลให้ได้ค่ามากกว่าความเป็นจริง 4 เท่า<br>• ข้อ จ.: ผิดเนื่องจากลืมยกกำลังสองของเส้นผ่านศูนย์กลางอนุภาค ($d$ แทนที่จะเป็น $d^2$)",
+    "answerImage": "",
+    "note": "[ย้ายจาก 🧩 Integrated Case-Based::28]",
+    "examType": "ข้อสอบจำลอง",
+    "examYear": "case-based",
+    "caseGroupId": "CASE_INT_04",
+    "caseOrder": 5,
+    "caseType": "INT",
+    "caseTotal": 8
+  },
+  {
     "id": "8. Biopharm & Drug Release::3",
     "sheetName": "8. Biopharm & Drug Release",
     "itemNo": 1,
@@ -390156,7 +390185,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากการตรวจสอบข้อกำหนดมาตรฐานในเภสัชตำรับ (USP monograph) ของยาเม็ดชนิดหนึ่ง ระบุว่า 'Dissolution: Medium 0.1 N HCl, 900 mL; Apparatus 2: 50 rpm; Time: 45 minutes; Tolerances: Not less than 75% (Q) of the labeled amount of the active drug is dissolved' ข้อใดต่อไปนี้กล่าวถูกต้องเกี่ยวกับการทดสอบนี้",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image15.png",
     "choices": [
       "การทดสอบนี้ใช้เครื่องมือทดสอบแบบตะกร้าหมุน (Rotating basket)",
       "เกณฑ์การผ่านเกณฑ์ขั้นต่ำในขั้น S1 คือยาทุกเม็ดต้องละลายได้อย่างน้อยเท่ากับ 75% พอดี",
@@ -390243,7 +390272,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "การให้ยาในรูปแบบแผ่นแปะผิวหนัง (Transdermal patch) มีข้อได้เปรียบที่แตกต่างอย่างเด่นชัดจากการให้ยาในรูปแบบรับประทาน (Oral dosage form) ในข้อใดต่อไปนี้",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image44.png",
     "choices": [
       "แผ่นแปะมีระดับการออกฤทธิ์ทางเภสัชวิทยารวดเร็วกว่าการฉีดเข้าเส้นเลือดดำ",
       "แผ่นแปะสามารถหลีกเลี่ยงกระบวนการทำลายยาผ่านตับในรอบแรก (Avoid hepatic first-pass metabolism)",
@@ -390446,7 +390475,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อกำหนดการทดสอบการละลาย (Dissolution test) ของยาเม็ด A ในเภสัชตำรับระบุว่า not less than 80% (Q) of the labeled amount of A is dissolved in 30 minutes ในการทดสอบขั้นที่หนึ่ง (Stage 1; S1 จำนวน 6 เม็ด) ผลการทดสอบในข้อใดถือว่าผ่านเกณฑ์การยอมรับตามมาตรฐาน USP",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image75.png",
     "choices": [
       "ค่าเฉลี่ยของการละลายทั้ง 6 เม็ด มากกว่าหรือเท่ากับ 80% ของปริมาณที่ระบุบนฉลาก",
       "ค่าเฉลี่ยของการละลายทั้ง 6 เม็ด มากกว่าหรือเท่ากับ 85% ของปริมาณที่ระบุบนฉลาก",
@@ -390794,7 +390823,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากกราฟความเข้มข้นของนิโคตินในพลาสมาเทียบกับเวลา (Plasma concentration-time profile) ที่แสดงในภาพ กราฟเส้นใดแสดงลักษณะทางเภสัชจลนศาสตร์ของ Nicotine chewing gum ขนาด 2 mg (1 ชิ้น) และ Nicotine transdermal patch ขนาด 21 mg (1 แผ่น) ตามลำดับได้อย่างถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image99.png",
     "choices": [
       "เส้น A และเส้น B ตามลำดับ",
       "เส้น B และเส้น C ตามลำดับ",
@@ -391055,7 +391084,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จาก monograph เภสัชตำรับของยา Carvedilol ข้อใดคือเครื่องมือที่ใช้ในการทดสอบหัวข้อการละลาย (Dissolution test)",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image102.png",
     "choices": [
       "Reciprocating cylinder",
       "Paddle apparatus",
@@ -391142,7 +391171,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "แผ่นแปะผิวหนังส่งผ่านยา (Transdermal delivery system) ที่มีโครงสร้างแยกเป็นชั้น Backing layer, Drug reservoir, Rate-controlling membrane และ Adhesive layer ดังภาพ จัดเป็นระบบนำส่งยาแบบใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image104.png",
     "choices": [
       "Reservoir system",
       "Microreservoir system",
@@ -391461,7 +391490,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ระบบนำส่งยาในภาพมีลักษณะเป็นถุงทรงกลมที่ประกอบด้วยชั้นฟอสโฟลิพิดสองชั้น (Phospholipid bilayer) ล้อมรอบแกนกลางที่เป็นสารละลายน้ำ จัดเป็นระบบนำส่งยาในรูปแบบใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image113.png",
     "choices": [
       "Micelle",
       "Liposome",
@@ -391490,7 +391519,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากระบบนำส่งยา Liposome ดังภาพ ยาต้านเชื้อรากลุ่ม Azole (เช่น Ketoconazole หรือ Clotrimazole) ซึ่งมีคุณสมบัติไม่ชอบน้ำและละลายในไขมันได้ดี (Lipophilic drug) จะถูกกักเก็บอยู่ในตำแหน่งใดของระบบนำส่งยานี้ (ตำแหน่ง A: แกนกลางน้ำ, ตำแหน่ง B: ส่วนหัวฟอสเฟต, ตำแหน่ง C: ชั้นไขมัน Bilayer, ตำแหน่ง D: สารละลายน้ำภายนอก)",
-    "questionImage": "",
+    "questionImage": "images/diagrams/liposome_positions_a_to_d.png",
     "choices": [
       "ตำแหน่ง A",
       "ตำแหน่ง B",
@@ -391780,7 +391809,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยาเม็ด Theophylline SR (Sustained Release) นิยมใช้สารใดในสูตรตำรับเพื่อช่วยควบคุมการปลดปล่อยตัวยา?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image131.png",
     "choices": [
       "Corn starch",
       "Hypromellose",
@@ -391838,7 +391867,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "เภสัชตำรับ USP กำหนดให้ยาเม็ดประเภทหนึ่งมีข้อกำหนดการละลายเป็น Q = 80% ณ เวลา 30 นาที ผลการทดสอบกรณีใดต่อไปนี้ถือว่า ผ่านเกณฑ์ (Pass) การยอมรับของการทดสอบขั้นที่ 2 (Stage 2: S2)?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image147.png",
     "choices": [
       "สุ่มตรวจในขั้น S1 จำนวน 6 เม็ด ค่าเฉลี่ยของการละลายเท่ากับ 80%",
       "สุ่มตรวจเพิ่มเติมในขั้น S2 รวมเป็น 12 เม็ด มีเม็ดหนึ่งตรวจพบการละลายเท่ากับ 60%",
@@ -392099,7 +392128,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "กลไกการปลดปล่อยตัวยาตามรูป (มีเม็ดเรซินที่มีหมู่อิออนแลกเปลี่ยนประจุกับตัวยาและไอออนในทางเดินอาหารเพื่อปล่อยยาออก) คือกลไกข้อใด\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p27_img1.png\">",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p27_img1.png",
     "choices": [
       "Diffusion controlled",
       "Dissolution controlled",
@@ -393836,8 +393865,8 @@ window.QUIZ_OFFLINE_DB = [
     "topic": "8. Biopharm & Drug Release",
     "subtopic": "8.1 Diffusion & Fick's laws",
     "track": "Product",
-    "caseContext": "ในการทดลองวัดการซึมผ่านของตัวยาต้นแบบผ่านเยื่อเมมเบรนจำลองด้วย Franz diffusion cell ภายใต้สภาวะ Sink condition กำหนดให้พื้นที่ผิวหน้าตัดของเยื่อเมมเบรน A = 4.0 cm² ความหนาของเยื่อ h = 0.02 cm ค่าสัมประสิทธิ์การแพร่ D = 1.0 x 10^-7 cm²/s ค่า Partition coefficient K = 5.0 และความเข้มข้นของตัวยาใน Donor compartment เท่ากับ 10 mg/mL",
-    "caseStem": "ในการทดลองวัดการซึมผ่านของตัวยาต้นแบบผ่านเยื่อเมมเบรนจำลองด้วย Franz diffusion cell ภายใต้สภาวะ Sink condition กำหนดให้พื้นที่ผิวหน้าตัดของเยื่อเมมเบรน A = 4.0 cm² ความหนาของเยื่อ h = 0.02 cm ค่าสัมประสิทธิ์การแพร่ D = 1.0 x 10^-7 cm²/s ค่า Partition coefficient K = 5.0 และความเข้มข้นของตัวยาใน Donor compartment เท่ากับ 10 mg/mL",
+    "caseContext": "ในการทดลองวัดการซึมผ่านของตัวยาต้นแบบผ่านเยื่อเมมเบรนจำลองด้วย Franz diffusion cell ภายใต้สภาวะ Sink condition กำหนดให้พื้นที่ผิวหน้าตัดของเยื่อเมมเบรน A = 4.0 cm^2 ความหนาของเยื่อ h = 0.02 cm ค่าสัมประสิทธิ์การแพร่ D = 1.0 x 10^-7 cm^2/s ค่า Partition coefficient K = 5.0 และความเข้มข้นของตัวยาใน Donor compartment เท่ากับ 10 mg/mL",
+    "caseStem": "ในการทดลองวัดการซึมผ่านของตัวยาต้นแบบผ่านเยื่อเมมเบรนจำลองด้วย Franz diffusion cell ภายใต้สภาวะ Sink condition กำหนดให้พื้นที่ผิวหน้าตัดของเยื่อเมมเบรน A = 4.0 cm^2 ความหนาของเยื่อ h = 0.02 cm ค่าสัมประสิทธิ์การแพร่ D = 1.0 x 10^-7 cm^2/s ค่า Partition coefficient K = 5.0 และความเข้มข้นของตัวยาใน Donor compartment เท่ากับ 10 mg/mL",
     "question": "อัตราการซึมผ่านของตัวยาในสภาวะคงตัว (Steady-state permeation rate) มีค่าเท่าใด?",
     "questionImage": "",
     "choices": [
@@ -393848,7 +393877,7 @@ window.QUIZ_OFFLINE_DB = [
       "7.20 mg/h"
     ],
     "answer": 4,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. 3.60 mg/h<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>จากกฎข้อที่ 1 ของ Fick ในสภาวะคงตัวและ Sink condition อัตราการซึมผ่านคือ $\\frac{dM}{dt} = \\frac{A \\cdot D \\cdot K \\cdot C_d}{h}$ เมื่อแปลงหน่วยเวลาของ $D = 1.0 \\times 10^{-7}\\text{ cm}^2/\\text{s} \\times 3600\\text{ s/h} = 3.6 \\times 10^{-4}\\text{ cm}^2/\\text{h}$ จะได้ $\\frac{dM}{dt} = \\frac{4.0 \\times (3.6 \\times 10^{-4}) \\times 5.0 \\times 10}{0.02} = 3.60\\text{ mg/h}$<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ค่า $0.72\\text{ mg/h}$ เกิดจากการลืมคูณค่า Partition coefficient ($K = 5.0$) ในสมการ ($\\frac{3.60}{5} = 0.72$)<br>• ข้อ ข.: ค่า $0.90\\text{ mg/h}$ เป็นค่า Flux ($J = \\frac{D \\cdot K \\cdot C_d}{h} = 0.90\\text{ mg/cm}^2\\text{/h}$) ซึ่งลืมคูณด้วยพื้นที่ผิว $A = 4.0\\text{ cm}^2$<br>• ข้อ ค.: ค่า $1.80\\text{ mg/h}$ เกิดจากการคำนวณสัดส่วนพื้นที่หรือความหนาผิดพลาดไปครึ่งหนึ่งของค่าจริง<br>• ข้อ จ.: ค่า $7.20\\text{ mg/h}$ เกิดจากการแทนค่าความหนาผิดพลาดเป็น $h = 0.01\\text{ cm}$ แทนที่จะเป็น $0.02\\text{ cm}$",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. 3.60 mg/h<br>🎯 ทำไมข้อนี้ถึงถูก:<br>จากกฎข้อที่ 1 ของ Fick ในสภาวะคงตัวและ Sink condition อัตราการซึมผ่านคือ $\\frac{dM}{dt} = \\frac{A \\cdot D \\cdot K \\cdot C_d}{h}$ เมื่อแปลงหน่วยเวลาของ $D = 1.0 \\times 10^{-7}\\text{ cm}^2/\\text{s} \\times 3600\\text{ s/h} = 3.6 \\times 10^{-4}\\text{ cm}^2/\\text{h}$ จะได้ $\\frac{dM}{dt} = \\frac{4.0 \\times (3.6 \\times 10^{-4}) \\times 5.0 \\times 10}{0.02} = 3.60\\text{ mg/h}$<br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ค่า $0.72\\text{ mg/h}$ เกิดจากการลืมคูณค่า Partition coefficient ($K = 5.0$) ในสมการ<br>• ข้อ ข.: ค่า $0.90\\text{ mg/h}$ เป็นค่า Flux ซึ่งลืมคูณด้วยพื้นที่ผิว $A = 4.0\\text{ cm}^2$<br>• ข้อ ค.: ค่า $1.80\\text{ mg/h}$ เกิดจากการคำนวณสัดส่วนพื้นที่หรือความหนาผิดพลาดไปครึ่งหนึ่ง<br>• ข้อ จ.: ค่า $7.20\\text{ mg/h}$ เกิดจากการแทนค่าความหนาผิดพลาดเป็น $h = 0.01\\text{ cm}$",
     "answerImage": "",
     "note": "",
     "examType": "ข้อสอบจำลอง",
@@ -395782,7 +395811,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ส่วนประกอบใดของเครื่องพ่นยาชนิดอัดแก๊ส (Metered Dose Inhaler; MDI) ที่ทำหน้าที่ควบคุมปริมาตรยาและขนาดของละอองฝอยให้คงที่แน่นอนในแต่ละครั้งที่มีการกดพ่นยา",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image69.png",
     "choices": [
       "Actuator",
       "Metered valve",
@@ -395869,7 +395898,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "สารต้านออกซิเดชันหรือสารกันเสียในข้อใดที่มีรายงานทางการแพทย์ชัดเจนว่าสามารถกระตุ้นให้เกิดภาวะหลอดลมหดเกร็งรุนแรง (Bronchoconstriction) ในผู้ป่วยโรคหอบหืดและผู้ที่มีความไวต่อสารกลุ่มนี้",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image73.png",
     "choices": [
       "Sorbic acid",
       "Citric acid",
@@ -395956,7 +395985,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ตู้เตรียมยาปราศจากเชื้อชนิดลมเป่าทิศทางเดียว (Laminar Airflow Hood; LAFH) หรือบริเวณเตรียมยาปลอดเชื้อระดับ Class 100 ตามมาตรฐาน Federal Standard 209E เทียบเท่ากับมาตรฐานห้องสะอาดระดับใดตามระบบ ISO 14644-1",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image77.png",
     "choices": [
       "ISO Class 3",
       "ISO Class 4",
@@ -397261,7 +397290,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "การผสมยาฉีด Amphotericin B กับสารละลาย 0.9% NaCl (Normal Saline Solution: NSS) แล้วส่งผลให้เกิดการตกตะกอน เกิดขึ้นจากกลไกใด?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image128.png",
     "choices": [
       "Complexation",
       "Isomerization",
@@ -397290,7 +397319,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ขนาดอนุภาค (Aerodynamic diameter) ของผงยาพ่นสูดที่มีประสิทธิภาพสูงสุดในการลงไปถึงบริเวณถุงลมปอด (Alveoli) คือเท่าใด?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image132.png",
     "choices": [
       "น้อยกว่า 0.5 micron",
       "0.5 - 1 micron",
@@ -397319,7 +397348,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดกล่าวได้ถูกต้องเกี่ยวกับเครื่องมือพ่นยาชนิดละอองลอยกำหนดขนาดการสูดเข้าทางปาก (Metered-Dose Inhaler: MDI)?",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image133.png",
     "choices": [
       "ใช้ Lactose เป็นสารตัวพา (Carrier) เพื่อช่วยนำส่งยา",
       "ผู้ป่วยไม่จำเป็นต้องกดพ่นยาให้สัมพันธ์กับการสูดหายใจเข้า",
@@ -398162,16 +398191,16 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "ผู้ป่วยชายไทยอายุ 60 ปี ป่วยด้วยโรค COPD มีประวัติสูบบุหรี่จัด และสนใจจะใช้แผ่นแปะผิวหนังนิโคติน (Nicotine transdermal patch) เพื่อช่วยในการเลิกบุหรี่",
     "caseStem": "ผู้ป่วยชายไทยอายุ 60 ปี ป่วยด้วยโรค COPD มีประวัติสูบบุหรี่จัด และสนใจจะใช้แผ่นแปะผิวหนังนิโคติน (Nicotine transdermal patch) เพื่อช่วยในการเลิกบุหรี่",
     "question": "ระบบแผ่นแปะผิวหนัง (Transdermal drug delivery system) ชนิดใดที่ประกอบด้วยชั้นแผ่นรองด้านหลัง และชั้นกาวที่ผสมตัวยาเข้าด้วยกัน ทำหน้าที่ทั้งยึดติดและปลดปล่อยตัวยาในชั้นเดียว",
-    "questionImage": "",
+    "questionImage": "images/2566/2566_Day2_Q4.png",
     "choices": [
-      "รูปแบบ A (Single-layer Drug-in-adhesive)",
-      "รูปแบบ B (Multi-layer Drug-in-adhesive)",
-      "รูปแบบ C (Reservoir transdermal system)",
-      "รูปแบบ D (Matrix transdermal system)",
-      "รูปแบบ E (Vapor patch system)"
+      "Single-layer Drug-in-adhesive system",
+      "Multi-layer Drug-in-adhesive system",
+      "Reservoir transdermal system",
+      "Matrix transdermal system",
+      "Vapor patch system"
     ],
     "answer": 1,
-    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. รูปแบบ A (Single-layer Drug-in-adhesive)<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามรูปแผนผังโครงสร้างของแผ่นแปะผิวหนัง รูปแบบ A เป็นระบบ Single-layer Drug-in-adhesive ซึ่งประกอบด้วยชั้นแผ่นรองด้านหลัง (Backing film), ชั้นกาวที่มีตัวยากระจายตัวผสมอยู่อย่างสม่ำเสมอ (Drug-containing adhesive layer) ซึ่งทำหน้าที่ทั้งยึดติดผิวหนังและปลดปล่อยตัวยาไปพร้อมกัน โดยมีแผ่นฟิล์มลอกออก (Release liner) ปิดทับอยู่ด้านล่างสุด ถือเป็นรูปแบบพื้นฐานของ Drug-in-adhesive patch<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ข.: รูปแบบ B เป็น Multi-layer Drug-in-adhesive ซึ่งมีชั้นกาวผสมยาหลายชั้นซ้อนกัน หรือมีเยื่อเมมเบรนคั่นระหว่างชั้นกาว<br>• ข้อ ค.: รูปแบบ C เป็นระบบ Reservoir type ซึ่งมีกระเปาะบรรจุสารละลายยา (Drug reservoir) แยกจากชั้นกาว และมี Rate-controlling membrane ควบคุมการปลดปล่อยยา<br>• ข้อ ง.: รูปแบบ D เป็นระบบ Matrix type ซึ่งมีชั้น Polymer matrix บรรจุยาแยกต่างหากอยู่เหนือชั้นกาว (Adhesive layer)<br>• ข้อ จ.: รูปแบบ E ไม่ตรงกับโครงสร้างของ Drug-in-adhesive",
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ 1. Single-layer Drug-in-adhesive system<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Single-layer Drug-in-adhesive system เป็นระบบแผ่นแปะผิวหนังที่ตัวยากระจายตัวผสมอยู่อย่างสม่ำเสมอในชั้นกาว (Drug-containing adhesive layer) โดยชั้นกาวนี้ทำหน้าที่ทั้งยึดติดผิวหนังและควบคุมการปลดปล่อยตัวยาไปพร้อมกัน ประกบด้วยแผ่นรองด้านหลัง (Backing film) และแผ่นฟิล์มลอกออก (Release liner)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ 2.: Multi-layer Drug-in-adhesive มีชั้นกาวผสมยาหลายชั้นซ้อนกันเพื่อควบคุมการปลดปล่อยยาให้จำเพาะมากขึ้น<br>• ข้อ 3.: Reservoir transdermal system มีกระเปาะบรรจุสารละลายหรือเจลยาแยกต่างหากจากชั้นกาว และต้องมีเยื่อเมมเบรนควบคุมการปลดปล่อยยา<br>• ข้อ 4.: Matrix transdermal system มีชั้นโพลิเมอร์เมทริกซ์บรรจุยาอยู่เหนือชั้นกาวที่ใช้แปะผิวหนัง<br>• ข้อ 5.: Vapor patch system เป็นระบบที่ออกแบบมาเพื่อปลดปล่อยไอระเหย เช่น สารหอมระเหย ไม่จัดเป็นระบบ Drug-in-adhesive ทั่วไป",
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 4 [CASE_2566_COPD_01]",
     "examType": "ข้อสอบจริง",
@@ -403708,7 +403737,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากสูตรโครงสร้างของ cimetidine และ ranitidine พบว่า ranitidine มีฤทธิ์แรงกว่า cimetidine ถึง 10 เท่า เนื่องจาก ranitidine มีโครงสร้างที่เรียกว่าอะไรแทนที่โครงสร้าง imidazole ring ใน cimetidine",
-    "questionImage": "",
+    "questionImage": "images/qimg_medchem_r3_c2.png",
     "choices": [
       "Methyl cyanide",
       "Nitro",
@@ -403737,7 +403766,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างทางเคมีของยา Praziquantel แกนวงแหวนหลักที่เป็นระบบวงแหวนผสมซึ่งประกอบด้วยวงเบนซีนหลอมรวมกับวงที่มีไนโตรเจนจัดเป็นอนุพันธ์ของโครงสร้างใด และอะตอมไนโตรเจนในโมเลกุลของ Praziquantel มีคุณสมบัติทางกรด-เบสอย่างไร",
-    "questionImage": "",
+    "questionImage": "images/pubchem/praziquantel.png",
     "choices": [
       "Quinoline และมีคุณสมบัติเป็นเบส (basic amine)",
       "Isoquinoline และมีคุณสมบัติเป็นกลาง (neutral amide)",
@@ -403766,7 +403795,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้าง Simvastatin และ Pravastatin ข้อใดถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/purple2/simvastatin_pravastatin_q15_16.png",
     "choices": [
       "Cholestyramine ลดการดูดซึมของยา simvastatin เพราะโครงสร้าง Simvastatin มี lactone ring",
       "Cholestyramine ลดการดูดซึมของยา pravastatin เพราะโครงสร้าง Pravastatin มี carboxylic acid",
@@ -403795,7 +403824,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "โครงสร้างของยา Simvastatin และ Pravastatin สัมพันธ์กับการออกฤทธิ์ของยาอย่างไร",
-    "questionImage": "",
+    "questionImage": "images/purple2/simvastatin_pravastatin_q15_16.png",
     "choices": [
       "Pravastatin เป็น prodrug",
       "Pravastatin และ simvastatin เป็น prodrug",
@@ -403824,7 +403853,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดอธิบายลักษณะโครงสร้างทางเคมีและความสัมพันธ์ระหว่างโครงสร้างกับการออกฤทธิ์ (SAR) ของยา Dexamethasone ได้ถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/pubchem/dexamethasone.png",
     "choices": [
       "เป็นโครงสร้าง glucocorticoid ที่มีแกน pregnane, พันธะคู่ C1=C2, หมู่ 9α-fluoro และหมู่ 16α-methyl",
       "เป็นโครงสร้าง mineralocorticoid ที่ไม่มีพันธะคู่ C1=C2 และมีหมู่ 18-aldehyde แทนหมู่ 18-methyl",
@@ -403853,7 +403882,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของ vitamin A ข้อใดต่อไปนี้ถูกต้องเกี่ยวกับ SAR",
-    "questionImage": "",
+    "questionImage": "images/pubchem/retinol.png",
     "choices": [
       "Conjugated double bond เพิ่มขึ้น ทำให้ activity ของ vitamin A ลดลง",
       "Conjugated double bond ลดลง ทำให้ activity ของ vitamin A เพิ่มขึ้น",
@@ -403882,7 +403911,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของ Vitamin A (Retinol) หากเกิดปฏิกิริยาออกซิเดชันเปลี่ยนจากหมู่ไฮดรอกซิล (-OH) เป็นหมู่คาร์บอกซิลิก (-COOH) จะได้เป็นสารออกฤทธิ์ทางเภสัชกรรมในข้อใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/retinol.png",
     "choices": [
       "Tretinoin",
       "Isotretinoin",
@@ -403911,7 +403940,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของยา Gemcitabine เป็นอนุพันธ์ของอะไร",
-    "questionImage": "",
+    "questionImage": "images/pubchem/gemcitabine.png",
     "choices": [
       "Acyclonucleoside analog",
       "Pyrimidine nucleoside analog",
@@ -403940,7 +403969,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากรูป ยา A คือ tetracycline และยา B คือ doxycycline ข้อใดถูกต้องเกี่ยวกับยา B เมื่อเปรียบเทียบการให้ยารับประทานตามปกติ",
-    "questionImage": "",
+    "questionImage": "images/pubchem/drug_a_tetracycline_vs_drug_b_doxycycline.png",
     "choices": [
       "ฤทธิ์ต้านแบคทีเรียลดลงอย่างมีนัยสำคัญ",
       "ความสามารถในการละลายน้ำไม่เปลี่ยนแปลง",
@@ -403969,7 +403998,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "โครงสร้างส่วนใดของยากลุ่ม Anthracyclines (เช่น Doxorubicin และ Daunorubicin) ที่ทำหน้าที่หลักในการสอดแทรก (intercalation) เข้าไประหว่างคู่เบสของสาย DNA เพื่อยับยั้งการทำงานของ Topoisomerase II",
-    "questionImage": "",
+    "questionImage": "images/pubchem/doxorubicin.png",
     "choices": [
       "Anthracycline ring",
       "-NH2 group",
@@ -403998,7 +404027,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "โครงสร้างของยา Zidovudine (AZT) ซึ่งประกอบด้วยเบส Thymine เชื่อมต่อกับน้ำตาล 3'-azido-2',3'-dideoxyribose โดยไม่มีหมู่ phosphate ester จัดเป็นสารประเภทใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/unlabeled_zidovudine.png",
     "choices": [
       "Nucleotide ของ Purine",
       "Nucleotide ของ Pyridine",
@@ -404027,7 +404056,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดกล่าวถูกต้องเกี่ยวกับการพัฒนาโครงสร้างทางเคมีจาก Cisplatin เป็น Carboplatin",
-    "questionImage": "",
+    "questionImage": "images/pubchem/cisplatin_to_carboplatin.png",
     "choices": [
       "เปลี่ยน leaving group จาก chloride เป็น bidentate chelate ligand เพื่อช่วยลดอาการไม่พึงประสงค์จากยา",
       "ทำให้โครงสร้างมีเสถียรภาพมากขึ้นและเกิด steric hindrance ลดการถูกทำลายหรือเกิดปฏิกิริยาก่อนถึงเป้าหมาย",
@@ -404056,7 +404085,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดไม่ถูกต้องเกี่ยวกับคุณสมบัติทางเภสัชเคมีและเภสัชวิทยาของยา Warfarin",
-    "questionImage": "",
+    "questionImage": "images/pubchem/unlabeled_warfarin.png",
     "choices": [
       "(S)-Warfarin มีฤทธิ์แรงกว่า (R)-Warfarin",
       "มีโครงสร้างหลักอยู่ในกลุ่ม 4-hydroxycoumarin",
@@ -404085,7 +404114,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดไม่ถูกต้องเกี่ยวกับโครงสร้างทางเคมีและกลไกการออกฤทธิ์ของยากลุ่ม Cardiac glycosides ชนิด Cardenolide",
-    "questionImage": "",
+    "questionImage": "images/pubchem/unlabeled_digoxin.png",
     "choices": [
       "ตัวอย่างยาในกลุ่มนี้คือ Digoxin",
       "Lactone ring ที่ตำแหน่ง C17 เป็นประเภท bufadienolide",
@@ -404114,7 +404143,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "N3 หรือ Azido group จากสูตรโครงสร้างของ AZT มีผลให้เกิดสิ่งใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/zidovudine.png",
     "choices": [
       "เพิ่มความสามารถในการจับกับโปรตีน albumin",
       "ช่วยเพิ่มการดูดซึมของยา",
@@ -404143,7 +404172,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยาต้านไวรัสที่มีโครงสร้างทางเคมีเป็น Guanine base เชื่อมต่อกับสายโซ่เปิด (acyclic chain) คือ 2-hydroxyethoxymethyl (9-[(2-hydroxyethoxy)methyl]guanine) หมายถึงยาชนิดใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/unlabeled_acyclovir.png",
     "choices": [
       "Zidovudine",
       "Cotrimoxazole",
@@ -404201,7 +404230,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "สูตรโครงสร้างของยาปฏิชีวนะ Amoxicillin ประกอบด้วยหมู่ฟังก์ชันสำคัญหลายตำแหน่ง: ตำแหน่งที่ 1 = พันธะเอไมด์นอกวง (exocyclic amide linkage), ตำแหน่งที่ 2 = หมู่ฟีนอลิกไฮดรอกซิล (-OH) บนวงเบนซีน, ตำแหน่งที่ 3 = หมู่คาร์บอนิล (C=O) ภายในวงเบต้า-แลกแทม (beta-lactam ring), ตำแหน่งที่ 4 = หมู่อะมิโนอิสระ (-NH2) บนสายข้าง, ตำแหน่งที่ 5 = หมู่คาร์บอกซิล (-COOH) บนวงไทอาโซลิดีน",
     "caseStem": "สูตรโครงสร้างของยาปฏิชีวนะ Amoxicillin ประกอบด้วยหมู่ฟังก์ชันสำคัญหลายตำแหน่ง: ตำแหน่งที่ 1 = พันธะเอไมด์นอกวง (exocyclic amide linkage), ตำแหน่งที่ 2 = หมู่ฟีนอลิกไฮดรอกซิล (-OH) บนวงเบนซีน, ตำแหน่งที่ 3 = หมู่คาร์บอนิล (C=O) ภายในวงเบต้า-แลกแทม (beta-lactam ring), ตำแหน่งที่ 4 = หมู่อะมิโนอิสระ (-NH2) บนสายข้าง, ตำแหน่งที่ 5 = หมู่คาร์บอกซิล (-COOH) บนวงไทอาโซลิดีน",
     "question": "จากสูตรโครงสร้างของยา Amoxicillin ดังกล่าว ตำแหน่งใดเป็นจุดที่ถูกทำลายได้ง่ายที่สุดโดยเอนไซม์ Beta-lactamase ของเชื้อแบคทีเรีย ซึ่งส่งผลให้เกิดปัญหาการดื้อยา",
-    "questionImage": "",
+    "questionImage": "images/pubchem/amoxicillin.png",
     "choices": [
       "ตำแหน่งที่ 1",
       "ตำแหน่งที่ 2",
@@ -404259,7 +404288,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "Doxycycline จัดเป็นยาปฏิชีวนะในกลุ่มเดียวกับยาใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/doxycycline.png",
     "choices": [
       "Tetracycline",
       "Penicillin",
@@ -404288,7 +404317,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดไม่ถูกต้องเกี่ยวกับความสัมพันธ์ระหว่างโครงสร้างเคมีกับการออกฤทธิ์ (SAR) ของยาต้านมาลาเรียกลุ่ม 8-aminoquinoline (เช่น Primaquine)",
-    "questionImage": "",
+    "questionImage": "images/pubchem/unlabeled_primaquine.png",
     "choices": [
       "เป็นอนุพันธ์ที่มีหมู่อะมิโนเชื่อมต่อที่ตำแหน่ง C-8 ของวง Quinoline",
       "ตัวอย่างยาในกลุ่มนี้ได้แก่ Primaquine",
@@ -404317,7 +404346,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดกล่าวไม่ถูกต้องเกี่ยวกับ Folic acid",
-    "questionImage": "",
+    "questionImage": "images/pubchem/folic_acid.png",
     "choices": [
       "เป็น water-soluble vitamin",
       "เรียกอีกอย่างหนึ่งว่า Vitamin B9",
@@ -404346,7 +404375,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยา Glibenclamide มีโครงสร้างแกนกลางเป็น Aryl sulfonylurea ซึ่งมีหมู่ฟังก์ชัน Sulfonamide (-SO2-NH-) โครงสร้างนี้ห้ามใช้ในผู้ป่วยกลุ่มใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/unlabeled_glibenclamide.png",
     "choices": [
       "Pediatric",
       "Cirrhosis/Hepatitis",
@@ -404375,7 +404404,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของยา Glibenclamide ข้อใดเป็นเหตุผลที่ทำให้ระยะเวลาการออกฤทธิ์ (duration of action) นานขึ้น",
-    "questionImage": "",
+    "questionImage": "images/pubchem/glibenclamide.png",
     "choices": [
       "สามารถหมุนระนาบแสง polarized ได้",
       "สามารถวิเคราะห์ได้โดยใช้วิธี HPLC-UV detection",
@@ -404404,7 +404433,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากสูตรโครงสร้างต่อไปนี้ของยา glipizide จัดว่าเป็นยากลุ่มใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/glipizide.png",
     "choices": [
       "Biguanides",
       "Nicotinic acids",
@@ -404433,7 +404462,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยาที่มีโครงสร้างประกอบด้วยหน่วย Guanidine 2 หน่วยเชื่อมต่อกันผ่านอะตอมไนโตรเจน (H2N-C(=NH)-NH-C(=NH)-NH2 โดยมีหมู่แทนที่บนไนโตรเจน เช่น สองหมู่เมทิลใน Metformin) เป็นโครงสร้างของยากลุ่มใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/unlabeled_metformin.png",
     "choices": [
       "Iodoperoxidase inhibitor",
       "Sulfonylurea",
@@ -404462,7 +404491,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ชื่อเรียกทั่วไปของยาที่มีโครงสร้างในรูป คือ (ยา PTU)",
-    "questionImage": "",
+    "questionImage": "images/pubchem/unlabeled_propylthiouracil.png",
     "choices": [
       "6 propyl 3 thiouracil",
       "1 propyl 5 thiouracil",
@@ -404491,7 +404520,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "จากโครงสร้างของยา 3 ชนิด (methimazole, carbimazole และ propylthiouracil)",
     "caseStem": "จากโครงสร้างของยา 3 ชนิด (methimazole, carbimazole และ propylthiouracil)",
     "question": "ข้อใดถูกต้องเกี่ยวกับเมแทบอลิซึมของยาต้านไทรอยด์ Methimazole, Carbimazole และ Propylthiouracil",
-    "questionImage": "",
+    "questionImage": "images/pubchem/antithyroid_3drugs.png",
     "choices": [
       "Methimazole, Carbimazole และ Propylthiouracil ต้องถูก metabolize โดยปฏิกิริยา desulfuration ก่อนจึงจะได้สารที่มีฤทธิ์ทางเภสัชวิทยา",
       "Propylthiouracil ต้องถูก metabolize โดยปฏิกิริยา dealkylation ตัดหมู่ propyl ออกก่อนจึงจะได้สารที่มีฤทธิ์ทางเภสัชวิทยา",
@@ -404636,7 +404665,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในทางเคมีทางการแพทย์ ตำแหน่งโครงสร้างใดของ Salbutamol ที่แตกต่างจาก Epinephrine และมีบทบาทสำคัญทำให้ยามีความจำเพาะสูงต่อ Beta-2 adrenergic receptor และออกฤทธิ์ได้นานขึ้น",
-    "questionImage": "",
+    "questionImage": "images/pubchem/salbutamol_vs_epinephrine.png",
     "choices": [
       "หมู่ Hydroxymethyl ที่ตำแหน่ง C-3 ของวงแหวนเบนซีน และหมู่ tert-butyl บนหมู่อะมิโน",
       "หมู่ Catechol ที่ตำแหน่ง 3,4 บนวงแหวนเบนซีน และหมู่ N-methyl บนหมู่อะมิโน",
@@ -404665,7 +404694,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในทางเคมีทางการแพทย์และเมแทบอลิซึมของยา การเปลี่ยนแปลงทางโครงสร้างข้อใดที่เปลี่ยนยา Hydroxyzine ให้กลายเป็นยา Cetirizine ซึ่งส่งผลให้ยาลดอาการง่วงซึมลงอย่างมีนัยสำคัญ",
-    "questionImage": "",
+    "questionImage": "images/pubchem/hydroxyzine_to_cetirizine.png",
     "choices": [
       "การเกิด Phase I Oxidation เปลี่ยนหมู่ -CH2OH ปลายสายเป็นหมู่ Carboxylic acid",
       "การเกิด Phase II Glucuronidation ที่ตำแหน่งไนโตรเจนของวงแหวน Piperazine",
@@ -404752,7 +404781,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "สารสำคัญกลุ่ม Sennosides (Anthraquinone glycosides) ที่พบในใบมะขามแขก มีขั้วสูงเนื่องจากมีหมู่ฟังก์ชันไฮดรอกซิลและน้ำตาลหลายตำแหน่ง ควรเลือกใช้ตัวทำละลายใดในการสกัดที่เหมาะสมที่สุด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image6.png",
     "choices": [
       "Ethyl acetate",
       "Hexane",
@@ -404781,7 +404810,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างโมเลกุลของสารแอลคาลอยด์ Nicotine ที่มีวง Pyrrolidine และวง Pyridine ข้อใดต่อไปนี้ระบุตำแหน่งของหมู่ฟังก์ชันและคุณสมบัติความเป็นเบสที่ทำปฏิกิริยากับกรดในการตรวจวิเคราะห์ทางเคมีได้ถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/pubchem/nicotine.png",
     "choices": [
       "ไนโตรเจนชนิด Tertiary amine บนวง Pyrrolidine เป็นเบสแรงกว่าวง Pyridine จึงรับโปรตอนก่อน",
       "ไนโตรเจนบนวง Pyridine เป็นเบสที่แรงกว่าวง Pyrrolidine เนื่องจากมีผลจาก Resonance",
@@ -404926,7 +404955,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[กรณีศึกษา 1]\nโครงสร้างยา enalapril ดังภาพ",
     "caseStem": "[กรณีศึกษา 1]\nโครงสร้างยา enalapril ดังภาพ",
     "question": "ในสภาวะที่มีความชื้นหรือด่าง พันธะ Ester ของยา Enalapril จะเสื่อมสลายได้เป็น Enalaprilat ด้วยกลไกใดเป็นหลัก",
-    "questionImage": "",
+    "questionImage": "images/pubchem/enalapril.png",
     "choices": [
       "Epimerization",
       "Dimerization",
@@ -404955,7 +404984,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[]\nจากโครงสร้าง L-dopa ถูกเปลี่ยนเป็น dopamine ด้วยกระบวนการใด (แสดงโครงสร้างทางเคมีของ Levodopa)",
     "caseStem": "[]\nจากโครงสร้าง L-dopa ถูกเปลี่ยนเป็น dopamine ด้วยกระบวนการใด (แสดงโครงสร้างทางเคมีของ Levodopa)",
     "question": "จากโครงสร้าง L-dopa ถูกเปลี่ยนเป็น dopamine ด้วยกระบวนการใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/ldopa_to_dopamine.png",
     "choices": [
       "Decarboxylation",
       "Demethylation",
@@ -404984,7 +405013,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[]\nโครงสร้างยา Amphotericin B ดังภาพ",
     "caseStem": "[]\nโครงสร้างยา Amphotericin B ดังภาพ",
     "question": "ข้อใดผิดเกี่ยวกับโครงสร้างยา",
-    "questionImage": "",
+    "questionImage": "images/pubchem/unlabeled_amphotericin_b.png",
     "choices": [
       "โครงสร้างเป็น amphoteric drug",
       "โครงสร้างเป็นกลุ่ม macrolide ring",
@@ -405013,7 +405042,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[]\nจากโครงสร้างยานี้ (Zidovudine / AZT)",
     "caseStem": "[]\nจากโครงสร้างยานี้ (Zidovudine / AZT)",
     "question": "จากโครงสร้างยา Zidovudine (AZT) ข้อใดไม่ถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/pubchem/unlabeled_zidovudine.png",
     "choices": [
       "โครงสร้างเป็น thymidine analog",
       "ยาออกฤทธิ์ต่อ retrovirus",
@@ -405071,7 +405100,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[]\nโครงสร้างเคมี spironolactone ถูก metabolism กลายเป็น canrenone (สูตรโครงสร้าง steroid ที่มี 17-lactone ring)",
     "caseStem": "[]\nโครงสร้างเคมี spironolactone ถูก metabolism กลายเป็น canrenone (สูตรโครงสร้าง steroid ที่มี 17-lactone ring)",
     "question": "ข้อใดถูกเกี่ยวกับโครงสร้างยา spironolactone กับ canrenone",
-    "questionImage": "",
+    "questionImage": "images/pubchem/spironolactone_vs_canrenone.png",
     "choices": [
       "ตัวยาออกฤทธิ์โดยจับกับ receptor ภายนอกของ Henle loop",
       "ถ้า lactone ring เปิดออก จะได้สารที่มีฤทธิ์",
@@ -405100,7 +405129,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[กรณีศึกษา 1]\nผู้หญิงอายุ 45 อ้วน เพิ่งได้ เลื่อนตำแหน่งเป็นผู้จัดการฝ่ายขาย นอนไม่หลับมา 1 เดือน นอนหลับยาก 1-2 ชม.กว่าจะหลับ (ปกติ 30 นาทีหลับ) ตื่นกลางดึกหลายครั้ง พ่อเพิ่งตายหกเดือน แม่เป็น เบาหวานกับความดัน ไม่สูบบุหรี่ ดื่มชาให้หลับ งีบหลับกลางวัน ออกกำลังก่อนนอน 1 ชม.",
     "caseStem": "[กรณีศึกษา 1]\nผู้หญิงอายุ 45 อ้วน เพิ่งได้ เลื่อนตำแหน่งเป็นผู้จัดการฝ่ายขาย นอนไม่หลับมา 1 เดือน นอนหลับยาก 1-2 ชม.กว่าจะหลับ (ปกติ 30 นาทีหลับ) ตื่นกลางดึกหลายครั้ง พ่อเพิ่งตายหกเดือน แม่เป็น เบาหวานกับความดัน ไม่สูบบุหรี่ ดื่มชาให้หลับ งีบหลับกลางวัน ออกกำลังก่อนนอน 1 ชม.",
     "question": "พัฒนาโครงสร้างยานอนหลับกลุ่ม BZD อย่างไร เพื่อเพิ่มการออกฤทธิ์ [ภาพโครงสร้าง 1,4-benzodiazepine core: วง A (เบนซีนที่มีตำแหน่ง 7, 8, 9), วง B (ไดอะซีปีน 1-NH, 2=O, 3, 4=N, 5), วง C (5-phenyl ring ตำแหน่ง 1' ถึง 6')]",
-    "questionImage": "",
+    "questionImage": "images/pubchem/benzodiazepine_core.png",
     "choices": [
       "เปลี่ยน carbonyl",
       "เปลี่ยน N=C เป็น N-C",
@@ -405129,7 +405158,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[]\nภาพสูตรโครงสร้าง amoxicillin (โครงสร้างบน: aminopenicillin ที่มี p-hydroxy) และ clavulanic acid (โครงสร้างล่าง: oxapenam/beta-lactamase inhibitor)",
     "caseStem": "[]\nภาพสูตรโครงสร้าง amoxicillin (โครงสร้างบน: aminopenicillin ที่มี p-hydroxy) และ clavulanic acid (โครงสร้างล่าง: oxapenam/beta-lactamase inhibitor)",
     "question": "ข้อใดไม่ถูกต้องเกี่ยวกับ amoxicillin/clavulanic acid [แสดงภาพโครงสร้าง amoxicillin และ clavulanic acid]",
-    "questionImage": "",
+    "questionImage": "images/pubchem/amoxicillin_vs_clavulanic_acid.png",
     "choices": [
       "ไม่ถูกทำลายโดย beta lactamase",
       "เกิดปฏิกิริยา hydrolysis",
@@ -405158,7 +405187,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยาในข้อใดมีหมู่ฟังก์ชันเป็น primary sulfonamide (-SO2NH2) ซึ่งจัดเป็น non-arylamine sulfonamide ที่ต้องเฝ้าระวังในผู้ป่วยที่มีประวัติแพ้ยาซัลฟา",
-    "questionImage": "",
+    "questionImage": "images/pubchem/sulfa_5panel_a_to_e.png",
     "choices": [
       "Indomethacin (อนุพันธ์ indole acetic acid)",
       "Alminoprofen (อนุพันธ์ propionic acid)",
@@ -405216,7 +405245,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "โครงสร้างในข้อใดที่ไม่สามารถให้โดยการรับประทานได้",
-    "questionImage": "",
+    "questionImage": "images/pubchem/oral_betalactam_5panel.png",
     "choices": [
       "Ampicillin",
       "Phenoxymethylpenicillin",
@@ -405448,7 +405477,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[กรณีศึกษา]\nโครงสร้างทางเคมีของยาต้านเชื้อรากลุ่ม polyene macrolide (เช่น amphotericin B หรือ nystatin)",
     "caseStem": "[กรณีศึกษา]\nโครงสร้างทางเคมีของยาต้านเชื้อรากลุ่ม polyene macrolide (เช่น amphotericin B หรือ nystatin)",
     "question": "ยาในโครงสร้างกลุ่ม polyene macrolide มีกลไกอย่างไร",
-    "questionImage": "",
+    "questionImage": "images/pubchem/amphotericin_b.png",
     "choices": [
       "เป็นพิษต่อ cell",
       "มีผลต่อ cell wall",
@@ -405477,7 +405506,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[กรณีศึกษา]\nโครงสร้างทางเคมีของ naproxen แสดงหมู่ -CH(CH3)COOH บนวง naphthalene",
     "caseStem": "[กรณีศึกษา]\nโครงสร้างทางเคมีของ naproxen แสดงหมู่ -CH(CH3)COOH บนวง naphthalene",
     "question": "โครงสร้าง naproxen มีหมู่อนุพันธ์กรดอินทรีย์หรือ functional group ใดเป็นแกนหลัก",
-    "questionImage": "",
+    "questionImage": "images/pubchem/naproxen.png",
     "choices": [
       "Sulfone",
       "Isobutyric acid",
@@ -405564,7 +405593,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[ความคงตัวของยา Enalapril]\nพิจารณาโครงสร้างทางเคมีของยา Enalapril ซึ่งเป็น ethyl ester prodrug",
     "caseStem": "[ความคงตัวของยา Enalapril]\nพิจารณาโครงสร้างทางเคมีของยา Enalapril ซึ่งเป็น ethyl ester prodrug",
     "question": "โครงสร้างยานี้ สลายตัวด้วยปฏิกิริยาใด (โครงสร้างยา Enalapril)",
-    "questionImage": "",
+    "questionImage": "images/pubchem/enalapril.png",
     "choices": [
       "Hydrolysis",
       "Oxidation",
@@ -405593,7 +405622,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[เคมีทางยาของยาขับปัสสาวะ Thiazides]\nการสังเคราะห์อนุพันธ์ยา Hydrochlorothiazide (HCTZ) จากสารตั้งต้น Chlorothiazide",
     "caseStem": "[เคมีทางยาของยาขับปัสสาวะ Thiazides]\nการสังเคราะห์อนุพันธ์ยา Hydrochlorothiazide (HCTZ) จากสารตั้งต้น Chlorothiazide",
     "question": "การสังเคราะห์ยา HCTZ จาก chlorothiazide ด้วยปฏิกิริยาใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/chlorothiazide_to_hctz.png",
     "choices": [
       "Reduction",
       "Oxidation",
@@ -405622,7 +405651,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[เคมีทางยาของยา Simvastatin]\nกลไกการกระตุ้นสารออกฤทธิ์ทางชีวภาพของ Simvastatin ซึ่งเป็น prodrug",
     "caseStem": "[เคมีทางยาของยา Simvastatin]\nกลไกการกระตุ้นสารออกฤทธิ์ทางชีวภาพของ Simvastatin ซึ่งเป็น prodrug",
     "question": "Simvastatin ซึ่งเป็น prodrug ถามว่าจะต้องทำปฏิกิริยาที่โครงสร้างตรงไหนจึงจะออกฤทธิ์",
-    "questionImage": "",
+    "questionImage": "images/pubchem/simvastatin.png",
     "choices": [
       "ตำแหน่ง 1 (ester side chain)",
       "ตำแหน่ง 2 (lactone ring carbonyl)",
@@ -405680,7 +405709,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[เคมีทางยาของยา Ergotamine]\nพิจารณาโครงสร้างโมเลกุลของ Ergotamine เพื่อระบุตำแหน่งที่เป็นเบสและสามารถทำปฏิกิริยากับกรดเกิดเป็นเกลือยา (Salt formation)",
     "caseStem": "[เคมีทางยาของยา Ergotamine]\nพิจารณาโครงสร้างโมเลกุลของ Ergotamine เพื่อระบุตำแหน่งที่เป็นเบสและสามารถทำปฏิกิริยากับกรดเกิดเป็นเกลือยา (Salt formation)",
     "question": "จากโครงสร้างของ Ergotamine ตรงไหนจับแล้วทำให้เกิดเกลือ",
-    "questionImage": "",
+    "questionImage": "images/pubchem/ergotamine.png",
     "choices": [
       "ตำแหน่ง 1 (indole NH)",
       "ตำแหน่ง 2 (indole aromatic ring)",
@@ -405709,7 +405738,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[สถานการณ์]\nผู้ป่วยชายมีอาการปวดฟันบริเวณฟันคุดและเหงือกบวม ได้รับประทานยา Ibuprofen หลังจากนั้น 2 ชั่วโมง เกิดผื่นแดงราบสลับนูน (Maculopapular rash) และมีประวัติเคยใช้ Diclofenac gel ทาภายนอกแล้วมีผื่นคัน",
     "caseStem": "[สถานการณ์]\nผู้ป่วยชายมีอาการปวดฟันบริเวณฟันคุดและเหงือกบวม ได้รับประทานยา Ibuprofen หลังจากนั้น 2 ชั่วโมง เกิดผื่นแดงราบสลับนูน (Maculopapular rash) และมีประวัติเคยใช้ Diclofenac gel ทาภายนอกแล้วมีผื่นคัน",
     "question": "ข้อใดเป็นโครงสร้างของยาที่ผู้ป่วยรับประทานในครั้งนี้จนเกิดผื่นแพ้แบบ maculopapular rash",
-    "questionImage": "",
+    "questionImage": "images/pubchem/nsaid_allergy_5panel.png",
     "choices": [
       "โครงสร้าง Celecoxib (4-[5-(4-methylphenyl)-3-(trifluoromethyl)pyrazol-1-yl]benzenesulfonamide)",
       "โครงสร้าง Ibuprofen (2-(4-isobutylphenyl)propanoic acid)",
@@ -405738,7 +405767,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "[กรณีศึกษา]\nจากรูปโครงสร้าง Nicotine และ Cotinine",
     "caseStem": "[กรณีศึกษา]\nจากรูปโครงสร้าง Nicotine และ Cotinine",
     "question": "จากรูปข้อใดถูก",
-    "questionImage": "",
+    "questionImage": "images/pubchem/nicotine_to_cotinine.png",
     "choices": [
       "Nicotine เป็นกรดอ่อน มี pKa 8.0",
       "Cotinine เป็น major metabolite ของ nicotine",
@@ -405796,7 +405825,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยา salbutamol ประกอบด้วยรูปแบบ R-salbutamol และ S-salbutamol ในอัตราส่วน 50:50 ลักษณะของส่วนผสมดังกล่าวเรียกว่าอะไร",
-    "questionImage": "",
+    "questionImage": "images/pubchem/salbutamol.png",
     "choices": [
       "Mirror mixture",
       "Chiral mixture",
@@ -405825,7 +405854,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "โครงสร้างใดกระตุ้นการเกิด rhabdomyolysis น้อยที่สุด (พิจารณาจากภาพโครงสร้างยากลุ่ม HMG-CoA reductase inhibitors ในตัวเลือก)",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set1_q10.png",
     "choices": [
       "Simvastatin (โครงสร้าง ก)",
       "Pravastatin (โครงสร้าง ข)",
@@ -405854,7 +405883,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของ dexamethasone บริเวณใดไม่จัดเป็น essential pharmacophore ที่จำเป็นต่อการออกฤทธิ์ glucocorticoid activity",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set1_q18.png",
     "choices": [
       "A: หมู่ 3-carbonyl (C3=O) บนวง A",
       "B: พันธะคู่ระหว่างตำแหน่ง C4 และ C5 (C4=C5 double bond) บนวง A",
@@ -405883,7 +405912,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยาต้านไวรัส HIV ในข้อใดออกฤทธิ์ยับยั้งเอนไซม์ reverse transcriptase แบบ DNA chain termination",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set1_q34.png",
     "choices": [
       "Zidovudine (อนุพันธ์ thymidine ที่ไม่มีหมู่ $3'$-hydroxyl บนวงน้ำตาล)",
       "Efavirenz (อนุพันธ์ benzoxazinone)",
@@ -405912,7 +405941,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "โครงสร้างยาในข้อใดเข้าจับกับ binding site บน $GABA_A$ receptor ที่ตำแหน่งแตกต่างจากพวก",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set1_q59.png",
     "choices": [
       "Phenobarbital (มีวงแกน barbituric acid / pyrimidinetrione)",
       "Diazepam (มีวงแกน 1,4-benzodiazepine)",
@@ -405941,7 +405970,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของ glucocorticosteroids หากต้องการเพิ่มประสิทธิภาพของฤทธิ์ต้านการอักเสบ (anti-inflammatory potency) ควรดัดแปลงโครงสร้างที่ตำแหน่งใดบ้าง (กำหนด A: การลดรูปพันธะคู่ C4=C5, B: การเพิ่มพันธะคู่ C1=C2, C: การเติมหมู่ $9\\alpha$-fluoro)",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set1_q63.png",
     "choices": [
       "A และ B",
       "A และ C",
@@ -405970,7 +405999,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "โครงสร้างของฮอร์โมนหรือยาในข้อใดไม่สามารถเข้าจับกับ estrogen receptor (ER) ได้",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set1_q70.png",
     "choices": [
       "$17\\beta$-Estradiol (วงแหวน A เป็น aromatic ring ที่มีหมู่ 3-phenolic hydroxyl และหมู่ $17\\beta$-hydroxyl)",
       "Progesterone (วงแหวน A เป็น cyclohexenone ที่มีหมู่ 3-ketone และพันธะคู่ C4=C5 ไม่ใช่วงแหวน aromatic)",
@@ -405999,7 +406028,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของ chlorpropamide และ glipizide ความแตกต่างที่บริเวณใดทำให้ glipizide มีค่าครึ่งชีวิตสั้นลงและเกิด prolonged hypoglycemia น้อยกว่า (กำหนด 1: หมู่แทนที่ตำแหน่ง para บนวง benzene, 2: วงแหวน benzene หลัก, 3: แกน sulfonylurea $-SO_2NHCONH-$)",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set1_q77.png",
     "choices": [
       "1",
       "2",
@@ -406028,7 +406057,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างยา Digoxin ข้างต้น หากต้องการทดสอบสารสำคัญตามวงกลมในภาพ (โครงสร้าง cyclopentanoperhydrophenanthrene หรือ steroid nucleus) ควรใช้การทดสอบใดเพื่อพิสูจน์เอกลักษณ์สารดังกล่าว",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set1_q91.png",
     "choices": [
       "Folin-Ciocalteu Content",
       "DPPH assay",
@@ -406086,7 +406115,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างที่กำหนดให้ ข้อใดไม่มีฤทธิ์ต้านการอักเสบ",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q20.png",
     "choices": [
       "โครงสร้าง A (Dexamethasone/Betamethasone)",
       "โครงสร้าง B (Prednisolone)",
@@ -406115,7 +406144,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของ omeprazole ตำแหน่งใดที่เกิดปฏิกิริยาสร้างพันธะโควาเลนต์เข้าจับกับ proton pump ($H^+/K^+$-ATPase) หลังถูกกระตุ้นในสภาวะกรด (กำหนด A: หมู่ methoxy บนวง benzimidazole, B: อะตอม sulfur ของหมู่ sulfoxide, C: หมู่ methyl บนวง pyridine)",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q23.png",
     "choices": [
       "A",
       "B",
@@ -406144,7 +406173,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของยากลุ่ม Integrase Strand Transfer Inhibitors (INSTIs เช่น dolutegravir) บริเวณใดบ้างที่เป็น pharmacophore สำคัญต่อการออกฤทธิ์ยับยั้งเอนไซม์ (กำหนด A: หมู่ปรับสมบัติเภสัชจลนศาสตร์นอกแกนจับโลหะ, B: ส่วน coplanar oxygen triad, C: ส่วน hydrophobic halobenzyl moiety)",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q35.png",
     "choices": [
       "A: หมู่ปรับสมบัติเภสัชจลนศาสตร์นอกแกนจับโลหะ",
       "B: ส่วน coplanar oxygen triad",
@@ -406173,7 +406202,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดกล่าวผิดเกี่ยวกับคุณสมบัติทางเภสัชจลนศาสตร์และเมแทบอลิซึมของ diazepam และ oxazepam",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q57.png",
     "choices": [
       "Diazepam ผ่านกระบวนการ demethylation และ hydroxylation ได้ oxazepam",
       "Oxazepam มีค่าครึ่งชีวิตต่ำกว่า diazepam",
@@ -406202,7 +406231,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของ salbutamol ที่กำหนดให้ หมู่ฟังก์ชั่นใดที่ทำให้ salbutamol ออกฤทธิ์จำเพาะต่อ beta receptor",
-    "questionImage": "",
+    "questionImage": "images/pubchem/salbutamol.png",
     "choices": [
       "A - hydroxyl group",
       "B - methanol group",
@@ -406231,7 +406260,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "โครงสร้างในข้อใดมีความจำเพาะกับ progesterone receptor มากที่สุด",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q68.png",
     "choices": [
       "โครงสร้าง A",
       "โครงสร้าง B",
@@ -406289,7 +406318,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดคือ active form ของ cyclophosphamide (MCQ ธ.ค. 66)",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q81.png",
     "choices": [
       "4-Hydroxycyclophosphamide (ดูภาพประกอบ)",
       "Aldophosphamide (ดูภาพประกอบ)",
@@ -406318,7 +406347,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดต่อไปนี้ถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q85.png",
     "choices": [
       "Fexofenadine เป็น active metabolite ของ Terfenadine",
       "Fexofenadine เป็น racemic mixture ของ Terfenadine",
@@ -406347,7 +406376,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ผู้ป่วยชาย อายุ 35 ปี มาขอซื้อยารักษาไซนัสอักเสบ ยาปฏิชีวนะในข้อใดไม่คงตัวในสภาวะกรดของกระเพาะอาหาร เนื่องจากโครงสร้างโมเลกุลสามารถเกิดปฏิกิริยา acid-catalyzed internal ketal formation ได้",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image1.png",
     "choices": [
       "Erythromycin (กลุ่ม Macrolides)",
       "Doxycycline (กลุ่ม Tetracyclines)",
@@ -406376,7 +406405,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดคือโครงสร้างทางเคมีของยาต้านเชื้อรากลุ่ม Azole ที่มี Imidazole ring ซึ่งใช้รักษาโรคติดเชื้อราที่ผิวหนัง (กลากและเกลื้อน)",
-    "questionImage": "",
+    "questionImage": "images/pubchem/clotrimazole.png",
     "choices": [
       "Clotrimazole (มีวงแหวน Imidazole)",
       "Fluconazole (มีวงแหวน Triazole)",
@@ -406405,7 +406434,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในโครงสร้างทางเคมีของ Hypromellose (HPMC) หมู่ฟังก์ชันใดมีบทบาทสำคัญที่สุดในการสร้างพันธะไฮโดรเจนกับน้ำเพื่อกักเก็บความชุ่มชื้นในดวงตา",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image3.png",
     "choices": [
       "Hydrocarbon side chain",
       "Ester group",
@@ -406434,7 +406463,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยารักษาโรคเกาต์ในข้อใดมีโครงสร้างทางเคมีเป็นอนุพันธ์ของ Purine และออกฤทธิ์ยับยั้งเอนไซม์ Xanthine oxidase เพื่อลดการสร้างกรดยูริกในร่างกาย",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image4.png",
     "choices": [
       "Allopurinol",
       "Febuxostat",
@@ -406463,7 +406492,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดต่อไปนี้คือรูปแบบโครงสร้างทางเคมีของสารในรูปแบบที่ออกฤทธิ์ (active form) ของยา Tenofovir alafenamide (TAF) หลังจากเข้าสู่เซลล์เป้าหมายในร่างกาย",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image5.png",
     "choices": [
       "Tenofovir diphosphate (Tenofovir-DP)",
       "Tenofovir monophosphate (Tenofovir-MP)",
@@ -406492,7 +406521,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในโครงสร้างทางเคมีของ Triamcinolone acetonide หมู่ฟังก์ชันในตำแหน่งหมายเลข 5 (หมู่ 16-alpha, 17-alpha acetonide) มีบทบาทสำคัญที่สุดในการเพิ่มสมบัติใดของโมเลกุลยา",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image7.png",
     "choices": [
       "เพิ่มความชอบน้ำ (Hydrophilicity) เพื่อให้ละลายน้ำได้ดีขึ้น",
       "เพิ่มความชอบไขมัน (Lipophilicity) เพื่อเพิ่มการซึมผ่านผิวหนังและเยื่อบุ",
@@ -406550,7 +406579,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในการตรวจพิสูจน์เอกลักษณ์ทางเคมีของ Nicotine ซึ่งเป็นสารออกฤทธิ์ในหมากฝรั่งอดบุหรี่ (Nicotine gum) สารทดสอบ (Reagent) ในข้อใดมีความจำเพาะต่อโครงสร้างของสารดังกล่าว",
-    "questionImage": "",
+    "questionImage": "images/pubchem/nicotine.png",
     "choices": [
       "Shinoda test",
       "Dragendorff reagent",
@@ -406579,7 +406608,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "ผู้ป่วยมีประวัติแพ้ยา Ibuprofen เกิดผื่นแบบ urticaria จากการวิเคราะห์โครงสร้างทางเคมียา",
     "caseStem": "ผู้ป่วยมีประวัติแพ้ยา Ibuprofen เกิดผื่นแบบ urticaria จากการวิเคราะห์โครงสร้างทางเคมียา",
     "question": "ข้อใดคือโครงสร้างหลัก (Core structure) ของยากลุ่ม Arylpropionic acid derivative ที่เป็นยา Ibuprofen",
-    "questionImage": "",
+    "questionImage": "images/pubchem/ibuprofen.png",
     "choices": [
       "โครงสร้างที่มี 2-(4-isobutylphenyl)propanoic acid",
       "โครงสร้างที่มี 2-(2,6-dichlorophenylamino)phenylacetic acid",
@@ -406608,7 +406637,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างทางเคมีของฮอร์โมนโปรเจสติน Levonorgestrel หมู่แทนที่ในตำแหน่งใดเป็นความแตกต่างสำคัญเมื่อเปรียบเทียบกับอนุพันธ์รุ่นแรกอย่าง Norethindrone ที่ช่วยเพิ่มความแรงในการจับกับ progesterone receptor (Progestational potency) ให้สูงขึ้น",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image13.png",
     "choices": [
       "หมู่ Ethynyl (-C≡CH) ที่ตำแหน่ง C-17alpha",
       "หมู่ Hydroxyl (-OH) ที่ตำแหน่ง C-17beta",
@@ -406637,7 +406666,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างทางเคมีของยา Loratadine (Second-generation antihistamine) โครงสร้างส่วนใดทำหน้าที่สำคัญในการสร้างแรงยึดจับที่จำเพาะเจาะจงกับ Histamine H1-receptor",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image14.png",
     "choices": [
       "วงแหวน Pyridine และ Benzocycloheptene",
       "หมู่ Carbethoxy ester ที่ต่อกับวง Piperidine",
@@ -406666,7 +406695,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากข้อมูลคุณสมบัติทางเภสัชวิทยาและเคมีของ Nicotine และเมแทบอไลต์ ข้อใดต่อไปนี้กล่าวถูกต้องเกี่ยวกับ Nicotine และ Cotinine",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image17.png",
     "choices": [
       "Nicotine แสดงคุณสมบัติเป็นกรดอ่อน มีค่า pKa เท่ากับ 8.0 ในสารละลาย",
       "Nicotine ในรูปแตกตัวเป็นไอออนสามารถแพร่ผ่านเยื่อหุ้มเซลล์ได้ดีกว่ารูปไม่แตกตัว",
@@ -406724,7 +406753,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างทางเคมีของยากลุ่ม Proton pump inhibitor หากค่า pKa ของอะตอมไนโตรเจนบนวงแหวน Pyridine (pKa1) มีค่าลดลง จะส่งผลต่อคุณสมบัติและการออกฤทธิ์ของยาอย่างไร",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image18.png",
     "choices": [
       "ยาถูกกักเก็บในรูป protonated น้อยลงและเปลี่ยนเป็น active sulfenamide ช้าลง",
       "ยาจะจับกับเอนไซม์เป้าหมายได้แน่นขึ้นและออกฤทธิ์ยับยั้งกรดได้นานขึ้น",
@@ -406753,7 +406782,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยาพ่นขยายหลอดลม Salbutamol (Albuterol) มีไครัลเซนเตอร์ในโครงสร้าง จึงประกอบด้วย (R)-salbutamol และ (S)-salbutamol ข้อใดต่อไปนี้กล่าวถูกต้องเกี่ยวกับสารผสมในอัตราส่วน 50:50 ระหว่างอีแนนทิโอเมอร์ทั้งสองชนิด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/salbutamol.png",
     "choices": [
       "Cis/Trans mixture",
       "Chiral diastereomer mixture",
@@ -406782,7 +406811,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "โมเลกุลยาชนิดหนึ่งมีหมู่ฟังก์ชันที่ให้ประจุ 2 ตำแหน่ง โดยตำแหน่ง A เป็นกรดอ่อนมีค่า pKa เท่ากับ 4.5 และตำแหน่ง B เป็นเบสอ่อนมีค่า pKa เท่ากับ 10 หากโมเลกุลนี้อยู่ในสารละลายที่มีสภาวะ pH เท่ากับ 4.5 สัดส่วนการแตกตัวของตำแหน่ง A และ B จะเป็นไปตามข้อใด",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image70.png",
     "choices": [
       "หมู่ A แตกตัว 100% และหมู่ B แตกตัว 0%",
       "หมู่ A แตกตัว 50% และหมู่ B แตกตัว 0%",
@@ -406840,7 +406869,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "รูปโครงสร้าง allopurinol ข้อใดถูกต้องที่สุด\n[ภาพโครงสร้าง Allopurinol]\n1. เป็น purine analog คล้าย hypoxanthine ยับยั้งเอนไซม์ xanthine oxidase\n2. log P มีค่าเป็นลบ (-1.8) แปลว่าชอบน้ำ (hydrophilic) สูง ผ่านเยื่อหุ้มเซลล์ด้วยการแพร่ผ่านได้ไม่ดี\n3. pKa ประมาณ 10.2 เมื่ออยู่ใน physiological pH 7.4 จะอยู่ในรูปที่ไม่แตกตัว (unionized form)",
-    "questionImage": "",
+    "questionImage": "images/mock_rxcu83/page_3_Im1.png",
     "choices": [
       "ข้อ 1 ถูก",
       "ข้อ 2 และ 3 ถูก",
@@ -406869,7 +406898,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "Cetirizine เป็นสารผสมราซิมิก (Racemate R/S อัตราส่วน 1:1) โดยพบว่า Levocetirizine ซึ่งเป็น (R)-enantiomer บริสุทธิ์ มีสัมพรรคภาพในการจับกับตัวรับฮิสตามีน H1 สูงกว่า Cetirizine ประมาณ 2 เท่า (และสูงกว่า (S)-enantiomer ประมาณ 30 เท่า) ข้อใดกล่าวถึงคุณสมบัติทางสเตอริโอเคมีของยาทั้งสองชนิดนี้ได้ถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/pubchem/cetirizine.png",
     "choices": [
       "Levocetirizine คือ (R)-enantiomer ที่หมุนแสงโพลาไรซ์ไปทางซ้ายและจับ H1 receptor",
       "Levocetirizine มีขนาดยาที่ใช้ในการรักษาเท่ากับ Cetirizine คือ 10 mg วันละครั้ง",
@@ -406927,7 +406956,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างทางเคมีและความสัมพันธ์ระหว่างโครงสร้างกับฤทธิ์ (SAR) ของยา Dolutegravir (Integrase inhibitor) บริเวณโครงสร้างส่วนใดที่ทำหน้าที่สำคัญที่สุดในการจับคีเลตกับไอออนโลหะคู่ (Mg²⁺ chelation) บริเวณตำแหน่งเร่งของเอนไซม์ Integrase",
-    "questionImage": "",
+    "questionImage": "images/mock2_rxcu83/page_2_Im2.png",
     "choices": [
       "แกนกลางวงแหวน Tricyclic carbamoyl pyridone ที่มีออกซิเจนเรียงตัว 3 ตำแหน่ง",
       "หมู่วงแหวน 2,4-Difluorophenyl ที่ยื่นออกจากด้านข้างของโครงสร้างหลัก",
@@ -406956,7 +406985,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างทางเคมีของยา Efavirenz (Non-nucleoside reverse transcriptase inhibitor: NNRTI) หมู่ฟังก์ชันหรือส่วนของโครงสร้างในข้อใดที่เป็นลักษณะเฉพาะสำคัญที่ช่วยให้ยาจับใน Allosteric pocket (NNRTI binding pocket) ได้อย่างแนบแน่น",
-    "questionImage": "",
+    "questionImage": "images/mock2_rxcu83/page_2_Im3.png",
     "choices": [
       "หมู่ Cyclopropylacetylene และ Trifluoromethyl",
       "หมู่น้ำตาล Deoxyribose",
@@ -406985,7 +407014,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "การพัฒนาโครงสร้างจาก Tenofovir disoproxil fumarate (TDF) ไปเป็น Tenofovir alafenamide (TAF) ส่งผลให้ยามีพิษต่อไตและกระดูก (Renal and bone toxicity) ลดลงอย่างมาก เหตุผลเชิงโครงสร้างและเภสัชจลนศาสตร์ระดับโมเลกุลในข้อใดอธิบายปรากฏการณ์นี้ได้ถูกต้องที่สุด",
-    "questionImage": "",
+    "questionImage": "images/mock2_rxcu83/page_2_Im4.png",
     "choices": [
       "TAF คงตัวในพลาสมาสูงกว่า TDF จึงมีระดับ Free Tenofovir ในเลือดต่ำกว่าร้อยละ 90",
       "TAF ไม่ถูกเปลี่ยนเป็น Tenofovir diphosphate จึงไม่มีผลต่อเซลล์ท่อไต",
@@ -407014,7 +407043,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในผู้ป่วยที่รับประทานยา Calcium carbonate ร่วมกับยา Ciprofloxacin เกิดปัญหาการดูดซึมยา Ciprofloxacin ลดลงอย่างมาก (Reduced oral bioavailability) ส่วนของโครงสร้างทางเคมี (Functional groups) ในข้อใดของโมเลกุล Ciprofloxacin ที่ทำปฏิกิริยาคีเลชันกับไอออนแคลเซียม (Ca²⁺ chelation)",
-    "questionImage": "",
+    "questionImage": "images/mock2_rxcu83/page_4_Im1.png",
     "choices": [
       "หมู่ 3-Carboxylic acid และ 4-Keto oxygen บนวงแหวน Quinolone",
       "วงแหวน Piperazine ที่ตำแหน่ง 7 บนวงแหวน Quinolone",
@@ -407130,7 +407159,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างและกลไกของยาต้านไวรัส Acyclovir triphosphate เอนไซม์เป้าหมายหลักที่ยานี้เข้าไปยับยั้งการทำงานคือเอนไซม์ใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/acyclovir_triphosphate.png",
     "choices": [
       "Viral RNA polymerase",
       "Host DNA topoisomerase",
@@ -407159,7 +407188,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากความสัมพันธ์ระหว่างโครงสร้างและการออกฤทธิ์ (SAR) ของสารกลุ่ม Corticosteroid หมู่ฟังก์ชันใดบนโครงสร้างสเตียรอยด์ที่ไม่จำเป็นต่อการเข้าจับกับ Glucocorticoid receptor",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/corticosteroid_structure_p9.png",
     "choices": [
       "3-carbonyl group",
       "Double bond ตำแหน่งที่ 4-5 (4,5-alkene)",
@@ -407188,7 +407217,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ยาต้านฮิสตามีนชนิดไม่ง่วงรุ่นที่สองในข้อใดที่ได้รับการพัฒนามาจากสารเมแทบอไลต์หรือโครงสร้างของยา Hydroxyzine",
-    "questionImage": "",
+    "questionImage": "images/pubchem/hydroxyzine.png",
     "choices": [
       "Loratadine",
       "Cetirizine",
@@ -407217,7 +407246,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "หมู่ฟังก์ชันใดบนโครงสร้างของ Corticosteroids ที่ไม่จำเป็นสำหรับการจับกับ Glucocorticoid receptor และการออกฤทธิ์ลดการอักเสบ",
-    "questionImage": "",
+    "questionImage": "images/pubchem/dexamethasone.png",
     "choices": [
       "3-carbonyl",
       "Double bond ตำแหน่งที่ 4-5",
@@ -407246,7 +407275,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของยากลุ่ม Beta-2 adrenergic agonists โครงสร้างใดจัดเป็น Long-Acting Beta-2 Agonist (LABA) ที่มีสายยาวช่วยจับกับ Exosite บนรีเซปเตอร์\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p30_img2.png\">",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p30_img2.png",
     "choices": [
       "Terbutaline",
       "Formoterol",
@@ -407275,7 +407304,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของ Cimetidine (H2-receptor antagonist) ข้อใดกล่าวผิดเกี่ยวกับคุณสมบัติทางเภสัชวิทยาและเคมี\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p30_img4.png\">",
-    "questionImage": "",
+    "questionImage": "images/pubchem/cimetidine.png",
     "choices": [
       "จัดอยู่ในกลุ่ม H2 receptor antagonist",
       "มีฤทธิ์เป็น CYP450 enzyme inhibitor",
@@ -407333,7 +407362,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของยา Misoprostol ข้อใดกล่าวผิด\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p30_img6.png\">",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p30_img6.png",
     "choices": [
       "โครงสร้างของยาเป็น Analogue ของ PGE1",
       "ยาอยู่ในรูป Prodrug",
@@ -407362,7 +407391,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ส่วนประกอบใดในโครงสร้างของยา Cephalosporins รุ่นที่สองและสาม (เช่น Cefamandole, Cefotetan, Cefoperazone) ที่เป็นสาเหตุทำให้เกิดภาวะเลือดออกผิดปกติ (Hypoprothrombinemia) และ Disulfiram-like reaction\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p31_img1.png\">",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p31_img1.png",
     "choices": [
       "หมู่ N-methylthiotetrazole ที่ตำแหน่ง C3",
       "หมู่ 7-methoxy group บนวงเบต้าแลกแทม",
@@ -407391,7 +407420,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของยากลุ่ม Fluoroquinolones (เช่น Ciprofloxacin) บริเวณใดของโครงสร้างที่ทำหน้าที่จับกับเอนไซม์เป้าหมาย (DNA gyrase และ Topoisomerase IV) ร่วมกับคีเลตของไอออนโลหะ\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p31_img3.png\">",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p31_img3.png",
     "choices": [
       "บริเวณ A (วง Piperazine ที่ C7)",
       "บริเวณ B (หมู่ Fluorine ที่ C6)",
@@ -407420,7 +407449,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพโครงสร้างของยา Pioglitazone (ยากลุ่ม Thiazolidinedione: TZD) ข้อใดกล่าวถูกต้อง\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p31_img7.png\">",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p31_img7.png",
     "choices": [
       "กลไกการออกฤทธิ์ของยา คือ กระตุ้น PPAR-gamma receptor ในเซลล์ไขมันและกล้ามเนื้อ",
       "ออกฤทธิ์โดยตรงในการกระตุ้นการหลั่งอินซูลินจากตับอ่อนเหมือนยากลุ่ม Sulfonylurea",
@@ -407449,7 +407478,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของ Estradiol ข้อใดถูกต้อง\nA) ระยะห่างระหว่างหมู่ Hydroxyl สองหมู่ที่เหมาะสม (3-OH ถึง 17-beta-OH) ส่งผลต่อการจับกับ Estrogen receptor\nB) การเติมหมู่ 17-alpha-alkyl (เช่น 17-alpha-ethinyl) ที่โครงสร้างจะป้องกันการเกิด oxidation ที่ตำแหน่ง 17 ทำให้สามารถบริหารโดยการรับประทานได้ (เช่น Ethinyl estradiol)\nC) Estradiol เมื่อถูก Metabolism จะได้ Estrone และ Estriol ซึ่ง Estriol มีความแรงมากกว่า Estrone\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p31_img9.png\">",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p31_img9.png",
     "choices": [
       "ข้อ A และ C ถูก",
       "ข้อ A และ B ถูก",
@@ -407478,7 +407507,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากโครงสร้างของ Morphine (โครงสร้าง 1: 3-OH, 6-OH), Codeine (โครงสร้าง 2: 3-OCH3, 6-OH) และ Heroin (โครงสร้าง 3: 3-OCOCH3, 6-OCOCH3) ข้อใดเรียงลำดับความแรงในการออกฤทธิ์ระงับปวด (Analgesic potency) จากมากไปน้อยได้ถูกต้อง\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p32_img1.png\">",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p32_img1.png",
     "choices": [
       "1 > 2 > 3",
       "2 > 1 > 3",
@@ -407507,7 +407536,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ข้อใดกล่าวผิดเกี่ยวกับความสัมพันธ์ระหว่างโครงสร้างและการออกฤทธิ์ของยา Dicloxacillin และ Amoxicillin\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p32_img3.png\">",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p32_img3.png",
     "choices": [
       "หมายเลข 1 ในโครงสร้างของยา Dicloxacillin และ Amoxicillin คือ Thiazolidine ring",
       "หมายเลข 3 ในโครงสร้างของยา Dicloxacillin คือ Isoxazolyl ring ซึ่งวางตัวเกะกะ (Steric hindrance) ขัดขวางไม่ให้ Beta-lactamase enzyme เข้าจับได้",
@@ -407536,7 +407565,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "ชายอายุ 35 ปี ได้รับการวินิจฉัยว่าเป็นโรคไซนัสอักเสบเฉียบพลันจากแบคทีเรีย (Acute Bacterial Rhinosinusitis: ABRS) โดยผลเพาะเชื้อพบ Streptococcus pneumoniae สายพันธุ์ดื้อต่อยา Penicillin และผู้ป่วยมีประวัติทางการแพทย์ระบุว่า เคยแพ้ยา Amoxicillin อย่างรุนแรงแบบ Type 1 Hypersensitivity (มีอาการผื่นลมพิษ หลอดลมเกร็งตัว และบวมบริเวณใบหน้าเฉียบพลัน)",
     "caseStem": "ชายอายุ 35 ปี ได้รับการวินิจฉัยว่าเป็นโรคไซนัสอักเสบเฉียบพลันจากแบคทีเรีย (Acute Bacterial Rhinosinusitis: ABRS) โดยผลเพาะเชื้อพบ Streptococcus pneumoniae สายพันธุ์ดื้อต่อยา Penicillin และผู้ป่วยมีประวัติทางการแพทย์ระบุว่า เคยแพ้ยา Amoxicillin อย่างรุนแรงแบบ Type 1 Hypersensitivity (มีอาการผื่นลมพิษ หลอดลมเกร็งตัว และบวมบริเวณใบหน้าเฉียบพลัน)",
     "question": "ในทางเคมีทางการแพทย์ (Medicinal Chemistry) ตัวยาปฏิชีวนะชนิดใดที่มีความ ไม่คงตัวในสภาวะกรดของกระเพาะอาหาร (Acid Instability) เนื่องจากเกิดปฏิกิริยาภายในโมเลกุลแบบ Acid-catalyzed Internal Ketal Formation (เกิดสารมัธยันต์ Hemiketal และ Spiroketal ที่ไม่มีฤทธิ์และกระตุ้นการบีบตัวของทางเดินอาหาร)",
-    "questionImage": "",
+    "questionImage": "images/2567/q36_acid_stability.png",
     "choices": [
       "Erythromycin (ยากลุ่ม Macrolides รุ่นแรก)",
       "Doxycycline (ยากลุ่ม Tetracyclines)",
@@ -407565,7 +407594,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "ในโครงสร้างทางเคมีของสารพอลิเมอร์ Hypromellose (Hydroxypropyl Methylcellulose: HPMC) ที่นิยมใช้เป็นสารเพิ่มความหนืดและสารหล่อลื่นในน้ำตาเทียม หมู่ฟังก์ชัน (Functional group) ชนิดใดในโมเลกุลที่มีบทบาทสำคัญที่สุดในการสร้างพันธะไฮโดรเจนกับโมเลกุลของน้ำและเยื่อบุผิวกระจกตา เพื่อช่วยคงความชุ่มชื้นในดวงตา",
-    "questionImage": "",
+    "questionImage": "images/2567/q65_hypromellose.png",
     "choices": [
       "Hydroxyl group (-OH)",
       "Ether linkage (-O-)",
@@ -407594,7 +407623,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "ผู้ป่วยหญิงอายุ 65 ปี มาโรงพยาบาลด้วยอาการปวด บวม แดง ร้อนอย่างรุนแรงที่บริเวณข้อนิ้วหัวแม่เท้าข้างขวา (First Metatarsophalangeal Joint: Podagra) เป็นมา 12 ชั่วโมง แพทย์วินิจฉัยว่าเป็นภาวะข้ออักเสบเกาต์เฉียบพลัน (Acute Gout Flare) ผลตรวจระดับกรดยูริกในเลือดพบ Serum Uric Acid = 8.5 mg/dL ผู้ป่วยไม่มีโรคประจำตัว ค่าการทำงานของไตและตับปกติ ไม่มีประวัติแพ้ยา",
     "caseStem": "ผู้ป่วยหญิงอายุ 65 ปี มาโรงพยาบาลด้วยอาการปวด บวม แดง ร้อนอย่างรุนแรงที่บริเวณข้อนิ้วหัวแม่เท้าข้างขวา (First Metatarsophalangeal Joint: Podagra) เป็นมา 12 ชั่วโมง แพทย์วินิจฉัยว่าเป็นภาวะข้ออักเสบเกาต์เฉียบพลัน (Acute Gout Flare) ผลตรวจระดับกรดยูริกในเลือดพบ Serum Uric Acid = 8.5 mg/dL ผู้ป่วยไม่มีโรคประจำตัว ค่าการทำงานของไตและตับปกติ ไม่มีประวัติแพ้ยา",
     "question": "ยาลดกรดยูริกชนิดใดที่มีโครงสร้างทางเคมีเป็น สารอนุพันธ์พิวรีน (Purine-base Analog) โดยมีโครงสร้างเลียนแบบ Hypoxanthine และออกฤทธิ์เป็นตัวยับยั้งเอนไซม์ Xanthine Oxidase",
-    "questionImage": "",
+    "questionImage": "images/2567/q74_purine_structure.png",
     "choices": [
       "Allopurinol",
       "Febuxostat",
@@ -407623,7 +407652,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "Tenofovir alafenamide (TAF) เป็นยาต้านไวรัสเอชไอวีในรูปแบบ Prodrug ของยากลุ่ม Nucleotide Reverse Transcriptase Inhibitors (NtRTIs) เมื่อยาถูกดูดซึมและนำส่งเข้าสู่เซลล์เป้าหมาย (Lymphocytes และ Macrophages) ยาจะถูกเอนไซม์ Cathepsin A และเอนไซม์ Kinase ภายในเซลล์เปลี่ยนสภาพให้กลายเป็นรูปที่ออกฤทธิ์ทางชีวภาพ (Active metabolite) ในการยับยั้งเอนไซม์ HIV Reverse Transcriptase สารเมแทบอไลต์ในข้อใดคือ Active form ของยา TAF",
-    "questionImage": "",
+    "questionImage": "images/2567/q80_taf_structure.png",
     "choices": [
       "Tenofovir diphosphate (TFV-DP)",
       "Tenofovir monophosphate (TFV-MP)",
@@ -407652,7 +407681,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพโครงสร้างสารประกอบอนุพันธ์แอนทราควิโนนไกลโคไซด์ (Sennoside) ที่กำหนดให้ หากต้องการสกัดสารสำคัญนี้ออกจากใบหรือฝักมะขามแขก ควรเลือกใช้ตัวทำละลายใดที่มีความเหมาะสมที่สุดในการสกัด",
-    "questionImage": "",
+    "questionImage": "images/2567/q90_sennoside_structure.png",
     "choices": [
       "Water",
       "Hexane",
@@ -407681,7 +407710,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพโครงสร้างโมเลกุลของยา Triamcinolone acetonide ที่กำหนดให้ ตำแหน่งวงแหวน acetonide ketal ที่คาร์บอนตำแหน่ง C-16 และ C-17 มีบทบาทสำคัญในด้านใด",
-    "questionImage": "",
+    "questionImage": "images/2567/q95_triamcinolone.png",
     "choices": [
       "เพิ่มคุณสมบัติ lipophilicity ช่วยเพิ่มการดูดซึมผ่านผิวหนัง",
       "ลดการดูดซึมผ่านผิวหนังเพื่อให้ออกฤทธิ์เฉพาะที่ผิวหนังชั้นนอกสุดเท่านั้น",
@@ -407913,7 +407942,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "จากโครงสร้างทางเคมีของยา Simvastatin ซึ่งมีวงแหวนแลกโทน (Lactone ring) อยู่ในโมเลกุล",
     "caseStem": "จากโครงสร้างทางเคมีของยา Simvastatin ซึ่งมีวงแหวนแลกโทน (Lactone ring) อยู่ในโมเลกุล",
     "question": "ยา Simvastatin จะเปลี่ยนสภาพกลายเป็นรูปออกฤทธิ์ทางเภสัชวิทยา (Active metabolite) เพื่อยับยั้งเอนไซม์ HMG-CoA reductase ด้วยปฏิกิริยาเคมีข้อใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/simvastatin.png",
     "choices": [
       "Demethylation",
       "Hydrolysis",
@@ -407971,7 +408000,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "ยา Cetirizine จัดเป็นยาต้านฮิสตามีนรุ่นที่ 2 (Second-generation H1-antihistamine) ซึ่งพัฒนามาจากโครงสร้างของ Hydroxyzine โดยการเปลี่ยนหมู่ Primary alcohol (-CH2OH) ปลายสายให้กลายเป็นหมู่ Carboxylic acid (-COOH)",
     "caseStem": "ยา Cetirizine จัดเป็นยาต้านฮิสตามีนรุ่นที่ 2 (Second-generation H1-antihistamine) ซึ่งพัฒนามาจากโครงสร้างของ Hydroxyzine โดยการเปลี่ยนหมู่ Primary alcohol (-CH2OH) ปลายสายให้กลายเป็นหมู่ Carboxylic acid (-COOH)",
     "question": "ที่ระดับความเป็นกรด-ด่างของร่างกาย (Physiological pH 7.4) โมเลกุลของ Cetirizine จะมีลักษณะทางเคมีกายภาพอย่างไรที่ส่งผลให้ยาไม่ผ่าน Blood-Brain Barrier",
-    "questionImage": "",
+    "questionImage": "images/pubchem/cetirizine.png",
     "choices": [
       "โมเลกุลไม่มีขั้วอย่างสมบูรณ์ทำให้ไม่สามารถละลายในไขมันได้",
       "โมเลกุลแตกตัวอยู่ในรูป Zwitterion ที่มีทั้งประจุบวกและประจุลบ",
@@ -409133,7 +409162,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "เมื่อพิจารณาโครงสร้างของ ritonavir ท่านคิดว่าข้อใดไม่ถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/pubchem/ritonavir.png",
     "choices": [
       "เมื่อให้ยาร่วมกับอาหารจะดูดซึมได้มากขึ้น",
       "ยามีการละลายน้ำต่ำ จึงดูดซึมไม่ดี",
@@ -409191,7 +409220,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "ผู้ป่วยโรคมะเร็งตับอ่อน (Pancreatic Cancer) มีแผนการรักษาด้วยยาเคมีบำบัด Gemcitabine ทางหลอดเลือดดำ",
     "caseStem": "ผู้ป่วยโรคมะเร็งตับอ่อน (Pancreatic Cancer) มีแผนการรักษาด้วยยาเคมีบำบัด Gemcitabine ทางหลอดเลือดดำ",
     "question": "จากโครงสร้างทางเคมีของยารักษามะเร็ง Gemcitabine จัดเป็นสารอนุพันธ์ในกลุ่มใด",
-    "questionImage": "",
+    "questionImage": "images/pubchem/gemcitabine.png",
     "choices": [
       "Acyclonucleoside analog",
       "Pyrimidine nucleoside analog",
@@ -412702,7 +412731,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "เภสัชกรผู้มีหน้าที่ปฏิบัติการในร้านขายยาแผนปัจจุบัน ไม่สวมเสื้อกาวน์และไม่ติดป้ายชื่อแสดงตนขณะส่งมอบยาและให้คำปรึกษาแก่ผู้รับบริการ ถือเป็นการกระทำที่ผิดต่อข้อบังคับและกฎหมายใด",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p24_img1.png",
     "choices": [
       "พระราชบัญญัติวิชาชีพเภสัชกรรม พ.ศ. 2537 และข้อบังคับจรรยาบรรณวิชาชีพ",
       "พระราชบัญญัติยาเสพติดให้โทษ พ.ศ. 2522 และประกาศกระทรวงสาธารณสุขที่เกี่ยวข้อง",
@@ -415496,7 +415525,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "SAP",
     "caseContext": "",
     "caseStem": "",
-    "question": "ยาในข้อใดต่อไปนี้ที่ร้านขายส่ง (ผู้รับอนุญาตขายส่งยา) ไม่สามารถจำหน่ายให้แก่ร้านขายยาแผนปัจจุบัน (ข.ย.1) ได้",
+    "question": "[ย้ายไป 1. Pharmacy Laws & Ethics::276] ยาในข้อใดต่อไปนี้ที่ร้านขายส่ง (ผู้รับอนุญาตขายส่งยา) ไม่สามารถจำหน่ายให้แก่ร้านขายยาแผนปัจจุบัน (ข.ย.1) ได้",
     "questionImage": "",
     "choices": [
       "Sildenafil",
@@ -418252,6 +418281,35 @@ window.QUIZ_OFFLINE_DB = [
     "caseType": ""
   },
   {
+    "id": "1. Pharmacy Laws & Ethics::276",
+    "sheetName": "1. Pharmacy Laws & Ethics",
+    "itemNo": 274,
+    "category": "1. Law & Regulations Ethics",
+    "topic": "1. Law & Regulations Ethics",
+    "subtopic": "1.1 พ.ร.บ. ยา พ.ศ. 2510",
+    "track": "SAP",
+    "caseContext": "",
+    "caseStem": "",
+    "question": "ข้อใดถูกต้องเกี่ยวกับเลขทะเบียนตำรับยา 2C12/60",
+    "questionImage": "",
+    "choices": [
+      "ยาแผนปัจจุบันสำหรับมนุษย์ถูกขึ้นทะเบียนในเดือนธันวาคม 2560",
+      "เลข 2 หมายถึง ยาแผนปัจจุบันสำหรับมนุษย์ที่มีตัวยาสำคัญมากกว่า 1 ชนิด",
+      "เลข 2 หมายถึง ยาเคมีภัณฑ์ควบคุม",
+      "ตัวอักษร C หมายถึง ยาแผนปัจจุบันที่แบ่งบรรจุภายในประเทศ",
+      "ตัวอักษร C หมายถึง ยาแผนปัจจุบันที่นำเข้าจากต่างประเทศ"
+    ],
+    "answer": 4,
+    "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. ตัวอักษร C หมายถึง ยาแผนปัจจุบันที่แบ่งบรรจุภายในประเทศ<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ตามหลักการกำหนดเลขทะเบียนตำรับยาแผนปัจจุบัน ตัวอักษรภาษาอังกฤษตัวแรกหลังตัวเลขหมวดหมู่ยา (เช่น 2C...) จะบ่งบอกถึงสถานะการผลิต โดย C หมายถึง ยาแผนปัจจุบันที่แบ่งบรรจุภายในประเทศ (Contract packaging/Repacking)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>• ข้อ ก.: ผิด เลข 60 หมายถึง ปีพุทธศักราชที่ออกทะเบียน (พ.ศ. 2560) แต่ตัวอักษรและตัวเลขกลุ่มแรกไม่ได้ระบุเดือนที่ขึ้นทะเบียน<br>• ข้อ ข.: ผิด ตัวเลขแรก (เลข 2) หมายถึง ยาแผนปัจจุบันสำหรับมนุษย์ (หากเป็นเลข 1 หมายถึง ยาแผนโบราณสำหรับมนุษย์ เป็นต้น)<br>• ข้อ ค.: ผิด เลข 2 ไม่ได้หมายถึงยาเคมีภัณฑ์ควบคุม<br>• ข้อ จ.: ผิด ตัวอักษร C หมายถึงแบ่งบรรจุภายในประเทศ ไม่ใช่การนำเข้าสำเร็จรูปจากต่างประเทศ (ซึ่งมักใช้ตัวอักษร I)",
+    "answerImage": "",
+    "note": "PLE_CC1_2567_Key ข้อ 81 [ย้ายจาก 1. Pharmacy Laws & Ethics::179]",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2567",
+    "caseGroupId": "",
+    "caseOrder": 0,
+    "caseType": ""
+  },
+  {
     "id": "2. Pharmacy Administration & Sy::3",
     "sheetName": "2. Pharmacy Administration & Sy",
     "itemNo": 1,
@@ -420553,7 +420611,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "จากการศึกษาวิจัยเพื่อเปรียบเทียบการติดเชื้อที่อวัยวะอื่นกับประวัติการเป็นโรคหวัด พบข้อมูลดังตาราง $2 \\times 2$:\n\nภาวะการติดเชื้อ | เป็นโรคหวัด | ไม่เป็นโรคหวัด | รวม\nติดเชื้อที่อวัยวะอื่น | 25 | 15 | 40\nไม่ติดเชื้อที่อวัยวะอื่น | 25 | 30 | 55",
     "caseStem": "จากการศึกษาวิจัยเพื่อเปรียบเทียบการติดเชื้อที่อวัยวะอื่นกับประวัติการเป็นโรคหวัด พบข้อมูลดังตาราง $2 \\times 2$:\n\nภาวะการติดเชื้อ | เป็นโรคหวัด | ไม่เป็นโรคหวัด | รวม\nติดเชื้อที่อวัยวะอื่น | 25 | 15 | 40\nไม่ติดเชื้อที่อวัยวะอื่น | 25 | 30 | 55",
     "question": "จากตารางการศึกษาข้างต้น จงคำนวณหาค่า Odds Ratio (OR) ของการติดเชื้อที่อวัยวะอื่นกับการเป็นโรคหวัด",
-    "questionImage": "",
+    "questionImage": "images/diagrams/biostats_or_2x2_table.png",
     "choices": [
       "1.2",
       "1.5",
@@ -421452,7 +421510,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากกราฟข้างต้นเป็นกราฟแสดงการกระจายรายได้ของคนไทยในปี 2545 จากกราฟข้างต้นสามารถสรุปได้ว่าอย่างไร",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set1_q117.png",
     "choices": [
       "การกระจายของข้อมูลเป็นแบบปกติ normal distribution",
       "การกระจายของข้อมูลเป็นแบบปกติ normal distribution (Mean > Mode)",
@@ -421510,7 +421568,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "จากการศึกษาผลของการใช้ยา Semaglutide ในการลดระดับน้ำตาลในเลือด",
     "caseStem": "จากการศึกษาผลของการใช้ยา Semaglutide ในการลดระดับน้ำตาลในเลือด",
     "question": "จากการศึกษาผลของการใช้ยา Semaglutide ในการลดระดับน้ำตาลในเลือด ข้อใดต่อไปนี้กล่าวถูกต้อง",
-    "questionImage": "",
+    "questionImage": "images/pharmtutor2024/set2_q111.png",
     "choices": [
       "การศึกษาการใช้ยา oral semaglutide เทียบกับ placebo พบว่าผลลัพธ์แตกต่างกันทางคลินิก แต่ไม่มีนัยสำคัญทางสถิติ",
       "ค่า I-squared ($I^2$) แสดงถึงความแตกต่างระหว่างการศึกษา หากมีค่ามากแสดงว่าการศึกษาแต่ละเรื่องไม่มีความแตกต่างกัน",
@@ -421539,7 +421597,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากการศึกษาแบบ Cohort study เกี่ยวกับความสัมพันธ์ระหว่างการใช้ยาลดความดันกลุ่ม ACEIs กับการเกิดอาการไอ โดยมีข้อมูลดังตาราง (ผู้ใช้ ACEIs เกิดอาการไอ 20 จาก 200 ราย, ผู้ไม่ใช้ ACEIs เกิดอาการไอ 15 จาก 500 ราย) จงหาค่า Relative Risk (RR) ของอาการไอกับการใช้ยา ACEIs",
-    "questionImage": "",
+    "questionImage": "images/cc1_product/image2.png",
     "choices": [
       "3.59",
       "3.33",
@@ -421887,7 +421945,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "",
     "caseStem": "",
     "question": "จากภาพแสดงผลลัพธ์ Forest plot ของการศึกษาอภิมาน (Meta-analysis) เกี่ยวกับความเสี่ยงการเกิดการเสียชีวิตจากโรคหัวใจและหลอดเลือดจากการใช้ยากลุ่ม macrolides (รวมผลการศึกษาทั้งหมดได้ค่า Summary Relative Risk = 1.34, 95% CI: 1.05 - 1.70) ข้อใดกล่าวถูกต้อง\n<img src=\"/PLE%20CC%20Quiz/images/quiz_cc1/quiz_cc1_p25_img1.png\">",
-    "questionImage": "",
+    "questionImage": "images/quiz_cc1/quiz_cc1_p25_img1.png",
     "choices": [
       "การได้รับยาในกลุ่ม macrolides สามารถเพิ่มความเสี่ยงในการเกิดการเสียชีวิตจากโรคหัวใจและหลอดเลือดได้ 34% อย่างมีนัยสำคัญทางสถิติ",
       "การได้รับยาในกลุ่ม macrolides สามารถลดความเสี่ยงในการเกิดการเสียชีวิตจากโรคหัวใจและหลอดเลือดได้อย่างมีนัยสำคัญทางสถิติ",
@@ -421974,7 +422032,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseContext": "จากการศึกษาแบบติดตามไปข้างหน้า (Cohort Study) เพื่อประเมินความสัมพันธ์ระหว่างการใช้ยาลดความดันโลหิตกลุ่ม ACEIs กับการเกิดอาการไอแห้ง (Dry Cough) ได้ผลการศึกษาดังตาราง $2 \\times 2$:\n\nกลุ่มที่ศึกษา | เกิดอาการไอ | ไม่เกิดอาการไอ | รวม\nกลุ่มที่ได้รับยา ACEIs | 20 | 180 | 200\nกลุ่มที่ไม่ได้รับยา ACEIs | 15 | 485 | 500",
     "caseStem": "จากการศึกษาแบบติดตามไปข้างหน้า (Cohort Study) เพื่อประเมินความสัมพันธ์ระหว่างการใช้ยาลดความดันโลหิตกลุ่ม ACEIs กับการเกิดอาการไอแห้ง (Dry Cough) ได้ผลการศึกษาดังตาราง $2 \\times 2$:\n\nกลุ่มที่ศึกษา | เกิดอาการไอ | ไม่เกิดอาการไอ | รวม\nกลุ่มที่ได้รับยา ACEIs | 20 | 180 | 200\nกลุ่มที่ไม่ได้รับยา ACEIs | 15 | 485 | 500",
     "question": "จากข้อมูลผลการศึกษาข้างต้น ค่าความเสี่ยงสัมพัทธ์ (Relative Risk: RR) ของการเกิดอาการไอจากการใช้ยา ACEIs มีค่าเท่ากับเท่าใด",
-    "questionImage": "",
+    "questionImage": "images/2567/q38_cohort_table.png",
     "choices": [
       "3.33",
       "3.59",
@@ -425093,7 +425151,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_INT_04",
     "caseOrder": 2,
     "caseType": "INT",
-    "caseTotal": 7
+    "caseTotal": 8
   },
   {
     "id": "🧩 Integrated Case-Based::25",
@@ -425123,7 +425181,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_INT_04",
     "caseOrder": 3,
     "caseType": "INT",
-    "caseTotal": 7
+    "caseTotal": 8
   },
   {
     "id": "🧩 Integrated Case-Based::26",
@@ -425153,7 +425211,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_INT_04",
     "caseOrder": 1,
     "caseType": "INT",
-    "caseTotal": 7
+    "caseTotal": 8
   },
   {
     "id": "🧩 Integrated Case-Based::27",
@@ -425181,9 +425239,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจำลอง",
     "examYear": "case-based",
     "caseGroupId": "CASE_INT_04",
-    "caseOrder": 6,
+    "caseOrder": 7,
     "caseType": "INT",
-    "caseTotal": 7
+    "caseTotal": 8
   },
   {
     "id": "🧩 Integrated Case-Based::28",
@@ -425195,7 +425253,7 @@ window.QUIZ_OFFLINE_DB = [
     "track": "Product",
     "caseContext": "ผู้ป่วยหญิงไทย อายุ 34 ปี น้ำหนัก 58 kg ส่วนสูง 162 cm มาตรวจที่ห้องฉุกเฉินด้วยอาการหายใจลำบาก ไอแห้ง และมีเสียง wheezing มากขึ้นในช่วง 3 วันที่ผ่านมา หลังสัมผัสฝุ่น PM2.5 และทำความสะอาดห้องเก็บของ ร่วมกับมีอาการคัดจมูก น้ำมูกใส จามบ่อย และคันตาทั้งสองข้างต่อเนื่องมา 2 สัปดาห์ ผู้ป่วยได้รับการวินิจฉัยว่าเป็น Asthma และ Moderate-to-severe persistent Allergic Rhinitis มา 4 ปี ปัจจุบันใช้ Budesonide/Formoterol 160/4.5 mcg/dose (Turbuhaler, Dry Powder Inhaler) วันละ 2 ครั้ง ครั้งละ 1 puff เป็น maintenance therapy แต่ใช้ไม่สม่ำเสมอ และในช่วง 3 วันนี้ได้พ่น Salbutamol 100 mcg/puff (pMDI) วันละ 6-8 ครั้ง อาการดีขึ้นเพียงชั่วคราวแล้วกลับมาหอบใหม่ ตื่นกลางดึกจากอาการหอบ 2 คืนติดกัน สำหรับอาการทางจมูก ผู้ป่วยซื้อ Fluticasone propionate 50 mcg/spray (aqueous nasal suspension) จากร้านขายยาใกล้บ้านมาพ่นเฉพาะวันที่มีอาการคัดจมูก และรับประทาน Chlorpheniramine 4 mg ก่อนนอนเป็นครั้งคราว ผู้ป่วยมีประวัติแพ้ยา Aspirin (เกิด bronchospasm และ urticaria) ไม่มีโรคประจำตัวอื่น\n\n• ผลการตรวจร่างกายแรกรับ: BP 124/78 mmHg\n• HR 112 bpm (regular)\n• RR 26 breaths/min\n• Temp 37.0 C\n• SpO2 94% (room air) ผู้ป่วยยังพูดเป็นประโยคได้ (speaks in phrases) ไม่พบการใช้กล้ามเนื้อช่วยหายใจอย่างรุนแรง ตรวจปอดพบ bilateral expiratory wheezing ตรวจโพรงจมูกพบ pale edematous turbinates และ clear watery discharge ค่า Peak Expiratory Flow Rate (PEFR) แรกรับ 280 L/min (ค่า personal best เดิมของผู้ป่วยคือ 400 L/min)\n\n🔬 ผลตรวจทางห้องปฏิบัติการ:\n• SCr 0.72 mg/dL (eGFR 108 mL/min/1.73m2)\n• K+ 3.4 mEq/L\n• Na+ 139 mEq/L\n• FBS 96 mg/dL\n• HbA1c 5.3%\n• AST 22 U/L\n• ALT 19 U/L\n• WBC 8\n• 400 cells/mm3 (Eosinophils 7%)\n\nข้อมูลด้านเภสัชภัณฑ์และบริบททางกฎหมาย:\n1. Salbutamol sulfate pMDI (100 mcg/actuation, 200 actuations/canister): สูตรตำรับประกอบด้วย micronized Salbutamol sulfate กระจายตัวในก๊าซขับดัน HFA-134a propellant ร่วมกับ oleic acid และ ethanol เป็น co-solvent บรรจุใน aluminum canister ปิดผนึกด้วย metering valve ที่มี EPDM elastomeric gasket และ actuator ที่มี orifice ขนาดเล็ก (0.25-0.30 mm) โดยแพทย์สั่งให้ใช้ร่วมกับ spacer เพื่อปรับปรุงการนำส่งยาเข้าสู่ทางเดินหายใจส่วนล่าง\n2. Fluticasone propionate aqueous nasal spray (50 mcg/spray): สูตรตำรับเป็น aqueous suspension ที่อนุภาค Fluticasone propionate มีเส้นผ่านศูนย์กลางเฉลี่ย $5\\ \\mu\\text{m}$ และความหนาแน่น $1.4\\ \\text{g/cm}^3$ กระจายตัวในน้ำกระสายยาที่มีความหนาแน่น $1.0\\ \\text{g/cm}^3$ และความหนืด $35\\ \\text{cP}$ ประกอบด้วย Microcrystalline cellulose/Carboxymethylcellulose sodium, Polysorbate 80, Benzalkonium chloride และ Phenylethyl alcohol บรรจุในขวดพลาสติกทึบแสง HDPE พร้อม metered-dose nasal spray pump\n3. บริบทการจ่ายยา: ระหว่างการซักประวัติ เภสัชกรพบว่าก่อนมาโรงพยาบาล ผู้ป่วยเคยไปซื้อ Salbutamol pMDI และ Fluticasone nasal spray จากร้านขายยาแผนปัจจุบันแห่งหนึ่ง (ข.ย. 1) ในช่วงเวลาที่ไม่มีเภสัชกรอยู่ปฏิบัติหน้าที่ โดยผู้ช่วยในร้านเป็นผู้หยิบยาทั้งสองรายการจำหน่ายให้แก่ผู้ป่วย",
     "caseStem": "ผู้ป่วยหญิงไทย อายุ 34 ปี น้ำหนัก 58 kg ส่วนสูง 162 cm มาตรวจที่ห้องฉุกเฉินด้วยอาการหายใจลำบาก ไอแห้ง และมีเสียง wheezing มากขึ้นในช่วง 3 วันที่ผ่านมา หลังสัมผัสฝุ่น PM2.5 และทำความสะอาดห้องเก็บของ ร่วมกับมีอาการคัดจมูก น้ำมูกใส จามบ่อย และคันตาทั้งสองข้างต่อเนื่องมา 2 สัปดาห์ ผู้ป่วยได้รับการวินิจฉัยว่าเป็น Asthma และ Moderate-to-severe persistent Allergic Rhinitis มา 4 ปี ปัจจุบันใช้ Budesonide/Formoterol 160/4.5 mcg/dose (Turbuhaler, Dry Powder Inhaler) วันละ 2 ครั้ง ครั้งละ 1 puff เป็น maintenance therapy แต่ใช้ไม่สม่ำเสมอ และในช่วง 3 วันนี้ได้พ่น Salbutamol 100 mcg/puff (pMDI) วันละ 6-8 ครั้ง อาการดีขึ้นเพียงชั่วคราวแล้วกลับมาหอบใหม่ ตื่นกลางดึกจากอาการหอบ 2 คืนติดกัน สำหรับอาการทางจมูก ผู้ป่วยซื้อ Fluticasone propionate 50 mcg/spray (aqueous nasal suspension) จากร้านขายยาใกล้บ้านมาพ่นเฉพาะวันที่มีอาการคัดจมูก และรับประทาน Chlorpheniramine 4 mg ก่อนนอนเป็นครั้งคราว ผู้ป่วยมีประวัติแพ้ยา Aspirin (เกิด bronchospasm และ urticaria) ไม่มีโรคประจำตัวอื่น\n\n• ผลการตรวจร่างกายแรกรับ: BP 124/78 mmHg\n• HR 112 bpm (regular)\n• RR 26 breaths/min\n• Temp 37.0 C\n• SpO2 94% (room air) ผู้ป่วยยังพูดเป็นประโยคได้ (speaks in phrases) ไม่พบการใช้กล้ามเนื้อช่วยหายใจอย่างรุนแรง ตรวจปอดพบ bilateral expiratory wheezing ตรวจโพรงจมูกพบ pale edematous turbinates และ clear watery discharge ค่า Peak Expiratory Flow Rate (PEFR) แรกรับ 280 L/min (ค่า personal best เดิมของผู้ป่วยคือ 400 L/min)\n\n🔬 ผลตรวจทางห้องปฏิบัติการ:\n• SCr 0.72 mg/dL (eGFR 108 mL/min/1.73m2)\n• K+ 3.4 mEq/L\n• Na+ 139 mEq/L\n• FBS 96 mg/dL\n• HbA1c 5.3%\n• AST 22 U/L\n• ALT 19 U/L\n• WBC 8\n• 400 cells/mm3 (Eosinophils 7%)\n\nข้อมูลด้านเภสัชภัณฑ์และบริบททางกฎหมาย:\n1. Salbutamol sulfate pMDI (100 mcg/actuation, 200 actuations/canister): สูตรตำรับประกอบด้วย micronized Salbutamol sulfate กระจายตัวในก๊าซขับดัน HFA-134a propellant ร่วมกับ oleic acid และ ethanol เป็น co-solvent บรรจุใน aluminum canister ปิดผนึกด้วย metering valve ที่มี EPDM elastomeric gasket และ actuator ที่มี orifice ขนาดเล็ก (0.25-0.30 mm) โดยแพทย์สั่งให้ใช้ร่วมกับ spacer เพื่อปรับปรุงการนำส่งยาเข้าสู่ทางเดินหายใจส่วนล่าง\n2. Fluticasone propionate aqueous nasal spray (50 mcg/spray): สูตรตำรับเป็น aqueous suspension ที่อนุภาค Fluticasone propionate มีเส้นผ่านศูนย์กลางเฉลี่ย $5\\ \\mu\\text{m}$ และความหนาแน่น $1.4\\ \\text{g/cm}^3$ กระจายตัวในน้ำกระสายยาที่มีความหนาแน่น $1.0\\ \\text{g/cm}^3$ และความหนืด $35\\ \\text{cP}$ ประกอบด้วย Microcrystalline cellulose/Carboxymethylcellulose sodium, Polysorbate 80, Benzalkonium chloride และ Phenylethyl alcohol บรรจุในขวดพลาสติกทึบแสง HDPE พร้อม metered-dose nasal spray pump\n3. บริบทการจ่ายยา: ระหว่างการซักประวัติ เภสัชกรพบว่าก่อนมาโรงพยาบาล ผู้ป่วยเคยไปซื้อ Salbutamol pMDI และ Fluticasone nasal spray จากร้านขายยาแผนปัจจุบันแห่งหนึ่ง (ข.ย. 1) ในช่วงเวลาที่ไม่มีเภสัชกรอยู่ปฏิบัติหน้าที่ โดยผู้ช่วยในร้านเป็นผู้หยิบยาทั้งสองรายการจำหน่ายให้แก่ผู้ป่วย",
-    "question": "จากข้อมูลสูตรตำรับ Fluticasone propionate aqueous nasal spray ในกรณีศึกษานี้ (กำหนดให้ค่าความเร่งโน้มถ่วง $g = 980\\ \\text{cm/s}^2$) อัตราเร็วการตกตะกอน (sedimentation rate) เริ่มต้นของอนุภาคยาตามกฎของ Stokes' Law มีค่าประมาณเท่าใด",
+    "question": "[ย้ายไป 7. Liquid & Semisolids::341] จากข้อมูลสูตรตำรับ Fluticasone propionate aqueous nasal spray ในกรณีศึกษานี้ (กำหนดให้ค่าความเร่งโน้มถ่วง $g = 980\\ \\text{cm/s}^2$) อัตราเร็วการตกตะกอน (sedimentation rate) เริ่มต้นของอนุภาคยาตามกฎของ Stokes' Law มีค่าประมาณเท่าใด",
     "questionImage": "",
     "choices": [
       "$1.56 \\times 10^{-7}\\ \\text{cm/s}$",
@@ -425211,9 +425269,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจำลอง",
     "examYear": "case-based",
     "caseGroupId": "CASE_INT_04",
-    "caseOrder": 5,
+    "caseOrder": 6,
     "caseType": "INT",
-    "caseTotal": 7
+    "caseTotal": 8
   },
   {
     "id": "🧩 Integrated Case-Based::29",
@@ -425243,7 +425301,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_INT_04",
     "caseOrder": 4,
     "caseType": "INT",
-    "caseTotal": 7
+    "caseTotal": 8
   },
   {
     "id": "🧩 Integrated Case-Based::30",
@@ -425271,9 +425329,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจำลอง",
     "examYear": "case-based",
     "caseGroupId": "CASE_INT_04",
-    "caseOrder": 7,
+    "caseOrder": 8,
     "caseType": "INT",
-    "caseTotal": 7
+    "caseTotal": 8
   },
   {
     "id": "🧩 Integrated Case-Based::31",
