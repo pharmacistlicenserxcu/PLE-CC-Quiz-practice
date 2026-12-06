@@ -8684,7 +8684,7 @@
           <li>เกมบันทึกเมื่อพบ Pokémon ใหม่และเมื่อความคืบหน้าเปลี่ยน เซฟเดิมที่มีเฉพาะในเครื่องจะซิงก์ให้เมื่อเชื่อมบัญชีสำเร็จ</li>
           <li>ดูสถานะที่เมนู Trainer → Auto save รอให้บันทึกออนไลน์สำเร็จก่อนเปลี่ยนอุปกรณ์หรือล้างข้อมูลเบราว์เซอร์</li>
         </ol>
-        <p class="pokemon-save-notice-note"><strong>เซฟเดิมจะยังอยู่ในเครื่อง</strong> จนกว่าจะเชื่อมและบันทึก Cloud สำเร็จ หากบัญชี Cloud มีความคืบหน้าอีกชุด ระบบจะให้เลือกเพื่อป้องกันการเขียนทับ</p>
+        <p class="pokemon-save-notice-note"><strong>เกมใช้เซฟออนไลน์ของบัญชีโดยอัตโนมัติ</strong> ถ้าเซฟในเครื่องเป็นคนละชุด เกมจะเก็บไว้เป็นสำรองในเครื่องนี้</p>
       </div>
       <div class="pokemon-save-notice-actions">
         <button type="button" class="pk-button" onclick="acknowledgePokemonSaveNotice(false)">รับทราบ เข้าเกม</button>
@@ -27596,7 +27596,7 @@ let _cutinTimer = null;
 let _cutsceneTimer = null;
 let _routeToastTimer = null;
 let _lastWildAreaKey = '';
-let _battleCatchInProgress = false;
+let _battleCatchInProgress = null;
 let _pendingEnemyReplacement = null;
 let _pokeMetaCache = {};
 try { _pokeMetaCache = JSON.parse(localStorage.getItem(POKEAPI_META_CACHE_KEY) || '{}') || {}; } catch (e) { _pokeMetaCache = {}; }
@@ -28242,6 +28242,12 @@ function resetBattleStateDefaults() {
   clearTimeout(_queuedEvolutionTimer);
   _queuedEvolutionTimer = null;
   _pendingEnemyReplacement = null;
+  if (_battleCatchInProgress) {
+    _battleCatchInProgress = null;
+    const ball = document.getElementById('battlePokeballFx');
+    if (ball) ball.className = 'battle-pokeball-fx';
+    document.getElementById('battleEnemySprite')?.classList.remove('absorbing', 'pop-out');
+  }
   stopBattleBgm();
   _autoBattleBgm = null;
   _lastBattleBgmByMode.clear();
@@ -30607,14 +30613,14 @@ function triggerEnemyCounterattack(prefixMsg) {
   }, battleDelay(180));
 }
 
-function switchActiveParty(idx) {
-  if (idx < 0 || idx >= battleState.party.length || idx === battleState.activePartyIdx) return;
+function switchActiveParty(idx, restoreFocus = false) {
+  const next = battleState.party[idx];
+  if (!next || next.hp <= 0 || idx === battleState.activePartyIdx) return;
   const prev = getActiveMon();
   const wasAlive = prev && prev.hp > 0;
   if (prev) prev.stages = createEmptyStages();
   battleState.activePartyIdx = idx;
   battleState.inspectedPartyIdx = idx;
-  const next = getActiveMon();
   next.stages = createEmptyStages();
   if (next.ability === 'Intimidate' && battleState.enemy) changeStatStage(battleState.enemy, 'atk', -1);
   prefetchEvoChainForId(next.id);
@@ -30623,6 +30629,7 @@ function switchActiveParty(idx) {
   setBattleDialog(`ส่ง ${next.name} ลงสนาม!`);
   saveBattleState();
   syncBattleModeUI();
+  if (restoreFocus) document.getElementById(`pk-team-choice-${idx}`)?.focus({ preventScroll: true });
   if (wasAlive && battleState.enemy && battleState.enemy.hp > 0) {
     setTimeout(() => triggerEnemyCounterattack(`${next.name} ลงมาแทนแล้วโดน`), 320);
   }
@@ -31732,7 +31739,7 @@ function useBagItem(itemId) {
   } else if (['pokeball', 'greatball', 'ultraball', 'quickball', 'duskball', 'timerball', 'masterball'].includes(itemId)) {
     const e = battleState.enemy;
     if (!e || e.kind !== 'wild' || e.hp <= 0 || e.captured || _battleCatchInProgress) return;
-    _battleCatchInProgress = true;
+    _battleCatchInProgress = e;
     battleState.bag[itemId]--;
     const prob = getCatchProbability(itemId);
     const caught = itemId === 'masterball' ? true : (Math.random() < prob);
@@ -31750,17 +31757,20 @@ function useBagItem(itemId) {
     syncBattleModeUI();
 
     setTimeout(() => {
+      if (_battleCatchInProgress !== e) return;
       if (eSprite) eSprite.classList.add('absorbing');
       if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx absorb-flash';
       playBattleSfx('ball_absorb');
     }, battleDelay(520));
 
     setTimeout(() => {
+      if (_battleCatchInProgress !== e) return;
       if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx resting';
     }, battleDelay(920));
 
     for (let s = 1; s <= totalShakes; s++) {
       setTimeout(() => {
+        if (_battleCatchInProgress !== e) return;
         if (pokeballFx) {
           pokeballFx.className = 'battle-pokeball-fx resting';
           void pokeballFx.offsetWidth;
@@ -31773,6 +31783,13 @@ function useBagItem(itemId) {
 
     const resolveMs = battleDelay(1050 + (totalShakes - 1) * 600 + 550);
     setTimeout(() => {
+      if (_battleCatchInProgress !== e) return;
+      if (battleState.enemy !== e) {
+        _battleCatchInProgress = null;
+        if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx';
+        eSprite?.classList.remove('absorbing');
+        return;
+      }
       if (caught) {
         e.captured = true;
         battleState.achievements.captures++;
@@ -31815,11 +31832,14 @@ function useBagItem(itemId) {
         saveBattleState();
         syncBattleModeUI();
         setTimeout(() => {
+          if (_battleCatchInProgress !== e) return;
           if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx';
           if (eSprite) eSprite.classList.remove('absorbing');
-          _battleCatchInProgress = false;
-          spawnCurrentStageEnemy(true);
-          syncBattleModeUI();
+          _battleCatchInProgress = null;
+          if (battleState.enemy === e) {
+            spawnCurrentStageEnemy(true);
+            syncBattleModeUI();
+          }
         }, 1100);
       } else {
         if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx';
@@ -31828,9 +31848,9 @@ function useBagItem(itemId) {
           eSprite.classList.remove('pop-out');
           void eSprite.offsetWidth;
           eSprite.classList.add('pop-out');
-          setTimeout(() => eSprite.classList.remove('pop-out'), 460);
+          setTimeout(() => { if (battleState.enemy === e) eSprite.classList.remove('pop-out'); }, 460);
         }
-        _battleCatchInProgress = false;
+        _battleCatchInProgress = null;
         playBattleSfx('ball_break');
         setBattleDialog(`เสียดาย! ${e.name} หลุดออกจากบอล!`);
         saveBattleState();

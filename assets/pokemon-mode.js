@@ -210,7 +210,7 @@ function renderPokemonTeam(el) {
   if (!inspected) return;
   const mon = ensureMonStats(inspected);
   const index = battleState.party.indexOf(mon);
-  const inBattle = index === battleState.activePartyIdx;
+  const switchCanDrawAttack = getActiveMon()?.hp > 0 && battleState.enemy?.hp > 0;
   const moves = getMonMoves(mon);
   const upcoming = getUpcomingMovesForMon(mon);
   const relearnMoves = getRelearnableMovesForMon(mon);
@@ -225,10 +225,23 @@ function renderPokemonTeam(el) {
   el.innerHTML = `<section class="pk-scene pk-team">
     ${pokemonSectionTitle(`ทีมปัจจุบัน (${battleState.party.length}/6)`, 'pokemon')}
     <div class="pk-team-line">
-      ${battleState.party.map((p, i) => `<button type="button" id="pk-team-choice-${i}" class="pk-party-slot" aria-pressed="${i === index}" onclick="inspectPartyMon(${i}, true)">
-        ${pokemonHeldItemIcon(p)}<img data-party-sprite="${i}" alt="" draggable="false"><strong>${escapeHtml(p.name)}</strong><span>Lv.${p.level} · ${p.hp}/${p.maxHp} HP</span>
-        ${pokemonMeter(p.hp, p.maxHp, '#11a86b', 'HP')}${i === battleState.activePartyIdx ? '<small>ลงสนาม</small>' : ''}
-      </button>`).join('')}
+      ${battleState.party.map((p, i) => {
+        const selected = i === index;
+        const active = i === battleState.activePartyIdx;
+        const name = escapeHtml(p.name);
+        return `<article class="pk-party-slot${selected ? ' is-selected' : ''}">
+          <button type="button" id="pk-team-choice-${i}" class="pk-party-pick" aria-pressed="${selected}" onclick="inspectPartyMon(${i}, true)">
+            ${pokemonHeldItemIcon(p)}<img data-party-sprite="${i}" alt="" draggable="false"><strong>${name}</strong>
+          </button>
+          ${selected && !active && p.hp > 0
+            ? `<button type="button" class="pk-button pk-primary pk-party-send" aria-label="เอา ${name} ลงสนาม" ${switchCanDrawAttack ? 'aria-describedby="pk-party-send-note"' : ''} onclick="switchActiveParty(${i}, true)">เอาลงสนาม</button>
+               ${switchCanDrawAttack ? '<small id="pk-party-send-note" class="pk-party-switch-note">ศัตรูโจมตี 1 เทิร์น</small>' : ''}`
+            : ''}
+          <span>Lv.${p.level} · ${p.hp}/${p.maxHp} HP</span>
+          ${pokemonMeter(p.hp, p.maxHp, '#11a86b', 'HP')}
+          ${active ? '<small>กำลังลงสนาม</small>' : selected && p.hp <= 0 ? '<small class="pk-party-fainted">หมดสติ</small>' : ''}
+        </article>`;
+      }).join('')}
     </div>
     <section class="pk-panel pk-team-inspect">
       ${pokemonSectionTitle(`${escapeHtml(mon.name)} <small>Lv.${mon.level}</small>${mon.isShiny ? ' <span class="battle-shiny-badge">SHINY</span>' : ''}`, 'pokemon', `<span class="pk-type-pair">${pokemonTypeIcons(mon, 'battle-type-icon')}</span>`)}
@@ -262,7 +275,6 @@ function renderPokemonTeam(el) {
       </div>` : ''}
     </section>
     ${upcoming.length ? `<details class="pk-panel pk-team-next"><summary>ท่าที่กำลังจะได้เรียน</summary><ul>${upcoming.map(({ lv, move }) => `<li>Lv.${lv} ${typeIconMarkup(move.type)} <strong>${escapeHtml(move.name)}</strong> · ${escapeHtml(move.desc || '')}</li>`).join('')}</ul></details>` : ''}
-    <div class="pk-team-actions"><button type="button" class="pk-button pk-primary" ${inBattle || mon.hp <= 0 ? 'disabled' : ''} onclick="switchActiveParty(${index})">${inBattle ? 'กำลังลงสนาม' : mon.hp <= 0 ? 'หมดสติ' : getActiveMon()?.hp > 0 ? 'เปลี่ยนตัว (ศัตรูโจมตี 1 เทิร์น)' : 'ส่งลงสนาม'}</button></div>
     <details class="pk-panel pk-team-next"><summary>PC Box (${battleState.pcBox.length})</summary>
       ${battleState.pcBox.length ? `<div class="pk-box-grid">${battleState.pcBox.map((p, i) => `<article class="pk-party-slot"><img src="${MINI_ICON(p.id)}" onerror="this.onerror=null;this.src='${MINI_FALLBACK(p.id)}';" alt=""><strong>${escapeHtml(p.name)} · Lv.${p.level}</strong><button type="button" class="pk-button" onclick="openMonZoomModal('box', ${i})">ดูข้อมูล</button><button type="button" class="pk-button" onclick="swapBoxWithParty(${i})">เข้าทีม</button></article>`).join('')}</div>` : '<p>PC Box ว่าง</p>'}
     </details>
