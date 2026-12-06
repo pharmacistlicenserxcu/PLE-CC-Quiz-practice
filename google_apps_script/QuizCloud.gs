@@ -84,6 +84,35 @@ function migrateUserDataToCloudSheet() {
     const headerRows = (name === 'User_Profiles' || name === 'Community_Chat') ? 2 : 1;
     let dst = findSheetByName_(target, name);
     if (dst && dst.getLastRow() > headerRows) {
+      if (name === 'User_Profiles' && src.getLastRow() > 2) {
+        const existing = new Set(
+          dst.getRange(3, 1, dst.getLastRow() - 2, 1).getValues()
+            .map(r => String(r[0] || '').trim().toLowerCase())
+            .filter(Boolean)
+        );
+        const srcCols = src.getLastColumn();
+        const width = Math.max(8, srcCols, dst.getLastColumn());
+        if (dst.getMaxColumns() < width) {
+          dst.insertColumnsAfter(dst.getMaxColumns(), width - dst.getMaxColumns());
+        }
+        if (!String(dst.getRange(2, 8).getValue() || '').trim()) {
+          dst.getRange(2, 8).setValue('Cloud Owner ID');
+        }
+        const missingRows = [];
+        src.getRange(3, 1, src.getLastRow() - 2, srcCols).getValues().forEach(r => {
+          const uname = String(r[0] || '').trim().toLowerCase();
+          if (!uname || existing.has(uname)) return;
+          existing.add(uname);
+          missingRows.push(Array.from({ length: width }, (_, i) => i < r.length ? r[i] : ''));
+        });
+        if (missingRows.length > 0) {
+          dst.getRange(dst.getLastRow() + 1, 1, missingRows.length, width).setValues(missingRows);
+          copied.push(name + ' (+' + missingRows.length + ' แถวที่ขาด)');
+        } else {
+          skipped.push(name + ' (มีครบใน Cloud อยู่แล้ว)');
+        }
+        return;
+      }
       skipped.push(name + ' (มีข้อมูลใน Cloud อยู่แล้ว)');
       return;
     }

@@ -236,17 +236,33 @@ function renderPokemonTeam(el) {
         const name = escapeHtml(p.name);
         return `<article class="pk-party-slot${selected ? ' is-selected' : ''}">
           <button type="button" id="pk-team-choice-${i}" class="pk-party-pick" aria-pressed="${selected}" onclick="inspectPartyMon(${i}, true)">
-            ${pokemonHeldItemIcon(p)}<img data-party-sprite="${i}" alt="" draggable="false"><strong>${name}</strong>
+            ${pokemonHeldItemIcon(p)}<img data-party-sprite="${i}" alt="" draggable="false"><strong title="${name}">${name}</strong>
           </button>
-          ${selected && !active && p.hp > 0
-            ? `<button type="button" class="pk-button pk-primary pk-party-send" aria-label="เอา ${name} ลงสนาม" ${switchCanDrawAttack ? 'aria-describedby="pk-party-send-note"' : ''} onclick="switchActiveParty(${i}, true)">เอาลงสนาม</button>
-               ${switchCanDrawAttack ? '<small id="pk-party-send-note" class="pk-party-switch-note">ศัตรูโจมตี 1 เทิร์น</small>' : ''}`
-            : ''}
           <span>Lv.${p.level} · ${p.hp}/${p.maxHp} HP</span>
           ${pokemonMeter(p.hp, p.maxHp, '#11a86b', 'HP')}
-          ${active ? '<small>กำลังลงสนาม</small>' : selected && p.hp <= 0 ? '<small class="pk-party-fainted">หมดสติ</small>' : ''}
+          ${active ? '<small>กำลังลงสนาม</small>' : p.hp <= 0 ? '<small class="pk-party-fainted">หมดสติ</small>' : '<small class="pk-party-idle">&nbsp;</small>'}
         </article>`;
       }).join('')}
+    </div>
+    <div class="pk-panel pk-party-action-bar">
+      <div class="pk-party-action-info">
+        <div class="pk-party-action-head">
+          <strong>${escapeHtml(mon.name)}</strong>
+          <span>Lv.${mon.level} · ${mon.hp}/${mon.maxHp} HP</span>
+        </div>
+        <small id="pk-party-send-note" class="pk-party-action-hint">${
+          index === battleState.activePartyIdx
+            ? 'กำลังลงสนามอยู่'
+            : mon.hp <= 0
+              ? 'หมดสติ · รักษาด้วย Revive หรือเข้าศูนย์พยาบาลก่อน'
+              : switchCanDrawAttack
+                ? 'สลับตัวระหว่างสู้: ศัตรูโจมตี 1 เทิร์น'
+                : 'พร้อมสลับตัวลงสนามทันที'
+        }</small>
+      </div>
+      ${index !== battleState.activePartyIdx && mon.hp > 0
+        ? `<button type="button" class="pk-button pk-primary pk-party-action-btn" aria-label="เอา ${escapeHtml(mon.name)} ลงสนาม" aria-describedby="pk-party-send-note" onclick="switchActiveParty(${index}, true)">เอาลงสนาม</button>`
+        : `<button type="button" class="pk-button pk-party-action-btn is-disabled" disabled>${index === battleState.activePartyIdx ? 'กำลังลงสนาม' : 'หมดสติ'}</button>`}
     </div>
     <section class="pk-panel pk-team-inspect">
       ${pokemonSectionTitle(`${escapeHtml(mon.name)} <small>Lv.${mon.level}</small>${mon.isShiny ? ' <span class="battle-shiny-badge">SHINY</span>' : ''}`, 'pokemon', `<span class="pk-type-pair">${pokemonTypeIcons(mon, 'battle-type-icon')}</span>`)}
