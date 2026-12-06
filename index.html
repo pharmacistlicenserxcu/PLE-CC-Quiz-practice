@@ -6712,8 +6712,8 @@
       right: 19%;
       top: auto;
       bottom: 32%;
-      width: clamp(98px, 14vw, 152px);
-      height: clamp(98px, 14vw, 152px);
+      width: calc(clamp(96px, 13.5vw, 148px) * var(--mon-w-scale, 1));
+      height: calc(clamp(96px, 13.5vw, 148px) * var(--mon-h-scale, 1));
       object-fit: contain;
       object-position: bottom center;
       image-rendering: pixelated;
@@ -6725,8 +6725,8 @@
       position: absolute;
       left: 13%;
       bottom: 8%;
-      width: clamp(112px, 16vw, 172px);
-      height: clamp(112px, 16vw, 172px);
+      width: calc(clamp(112px, 16vw, 172px) * var(--mon-w-scale, 1));
+      height: calc(clamp(112px, 16vw, 172px) * var(--mon-h-scale, 1));
       object-fit: contain;
       object-position: bottom center;
       image-rendering: pixelated;
@@ -7496,8 +7496,8 @@
       .battle-stage:has(.battle-onboarding-overlay.show) { min-height: 360px; height: auto; }
       .battle-hud { padding: 5px 8px; width: 152px; }
       .battle-hud.player { width: 160px; }
-      .battle-sprite-enemy { right: 10%; top: auto; bottom: 30%; width: 84px; height: 84px; }
-      .battle-sprite-player { left: 8%; bottom: 7%; width: 96px; height: 96px; }
+      .battle-sprite-enemy { right: 10%; top: auto; bottom: 30%; width: calc(82px * var(--mon-w-scale, 1)); height: calc(82px * var(--mon-h-scale, 1)); }
+      .battle-sprite-player { left: 8%; bottom: 7%; width: calc(96px * var(--mon-w-scale, 1)); height: calc(96px * var(--mon-h-scale, 1)); }
       .battle-trainer-cutin { max-width: 186px; top: 6px; right: 6px; padding: 5px 7px; }
       .gba-deck { padding: 8px 8px 10px; gap: 6px; }
       .gba-status-banner { padding: 6px 10px; font-size: 12px; }
@@ -30166,6 +30166,28 @@ function toggleBattleBgm() {
   syncBattleModeUI();
 }
 
+function getPokemonHeightScale(id) {
+  const db = _pokedexStatsDb && _pokedexStatsDb[String(id)];
+  const dm = Number(db?.h) || 10; // Pokédex height in decimeters (10 = 1.0m)
+  const meters = Math.max(0.1, dm / 10);
+  const raw = 0.88 + 0.28 * Math.log(meters);
+  return Math.max(0.52, Math.min(1.42, Number(raw.toFixed(3))));
+}
+
+function applyBattleSpriteScale(imgEl, id) {
+  if (!imgEl || !imgEl.classList || (!imgEl.classList.contains('battle-sprite-player') && !imgEl.classList.contains('battle-sprite-enemy'))) return;
+  const hScale = getPokemonHeightScale(id);
+  let wScale = hScale;
+  if (imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0) {
+    const aspect = imgEl.naturalWidth / imgEl.naturalHeight;
+    if (aspect > 1.05) {
+      wScale = Math.min(1.65, Number((hScale * Math.min(1.42, aspect)).toFixed(3)));
+    }
+  }
+  imgEl.style.setProperty('--mon-h-scale', String(hScale));
+  imgEl.style.setProperty('--mon-w-scale', String(wScale));
+}
+
 function setPokemonSpriteWithFallback(imgEl, id, isBack, isShiny, isAlive) {
   if (!imgEl || !id) return;
   const isGen1to5 = id <= 649;
@@ -30185,6 +30207,7 @@ function setPokemonSpriteWithFallback(imgEl, id, isBack, isShiny, isAlive) {
   const sameSprite = imgEl.dataset.loadedId === String(id) &&
     imgEl.dataset.isBack === String(!!isBack) && imgEl.dataset.isShiny === String(!!isShiny);
   if (sameSprite) {
+    applyBattleSpriteScale(imgEl, id);
     if (isAlive) imgEl.classList.remove('anim-faint-drop');
     return;
   }
@@ -30198,6 +30221,7 @@ function setPokemonSpriteWithFallback(imgEl, id, isBack, isShiny, isAlive) {
     imgEl.removeAttribute('src');
     imgEl.classList.remove('anim-faint-drop', 'anim-hit-shake', 'anim-lunge-left', 'anim-lunge-right', 'absorbing', 'pop-out');
     if (!isAlive) imgEl.classList.add('anim-faint-drop');
+    applyBattleSpriteScale(imgEl, id);
   }
   imgEl.dataset.loadedId = String(id);
   imgEl.dataset.isBack = String(!!isBack);
@@ -30207,7 +30231,10 @@ function setPokemonSpriteWithFallback(imgEl, id, isBack, isShiny, isAlive) {
     const src = sources[index];
     imgEl.onload = () => {
       if (imgEl.src !== src || imgEl.currentSrc !== src || !imgEl.naturalWidth) return;
-      if (isBattleSprite) imgEl.style.visibility = '';
+      if (isBattleSprite) {
+        applyBattleSpriteScale(imgEl, id);
+        imgEl.style.visibility = '';
+      }
       if (imgEl.hasAttribute('data-starter-sprite')) imgEl.parentElement?.classList.add('is-ready');
       imgEl.onload = null;
       imgEl.onerror = null;
