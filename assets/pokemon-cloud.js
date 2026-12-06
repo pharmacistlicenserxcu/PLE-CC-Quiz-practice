@@ -154,6 +154,7 @@ async function autoLinkLocalPokemonSaveToCloud() {
     saveLocalUsers({ ...latestUsers, [username]: { ...profile, username, cloud: true } });
     setPokemonCloudLogin(username, result);
     startPokemonCloudSync();
+    startQuizCloudSync();
     setBattleDialog('กำลังเชื่อมและสำรองเซฟ Pokémon ขึ้น Cloud…');
     refreshPokemonCloudPanel();
     return { ...result, linked: true };
