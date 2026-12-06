@@ -6,7 +6,7 @@ function canUsePokemonCloud(username) {
   return /^[a-z0-9][a-z0-9_.-]{2,39}$/.test(username) && username !== 'anonymous';
 }
 
-async function pokemonCloudRequest(action, fields, keepalive = false) {
+async function pokemonCloudRequest(action, fields) {
   const endpoint = window.QUIZ_GAS_WEBAPP_URL;
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint || '')) {
     return { ok: false, code: 'unavailable' };
@@ -22,7 +22,7 @@ async function pokemonCloudRequest(action, fields, keepalive = false) {
       cache: 'no-store',
       body,
       signal: controller.signal,
-      keepalive: keepalive && new Blob([body]).size < 60000
+      keepalive: action === 'Write' && new Blob([body]).size < 60000
     });
     if (!response.ok) return { ok: false, code: 'unavailable' };
     const result = await response.json();
@@ -39,7 +39,7 @@ async function pokemonCloudLeaderboardGet() {
   return pokemonCloudRequest('LeaderboardGet', login ? { token: login.token } : {});
 }
 
-async function authenticatePokemonCloud(username, password, enable) {
+async function authenticatePokemonCloud(username, password, createIfMissing) {
   if (!canUsePokemonCloud(username)) return { ok: false, code: 'username' };
   if (!window.crypto?.subtle || !navigator.onLine) return { ok: false, code: 'unavailable' };
   const encoder = new TextEncoder();
@@ -49,7 +49,7 @@ async function authenticatePokemonCloud(username, password, enable) {
   }, key, 256);
   const fields = { username, verifier: Array.from(new Uint8Array(bits), n => n.toString(16).padStart(2, '0')).join('') };
   let result = await pokemonCloudRequest('SignIn', fields);
-  if (enable && result.code === 'account_missing') {
+  if (createIfMissing && result.code === 'account_missing') {
     result = await pokemonCloudRequest('Create', fields);
     if (result.code === 'already_registered') result = await pokemonCloudRequest('SignIn', fields);
   }
@@ -95,23 +95,29 @@ function pokemonCloudIsCurrent(state) {
 function startPokemonCloudSync() {
   const login = pokemonCloudLogin();
   if (!login) return;
+  if (pokemonCloud && pokemonCloud.token === login.token && pokemonCloudIsCurrent(pokemonCloud)) {
+    return pokemonCloud.initialRead;
+  }
+  clearTimeout(pokemonCloud?.timer);
   const state = { ...login, key: getBattleStorageKey(), status: 'loading', pending: null, working: false };
   pokemonCloud = state;
-  readPokemonCloud(state);
+  state.initialRead = readPokemonCloud(state);
+  return state.initialRead;
 }
 
 let pokemonCloudAutoLinkPromise = null;
 async function autoLinkLocalPokemonSaveToCloud() {
   if (pokemonCloudLogin()) return { ok: true, existing: true };
   const username = currentUser?.username;
-  if (!username || username === 'anonymous') return { ok: false, code: 'local_only' };
+  if (!username || username === 'anonymous' || !navigator.onLine) return { ok: false, code: 'local_only' };
   const users = getLocalUsers();
-  const local = users[username];
+  const local = Object.hasOwn(users, username) ? users[username] : null;
   if (!local?.pass || local.cloud) return { ok: false, code: 'local_only' };
   if (pokemonCloudAutoLinkPromise) return pokemonCloudAutoLinkPromise;
 
   pokemonCloudAutoLinkPromise = (async () => {
     const result = await authenticatePokemonCloud(username, local.pass, true);
+    if (currentUser?.username !== username) return { ok: false, code: 'sign_in' };
     if (!result.ok) {
       const messages = {
         credentials: 'บัญชี Cloud ชื่อนี้มีอยู่แล้ว แต่รหัสผ่านไม่ตรงกับบัญชี local · เซฟเดิมยังอยู่ในเครื่อง',
@@ -187,11 +193,13 @@ async function readPokemonCloud(state) {
 }
 
 function applyPokemonCloudSnapshot(state, remote) {
+  const wasEnabled = battleState.enabled;
   const raw = localStorage.getItem(state.key);
   if (pokemonCloudHasProgress(raw)) localStorage.setItem(state.key + '__previous_local', raw);
   localStorage.setItem(state.key, remote.save);
   setPokemonCloudMeta(state, false);
   loadBattleState();
+  battleState.enabled = wasEnabled;
   syncBattleModeUI();
 }
 
@@ -206,11 +214,22 @@ function notePokemonCloudSave(raw) {
   if (state.status === 'sign_in' || (!pokemonCloudHasProgress(raw) && !state.revision)) return;
   if (!meta || meta.owner !== state.owner) return;
   schedulePokemonCloudWrite(state);
+  refreshPokemonCloudPanel();
 }
 
 function schedulePokemonCloudWrite(state, delay = POKEMON_CLOUD_DELAY) {
   clearTimeout(state.timer);
   state.timer = setTimeout(() => writePokemonCloud(state), delay);
+}
+
+function flushPokemonCloudSave() {
+  const state = pokemonCloud;
+  if (!state) return;
+  if (state.status === 'saving') {
+    state.flushAfterWrite = true;
+    return;
+  }
+  writePokemonCloud(state);
 }
 
 async function savePokemonCloudNow() {
@@ -226,7 +245,7 @@ async function savePokemonCloudNow() {
   return writePokemonCloud(state);
 }
 
-async function writePokemonCloud(state, keepalive = false) {
+async function writePokemonCloud(state) {
   if (!pokemonCloudIsCurrent(state)) return { ok: false, code: 'sign_in' };
   if (state.working) return { ok: false, code: 'saving' };
   if (state.pending) return { ok: false, code: 'conflict' };
@@ -236,14 +255,17 @@ async function writePokemonCloud(state, keepalive = false) {
   if (meta?.owner !== state.owner || !meta.dirty) return { ok: false, code: 'unchanged' };
   const save = localStorage.getItem(state.key);
   if (!save || (!state.revision && !pokemonCloudHasProgress(save))) return;
+  clearTimeout(state.timer);
   state.working = true;
   state.status = 'saving';
   refreshPokemonCloudPanel();
   const result = await pokemonCloudRequest('Write', {
     token: state.token, expectedRevision: state.revision, save
-  }, keepalive);
+  });
   if (!pokemonCloudIsCurrent(state)) return;
   state.working = false;
+  const flushAfterWrite = state.flushAfterWrite;
+  state.flushAfterWrite = false;
   const saveAccepted = result.ok || (result.code === 'conflict' && result.save === save);
   if (saveAccepted) {
     const changed = localStorage.getItem(state.key) !== save;
@@ -251,7 +273,7 @@ async function writePokemonCloud(state, keepalive = false) {
     state.savedAt = result.savedAt;
     setPokemonCloudMeta(state, changed);
     state.status = 'ready';
-    if (changed) schedulePokemonCloudWrite(state);
+    if (changed) schedulePokemonCloudWrite(state, flushAfterWrite ? 0 : POKEMON_CLOUD_DELAY);
     window.dispatchEvent(new CustomEvent('pokemon-cloud-save', {
       detail: { leaderboardSynced: result.leaderboardSynced !== false, leaderboardAutoShare: result.leaderboardAutoShare === true }
     }));
@@ -310,22 +332,21 @@ function pokemonCloudPanelContent() {
   const state = pokemonCloud;
   const button = (action, label) => '<button type="button" class="pk-button" onclick="' + action + '">' + label + '</button>';
   if (!state || state.status === 'sign_in' || state.expires <= Date.now()) {
-    if (currentUser?.username === 'anonymous') return '<p>เข้าสู่ระบบด้วย Username และ Password เพื่อเปิดเซฟข้ามเครื่อง</p>';
-    return '<p>เซฟในเครื่องนี้ · เข้าสู่ระบบอีกครั้งเพื่อเปิดหรือเชื่อมเซฟข้ามเครื่อง</p>' + button('doLogout()', 'กลับไปหน้าเข้าสู่ระบบ');
+    return '<p>เซฟในเครื่อง · ยังไม่ได้เชื่อม Cloud</p>';
   }
   const saved = state.savedAt ? new Date(state.savedAt).toLocaleString('th-TH', {
-    timeZone: 'Asia/Bangkok', dateStyle: 'medium', timeStyle: 'short'
+    timeZone: 'Asia/Bangkok', dateStyle: 'medium', timeStyle: 'medium'
   }) : '';
   if (state.pending) {
     return state.pending.save
       ? '<p>พบความคืบหน้าคนละชุด · ออนไลน์ล่าสุด ' + saved + '</p>' + button('choosePokemonCloudSave(false)', 'ใช้เซฟออนไลน์') + button('choosePokemonCloudSave(true)', 'ใช้เซฟเครื่องนี้')
       : '<p>พบเซฟเดิมในเครื่องนี้</p>' + button('choosePokemonCloudSave(true)', 'นำเซฟเครื่องนี้ขึ้นออนไลน์');
   }
-  if (state.status === 'offline') return '<p>เชื่อมต่อเซฟออนไลน์ไม่ได้ · เก็บความคืบหน้าในเครื่อง</p>' + button('retryPokemonCloudSync()', 'ลองซิงก์อีกครั้ง');
+  if (state.status === 'offline') return '<p>' + (saved ? 'บันทึกออนไลน์ล่าสุด ' + saved + ' · ' : '') + 'รอซิงก์</p>';
   if (state.status === 'loading') return '<p>กำลังโหลดเซฟออนไลน์…</p>';
   if (state.status === 'invalid') return '<p>เซฟชุดนี้ส่งขึ้นออนไลน์ไม่ได้ · เก็บความคืบหน้าในเครื่อง</p>';
-  if (state.status === 'saving' || pokemonCloudMeta(state.key)?.dirty && state.revision) return '<p>กำลังบันทึกเซฟออนไลน์…</p>';
-  return '<p>' + (saved ? 'บันทึกออนไลน์ล่าสุด ' + saved : 'เปิดเซฟข้ามเครื่องแล้ว · จะเริ่มบันทึกหลังเลือก Starter') + '</p>';
+  if (state.status === 'saving' || pokemonCloudMeta(state.key)?.dirty) return '<p>กำลังบันทึกเซฟออนไลน์…</p>';
+  return '<p>' + (saved ? 'บันทึกออนไลน์ล่าสุด ' + saved : 'ยังไม่มีเซฟออนไลน์') + '</p>';
 }
 
 function refreshPokemonCloudPanel() {
@@ -333,8 +354,12 @@ function refreshPokemonCloudPanel() {
   if (panel) panel.innerHTML = pokemonCloudPanelContent();
 }
 
-window.addEventListener('online', retryPokemonCloudSync);
+window.addEventListener('online', () => {
+  if (pokemonCloud) retryPokemonCloudSync();
+  else autoLinkLocalPokemonSaveToCloud();
+});
+window.addEventListener('pagehide', flushPokemonCloudSave);
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') retryPokemonCloudSync();
-  else if (pokemonCloud) writePokemonCloud(pokemonCloud, true);
+  else flushPokemonCloudSave();
 });

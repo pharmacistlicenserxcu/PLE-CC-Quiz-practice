@@ -802,15 +802,6 @@
     }
 
     .auth-error.show { display: block; }
-    .auth-cloud-option {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      margin: 12px 0;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-    .auth-cloud-option input { margin-top: 4px; }
 
     
 
@@ -7775,10 +7766,6 @@
 
         </div>
 
-        <label class="auth-cloud-option">
-          <input type="checkbox" id="siPokemonCloud">
-          <span>เปิดเซฟ Pokémon ข้ามเครื่อง<br><small>บัญชี local จะเชื่อม Cloud อัตโนมัติเมื่อเข้า Pokémon MODE</small></span>
-        </label>
         <button class="submit-btn" id="signinBtn" onclick="doSignIn()" style="background:var(--clinic);">
 
           <span id="signinBtnText">เข้าสู่ระบบ</span>
@@ -7841,10 +7828,6 @@
 
         </div>
 
-        <label class="auth-cloud-option">
-          <input type="checkbox" id="suPokemonCloud">
-          <span>สมัคร Cloud และเปิดเซฟ Pokémon ข้ามเครื่อง<br><small>ใช้รหัสผ่านเดียวกับที่ตั้งในแบบฟอร์มนี้</small></span>
-        </label>
         <button class="submit-btn" id="signupBtn" onclick="doSignUp()" style="background:var(--clinic);">
 
           <span id="signupBtnText">สร้างบัญชี</span>
@@ -8677,8 +8660,8 @@
       <div class="pokemon-save-notice-copy">
         <p id="pokemonSaveNoticeIntro"><strong>ใช้บัญชีเดิมเพื่อเล่นต่อบนมือถือและคอมได้</strong></p>
         <ol>
-          <li>ใช้บัญชีที่สมัครพร้อมเปิดเซฟออนไลน์ หรือเข้าสู่บัญชี Cloud เดิม</li>
-          <li>บัญชี local จะเชื่อม Cloud และย้ายเซฟให้อัตโนมัติเมื่อเข้า Pokémon MODE หากบัญชีนี้ยังไม่มีเซฟออนไลน์</li>
+          <li>เข้าสู่ระบบด้วยชื่อผู้ใช้และรหัสผ่านเดิม เกมจะโหลดเซฟออนไลน์ของบัญชีให้เอง</li>
+          <li>เกมบันทึกเมื่อพบ Pokémon ใหม่และเมื่อความคืบหน้าเปลี่ยน เซฟเดิมที่มีเฉพาะในเครื่องจะซิงก์ให้เมื่อเชื่อมบัญชีสำเร็จ</li>
           <li>ดูสถานะที่เมนู Trainer → เซฟข้ามเครื่อง รอให้บันทึกออนไลน์สำเร็จก่อนเปลี่ยนอุปกรณ์หรือล้างข้อมูลเบราว์เซอร์</li>
         </ol>
         <p class="pokemon-save-notice-note"><strong>เซฟเดิมจะยังอยู่ในเครื่อง</strong> จนกว่าจะเชื่อมและบันทึก Cloud สำเร็จ หากบัญชี Cloud มีความคืบหน้าอีกชุด ระบบจะให้เลือกเพื่อป้องกันการเขียนทับ</p>
@@ -13882,7 +13865,8 @@ function showApp() {
   if (typeof syncCurrentUserProfile === 'function') syncCurrentUserProfile();
 
   if (battleStateLoadedKey !== getBattleStorageKey()) loadBattleState();
-  startPokemonCloudSync();
+  if (pokemonCloudLogin()) startPokemonCloudSync();
+  else if (!quizLoginInProgress) autoLinkLocalPokemonSaveToCloud();
 
 }
 
@@ -13912,7 +13896,7 @@ function togglePasswordVisibility(id) {
 
 
 
-function finishQuizLogin(u, disp) {
+async function finishQuizLogin(u, disp) {
   const token = 'tok_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
   const sessions = JSON.parse(localStorage.getItem(SESSIONS_STORAGE_KEY) || '{}');
   sessions[token] = { username: u, displayName: disp, time: Date.now() };
@@ -13920,6 +13904,8 @@ function finishQuizLogin(u, disp) {
   localStorage.setItem(LS_SESSION_KEY, token);
   sessionToken = token;
   currentUser = { username: u, displayName: disp };
+  if (battleStateLoadedKey !== getBattleStorageKey()) loadBattleState();
+  await startPokemonCloudSync();
   showApp();
 }
 
@@ -13944,7 +13930,6 @@ async function submitQuizLogin(signup) {
   const u = document.getElementById(prefix + 'Username').value.trim().toLowerCase();
   const p = document.getElementById(prefix + 'Password').value.trim();
   const err = document.getElementById(signup ? 'signupError' : 'signinError');
-  const enable = document.getElementById(prefix + 'PokemonCloud').checked;
   err.classList.remove('show');
 
   if (!u || !p) return showQuizAuthError(err, 'กรุณากรอก Username และ Password');
@@ -13954,7 +13939,8 @@ async function submitQuizLogin(signup) {
   const users = getLocalUsers();
   const local = Object.hasOwn(users, u) ? users[u] : null;
   if (signup && local) return showQuizAuthError(err, 'Username นี้มีบัญชีในเครื่องแล้ว กรุณาเข้าสู่ระบบ');
-  if (enable && local?.pass && local.pass !== p) return showQuizAuthError(err, 'Password ไม่ถูกต้อง');
+  if (local?.pass && local.pass !== p) return showQuizAuthError(err, 'Password ไม่ถูกต้อง');
+  const verifiedLocal = !signup && !!local?.pass && !local.cloud;
 
   const button = document.getElementById(signup ? 'signupBtn' : 'signinBtn');
   const label = button.querySelector('span');
@@ -13963,42 +13949,28 @@ async function submitQuizLogin(signup) {
   button.disabled = true;
   label.textContent = 'กำลังตรวจสอบบัญชี…';
   try {
-    // Sign-up may create a Cloud account only when explicitly selected. Sign-in verifies
-    // Cloud credentials for Cloud users/new devices; existing local-only users stay local.
-    const useCloud = signup ? enable : (enable || local?.cloud || !local);
-    const autoLinkLocal = !signup && enable && !!local?.pass && !local?.cloud;
-    const cloud = useCloud ? await authenticatePokemonCloud(u, p, (signup && enable) || autoLinkLocal) : { ok: false, code: 'local_only' };
+    const cloud = await authenticatePokemonCloud(u, p, signup || verifiedLocal);
     if (signup && cloud.ok && !cloud.created) {
       return showQuizAuthError(err, 'Username นี้เปิดเซฟข้ามเครื่องแล้ว กรุณาเข้าสู่ระบบ');
     }
-    if (!cloud.ok) {
+    if (!cloud.ok && !verifiedLocal) {
       const errors = {
         credentials: 'Username หรือ Password ไม่ถูกต้อง',
-        account_missing: local?.pass && !local.cloud
-          ? 'บัญชีนี้เป็นเซฟในเครื่อง เข้าสู่ระบบได้โดยปิดตัวเลือก Cloud และใช้เบราว์เซอร์เดิม'
-          : 'ยังไม่มีบัญชีนี้ กรุณาสมัครสมาชิกก่อนเข้าสู่ระบบ',
+        account_missing: 'ยังไม่มีบัญชีนี้ กรุณาสมัครสมาชิกก่อนเข้าสู่ระบบ',
         short_password: 'รหัสผ่านบัญชีนี้สั้นเกินไปสำหรับเปิด Cloud · เปลี่ยนรหัสผ่านให้ยาวอย่างน้อย 10 ตัวอักษรก่อน',
         retry_later: 'ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่',
         username: 'Username สำหรับเซฟข้ามเครื่องต้องมี 3–40 ตัว ใช้ a–z, 0–9, จุด, ขีด หรือขีดล่าง'
       };
-      if (errors[cloud.code] && (cloud.code !== 'username' || enable)) return showQuizAuthError(err, errors[cloud.code]);
-      if (enable || local?.cloud) return showQuizAuthError(err, 'เชื่อมต่อบัญชี Pokémon ไม่สำเร็จ กรุณาลองอีกครั้งเมื่อออนไลน์');
-      if (local?.pass && local.pass !== p) return showQuizAuthError(err, 'Password ไม่ถูกต้อง');
-    }
-    if (!signup && !local && !cloud.ok) {
-      const message = cloud.code === 'username'
-        ? 'Username นี้ใช้กับบัญชี Cloud ไม่ได้ กรุณาตรวจชื่อบัญชี'
-        : 'ตรวจสอบบัญชีไม่ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่';
-      return showQuizAuthError(err, message);
+      return showQuizAuthError(err, errors[cloud.code] || 'ตรวจสอบบัญชีไม่ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่');
     }
     const displayName = signup ? document.getElementById('suDisplayName').value.trim() || u :
       (u === 'maxnux' || u === 'maxnum') ? 'Maxnum (ประธานโครงการ) 👑' :
       local?.displayName || u.charAt(0).toUpperCase() + u.slice(1);
-    if (cloud.ok || !local) {
-      saveLocalUsers({ ...users, [u]: { username: u, displayName, ...(cloud.ok ? { cloud: true } : { pass: p }) } });
+    if (cloud.ok) {
+      saveLocalUsers({ ...users, [u]: { username: u, displayName, cloud: true } });
+      setPokemonCloudLogin(u, cloud);
     }
-    if (cloud.ok) setPokemonCloudLogin(u, cloud);
-    finishQuizLogin(u, displayName);
+    await finishQuizLogin(u, displayName);
   } catch (_) {
     showQuizAuthError(err, 'เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง');
   } finally {
@@ -14024,6 +13996,8 @@ function doAnonymousLogin() {
 function doLogout() {
 
   if (confirm('ต้องการออกจากระบบหรือไม่?')) {
+
+    flushPokemonCloudSave();
 
     if (sessionToken) {
 
@@ -28250,6 +28224,24 @@ function resetBattleStateDefaults() {
 
 let battleStateLoadedKey;
 
+function restoreBattleEncounter(checkpoint) {
+  const team = checkpoint?.team;
+  const index = checkpoint?.index;
+  if (!Array.isArray(team) || !Number.isInteger(index) || index < 0 || index >= team.length) return;
+  const mode = getCurrentStageMeta().mode;
+  const expectedSize = mode === 'gym' ? 2 : mode === 'league' ? 3 : 1;
+  if (team.length !== expectedSize || !team.every(mon => mon?.kind === mode &&
+    Number.isInteger(mon.id) && mon.id > 0 &&
+    Number.isFinite(mon.maxHp) && mon.maxHp > 0 &&
+    Number.isFinite(mon.hp) && mon.hp >= 0 && mon.hp <= mon.maxHp &&
+    typeof mon.name === 'string' && typeof mon.type === 'string')) return;
+  if (team[index].hp <= 0 || team[index].captured) return;
+  battleState.enemyTeam = team;
+  battleState.enemyTeamIdx = index;
+  battleState.enemy = team[index];
+  battleState.turnCount = Number.isSafeInteger(checkpoint.turnCount) ? Math.max(0, checkpoint.turnCount) : 0;
+}
+
 function loadBattleState() {
   battleStateLoadedKey = getBattleStorageKey();
   resetBattleStateDefaults();
@@ -28295,11 +28287,16 @@ function loadBattleState() {
       battleState.seenMap = (p.seenMap && typeof p.seenMap === 'object') ? p.seenMap : { ...battleState.caughtMap };
       battleState.unlockedZones = Array.isArray(p.unlockedZones) ? p.unlockedZones : [];
       battleState.flyZoneId = (typeof p.flyZoneId === 'string' && p.flyZoneId.includes(':')) ? p.flyZoneId : null;
+      if (battleState.starterChosen) restoreBattleEncounter(p.encounter);
       battleState.party.forEach(m => { prefetchEvoChainForId(m.id); prefetchPokeApiMovesForId(m.id, m.type); });
     }
   } catch (e) {}
   recordCurrentZoneUnlocked();
-  if (!battleState.enemy) spawnCurrentStageEnemy(false);
+  if (battleState.starterChosen && !battleState.enemy) {
+    spawnCurrentStageEnemy(false, false);
+  } else if (battleState.enemy) {
+    updateBattleBgmTheme();
+  }
   refreshPokemonAchievements(true);
 }
 
@@ -28308,6 +28305,11 @@ function saveBattleState() {
   if (battleStateLoadedKey !== key) return;
   refreshPokemonAchievements();
   try {
+    const { enemyTeam, enemyTeamIdx, turnCount } = battleState;
+    const opponent = enemyTeam[enemyTeamIdx];
+    const encounter = battleState.starterChosen && opponent?.hp > 0 && !opponent.captured
+      ? { team: enemyTeam, index: enemyTeamIdx, turnCount }
+      : null;
     const snapshot = JSON.stringify({
       enabled: battleState.enabled,
       layoutMode: battleState.layoutMode,
@@ -28340,7 +28342,8 @@ function saveBattleState() {
       caughtMap: battleState.caughtMap,
       seenMap: battleState.seenMap,
       unlockedZones: battleState.unlockedZones,
-      flyZoneId: battleState.flyZoneId
+      flyZoneId: battleState.flyZoneId,
+      encounter
     });
     if (localStorage.getItem(key) === snapshot) return;
     localStorage.setItem(key, snapshot);
@@ -28601,7 +28604,6 @@ function flyToZone(zKey) {
   battleState.achievements.flights++;
   closeBattleFlyModal();
   spawnCurrentStageEnemy(true);
-  saveBattleState();
   syncBattleModeUI();
   setBattleDialog(`บินมาที่ ${getCurrentStageMeta().chip} แล้ว!`);
 }
@@ -28610,7 +28612,6 @@ function flyToLatestZone() {
   battleState.flyZoneId = null;
   closeBattleFlyModal();
   spawnCurrentStageEnemy(true);
-  saveBattleState();
   syncBattleModeUI();
   setBattleDialog(`บินกลับสู่ ${getCurrentStageMeta().chip} แล้ว!`);
 }
@@ -28698,7 +28699,6 @@ function buildEnemyTeam(stage) {
 function toggleRetreatOrChallenge() {
   battleState.farmingWild = !battleState.farmingWild;
   spawnCurrentStageEnemy(true);
-  saveBattleState();
   syncBattleModeUI();
 }
 
@@ -28887,12 +28887,11 @@ function resetBattleAccountSave() {
   const keepEnabled = battleState.enabled;
   resetBattleStateDefaults();
   battleState.enabled = keepEnabled;
-  spawnCurrentStageEnemy(false);
   saveBattleState();
   syncBattleModeUI();
 }
 
-function spawnCurrentStageEnemy(playCry = true) {
+function spawnCurrentStageEnemy(playCry = true, autosave = true) {
   battleState.turnCount = 0;
   const stage = getCurrentStageMeta();
   const activeMon = getActiveMon();
@@ -28941,12 +28940,15 @@ function spawnCurrentStageEnemy(playCry = true) {
           const move = moveRaw.split('-').map(capWord).join(' ');
           _pokeMetaCache[id] = { name, type, move };
           try { localStorage.setItem(POKEAPI_META_CACHE_KEY, JSON.stringify(_pokeMetaCache)); } catch (e) {}
+          if (battleState.enemy !== wildMon) return;
           markPokemonSeen(id, name, type);
-          if (battleState.enemy && battleState.enemy.id === id) {
-            battleState.enemy.name = name; battleState.enemy.type = type; battleState.enemy.move = move;
-            if (activeMon) activeMon.selectedMoveIdx = pickBestDefaultMoveIdx(activeMon, battleState.enemy);
-            syncBattleModeUI();
-          }
+          wildMon.name = name;
+          wildMon.type = type;
+          wildMon.move = move;
+          const currentMon = getActiveMon();
+          if (currentMon) currentMon.selectedMoveIdx = pickBestDefaultMoveIdx(currentMon, wildMon);
+          if (autosave && battleState.starterChosen) saveBattleState();
+          syncBattleModeUI();
         }).catch(() => {});
     }
     if (playCry && battleState.enabled) playPokemonCry(id);
@@ -28968,7 +28970,11 @@ function spawnCurrentStageEnemy(playCry = true) {
               if (!d) return;
               em.name = capWord(d.name || em.name);
               _pokeMetaCache[em.id] = { name: em.name, type: em.type, move: em.move };
-              if (battleState.enemy === em) syncBattleModeUI();
+              if (battleState.enemy === em) {
+                markPokemonSeen(em.id, em.name, em.type);
+                if (autosave && battleState.starterChosen) saveBattleState();
+                syncBattleModeUI();
+              }
             }).catch(() => {});
         }
       }
@@ -28988,6 +28994,7 @@ function spawnCurrentStageEnemy(playCry = true) {
     if (battleState.enemy.ability === 'Intimidate') changeStatStage(activeMon, 'atk', -1);
     activeMon.selectedMoveIdx = pickBestDefaultMoveIdx(activeMon, battleState.enemy);
   }
+  if (autosave && battleState.starterChosen) saveBattleState();
   updateBattleBgmTheme();
 }
 
@@ -29489,7 +29496,6 @@ function chooseFirstStarter(id) {
   playPokemonCry(s.id);
   setBattleDialog(`ได้รับ ${s.name} Lv.1 แล้ว ออกเดินทางได้!`);
   spawnCurrentStageEnemy(true);
-  saveBattleState();
   syncBattleModeUI();
 }
 
@@ -29716,11 +29722,12 @@ function toggleBattleMode() {
     return;
   }
   battleState.enabled = !battleState.enabled;
-  if (battleState.enabled && !battleState.enemy) spawnCurrentStageEnemy(false);
+  if (battleState.enabled && battleState.starterChosen && !battleState.enemy) spawnCurrentStageEnemy(false, false);
   saveBattleState();
   updateBattleBgmTheme();
   syncBattleModeUI();
   if (battleState.enabled) autoLinkLocalPokemonSaveToCloud();
+  else flushPokemonCloudSave();
 }
 
 function acknowledgePokemonSaveNotice(dismissForever) {
@@ -29728,7 +29735,7 @@ function acknowledgePokemonSaveNotice(dismissForever) {
   document.getElementById('pokemonSaveNotice')?.close();
   if (!battleState.enabled) {
     battleState.enabled = true;
-    if (!battleState.enemy) spawnCurrentStageEnemy(false);
+    if (battleState.starterChosen && !battleState.enemy) spawnCurrentStageEnemy(false, false);
     saveBattleState();
     updateBattleBgmTheme();
     syncBattleModeUI();
@@ -31214,6 +31221,7 @@ function useBagItem(itemId) {
     const resolveMs = battleDelay(1050 + (totalShakes - 1) * 600 + 550);
     setTimeout(() => {
       if (caught) {
+        e.captured = true;
         battleState.achievements.captures++;
         if (e.isShiny) battleState.achievements.shiny++;
         if (pokeballFx) pokeballFx.className = 'battle-pokeball-fx caught';
@@ -31258,7 +31266,6 @@ function useBagItem(itemId) {
           if (eSprite) eSprite.classList.remove('absorbing');
           _battleCatchInProgress = false;
           spawnCurrentStageEnemy(true);
-          saveBattleState();
           syncBattleModeUI();
         }, 1100);
       } else {
@@ -31512,7 +31519,6 @@ function onBattleModeAnswer(isCorrect, question) {
           setTimeout(() => {
             if (eSprite) eSprite.classList.remove('anim-faint-drop');
             spawnCurrentStageEnemy(true);
-            saveBattleState();
             syncBattleModeUI();
           }, battleDelay(1050));
         }
