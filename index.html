@@ -28467,11 +28467,24 @@ function prefetchEvoChainForId(pokeId) {
     .catch(() => { _evoFetchInFlight.delete(id); });
 }
 
+const LEVEL_CAP_STEPS = [12, 18, 24, 30, 36, 42, 50, 58, 68];
+
+function getLocalRegionLevelCap() {
+  if (battleState.worldLeague?.playing) return 100;
+  const idx = Math.min(LEVEL_CAP_STEPS.length - 1, (battleState.badges || []).length);
+  return Math.min(100, LEVEL_CAP_STEPS[idx] + Math.max(0, (battleState.season || 1) - 1) * 10);
+}
+
 function getCurrentLevelCap() {
   if (battleState.worldLeague?.playing) return 100;
-  const caps = [12, 18, 24, 30, 36, 42, 50, 58, 68];
-  const idx = Math.min(caps.length - 1, (battleState.badges || []).length);
-  return Math.min(100, caps[idx] + Math.max(0, (battleState.season || 1) - 1) * 10);
+  const bestBadges = Math.max(
+    (battleState.badges || []).length,
+    ...(battleState.regionProgress || []).map(progress => progress?.badges?.length || 0)
+  );
+  const clears = typeof countClearedPokemonRegions === 'function' ? countClearedPokemonRegions() : 0;
+  if (clears >= BATTLE_REGIONS.length) return 100;
+  const idx = Math.min(LEVEL_CAP_STEPS.length - 1, bestBadges);
+  return Math.min(100, LEVEL_CAP_STEPS[idx] + Math.max(0, (battleState.season || 1) - 1) * 10 + clears * 8);
 }
 
 function markPokemonSeen(id, name, type) {
@@ -29591,15 +29604,23 @@ function rollWeightedWildPokemon(stage) {
 
 function getBalancedTargetLevel(kind) {
   const cap = getCurrentLevelCap();
+  const localCap = getLocalRegionLevelCap();
   const active = getActiveMon();
   const playerLv = active ? active.level : 1;
+  const effectiveCap = Math.max(cap, playerLv);
   if (kind === 'league' && battleState.worldLeague.playing) {
     return Math.min(100, Math.max(15, playerLv + 2 + Math.min(6, battleState.worldLeague.roundsCleared)));
   }
-  if (kind === 'wild') return Math.max(1, Math.min(cap - 1, Math.max(1, playerLv - 1)));
-  if (kind === 'trainer') return Math.max(2, Math.min(cap, playerLv));
-  if (kind === 'gym' || kind === 'league') return Math.max(3, Math.min(cap, Math.max(playerLv + 1, cap - 2)));
-  return Math.max(1, Math.min(cap, playerLv));
+  if (kind === 'wild') {
+    const variance = playerLv > 3 ? Math.floor(Math.random() * 2) : (playerLv > 1 ? 1 : 0);
+    return Math.max(1, Math.min(100, effectiveCap, Math.max(1, playerLv - variance)));
+  }
+  if (kind === 'trainer') return Math.max(2, Math.min(100, effectiveCap, playerLv));
+  if (kind === 'gym' || kind === 'league') {
+    const floorCap = Math.max(localCap - 2, playerLv + 1);
+    return Math.max(3, Math.min(100, Math.max(cap, playerLv + 1), floorCap));
+  }
+  return Math.max(1, Math.min(100, effectiveCap, playerLv));
 }
 
 function showTrainerCutin(spriteSlug, text, durationMs = 2600) {
