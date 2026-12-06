@@ -7666,10 +7666,20 @@
     }
 
     #pokemonSaveNotice {
-      width: min(92vw, 470px); max-height: min(86dvh, 620px); padding: 0;
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      box-sizing: border-box;
+      width: min(calc(100% - 32px), 470px);
+      height: fit-content;
+      max-height: min(calc(100vh - 32px), 620px);
+      max-height: min(calc(100dvh - 32px), 620px);
+      padding: 0;
       border: 1px solid rgba(255,255,255,.86); border-radius: 22px;
       color: #18325b; background: linear-gradient(160deg, #f8fcff, #e7f2ff);
-      box-shadow: 0 24px 80px rgba(10,35,82,.34); overflow: auto;
+      box-shadow: 0 24px 80px rgba(10,35,82,.34);
+      overflow: auto;
+      overscroll-behavior: contain;
     }
     #pokemonSaveNotice::backdrop { background: rgba(9,25,54,.58); backdrop-filter: blur(5px); }
     #pokemonSaveNotice > form { margin: 0; padding: 17px 20px; color: #fff; background: linear-gradient(115deg,#165bb4,#387fe0); }
@@ -8662,14 +8672,14 @@
       </div>
     </div>
 
-    <dialog class="duel-dialog" id="pokemonSaveNotice" aria-labelledby="pokemonSaveNoticeTitle">
+    <dialog class="duel-dialog" id="pokemonSaveNotice" aria-labelledby="pokemonSaveNoticeTitle" aria-describedby="pokemonSaveNoticeIntro">
       <form method="dialog"><header><h2 id="pokemonSaveNoticeTitle">ก่อนเริ่ม Pokémon MODE</h2><button aria-label="ปิด">✕</button></header></form>
       <div class="pokemon-save-notice-copy">
-        <p><strong>เซฟเกมผูกกับบัญชีเพื่อเล่นต่อข้ามอุปกรณ์</strong></p>
+        <p id="pokemonSaveNoticeIntro"><strong>ใช้บัญชีเดิมเพื่อเล่นต่อบนมือถือและคอมได้</strong></p>
         <ol>
           <li>ใช้บัญชีที่สมัครพร้อมเปิดเซฟออนไลน์ หรือเข้าสู่บัญชี Cloud เดิม</li>
           <li>บัญชี local จะเชื่อม Cloud และย้ายเซฟให้อัตโนมัติเมื่อเข้า Pokémon MODE หากบัญชีนี้ยังไม่มีเซฟออนไลน์</li>
-          <li>รอจนเห็นสถานะบันทึกออนไลน์ก่อนปิดหน้า และอย่าล้างข้อมูลเบราว์เซอร์จนกว่าจะซิงก์สำเร็จ</li>
+          <li>ดูสถานะที่เมนู Trainer → เซฟข้ามเครื่อง รอให้บันทึกออนไลน์สำเร็จก่อนเปลี่ยนอุปกรณ์หรือล้างข้อมูลเบราว์เซอร์</li>
         </ol>
         <p class="pokemon-save-notice-note"><strong>เซฟเดิมจะยังอยู่ในเครื่อง</strong> จนกว่าจะเชื่อมและบันทึก Cloud สำเร็จ หากบัญชี Cloud มีความคืบหน้าอีกชุด ระบบจะให้เลือกเพื่อป้องกันการเขียนทับ</p>
       </div>
@@ -29758,6 +29768,7 @@ function openDuelHistory() {
 
 function switchGbaTab(tab) {
   if (!battleState.starterChosen || !['fight', 'bag', 'pokemon', 'mart', 'trainer'].includes(tab)) return;
+  if (tab === 'trainer' && battleState.activeTab !== 'trainer') pokemonLeaderboardExpanded = false;
   battleState.activeTab = tab;
   syncPokemonMenuNavigation(document.getElementById('quizBattleArena'));
   updateBattleBgmTheme();

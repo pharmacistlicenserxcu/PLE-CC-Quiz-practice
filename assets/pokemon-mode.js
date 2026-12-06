@@ -408,7 +408,13 @@ function selectPokemonBadgeRegion(value) {
 }
 
 
-let pokemonLeaderboardData = { status: 'idle', entries: [], myEntry: null, fetchedAt: 0, pending: null, autoShareReady: false };
+let pokemonLeaderboardData = { status: 'idle', entries: [], myEntry: null, fetchedAt: 0, pending: null };
+let pokemonLeaderboardExpanded = false;
+
+function togglePokemonLeaderboard() {
+  pokemonLeaderboardExpanded = !pokemonLeaderboardExpanded;
+  renderPokemonLeaderboardPanel();
+}
 
 function pokemonLeaderboardProgress(entry) {
   const region = BATTLE_REGIONS[entry.regionIdx] || BATTLE_REGIONS[0];
@@ -450,33 +456,41 @@ function renderPokemonLeaderboardPanel() {
   if (!list) return;
   const data = pokemonLeaderboardData;
   const entries = Array.isArray(data.entries) ? data.entries : [];
-  const shown = entries.map(entry => pokemonLeaderboardEntryMarkup(entry, entry.rank === data.myEntry?.rank));
-  if (data.myEntry && !entries.some(entry => entry.rank === data.myEntry.rank)) {
+  const ownEntryOutsideList = data.myEntry && !entries.some(entry => entry.rank === data.myEntry.rank);
+  const visibleEntries = pokemonLeaderboardExpanded ? entries : entries.slice(0, 5);
+  const shown = visibleEntries.map(entry => pokemonLeaderboardEntryMarkup(entry, entry.rank === data.myEntry?.rank));
+  if (pokemonLeaderboardExpanded && ownEntryOutsideList) {
     shown.push(pokemonLeaderboardEntryMarkup(data.myEntry, true));
   }
   list.innerHTML = shown.join('') || (data.status === 'error'
     ? '<p class="pk-empty">โหลด Leaderboard ไม่สำเร็จ · ลองเปิดหน้า Trainer ใหม่</p>'
     : data.status === 'loading'
       ? '<p class="pk-empty" role="status">กำลังโหลดอันดับ Trainer…</p>'
-      : '<p class="pk-empty">ยังไม่มี Trainer เปิดแชร์อันดับ · คุณเริ่มเป็นคนแรกได้</p>');
-  if (countEl) countEl.textContent = entries.length ? 'Top ' + entries.length : 'ยังไม่มีอันดับ';
+      : '<p class="pk-empty">ยังไม่มีอันดับ</p>');
+  if (countEl) {
+    const shownCount = shown.length;
+    countEl.textContent = shownCount && !pokemonLeaderboardExpanded ? 'Top ' + shownCount : '';
+  }
+  const moreButton = document.getElementById('pk-leaderboard-toggle');
+  if (moreButton) {
+    moreButton.hidden = entries.length <= 5 && !ownEntryOutsideList;
+    moreButton.textContent = pokemonLeaderboardExpanded ? 'ย่ออันดับ' : 'ดูทั้งหมด';
+    moreButton.setAttribute('aria-expanded', String(pokemonLeaderboardExpanded));
+  }
+  list.classList.toggle('is-expanded', pokemonLeaderboardExpanded);
+  list.tabIndex = pokemonLeaderboardExpanded ? 0 : -1;
   if (statusEl) {
-    const cloudLogin = typeof pokemonCloudLogin === 'function' ? pokemonCloudLogin() : null;
-    const cloudState = typeof pokemonCloud !== 'undefined' ? pokemonCloud : null;
-    if (!cloudLogin) statusEl.textContent = 'แชร์โปรไฟล์อัตโนมัติเมื่อเข้าสู่ระบบ Pokémon Cloud';
-    else if (!battleState.starterChosen) statusEl.textContent = 'เลือก Starter ก่อน แล้วชื่อ Trainer และทีมจะปรากฏบน Leaderboard';
-    else if (!data.autoShareReady) statusEl.textContent = 'รออัปเดต Apps Script ให้รองรับการแชร์อัตโนมัติ';
-    else if (cloudState?.status === 'saving') statusEl.textContent = 'กำลังบันทึกและแชร์โปรไฟล์ขึ้น Leaderboard…';
-    else if (cloudState?.status === 'offline') statusEl.textContent = 'เชื่อมต่อ Cloud ไม่ได้ · โปรไฟล์จะถูกแชร์เมื่อซิงก์สำเร็จ';
-    else if (cloudState?.status === 'choice') statusEl.textContent = 'มีเซฟ Cloud รอเลือกชุดข้อมูล · เลือกเซฟก่อนแชร์โปรไฟล์';
-    else statusEl.textContent = 'การแชร์อัตโนมัติเปิดอยู่ · ชื่อ Trainer ความคืบหน้า และทีมจะแสดงต่อสาธารณะ';
-    if (data.status === 'loading') statusEl.textContent += ' · กำลังโหลดอันดับ';
-    else if (data.status === 'error') statusEl.textContent += ' · เชื่อมต่อ Leaderboard ไม่ได้';
+    if (entries.length && data.status === 'error') statusEl.textContent = 'อัปเดตอันดับไม่สำเร็จ';
+    else if (typeof pokemonCloud !== 'undefined' && pokemonCloud?.status === 'offline') statusEl.textContent = 'กำลังรอการเชื่อมต่อ';
+    else statusEl.textContent = '';
   }
 }
 
 function refreshPokemonLeaderboard(force = false) {
-  if (pokemonLeaderboardData.pending) return pokemonLeaderboardData.pending;
+  if (pokemonLeaderboardData.pending) {
+    renderPokemonLeaderboardPanel();
+    return pokemonLeaderboardData.pending;
+  }
   if (!force && pokemonLeaderboardData.fetchedAt && Date.now() - pokemonLeaderboardData.fetchedAt < 60000) {
     renderPokemonLeaderboardPanel();
     return Promise.resolve(pokemonLeaderboardData);
@@ -492,7 +506,7 @@ function refreshPokemonLeaderboard(force = false) {
     if (!result?.ok || !Array.isArray(result.entries)) throw new Error('Leaderboard unavailable');
     pokemonLeaderboardData = {
       status: 'ready', entries: result.entries, myEntry: result.myEntry || null,
-      fetchedAt: Date.now(), pending: null, autoShareReady: result.autoShare === true
+      fetchedAt: Date.now(), pending: null
     };
     renderPokemonLeaderboardPanel();
     return pokemonLeaderboardData;
@@ -504,76 +518,20 @@ function refreshPokemonLeaderboard(force = false) {
   return pokemonLeaderboardData.pending;
 }
 
-window.addEventListener('pokemon-cloud-save', (event) => {
+window.addEventListener('pokemon-cloud-save', async () => {
+  if (pokemonLeaderboardData.pending) await pokemonLeaderboardData.pending;
   pokemonLeaderboardData.fetchedAt = 0;
-  const feedback = document.getElementById('pk-profile-save-status');
-  if (feedback && event.detail?.leaderboardSynced === false) feedback.textContent = 'เซฟเกมแล้ว แต่ Leaderboard ยังซิงก์ไม่สำเร็จ';
-  else if (feedback && event.detail?.leaderboardAutoShare) feedback.textContent = 'บันทึก Cloud และแชร์โปรไฟล์แล้ว';
-  else if (feedback) feedback.textContent = 'เซฟ Cloud แล้ว · ต้องอัปเดต Apps Script ก่อนเปิดแชร์อัตโนมัติ';
   if (battleState.activeTab === 'trainer') refreshPokemonLeaderboard(true);
 });
 
-async function savePokemonTrainerProfile() {
-  const nameInput = document.getElementById('pk-trainer-public-name');
-  const saveButton = document.getElementById('pk-trainer-save-profile');
-  const feedback = document.getElementById('pk-profile-save-status');
-  const cleanName = String(nameInput?.value || '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
+function savePokemonTrainerName(value) {
+  const cleanName = value.replace(/[\u0000-\u001f\u007f]/g, '').trim();
   const name = Array.from(cleanName).slice(0, 24).join('');
-  if (!name) {
-    if (nameInput) {
-      nameInput.setCustomValidity('กรุณาใส่ชื่อ Trainer');
-      nameInput.reportValidity();
-      nameInput.focus();
-    }
-    return;
-  }
-  nameInput?.setCustomValidity('');
+  if (!name || name === battleState.trainerName) return;
   battleState.trainerName = name;
   saveBattleState();
   const heading = document.querySelector('.pk-trainer-main h4');
   if (heading) heading.textContent = name;
-  renderPokemonLeaderboardPanel();
-
-  if (!battleState.starterChosen) {
-    if (feedback) feedback.textContent = 'เลือก Starter Pokémon ก่อน แล้วโปรไฟล์จึงจะแชร์ได้';
-    return;
-  }
-  if (typeof pokemonCloudLogin !== 'function' || !pokemonCloudLogin()) {
-    if (feedback) feedback.textContent = 'ชื่อบันทึกในเครื่องแล้ว · เข้าสู่ระบบ Pokémon Cloud เพื่อแชร์ออนไลน์';
-    return;
-  }
-  if (typeof savePokemonCloudNow !== 'function') {
-    if (feedback) feedback.textContent = 'ระบบ Cloud ยังโหลดไม่เสร็จ · ลองใหม่อีกครั้ง';
-    return;
-  }
-
-  if (saveButton) saveButton.disabled = true;
-  if (feedback) feedback.textContent = 'กำลังบันทึกและแชร์โปรไฟล์…';
-  try {
-    const result = await savePokemonCloudNow();
-    if (result?.ok && result.leaderboardSynced !== false && result.leaderboardAutoShare === true) {
-      if (feedback) feedback.textContent = 'แชร์โปรไฟล์แล้ว · กำลังโหลดอันดับของคุณ';
-      await refreshPokemonLeaderboard(true);
-      const rank = pokemonLeaderboardData.myEntry?.rank;
-      if (feedback && rank) feedback.textContent = 'แชร์แล้ว · อันดับ #' + rank;
-      else if (feedback && pokemonLeaderboardData.status === 'ready') feedback.textContent = 'แชร์โปรไฟล์แล้ว';
-    } else if (result?.ok && feedback) {
-      feedback.textContent = 'เซฟ Cloud แล้ว · ต้องอัปเดต Apps Script ก่อนเปิดแชร์อัตโนมัติ';
-    } else if (feedback) {
-      const messages = {
-        loading: 'กำลังโหลดเซฟ Cloud · รอสักครู่แล้วกดบันทึกอีกครั้ง',
-        saving: 'เซฟ Cloud กำลังบันทึก · รอสักครู่แล้วกดอีกครั้ง',
-        conflict: 'มีเซฟ Cloud รอให้เลือกก่อน จึงแชร์โปรไฟล์ได้',
-        sign_in: 'เข้าสู่ระบบ Pokémon Cloud ใหม่ก่อนแชร์โปรไฟล์',
-        unavailable: 'บันทึก Cloud ไม่สำเร็จ · ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง'
-      };
-      feedback.textContent = messages[result?.code] || 'แชร์ไม่สำเร็จ · ' + (result?.code || 'ลองอีกครั้ง');
-    }
-  } catch (_) {
-    if (feedback) feedback.textContent = 'แชร์ไม่สำเร็จ · ลองกดบันทึกอีกครั้ง';
-  } finally {
-    if (saveButton?.isConnected) saveButton.disabled = false;
-  }
 }
 
 function renderPokemonTrainer(el) {
@@ -593,12 +551,10 @@ function renderPokemonTrainer(el) {
   const accuracy = progress.answers ? `${(100 * progress.right / progress.answers).toFixed(1)}%` : '—';
   const trainerName = battleState.trainerName || currentUser?.displayName || getTrainerUsername();
   const trainerLeagueMarkup = '<section class="pk-panel pk-trainer-leaderboard">' +
-    pokemonSectionTitle('Trainer League', 'trophy', '<span class="pk-tag" id="pk-leaderboard-count">กำลังโหลด</span>') +
-    '<div class="pk-lb-share"><label>ชื่อ Trainer <input id="pk-trainer-public-name" maxlength="24" autocomplete="nickname" value="' + escapeHtml(trainerName) + '"></label>' +
-    '<p class="pk-lb-auto-share">แชร์ชื่อ Trainer ความคืบหน้า และทีมสูงสุด 6 ตัวอัตโนมัติเมื่อเซฟ Cloud</p>' +
-    '<button id="pk-trainer-save-profile" type="button" class="pk-button pk-primary" onclick="savePokemonTrainerProfile()">บันทึกและแชร์ตอนนี้</button></div>' +
-    '<p id="pk-profile-save-status" class="pk-lb-status" aria-live="polite"></p>' +
-    '<p id="pk-leaderboard-status" class="pk-lb-status" aria-live="polite"></p><div id="pk-leaderboard-rows" class="pk-lb-list" aria-label="อันดับ Trainer"></div></section>';
+    pokemonSectionTitle('Trainer League', 'trophy', '<span class="pk-tag" id="pk-leaderboard-count"></span>') +
+    '<div class="pk-lb-share"><label>ชื่อ Trainer <input id="pk-trainer-public-name" maxlength="24" autocomplete="nickname" value="' + escapeHtml(trainerName) + '"></label></div>' +
+    '<p id="pk-leaderboard-status" class="pk-lb-status" aria-live="polite"></p><div id="pk-leaderboard-rows" class="pk-lb-list" role="region" aria-label="อันดับ Trainer"></div>' +
+    '<button id="pk-leaderboard-toggle" type="button" class="pk-button pk-lb-toggle" aria-controls="pk-leaderboard-rows" aria-expanded="false" hidden>ดูทั้งหมด</button></section>';
   el.innerHTML = `<section class="pk-scene pk-profile">
     <div class="pk-profile-top">
       <section class="pk-panel pk-trainer-card">
@@ -666,6 +622,15 @@ function renderPokemonTrainer(el) {
       </div>
     </div>
   </section>`;
+  const trainerNameInput = el.querySelector('#pk-trainer-public-name');
+  trainerNameInput.addEventListener('change', () => savePokemonTrainerName(trainerNameInput.value));
+  trainerNameInput.addEventListener('blur', () => {
+    trainerNameInput.value = battleState.trainerName || trainerName;
+  });
+  trainerNameInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.isComposing) trainerNameInput.blur();
+  });
+  el.querySelector('#pk-leaderboard-toggle').addEventListener('click', togglePokemonLeaderboard);
   refreshPokemonLeaderboard();
 }
 
