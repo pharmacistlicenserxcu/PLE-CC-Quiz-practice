@@ -27793,6 +27793,7 @@ function ensureMonTraits(mon) {
     const r = () => Math.floor(Math.random() * 32);
     mon.ivs = { hp: r(), atk: r(), def: r(), spAtk: r(), spDef: r(), spd: r() };
   }
+  if (!Number.isFinite(Number(mon.personalityValue))) mon.personalityValue = Math.floor(Math.random() * 100);
   mon.friendship = getPokemonBond(mon);
   // Kirlia and Snorunt have an even gender ratio. Their saved IV keeps old saves consistent.
   if ([281, 361].includes(Number(mon.id)) && !['male', 'female'].includes(mon.gender)) {
@@ -31302,11 +31303,11 @@ function grantRandomDrop(isGymOrLeague) {
   return item ? item.name : dropId;
 }
 
-function getNextEvoTarget(mon, leveledUp = false) {
+function getNextEvoTarget(mon, leveledUp = false, battleWon = false) {
   if (!mon) return null;
   if (mon.isStarter) {
     const base = REGIONAL_STARTERS.find(s => s.id === mon.starterId);
-    if (base && base.evolvesTo) {
+    if (base?.evolvesTo) {
       if (mon.id === base.id && mon.level >= base.evolvesTo.lv) return base.evolvesTo;
       if (base.evolvesTo.next && mon.id === base.evolvesTo.id && mon.level >= base.evolvesTo.next.lv) return base.evolvesTo.next;
       return null;
@@ -31314,9 +31315,16 @@ function getNextEvoTarget(mon, leveledUp = false) {
   }
   const rules = getEvolutionRulesForMon(mon);
   if (rules.length) {
-    const rule = rules.find(entry => !entry.itemId && (entry.minBond == null || leveledUp) &&
-      getEvolutionRuleStatus(mon, entry).eligible);
-    return rule ? { id: rule.toId, name: rule.toName, type: rule.toType, formData: rule.formData || null } : null;
+    const rule = rules.find(entry => {
+      const triggerReady = entry.battleWinTrigger ? battleWon : (entry.autoLevelUp !== false && (!entry.requiresLevelUp || leveledUp));
+      return !entry.itemId && entry.supportedTrigger !== false && triggerReady &&
+      ((entry.minBond ?? entry.minAffection) == null || leveledUp) &&
+      getEvolutionRuleStatus(mon, entry).eligible;
+    });
+    return rule ? {
+      id: rule.toId, name: rule.toName, type: rule.toType, formData: rule.formData || null,
+      rule: rule.battleWinTrigger ? { ...rule, battleWinTrigger: false } : rule
+    } : null;
   }
   const evo = _pokeEvoCache[mon.id];
   if (evo && evo.toId && mon.level >= evo.lv) {
@@ -31374,8 +31382,8 @@ function queueEvolutionPrompt(mon, target) {
 function isPendingEvolutionValid(pending) {
   const { mon, fromId, target } = pending;
   if (!battleState.party.includes(mon) || mon.id !== fromId) return false;
-  return !target.itemId || (Number(battleState.bag[target.itemId]) > 0 &&
-    getEvolutionRuleStatus(mon, target.rule).eligible);
+  if (target.itemId && !(Number(battleState.bag[target.itemId]) > 0)) return false;
+  return !target.rule || getEvolutionRuleStatus(mon, target.rule).eligible;
 }
 
 function confirmPendingEvolution(accept) {
@@ -31410,6 +31418,9 @@ function confirmPendingEvolution(accept) {
         return;
       }
       if (target.itemId) battleState.bag[target.itemId]--;
+      if (target.rule?.heldItemId && mon.heldItem === target.rule.heldItemId) {
+        mon.heldItem = null;
+      }
       mon.id = target.id;
       mon.name = target.name;
       if (target.formData) mon.evolutionFormData = { ...target.formData };
@@ -31550,7 +31561,7 @@ function skipPendingMoveLearn() {
   _pendingMoveLearn = null;
 }
 
-function awardBattleExp(mon, gainedExp, partyIdx) {
+function awardBattleExp(mon, gainedExp, partyIdx, battleWon = false) {
   if (!mon) return false;
   const cap = getCurrentLevelCap();
   mon.exp = (mon.exp || 0) + gainedExp;
@@ -31598,7 +31609,7 @@ function awardBattleExp(mon, gainedExp, partyIdx) {
   if (mon.level >= cap) {
     mon.exp = Math.min(mon.exp, Math.max(0, getBattleExpNeeded(cap) - 1));
   }
-  const evoTarget = getNextEvoTarget(mon, leveledUp);
+  const evoTarget = getNextEvoTarget(mon, leveledUp, battleWon);
   if (evoTarget && mon.declinedEvoLv !== mon.level) {
     queueEvolutionPrompt(mon, evoTarget);
   } else if (pendingNewMove && partyIdx === battleState.activePartyIdx) {
@@ -31616,13 +31627,14 @@ function awardPartyBattleExp(baseExp, battleWon = false) {
       increasePokemonBond(m, idx === battleState.activePartyIdx ? POKEMON_BOND_GAIN.victory : POKEMON_BOND_GAIN.sharedVictory);
     }
     if (idx === battleState.activePartyIdx) {
-      activeLeveled = awardBattleExp(m, baseExp, idx);
+      activeLeveled = awardBattleExp(m, baseExp, idx, battleWon);
     } else {
       const share = Math.max(5, Math.round(baseExp * 0.5));
-      awardBattleExp(m, share, idx);
+      awardBattleExp(m, share, idx, battleWon);
       sharedCount++;
     }
   });
+  if (battleWon) battleState.party.forEach(mon => { if (mon) mon.criticalHitsThisBattle = 0; });
   return { activeLeveled, sharedCount };
 }
 
@@ -32032,6 +32044,10 @@ function onBattleModeAnswer(isCorrect, question) {
         move = { name: 'Struggle', type: 'Typeless', power: 28, style: 'slash', kind: 'dmg', acc: 100 };
       }
     }
+    if (move?.name) {
+      if (!mon.moveUseCount || typeof mon.moveUseCount !== 'object') mon.moveUseCount = {};
+      mon.moveUseCount[move.name] = (Number(mon.moveUseCount[move.name]) || 0) + 1;
+    }
     if (move && typeof move.pp === 'number' && move.pp > 0) move.pp--;
 
     // Accuracy Check
@@ -32149,6 +32165,7 @@ function onBattleModeAnswer(isCorrect, question) {
         sturdyNote = ` · ${e.name} รอดด้วย Sturdy (1 HP)!`;
       }
       e.hp = Math.max(0, e.hp - dmg);
+      if (isCrit && typeMult > 0) mon.criticalHitsThisBattle = (Number(mon.criticalHitsThisBattle) || 0) + 1;
       triggerBattleAnim(eSprite, 'anim-hit-shake');
       playBattleSfx(isCrit ? 'crit' : 'hit');
       spawnBattleVfx('enemy', move.style, typeMult === 0 ? 'IMMUNE!' : `-${dmg}${typeMult !== 1 ? ` (${typeMult}×)` : ''}`, typeMult > 0 && (isCrit || typeMult > 1), false, move.name, { type: move.type });

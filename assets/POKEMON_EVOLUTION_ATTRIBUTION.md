@@ -1,6 +1,8 @@
 # Pokémon evolution data attribution
 
-Evolution requirements used to curate the supported Pokémon MODE routes were checked against **The Complete Pokédex Dataset by Cristobal Mitchell**, specifically the `evolutions.csv`, `pokemon_forms.csv`, and `pokemon_utf8.csv` data at commit `b1327ba57ea030b1c3a799bafa987d7dbea0043d`.
+The bundled `pokemon-evolution-data.json` contains adapted evolution routes and form metadata from **The Complete Pokédex Dataset by Cristobal Mitchell**, specifically `evolutions.csv`, `pokemon_forms.csv`, and `pokemon_utf8.csv` at commit `b1327ba57ea030b1c3a799bafa987d7dbea0043d`.
+
+The bundled file normalizes 702 source rows into 673 unique condition routes and includes species friendship/gender defaults for 1,025 Pokémon, plus target-form metadata for 140 routes.
 
 Source: https://github.com/cristobalmitchell/pokedex
 

@@ -42,12 +42,48 @@ const BATTLE_EVOLUTION_STONES = [
   ] }
 ];
 
+const DATASET_EVOLUTION_USE_ITEMS = [
+  'Galarica Cuff', 'Galarica Wreath', 'Black Augurite', 'Peat Block', 'Tart Apple', 'Sweet Apple',
+  'Syrupy Apple', 'Cracked Pot', 'Chipped Pot', 'Metal Alloy', 'Scroll of Darkness', 'Scroll of Waters',
+  'Auspicious Armor', 'Malicious Armor', 'Unremarkable Teacup', 'Masterpiece Teacup', 'Linking Cord'
+];
+const DATASET_EVOLUTION_HELD_ITEMS = [
+  'Strawberry Sweet', 'Berry Sweet', 'Love Sweet', 'Star Sweet', 'Clover Sweet', 'Flower Sweet', 'Ribbon Sweet',
+  "King's Rock", 'Metal Coat', 'Razor Claw', 'Protector', 'Oval Stone', 'Dragon Scale', 'Electirizer',
+  'Magmarizer', 'Upgrade', 'Dubious Disc', 'Razor Fang', 'Prism Scale', 'Reaper Cloth', 'Deep Sea Tooth',
+  'Deep Sea Scale', 'Sachet', 'Whipped Dream', 'Meteorite'
+];
+function evolutionItemSlug(name) {
+  return String(name || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+function evolutionItemId(name) {
+  const catalogItem = EVOLUTION_STONE_CATALOG?.find(item => item.name.toLowerCase() === String(name || '').toLowerCase());
+  if (catalogItem) return catalogItem.id;
+  return evolutionItemSlug(name).replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+}
+
+const DATASET_EVOLUTION_ITEM_CATALOG = [
+  ...DATASET_EVOLUTION_USE_ITEMS.map(name => ({ name, held: false, price: name === 'Linking Cord' ? 2200 : 1800 })),
+  ...DATASET_EVOLUTION_HELD_ITEMS.map(name => ({ name, held: true, price: 1400 }))
+].map(item => ({
+  id: evolutionItemSlug(item.name).replace(/-([a-z])/g, (_, letter) => letter.toUpperCase()),
+  name: item.name,
+  slug: evolutionItemSlug(item.name),
+  desc: item.held ? '[ถือ] ใช้เป็นเงื่อนไขวิวัฒนาการบางเส้นทาง' : 'ไอเทมวิวัฒนาการสำหรับโปเกมอนที่เข้ากันได้',
+  price: item.price,
+  held: item.held,
+  evolution: true
+}));
+
 // All other stone routes keep the familiar primary type, or are read from the Pokédex on evolution.
 const POKEMON_EVOLUTION_RULES = new Map();
-const POKEMON_EVOLUTION_ITEMS = new Set(BATTLE_EVOLUTION_STONES.map(stone => stone.id));
-const EVOLUTION_STONE_CATALOG = BATTLE_EVOLUTION_STONES.map(({ id, name, slug, price }) => ({
-  id, name, slug, price, evolution: true, desc: 'ใช้วิวัฒนาการโปเกมอนที่เข้ากันได้'
-}));
+const EVOLUTION_STONE_CATALOG = [
+  ...BATTLE_EVOLUTION_STONES.map(({ id, name, slug, price }) => ({
+    id, name, slug, price, evolution: true, desc: 'ใช้วิวัฒนาการโปเกมอนที่เข้ากันได้'
+  })),
+  ...DATASET_EVOLUTION_ITEM_CATALOG.filter(item => !BATTLE_EVOLUTION_STONES.some(stone => stone.name.toLowerCase() === item.name.toLowerCase()))
+];
+const POKEMON_EVOLUTION_ITEMS = new Set(EVOLUTION_STONE_CATALOG.filter(item => !item.held).map(item => item.id));
 
 function addPokemonEvolutionRule(fromId, rule) {
   if (!POKEMON_EVOLUTION_RULES.has(fromId)) POKEMON_EVOLUTION_RULES.set(fromId, []);
@@ -58,7 +94,8 @@ for (const stone of BATTLE_EVOLUTION_STONES) {
   for (const [fromId, toId, toName, toType, gender] of stone.routes) {
     addPokemonEvolutionRule(fromId, {
       toId, toName, toType: toType || stone.type,
-      gender, itemId: stone.id, condition: 'ใช้ ' + stone.name
+      gender, itemId: stone.id, condition: 'ใช้ ' + stone.name,
+      regionExclude: fromId === 25 && toId === 26 ? 'Alola' : null
     });
   }
 }
@@ -96,9 +133,99 @@ addPokemonEvolutionRule(744, {
   formData: { name: 'Dusk Lycanroc', pokemonId: 10152, types: ['Rock'], stats: [75, 117, 65, 55, 65, 110], ability: 'Tough Claws', category: 'alternate' }
 });
 
+const POKEMON_EVOLUTION_DATASET_RULES = new Map();
+const POKEMON_EVOLUTION_SPECIES = new Map();
+let POKEMON_EVOLUTION_DATASET_STATUS = 'loading';
+function normalizeDatasetEvolution(entry) {
+  const isLevelTrigger = entry.trigger === 'Level up' || entry.trigger === 'Level up in battle';
+  const isItemTrigger = entry.trigger === 'Use item';
+  const isTradeTrigger = entry.trigger === 'Trade or Linking Cord';
+  const isMoveCountTrigger = entry.trigger === 'Use move' && !!entry.usedMove && Number(entry.minMoveCount) > 0;
+  const isCriticalHitTrigger = entry.trigger === 'Land three critical hits in a battle';
+  const itemId = isItemTrigger ? evolutionItemId(entry.item) : (isTradeTrigger ? evolutionItemId('Linking Cord') : null);
+  const formData = entry.targetFormData || null;
+  const isEeveeDayNightRoute = Number(entry.fromId) === 133 && [196, 197].includes(Number(entry.toId));
+  const fairyMove = String(entry.knownMoveType || '').toLowerCase() === 'fairy' ? true : (isEeveeDayNightRoute ? false : null);
+  const requiresAbility = /own tempo/i.test(String(entry.fromForm || '')) ? 'OwnTempo' : null;
+  return {
+    toId: Number(entry.toId),
+    toName: formData?.name || entry.toName,
+    toType: formData?.types?.[0],
+    itemId,
+    minLevel: entry.minLevel,
+    minBond: entry.minBond,
+    minAffection: entry.minAffection,
+    minBeauty: entry.minBeauty,
+    time: entry.time,
+    gender: entry.gender,
+    location: entry.location,
+    region: entry.region,
+    regionExclude: Number(entry.fromId) === 25 && Number(entry.toId) === 26 && !entry.region ? 'Alola' : null,
+    fromForm: requiresAbility ? null : entry.fromForm,
+    toForm: entry.toForm,
+    partySpecies: entry.partySpecies,
+    partyType: entry.partyType,
+    tradeSpecies: entry.tradeSpecies,
+    relativeStats: entry.relativeStats,
+    rain: entry.rain,
+    upsideDown: entry.upsideDown,
+    knownMove: entry.knownMove,
+    knownMoveType: entry.knownMoveType,
+    fairyMove,
+    heldItemId: entry.heldItem ? evolutionItemId(entry.heldItem) : null,
+    usedMove: entry.usedMove,
+    minMoveCount: entry.minMoveCount,
+    minSteps: entry.minSteps,
+    minDamageTaken: entry.minDamageTaken,
+    chancePercent: entry.chancePercent,
+    formData,
+    requiresAbility,
+    trigger: entry.trigger,
+    supportedTrigger: isLevelTrigger || isItemTrigger || isTradeTrigger || isMoveCountTrigger || isCriticalHitTrigger,
+    autoLevelUp: isLevelTrigger || isMoveCountTrigger,
+    requiresLevelUp: isLevelTrigger || isMoveCountTrigger,
+    battleWinTrigger: isCriticalHitTrigger,
+    condition: (entry.conditions?.length ? entry.conditions.join(' / ') : entry.condition) + (entry.games ? ` · ${entry.games}` : ''),
+    _datasetRuleId: entry.id
+  };
+}
+
+const POKEMON_EVOLUTION_DATA_READY = typeof document !== 'undefined' && typeof fetch === 'function'
+  ? fetch(new URL('./pokemon-evolution-data.json', document.currentScript?.src || location.href), { cache: 'force-cache' })
+    .then(response => { if (!response.ok) throw new Error('Evolution data unavailable'); return response.json(); })
+    .then(data => {
+      for (const entry of data.evolutions || []) {
+        const rule = normalizeDatasetEvolution(entry);
+        if (!Number.isFinite(rule.toId)) continue;
+        if (!POKEMON_EVOLUTION_DATASET_RULES.has(Number(entry.fromId))) POKEMON_EVOLUTION_DATASET_RULES.set(Number(entry.fromId), []);
+        POKEMON_EVOLUTION_DATASET_RULES.get(Number(entry.fromId)).push(rule);
+      }
+      for (const [id, species] of Object.entries(data.species || {})) POKEMON_EVOLUTION_SPECIES.set(Number(id), species);
+      POKEMON_EVOLUTION_DATASET_STATUS = 'ready';
+      if (typeof syncBattleModeUI === 'function' && typeof battleState !== 'undefined' && battleState.starterChosen) syncBattleModeUI();
+      return true;
+    })
+    .catch(() => { POKEMON_EVOLUTION_DATASET_STATUS = 'fallback'; return false; })
+  : Promise.resolve(false);
+
+function sameEvolutionRoute(a, b) {
+  const key = rule => JSON.stringify([
+    Number(rule.toId), rule.itemId || '', rule.heldItemId || '', rule.minLevel ?? null,
+    rule.minBond ?? rule.minAffection ?? null, rule.minBeauty ?? null, rule.time || '', rule.gender || '',
+    rule.region || '', rule.regionExclude || '', rule.location || '', rule.fromForm || '', rule.partySpecies || '', rule.partyType || '',
+    rule.tradeSpecies || '', rule.knownMove || '', rule.knownMoveType || (rule.fairyMove ? 'fairy' : ''),
+    rule.usedMove || '', rule.minMoveCount ?? null, rule.minSteps ?? null, rule.minDamageTaken ?? null,
+    rule.relativeStats ?? null, !!rule.rain, !!rule.upsideDown, rule.requiresAbility || '', rule.formData?.name || '',
+    rule.chancePercent ?? null, rule.toForm || '', !!rule.fairyMove
+  ]);
+  return key(a) === key(b);
+}
+
 function getPokemonBond(mon) {
   const value = Number(mon?.friendship);
-  return Number.isFinite(value) ? Math.max(0, Math.min(POKEMON_BOND_MAX, Math.round(value))) : 0;
+  if (Number.isFinite(value)) return Math.max(0, Math.min(POKEMON_BOND_MAX, Math.round(value)));
+  const speciesBond = Number(POKEMON_EVOLUTION_SPECIES.get(Number(mon?.id))?.friendship);
+  return Number.isFinite(speciesBond) ? Math.max(0, Math.min(POKEMON_BOND_MAX, Math.round(speciesBond))) : 0;
 }
 
 function increasePokemonBond(mon, amount) {
@@ -107,10 +234,35 @@ function increasePokemonBond(mon, amount) {
 }
 
 function getEvolutionRulesForMon(mon) {
-  return POKEMON_EVOLUTION_RULES.get(Number(mon?.id)) || [];
+  const id = Number(mon?.id);
+  const manual = POKEMON_EVOLUTION_RULES.get(id) || [];
+  const dataset = POKEMON_EVOLUTION_DATASET_RULES.get(id) || [];
+  return [...manual, ...dataset.filter(rule => !manual.some(existing => sameEvolutionRoute(existing, rule)))];
+}
+
+function isPersonalityEvolutionSelected(mon, selectedRule) {
+  if (selectedRule.chancePercent == null) return true;
+  const signature = rule => JSON.stringify([
+    rule.trigger || '', rule.minLevel ?? null, rule.minBond ?? null, rule.minAffection ?? null, rule.time || '', rule.gender || '',
+    rule.location || '', rule.region || '', rule.fromForm || '', rule.itemId || '', rule.heldItemId || '',
+    rule.knownMove || '', rule.knownMoveType || '', rule.partySpecies || '', rule.partyType || '',
+    rule.usedMove || '', rule.minMoveCount ?? null
+  ]);
+  const selectedSignature = signature(selectedRule);
+  const branchRules = getEvolutionRulesForMon(mon)
+    .filter(rule => rule.chancePercent != null && signature(rule) === selectedSignature)
+    .sort((a, b) => Number(a._datasetRuleId || 0) - Number(b._datasetRuleId || 0));
+  const roll = ((Number(mon.personalityValue) % 100) + 100) % 100;
+  let cumulativeChance = 0;
+  for (const rule of branchRules) {
+    cumulativeChance += Math.max(0, Math.min(100, Number(rule.chancePercent) || 0));
+    if (roll < cumulativeChance) return sameEvolutionRoute(rule, selectedRule);
+  }
+  return false;
 }
 
 function getEvolutionRuleStatus(mon, rule) {
+  if (rule.supportedTrigger === false) return { eligible: false, label: `เงื่อนไข ${rule.trigger || 'พิเศษ'} ยังไม่รองรับ` };
   const hour = new Date().getHours();
   const isNight = hour >= 18 || hour < 6;
   const isDusk = hour >= 17 && hour < 18;
@@ -118,20 +270,88 @@ function getEvolutionRuleStatus(mon, rule) {
   if (rule.time === 'day' && !isDay) return { eligible: false, label: 'รอกลางวัน' };
   if (rule.time === 'night' && !isNight) return { eligible: false, label: 'รอกลางคืน' };
   if (rule.time === 'dusk' && !isDusk) return { eligible: false, label: 'รอช่วงพลบค่ำ' };
+  if (rule.time === 'full-moon') return { eligible: false, label: 'ต้องมีคืนพระจันทร์เต็มดวง' };
+  if (rule.fromForm && !String(mon.evolutionFormData?.name || mon.formName || '').toLowerCase().includes(String(rule.fromForm).toLowerCase())) {
+    return { eligible: false, label: `ต้องเป็นร่าง ${rule.fromForm}` };
+  }
+  if (rule.region) {
+    const currentRegion = typeof BATTLE_REGIONS !== 'undefined' ? BATTLE_REGIONS[battleState.regionIdx]?.name : '';
+    if (String(currentRegion || '').toLowerCase() !== String(rule.region).toLowerCase()) return { eligible: false, label: `ต้องอยู่ภูมิภาค ${rule.region}` };
+  }
+  if (rule.regionExclude) {
+    const currentRegion = typeof BATTLE_REGIONS !== 'undefined' ? BATTLE_REGIONS[battleState.regionIdx]?.name : '';
+    if (String(currentRegion || '').toLowerCase() === String(rule.regionExclude).toLowerCase()) {
+      return { eligible: false, label: `ใช้เส้นทางร่างภูมิภาค ${rule.regionExclude} แทน` };
+    }
+  }
+  if (rule.location) {
+    const currentRegion = typeof BATTLE_REGIONS !== 'undefined' ? BATTLE_REGIONS[battleState.regionIdx] : null;
+    const currentCity = currentRegion?.cities?.[battleState.cityIdx]?.name;
+    if (String(currentCity || '').toLowerCase() !== String(rule.location).toLowerCase()) return { eligible: false, label: `ต้องอยู่ที่ ${rule.location}` };
+  }
+  if (rule.heldItemId && mon.heldItem !== rule.heldItemId) {
+    const item = EVOLUTION_STONE_CATALOG.find(entry => entry.id === rule.heldItemId);
+    return { eligible: false, label: `ต้องถือ ${item?.name || rule.heldItemId}` };
+  }
+  if (rule.knownMove && !(mon.moves || []).some(move => String(move.name).toLowerCase() === String(rule.knownMove).toLowerCase())) {
+    return { eligible: false, label: `ต้องรู้ท่า ${rule.knownMove}` };
+  }
+  if (rule.knownMoveType && !(mon.moves || []).some(move => String(move.type).toLowerCase() === String(rule.knownMoveType).toLowerCase())) {
+    return { eligible: false, label: `ต้องรู้ท่าธาตุ ${rule.knownMoveType}` };
+  }
+  if (rule.partySpecies && !battleState.party.some(member => member !== mon && String(member.name).toLowerCase() === String(rule.partySpecies).toLowerCase())) {
+    return { eligible: false, label: `ต้องมี ${rule.partySpecies} อยู่ในทีม` };
+  }
+  if (rule.partyType && !battleState.party.some(member => member !== mon &&
+    [member.type, ...(Array.isArray(member.types) ? member.types : [])].filter(Boolean).some(type => String(type).toLowerCase() === String(rule.partyType).toLowerCase()))) {
+    return { eligible: false, label: `ต้องมีโปเกมอนธาตุ ${rule.partyType} อยู่ในทีม` };
+  }
+  if (rule.tradeSpecies && !battleState.party.some(member => member !== mon && String(member.name).toLowerCase() === String(rule.tradeSpecies).toLowerCase())) {
+    return { eligible: false, label: `ต้องมี ${rule.tradeSpecies} อยู่ในทีมพร้อม Linking Cord` };
+  }
+  if (rule.minBeauty != null) return { eligible: false, label: `ต้องมี Beauty ${rule.minBeauty} (ยังไม่มีค่าสถานะนี้)` };
+  if (rule.rain) return { eligible: false, label: 'ต้องมีสภาพอากาศฝน (ยังไม่เปิดระบบอากาศ)' };
+  if (rule.upsideDown) return { eligible: false, label: 'เงื่อนไขกลับหัวไม่รองรับในเว็บเกม' };
+  if (rule.minSteps != null) return { eligible: false, label: `ต้องเดิน ${rule.minSteps} ก้าว (ยังไม่มีระบบเดิน)` };
+  if (rule.minDamageTaken != null) return { eligible: false, label: `ต้องได้รับความเสียหาย ${rule.minDamageTaken} หน่วย` };
+  if (rule.chancePercent != null) {
+    if (!Number.isFinite(Number(mon.personalityValue))) return { eligible: false, label: 'กำลังอ่านค่า personality' };
+    if (!isPersonalityEvolutionSelected(mon, rule)) return { eligible: false, label: `ค่า personality กำหนดรูปแบบวิวัฒนาการไว้อีกร่าง (โอกาส ${rule.chancePercent}%)` };
+  }
+  if (rule.minMoveCount != null) {
+    const count = Number(mon.moveUseCount?.[rule.usedMove] || 0);
+    if (count < rule.minMoveCount) return { eligible: false, label: `ต้องใช้ ${rule.usedMove} อีก ${rule.minMoveCount - count} ครั้ง` };
+  }
+  if (rule.battleWinTrigger) {
+    const crits = Number(mon.criticalHitsThisBattle) || 0;
+    if (crits < 3) return { eligible: false, label: `ต้องทำ Critical อีก ${3 - crits} ครั้งในแบตเทิลนี้` };
+  }
   if (rule.requiresAbility && mon.ability !== rule.requiresAbility) return { eligible: false, label: 'ต้องมี Ability ' + rule.requiresAbility };
+  if (rule.gender && !mon.gender) {
+    const species = POKEMON_EVOLUTION_SPECIES.get(Number(mon.id));
+    if (species && Number.isFinite(species.percentMale) && Number.isFinite(species.percentFemale)) {
+      mon.gender = Math.random() * 100 < species.percentMale ? 'male' : 'female';
+      if (typeof saveBattleState === 'function' && typeof battleState !== 'undefined') saveBattleState();
+    }
+  }
   if (rule.gender && mon.gender !== rule.gender) {
     return { eligible: false, label: rule.gender === 'male' ? 'ต้องเป็นเพศผู้' : 'ต้องเป็นเพศเมีย' };
   }
   if (rule.minLevel && mon.level < rule.minLevel) {
     return { eligible: false, label: 'ต้องถึง Lv.' + rule.minLevel };
   }
-  if (rule.minBond != null) {
-    if (getPokemonBond(mon) < rule.minBond) return { eligible: false, label: 'Bond ยังไม่ถึง ' + rule.minBond };
+  const minBond = rule.minBond ?? rule.minAffection;
+  if (minBond != null) {
+    if (getPokemonBond(mon) < minBond) return { eligible: false, label: 'Bond ยังไม่ถึง ' + minBond };
     const knowsFairyMove = (mon.moves || []).some(move => move.type === 'Fairy');
     if (rule.fairyMove === true && !knowsFairyMove) return { eligible: false, label: 'ต้องมีท่าธาตุ Fairy' };
     if (rule.fairyMove === false && knowsFairyMove) return { eligible: false, label: 'ท่าธาตุ Fairy จะนำไปสู่ Sylveon' };
   }
-  return { eligible: true, label: rule.itemId ? 'ใช้หินได้' : rule.minBond != null ? 'พร้อมเมื่อเลเวลอัป' : 'ถึงเงื่อนไขแล้ว' };
+  if (rule.relativeStats != null) {
+    const difference = Math.sign((Number(mon.atk) || 0) - (Number(mon.def) || 0));
+    if (difference !== Number(rule.relativeStats)) return { eligible: false, label: 'ต้องมีค่าสถานะ ATK/DEF ตามเงื่อนไข' };
+  }
+  return { eligible: true, label: rule.itemId ? 'ใช้ไอเทมได้' : (rule.minBond != null || rule.minAffection != null) ? 'พร้อมเมื่อเลเวลอัป' : 'ถึงเงื่อนไขแล้ว' };
 }
 
 function getEvolutionItemTargets(itemId) {

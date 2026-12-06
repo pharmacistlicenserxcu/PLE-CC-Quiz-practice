@@ -83,13 +83,18 @@ function getItemMenuAction(item, isMart, count, isFull) {
     command: `buyMartItem('${item.id}')`,
     reason: isFull ? 'กระเป๋าเต็ม' : battleState.money < item.price ? 'เงินไม่พอ' : ''
   };
+  if (item.evolution && item.held) return {
+    label: 'สวมไอเทม',
+    command: `equipHeldItem('${item.id}')`,
+    reason: !count ? 'ไม่มีไอเทมนี้ในกระเป๋า' : ''
+  };
   if (item.evolution) {
     const targets = getEvolutionItemTargets(item.id);
     return {
-      label: 'ใช้หิน',
+      label: 'ใช้ไอเทม',
       command: `useBagEvolutionStone('${item.id}')`,
       targets,
-      reason: !count ? 'ไม่มีหินนี้ในกระเป๋า' : !targets.length ? 'ไม่มีโปเกมอนในทีมที่ใช้หินนี้ได้' :
+      reason: !count ? 'ไม่มีไอเทมนี้ในกระเป๋า' : !targets.length ? 'ไม่มีโปเกมอนในทีมที่ใช้ไอเทมนี้ได้' :
         _battleCatchInProgress ? 'รอให้จับโปเกมอนเสร็จก่อน' : ''
     };
   }
@@ -142,7 +147,7 @@ function renderPokemonItemMenu(el, tab) {
   const catchRate = !isMart && ITEM_SECTIONS.find(s => s.id === 'balls').items.includes(current.id) && battleState.enemy?.kind === 'wild'
     ? ` · โอกาสจับ ${Math.round(getCatchProbability(current.id) * 100)}%` : '';
   const evolutionTarget = action.targets?.length ? `<label class="pk-evolution-target">
-    <span>โปเกมอนที่จะใช้หิน</span>
+    <span>โปเกมอนที่จะใช้ไอเทม</span>
     <select id="pk-bag-evolution-target">
       ${action.targets.map(({mon, partyIdx, rule}) => `<option value="${partyIdx}"${partyIdx === battleState.activePartyIdx ? ' selected' : ''}>${escapeHtml(mon.name)} Lv.${mon.level} → ${escapeHtml(rule.toName)}</option>`).join('')}
     </select>
