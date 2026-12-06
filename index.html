@@ -29761,6 +29761,7 @@ function setPokemonSpriteWithFallback(imgEl, id, isBack, isShiny, isAlive) {
     imgEl.onload = () => {
       if (imgEl.src !== src || imgEl.currentSrc !== src || !imgEl.naturalWidth) return;
       if (isBattleSprite) imgEl.style.visibility = '';
+      if (imgEl.hasAttribute('data-starter-sprite')) imgEl.parentElement?.classList.add('is-ready');
       imgEl.onload = null;
       imgEl.onerror = null;
     };
@@ -29820,7 +29821,7 @@ function renderOnboardCarousel(items, selectedIndex, onSelect) {
     cards.push(`<button type="button" class="onboard-carousel-card${offset === 0 ? ' selected' : ''}" data-position="${offset}" aria-pressed="${offset === 0}" aria-label="เลือก ${item.name}" onclick="${onSelect(item)}">
       ${item.sprite ? `<img src="${item.sprite}" alt="" draggable="false">` : `<span class="pk-starter-art">
         <img src="${MINI_FALLBACK(item.id)}" alt="" draggable="false">
-        <img data-starter-sprite="${item.id}" alt="" draggable="false" onload="this.parentElement.classList.add('is-ready')">
+        <img data-starter-sprite="${item.id}" alt="" draggable="false">
       </span>`}
       <span>${item.name}</span>
     </button>`);
