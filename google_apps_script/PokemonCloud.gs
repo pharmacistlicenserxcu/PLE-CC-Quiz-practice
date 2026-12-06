@@ -186,17 +186,34 @@ function pokemonCloudLoad_(sheet, owner) {
  * Public trainer ranking. The private save/account sheets are never returned.
  * Every authenticated save with a selected starter publishes the limited public profile.
  */
+function pokemonCloudLeaderboardTotals_(regionProgress, leagueWins, activeBadges, worldRounds) {
+  const bounded = (value, max) => Math.max(0, Math.min(max, Math.floor(Number(value) || 0)));
+  if (!Array.isArray(regionProgress)) {
+    const regionsCleared = bounded(leagueWins, 9);
+    return { regionsCleared, totalBadges: Math.min(72, regionsCleared * 8 + bounded(activeBadges, 8)), routes: 0, worldRounds: 0 };
+  }
+  const progress = regionProgress.slice(0, 9);
+  const regionsCleared = progress.filter(region => region && region.cleared === true).length;
+  const totalBadges = progress.reduce((total, region) => total + (Array.isArray(region?.badges) ? bounded(region.badges.length, 8) : 0), 0);
+  const routes = progress.reduce((total, region) => total + (region?.cleared ? 0 : bounded(region?.stageStep, 4)), 0);
+  return { regionsCleared, totalBadges, routes, worldRounds: regionsCleared === 9 ? bounded(worldRounds, 999999) : 0 };
+}
+
 function pokemonCloudUpdateLeaderboard_(book, owner, save, savedAt) {
   try {
     let sheet = book.getSheetByName('Pokemon Leaderboard');
     if (!sheet) {
       sheet = book.insertSheet('Pokemon Leaderboard');
-      sheet.appendRow(['Owner ID', 'Trainer name', 'Trainer avatar', 'Season', 'Region index', 'City index', 'Stage step', 'Badges', 'League wins', 'Wins', 'Party JSON', 'Updated at']);
+      sheet.appendRow(['Owner ID', 'Trainer name', 'Trainer avatar', 'Season', 'Region index', 'City index', 'Stage step', 'Badges', 'League wins', 'Wins', 'Party JSON', 'Updated at', 'Regional totals JSON']);
+    } else if (sheet.getMaxColumns() < 13) {
+      sheet.insertColumnsAfter(sheet.getMaxColumns(), 13 - sheet.getMaxColumns());
     }
+    if (sheet.getLastColumn() < 13) sheet.getRange(1, 13).setValue('Regional totals JSON');
     const row = pokemonCloudRow_(sheet, owner);
     if (!save || save.starterChosen !== true) {
       if (row) sheet.deleteRow(row);
       CacheService.getScriptCache().remove('pokemon_public_leaderboard_v1');
+      CacheService.getScriptCache().remove('pokemon_public_leaderboard_v2');
       return true;
     }
 
@@ -209,18 +226,21 @@ function pokemonCloudUpdateLeaderboard_(book, owner, save, savedAt) {
       level: Math.max(1, Math.min(100, Math.floor(Number(mon && mon.level) || 1))),
       shiny: !!(mon && mon.isShiny)
     }));
+    const activeBadges = Array.isArray(save.badges) ? save.badges.length : 0;
+    const totals = pokemonCloudLeaderboardTotals_(save.regionProgress, save.leagueWins, activeBadges, save.worldLeague?.roundsCleared);
     const fields = [
       owner, trainerName || 'Trainer', trainerAvatar, season, regionIdx,
       Math.max(0, Math.min(9, Math.floor(Number(save.cityIdx) || 0))),
       Math.max(0, Math.min(4, Math.floor(Number(save.stageStep) || 0))),
-      Math.max(0, Math.min(9, Array.isArray(save.badges) ? save.badges.length : 0)),
+      Math.max(0, Math.min(9, activeBadges)),
       Math.max(0, Math.floor(Number(save.leagueWins) || 0)),
       Math.max(0, Math.floor(Number(save.wins) || 0)),
-      JSON.stringify(party), savedAt || new Date().toISOString()
+      JSON.stringify(party), savedAt || new Date().toISOString(), JSON.stringify(totals)
     ];
     const targetRow = row || sheet.getLastRow() + 1;
     sheet.getRange(targetRow, 1, 1, fields.length).setValues([fields]);
     CacheService.getScriptCache().remove('pokemon_public_leaderboard_v1');
+    CacheService.getScriptCache().remove('pokemon_public_leaderboard_v2');
     return true;
   } catch (_) {
     return false;
@@ -234,7 +254,7 @@ function pokemonCloudLeaderboardGet_(data) {
     let sheet = book.getSheetByName('Pokemon Leaderboard');
     if (!sheet) return { ok: true, autoShare: true, entries: [], myEntry: null };
     const cache = CacheService.getScriptCache();
-    const cacheKey = 'pokemon_public_leaderboard_v1';
+    const cacheKey = 'pokemon_public_leaderboard_v2';
     let profiles = null;
     const cached = cache.get(cacheKey);
     if (cached) {
@@ -244,7 +264,7 @@ function pokemonCloudLeaderboardGet_(data) {
       profiles = [];
       const last = sheet.getLastRow();
       if (last > 1) {
-        const rows = sheet.getRange(2, 1, last - 1, 12).getValues();
+        const rows = sheet.getRange(2, 1, last - 1, Math.min(13, sheet.getMaxColumns())).getValues();
         rows.forEach(row => {
           const owner = String(row[0] || '');
           const trainerName = String(row[1] || '').trim().slice(0, 24);
@@ -260,6 +280,15 @@ function pokemonCloudLeaderboardGet_(data) {
           const regionIdx = Math.max(0, Math.min(8, Math.floor(Number(row[4]) || 0)));
           const cityIdx = Math.max(0, Math.min(9, Math.floor(Number(row[5]) || 0)));
           const stageStep = Math.max(0, Math.min(4, Math.floor(Number(row[6]) || 0)));
+          let totals = pokemonCloudLeaderboardTotals_(null, row[8], row[7], 0);
+          if (row[12]) {
+            try {
+              const parsed = JSON.parse(row[12]);
+              if (['regionsCleared', 'totalBadges', 'routes', 'worldRounds'].every(key => Number.isSafeInteger(parsed?.[key]))) {
+                totals = parsed;
+              }
+            } catch (_) {}
+          }
           profiles.push({
             owner, trainerName,
             trainerAvatar: /^[a-z0-9_-]{1,32}$/i.test(String(row[2] || '')) ? String(row[2]) : 'red',
@@ -267,14 +296,13 @@ function pokemonCloudLeaderboardGet_(data) {
             badges: Math.max(0, Math.min(9, Math.floor(Number(row[7]) || 0))),
             leagueWins: Math.max(0, Math.floor(Number(row[8]) || 0)),
             wins: Math.max(0, Math.floor(Number(row[9]) || 0)),
-            party, updatedAt: String(row[11] || '')
+            party, updatedAt: String(row[11] || ''), ...totals
           });
         });
       }
       profiles.sort((a, b) =>
-        (((b.season - 1) * 9 + b.regionIdx) - ((a.season - 1) * 9 + a.regionIdx)) ||
-        ((b.cityIdx * 5 + b.stageStep) - (a.cityIdx * 5 + a.stageStep)) ||
-        (b.leagueWins - a.leagueWins) || (b.wins - a.wins) ||
+        (b.regionsCleared - a.regionsCleared) || (b.totalBadges - a.totalBadges) ||
+        (b.worldRounds - a.worldRounds) || (b.routes - a.routes) || (b.wins - a.wins) ||
         String(b.updatedAt).localeCompare(String(a.updatedAt))
       );
       profiles.forEach((profile, index) => { profile.rank = index + 1; });
@@ -296,6 +324,9 @@ function pokemonCloudLeaderboardGet_(data) {
         stageStep: profile.stageStep,
         badges: profile.badges,
         leagueWins: profile.leagueWins,
+        regionsCleared: profile.regionsCleared,
+        totalBadges: profile.totalBadges,
+        worldRounds: profile.worldRounds,
         party: profile.party
       };
     };

@@ -384,7 +384,8 @@ function getPokemonAchievementMetrics() {
   const zones = new Set(unlockedZones);
   return {
     correct: battleState.totalCorrect, combo: Math.max(progress.combo, battleState.streak), perfect: progress.perfect,
-    wins: battleState.wins, winRun: progress.bestWinRun, badges: leagueWins > 0 ? 8 : badges.length, league: leagueWins,
+    wins: battleState.wins, winRun: progress.bestWinRun,
+    badges: Math.max(badges.length, ...battleState.regionProgress.map(region => region?.badges.length || 0)), league: leagueWins,
     seen: Object.keys(seenMap).length, dex: Object.keys(caughtMap).length,
     captures: Math.max(progress.captures, Number(allMon.some(mon => !mon.isStarter))),
     shiny: Math.max(progress.shiny, Number(allMon.some(mon => mon.isShiny && !mon.isStarter))),
@@ -428,6 +429,10 @@ function togglePokemonLeaderboard() {
 }
 
 function pokemonLeaderboardProgress(entry) {
+  if (Number.isInteger(entry.regionsCleared)) {
+    const world = entry.worldRounds ? ` · ลีกโลก ${entry.worldRounds} รอบ` : '';
+    return `จบ ${entry.regionsCleared}/${BATTLE_REGIONS.length} ภาค · เข็มกลัด ${entry.totalBadges}${world}`;
+  }
   const region = BATTLE_REGIONS[entry.regionIdx] || BATTLE_REGIONS[0];
   const city = region.cities[Math.min(entry.cityIdx, region.cities.length - 1)];
   const stageNames = ['ป่าช่วง 1', 'ป่าช่วง 2', 'ป่าช่วง 3', 'Trainer', 'Gym'];
@@ -550,9 +555,10 @@ function renderPokemonTrainer(el) {
   const region = BATTLE_REGIONS[currentRegion];
   const selectedRegion = BATTLE_REGIONS[trainerBadgeRegion] ? trainerBadgeRegion : currentRegion;
   const badgeRegion = BATTLE_REGIONS[selectedRegion];
-  const regionsBehind = (currentRegion - selectedRegion + BATTLE_REGIONS.length) % BATTLE_REGIONS.length;
-  const leagueCleared = regionsBehind > 0 && battleState.leagueWins >= regionsBehind;
-  const earnedBadges = leagueCleared ? badgeRegion.cities.length : selectedRegion === currentRegion ? battleState.badges.length : 0;
+  const badgeProgress = getPokemonRegionProgress(selectedRegion);
+  const earnedBadges = badgeProgress?.badges.length || 0;
+  const clearedRegions = countClearedPokemonRegions();
+  const worldUnlocked = clearedRegions === BATTLE_REGIONS.length;
   const avatar = TRAINER_AVATARS.find(a => a.slug === battleState.trainerAvatar) || TRAINER_AVATARS[0];
   const progress = battleState.achievements;
   const metrics = getPokemonAchievementMetrics();
@@ -573,7 +579,7 @@ function renderPokemonTrainer(el) {
         <div class="pk-trainer-main">
           <div class="pk-pedestal"><img src="${TRAINER_SPRITE(avatar.slug)}" alt="${escapeHtml(avatar.name)}"></div>
           <div><h4>${escapeHtml(battleState.trainerName || currentUser?.displayName || getTrainerUsername())}</h4><span class="pk-tag">${region.name} Trainer</span>
-            <p>${escapeHtml(getCurrentStageMeta().chip)}</p><p>ขีดจำกัด Lv.${getCurrentLevelCap()} · แชมป์ ${battleState.leagueWins} สมัย</p>
+            <p>${escapeHtml(getCurrentStageMeta().chip)}</p><p>ขีดจำกัด Lv.${getCurrentLevelCap()} · จบ ${clearedRegions}/${BATTLE_REGIONS.length} ภูมิภาค</p>
           </div>
         </div>
       </section>
@@ -589,7 +595,7 @@ function renderPokemonTrainer(el) {
           ${BATTLE_REGIONS.map((r, i) => `<option value="${i}"${trainerBadgeRegion === i ? ' selected' : ''}>${r.name}</option>`).join('')}
         </select><span class="pk-tag">${earnedBadges} / ${badgeRegion.cities.length}</span></div>`)}
       <div class="pk-badge-grid">${badgeRegion.cities.map(({ gym }, index) => {
-        const earned = leagueCleared || (selectedRegion === currentRegion && battleState.badges.includes(gym.badge));
+        const earned = !!badgeProgress?.badges.includes(gym.badge);
         return `<article class="${earned ? 'is-earned' : ''}" aria-label="${escapeHtml(gym.badge)} ${earned ? 'ได้รับแล้ว' : 'ยังไม่ได้รับ'}"><img class="pk-medal" src="images/gym_badges/${badgeRegion.name.toLowerCase()}-${index + 1}.webp" alt="" loading="lazy"><strong>${escapeHtml(gym.badge)}</strong><span>${escapeHtml(gym.leader)}</span></article>`;
       }).join('')}</div>
     </section>
@@ -617,6 +623,11 @@ function renderPokemonTrainer(el) {
           ${pokemonSectionTitle('Quick Info', 'dex')}
           <dl><div><dt>${pokemonUiIcon('dex')} Pokédex</dt><dd>${metrics.dex}/1,025</dd></div><div><dt>${pokemonUiIcon('pokemon')} เคยพบ</dt><dd>${metrics.seen}</dd></div><div><dt>${pokemonUiIcon('coin')} เงิน</dt><dd>₽${battleState.money.toLocaleString('th-TH')}</dd></div></dl>
           <button type="button" class="pk-button" onclick="openBattlePokedexModal()">เปิด Pokédex</button>
+        </section>
+        <section class="pk-panel pk-quick">
+          ${pokemonSectionTitle('จตุรเทพลีกโลก', 'trophy')}
+          <p>${worldUnlocked ? `ผ่านลีกโลกแล้ว ${battleState.worldLeague.roundsCleared} รอบ` : `ชนะ League ครบ ${BATTLE_REGIONS.length} ภูมิภาคเพื่อปลดล็อก · ${clearedRegions}/${BATTLE_REGIONS.length}`}</p>
+          ${worldUnlocked ? `<button type="button" class="pk-button" onclick="startPokemonWorldLeague()">${battleState.worldLeague.run ? 'เล่นลีกโลกต่อ' : 'เริ่มรอบใหม่'}</button>` : ''}
         </section>
         <section class="pk-panel">
           ${pokemonSectionTitle('Auto save', 'dex')}
