@@ -608,7 +608,7 @@ function renderPokemonTrainer(el) {
           <button type="button" class="pk-button" onclick="openBattlePokedexModal()">เปิด Pokédex</button>
         </section>
         <section class="pk-panel">
-          ${pokemonSectionTitle('เซฟข้ามเครื่อง', 'dex')}
+          ${pokemonSectionTitle('Auto save', 'dex')}
           <div id="pokemonCloudStatus" class="pk-cloud-status" aria-live="polite">${pokemonCloudPanelContent()}</div>
         </section>
         <section class="pk-panel pk-settings">
@@ -786,7 +786,7 @@ function openPokemonDexEntry(id) {
   document.getElementById('pkDexList').hidden = true;
   document.getElementById('pkDexDetail').hidden = false;
   renderPokemonDexEntry('about');
-  document.getElementById('pkDexBack').focus();
+  document.getElementById('pkDexBack').focus({ preventScroll: true });
 }
 
 function backToPokemonDexList() {

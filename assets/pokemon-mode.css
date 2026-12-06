@@ -546,6 +546,9 @@ button.pk-dex-card:hover { border-color: #447fd0; }
 
 
 /* Arena and study desk */
+html:has(body.pokemon-mode-active), body.pokemon-mode-active, .quiz-battle-arena .gba-deck {
+  overflow-anchor: none;
+}
 body.pokemon-mode-active #appShell:has(#quizView:not([style*="display: none"]):not([style*="display:none"])) {
   background: linear-gradient(135deg,#e6f4fbd9,#d9ecf3bd), url('../images/battle_bg/ref_route.jpg') center / cover fixed;
 }

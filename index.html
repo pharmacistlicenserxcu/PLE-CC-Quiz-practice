@@ -8662,7 +8662,7 @@
         <ol>
           <li>เข้าสู่ระบบด้วยชื่อผู้ใช้และรหัสผ่านเดิม เกมจะโหลดเซฟออนไลน์ของบัญชีให้เอง</li>
           <li>เกมบันทึกเมื่อพบ Pokémon ใหม่และเมื่อความคืบหน้าเปลี่ยน เซฟเดิมที่มีเฉพาะในเครื่องจะซิงก์ให้เมื่อเชื่อมบัญชีสำเร็จ</li>
-          <li>ดูสถานะที่เมนู Trainer → เซฟข้ามเครื่อง รอให้บันทึกออนไลน์สำเร็จก่อนเปลี่ยนอุปกรณ์หรือล้างข้อมูลเบราว์เซอร์</li>
+          <li>ดูสถานะที่เมนู Trainer → Auto save รอให้บันทึกออนไลน์สำเร็จก่อนเปลี่ยนอุปกรณ์หรือล้างข้อมูลเบราว์เซอร์</li>
         </ol>
         <p class="pokemon-save-notice-note"><strong>เซฟเดิมจะยังอยู่ในเครื่อง</strong> จนกว่าจะเชื่อมและบันทึก Cloud สำเร็จ หากบัญชี Cloud มีความคืบหน้าอีกชุด ระบบจะให้เลือกเพื่อป้องกันการเขียนทับ</p>
       </div>
@@ -13951,7 +13951,7 @@ async function submitQuizLogin(signup) {
   try {
     const cloud = await authenticatePokemonCloud(u, p, signup || verifiedLocal);
     if (signup && cloud.ok && !cloud.created) {
-      return showQuizAuthError(err, 'Username นี้เปิดเซฟข้ามเครื่องแล้ว กรุณาเข้าสู่ระบบ');
+      return showQuizAuthError(err, 'Username นี้มีบัญชีอยู่แล้ว กรุณาเข้าสู่ระบบ');
     }
     if (!cloud.ok && !verifiedLocal) {
       const errors = {
@@ -13959,7 +13959,7 @@ async function submitQuizLogin(signup) {
         account_missing: 'ยังไม่มีบัญชีนี้ กรุณาสมัครสมาชิกก่อนเข้าสู่ระบบ',
         short_password: 'รหัสผ่านบัญชีนี้สั้นเกินไปสำหรับเปิด Cloud · เปลี่ยนรหัสผ่านให้ยาวอย่างน้อย 10 ตัวอักษรก่อน',
         retry_later: 'ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่',
-        username: 'Username สำหรับเซฟข้ามเครื่องต้องมี 3–40 ตัว ใช้ a–z, 0–9, จุด, ขีด หรือขีดล่าง'
+        username: 'Username ต้องมี 3–40 ตัว ใช้ a–z, 0–9, จุด, ขีด หรือขีดล่าง'
       };
       return showQuizAuthError(err, errors[cloud.code] || 'ตรวจสอบบัญชีไม่ได้ กรุณาเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่');
     }
@@ -19755,6 +19755,14 @@ function updateSingleScrollCardDOM(qIdx) {
 // ─── RENDER QUESTION ───
 
 function renderCurrentQuestion(direction) {
+  if (currentQuestionIndex < activeQuizQuestions.length &&
+      typeof battleState !== 'undefined' && battleState.enabled && appQuizMode !== 'exam') {
+    return preservePokemonScroll(() => renderQuizQuestion(direction));
+  }
+  return renderQuizQuestion(direction);
+}
+
+function renderQuizQuestion(direction) {
 
   if (currentQuestionIndex >= activeQuizQuestions.length) {
 
@@ -28158,8 +28166,20 @@ function selectPartnerMove(moveIdx, restoreFocus = false) {
   if (moveIdx < 0 || moveIdx >= moves.length) return;
   mon.selectedMoveIdx = moveIdx;
   saveBattleState();
-  renderGbaActiveTabContent();
-  if (restoreFocus) document.getElementById(`pk-move-choice-${moveIdx}`)?.focus({ preventScroll: true });
+  preservePokemonScroll(() => {
+    const buttons = document.querySelectorAll('#gbaPanelFight .gba-move-pill');
+    if (battleState.activeTab === 'fight' && buttons.length === moves.length) {
+      buttons.forEach((button, index) => {
+        const selected = index === moveIdx;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+    } else {
+      renderGbaActiveTabContent();
+    }
+    const button = document.getElementById(`pk-move-choice-${moveIdx}`);
+    if (restoreFocus && button && button !== document.activeElement) button.focus({ preventScroll: true });
+  });
 }
 
 function battleDelay(ms) {
@@ -29499,7 +29519,27 @@ function chooseFirstStarter(id) {
   syncBattleModeUI();
 }
 
+function preservePokemonScroll(update) {
+  const arena = document.getElementById('quizBattleArena');
+  if (!arena?.classList.contains('show')) return update();
+  const page = document.scrollingElement;
+  const deck = arena.querySelector('.gba-deck');
+  const pageTop = page?.scrollTop;
+  const deckTop = deck?.scrollTop;
+  try {
+    return update();
+  } finally {
+    if (deck && deck.scrollTop !== deckTop) deck.scrollTop = deckTop;
+    if (page && page.scrollTop !== pageTop) page.scrollTop = pageTop;
+  }
+}
+
 function syncBattleModeUI() {
+  if (!battleState.enabled || (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam')) return renderBattleModeUI();
+  return preservePokemonScroll(renderBattleModeUI);
+}
+
+function renderBattleModeUI() {
   const isExam = (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam');
   const toggleBtn = document.getElementById('btnToggleBattleMode');
   const arena = document.getElementById('quizBattleArena');
@@ -29775,11 +29815,13 @@ function openDuelHistory() {
 
 function switchGbaTab(tab) {
   if (!battleState.starterChosen || !['fight', 'bag', 'pokemon', 'mart', 'trainer'].includes(tab)) return;
-  if (tab === 'trainer' && battleState.activeTab !== 'trainer') pokemonLeaderboardExpanded = false;
-  battleState.activeTab = tab;
-  syncPokemonMenuNavigation(document.getElementById('quizBattleArena'));
-  updateBattleBgmTheme();
-  renderGbaActiveTabContent();
+  preservePokemonScroll(() => {
+    if (tab === 'trainer' && battleState.activeTab !== 'trainer') pokemonLeaderboardExpanded = false;
+    battleState.activeTab = tab;
+    syncPokemonMenuNavigation(document.getElementById('quizBattleArena'));
+    updateBattleBgmTheme();
+    renderGbaTabContent();
+  });
 }
 
 function syncPokemonMenuNavigation(arena) {
@@ -29829,8 +29871,13 @@ function renderGbaQuizPanel() {
   const imgWrap = document.getElementById('gbaQuestionImgWrap');
   const imgEl = document.getElementById('gbaQuestionImg');
   if (imgWrap && imgEl) {
-    if (qImgUrl) { imgEl.src = qImgUrl; imgWrap.style.display = 'block'; }
-    else { imgEl.src = ''; imgWrap.style.display = 'none'; }
+    if (qImgUrl) {
+      if (imgEl.getAttribute('src') !== qImgUrl) imgEl.src = qImgUrl;
+      imgWrap.style.display = 'block';
+    } else {
+      imgEl.removeAttribute('src');
+      imgWrap.style.display = 'none';
+    }
   }
 }
 
@@ -29858,7 +29905,7 @@ function getCatchProbability(ballId) {
 function selectGbaChoice(choiceNum) {
   if (!battleState.starterChosen) return;
   if (typeof isAnswerSubmitted !== 'undefined' && isAnswerSubmitted) return;
-  if (typeof selectChoice === 'function') selectChoice(choiceNum);
+  if (typeof selectChoice === 'function') preservePokemonScroll(() => selectChoice(choiceNum));
   // Keep the tapped button mounted so Safari preserves the surrounding scroll position.
   const panel = document.getElementById('gbaPanelFight');
   if (!panel) return;
@@ -29873,10 +29920,14 @@ function selectGbaChoice(choiceNum) {
 
 function confirmGbaAttack() {
   if (!battleState.starterChosen) return;
-  if (typeof handleActionButton === 'function') handleActionButton();
+  if (typeof handleActionButton === 'function') preservePokemonScroll(handleActionButton);
 }
 
 function renderGbaActiveTabContent() {
+  return preservePokemonScroll(renderGbaTabContent);
+}
+
+function renderGbaTabContent() {
   if (battleState.activeTab === 'fight') {
     const el = document.getElementById('gbaPanelFight');
     if (!el || typeof activeQuizQuestions === 'undefined' || !activeQuizQuestions.length) return;
