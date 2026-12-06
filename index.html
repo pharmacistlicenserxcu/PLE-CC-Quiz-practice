@@ -30447,7 +30447,6 @@ function syncPokemonMenuNavigation(arena) {
     if (btn) {
       btn.classList.toggle('active-tab', t === tab);
       btn.setAttribute('aria-pressed', String(t === tab));
-      if (!btn.querySelector('.pk-ui-icon')) btn.insertAdjacentHTML('afterbegin', pokemonUiIcon(t));
     }
     if (panel) panel.style.display = (t === tab) ? 'block' : 'none';
   });
