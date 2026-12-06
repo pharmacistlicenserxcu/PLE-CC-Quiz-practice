@@ -29148,14 +29148,24 @@ function getCurrentStageMeta() {
   return { mode: 'gym', biome: 'bg_gym.jpg', chip: `${sPrefix}${reg.name} · ${city.name} · Gym`, city, foe: city.gym, regionIdx: regIdx, cityIdx: cIdx };
 }
 
+const GYM_TYPE_FALLBACK_IDS = {
+  Normal: [20, 143, 217], Fire: [38, 59, 126], Water: [55, 130, 134], Grass: [45, 71, 103],
+  Electric: [82, 101, 125], Ice: [87, 91, 131], Fighting: [57, 68, 107], Poison: [24, 34, 89],
+  Ground: [28, 51, 112], Flying: [18, 22, 142], Psychic: [65, 80, 122], Bug: [12, 49, 123],
+  Rock: [76, 95, 141], Ghost: [93, 94, 200], Dragon: [148, 149, 230], Dark: [197, 229, 248],
+  Steel: [208, 212, 227], Fairy: [36, 40, 176]
+};
+
 function buildEnemyTeam(stage) {
   const f = stage.foe;
   const lv = getBalancedTargetLevel(stage.mode);
   const openBuff = (stage.mode === 'gym' || stage.mode === 'league') ? 1.15 : 1.08;
   const ownerLabel = stage.mode === 'trainer' ? f.name : (stage.mode === 'gym' ? `Gym ${f.leader}` : f.title);
-  const makeEntry = (id, name, type, lvAdj, hpBonus) => {
+  const makeEntry = (id, name, fallbackType, lvAdj, hpBonus) => {
     const monLv = Math.max(1, lv + lvAdj);
     const db = _pokedexStatsDb && _pokedexStatsDb[String(id)];
+    const realTypes = (db && Array.isArray(db.t) && db.t.length) ? [...db.t] : [fallbackType || 'Normal'];
+    const realType = realTypes[0];
     const bHp = db && Array.isArray(db.s) ? db.s[0] : 65;
     const bOff = db && Array.isArray(db.s) ? Math.max(db.s[1], db.s[3]) : 75;
     const bDef = db && Array.isArray(db.s) ? db.s[2] : 65;
@@ -29167,9 +29177,11 @@ function buildEnemyTeam(stage) {
       rarity: stage.mode === 'trainer' ? 'trainer' : 'gym',
       ownerLabel,
       trainerSprite: f.sprite || 'acetrainer',
-      id, name: (db && (name.startsWith('Guard #') || name.startsWith('Elite #') || name.startsWith('Vanguard #'))) ? db.n : name,
-      type,
-      ability: assignMonAbility(id, type),
+      id,
+      name: (db && (name.startsWith('Guard #') || name.startsWith('Elite #') || name.startsWith('Vanguard #'))) ? db.n : name,
+      type: realType,
+      types: realTypes,
+      ability: assignMonAbility(id, realType),
       stages: createEmptyStages(),
       level: monLv, hp: maxHp, maxHp, atkMult: statAtkMult, defMult: openBuff * (0.85 + bDef / 300), spDefMult: openBuff * (0.85 + bSpd / 300), midBuffUsed: false
     };
@@ -29177,16 +29189,38 @@ function buildEnemyTeam(stage) {
   if (stage.mode === 'trainer') {
     return [makeEntry(f.pokeId, f.pokeName, f.type, 0, 8)];
   }
-  // Multi-Pokémon Gym (2) & League (3)
-  const pool = RARITY_POOLS.uncommon;
-  const openerId = pool[(f.pokeId * 3) % pool.length];
+  // Pick authentic teammates matching the Gym Leader / League member's specialty type
+  const pickTypedTeammates = (gymType, excludeId, needed) => {
+    let candidates = [];
+    if (_pokedexStatsDb) {
+      for (const [idStr, entry] of Object.entries(_pokedexStatsDb)) {
+        const pid = Number(idStr);
+        if (!pid || pid === excludeId || !entry || !Array.isArray(entry.t)) continue;
+        if (!entry.t.includes(gymType)) continue;
+        const bst = Array.isArray(entry.s) ? entry.s.reduce((a, b) => a + b, 0) : 400;
+        if (bst >= 320 && bst < 580) candidates.push(pid);
+      }
+    }
+    if (candidates.length < needed) {
+      const fb = (GYM_TYPE_FALLBACK_IDS[gymType] || GYM_TYPE_FALLBACK_IDS.Normal).filter(id => id !== excludeId);
+      candidates = [...new Set([...candidates, ...fb])];
+    }
+    const picked = [];
+    for (let i = 0; i < needed && candidates.length; i++) {
+      const idx = (f.pokeId * (3 + i * 2) + i * 7) % candidates.length;
+      picked.push(candidates.splice(idx, 1)[0]);
+    }
+    return picked;
+  };
+
   if (stage.mode === 'gym') {
+    const [openerId] = pickTypedTeammates(f.type, f.pokeId, 1);
     return [
       makeEntry(openerId, `Guard #${openerId}`, f.type, -1, 10),
       makeEntry(f.pokeId, f.pokeName, f.type, 0, 22)
     ];
   }
-  const midId = RARITY_POOLS.rare[(f.pokeId * 5) % RARITY_POOLS.rare.length];
+  const [openerId, midId] = pickTypedTeammates(f.type, f.pokeId, 2);
   return [
     makeEntry(openerId, `Elite #${openerId}`, f.type, -1, 14),
     makeEntry(midId, `Vanguard #${midId}`, f.type, 0, 20),
