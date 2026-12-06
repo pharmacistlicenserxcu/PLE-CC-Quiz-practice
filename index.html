@@ -2750,6 +2750,78 @@
       color: var(--ink);
       white-space: pre-line;
     }
+    .case-scenario-body.case-structured {
+      white-space: normal;
+    }
+    .case-sec-hdr {
+      font-weight: 700;
+      color: #0f172a;
+      border-left: 3px solid #2563eb;
+      padding-left: 8px;
+      margin: 12px 0 6px;
+      font-size: 0.97em;
+      line-height: 1.4;
+    }
+    .case-allergy-box {
+      background: #fff1f2;
+      border: 1px solid #fecdd3;
+      border-left: 3px solid #e11d48;
+      color: #9f1239;
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin: 8px 0;
+      font-size: 0.94em;
+      line-height: 1.5;
+    }
+    .case-lab-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+    .case-lab-chip {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.9em;
+      line-height: 1.4;
+      color: #334155;
+    }
+    .case-lab-key {
+      font-weight: 700;
+      color: #0f172a;
+      margin-right: 4px;
+    }
+    .case-med-item {
+      padding: 5px 10px;
+      margin: 4px 0;
+      border-left: 2.5px solid #94a3b8;
+      background: #f8fafc;
+      border-radius: 0 6px 6px 0;
+      line-height: 1.55;
+    }
+    .case-med-drug {
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .case-bullet-block {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 8px 12px;
+      margin: 7px 0;
+      line-height: 1.6;
+    }
+    .case-bullet-title {
+      font-weight: 700;
+      color: #1e40af;
+    }
+    .case-intro-p {
+      margin: 0 0 8px;
+      line-height: 1.65;
+      color: #1e293b;
+    }
     .question-text {
       font-size: 15.5px; font-weight: 600; line-height: 1.55; color: var(--ink); margin-bottom: 14px;
     }
@@ -13403,6 +13475,128 @@ function formatChoiceText(text) {
   return escaped;
 }
 
+function isStructuredCaseSet(q) {
+  if (!q) return false;
+  const et = String(q.examType || '').trim();
+  const ey = String(q.examYear || '').trim();
+  return q.caseType === 'INT' || (et === 'ข้อสอบจำลอง' && (ey === 'case-based' || ey === 'RxCU84'));
+}
+
+function splitOutsideParens(str, sep) {
+  const parts = [];
+  let depth = 0, cur = '';
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    if (ch === '(' || ch === '[') depth++;
+    else if (ch === ')' || ch === ']') depth = Math.max(0, depth - 1);
+    if (ch === sep && depth === 0) {
+      if (cur.trim()) parts.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  return parts;
+}
+
+function isLabVitalLine(line) {
+  const markers = /\b(BP|HR|RR|BT|Temp|SpO2|FPG|FBG|HbA1c|SCr|eGFR|CrCl|UACR|AST|ALT|ALP|GGT|TB|DB|Na\+?|K\+?|Cl-?|HCO3|Ca2?\+?|Mg2?\+?|PO4|WBC|Hb|Hct|Plt|INR|aPTT|PT|LDL|HDL|TG|TC|TSH|FT4|FT3|Vitamin\s*B12|BUN|BMI|BSA|mmHg|bpm|mg\/dL|mEq\/L|U\/L|pg\/mL|ng\/mL|mL\/min)\b/gi;
+  const matches = line.match(markers);
+  return matches && matches.length >= 2 && line.includes(',');
+}
+
+function renderLabLineHtml(line) {
+  const chips = splitOutsideParens(line, ',').map(item => {
+    const m = item.match(/^([A-Za-z0-9\-\+\/\s\(\)ก-ฮะ-์]+?)\s+(?=(?:\d|<|>|≥|≤|ลดลง|เพิ่มขึ้น|ปกติ|ผล|positive|negative))/i);
+    if (m && m[1].trim().length <= 32) {
+      const key = m[1].trim();
+      const val = item.slice(m[0].length).trim();
+      return `<span class="case-lab-chip"><span class="case-lab-key">${key}:</span> ${val}</span>`;
+    }
+    return `<span class="case-lab-chip">${item}</span>`;
+  }).join('');
+  return `<div class="case-lab-grid">${chips}</div>`;
+}
+
+function formatCaseContextHtml(rawText) {
+  if (!rawText) return '';
+  let str = typeof normalizeMathAndEntities === 'function' ? normalizeMathAndEntities(rawText) : String(rawText);
+  str = str.replace(/\*\*/g, '').replace(/<\s*br\s*\/?>/gi, '\n');
+
+  const mathTokens = [];
+  str = str.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+\$/g, m => {
+    mathTokens.push(m);
+    return `@@MATH_${mathTokens.length - 1}@@`;
+  });
+
+  str = str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  str = str.replace(/m\^2/g, 'm²');
+
+  const lines = str.split('\n');
+  const htmlParts = [];
+  const secHdrRe = /^(ประวัติโรคประจำตัว|โรคประจำตัว|ประวัติการเจ็บป่วย(?:ในอดีต)?|อาการสำคัญ|ประวัติครอบครัว|ประวัติสังคม|รายการยา(?:ที่ได้รับต่อเนื่องในปัจจุบัน|ปัจจุบัน|เดิม)?|ยาที่ได้รับ(?:ในปัจจุบัน)?|ผลตรวจร่างกายและห้องปฏิบัติการ(?:วันนี้)?|ผลตรวจร่างกาย|ผลตรวจทางห้องปฏิบัติการ(?:วันนี้)?|ผลห้องปฏิบัติการ|ค่าทางห้องปฏิบัติการ|ข้อมูลด้านเภสัชภัณฑ์(?:\s*การควบคุมคุณภาพ.*)?|ข้อมูลเพิ่มเติม|ข้อมูลผลิตภัณฑ์\/การผลิต|ข้อมูลทางคลินิก|Vital\s*signs|Physical\s*exam(?:ination)?|Laboratory(?:\s*results)?|Labs?|Medications?)\s*:\s*(.*)$/i;
+  const allergyRe = /^(ประวัติแพ้ยา|แพ้ยา|Allerg(?:y|ies)|Drug\s*allerg(?:y|ies))\s*:\s*(.*)$/i;
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+
+    const alM = line.match(allergyRe);
+    if (alM) {
+      htmlParts.push(`<div class="case-allergy-box"><strong>⚠️ ${alM[1]}:</strong> ${alM[2] || '-'}</div>`);
+      continue;
+    }
+
+    const secM = line.match(secHdrRe);
+    if (secM) {
+      htmlParts.push(`<div class="case-sec-hdr">${secM[1]}</div>`);
+      const rest = (secM[2] || '').trim();
+      if (rest) {
+        htmlParts.push(isLabVitalLine(rest) ? renderLabLineHtml(rest) : `<div class="case-intro-p">${rest}</div>`);
+      }
+      continue;
+    }
+
+    const bulM = line.match(/^[•\-]\s*([^:]{2,90}):\s*(.+)$/);
+    if (bulM) {
+      htmlParts.push(`<div class="case-bullet-block"><span class="case-bullet-title">• ${bulM[1].trim()}:</span> ${bulM[2].trim()}</div>`);
+      continue;
+    }
+
+    const medM = line.match(/^(\d+\.)\s+(.+)$/);
+    if (medM) {
+      const rest = medM[2].trim();
+      const splitM = rest.match(/^(.+?)(?=\s+(?:รับประทาน|ฉีด|พ่น|ทา|หยอด|เหน็บ|วันละ|ครั้งละ|ทุก\s+\d|ก่อน|หลัง|(\())|$)/);
+      if (splitM && splitM[1]) {
+        const drugPart = splitM[1];
+        const sigPart = rest.slice(drugPart.length);
+        htmlParts.push(`<div class="case-med-item"><b>${medM[1]}</b> <span class="case-med-drug">${drugPart}</span>${sigPart}</div>`);
+      } else {
+        htmlParts.push(`<div class="case-med-item"><b>${medM[1]}</b> ${rest}</div>`);
+      }
+      continue;
+    }
+
+    if (isLabVitalLine(line)) {
+      htmlParts.push(renderLabLineHtml(line));
+      continue;
+    }
+
+    htmlParts.push(`<div class="case-intro-p">${line}</div>`);
+  }
+
+  let out = htmlParts.join('');
+  out = out.replace(/@@MATH_(\d+)@@/g, (_, idx) => mathTokens[Number(idx)] || '');
+  return out;
+}
+
+function renderCaseContextForQuestion(q, fallbackFn) {
+  const raw = (q && (q.caseContext || q.caseStem)) || '';
+  if (!raw) return '';
+  return isStructuredCaseSet(q) ? formatCaseContextHtml(raw) : fallbackFn(raw);
+}
+
 // Clean text formatter for Question text (Standard plain text, preserved line breaks, NO blue drug highlights, NO student tags)
 function formatQuestionText(text) {
   if (!text) return '';
@@ -19954,7 +20148,7 @@ function renderScrollPractice() {
           <div class="case-scenario-header">
             <span class="case-scenario-badge">📋 ข้อมูลผู้ป่วย / บริบทสถานการณ์</span>
           </div>
-          <div class="case-scenario-body">${formatPlainTextToHtml(q.caseContext || q.caseStem)}</div>
+          <div class="case-scenario-body ${isStructuredCaseSet(q) ? 'case-structured' : ''}">${renderCaseContextForQuestion(q, formatPlainTextToHtml)}</div>
         </div>` : ''}
 
         <div class="scroll-q-text">${formatPlainTextToHtml(q.question || '')}</div>
@@ -20337,7 +20531,8 @@ function renderQuizQuestion(direction) {
   const caseCtxText = q.caseContext || q.caseStem || '';
   if (caseCard && caseBody) {
     if (caseCtxText && caseCtxText.trim()) {
-      caseBody.innerHTML = formatQuestionText(caseCtxText);
+      caseBody.classList.toggle('case-structured', isStructuredCaseSet(q));
+      caseBody.innerHTML = renderCaseContextForQuestion(q, formatQuestionText);
       caseCard.style.display = 'block';
     } else {
       caseCard.style.display = 'none';
@@ -21372,7 +21567,7 @@ function renderExamReview() {
           <div class="case-scenario-header">
             <span class="case-scenario-badge">📋 ข้อมูลผู้ป่วย / บริบทสถานการณ์</span>
           </div>
-          <div class="case-scenario-body">${formatQuestionText(q.caseContext || q.caseStem)}</div>
+          <div class="case-scenario-body ${isStructuredCaseSet(q) ? 'case-structured' : ''}">${renderCaseContextForQuestion(q, formatQuestionText)}</div>
         </div>` : ''}
         <div class="browse-card-question">${formatQuestionText(q.question || '')}</div>
 
@@ -21904,7 +22099,7 @@ function renderBrowseList(reset = true) {
           <div class="case-scenario-header">
             <span class="case-scenario-badge">📋 ข้อมูลผู้ป่วย / บริบทสถานการณ์</span>
           </div>
-          <div class="case-scenario-body">${formatQuestionText(q.caseContext || q.caseStem)}</div>
+          <div class="case-scenario-body ${isStructuredCaseSet(q) ? 'case-structured' : ''}">${renderCaseContextForQuestion(q, formatQuestionText)}</div>
         </div>` : ''}
         <div class="browse-card-question">${formatQuestionText(q.question || '')}</div>
 
