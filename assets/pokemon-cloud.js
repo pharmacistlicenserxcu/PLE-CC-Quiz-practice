@@ -1,6 +1,7 @@
 const POKEMON_CLOUD_SESSION = 'ple_pokemon_cloud_login_v1';
 const POKEMON_CLOUD_DELAY = 1800;
 let pokemonCloud = null;
+let quizCloudSync = null;
 
 function canUsePokemonCloud(username) {
   return /^[a-z0-9][a-z0-9_.-]{2,39}$/.test(username) && username !== 'anonymous';
@@ -22,7 +23,7 @@ async function pokemonCloudRequest(action, fields) {
       cache: 'no-store',
       body,
       signal: controller.signal,
-      keepalive: action === 'Write' && new Blob([body]).size < 60000
+      keepalive: /Write$/.test(action) && new Blob([body]).size < 60000
     });
     if (!response.ok) return { ok: false, code: 'unavailable' };
     const result = await response.json();
@@ -42,18 +43,32 @@ async function pokemonCloudLeaderboardGet() {
 async function authenticatePokemonCloud(username, password, createIfMissing) {
   if (!canUsePokemonCloud(username)) return { ok: false, code: 'username' };
   if (!window.crypto?.subtle || !navigator.onLine) return { ok: false, code: 'unavailable' };
-  const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']);
-  const bits = await crypto.subtle.deriveBits({
-    name: 'PBKDF2', hash: 'SHA-256', salt: encoder.encode('ple-cc-pokemon-cloud-v1:' + username), iterations: 600000
-  }, key, 256);
-  const fields = { username, verifier: Array.from(new Uint8Array(bits), n => n.toString(16).padStart(2, '0')).join('') };
+  const fields = { username, verifier: await derivePokemonCloudVerifier(username, password) };
   let result = await pokemonCloudRequest('SignIn', fields);
   if (createIfMissing && result.code === 'account_missing') {
     result = await pokemonCloudRequest('Create', fields);
     if (result.code === 'already_registered') result = await pokemonCloudRequest('SignIn', fields);
   }
   return result;
+}
+
+async function derivePokemonCloudVerifier(username, password) {
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({
+    name: 'PBKDF2', hash: 'SHA-256', salt: encoder.encode('ple-cc-pokemon-cloud-v1:' + username), iterations: 600000
+  }, key, 256);
+  return Array.from(new Uint8Array(bits), n => n.toString(16).padStart(2, '0')).join('');
+}
+
+async function claimQuizCloudAccount(username, password, activationCode) {
+  if (!canUsePokemonCloud(username)) return { ok: false, code: 'username' };
+  if (!window.crypto?.subtle || !navigator.onLine) return { ok: false, code: 'unavailable' };
+  return pokemonCloudRequest('QuizClaim', {
+    username,
+    verifier: await derivePokemonCloudVerifier(username, password),
+    activationCode: String(activationCode || '').trim().toLowerCase()
+  });
 }
 
 function setPokemonCloudLogin(username, result) {
@@ -68,6 +83,11 @@ function stopPokemonCloudSync() {
   clearTimeout(pokemonCloud?.timer);
   pokemonCloud = null;
   try { sessionStorage.removeItem(POKEMON_CLOUD_SESSION); } catch (_) {}
+}
+
+function stopQuizCloudSync() {
+  clearTimeout(quizCloudSync?.timer);
+  quizCloudSync = null;
 }
 
 function pokemonCloudLogin() {
@@ -122,6 +142,8 @@ async function autoLinkLocalPokemonSaveToCloud() {
       const messages = {
         credentials: 'บัญชี Cloud ชื่อนี้มีอยู่แล้ว แต่รหัสผ่านไม่ตรงกับบัญชี local · เซฟเดิมยังอยู่ในเครื่อง',
         short_password: 'รหัสผ่านบัญชี local สั้นเกินไปสำหรับ Cloud (ต้องมีอย่างน้อย 10 ตัว) · เซฟยังอยู่ในเครื่อง',
+        quiz_claim_required: 'โปรไฟล์ Quiz เดิมต้องเชื่อมก่อน · ออกจากระบบแล้วเปิด “มีโปรไฟล์ Quiz เดิม?” เพื่อใช้รหัสเปิดใช้ครั้งเดียว',
+        quiz_link_unavailable: 'ผู้ดูแลยังไม่ได้เชื่อมไฟล์ Google Sheets Quiz กับ Cloud · เซฟในเครื่องยังอยู่',
         username: 'ชื่อบัญชีนี้ใช้กับ Cloud ไม่ได้ · เซฟเดิมยังอยู่ในเครื่อง',
         retry_later: 'Cloud ขอให้รอสักครู่ก่อนเชื่อมบัญชี · เซฟยังอยู่ในเครื่อง',
         unavailable: 'ยังเชื่อม Cloud ไม่ได้ · เกมจะใช้เซฟในเครื่องต่อไป'
@@ -350,12 +372,137 @@ function refreshPokemonCloudPanel() {
   if (panel) panel.innerHTML = pokemonCloudPanelContent();
 }
 
+function quizCloudCurrent(state) {
+  return quizCloudSync === state && currentUser?.username === state.username &&
+    pokemonCloudLogin()?.token === state.token;
+}
+
+function quizCloudLocalSnapshot() {
+  const progress = getQuizProgress();
+  const exams = getExamHistory();
+  let deletedExams = [];
+  try { deletedExams = JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY + '__deleted__' + currentUser.username.toLowerCase()) || '[]'); } catch (_) {}
+  return JSON.stringify({ progress: progress && typeof progress === 'object' ? progress : {}, exams: Array.isArray(exams) ? exams.slice(0, 3000) : [], deletedExams: Array.isArray(deletedExams) ? deletedExams : [] });
+}
+
+function quizCloudMergeSnapshots(first, second) {
+  const merged = {
+    progress: { ...(first?.progress || {}) },
+    exams: [...(Array.isArray(first?.exams) ? first.exams : [])],
+    deletedExams: [...new Set([...(first?.deletedExams || []), ...(second?.deletedExams || [])].map(String))].slice(-5000),
+    profileBaseline: first?.profileBaseline || second?.profileBaseline || null
+  };
+  for (const [id, next] of Object.entries(second?.progress || {})) {
+    const old = merged.progress[id];
+    if (!old || String(next?.timestamp || '') > String(old?.timestamp || '')) merged.progress[id] = next;
+    else if (old) merged.progress[id] = {
+      ...old,
+      attempts: Math.max(Number(old.attempts) || 0, Number(next?.attempts) || 0),
+      wrongCount: Math.max(Number(old.wrongCount) || 0, Number(next?.wrongCount) || 0),
+      lastWrongAt: [old.lastWrongAt || '', next?.lastWrongAt || ''].sort()[1] || null
+    };
+  }
+  const exams = new Map();
+  for (const exam of [...merged.exams, ...(Array.isArray(second?.exams) ? second.exams : [])]) {
+    if (!exam?.id || (exam.username && exam.username !== currentUser?.username)) continue;
+    if (!exams.has(String(exam.id))) exams.set(String(exam.id), exam);
+  }
+  const deleted = new Set(merged.deletedExams);
+  merged.exams = [...exams.values()].filter(exam => !deleted.has(String(exam.id))).sort((a, b) => String(b.timestamp || '').localeCompare(String(a.timestamp || ''))).slice(0, 3000);
+  return merged;
+}
+
+function applyQuizCloudSnapshot(snapshot) {
+  if (!currentUser || currentUser.username === 'anonymous') return false;
+  try {
+    localStorage.setItem(getProgressStorageKey(), JSON.stringify(snapshot.progress || {}));
+    localStorage.setItem(getExamHistoryStorageKey(), JSON.stringify(snapshot.exams || []));
+    localStorage.setItem(EXAM_HISTORY_KEY + '__deleted__' + currentUser.username.toLowerCase(), JSON.stringify(snapshot.deletedExams || []));
+    return true;
+  } catch (_) { return false; }
+}
+
+async function startQuizCloudSync() {
+  const login = pokemonCloudLogin();
+  if (!login || !currentUser || currentUser.username === 'anonymous' || !navigator.onLine) return { ok: false, code: 'sign_in' };
+  if (quizCloudSync?.token === login.token && quizCloudSync.ready) {
+    scheduleQuizCloudWrite(quizCloudSync);
+    return { ok: true, existing: true };
+  }
+  stopQuizCloudSync();
+  const state = { username: login.username, owner: login.owner, token: login.token, ready: false, working: false };
+  quizCloudSync = state;
+  const remote = await pokemonCloudRequest('QuizRead', { username: state.username, token: state.token });
+  if (!quizCloudCurrent(state)) return { ok: false, code: 'sign_in' };
+  if (!remote.ok) {
+    state.error = remote.code || 'unavailable';
+    if (remote.code === 'sign_in' || remote.code === 'quiz_link_unavailable') {
+      console.warn('Quiz Cloud is not linked; local quiz data is retained.');
+    }
+    return remote;
+  }
+  let remoteSnapshot = { progress: {}, exams: [] };
+  try { if (remote.save) remoteSnapshot = JSON.parse(remote.save); } catch (_) {}
+  const localSnapshot = JSON.parse(quizCloudLocalSnapshot());
+  const merged = quizCloudMergeSnapshots(remoteSnapshot, localSnapshot);
+  if (!applyQuizCloudSnapshot(merged)) return { ok: false, code: 'local_storage' };
+  state.ready = true;
+  state.revision = Number(remote.revision) || 0;
+  state.displayName = currentUser.displayName;
+  if (!remote.save || JSON.stringify(merged) !== JSON.stringify(remoteSnapshot)) await writeQuizCloud(state, merged);
+  return { ok: true, revision: state.revision };
+}
+
+function scheduleQuizCloudWrite(state = quizCloudSync, delay = 1600) {
+  if (!state || !state.ready || !quizCloudCurrent(state)) return;
+  state.pending = true;
+  clearTimeout(state.timer);
+  state.timer = setTimeout(() => writeQuizCloud(state), delay);
+}
+
+async function writeQuizCloud(state = quizCloudSync, snapshot = null) {
+  if (!state || !state.ready || !quizCloudCurrent(state)) return { ok: false, code: 'sign_in' };
+  if (state.working) { state.pending = true; return { ok: false, code: 'saving' }; }
+  state.working = true;
+  state.pending = false;
+  const local = snapshot || JSON.parse(quizCloudLocalSnapshot());
+  const submitted = JSON.stringify(local);
+  const result = await pokemonCloudRequest('QuizWrite', {
+    username: state.username, token: state.token, displayName: state.displayName || currentUser.displayName,
+    save: submitted
+  });
+  if (!quizCloudCurrent(state)) return { ok: false, code: 'sign_in' };
+  state.working = false;
+  if (result.ok) {
+    state.revision = Number(result.revision) || state.revision;
+    state.error = '';
+    if (result.save) {
+      try {
+        const combined = quizCloudMergeSnapshots(JSON.parse(result.save), JSON.parse(quizCloudLocalSnapshot()));
+        applyQuizCloudSnapshot(combined);
+      } catch (_) {}
+    }
+    if (state.pending || JSON.stringify(JSON.parse(quizCloudLocalSnapshot())) !== submitted) scheduleQuizCloudWrite(state, 300);
+    return { ok: true, revision: state.revision };
+  }
+  state.error = result.code || 'unavailable';
+  if (result.code === 'busy' || result.code === 'unavailable') scheduleQuizCloudWrite(state, 5000);
+  return result;
+}
+
+function flushQuizCloudSync() {
+  if (quizCloudSync?.ready) writeQuizCloud(quizCloudSync);
+}
+
 window.addEventListener('online', () => {
   if (pokemonCloud) retryPokemonCloudSync();
   else autoLinkLocalPokemonSaveToCloud();
+  if (quizCloudSync) startQuizCloudSync();
 });
-window.addEventListener('pagehide', flushPokemonCloudSave);
+window.addEventListener('pagehide', () => { flushPokemonCloudSave(); flushQuizCloudSync(); });
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') retryPokemonCloudSync();
-  else flushPokemonCloudSave();
+  if (document.visibilityState === 'visible') {
+    retryPokemonCloudSync();
+    if (quizCloudSync) startQuizCloudSync();
+  } else { flushPokemonCloudSave(); flushQuizCloudSync(); }
 });

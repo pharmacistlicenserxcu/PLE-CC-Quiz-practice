@@ -57,6 +57,9 @@ function onOpen() {
     .addSeparator()
     .addItem('📥 สร้าง/รีเซ็ต Tab นำเข้าข้อสอบด่วน', 'setupQuickIngestionTab')
     .addItem('🤖 ตั้งค่าชีตรายงานปัญหา (Setup Report_Quiz_Issues)', 'setupReportIssuesSheet')
+    .addSeparator()
+    .addItem('🔗 เชื่อมไฟล์ Quiz กับบัญชี Cloud', 'setupQuizAccountSheet')
+    .addItem('🔐 ออกรหัสเปิดบัญชี Quiz เดิม', 'issueQuizActivationCode')
     .addItem('🔑 ตรวจสอบสิทธิ์ AI (Authorize & Test Gemini)', 'testGeminiConnectionManual')
     .addItem('⏱️ ตั้งเวลาระบบ AI ตรวจสอบอัตโนมัติทุก 10 นาที (Install Auto-Retry Trigger)', 'installReportAutoTrigger')
     .addToUi();
@@ -1286,7 +1289,9 @@ function doPost(e) {
 
     // บันทึกสถิติการทำข้อสอบ (Exam Log)
     if (action === 'submitQuizResult') {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const identity = quizCloudIdentity_({ username: data.username, token: data.token });
+      if (!identity || !identity.profiles) return jsonResponse_({ success: false, error: 'ต้องเข้าสู่ระบบบัญชีที่เชื่อมแล้วก่อนบันทึกผล' });
+      const ss = identity.profiles.getParent();
       let sheet = ss.getSheetByName('Log_Quiz_Results');
       if (!sheet) {
         sheet = ss.insertSheet('Log_Quiz_Results');
@@ -1301,7 +1306,7 @@ function doPost(e) {
       const thaiLogTime = Utilities.formatDate(new Date(), "Asia/Bangkok", "dd/MM/yyyy HH:mm:ss");
       sheet.appendRow([
         thaiLogTime,
-        String(data.user || 'Anonymous'),
+        String(data.user || identity.username),
         String(data.category || 'All'),
         Number(data.score || 0),
         Number(data.total || 0),
@@ -1314,15 +1319,15 @@ function doPost(e) {
 
     // ซิงค์โปรไฟล์และคะแนนสะสมของผู้ใช้ (User Profile & Leaderboard)
     if (action === 'syncUserProfile') {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
-      let sheet = ss.getSheetByName('User_Profiles');
+      const identity = quizCloudIdentity_({ username: data.username, token: data.token });
+      if (!identity || !identity.profiles) return jsonResponse_({ success: false, error: 'ต้องเข้าสู่ระบบบัญชีที่เชื่อมแล้วก่อนซิงก์โปรไฟล์' });
+      let sheet = identity.profiles;
       if (!sheet) {
         return jsonResponse_({ success: false, error: 'User_Profiles sheet not found' });
       }
 
-      const u = String(data.username || '').trim().toLowerCase();
-      if (!u) return jsonResponse_({ success: false, error: 'Username required' });
-      const dn = String(data.displayName || u).trim();
+      const u = identity.username;
+      const dn = quizCloudSheetText_(String(data.displayName || u).trim());
       const track = String(data.track || 'Clinic').trim();
       const totalAns = Number(data.totalAnswered != null ? data.totalAnswered : (data.answeredCount || 0));
       const totalCor = Number(data.totalCorrect != null ? data.totalCorrect : (data.correctCount || 0));
@@ -1347,6 +1352,7 @@ function doPost(e) {
       }
 
       const nowIso = new Date().toISOString();
+      if (!String(sheet.getRange(2, 8).getValue() || '').trim()) sheet.getRange(2, 8).setValue('Cloud Owner ID');
       if (userRowIdx > 0) {
         // Update B to G (Display Name, Total Answered, Total Correct, Accuracy, Streak, Last Active)
         sheet.getRange(userRowIdx, 2, 1, 6).setValues([[
@@ -1357,6 +1363,7 @@ function doPost(e) {
           existingStreak,
           nowIso
         ]]);
+        sheet.getRange(userRowIdx, 8).setValue(identity.owner);
       } else {
         sheet.appendRow([
           u,
@@ -1365,7 +1372,8 @@ function doPost(e) {
           totalCor,
           accPct,
           1,
-          nowIso
+          nowIso,
+          identity.owner
         ]);
       }
 

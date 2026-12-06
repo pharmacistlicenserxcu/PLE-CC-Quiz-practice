@@ -7792,6 +7792,15 @@
 
         </button>
 
+        <details style="margin-top:12px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:rgba(255,255,255,.56);">
+          <summary style="cursor:pointer; font-size:12px; font-weight:700; color:var(--ink-soft);">มีโปรไฟล์ Quiz เดิม? เชื่อมบัญชี Cloud</summary>
+          <p style="font-size:11px; line-height:1.5; color:var(--ink-soft); margin:8px 0;">ใช้รหัสเปิดใช้ครั้งเดียวจากผู้ดูแล · ถ้ามีบัญชี Pokémon Cloud แล้วให้ใช้รหัสเดิม ถ้ายังไม่มี รหัสนี้จะเป็นรหัสเดียวสำหรับ Quiz และ Pokémon</p>
+          <input class="form-input" type="text" id="siActivationCode" placeholder="รหัสเปิดใช้ 32 ตัว" autocomplete="one-time-code" maxlength="32" style="margin-bottom:8px;">
+          <button class="submit-btn" id="claimQuizAccountBtn" type="button" onclick="claimExistingQuizAccount()" style="background:#0f766e;">
+            <span>เชื่อมโปรไฟล์เดิม</span>
+          </button>
+        </details>
+
         <div class="auth-anon" style="margin-top:14px; text-align:center;">
 
           <button class="btn-anon" type="button" onclick="doAnonymousLogin()" style="background:none; border:1px dashed var(--border); padding:8px 16px; border-radius:8px; color:var(--ink-soft); font-size:12px; cursor:pointer; width:100%;">เข้าใช้งานแบบไม่ระบุตัวตน (บุคคลทั่วไป)</button>
@@ -12446,12 +12455,39 @@ function getExamHistory() {
 
   try {
 
-    const raw = localStorage.getItem(EXAM_HISTORY_KEY);
+    const username = currentUser?.username && currentUser.username !== 'anonymous' ? currentUser.username.toLowerCase() : '';
 
-    return raw ? JSON.parse(raw) : [];
+    const key = getExamHistoryStorageKey();
+
+    const raw = localStorage.getItem(key);
+
+    const own = raw ? JSON.parse(raw) : [];
+
+    if (!username) return Array.isArray(own) ? own : [];
+
+    const legacyRaw = localStorage.getItem(EXAM_HISTORY_KEY);
+
+    const legacy = legacyRaw ? JSON.parse(legacyRaw) : [];
+
+    const merged = new Map();
+
+    (Array.isArray(legacy) ? legacy : []).filter(item => item?.id && String(item.username || '').toLowerCase() === username).forEach(item => merged.set(String(item.id), item));
+
+    (Array.isArray(own) ? own : []).forEach(item => { if (item?.id) merged.set(String(item.id), item); });
+
+    let deletedRaw = [];
+    try { deletedRaw = JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY + '__deleted__' + username) || '[]'); } catch (_) {}
+    const deleted = new Set(Array.isArray(deletedRaw) ? deletedRaw.map(String) : []);
+
+    return [...merged.values()].filter(item => !deleted.has(String(item.id))).sort((a, b) => String(b.timestamp || '').localeCompare(String(a.timestamp || '')));
 
   } catch(e) { return []; }
 
+}
+
+function getExamHistoryStorageKey() {
+  const username = currentUser?.username ? String(currentUser.username).trim().toLowerCase() : '';
+  return username && username !== 'anonymous' ? EXAM_HISTORY_KEY + '__' + username : EXAM_HISTORY_KEY;
 }
 
 
@@ -12602,28 +12638,18 @@ function saveExamHistoryRecord(category, score, total, mode) {
 
     hist.unshift(record);
 
-    localStorage.setItem(EXAM_HISTORY_KEY, JSON.stringify(hist));
+    localStorage.setItem(getExamHistoryStorageKey(), JSON.stringify(hist));
 
 
 
-    // Also send to GAS Log sheet if online
+    if (typeof scheduleQuizCloudWrite === 'function') scheduleQuizCloudWrite();
 
-    sendGasPostRequest({
+    const cloudLogin = typeof pokemonCloudLogin === 'function' ? pokemonCloudLogin() : null;
 
-      action: 'submitQuizResult',
-
-      user: record.user,
-
-      category: record.category,
-
-      score: record.score,
-
-      total: record.total,
-
-      percentage: record.percentage,
-
-      timeSpent: 0
-
+    if (cloudLogin) sendGasPostRequest({
+      action: 'submitQuizResult', username: cloudLogin.username, token: cloudLogin.token,
+      user: record.user, category: record.category, score: record.score, total: record.total,
+      percentage: record.percentage, timeSpent: 0
     });
 
   } catch(e) {}
@@ -12716,9 +12742,26 @@ function clearUserExamHistory() {
 
     const uname = currentUser ? currentUser.username : 'anonymous';
 
-    const remain = allHist.filter(h => h.username !== uname);
+    if (uname === 'anonymous') {
+      localStorage.setItem(EXAM_HISTORY_KEY, JSON.stringify(allHist.filter(h => h.username !== uname)));
+      openHistoryModal();
+      showToast('ล้างประวัติเรียบร้อย');
+      return;
+    }
 
-    localStorage.setItem(EXAM_HISTORY_KEY, JSON.stringify(remain));
+    const deletedKey = EXAM_HISTORY_KEY + '__deleted__' + String(uname).toLowerCase();
+
+    let oldDeleted = [];
+    try { oldDeleted = JSON.parse(localStorage.getItem(deletedKey) || '[]'); } catch (_) {}
+    if (!Array.isArray(oldDeleted)) oldDeleted = [];
+
+    const deletedIds = allHist.filter(h => h.username === uname && h.id).map(h => String(h.id));
+
+    localStorage.setItem(deletedKey, JSON.stringify([...new Set([...oldDeleted, ...deletedIds])].slice(-5000)));
+
+    localStorage.setItem(getExamHistoryStorageKey(), JSON.stringify([]));
+
+    if (typeof scheduleQuizCloudWrite === 'function') scheduleQuizCloudWrite();
 
     openHistoryModal();
 
@@ -13823,6 +13866,15 @@ window.addEventListener('load', () => {
 
       currentUser = { username: sessions[savedToken].username, displayName: sessions[savedToken].displayName || sessions[savedToken].username || 'ผู้ใช้งาน' };
 
+      const localProfile = getLocalUsers()[currentUser.username];
+
+      if (localProfile?.cloud && typeof pokemonCloudLogin === 'function' && !pokemonCloudLogin()) {
+        showAuth();
+        document.getElementById('siUsername').value = currentUser.username;
+        showQuizAuthError(document.getElementById('signinError'), 'เซสชัน Cloud หมดอายุแล้ว · เข้าสู่ระบบอีกครั้งเพื่อซิงก์ Quiz และ Pokémon');
+        return;
+      }
+
       showApp();
 
       return;
@@ -13886,7 +13938,10 @@ function showApp() {
   if (typeof syncCurrentUserProfile === 'function') syncCurrentUserProfile();
 
   if (battleStateLoadedKey !== getBattleStorageKey()) loadBattleState();
-  if (pokemonCloudLogin()) startPokemonCloudSync();
+  if (pokemonCloudLogin()) {
+    startPokemonCloudSync();
+    startQuizCloudSync();
+  }
   else if (!quizLoginInProgress) autoLinkLocalPokemonSaveToCloud();
 
 }
@@ -13960,7 +14015,6 @@ async function submitQuizLogin(signup) {
   const users = getLocalUsers();
   const local = Object.hasOwn(users, u) ? users[u] : null;
   if (signup && local) return showQuizAuthError(err, 'Username นี้มีบัญชีในเครื่องแล้ว กรุณาเข้าสู่ระบบ');
-  if (local?.pass && local.pass !== p) return showQuizAuthError(err, 'Password ไม่ถูกต้อง');
   const verifiedLocal = !signup && !!local?.pass && !local.cloud;
 
   const button = document.getElementById(signup ? 'signupBtn' : 'signinBtn');
@@ -13978,6 +14032,9 @@ async function submitQuizLogin(signup) {
       const errors = {
         credentials: 'Username หรือ Password ไม่ถูกต้อง',
         account_missing: 'ยังไม่มีบัญชีนี้ กรุณาสมัครสมาชิกก่อนเข้าสู่ระบบ',
+        quiz_claim_required: 'พบโปรไฟล์ Quiz เดิม · ไปแท็บเข้าสู่ระบบ แล้วเปิด “มีโปรไฟล์ Quiz เดิม?” เพื่อใช้รหัสเปิดใช้ครั้งเดียว',
+        quiz_link_unavailable: 'ระบบบัญชียังตั้งค่าไม่ครบ กรุณาแจ้งผู้ดูแลให้เชื่อมไฟล์ Quiz กับ Cloud ก่อน',
+        quiz_link_conflict: 'โปรไฟล์ Quiz นี้ผูกกับบัญชี Cloud อื่นแล้ว กรุณาติดต่อผู้ดูแล',
         short_password: 'รหัสผ่านบัญชีนี้สั้นเกินไปสำหรับเปิด Cloud · เปลี่ยนรหัสผ่านให้ยาวอย่างน้อย 10 ตัวอักษรก่อน',
         retry_later: 'ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่',
         username: 'Username ต้องมี 3–40 ตัว ใช้ a–z, 0–9, จุด, ขีด หรือขีดล่าง'
@@ -13994,6 +14051,52 @@ async function submitQuizLogin(signup) {
     await finishQuizLogin(u, displayName);
   } catch (_) {
     showQuizAuthError(err, 'เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง');
+  } finally {
+    quizLoginInProgress = false;
+    button.disabled = false;
+    label.textContent = original;
+  }
+}
+
+async function claimExistingQuizAccount() {
+  if (quizLoginInProgress) return;
+  const u = document.getElementById('siUsername').value.trim().toLowerCase();
+  const p = document.getElementById('siPassword').value.trim();
+  const code = document.getElementById('siActivationCode').value.trim();
+  const err = document.getElementById('signinError');
+  err.classList.remove('show');
+  if (!u || !p || !code) return showQuizAuthError(err, 'กรอก Username, Password และรหัสเปิดใช้ให้ครบ');
+  const button = document.getElementById('claimQuizAccountBtn');
+  const label = button.querySelector('span');
+  const original = label.textContent;
+  quizLoginInProgress = true;
+  button.disabled = true;
+  label.textContent = 'กำลังเชื่อมบัญชี…';
+  try {
+    const result = await claimQuizCloudAccount(u, p, code);
+    if (!result.ok) {
+      const messages = {
+        credentials: 'Username หรือ Password ของบัญชี Cloud ไม่ถูกต้อง',
+        account_missing: 'ไม่พบโปรไฟล์ Quiz ชื่อนี้ใน Google Sheets',
+        already_linked: 'โปรไฟล์นี้เชื่อมกับ Cloud แล้ว กรุณาเข้าสู่ระบบตามปกติ',
+        already_registered: 'บัญชี Cloud นี้ผูกกับโปรไฟล์อื่นอยู่ กรุณาติดต่อผู้ดูแล',
+        activation_invalid: 'รหัสเปิดใช้ไม่ถูกต้อง หมดอายุ หรือถูกใช้แล้ว',
+        quiz_link_unavailable: 'ยังเชื่อม Google Sheet ไม่สำเร็จ กรุณาแจ้งผู้ดูแล',
+        retry_later: 'ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่',
+        unavailable: 'เชื่อมบัญชีไม่ได้ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่'
+      };
+      return showQuizAuthError(err, messages[result.code] || 'เชื่อมบัญชีไม่ได้ กรุณาลองใหม่');
+    }
+    const users = getLocalUsers();
+    const old = users[u] || {};
+    const displayName = old.displayName || u.charAt(0).toUpperCase() + u.slice(1);
+    const { pass, ...profile } = old;
+    saveLocalUsers({ ...users, [u]: { ...profile, username: u, displayName, cloud: true } });
+    setPokemonCloudLogin(u, result);
+    document.getElementById('siActivationCode').value = '';
+    await finishQuizLogin(u, displayName);
+  } catch (_) {
+    showQuizAuthError(err, 'เชื่อมบัญชีไม่สำเร็จ กรุณาลองอีกครั้ง');
   } finally {
     quizLoginInProgress = false;
     button.disabled = false;
@@ -14037,6 +14140,7 @@ function doLogout() {
     currentUser = null;
 
     stopPokemonCloudSync();
+    stopQuizCloudSync();
     location.reload();
 
   }
@@ -25903,15 +26007,9 @@ function syncCurrentUserProfile() {
     if (typeof renderSidebarRank === 'function') renderSidebarRank(communityLeaderboardList);
   }
 
-  sendGasPostRequest({
-    action: 'syncUserProfile',
-    username: currentUser.username,
-    displayName: currentUser.displayName,
-    track: currentTrack || 'Clinic',
-    totalAnswered: total,
-    totalCorrect: correct,
-    accuracy: acc
-  });
+  const quizSync = typeof quizCloudSync !== 'undefined' ? quizCloudSync : null;
+  if (quizSync) quizSync.displayName = currentUser.displayName;
+  if (typeof scheduleQuizCloudWrite === 'function') scheduleQuizCloudWrite();
 }
 
 
