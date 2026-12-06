@@ -29309,20 +29309,188 @@ function finishFlyPokemonModalClose() {
   _flyPokemonModalTrigger = null;
 }
 
+const BATTLE_CITY_FLY_ART = {
+  // Kanto
+  'Pewter City': 'cities/kanto_pewter_city.webp',
+  'Cerulean City': 'cities/kanto_cerulean_city.webp',
+  'Vermilion City': 'cities/kanto_vermilion_city.webp',
+  'Celadon City': 'cities/kanto_celadon_city.webp',
+  'Fuchsia City': 'cities/kanto_fuchsia_city.webp',
+  'Saffron City': 'cities/kanto_saffron_city.webp',
+  'Cinnabar Island': 'cities/kanto_cinnabar_island.webp',
+  'Viridian City': 'cities/kanto_viridian_city.webp',
+  // Johto
+  'Violet City': 'cities/johto_violet_city.webp',
+  'Azalea Town': 'cities/johto_azalea_town.webp',
+  'Goldenrod City': 'cities/johto_goldenrod_city.webp',
+  'Ecruteak City': 'cities/johto_ecruteak_city.webp',
+  'Cianwood City': 'cities/johto_cianwood_city.webp',
+  'Olivine City': 'cities/johto_olivine_city.webp',
+  'Mahogany Town': 'cities/johto_mahogany_town.webp',
+  'Blackthorn City': 'cities/johto_blackthorn_city.webp',
+  // Hoenn
+  'Rustboro City': 'cities/hoenn_rustboro_city.webp',
+  'Dewford Town': 'cities/hoenn_dewford_town.webp',
+  'Mauville City': 'cities/hoenn_mauville_city.webp',
+  'Lavaridge Town': 'cities/hoenn_lavaridge_town.webp',
+  'Petalburg City': 'cities/hoenn_petalburg_city.webp',
+  'Fortree City': 'cities/hoenn_fortree_city.webp',
+  'Mossdeep City': 'cities/hoenn_mossdeep_city.webp',
+  'Sootopolis City': 'cities/hoenn_sootopolis_city.webp',
+  // Sinnoh
+  'Oreburgh City': 'cities/sinnoh_oreburgh_city.webp',
+  'Eterna City': 'cities/sinnoh_eterna_city.webp',
+  'Veilstone City': 'cities/sinnoh_veilstone_city.webp',
+  'Pastoria City': 'cities/sinnoh_pastoria_city.webp',
+  'Hearthome City': 'cities/sinnoh_hearthome_city.webp',
+  'Canalave City': 'cities/sinnoh_canalave_city.webp',
+  'Snowpoint City': 'cities/sinnoh_snowpoint_city.webp',
+  'Sunyshore City': 'cities/sinnoh_sunyshore_city.webp',
+  // Unova
+  'Striaton City': 'cities/unova_striaton_city.webp',
+  'Nacrene City': 'cities/unova_nacrene_city.webp',
+  'Castelia City': 'cities/unova_castelia_city.webp',
+  'Nimbasa City': 'cities/unova_nimbasa_city.webp',
+  'Driftveil City': 'cities/unova_driftveil_city.webp',
+  'Mistralton City': 'cities/unova_mistralton_city.webp',
+  'Icirrus City': 'cities/unova_icirrus_city.webp',
+  'Opelucid City': 'cities/unova_opelucid_city.webp',
+  // Kalos
+  'Santalune City': 'cities/kalos_santalune_city.webp',
+  'Cyllage City': 'cities/kalos_cyllage_city.webp',
+  'Shalour City': 'cities/kalos_shalour_city.webp',
+  'Coumarine City': 'cities/kalos_coumarine_city.webp',
+  'Lumiose City': 'cities/kalos_lumiose_city.webp',
+  'Laverre City': 'cities/kalos_laverre_city.webp',
+  'Anistar City': 'cities/kalos_anistar_city.webp',
+  'Snowbelle City': 'cities/kalos_snowbelle_city.webp',
+  // Alola
+  'Iki Town': 'cities/alola_iki_town.webp',
+  'Heahea City': 'cities/alola_heahea_city.webp',
+  'Paniola Town': 'cities/alola_paniola_town.webp',
+  'Konikoni City': 'cities/alola_konikoni_city.webp',
+  'Malie City': 'cities/alola_malie_city.webp',
+  'Tapu Village': 'cities/alola_tapu_village.webp',
+  'Seafolk Village': 'cities/alola_seafolk_village.webp',
+  'Vast Poni Canyon': 'cities/alola_vast_poni_canyon.webp',
+  // Galar
+  Turffield: 'cities/galar_turffield.webp',
+  Hulbury: 'cities/galar_hulbury.webp',
+  Motostoke: 'cities/galar_motostoke.webp',
+  'Stow-on-Side': 'cities/galar_stow_on_side.webp',
+  Ballonlea: 'cities/galar_ballonlea.webp',
+  Circhester: 'cities/galar_circhester.webp',
+  Spikemuth: 'cities/galar_spikemuth.webp',
+  Hammerlocke: 'cities/galar_hammerlocke.webp',
+  // Paldea
+  Cortondo: 'cities/paldea_cortondo.webp',
+  Artazon: 'cities/paldea_artazon.webp',
+  Levincia: 'cities/paldea_levincia.webp',
+  Cascarrafa: 'cities/paldea_cascarrafa.webp',
+  Medali: 'cities/paldea_medali.webp',
+  Montenevera: 'cities/paldea_montenevera.webp',
+  Alfornada: 'cities/paldea_alfornada.webp',
+  Glaseado: 'cities/paldea_glaseado.webp'
+};
+
 const BATTLE_CITY_ART = {
+  // Mix existing 7 high-res .webp + bg_*.jpg + 24 new ultrawide arenas across all 72 cities
+  'Pewter City': 'arenas/arena_crystal_cave.webp',
+  'Cerulean City': 'arenas/arena_lakeside_pier.webp',
   'Vermilion City': 'battle-coastal-bluffs.webp',
-  Hulbury: 'battle-coastal-bluffs.webp',
-  'Snowpoint City': 'battle-snowy-peaks.webp',
-  Glaseado: 'battle-snowy-peaks.webp',
+  'Celadon City': 'arenas/arena_emerald_forest.webp',
+  'Fuchsia City': 'arenas/arena_sakura_shrine.webp',
+  'Saffron City': 'arenas/arena_daytime_city_plaza.webp',
   'Cinnabar Island': 'battle-volcanic-ridge.webp',
-  'Lavaridge Town': 'battle-volcanic-ridge.webp',
-  'Stow-on-Side': 'battle-desert-canyon.webp',
-  'Ecruteak City': 'battle-temple-ruins.webp',
+  'Viridian City': 'battle_meadow.webp',
+  'Violet City': 'arenas/arena_sakura_shrine.webp',
+  'Azalea Town': 'bg_forest.jpg',
+  'Goldenrod City': 'arenas/arena_daytime_city_plaza.webp',
+  'Ecruteak City': 'arenas/arena_autumn_maple_courtyard.webp',
+  'Cianwood City': 'arenas/arena_tropical_coral_lagoon.webp',
+  'Olivine City': 'arenas/arena_harbor_seaport.webp',
+  'Mahogany Town': 'battle-snowy-peaks.webp',
+  'Blackthorn City': 'arenas/arena_dragon_sanctuary.webp',
+  'Rustboro City': 'battle-desert-canyon.webp',
+  'Dewford Town': 'arenas/arena_tropical_coral_lagoon.webp',
+  'Mauville City': 'arenas/arena_electric_gym.webp',
+  'Lavaridge Town': 'arenas/arena_volcanic_caldera.webp',
+  'Petalburg City': 'arenas/arena_lakeside_pier.webp',
+  'Fortree City': 'arenas/arena_rainforest_canopy.webp',
+  'Mossdeep City': 'arenas/arena_psychic_observatory.webp',
+  'Sootopolis City': 'arenas/arena_tropical_coral_lagoon.webp',
+  'Oreburgh City': 'bg_cave.jpg',
+  'Eterna City': 'arenas/arena_emerald_forest.webp',
+  'Veilstone City': 'arenas/arena_daytime_city_plaza.webp',
+  'Pastoria City': 'bg_lake.jpg',
+  'Hearthome City': 'battle-temple-ruins.webp',
+  'Canalave City': 'arenas/arena_harbor_seaport.webp',
+  'Snowpoint City': 'battle-snowy-peaks.webp',
+  'Sunyshore City': 'battle-coastal-bluffs.webp',
+  'Striaton City': 'arenas/arena_lakeside_pier.webp',
+  'Nacrene City': 'arenas/arena_autumn_maple_courtyard.webp',
+  'Castelia City': 'arenas/arena_daytime_city_plaza.webp',
+  'Nimbasa City': 'arenas/arena_cyberpunk_alley.webp',
+  'Driftveil City': 'arenas/arena_harbor_seaport.webp',
+  'Mistralton City': 'arenas/arena_sky_plateau_windmills.webp',
+  'Icirrus City': 'arenas/arena_frozen_ice_cavern.webp',
+  'Opelucid City': 'arenas/arena_dragon_sanctuary.webp',
+  'Santalune City': 'battle_meadow.webp',
+  'Cyllage City': 'battle-coastal-bluffs.webp',
+  'Shalour City': 'arenas/arena_harbor_seaport.webp',
+  'Coumarine City': 'arenas/arena_sky_plateau_windmills.webp',
   'Lumiose City': 'battle-city-at-night.webp',
-  Levincia: 'battle-city-at-night.webp'
+  'Laverre City': 'arenas/arena_fairy_mushroom_forest.webp',
+  'Anistar City': 'arenas/arena_psychic_observatory.webp',
+  'Snowbelle City': 'arenas/arena_frozen_ice_cavern.webp',
+  'Iki Town': 'arenas/arena_martial_dojo.webp',
+  'Heahea City': 'arenas/arena_tropical_coral_lagoon.webp',
+  'Paniola Town': 'battle-volcanic-ridge.webp',
+  'Konikoni City': 'arenas/arena_harbor_seaport.webp',
+  'Malie City': 'arenas/arena_sakura_shrine.webp',
+  'Tapu Village': 'arenas/arena_haunted_dusk_ruins.webp',
+  'Seafolk Village': 'arenas/arena_lakeside_pier.webp',
+  'Vast Poni Canyon': 'battle-desert-canyon.webp',
+  Turffield: 'arenas/arena_sky_plateau_windmills.webp',
+  Hulbury: 'battle-coastal-bluffs.webp',
+  Motostoke: 'arenas/arena_steampunk_foundry.webp',
+  'Stow-on-Side': 'battle-desert-canyon.webp',
+  Ballonlea: 'arenas/arena_fairy_mushroom_forest.webp',
+  Circhester: 'battle-snowy-peaks.webp',
+  Spikemuth: 'arenas/arena_cyberpunk_alley.webp',
+  Hammerlocke: 'battle-temple-ruins.webp',
+  Cortondo: 'battle_meadow.webp',
+  Artazon: 'arenas/arena_emerald_forest.webp',
+  Levincia: 'battle-city-at-night.webp',
+  Cascarrafa: 'arenas/arena_tropical_coral_lagoon.webp',
+  Medali: 'arenas/arena_daytime_city_plaza.webp',
+  Montenevera: 'arenas/arena_haunted_dusk_ruins.webp',
+  Alfornada: 'arenas/arena_psychic_observatory.webp',
+  Glaseado: 'arenas/arena_frozen_ice_cavern.webp'
+};
+
+const BATTLE_GYM_TYPE_ART = {
+  Electric: 'arenas/arena_electric_gym.webp',
+  Steel: 'arenas/arena_steampunk_foundry.webp',
+  Psychic: 'arenas/arena_psychic_observatory.webp',
+  Dragon: 'arenas/arena_dragon_sanctuary.webp',
+  Dark: 'arenas/arena_shadow_coliseum.webp',
+  Poison: 'arenas/arena_shadow_coliseum.webp',
+  Ghost: 'arenas/arena_haunted_dusk_ruins.webp',
+  Ice: 'arenas/arena_frozen_ice_cavern.webp',
+  Fire: 'arenas/arena_volcanic_caldera.webp',
+  Fairy: 'arenas/arena_fairy_mushroom_forest.webp',
+  Fighting: 'arenas/arena_martial_dojo.webp',
+  Water: 'arenas/arena_tropical_coral_lagoon.webp',
+  Grass: 'arenas/arena_emerald_forest.webp',
+  Bug: 'arenas/arena_rainforest_canopy.webp',
+  Rock: 'arenas/arena_crystal_cave.webp',
+  Ground: 'battle-desert-canyon.webp',
+  Flying: 'arenas/arena_sky_plateau_windmills.webp'
 };
 
 function getBattleFlyArtwork(city, regionIdx, cityIdx) {
+  if (city && BATTLE_CITY_FLY_ART[city.name]) return BATTLE_CITY_FLY_ART[city.name];
   if (city && BATTLE_CITY_ART[city.name]) return BATTLE_CITY_ART[city.name];
   const name = String(city && city.name || '').toLowerCase();
   if (/league|plateau|stadium|arena/.test(name)) return 'ref_arena.jpg';
@@ -29342,8 +29510,23 @@ function getBattleFlyArtwork(city, regionIdx, cityIdx) {
 
 function getBattleStageArtwork(stageMeta) {
   if (!stageMeta) return 'battle_meadow.webp';
-  if (stageMeta.mode === 'league') return 'bg_league.jpg';
-  if (stageMeta.mode === 'gym') return 'bg_gym.jpg';
+  if (stageMeta.mode === 'league') {
+    if (stageMeta.isWorldLeague || stageMeta.regionIdx === 7) return 'arenas/arena_wyndon_championship.webp';
+    const foeType = stageMeta.foe?.type;
+    if (['Dark', 'Ghost', 'Poison'].includes(foeType)) return 'arenas/arena_shadow_coliseum.webp';
+    if (['Psychic', 'Fairy'].includes(foeType)) return 'arenas/arena_psychic_observatory.webp';
+    if (foeType === 'Dragon') return 'arenas/arena_dragon_sanctuary.webp';
+    if (foeType === 'Ice') return 'arenas/arena_frozen_ice_cavern.webp';
+    if (foeType === 'Fire') return 'arenas/arena_volcanic_caldera.webp';
+    if (foeType === 'Steel') return 'arenas/arena_steampunk_foundry.webp';
+    if (foeType === 'Water') return 'arenas/arena_tropical_coral_lagoon.webp';
+    return (Number(stageMeta.regionIdx || 0) % 2 === 1) ? 'bg_league.jpg' : 'arenas/arena_champion_league.webp';
+  }
+  if (stageMeta.mode === 'gym') {
+    const gymType = stageMeta.foe?.type || stageMeta.city?.gym?.type;
+    if (gymType && BATTLE_GYM_TYPE_ART[gymType]) return BATTLE_GYM_TYPE_ART[gymType];
+    return (Number(stageMeta.regionIdx || 0) % 2 === 1) ? 'bg_gym.jpg' : 'arenas/arena_indoor_gym.webp';
+  }
   if (stageMeta.city && BATTLE_CITY_ART[stageMeta.city.name]) return BATTLE_CITY_ART[stageMeta.city.name];
   const supportedBattlefields = new Set(['bg_meadow.jpg', 'bg_forest.jpg', 'bg_lake.jpg', 'bg_cave.jpg']);
   const biome = String(stageMeta.biome || (stageMeta.city && stageMeta.city.biome) || 'bg_meadow.jpg');
