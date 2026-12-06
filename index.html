@@ -7156,6 +7156,164 @@
       65% { transform: scale(1.12); }
       100% { transform: scale(1); }
     }
+    .battle-fly-anim {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(7, 19, 40, 0.72);
+      backdrop-filter: blur(4px);
+    }
+    .battle-fly-anim.show { display: flex; }
+    .fly-anim-card {
+      position: relative;
+      width: min(94vw, 520px);
+      aspect-ratio: 16 / 10;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid #93c5fd;
+      box-shadow: 0 24px 60px rgba(8, 20, 42, 0.62);
+      background: linear-gradient(180deg, #1d8cf8 0%, #5cc3ff 56%, #dff4ff 100%);
+    }
+    .fly-anim-dest-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1.14);
+      transition: opacity 0.55s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+    .battle-fly-anim.phase-arrive .fly-anim-dest-bg {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .fly-anim-clouds {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    .battle-fly-anim.phase-arrive .fly-anim-clouds { opacity: 0.32; }
+    .fly-anim-clouds::before,
+    .fly-anim-clouds::after {
+      content: '';
+      position: absolute;
+      inset: -10% -60%;
+      background:
+        radial-gradient(ellipse 95px 38px at 14% 28%, rgba(255,255,255,0.88) 45%, transparent 72%),
+        radial-gradient(ellipse 120px 44px at 42% 72%, rgba(255,255,255,0.85) 42%, transparent 72%),
+        radial-gradient(ellipse 105px 40px at 72% 24%, rgba(255,255,255,0.82) 44%, transparent 72%),
+        radial-gradient(ellipse 130px 48px at 88% 66%, rgba(255,255,255,0.88) 45%, transparent 74%);
+      animation: flyCloudDrift 1.4s linear infinite;
+    }
+    .fly-anim-clouds::after {
+      opacity: 0.68;
+      transform: translateY(14px);
+      animation-duration: 0.95s;
+    }
+    .fly-anim-streaks {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.55) 50%, transparent 100%) 0 22% / 44% 2px no-repeat,
+        linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%) 35% 48% / 56% 2.5px no-repeat,
+        linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.5) 50%, transparent 100%) 15% 74% / 38% 2px no-repeat;
+      animation: flyWindStreak 0.55s linear infinite;
+      transition: opacity 0.4s ease;
+    }
+    .battle-fly-anim.phase-arrive .fly-anim-streaks { opacity: 0.25; }
+    .fly-anim-flier {
+      position: absolute;
+      left: -24%;
+      bottom: 24%;
+      width: 128px;
+      height: 128px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 12px 10px rgba(15, 23, 42, 0.36));
+      animation: flyBirdSweep var(--fly-dur, 1.55s) cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+    }
+    .fly-anim-banner {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      z-index: 4;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1.5px solid rgba(147, 197, 253, 0.72);
+      border-radius: 14px;
+      padding: 9px 14px;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .fly-anim-region {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+    .fly-anim-city {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fde047;
+      line-height: 1.2;
+    }
+    .fly-anim-sub {
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .fly-anim-flash {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.24s ease;
+    }
+    .fly-anim-flash.flash-on { opacity: 0.92; }
+    .fly-anim-skip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 6;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @keyframes flyCloudDrift {
+      from { transform: translateX(0); }
+      to { transform: translateX(-32%); }
+    }
+    @keyframes flyWindStreak {
+      from { background-position: 110% 22%, 145% 48%, 125% 74%; }
+      to { background-position: -60% 22%, -55% 48%, -65% 74%; }
+    }
+    @keyframes flyBirdSweep {
+      0% { left: -18%; bottom: 18%; transform: scaleX(-1) scale(0.9) rotate(4deg); opacity: 0.2; }
+      18% { opacity: 1; }
+      52% { left: 38%; bottom: 44%; transform: scaleX(-1) scale(1.14) rotate(-6deg); opacity: 1; }
+      82% { opacity: 1; }
+      100% { left: 108%; bottom: 58%; transform: scaleX(-1) scale(0.84) rotate(-10deg); opacity: 0; }
+    }
     .battle-heal-btn {
       padding: 8px 16px;
       min-height: 40px;
@@ -9132,6 +9290,22 @@
         </div>
         <div id="battleFlyRegionTabs" style="display:flex; gap:4px; flex-wrap:wrap;"></div>
         <div id="battleFlyZonesList" style="overflow-y:auto; display:grid; gap:8px; padding-right:2px;"></div>
+      </div>
+    </div>
+
+    <div class="battle-fly-anim" id="battleFlyAnimOverlay" role="dialog" aria-modal="true" aria-label="กำลังบินไปยังจุดหมาย" onclick="if (event.target === this) skipBattleFlyAnimation()">
+      <div class="fly-anim-card">
+        <div class="fly-anim-dest-bg" id="flyAnimDestBg"></div>
+        <div class="fly-anim-clouds" aria-hidden="true"></div>
+        <div class="fly-anim-streaks" aria-hidden="true"></div>
+        <img class="fly-anim-flier" id="flyAnimFlierSprite" src="" alt="Flying Pokémon" draggable="false">
+        <div class="fly-anim-banner">
+          <div class="fly-anim-region" id="flyAnimRegion">KANTO</div>
+          <div class="fly-anim-city" id="flyAnimCity">Cerulean City</div>
+          <div class="fly-anim-sub" id="flyAnimSub">กำลังบินไปสำรวจ…</div>
+        </div>
+        <div class="fly-anim-flash" id="flyAnimFlash"></div>
+        <button type="button" class="fly-anim-skip" onclick="skipBattleFlyAnimation()">ข้าม ⏭</button>
       </div>
     </div>
 
@@ -29644,6 +29818,143 @@ function canChangePokemonLocation() {
   return false;
 }
 
+let _flyAnimTimers = [];
+let _flyAnimFinishCb = null;
+
+function pickFlyTravelPokemon() {
+  const isFlier = mon => mon && (mon.type === 'Flying' || (Array.isArray(mon.types) && mon.types.includes('Flying')));
+  const liveFlier = battleState.party.find(m => m.hp > 0 && isFlier(m));
+  if (liveFlier) return liveFlier;
+  const anyFlier = battleState.party.find(isFlier);
+  return anyFlier || { id: 18, name: 'Pidgeot', isShiny: false };
+}
+
+function playFlyTravelSfx(flierId) {
+  if (battleState.muted) return;
+  let ctx = null;
+  try { ctx = getBattleAudioContext(); } catch (_) {}
+  if (ctx) {
+    try {
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      const len = Math.floor(ctx.sampleRate * 0.55);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(520, ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(1400, ctx.currentTime + 0.5);
+      filter.Q.value = 1.6;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      noise.start();
+      noise.stop(ctx.currentTime + 0.56);
+
+      [392.0, 493.88, 587.33, 783.99].forEach((freq, idx) => {
+        if (typeof evoPlayTone === 'function') evoPlayTone(ctx, freq, 0.14, 'triangle', 0.045, 0.08 + idx * 0.09);
+      });
+    } catch (_) {}
+  }
+  if (flierId && typeof playPokemonCry === 'function') playPokemonCry(flierId);
+}
+
+function clearBattleFlyAnimTimers() {
+  _flyAnimTimers.forEach(id => clearTimeout(id));
+  _flyAnimTimers = [];
+}
+
+function skipBattleFlyAnimation() {
+  clearBattleFlyAnimTimers();
+  const overlay = document.getElementById('battleFlyAnimOverlay');
+  const flash = document.getElementById('flyAnimFlash');
+  overlay?.classList.remove('show', 'phase-arrive');
+  flash?.classList.remove('flash-on');
+  const cb = _flyAnimFinishCb;
+  _flyAnimFinishCb = null;
+  if (cb) cb();
+}
+
+function playBattleFlyAnimation(regionIdx, cityIdx, subtitle, onArrive) {
+  clearBattleFlyAnimTimers();
+  if (_flyAnimFinishCb) {
+    const prev = _flyAnimFinishCb;
+    _flyAnimFinishCb = null;
+    prev();
+  }
+  closeBattleFlyModal();
+
+  const overlay = document.getElementById('battleFlyAnimOverlay');
+  const destBg = document.getElementById('flyAnimDestBg');
+  const flierImg = document.getElementById('flyAnimFlierSprite');
+  const regionEl = document.getElementById('flyAnimRegion');
+  const cityEl = document.getElementById('flyAnimCity');
+  const subEl = document.getElementById('flyAnimSub');
+  const flash = document.getElementById('flyAnimFlash');
+  if (!overlay || !destBg || !flierImg) {
+    if (onArrive) onArrive();
+    return;
+  }
+
+  const reg = BATTLE_REGIONS[regionIdx] || BATTLE_REGIONS[0];
+  const city = reg.cities[cityIdx] || reg.cities[0];
+  const art = getBattleFlyArtwork(city, regionIdx, cityIdx);
+  const flier = pickFlyTravelPokemon();
+  const flierId = flier.evolutionFormData?.pokemonId || flier.id;
+
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const scale = reduced ? 0.35 : (battleState.fastMode ? 0.5 : 1);
+  const ms = t => Math.max(80, Math.round(t * scale));
+
+  destBg.style.backgroundImage = `url('./images/battle_bg/${art}')`;
+  if (regionEl) regionEl.textContent = String(reg.name || '').toUpperCase();
+  if (cityEl) cityEl.textContent = city.name || '';
+  if (subEl) subEl.textContent = `${flier.name} ${subtitle}`;
+  setPokemonSpriteWithFallback(flierImg, flierId, false, !!flier.isShiny);
+
+  overlay.style.setProperty('--fly-dur', `${(ms(1550) / 1000).toFixed(2)}s`);
+  flierImg.style.animation = 'none';
+  void flierImg.offsetWidth;
+  flierImg.style.animation = '';
+
+  overlay.classList.remove('phase-arrive');
+  flash?.classList.remove('flash-on');
+  overlay.classList.add('show');
+  playFlyTravelSfx(flierId);
+
+  let arrived = false;
+  const triggerArrive = () => {
+    if (arrived) return;
+    arrived = true;
+    _flyAnimFinishCb = null;
+    if (onArrive) onArrive();
+  };
+  _flyAnimFinishCb = triggerArrive;
+
+  _flyAnimTimers.push(setTimeout(() => {
+    overlay.classList.add('phase-arrive');
+  }, ms(500)));
+
+  _flyAnimTimers.push(setTimeout(() => {
+    flash?.classList.add('flash-on');
+    triggerArrive();
+  }, ms(1180)));
+
+  _flyAnimTimers.push(setTimeout(() => {
+    flash?.classList.remove('flash-on');
+  }, ms(1450)));
+
+  _flyAnimTimers.push(setTimeout(() => {
+    overlay.classList.remove('show', 'phase-arrive');
+    flash?.classList.remove('flash-on');
+  }, ms(1720)));
+}
+
 function finishPokemonTravel(encounter, message) {
   closeBattleFlyModal();
   _queuedBossCutscene = null;
@@ -29662,7 +29973,9 @@ function flyToZone(zKey, explore = false) {
   battleState.achievements.flights++;
   if (explore) {
     battleState.flyZoneId = zKey;
-    finishPokemonTravel(null, `ออกสำรวจ ${BATTLE_REGIONS[regionIdx].cities[cityIdx].name}`);
+    playBattleFlyAnimation(regionIdx, cityIdx, 'กำลังบินไปสำรวจ…', () => {
+      finishPokemonTravel(null, `ออกสำรวจ ${BATTLE_REGIONS[regionIdx].cities[cityIdx].name}`);
+    });
     return;
   }
   battleState.regionIdx = regionIdx;
@@ -29670,7 +29983,10 @@ function flyToZone(zKey, explore = false) {
   const progress = battleState.regionProgress[regionIdx];
   applyPokemonRegionProgress(progress);
   recordCurrentZoneUnlocked();
-  finishPokemonTravel(progress?.encounter, `กลับเส้นทาง ${BATTLE_REGIONS[regionIdx].name}`);
+  const targetCityIdx = Math.min(battleState.cityIdx, BATTLE_REGIONS[regionIdx].cities.length - 1);
+  playBattleFlyAnimation(regionIdx, targetCityIdx, 'กำลังบินไปยังเส้นทาง…', () => {
+    finishPokemonTravel(progress?.encounter, `กลับเส้นทาง ${BATTLE_REGIONS[regionIdx].name}`);
+  });
 }
 
 function flyToLatestZone() {
@@ -29678,7 +29994,11 @@ function flyToLatestZone() {
   rememberPokemonRegion();
   battleState.flyZoneId = null;
   battleState.worldLeague.playing = false;
-  finishPokemonTravel(battleState.regionProgress[battleState.regionIdx]?.encounter, 'กลับเส้นทางหลักแล้ว');
+  const regIdx = battleState.regionIdx % BATTLE_REGIONS.length;
+  const cityIdx = Math.min(battleState.cityIdx, BATTLE_REGIONS[regIdx].cities.length - 1);
+  playBattleFlyAnimation(regIdx, cityIdx, 'กำลังบินกลับเส้นทางหลัก…', () => {
+    finishPokemonTravel(battleState.regionProgress[battleState.regionIdx]?.encounter, 'กลับเส้นทางหลักแล้ว');
+  });
 }
 
 function startPokemonWorldLeague() {
