@@ -7767,7 +7767,7 @@
 
         <label class="auth-cloud-option">
           <input type="checkbox" id="siPokemonCloud">
-          <span>ใช้บัญชี Cloud สำหรับเซฟ Pokémon ข้ามเครื่อง<br><small>ต้องเป็นบัญชี Cloud ที่สมัครไว้แล้ว · การเข้าสู่ระบบจะไม่สร้างบัญชี</small></span>
+          <span>เปิดเซฟ Pokémon ข้ามเครื่อง<br><small>บัญชี local จะเชื่อม Cloud อัตโนมัติเมื่อเข้า Pokémon MODE</small></span>
         </label>
         <button class="submit-btn" id="signinBtn" onclick="doSignIn()" style="background:var(--clinic);">
 
@@ -8668,10 +8668,10 @@
         <p><strong>เซฟเกมผูกกับบัญชีเพื่อเล่นต่อข้ามอุปกรณ์</strong></p>
         <ol>
           <li>ใช้บัญชีที่สมัครพร้อมเปิดเซฟออนไลน์ หรือเข้าสู่บัญชี Cloud เดิม</li>
-          <li>ถ้าระบบพบเซฟในเครื่อง ให้เลือก <strong>“นำเซฟเครื่องนี้ขึ้นออนไลน์”</strong> เพื่อเก็บความคืบหน้าเดิม</li>
+          <li>บัญชี local จะเชื่อม Cloud และย้ายเซฟให้อัตโนมัติเมื่อเข้า Pokémon MODE หากบัญชีนี้ยังไม่มีเซฟออนไลน์</li>
           <li>รอจนเห็นสถานะบันทึกออนไลน์ก่อนปิดหน้า และอย่าล้างข้อมูลเบราว์เซอร์จนกว่าจะซิงก์สำเร็จ</li>
         </ol>
-        <p class="pokemon-save-notice-note"><strong>มีเซฟเดิมที่ยังไม่เคยผูก Cloud?</strong> เล่นต่อจากเบราว์เซอร์เครื่องเดิม และอย่าออกจากระบบหรือล้างข้อมูลก่อนย้ายเซฟสำเร็จ เพราะเซฟเครื่องเดิมยังย้ายอัตโนมัติไม่ได้</p>
+        <p class="pokemon-save-notice-note"><strong>เซฟเดิมจะยังอยู่ในเครื่อง</strong> จนกว่าจะเชื่อมและบันทึก Cloud สำเร็จ หากบัญชี Cloud มีความคืบหน้าอีกชุด ระบบจะให้เลือกเพื่อป้องกันการเขียนทับ</p>
       </div>
       <div class="pokemon-save-notice-actions">
         <button type="button" class="pk-button" onclick="acknowledgePokemonSaveNotice(false)">รับทราบ เข้าเกม</button>
@@ -13956,7 +13956,8 @@ async function submitQuizLogin(signup) {
     // Sign-up may create a Cloud account only when explicitly selected. Sign-in verifies
     // Cloud credentials for Cloud users/new devices; existing local-only users stay local.
     const useCloud = signup ? enable : (enable || local?.cloud || !local);
-    const cloud = useCloud ? await authenticatePokemonCloud(u, p, signup && enable) : { ok: false, code: 'local_only' };
+    const autoLinkLocal = !signup && enable && !!local?.pass && !local?.cloud;
+    const cloud = useCloud ? await authenticatePokemonCloud(u, p, (signup && enable) || autoLinkLocal) : { ok: false, code: 'local_only' };
     if (signup && cloud.ok && !cloud.created) {
       return showQuizAuthError(err, 'Username นี้เปิดเซฟข้ามเครื่องแล้ว กรุณาเข้าสู่ระบบ');
     }
@@ -13966,6 +13967,7 @@ async function submitQuizLogin(signup) {
         account_missing: local?.pass && !local.cloud
           ? 'บัญชีนี้เป็นเซฟในเครื่อง เข้าสู่ระบบได้โดยปิดตัวเลือก Cloud และใช้เบราว์เซอร์เดิม'
           : 'ยังไม่มีบัญชีนี้ กรุณาสมัครสมาชิกก่อนเข้าสู่ระบบ',
+        short_password: 'รหัสผ่านบัญชีนี้สั้นเกินไปสำหรับเปิด Cloud · เปลี่ยนรหัสผ่านให้ยาวอย่างน้อย 10 ตัวอักษรก่อน',
         retry_later: 'ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่',
         username: 'Username สำหรับเซฟข้ามเครื่องต้องมี 3–40 ตัว ใช้ a–z, 0–9, จุด, ขีด หรือขีดล่าง'
       };
@@ -29708,6 +29710,7 @@ function toggleBattleMode() {
   saveBattleState();
   updateBattleBgmTheme();
   syncBattleModeUI();
+  if (battleState.enabled) autoLinkLocalPokemonSaveToCloud();
 }
 
 function acknowledgePokemonSaveNotice(dismissForever) {
@@ -29719,6 +29722,7 @@ function acknowledgePokemonSaveNotice(dismissForever) {
     saveBattleState();
     updateBattleBgmTheme();
     syncBattleModeUI();
+    autoLinkLocalPokemonSaveToCloud();
   }
 }
 

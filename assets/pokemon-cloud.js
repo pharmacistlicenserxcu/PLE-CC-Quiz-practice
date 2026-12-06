@@ -100,6 +100,46 @@ function startPokemonCloudSync() {
   readPokemonCloud(state);
 }
 
+let pokemonCloudAutoLinkPromise = null;
+async function autoLinkLocalPokemonSaveToCloud() {
+  if (pokemonCloudLogin()) return { ok: true, existing: true };
+  const username = currentUser?.username;
+  if (!username || username === 'anonymous') return { ok: false, code: 'local_only' };
+  const users = getLocalUsers();
+  const local = users[username];
+  if (!local?.pass || local.cloud) return { ok: false, code: 'local_only' };
+  if (pokemonCloudAutoLinkPromise) return pokemonCloudAutoLinkPromise;
+
+  pokemonCloudAutoLinkPromise = (async () => {
+    const result = await authenticatePokemonCloud(username, local.pass, true);
+    if (!result.ok) {
+      const messages = {
+        credentials: 'บัญชี Cloud ชื่อนี้มีอยู่แล้ว แต่รหัสผ่านไม่ตรงกับบัญชี local · เซฟเดิมยังอยู่ในเครื่อง',
+        short_password: 'รหัสผ่านบัญชี local สั้นเกินไปสำหรับ Cloud (ต้องมีอย่างน้อย 10 ตัว) · เซฟยังอยู่ในเครื่อง',
+        username: 'ชื่อบัญชีนี้ใช้กับ Cloud ไม่ได้ · เซฟเดิมยังอยู่ในเครื่อง',
+        retry_later: 'Cloud ขอให้รอสักครู่ก่อนเชื่อมบัญชี · เซฟยังอยู่ในเครื่อง',
+        unavailable: 'ยังเชื่อม Cloud ไม่ได้ · เกมจะใช้เซฟในเครื่องต่อไป'
+      };
+      if (messages[result.code]) setBattleDialog(messages[result.code]);
+      refreshPokemonCloudPanel();
+      return result;
+    }
+
+    const latestUsers = getLocalUsers();
+    const latestLocal = latestUsers[username] || local;
+    const { pass, ...profile } = latestLocal;
+    saveLocalUsers({ ...latestUsers, [username]: { ...profile, username, cloud: true } });
+    setPokemonCloudLogin(username, result);
+    startPokemonCloudSync();
+    setBattleDialog('กำลังเชื่อมและสำรองเซฟ Pokémon ขึ้น Cloud…');
+    refreshPokemonCloudPanel();
+    return { ...result, linked: true };
+  })();
+
+  try { return await pokemonCloudAutoLinkPromise; }
+  finally { pokemonCloudAutoLinkPromise = null; }
+}
+
 function pokemonCloudHasProgress(raw) {
   try {
     const save = JSON.parse(raw);
@@ -124,12 +164,16 @@ async function readPokemonCloud(state) {
 
   const local = localStorage.getItem(state.key);
   const meta = pokemonCloudMeta(state.key);
+  let autoUploadLocalSave = false;
   state.revision = remote.revision;
   state.savedAt = remote.savedAt;
   if (local === remote.save) {
     setPokemonCloudMeta(state, false);
   } else if (meta?.owner === state.owner && meta.dirty && meta.revision === remote.revision) {
     schedulePokemonCloudWrite(state);
+  } else if (pokemonCloudHasProgress(local) && !remote.save) {
+    setPokemonCloudMeta(state, true);
+    autoUploadLocalSave = true;
   } else if (pokemonCloudHasProgress(local) && (!remote.save || meta?.owner !== state.owner || meta.dirty)) {
     state.pending = remote;
   } else if (remote.save) {
@@ -139,6 +183,7 @@ async function readPokemonCloud(state) {
   }
   state.status = state.pending ? 'choice' : 'ready';
   refreshPokemonCloudPanel();
+  if (autoUploadLocalSave) writePokemonCloud(state);
 }
 
 function applyPokemonCloudSnapshot(state, remote) {
