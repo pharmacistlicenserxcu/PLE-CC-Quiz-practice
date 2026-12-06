@@ -417,7 +417,7 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
         '8. Biopharm & Drug Release', '9. Sterile & Special Forms', '10. Biotech Products',
         '12. Food Products & QA', '13. Medicinal Chemistry',
         '1. Pharmacy Laws & Ethics', '2. Pharmacy Administration & Sy', '3. Research & Biostats',
-        '📥 รวมข้อสอบด่วน'
+        '📥 รวมข้อสอบด่วน', '🧩 Integrated Case-Based'
     ]
 
     for sname in quiz_sheets:
