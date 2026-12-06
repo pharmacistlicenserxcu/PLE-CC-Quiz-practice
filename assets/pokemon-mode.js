@@ -1,28 +1,35 @@
 /* Pokémon menu views. Battle outcomes and item effects are handled by index.html. */
 const ITEM_SECTIONS = [
   { id: 'all', label: 'ทั้งหมด', icon: 'poke-ball' },
-  { id: 'recovery', label: 'ฟื้นฟู', icon: 'potion', items: ['potion', 'superPotion', 'hyperPotion', 'revive', 'ether', 'elixir'] },
-  { id: 'medicine', label: 'รักษาสถานะ', icon: 'antidote', items: ['antidote', 'fullHeal'] },
-  { id: 'battle', label: 'ไอเทมต่อสู้', icon: 'x-attack', items: ['xAttack', 'xDefense'] },
-  { id: 'balls', label: 'Poké Balls', icon: 'great-ball', items: ['pokeball', 'greatball', 'ultraball', 'quickball', 'duskball', 'timerball', 'masterball'] },
+  { id: 'recovery', label: 'ฟื้นฟู', icon: 'potion', items: ['potion', 'freshWater', 'sodaPop', 'superPotion', 'lemonade', 'moomooMilk', 'hyperPotion', 'maxPotion', 'fullRestore', 'revive', 'maxRevive', 'ether', 'maxEther', 'elixir', 'maxElixir'] },
+  { id: 'medicine', label: 'รักษาสถานะ', icon: 'antidote', items: ['antidote', 'burnHeal', 'paralyzeHeal', 'awakening', 'iceHeal', 'fullHeal'] },
+  { id: 'battle', label: 'ไอเทมต่อสู้', icon: 'x-attack', items: ['xAttack', 'xDefense', 'xSpeed', 'xAccuracy', 'direHit'] },
+  { id: 'balls', label: 'Poké Balls', icon: 'great-ball', items: ['pokeball', 'premierball', 'greatball', 'ultraball', 'netball', 'diveball', 'nestball', 'repeatball', 'healball', 'luxuryball', 'quickball', 'duskball', 'timerball', 'masterball'] },
   { id: 'evolution', label: 'วิวัฒนาการ', icon: 'thunder-stone', evolution: true },
   { id: 'berries', label: 'Berries', icon: 'oran-berry', items: ['oranBerry', 'sitrusBerry'] },
-  { id: 'held', label: 'ไอเทมถือ', icon: 'leftovers', items: ['leftovers', 'focusSash', 'sootheBell'] },
-  { id: 'other', label: 'อื่น ๆ', icon: 'rare-candy', items: ['rareCandy'] }
+  { id: 'held', label: 'ไอเทมถือ', icon: 'leftovers', items: ['leftovers', 'focusSash', 'sootheBell', 'lifeOrb', 'choiceBand', 'choiceSpecs', 'shellBell', 'amuletCoin', 'luckyEgg', 'scopeLens'] },
+  { id: 'other', label: 'อื่น ๆ', icon: 'rare-candy', items: ['rareCandy', 'ppUp'] }
 ];
 const itemMenuSelection = {
   bag: { category: 'all', item: 'potion' },
   mart: { category: 'all', item: 'potion' }
 };
 const BAG_ITEM_SUMMARIES = {
-  potion: 'ฟื้น HP +30', superPotion: 'ฟื้น HP +70', hyperPotion: 'ฟื้น HP เต็ม',
-  antidote: 'แก้พิษ', fullHeal: 'ล้างสถานะ', revive: 'ชุบชีวิต HP 50%',
-  xAttack: 'เพิ่ม ATK / Sp. Atk', xDefense: 'เพิ่ม DEF / Sp. Def',
-  ether: 'ฟื้น PP +10', elixir: 'ฟื้น PP ทุกท่า', rareCandy: 'เพิ่ม 1 เลเวล',
+  potion: 'ฟื้น HP +30', freshWater: 'ฟื้น HP +50', sodaPop: 'ฟื้น HP +60', superPotion: 'ฟื้น HP +70',
+  lemonade: 'ฟื้น HP +90', moomooMilk: 'ฟื้น HP +120', hyperPotion: 'ฟื้น HP +200', maxPotion: 'ฟื้น HP เต็ม 100%',
+  fullRestore: 'HP เต็ม + ล้างสถานะ', revive: 'ชุบชีวิต HP 50%', maxRevive: 'ชุบชีวิต HP 100%',
+  antidote: 'แก้พิษ (PSN)', burnHeal: 'แก้ไฟไหม้ (BRN)', paralyzeHeal: 'แก้อัมพาต (PAR)',
+  awakening: 'ปลุกหลับ (SLP)', iceHeal: 'ละลายน้ำแข็ง (FRZ)', fullHeal: 'ล้างทุกสถานะ',
+  xAttack: 'ATK / Sp.A +1', xDefense: 'DEF / Sp.D +1', xSpeed: 'SPD +2', xAccuracy: 'แม่นยำ +20%', direHit: 'การันตี Critical',
+  ether: 'ฟื้น PP +10', maxEther: 'PP เต็ม 1 ท่า', elixir: 'ฟื้น PP +10 ทุกท่า', maxElixir: 'PP เต็มทุกท่า',
+  rareCandy: 'เพิ่ม 1 เลเวล', ppUp: 'Max PP +2 ถาวร',
   oranBerry: 'ฟื้น HP 25%', sitrusBerry: 'ฟื้น HP 50%', leftovers: 'ฟื้น HP ทุกเทิร์น', focusSash: 'ป้องกันการ KO',
-  pokeball: 'จับโปเกมอนป่า', greatball: 'อัตราจับ 1.5×', ultraball: 'อัตราจับ 2×',
-  quickball: 'เหมาะกับเทิร์นแรก', duskball: 'เหมาะกับถ้ำ / กลางคืน', timerball: 'ยิ่งสู้นานยิ่งดี', masterball: 'จับสำเร็จ 100%',
-  sootheBell: 'เพิ่ม Bond ที่ได้รับ'
+  sootheBell: 'เพิ่ม Bond +50%', lifeOrb: 'ดาเมจ +30% (-10% HP)', choiceBand: 'Physical +35%', choiceSpecs: 'Special +35%',
+  shellBell: 'ดูดเลือด 12%', amuletCoin: 'เงินรางวัล ₽ ×2', luckyEgg: 'EXP +50%', scopeLens: 'คริติคอล +20%',
+  pokeball: 'จับโปเกมอนป่า', premierball: 'บอลสะสม 1.0×', greatball: 'อัตราจับ 1.5×', ultraball: 'อัตราจับ 2.0×',
+  netball: 'Water/Bug 3.5×', diveball: 'โซนน้ำ 3.5×', nestball: 'มอนเวลต่ำ 3.5×', repeatball: 'ตัวที่เคยจับ 3.5×',
+  healball: 'จับแล้วฟื้นเต็ม', luxuryball: 'จับแล้ว Bond สูง',
+  quickball: 'เทิร์นแรก 4.0×', duskball: 'ถ้ำ/กลางคืน 3.0×', timerball: 'ยิ่งสู้นานยิ่งแรง', masterball: 'จับติด 100%'
 };
 
 function pokemonMenuIcon(slug, css = '') {
@@ -80,8 +87,8 @@ function setItemMenuSelection(category, item) {
 function getItemMenuAction(item, isMart, count, isFull) {
   if (isMart) return {
     label: `ซื้อ ₽${item.price.toLocaleString('th-TH')}`,
-    command: `buyMartItem('${item.id}')`,
-    reason: isFull ? 'กระเป๋าเต็ม' : battleState.money < item.price ? 'เงินไม่พอ' : ''
+    command: `buyMartItem('${item.id}', 1)`,
+    reason: count >= 99 ? 'เก็บครบ 99 ชิ้นแล้ว' : battleState.money < item.price ? 'เงินไม่พอ' : ''
   };
   if (item.evolution && item.held) return {
     label: 'สวมไอเทม',
@@ -106,8 +113,12 @@ function getItemMenuAction(item, isMart, count, isFull) {
   else if (isBall && battleState.enemy?.kind !== 'wild') reason = 'ใช้จับได้เฉพาะโปเกมอนป่า';
   else if (isBall && _battleCatchInProgress) reason = 'กำลังจับโปเกมอน';
   else if (item.id === 'antidote' && mon.status !== 'PSN') reason = 'คู่หูไม่ได้ติดพิษ';
+  else if (item.id === 'burnHeal' && mon.status !== 'BRN') reason = 'คู่หูไม่ได้ติดไฟไหม้';
+  else if (item.id === 'paralyzeHeal' && mon.status !== 'PAR') reason = 'คู่หูไม่ได้ติดอัมพาต';
+  else if (item.id === 'awakening' && mon.status !== 'SLP') reason = 'คู่หูไม่ได้หลับ';
+  else if (item.id === 'iceHeal' && mon.status !== 'FRZ') reason = 'คู่หูไม่ได้ถูกแช่แข็ง';
   else if (item.id === 'fullHeal' && !mon.status && !mon.confused) reason = 'คู่หูไม่มีสถานะผิดปกติ';
-  else if (item.id === 'revive' && !battleState.party.some(p => p.hp <= 0)) reason = 'ไม่มีโปเกมอนหมดสติ';
+  else if ((item.id === 'revive' || item.id === 'maxRevive') && !battleState.party.some(p => p.hp <= 0)) reason = 'ไม่มีโปเกมอนหมดสติ';
   else if (item.id === 'rareCandy' && mon.level >= getCurrentLevelCap()) reason = `ถึงขีดจำกัด Lv.${getCurrentLevelCap()}`;
   return {
     label: isBall ? 'ปาบอล' : item.held ? 'สวมไอเทม' : 'ใช้ไอเทม',
@@ -143,7 +154,12 @@ function renderPokemonItemMenu(el, tab) {
   }
   const current = items.find(item => item.id === selection.item) || items[0];
   selection.item = current.id;
-  const action = getItemMenuAction(current, isMart, bag[current.id] || 0, used >= cap);
+  const ownedCount = Number(bag[current.id]) || 0;
+  const action = getItemMenuAction(current, isMart, ownedCount, false);
+  const bulkBuyButtons = isMart && !current.held && !current.evolution && current.price <= 2000
+    ? `<button type="button" class="pk-button" ${ownedCount + 5 > 99 || battleState.money < current.price * 5 ? 'disabled' : ''} onclick="buyMartItem('${current.id}', 5)">×5</button>
+       <button type="button" class="pk-button" ${ownedCount + 10 > 99 || battleState.money < current.price * 10 ? 'disabled' : ''} onclick="buyMartItem('${current.id}', 10)">×10${current.id === 'pokeball' ? ' (+Premier)' : ''}</button>`
+    : '';
   const catchRate = !isMart && ITEM_SECTIONS.find(s => s.id === 'balls').items.includes(current.id) && battleState.enemy?.kind === 'wild'
     ? ` · โอกาสจับ ${Math.round(getCatchProbability(current.id) * 100)}%` : '';
   const evolutionTarget = action.targets?.length ? `<label class="pk-evolution-target">
@@ -154,7 +170,7 @@ function renderPokemonItemMenu(el, tab) {
   </label>` : '';
   el.innerHTML = `<section class="pk-scene pk-inventory">
     ${pokemonSectionTitle(isMart ? 'PokéMart' : 'Item Bag', isMart ? 'mart' : 'bag',
-      `<div class="pk-counts">${isMart ? `<span>₽ ${battleState.money.toLocaleString('th-TH')}</span>` : ''}<span title="ความจุกระเป๋า">${used} / ${cap}</span></div>`)}
+      `<div class="pk-counts">${isMart ? `<span>₽ ${battleState.money.toLocaleString('th-TH')}</span>` : ''}<span title="จำนวนไอเทมในกระเป๋า">รวม ${used} ชิ้น (สูงสุด 99/ชนิด)</span></div>`)}
     ${isMart ? `<section class="pk-panel pk-center"><span>${pokemonMenuIcon('full-heal')} <strong>Pokémon Center</strong> <span>รักษาฟรี ${battleState.centerHealsLeft}/2</span></span><button type="button" class="pk-button" onclick="healPlayerAtPokemonCenter()" ${battleState.centerHealsLeft <= 0 ? 'disabled' : ''}>รักษาทีม</button></section>` : ''}
     <div class="pk-inventory-body">
       <nav class="pk-categories" aria-label="หมวดไอเทม">
@@ -169,7 +185,10 @@ function renderPokemonItemMenu(el, tab) {
     </div>
     <footer class="pk-panel pk-item-detail" aria-label="ไอเทมที่เลือก">
       ${pokemonMenuIcon(current.slug)}<div><h4>${current.name}</h4><p>${current.desc}${catchRate}</p>${evolutionTarget}${action.reason ? `<small>${action.reason}</small>` : ''}</div>
-      <button type="button" class="pk-button pk-primary" ${action.reason ? 'disabled' : ''} onclick="${action.command}">${action.label}</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end;">
+        <button type="button" class="pk-button pk-primary" ${action.reason ? 'disabled' : ''} onclick="${action.command}">${action.label}</button>
+        ${bulkBuyButtons}
+      </div>
     </footer>
   </section>`;
   el.querySelector('.pk-item-grid').scrollTop = scrollTop;

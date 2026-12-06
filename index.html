@@ -27481,24 +27481,55 @@ const BATTLE_REGIONS = [
 
 const MART_CATALOG = [
   { id: 'potion', name: 'Potion', slug: 'potion', desc: 'ฟื้นฟู HP +30', price: 100 },
+  { id: 'freshWater', name: 'Fresh Water', slug: 'fresh-water', desc: 'ฟื้นฟู HP +50 (คุ้มราคา)', price: 150 },
+  { id: 'sodaPop', name: 'Soda Pop', slug: 'soda-pop', desc: 'ฟื้นฟู HP +60', price: 220 },
   { id: 'superPotion', name: 'Super Potion', slug: 'super-potion', desc: 'ฟื้นฟู HP +70', price: 250 },
-  { id: 'hyperPotion', name: 'Hyper Potion', slug: 'hyper-potion', desc: 'ฟื้นฟู HP เต็ม', price: 500 },
-  { id: 'antidote', name: 'Antidote', slug: 'antidote', desc: 'แก้สถานะติดพิษ (PSN)', price: 150 },
-  { id: 'fullHeal', name: 'Full Heal', slug: 'full-heal', desc: 'ล้างสถานะผิดปกติทั้งหมด (PSN/BRN/PAR/SLP/FRZ/สับสน)', price: 400 },
+  { id: 'lemonade', name: 'Lemonade', slug: 'lemonade', desc: 'ฟื้นฟู HP +90', price: 300 },
+  { id: 'moomooMilk', name: 'Moomoo Milk', slug: 'moomoo-milk', desc: 'ฟื้นฟู HP +120', price: 380 },
+  { id: 'hyperPotion', name: 'Hyper Potion', slug: 'hyper-potion', desc: 'ฟื้นฟู HP +200', price: 500 },
+  { id: 'maxPotion', name: 'Max Potion', slug: 'max-potion', desc: 'ฟื้นฟู HP เต็ม 100%', price: 900 },
+  { id: 'fullRestore', name: 'Full Restore', slug: 'full-restore', desc: 'ฟื้นฟู HP เต็ม 100% + ล้างทุกสถานะ', price: 1400 },
   { id: 'revive', name: 'Revive', slug: 'revive', desc: 'ชุบชีวิตคู่หูที่หมดสติ (HP 50%)', price: 800 },
+  { id: 'maxRevive', name: 'Max Revive', slug: 'max-revive', desc: 'ชุบชีวิตคู่หูที่หมดสติ (HP เต็ม 100%)', price: 1800 },
+  { id: 'antidote', name: 'Antidote', slug: 'antidote', desc: 'แก้สถานะติดพิษ (PSN)', price: 150 },
+  { id: 'burnHeal', name: 'Burn Heal', slug: 'burn-heal', desc: 'แก้สถานะไฟไหม้ (BRN)', price: 150 },
+  { id: 'paralyzeHeal', name: 'Paralyze Heal', slug: 'paralyze-heal', desc: 'แก้สถานะอัมพาต (PAR)', price: 150 },
+  { id: 'awakening', name: 'Awakening', slug: 'awakening', desc: 'ปลุกคู่หูจากสถานะหลับ (SLP)', price: 150 },
+  { id: 'iceHeal', name: 'Ice Heal', slug: 'ice-heal', desc: 'ละลายสถานะแช่แข็ง (FRZ)', price: 150 },
+  { id: 'fullHeal', name: 'Full Heal', slug: 'full-heal', desc: 'ล้างสถานะผิดปกติทั้งหมด (PSN/BRN/PAR/SLP/FRZ/สับสน)', price: 400 },
   { id: 'xAttack', name: 'X Attack', slug: 'x-attack', desc: 'เพิ่ม Stage ATK/Sp.ATK +1 ตลอดการสู้', price: 350 },
   { id: 'xDefense', name: 'X Defense', slug: 'x-defense', desc: 'เพิ่ม Stage DEF/Sp.DEF +1 ตลอดการสู้', price: 350 },
+  { id: 'xSpeed', name: 'X Speed', slug: 'x-speed', desc: 'เพิ่ม Stage SPD +2 ตลอดการสู้', price: 350 },
+  { id: 'xAccuracy', name: 'X Accuracy', slug: 'x-accuracy', desc: 'เพิ่มความแม่นยำ +20% ตลอดการสู้', price: 350 },
+  { id: 'direHit', name: 'Dire Hit', slug: 'dire-hit', desc: 'การันตี Critical Hit ในการโจมตีครั้งถัดไป', price: 400 },
   { id: 'ether', name: 'Ether', slug: 'ether', desc: 'ฟื้น PP +10 ให้ท่าที่เลือก', price: 300 },
-  { id: 'elixir', name: 'Elixir', slug: 'elixir', desc: 'ฟื้น PP เต็มทุกท่าของคู่หู', price: 700 },
+  { id: 'maxEther', name: 'Max Ether', slug: 'max-ether', desc: 'ฟื้น PP เต็มให้ท่าที่เลือก', price: 650 },
+  { id: 'elixir', name: 'Elixir', slug: 'elixir', desc: 'ฟื้น PP +10 ทุกท่าของคู่หู', price: 700 },
+  { id: 'maxElixir', name: 'Max Elixir', slug: 'max-elixir', desc: 'ฟื้น PP เต็มทุกท่าของคู่หู', price: 1300 },
   { id: 'rareCandy', name: 'Rare Candy', slug: 'rare-candy', desc: 'อัป +1 เลเวล (ไม่เกิน Level Cap)', price: 1200 },
+  { id: 'ppUp', name: 'PP Up', slug: 'pp-up', desc: 'เพิ่ม Max PP ถาวร +2 ให้ท่าที่เลือก (สูงสุด +6)', price: 1500 },
   { id: 'oranBerry', name: 'Oran Berry', slug: 'oran-berry', desc: '[ถือ] ฟื้น +25% HP อัตโนมัติเมื่อเลือด ≤ 50%', price: 450, held: true },
   { id: 'sitrusBerry', name: 'Sitrus Berry', slug: 'sitrus-berry', desc: '[ถือ] ฟื้น +50% HP อัตโนมัติเมื่อเลือด ≤ 50%', price: 900, held: true },
   { id: 'leftovers', name: 'Leftovers', slug: 'leftovers', desc: '[ถือ] ฟื้น HP 1/16 ทุกเทิร์นที่โจมตี', price: 2500, held: true },
   { id: 'focusSash', name: 'Focus Sash', slug: 'focus-sash', desc: '[ถือ] รอดตายเหลือ 1 HP เมื่อโดนตีทีเดียวตายจากเต็มหลอด', price: 1800, held: true },
   { id: 'sootheBell', name: 'Soothe Bell', slug: 'soothe-bell', desc: '[ถือ] เพิ่ม Bond ที่ได้รับ 50% (ปัดขึ้น)', price: 900, held: true },
-  { id: 'pokeball', name: 'Poké Ball', slug: 'poke-ball', desc: 'จับ Pokémon ป่า (1.0x)', price: 100 },
+  { id: 'lifeOrb', name: 'Life Orb', slug: 'life-orb', desc: '[ถือ] เพิ่มดาเมจ +30% แลกกับการเสีย HP 10% หลังโจมตี', price: 2800, held: true },
+  { id: 'choiceBand', name: 'Choice Band', slug: 'choice-band', desc: '[ถือ] เพิ่มดาเมจท่ากายภาพ (Physical) +35%', price: 2400, held: true },
+  { id: 'choiceSpecs', name: 'Choice Specs', slug: 'choice-specs', desc: '[ถือ] เพิ่มดาเมจท่าพิเศษ (Special) +35%', price: 2400, held: true },
+  { id: 'shellBell', name: 'Shell Bell', slug: 'shell-bell', desc: '[ถือ] ดูดเลือดฟื้นฟู HP 12% ของดาเมจที่ทำได้', price: 2000, held: true },
+  { id: 'amuletCoin', name: 'Amulet Coin', slug: 'amulet-coin', desc: '[ถือ] เพิ่มเงินรางวัล ₽ เป็น 2 เท่าทุกครั้งที่ตอบถูก', price: 2200, held: true },
+  { id: 'luckyEgg', name: 'Lucky Egg', slug: 'lucky-egg', desc: '[ถือ] เพิ่ม EXP ที่ได้รับ +50%', price: 2500, held: true },
+  { id: 'scopeLens', name: 'Scope Lens', slug: 'scope-lens', desc: '[ถือ] เพิ่มโอกาส Critical Hit +20%', price: 1600, held: true },
+  { id: 'pokeball', name: 'Poké Ball', slug: 'poke-ball', desc: 'จับ Pokémon ป่า (1.0x) · ซื้อ ×10 แถม Premier Ball ฟรี!', price: 100 },
+  { id: 'premierball', name: 'Premier Ball', slug: 'premier-ball', desc: 'ลูกบอลสะสมสีขาวสุดพิเศษ (1.0x)', price: 100 },
   { id: 'greatball', name: 'Great Ball', slug: 'great-ball', desc: 'โอกาสจับ 1.5x', price: 300 },
   { id: 'ultraball', name: 'Ultra Ball', slug: 'ultra-ball', desc: 'โอกาสจับ 2.0x', price: 600 },
+  { id: 'netball', name: 'Net Ball', slug: 'net-ball', desc: 'จับธาตุ Water / Bug แรงขึ้น 3.5x!', price: 800 },
+  { id: 'diveball', name: 'Dive Ball', slug: 'dive-ball', desc: 'จับในโซนน้ำ/ชายฝั่ง (Lake/Coast) แรงขึ้น 3.5x!', price: 800 },
+  { id: 'nestball', name: 'Nest Ball', slug: 'nest-ball', desc: 'จับมอนเลเวลต่ำกว่าคู่หูแรงขึ้นสูงสุด 3.5x!', price: 700 },
+  { id: 'repeatball', name: 'Repeat Ball', slug: 'repeat-ball', desc: 'จับตัวที่เคยมีใน Pokédex แล้วแรงขึ้น 3.5x!', price: 850 },
+  { id: 'healball', name: 'Heal Ball', slug: 'heal-ball', desc: 'จับได้แล้วฟื้น HP & สถานะเต็มทันที (1.0x)', price: 300 },
+  { id: 'luxuryball', name: 'Luxury Ball', slug: 'luxury-ball', desc: 'จับได้แล้วเริ่มต้นด้วย Bond สูงพิเศษ (1.0x)', price: 1000 },
   { id: 'quickball', name: 'Quick Ball', slug: 'quick-ball', desc: 'จับเทิร์นแรก (Turn 1) แรงขึ้น 4.0x!', price: 1000 },
   { id: 'duskball', name: 'Dusk Ball', slug: 'dusk-ball', desc: 'ในถ้ำหรือกลางคืน (18:00–05:59) แรงขึ้น 3.0x!', price: 1000 },
   { id: 'timerball', name: 'Timer Ball', slug: 'timer-ball', desc: 'ยิ่งสู้นานโอกาสจับยิ่งสูง (สูงสุด 4.0x)', price: 1000 },
@@ -30501,11 +30532,24 @@ function getCatchProbability(ballId) {
   let ballMult = 1.0;
   if (ballId === 'ultraball') ballMult = 2.0;
   else if (ballId === 'greatball') ballMult = 1.5;
-  else if (ballId === 'quickball') ballMult = (battleState.turnCount || 0) <= 1 ? 4.0 : 1.0;
+  else if (ballId === 'netball') {
+    const eTypes = Array.isArray(e.types) ? e.types : [e.type];
+    ballMult = (eTypes.includes('Water') || eTypes.includes('Bug')) ? 3.5 : 1.0;
+  } else if (ballId === 'diveball') {
+    const st = getCurrentStageMeta();
+    const bm = String(st.biome || st.bg || '');
+    ballMult = (bm.includes('lake') || bm.includes('coast')) ? 3.5 : 1.0;
+  } else if (ballId === 'nestball') {
+    const pLv = getActiveMon()?.level || 1;
+    ballMult = pLv > e.level ? Math.min(3.5, 1 + (pLv - e.level) * 0.25) : 1.0;
+  } else if (ballId === 'repeatball') {
+    ballMult = battleState.caughtMap && battleState.caughtMap[e.id] ? 3.5 : 1.0;
+  } else if (ballId === 'quickball') ballMult = (battleState.turnCount || 0) <= 1 ? 4.0 : 1.0;
   else if (ballId === 'duskball') {
     const st = getCurrentStageMeta();
     const hr = new Date().getHours();
-    ballMult = (st.bg === 'bg_cave' || hr >= 18 || hr < 6) ? 3.0 : 1.0;
+    const bm = String(st.biome || st.bg || '');
+    ballMult = (bm.includes('cave') || bm.includes('night') || hr >= 18 || hr < 6) ? 3.0 : 1.0;
   } else if (ballId === 'timerball') {
     ballMult = Math.min(4.0, 1 + (battleState.turnCount || 0) * 0.35);
   }
@@ -31460,22 +31504,38 @@ function finishPokemonCenterHeal() {
   syncBattleModeUI();
 }
 
-function buyMartItem(itemId) {
+function buyMartItem(itemId, qty = 1) {
   const item = MART_CATALOG.find(x => x.id === itemId);
-  if (!item || battleState.money < item.price || getBagTotalCount() >= getBagMaxCapacity()) return;
-  battleState.money -= item.price;
-  battleState.bag[itemId] = (battleState.bag[itemId] || 0) + 1;
+  const count = Math.max(1, Math.min(99, Number(qty) || 1));
+  const cur = Number(battleState.bag[itemId]) || 0;
+  const totalCost = item ? item.price * count : 0;
+  if (!item || battleState.money < totalCost || cur + count > 99) return;
+  battleState.money -= totalCost;
+  battleState.bag[itemId] = cur + count;
+  let bonusMsg = '';
+  if (itemId === 'pokeball' && count >= 10) {
+    battleState.bag.premierball = Math.min(99, (Number(battleState.bag.premierball) || 0) + 1);
+    bonusMsg = ' + แถม Premier Ball ฟรี 1 ลูก!';
+  }
   playBattleSfx('victory');
-  setBattleDialog(`ซื้อ ${item.name} แล้ว (เหลือ ₽${battleState.money})`);
+  setBattleDialog(`ซื้อ ${item.name} ×${count} แล้ว${bonusMsg} (เหลือ ₽${battleState.money})`);
   saveBattleState();
   syncBattleModeUI();
 }
 
-function grantRandomDrop(isGymOrLeague) {
-  if (getBagTotalCount() >= getBagMaxCapacity()) return '';
-  const pool = isGymOrLeague ? ['superPotion', 'hyperPotion', 'ultraball'] : ['potion', 'pokeball', 'greatball'];
+function grantRandomDrop(tier) {
+  const isWild = tier === 'wild';
+  if (isWild && Math.random() >= 0.30) return '';
+  const isGymOrLeague = tier === true || tier === 'gym';
+  const pool = isGymOrLeague
+    ? ['superPotion', 'hyperPotion', 'maxPotion', 'ultraball', 'quickball', 'ether', 'revive', 'fullHeal']
+    : (isWild
+      ? ['pokeball', 'pokeball', 'greatball', 'potion', 'freshWater', 'antidote']
+      : ['potion', 'superPotion', 'pokeball', 'greatball', 'netball', 'ether']);
   const dropId = pool[Math.floor(Math.random() * pool.length)];
-  battleState.bag[dropId] = (battleState.bag[dropId] || 0) + 1;
+  const cur = Number(battleState.bag[dropId]) || 0;
+  if (cur >= 99) return '';
+  battleState.bag[dropId] = cur + 1;
   const item = MART_CATALOG.find(x => x.id === dropId);
   return item ? item.name : dropId;
 }
@@ -32155,10 +32215,11 @@ function awardPartyBattleExp(baseExp, battleWon = false) {
     if (battleWon) {
       increasePokemonBond(m, idx === battleState.activePartyIdx ? POKEMON_BOND_GAIN.victory : POKEMON_BOND_GAIN.sharedVictory);
     }
+    const expMult = m.heldItem === 'luckyEgg' ? 1.5 : 1.0;
     if (idx === battleState.activePartyIdx) {
-      activeLeveled = awardBattleExp(m, baseExp, idx, battleWon);
+      activeLeveled = awardBattleExp(m, Math.round(baseExp * expMult), idx, battleWon);
     } else {
-      const share = Math.max(5, Math.round(baseExp * 0.5));
+      const share = Math.max(5, Math.round(baseExp * 0.5 * expMult));
       awardBattleExp(m, share, idx, battleWon);
       sharedCount++;
     }
@@ -32193,15 +32254,18 @@ function advanceStoryStageAfterWin() {
   }
   if (battleState.flyZoneId) {
     battleState.money += 90;
-    return ' (+₽90 · FLY)';
+    const drop = grantRandomDrop('wild');
+    return ` (+₽90 · FLY${drop ? `, ดรอป ${drop}` : ''})`;
   }
   if (battleState.farmingWild) {
     battleState.money += 90;
-    return ' (+₽90 · ฟาร์มป่า)';
+    const drop = grantRandomDrop('wild');
+    return ` (+₽90 · ฟาร์มป่า${drop ? `, ดรอป ${drop}` : ''})`;
   }
   if (getPokemonRegionProgress().cleared) {
     battleState.money += 90;
-    return ' (+₽90 · สำรวจ)';
+    const drop = grantRandomDrop('wild');
+    return ` (+₽90 · สำรวจ${drop ? `, ดรอป ${drop}` : ''})`;
   }
   if (battleState.badges.length >= reg.cities.length) {
     if (battleState.stageStep < reg.league.length - 1) {
@@ -32236,9 +32300,10 @@ function advanceStoryStageAfterWin() {
       recordCurrentZoneUnlocked();
       rewardMsg = ` ได้ ${city.gym.badge}! (+₽450${drop ? `, ได้ ${drop}` : ''})`;
     } else {
+      const drop = grantRandomDrop('wild');
       battleState.money += 90;
       battleState.stageStep++;
-      rewardMsg = ' (+₽90)';
+      rewardMsg = ` (+₽90${drop ? `, ดรอป ${drop}` : ''})`;
     }
   }
   return rewardMsg;
@@ -32273,22 +32338,31 @@ function unequipHeldItem(partyIdx) {
 function useBagItem(itemId) {
   const mon = getActiveMon();
   if (!mon || !battleState.bag[itemId] || battleState.bag[itemId] <= 0) return;
-  if (itemId === 'potion' || itemId === 'superPotion' || itemId === 'hyperPotion') {
-    const healAmt = itemId === 'potion' ? 30 : (itemId === 'superPotion' ? 70 : mon.maxHp);
+  const HP_HEALS = { potion: 30, freshWater: 50, sodaPop: 60, superPotion: 70, lemonade: 90, moomooMilk: 120, hyperPotion: 200, maxPotion: 9999, fullRestore: 9999 };
+  const STATUS_CURES = { antidote: ['PSN', 'ติดพิษ'], burnHeal: ['BRN', 'ไฟไหม้'], paralyzeHeal: ['PAR', 'อัมพาต'], awakening: ['SLP', 'หลับ'], iceHeal: ['FRZ', 'แช่แข็ง'] };
+  const ALL_BALLS = ['pokeball', 'premierball', 'greatball', 'ultraball', 'netball', 'diveball', 'nestball', 'repeatball', 'healball', 'luxuryball', 'quickball', 'duskball', 'timerball', 'masterball'];
+
+  if (HP_HEALS[itemId]) {
+    const healAmt = HP_HEALS[itemId] >= 9999 ? mon.maxHp : HP_HEALS[itemId];
     battleState.bag[itemId]--;
     mon.hp = Math.min(mon.maxHp, mon.hp + healAmt);
+    if (itemId === 'fullRestore') {
+      mon.status = null; mon.slpTurns = 0; mon.confused = false; mon.confuseTurns = 0;
+    }
     playBattleSfx('heal');
-    spawnBattleVfx('player', 'beam', `+${healAmt} HP`, false, true);
-    setBattleDialog(`ฟื้นฟู HP ให้ ${mon.name} แล้ว (${mon.hp}/${mon.maxHp})`);
+    spawnBattleVfx('player', 'beam', itemId === 'fullRestore' ? 'FULL RESTORE' : `+${Math.min(healAmt, mon.maxHp)} HP`, false, true);
+    setBattleDialog(`ฟื้นฟู${itemId === 'fullRestore' ? ' HP เต็มและล้างสถานะ' : ' HP '}ให้ ${mon.name} แล้ว (${mon.hp}/${mon.maxHp})`);
     saveBattleState();
     syncBattleModeUI();
-  } else if (itemId === 'antidote') {
-    if (mon.status !== 'PSN') return;
+  } else if (STATUS_CURES[itemId]) {
+    const [code, thLabel] = STATUS_CURES[itemId];
+    if (mon.status !== code) return;
     battleState.bag[itemId]--;
     mon.status = null;
+    if (code === 'SLP') mon.slpTurns = 0;
     playBattleSfx('heal');
-    spawnBattleVfx('player', 'beam', 'CURED PSN', false, true);
-    setBattleDialog(`ใช้ Antidote รักษาอาการติดพิษของ ${mon.name} แล้ว!`);
+    spawnBattleVfx('player', 'beam', `CURED ${code}`, false, true);
+    setBattleDialog(`รักษาอาการ${thLabel}ของ ${mon.name} แล้ว!`);
     saveBattleState();
     syncBattleModeUI();
   } else if (itemId === 'fullHeal') {
@@ -32303,16 +32377,16 @@ function useBagItem(itemId) {
     setBattleDialog(`ใช้ Full Heal ล้างสถานะผิดปกติทั้งหมดของ ${mon.name} แล้ว!`);
     saveBattleState();
     syncBattleModeUI();
-  } else if (itemId === 'revive') {
+  } else if (itemId === 'revive' || itemId === 'maxRevive') {
     const fainted = battleState.party.find(m => m.hp <= 0);
     if (!fainted) return;
     battleState.bag[itemId]--;
     ensureMonStats(fainted);
-    fainted.hp = Math.max(1, Math.round(fainted.maxHp * 0.5));
+    fainted.hp = itemId === 'maxRevive' ? fainted.maxHp : Math.max(1, Math.round(fainted.maxHp * 0.5));
     fainted.status = null;
     fainted.slpTurns = 0;
     playBattleSfx('heal');
-    setBattleDialog(`ใช้ Revive ชุบชีวิต ${fainted.name} แล้ว (${fainted.hp}/${fainted.maxHp} HP)!`);
+    setBattleDialog(`ใช้ ${itemId === 'maxRevive' ? 'Max Revive' : 'Revive'} ชุบชีวิต ${fainted.name} แล้ว (${fainted.hp}/${fainted.maxHp} HP)!`);
     saveBattleState();
     syncBattleModeUI();
   } else if (itemId === 'xAttack') {
@@ -32333,25 +32407,63 @@ function useBagItem(itemId) {
     setBattleDialog(`ใช้ X Defense! ${mon.name} Stage DEF/Sp.DEF เป็น ${r.level >= 0 ? '+' : ''}${r.level} ตลอดการสู้!`);
     saveBattleState();
     syncBattleModeUI();
-  } else if (itemId === 'ether') {
+  } else if (itemId === 'xSpeed') {
+    battleState.bag[itemId]--;
+    const r = changeStatStage(mon, 'spd', 2);
+    playBattleSfx('heal');
+    spawnBattleVfx('player', 'bolt', `SPD +${r.level}`, false, true);
+    setBattleDialog(`ใช้ X Speed! ${mon.name} Stage SPD เพิ่มเป็น +${r.level}!`);
+    saveBattleState();
+    syncBattleModeUI();
+  } else if (itemId === 'xAccuracy') {
+    battleState.bag[itemId]--;
+    mon.accBoost = Math.min(40, (mon.accBoost || 0) + 20);
+    playBattleSfx('heal');
+    spawnBattleVfx('player', 'beam', `ACC +${mon.accBoost}%`, false, true);
+    setBattleDialog(`ใช้ X Accuracy! ความแม่นยำของ ${mon.name} เพิ่ม +20%!`);
+    saveBattleState();
+    syncBattleModeUI();
+  } else if (itemId === 'direHit') {
+    battleState.bag[itemId]--;
+    mon.nextCritGuaranteed = true;
+    playBattleSfx('heal');
+    spawnBattleVfx('player', 'bolt', 'CRIT READY!', false, true);
+    setBattleDialog(`ใช้ Dire Hit! การโจมตีครั้งถัดไปของ ${mon.name} การันตี Critical Hit!`);
+    saveBattleState();
+    syncBattleModeUI();
+  } else if (itemId === 'ether' || itemId === 'maxEther') {
     const moves = getMonMoves(mon);
     const mv = moves[mon.selectedMoveIdx || 0] || moves[0];
     if (!mv || mv.pp >= mv.maxPp) { setBattleDialog(`${mv ? mv.name : 'ท่านี้'} PP เต็มอยู่แล้ว`); return; }
     battleState.bag[itemId]--;
-    mv.pp = Math.min(mv.maxPp, (mv.pp || 0) + 10);
+    mv.pp = itemId === 'maxEther' ? mv.maxPp : Math.min(mv.maxPp, (mv.pp || 0) + 10);
     playBattleSfx('heal');
-    spawnBattleVfx('player', 'beam', '+10 PP', false, true);
-    setBattleDialog(`ใช้ Ether! ฟื้น PP ให้ ${mv.name} (${mv.pp}/${mv.maxPp}) แล้ว!`);
+    spawnBattleVfx('player', 'beam', itemId === 'maxEther' ? 'MAX PP' : '+10 PP', false, true);
+    setBattleDialog(`ใช้ ${itemId === 'maxEther' ? 'Max Ether' : 'Ether'}! ฟื้น PP ให้ ${mv.name} (${mv.pp}/${mv.maxPp}) แล้ว!`);
     saveBattleState();
     syncBattleModeUI();
-  } else if (itemId === 'elixir') {
+  } else if (itemId === 'elixir' || itemId === 'maxElixir') {
     const moves = getMonMoves(mon);
     if (!moves.some(m => m.pp < m.maxPp)) { setBattleDialog(`${mon.name} PP เต็มทุกท่าอยู่แล้ว`); return; }
     battleState.bag[itemId]--;
-    moves.forEach(m => { m.pp = m.maxPp; });
+    moves.forEach(m => { m.pp = itemId === 'maxElixir' ? m.maxPp : Math.min(m.maxPp, (m.pp || 0) + 10); });
     playBattleSfx('heal');
-    spawnBattleVfx('player', 'beam', 'MAX PP', false, true);
-    setBattleDialog(`ใช้ Elixir! ฟื้น PP เต็มทุกท่าให้ ${mon.name} แล้ว!`);
+    spawnBattleVfx('player', 'beam', 'PP RESTORED', false, true);
+    setBattleDialog(`ใช้ ${itemId === 'maxElixir' ? 'Max Elixir' : 'Elixir'}! ฟื้น PP ให้ ${mon.name} แล้ว!`);
+    saveBattleState();
+    syncBattleModeUI();
+  } else if (itemId === 'ppUp') {
+    const moves = getMonMoves(mon);
+    const mv = moves[mon.selectedMoveIdx || 0] || moves[0];
+    if (!mv) return;
+    if ((mv.ppUpBonus || 0) >= 6) { setBattleDialog(`${mv.name} ใช้ PP Up เต็มขีดจำกัดแล้ว (+6)`); return; }
+    battleState.bag[itemId]--;
+    mv.ppUpBonus = (mv.ppUpBonus || 0) + 2;
+    mv.maxPp = (mv.maxPp || 15) + 2;
+    mv.pp = Math.min(mv.maxPp, (mv.pp || 0) + 2);
+    playBattleSfx('victory');
+    spawnBattleVfx('player', 'beam', 'MAX PP +2', false, true);
+    setBattleDialog(`ใช้ PP Up! เพิ่ม Max PP ถาวรของ ${mv.name} เป็น ${mv.maxPp} แล้ว!`);
     saveBattleState();
     syncBattleModeUI();
   } else if (itemId === 'rareCandy') {
@@ -32369,7 +32481,7 @@ function useBagItem(itemId) {
     setBattleDialog(`ใช้ Rare Candy! ${mon.name} อัปเป็น Lv.${mon.level}!`);
     saveBattleState();
     syncBattleModeUI();
-  } else if (['pokeball', 'greatball', 'ultraball', 'quickball', 'duskball', 'timerball', 'masterball'].includes(itemId)) {
+  } else if (ALL_BALLS.includes(itemId)) {
     const e = battleState.enemy;
     if (!e || e.kind !== 'wild' || e.hp <= 0 || e.captured || _battleCatchInProgress) return;
     _battleCatchInProgress = e;
@@ -32379,7 +32491,12 @@ function useBagItem(itemId) {
     const totalShakes = caught ? 3 : (1 + Math.floor(Math.random() * 3));
     const eSprite = document.getElementById('battleEnemySprite');
     const pokeballFx = document.getElementById('battlePokeballFx');
-    const ballSlugMap = { pokeball: 'poke-ball', greatball: 'great-ball', ultraball: 'ultra-ball', quickball: 'quick-ball', duskball: 'dusk-ball', timerball: 'timer-ball', masterball: 'master-ball' };
+    const ballSlugMap = {
+      pokeball: 'poke-ball', premierball: 'premier-ball', greatball: 'great-ball', ultraball: 'ultra-ball',
+      netball: 'net-ball', diveball: 'dive-ball', nestball: 'nest-ball', repeatball: 'repeat-ball',
+      healball: 'heal-ball', luxuryball: 'luxury-ball', quickball: 'quick-ball', duskball: 'dusk-ball',
+      timerball: 'timer-ball', masterball: 'master-ball'
+    };
     if (pokeballFx) {
       pokeballFx.src = ITEM_ICON(ballSlugMap[itemId] || 'poke-ball');
       pokeballFx.className = 'battle-pokeball-fx throwing';
@@ -32454,6 +32571,7 @@ function useBagItem(itemId) {
         prefetchPokeApiMovesForId(e.id, e.type);
         const newMon = ensureMonStats({ id: e.id, starterId: null, name: e.name, type: e.type, level: e.level, exp: 0, isStarter: false, isShiny: !!e.isShiny });
         newMon.hp = newMon.maxHp;
+        if (itemId === 'luxuryball' && typeof increasePokemonBond === 'function') increasePokemonBond(newMon, 60);
         const dest = (battleState.party.length < 6) ? 'ทีมปัจจุบัน' : 'PC Box';
         if (battleState.party.length < 6) battleState.party.push(newMon);
         else battleState.pcBox.push(newMon);
@@ -32529,7 +32647,7 @@ function onBattleModeAnswer(isCorrect, question) {
     battleState.turnCount = (battleState.turnCount || 0) + 1;
     battleState.totalCorrect++;
     battleState.streak++;
-    battleState.money += 50;
+    battleState.money += (mon.heldItem === 'amuletCoin' ? 100 : 50);
     ensureMonStats(mon);
     increasePokemonBond(mon, POKEMON_BOND_GAIN.correct);
 
@@ -32580,7 +32698,7 @@ function onBattleModeAnswer(isCorrect, question) {
     if (move && typeof move.pp === 'number' && move.pp > 0) move.pp--;
 
     // Accuracy Check
-    if (Math.random() * 100 >= (move.acc || 100)) {
+    if (Math.random() * 100 >= Math.min(100, (move.acc || 100) + (mon.accBoost || 0))) {
       triggerBattleAnim(pSprite, 'anim-lunge-right');
       playBattleSfx('launch');
       awardPartyBattleExp(15);
@@ -32654,8 +32772,12 @@ function onBattleModeAnswer(isCorrect, question) {
 
     const dc = getMoveDamageClass(move);
     const isSpec = dc === 'special';
-    const isCrit = !!mon.nextCritGuaranteed || Math.random() < 0.2;
-    const buffMult = mon.nextDmgMult || 1;
+    const critChance = 0.2 + (mon.heldItem === 'scopeLens' ? 0.2 : 0);
+    const isCrit = !!mon.nextCritGuaranteed || Math.random() < critChance;
+    const heldDmgMult = (mon.heldItem === 'lifeOrb' ? 1.3 : 1.0)
+      * (!isSpec && mon.heldItem === 'choiceBand' ? 1.35 : 1.0)
+      * (isSpec && mon.heldItem === 'choiceSpecs' ? 1.35 : 1.0);
+    const buffMult = (mon.nextDmgMult || 1) * heldDmgMult;
     const brnAtkMult = (!isSpec && mon.status === 'BRN') ? 0.8 : 1.0;
     mon.nextCritGuaranteed = false;
     mon.nextDmgMult = 1;
@@ -32712,7 +32834,17 @@ function onBattleModeAnswer(isCorrect, question) {
         if (applyStatusToTarget(mon, 'PAR')) statusNote += ` · Static ทำให้ ${mon.name} ติด PAR!`;
       }
       const dotNote = e.hp > 0 ? processEndOfTurnStatus(e, 'enemy') : '';
-      const selfItemNote = mon.hp > 0 ? processHeldBerryAndLeftovers(mon, 'player') : '';
+      let selfItemNote = mon.hp > 0 ? processHeldBerryAndLeftovers(mon, 'player') : '';
+      if (dmg > 0 && mon.hp > 0 && mon.heldItem === 'shellBell') {
+        const drain = Math.max(2, Math.round(dmg * 0.12));
+        mon.hp = Math.min(mon.maxHp, mon.hp + drain);
+        selfItemNote += ` · Shell Bell +${drain} HP`;
+      }
+      if (dmg > 0 && mon.hp > 0 && mon.heldItem === 'lifeOrb') {
+        const recoil = Math.max(2, Math.round(mon.maxHp * 0.1));
+        mon.hp = Math.max(1, mon.hp - recoil);
+        selfItemNote += ` · Life Orb -${recoil} HP`;
+      }
 
       // Enemy Trainer Mid-Battle Buff when HP < 40%
       if (e.hp > 0 && e.kind !== 'wild' && !e.midBuffUsed && (e.hp / e.maxHp) < 0.4) {
