@@ -294,6 +294,20 @@
 .pk-item-detail > .pk-item-sprite { width: clamp(45px, 10cqw, 82px); height: clamp(45px, 10cqw, 82px); }
 .pk-item-detail h4 { font-size: clamp(17px, 3cqw, 23px); }
 .pk-item-detail p { color: var(--pk-muted); font-size: 13px; }
+.pk-evolution-target { display: grid; gap: 4px; margin-top: 6px; color: var(--pk-ink); font-size: 13px; }
+.pk-evolution-target select { width: 100%; min-width: 0; min-height: 40px; padding: 5px 7px; border: 1px solid #a9c8e8; border-radius: 8px; color: var(--pk-ink); background: #f0f7ff; font: inherit; }
+.pk-bond-panel { display: grid; gap: 6px; padding: 9px 12px; border: 1px solid #ead0e2; border-radius: 12px; background: #fff5fb; }
+.pk-bond-copy { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+.pk-bond-copy strong { display: inline-flex; align-items: center; gap: 4px; color: #912d67; }
+.pk-bond-panel small, .pk-evo-option small { color: var(--pk-muted); font-size: 12px; }
+.pk-evolution-panel summary, .pk-evo-option { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.pk-evolution-panel summary { cursor: pointer; }
+.pk-evolution-panel summary > span { display: inline-flex; align-items: center; gap: 4px; }
+.pk-evolution-panel ul { display: grid; gap: 5px; padding: 0; margin: 8px 0 0; list-style: none; }
+.pk-evo-option { padding: 7px 9px; border: 1px solid #cadaee; border-radius: 9px; }
+.pk-evo-option > div { display: grid; gap: 3px; min-width: 0; }
+.pk-evo-state { font-size: 12px; color: var(--pk-muted); }
+.pk-evo-state.ready { color: #17643d; font-weight: 700; }
 .pk-center, .pk-team-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
 .pk-center > span > span { color: var(--pk-muted); font-size: 13px; }
 

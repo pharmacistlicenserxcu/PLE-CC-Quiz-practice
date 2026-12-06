@@ -6948,6 +6948,19 @@
       image-rendering: pixelated;
       animation: evoGlowPulse 0.7s ease-in-out infinite;
     }
+    dialog.battle-evo-overlay {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: min(92vw, 420px);
+      max-width: none;
+      max-height: calc(100dvh - 24px);
+      box-sizing: border-box;
+      border: 2px solid #93c5fd;
+      border-radius: 22px;
+      overflow-wrap: anywhere;
+    }
+    dialog.battle-evo-overlay::backdrop { background: rgba(8, 20, 42, 0.64); }
     .battle-evo-overlay.is-evolving { background:radial-gradient(circle at center,rgba(250,204,21,.97),rgba(37,99,235,.96) 58%,rgba(15,23,42,.98)); }
     .battle-evo-overlay.is-evolving .battle-evo-sprite { animation:evolutionTransform 1.15s ease-in-out infinite; }
     .battle-evo-overlay.is-evolving #battleEvoActions { visibility:hidden; }
@@ -8563,7 +8576,7 @@
           </div>
 
           <!-- Evolution Animation Overlay -->
-          <div class="battle-evo-overlay" id="battleEvoOverlay">
+          <dialog class="battle-evo-overlay" id="battleEvoOverlay" aria-labelledby="battleEvoTitle" aria-describedby="battleEvoDesc" oncancel="event.preventDefault(); confirmPendingEvolution(false)">
             <div style="font-size:15px; font-weight:700; color:#fde047;" id="battleEvoTitle">กำลังจะวิวัฒนาการ!</div>
             <img class="battle-evo-sprite" id="battleEvoSprite" src="" alt="Evolution">
             <div style="font-size:13px; color:#e2e8f0;" id="battleEvoDesc">ต้องการให้วิวัฒนาการเป็นร่างใหม่หรือไม่?</div>
@@ -8571,7 +8584,7 @@
               <button type="button" class="battle-heal-btn" style="background:#16a34a; border-color:#86efac;" onclick="confirmPendingEvolution(true)">วิวัฒนาการ</button>
               <button type="button" class="battle-heal-btn" style="background:#334155; border-color:#94a3b8;" onclick="confirmPendingEvolution(false)">ยกเลิก</button>
             </div>
-          </div>
+          </dialog>
 
           <!-- Move Learner Overlay (Max 4 Moves) -->
           <div class="battle-movelearn-overlay" id="battleMoveLearnOverlay">
@@ -26720,6 +26733,7 @@ updateDbTimestampUI();
 
 <script src="assets/pokemon-cloud.js"></script>
 <script src="assets/pokemon-mode.js"></script>
+<script src="assets/pokemon-evolution.js"></script>
 <script>
 let _wpTrackFilter = 'all';
 let _wpMistakeFilter = 'current'; // 'current' | 'ever'
@@ -27267,13 +27281,15 @@ const MART_CATALOG = [
   { id: 'sitrusBerry', name: 'Sitrus Berry', slug: 'sitrus-berry', desc: '[ถือ] ฟื้น +50% HP อัตโนมัติเมื่อเลือด ≤ 50%', price: 900, held: true },
   { id: 'leftovers', name: 'Leftovers', slug: 'leftovers', desc: '[ถือ] ฟื้น HP 1/16 ทุกเทิร์นที่โจมตี', price: 2500, held: true },
   { id: 'focusSash', name: 'Focus Sash', slug: 'focus-sash', desc: '[ถือ] รอดตายเหลือ 1 HP เมื่อโดนตีทีเดียวตายจากเต็มหลอด', price: 1800, held: true },
+  { id: 'sootheBell', name: 'Soothe Bell', slug: 'soothe-bell', desc: '[ถือ] เพิ่ม Bond ที่ได้รับ 50% (ปัดขึ้น)', price: 900, held: true },
   { id: 'pokeball', name: 'Poké Ball', slug: 'poke-ball', desc: 'จับ Pokémon ป่า (1.0x)', price: 100 },
   { id: 'greatball', name: 'Great Ball', slug: 'great-ball', desc: 'โอกาสจับ 1.5x', price: 300 },
   { id: 'ultraball', name: 'Ultra Ball', slug: 'ultra-ball', desc: 'โอกาสจับ 2.0x', price: 600 },
   { id: 'quickball', name: 'Quick Ball', slug: 'quick-ball', desc: 'จับเทิร์นแรก (Turn 1) แรงขึ้น 4.0x!', price: 1000 },
   { id: 'duskball', name: 'Dusk Ball', slug: 'dusk-ball', desc: 'ในถ้ำหรือกลางคืน (18:00–05:59) แรงขึ้น 3.0x!', price: 1000 },
   { id: 'timerball', name: 'Timer Ball', slug: 'timer-ball', desc: 'ยิ่งสู้นานโอกาสจับยิ่งสูง (สูงสุด 4.0x)', price: 1000 },
-  { id: 'masterball', name: 'Master Ball', slug: 'master-ball', desc: 'จับติด 100% ไม่มีพลาด!', price: 50000 }
+  { id: 'masterball', name: 'Master Ball', slug: 'master-ball', desc: 'จับติด 100% ไม่มีพลาด!', price: 50000 },
+  ...EVOLUTION_STONE_CATALOG
 ];
 
 // Authentic Move Dex (All 18 Types + Status/Support/Buff/Heal)
@@ -27438,6 +27454,13 @@ const BATTLE_BGM_TRACKS = {
   purple_violet: { file: './assets/chaos_purple/bgm/violet_city.mid', label: 'Purple Chaos · Violet City', format: 'midi' }
 };
 
+const BATTLE_BGM_POOLS = {
+  wild: ['wild', 'route', 'frlg_route1_adv', 'route_100', 'dppt_route_201'],
+  trainer: ['wild', 'pokemon_classic', 'frlg_gym_guitar', 'pokemon_theme_classic'],
+  gym: ['gym', 'frlg_gym', 'frlg_gym_guitar', 'frlg_gym_piano', 'frlg_gym_theme_piano', 'crystal_gym'],
+  league: ['league', 'gym', 'frlg_gym', 'crystal_gym']
+};
+
 const POKEAPI_EVO_CACHE_KEY = 'ple_pokeapi_evo_cache_v1';
 const POKEAPI_MOVES_CACHE_KEY = 'ple_pokeapi_moves_cache_v2';
 const POKEAPI_MOVE_DETAIL_CACHE_KEY = 'ple_pokeapi_move_detail_v1';
@@ -27490,6 +27513,8 @@ let battleState = {
 };
 
 let _pendingEvolution = null;
+const _queuedEvolutions = new Map();
+let _queuedEvolutionTimer = null;
 let _pendingMoveLearn = null;
 let moveRelearnSelection = null;
 const MOVE_RELEARN_PRICE = 1500;
@@ -27556,7 +27581,9 @@ const _bgmParsedCache = {};
 let _currentBgmTrackKey = null;
 let _bgmNextTick = 0;
 let _bgmNextTickTime = 0;
-let _bgmLoadingTrackKey = null;
+let _bgmLoadRequest = null;
+let _autoBattleBgm = null;
+const _lastBattleBgmByMode = new Map();
 let _cutinTimer = null;
 let _cutsceneTimer = null;
 let _routeToastTimer = null;
@@ -27687,6 +27714,11 @@ function ensureMonTraits(mon) {
   if (!mon.ivs || typeof mon.ivs !== 'object') {
     const r = () => Math.floor(Math.random() * 32);
     mon.ivs = { hp: r(), atk: r(), def: r(), spAtk: r(), spDef: r(), spd: r() };
+  }
+  mon.friendship = getPokemonBond(mon);
+  // Kirlia and Snorunt have an even gender ratio. Their saved IV keeps old saves consistent.
+  if ([281, 361].includes(Number(mon.id)) && !['male', 'female'].includes(mon.gender)) {
+    mon.gender = Number(mon.ivs.hp) % 2 === 0 ? 'male' : 'female';
   }
   if (!mon.ability) {
     mon.ability = assignMonAbility(mon.id, mon.type);
@@ -28193,7 +28225,14 @@ function toggleBattleFastMode() {
 
 function resetBattleStateDefaults() {
   resetPokemonMenuSession();
+  dismissEvolutionPrompt();
+  _queuedEvolutions.clear();
+  clearTimeout(_queuedEvolutionTimer);
+  _queuedEvolutionTimer = null;
   _pendingEnemyReplacement = null;
+  stopBattleBgm();
+  _autoBattleBgm = null;
+  _lastBattleBgmByMode.clear();
   battleState.enabled = false;
   battleState.layoutMode = 'stacked';
   battleState.muted = false;
@@ -28315,6 +28354,7 @@ function loadBattleState() {
   if (battleState.starterChosen && !battleState.enemy) {
     spawnCurrentStageEnemy(false, false);
   } else if (battleState.enemy) {
+    selectAutoBattleBgm(getCurrentStageMeta());
     updateBattleBgmTheme();
   }
   refreshPokemonAchievements(true);
@@ -28903,7 +28943,6 @@ function toggleBattleCutscenes() {
 function resetBattleAccountSave() {
   if (!confirm('ต้องการรีเซ็ตเซฟเกม Pokémon กลับเป็น Lv.1 และ ₽300 หรือไม่? (ประวัติการทำข้อสอบทั้งหมดจะยังคงอยู่เหมือนเดิม)')) return;
   try { localStorage.removeItem(getBattleStorageKey()); } catch (e) {}
-  stopBattleBgm();
   const keepEnabled = battleState.enabled;
   resetBattleStateDefaults();
   battleState.enabled = keepEnabled;
@@ -28914,6 +28953,7 @@ function resetBattleAccountSave() {
 function spawnCurrentStageEnemy(playCry = true, autosave = true) {
   battleState.turnCount = 0;
   const stage = getCurrentStageMeta();
+  if (battleState.starterChosen) selectAutoBattleBgm(stage);
   const activeMon = getActiveMon();
   if (activeMon) activeMon.stages = createEmptyStages();
   if (stage.mode === 'wild') {
@@ -29107,6 +29147,22 @@ function playPokemonCry(id) {
   } catch (_) { audio.dataset.pokemonCryPendingPlay = 'false'; }
 }
 
+function selectAutoBattleBgm(stage) {
+  // Wild stages share a city's theme. Each League opponent gets a separate theme.
+  const matchup = stage.mode === 'league' ? stage.foe.title : stage.cityIdx;
+  const key = [battleState.season, stage.regionIdx, stage.mode, matchup].join(':');
+  if (_autoBattleBgm?.key === key) return _autoBattleBgm.track;
+
+  const pool = BATTLE_BGM_POOLS[stage.mode];
+  const previousTrack = _autoBattleBgm?.track;
+  const previousModeTrack = _lastBattleBgmByMode.get(stage.mode);
+  const choices = pool.filter(track => track !== previousTrack && track !== previousModeTrack);
+  const track = choices[Math.floor(Math.random() * choices.length)];
+  _autoBattleBgm = { key, track };
+  _lastBattleBgmByMode.set(stage.mode, track);
+  return track;
+}
+
 function resolveDesiredBgmTrack() {
   if (battleState.bgmTrackMode && battleState.bgmTrackMode !== 'auto' && BATTLE_BGM_TRACKS[battleState.bgmTrackMode]) {
     return battleState.bgmTrackMode;
@@ -29114,11 +29170,8 @@ function resolveDesiredBgmTrack() {
   if (!battleState.starterChosen) return 'title';
   if (battleState.activeTab === 'mart') return 'center';
   if (battleState.activeTab === 'trainer') return 'town';
-  const stage = getCurrentStageMeta();
-  if (stage.mode === 'league') return 'league';
-  if (stage.mode === 'gym' || stage.mode === 'trainer') return 'gym';
-  if (battleState.activeTab === 'pokemon' || battleState.activeTab === 'bag') return 'route';
-  return 'wild';
+  if (!_autoBattleBgm) selectAutoBattleBgm(getCurrentStageMeta());
+  return _autoBattleBgm.track;
 }
 
 function parseBgmMidi(buffer, label) {
@@ -29284,21 +29337,23 @@ async function startBattleBgm(trackKey) {
     return;
   }
   if (_bgmInterval && _currentBgmTrackKey === desired) return;
-  if (_bgmLoadingTrackKey === desired) return;
+  if (_bgmLoadRequest?.track === desired) return;
   stopBattleBgm();
-  _bgmLoadingTrackKey = desired;
+  const request = { track: desired };
+  _bgmLoadRequest = request;
 
   try {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) { _bgmLoadingTrackKey = null; return; }
+    if (!AudioCtx) return;
     if (!_battleAudioCtx) _battleAudioCtx = new AudioCtx();
     if (_battleAudioCtx.state === 'suspended') _battleAudioCtx.resume().catch(() => {});
 
     const track = await loadBgmTrackJson(desired);
-    _bgmLoadingTrackKey = null;
+    if (_bgmLoadRequest !== request) return;
     if (!battleState.bgmEnabled || !battleState.enabled || (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam')) return;
-    if (desired !== resolveDesiredBgmTrack()) {
-      startBattleBgm(resolveDesiredBgmTrack());
+    const currentDesired = resolveDesiredBgmTrack();
+    if (desired !== currentDesired) {
+      startBattleBgm(currentDesired);
       return;
     }
 
@@ -29328,11 +29383,14 @@ async function startBattleBgm(trackKey) {
       }
     }, 50);
   } catch (e) {
-    _bgmLoadingTrackKey = null;
+    // A later context or the music toggle can retry unavailable audio.
+  } finally {
+    if (_bgmLoadRequest === request) _bgmLoadRequest = null;
   }
 }
 
 function stopBattleBgm() {
+  _bgmLoadRequest = null;
   if (_bgmInterval) { clearInterval(_bgmInterval); _bgmInterval = null; }
   _currentBgmTrackKey = null;
 }
@@ -30897,7 +30955,7 @@ function grantRandomDrop(isGymOrLeague) {
   return item ? item.name : dropId;
 }
 
-function getNextEvoTarget(mon) {
+function getNextEvoTarget(mon, leveledUp = false) {
   if (!mon) return null;
   if (mon.isStarter) {
     const base = REGIONAL_STARTERS.find(s => s.id === mon.starterId);
@@ -30907,6 +30965,12 @@ function getNextEvoTarget(mon) {
       return null;
     }
   }
+  const rules = getEvolutionRulesForMon(mon);
+  if (rules.length) {
+    const rule = rules.find(entry => !entry.itemId && (entry.minBond == null || leveledUp) &&
+      getEvolutionRuleStatus(mon, entry).eligible);
+    return rule ? { id: rule.toId, name: rule.toName, type: rule.toType } : null;
+  }
   const evo = _pokeEvoCache[mon.id];
   if (evo && evo.toId && mon.level >= evo.lv) {
     return { id: evo.toId, name: evo.toName, lv: evo.lv };
@@ -30915,31 +30979,69 @@ function getNextEvoTarget(mon) {
 }
 
 function showEvolutionPrompt(partyIdx, mon, target) {
-  _pendingEvolution = { partyIdx, fromId: mon.id, fromName: mon.name, toId: target.id, toName: target.name, toLv: target.lv };
+  if (_pendingEvolution || battleState.party[partyIdx] !== mon) return false;
   const overlay = document.getElementById('battleEvoOverlay');
   const sprite = document.getElementById('battleEvoSprite');
   const title = document.getElementById('battleEvoTitle');
   const desc = document.getElementById('battleEvoDesc');
-  if (!overlay || !sprite) return;
+  if (!overlay || !sprite) return false;
+  _pendingEvolution = { mon, fromId: mon.id, fromName: mon.name, target };
+  if (overlay.parentElement !== document.body) document.body.append(overlay);
   title.textContent = `${mon.name} กำลังจะวิวัฒนาการ!`;
-  desc.textContent = `ต้องการให้เปลี่ยนร่างเป็น ${target.name} หรือไม่?`;
-  sprite.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${mon.id}.png`;
+  desc.textContent = target.itemId
+    ? `ใช้ ${target.itemName} 1 ชิ้น เพื่อวิวัฒนาการเป็น ${target.name}?`
+    : `ต้องการให้เปลี่ยนร่างเป็น ${target.name} หรือไม่?`;
+  setPokemonSpriteWithFallback(sprite, mon.id, false, mon.isShiny);
   overlay.classList.add('show');
+  overlay.showModal();
   playBattleSfx('heal');
+  return true;
+}
+
+function dismissEvolutionPrompt() {
+  const overlay = document.getElementById('battleEvoOverlay');
+  _pendingEvolution = null;
+  overlay?.classList.remove('show', 'is-evolving');
+  if (overlay?.open) overlay.close();
+}
+
+function showNextEvolutionPrompt() {
+  if (_pendingEvolution || !battleState.enabled) return;
+  for (const [mon, target] of _queuedEvolutions) {
+    _queuedEvolutions.delete(mon);
+    const idx = battleState.party.indexOf(mon);
+    if (idx >= 0 && mon.id === target.fromId && mon.declinedEvoLv !== mon.level &&
+        showEvolutionPrompt(idx, mon, target)) return;
+  }
+}
+
+function queueEvolutionPrompt(mon, target) {
+  _queuedEvolutions.set(mon, { ...target, fromId: mon.id });
+  if (_queuedEvolutionTimer !== null) return;
+  _queuedEvolutionTimer = setTimeout(() => {
+    _queuedEvolutionTimer = null;
+    showNextEvolutionPrompt();
+  }, 650);
+}
+
+function isPendingEvolutionValid(pending) {
+  const { mon, fromId, target } = pending;
+  if (!battleState.party.includes(mon) || mon.id !== fromId) return false;
+  return !target.itemId || (Number(battleState.bag[target.itemId]) > 0 &&
+    getEvolutionRuleStatus(mon, target.rule).eligible);
 }
 
 function confirmPendingEvolution(accept) {
   const overlay = document.getElementById('battleEvoOverlay');
-  if (!_pendingEvolution) return;
+  if (!_pendingEvolution || !overlay || overlay.classList.contains('is-evolving')) return;
   const pending = _pendingEvolution;
-  const mon = battleState.party[pending.partyIdx];
-  if (!mon) {
-    if (overlay) overlay.classList.remove('show', 'is-evolving');
-    _pendingEvolution = null;
+  const { mon, target } = pending;
+  if (!isPendingEvolutionValid(pending)) {
+    dismissEvolutionPrompt();
+    showNextEvolutionPrompt();
     return;
   }
   if (accept) {
-    if (!overlay || overlay.classList.contains('is-evolving')) return;
     const sprite = document.getElementById('battleEvoSprite');
     const title = document.getElementById('battleEvoTitle');
     const desc = document.getElementById('battleEvoDesc');
@@ -30949,14 +31051,28 @@ function confirmPendingEvolution(accept) {
     playBattleSfx('victory');
     setTimeout(() => {
       if (_pendingEvolution !== pending || !sprite) return;
-      sprite.src = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pending.toId}.png`;
-      if (title) title.textContent = `วิวัฒนาการเป็น ${pending.toName} สำเร็จ!`;
+      setPokemonSpriteWithFallback(sprite, target.id, false, mon.isShiny);
+      if (title) title.textContent = `วิวัฒนาการเป็น ${target.name} สำเร็จ!`;
       if (desc) desc.textContent = 'รูปร่างใหม่พร้อมออกผจญภัยแล้ว';
     }, 650);
     setTimeout(() => {
       if (_pendingEvolution !== pending) return;
-      mon.id = pending.toId;
-      mon.name = pending.toName;
+      if (!isPendingEvolutionValid(pending)) {
+        dismissEvolutionPrompt();
+        showNextEvolutionPrompt();
+        return;
+      }
+      if (target.itemId) battleState.bag[target.itemId]--;
+      mon.id = target.id;
+      mon.name = target.name;
+      const types = _pokedexStatsDb?.[target.id]?.t;
+      if (types?.length) {
+        mon.types = [...types];
+        mon.type = types[0];
+      } else {
+        delete mon.types;
+        mon.type = target.type || mon.type;
+      }
       battleState.achievements.evolutions++;
       ensureMonStats(mon);
       mon.hp = mon.maxHp;
@@ -30966,19 +31082,19 @@ function confirmPendingEvolution(accept) {
       prefetchPokeApiMovesForId(mon.id, mon.type);
       playPokemonCry(mon.id);
       setBattleDialog(`ยินดีด้วย! ${pending.fromName} วิวัฒนาการเป็น ${mon.name} แล้ว!`);
-      overlay.classList.remove('show', 'is-evolving');
-      _pendingEvolution = null;
+      dismissEvolutionPrompt();
       saveBattleState();
       syncBattleModeUI();
+      showNextEvolutionPrompt();
     }, 1750);
     return;
   }
-  if (overlay) overlay.classList.remove('show', 'is-evolving');
-  mon.declinedEvoLv = mon.level;
-  setBattleDialog(`${mon.name} ยกเลิกการวิวัฒนาการในเลเวลนี้`);
-  _pendingEvolution = null;
+  dismissEvolutionPrompt();
+  if (!target.itemId) mon.declinedEvoLv = mon.level;
+  setBattleDialog(target.itemId ? `ยังไม่ได้ใช้ ${target.itemName}` : `${mon.name} ยกเลิกการวิวัฒนาการในเลเวลนี้`);
   saveBattleState();
   syncBattleModeUI();
+  showNextEvolutionPrompt();
 }
 
 function openMonZoomModal(source, idx) {
@@ -31098,6 +31214,7 @@ function awardBattleExp(mon, gainedExp, partyIdx) {
     mon.level = Math.min(cap, mon.level + 1);
     ensureMonStats(mon);
     mon.hp = mon.maxHp;
+    increasePokemonBond(mon, POKEMON_BOND_GAIN.level);
     leveledUp = true;
 
     apiMoves.forEach(entry => {
@@ -31128,20 +31245,23 @@ function awardBattleExp(mon, gainedExp, partyIdx) {
   if (mon.level >= cap) {
     mon.exp = Math.min(mon.exp, Math.max(0, getBattleExpNeeded(cap) - 1));
   }
-  const evoTarget = getNextEvoTarget(mon);
+  const evoTarget = getNextEvoTarget(mon, leveledUp);
   if (evoTarget && mon.declinedEvoLv !== mon.level) {
-    setTimeout(() => showEvolutionPrompt(partyIdx, mon, evoTarget), 650);
+    queueEvolutionPrompt(mon, evoTarget);
   } else if (pendingNewMove && partyIdx === battleState.activePartyIdx) {
     setTimeout(() => showMoveLearnOverlay(partyIdx, mon, pendingNewMove), 700);
   }
   return leveledUp;
 }
 
-function awardPartyBattleExp(baseExp) {
+function awardPartyBattleExp(baseExp, battleWon = false) {
   let activeLeveled = false;
   let sharedCount = 0;
   battleState.party.forEach((m, idx) => {
     if (!m || m.hp <= 0) return;
+    if (battleWon) {
+      increasePokemonBond(m, idx === battleState.activePartyIdx ? POKEMON_BOND_GAIN.victory : POKEMON_BOND_GAIN.sharedVictory);
+    }
     if (idx === battleState.activePartyIdx) {
       activeLeveled = awardBattleExp(m, baseExp, idx);
     } else {
@@ -31416,7 +31536,7 @@ function useBagItem(itemId) {
         const dest = (battleState.party.length < 6) ? 'ทีมปัจจุบัน' : 'PC Box';
         if (battleState.party.length < 6) battleState.party.push(newMon);
         else battleState.pcBox.push(newMon);
-        const expRes = awardPartyBattleExp(45 + e.level * 8);
+        const expRes = awardPartyBattleExp(45 + e.level * 8, true);
         const stageReward = advanceStoryStageAfterWin();
         playBattleSfx('ball_caught');
         playPokemonCry(e.id);
@@ -31487,6 +31607,7 @@ function onBattleModeAnswer(isCorrect, question) {
     battleState.streak++;
     battleState.money += 50;
     ensureMonStats(mon);
+    increasePokemonBond(mon, POKEMON_BOND_GAIN.correct);
 
     if (mon.status === 'FRZ') {
       if (Math.random() < 0.2) {
@@ -31673,7 +31794,7 @@ function onBattleModeAnswer(isCorrect, question) {
       const effText = typeMult === 1 ? '' : ` (${formatBattleTypeEffect(typeMult)})`;
       if (e.hp <= 0) {
         const gainedExp = 35 + (e.level * 10) + (e.kind !== 'wild' ? 30 : 0);
-        const expRes = awardPartyBattleExp(gainedExp);
+        const expRes = awardPartyBattleExp(gainedExp, true);
         const team = battleState.enemyTeam || [];
         const hasNextInTeam = (battleState.enemyTeamIdx + 1) < team.length;
 

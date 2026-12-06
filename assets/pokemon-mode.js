@@ -7,7 +7,7 @@ const ITEM_SECTIONS = [
   { id: 'balls', label: 'Poké Balls', icon: 'great-ball', items: ['pokeball', 'greatball', 'ultraball', 'quickball', 'duskball', 'timerball', 'masterball'] },
   { id: 'evolution', label: 'วิวัฒนาการ', icon: 'thunder-stone', evolution: true },
   { id: 'berries', label: 'Berries', icon: 'oran-berry', items: ['oranBerry', 'sitrusBerry'] },
-  { id: 'held', label: 'ไอเทมถือ', icon: 'leftovers', items: ['leftovers', 'focusSash'] },
+  { id: 'held', label: 'ไอเทมถือ', icon: 'leftovers', items: ['leftovers', 'focusSash', 'sootheBell'] },
   { id: 'other', label: 'อื่น ๆ', icon: 'rare-candy', items: ['rareCandy'] }
 ];
 const itemMenuSelection = {
@@ -83,12 +83,21 @@ function getItemMenuAction(item, isMart, count, isFull) {
     command: `buyMartItem('${item.id}')`,
     reason: isFull ? 'กระเป๋าเต็ม' : battleState.money < item.price ? 'เงินไม่พอ' : ''
   };
+  if (item.evolution) {
+    const targets = getEvolutionItemTargets(item.id);
+    return {
+      label: 'ใช้หิน',
+      command: `useBagEvolutionStone('${item.id}')`,
+      targets,
+      reason: !count ? 'ไม่มีหินนี้ในกระเป๋า' : !targets.length ? 'ไม่มีโปเกมอนในทีมที่ใช้หินนี้ได้' :
+        _battleCatchInProgress ? 'รอให้จับโปเกมอนเสร็จก่อน' : ''
+    };
+  }
   const mon = getActiveMon();
   const isBall = ITEM_SECTIONS.find(s => s.id === 'balls').items.includes(item.id);
   let reason = '';
   if (!count) reason = 'ไม่มีไอเทมนี้ในกระเป๋า';
   else if (!mon) reason = 'ยังไม่มีโปเกมอนลงสนาม';
-  else if (item.evolution && !getEvolutionItemTargets(item.id, battleState.activePartyIdx).length) reason = 'คู่หูที่ลงสนามยังใช้ไอเทมนี้วิวัฒนาการไม่ได้';
   else if (isBall && battleState.enemy?.kind !== 'wild') reason = 'ใช้จับได้เฉพาะโปเกมอนป่า';
   else if (isBall && _battleCatchInProgress) reason = 'กำลังจับโปเกมอน';
   else if (item.id === 'antidote' && mon.status !== 'PSN') reason = 'คู่หูไม่ได้ติดพิษ';
@@ -100,6 +109,11 @@ function getItemMenuAction(item, isMart, count, isFull) {
     command: `${item.held ? 'equipHeldItem' : 'useBagItem'}('${item.id}')`,
     reason
   };
+}
+
+function useBagEvolutionStone(itemId) {
+  const target = document.getElementById('pk-bag-evolution-target');
+  if (target) useEvolutionItemForParty(Number(target.value), itemId);
 }
 
 function renderPokemonItemMenu(el, tab) {
@@ -127,6 +141,12 @@ function renderPokemonItemMenu(el, tab) {
   const action = getItemMenuAction(current, isMart, bag[current.id] || 0, used >= cap);
   const catchRate = !isMart && ITEM_SECTIONS.find(s => s.id === 'balls').items.includes(current.id) && battleState.enemy?.kind === 'wild'
     ? ` · โอกาสจับ ${Math.round(getCatchProbability(current.id) * 100)}%` : '';
+  const evolutionTarget = action.targets?.length ? `<label class="pk-evolution-target">
+    <span>โปเกมอนที่จะใช้หิน</span>
+    <select id="pk-bag-evolution-target">
+      ${action.targets.map(({mon, partyIdx, rule}) => `<option value="${partyIdx}"${partyIdx === battleState.activePartyIdx ? ' selected' : ''}>${escapeHtml(mon.name)} Lv.${mon.level} → ${escapeHtml(rule.toName)}</option>`).join('')}
+    </select>
+  </label>` : '';
   el.innerHTML = `<section class="pk-scene pk-inventory">
     ${pokemonSectionTitle(isMart ? 'PokéMart' : 'Item Bag', isMart ? 'mart' : 'bag',
       `<div class="pk-counts">${isMart ? `<span>₽ ${battleState.money.toLocaleString('th-TH')}</span>` : ''}<span title="ความจุกระเป๋า">${used} / ${cap}</span></div>`)}
@@ -143,7 +163,7 @@ function renderPokemonItemMenu(el, tab) {
       </div>
     </div>
     <footer class="pk-panel pk-item-detail" aria-label="ไอเทมที่เลือก">
-      ${pokemonMenuIcon(current.slug)}<div><h4>${current.name}</h4><p>${current.desc}${catchRate}</p>${action.reason ? `<small>${action.reason}</small>` : ''}</div>
+      ${pokemonMenuIcon(current.slug)}<div><h4>${current.name}</h4><p>${current.desc}${catchRate}</p>${evolutionTarget}${action.reason ? `<small>${action.reason}</small>` : ''}</div>
       <button type="button" class="pk-button pk-primary" ${action.reason ? 'disabled' : ''} onclick="${action.command}">${action.label}</button>
     </footer>
   </section>`;
@@ -156,41 +176,32 @@ function pokemonMeter(value, max, color, label) {
 }
 
 function renderPokemonBondPanel(mon) {
-  const value = Math.max(0, Math.min(255, Number(mon?.friendship) || 0));
+  const value = getPokemonBond(mon);
   const label = value >= 220 ? 'ผูกพันมาก' : value >= 160 ? 'สนิท' : value >= 100 ? 'เริ่มไว้ใจ' : 'กำลังทำความรู้จัก';
   return `<section class="pk-bond-panel" aria-label="ระดับ Bond">
-    <div class="pk-bond-copy"><strong>${pokemonUiIcon('heart')} Bond · ${label}</strong><span>${value}/255</span></div>
-    ${pokemonMeter(value, 255, '#e64f86', 'Bond')}
-    <small>เพิ่มจากการตอบคำถามถูก การต่อสู้ และการเลเวลอัป</small>
+    <div class="pk-bond-copy"><strong>${pokemonUiIcon('heart')} Bond · ${label}</strong><span>${value}/${POKEMON_BOND_MAX}</span></div>
+    ${pokemonMeter(value, POKEMON_BOND_MAX, '#e64f86', 'Bond')}
+    <small>ตัวลงสนามได้ Bond จากคำตอบถูก ทีมได้เมื่อชนะหรือจับสำเร็จ และทุกตัวที่เลเวลอัปได้เพิ่ม</small>
   </section>`;
 }
 
 function renderPokemonEvolutionPanel(mon, partyIdx) {
-  if (typeof getEvolutionRulesForMon !== 'function') return '';
   const rules = getEvolutionRulesForMon(mon);
   if (!rules.length) return '';
-  const visibleRules = rules.slice(0, 12);
-  const ruleRows = visibleRules.map(rule => {
+  const ruleRows = rules.map(rule => {
     const status = getEvolutionRuleStatus(mon, rule);
-    const target = rule.toForm || rule.toName;
     let action = '';
-    if (rule.trigger === 'Use item' && rule.item) {
-      const itemId = getEvolutionItemId(rule.item);
+    if (rule.itemId) {
+      const itemId = rule.itemId;
+      const stone = EVOLUTION_STONE_CATALOG.find(entry => entry.id === itemId);
       const owned = Number(battleState.bag[itemId]) || 0;
-      action = `<button type="button" class="pk-button pk-evo-use" ${!owned || !status.eligible ? 'disabled' : ''} onclick="useEvolutionItemForParty(${partyIdx}, '${itemId}')">${owned ? `ใช้ ${escapeHtml(rule.item)} ×${owned}` : `ต้องมี ${escapeHtml(rule.item)}`}</button>`;
-    } else if (rule.trigger === 'Trade or Linking Cord') {
-      const cordId = getEvolutionItemId('Linking Cord');
-      const owned = Number(battleState.bag[cordId]) || 0;
-      action = `<button type="button" class="pk-button pk-evo-use" ${!owned || !status.eligible ? 'disabled' : ''} onclick="useEvolutionItemForParty(${partyIdx}, '${cordId}')">${owned ? `ใช้ Linking Cord ×${owned}` : 'ต้องมี Linking Cord'}</button>`;
-    } else if (rule.trigger === 'Spin') {
-      action = `<button type="button" class="pk-button pk-evo-use" onclick="performSpecialEvolutionAction(${partyIdx}, 'spin')">เลือกท่าหมุน</button>`;
+      action = `<button type="button" class="pk-button pk-evo-use" ${!owned || !status.eligible || _battleCatchInProgress ? 'disabled' : ''} onclick="useEvolutionItemForParty(${partyIdx}, '${itemId}')">${owned ? `ใช้ ${escapeHtml(stone.name)} ×${owned}` : `ต้องมี ${escapeHtml(stone.name)}`}</button>`;
     }
-    return `<li class="pk-evo-option"><div><strong>${escapeHtml(target)}</strong><small>${escapeHtml(rule.condition || rule.trigger)}</small><span class="pk-evo-state${status.eligible ? ' ready' : ''}">${escapeHtml(status.label)}</span></div>${action}</li>`;
+    return `<li class="pk-evo-option"><div><strong>${escapeHtml(rule.toName)}</strong><small>${escapeHtml(rule.condition)}</small><span class="pk-evo-state${status.eligible ? ' ready' : ''}">${escapeHtml(status.label)}</span></div>${action}</li>`;
   }).join('');
-  const hiddenCount = rules.length - visibleRules.length;
   return `<details class="pk-panel pk-evolution-panel">
-    <summary><span>${pokemonUiIcon('streak')} เส้นทางวิวัฒนาการ (${rules.length})</span><small>เงื่อนไขตามข้อมูลเกม</small></summary>
-    <ul>${ruleRows}</ul>${hiddenCount ? `<small class="pk-evo-more">อีก ${hiddenCount} ฟอร์ม ดูใน Pokédex</small>` : ''}
+    <summary><span>${pokemonUiIcon('streak')} เส้นทางวิวัฒนาการ (${rules.length})</span>${mon.gender ? `<small>${mon.gender === 'male' ? 'เพศผู้' : 'เพศเมีย'}</small>` : ''}</summary>
+    <ul>${ruleRows}</ul>
   </details>`;
 }
 
@@ -616,7 +627,7 @@ function renderPokemonTrainer(el) {
           <div><span>เสียงเอฟเฟกต์</span><button type="button" class="pk-button" aria-pressed="${!battleState.muted}" onclick="toggleBattleMute()">${battleState.muted ? 'ปิด' : 'เปิด'}</button></div>
           <div><span>เพลงประกอบ</span><button type="button" class="pk-button" aria-pressed="${battleState.bgmEnabled}" onclick="toggleBattleBgm()">${battleState.bgmEnabled ? 'เปิด' : 'ปิด'}</button></div>
           <div><span>คัตซีนยิม</span><button type="button" class="pk-button" aria-pressed="${!battleState.skipCutscenes}" onclick="toggleBattleCutscenes()">${battleState.skipCutscenes ? 'ปิด' : 'เปิด'}</button></div>
-          <label>เลือกเพลง <select onchange="setBattleBgmTrackMode(this.value)"><option value="auto">อัตโนมัติตามฉาก</option>${Object.entries(BATTLE_BGM_TRACKS).map(([key, track]) => `<option value="${key}"${battleState.bgmTrackMode === key ? ' selected' : ''}>${track.label}</option>`).join('')}</select></label>
+          <label>เลือกเพลง <select onchange="setBattleBgmTrackMode(this.value)"><option value="auto">สุ่มตามเมืองและการต่อสู้</option>${Object.entries(BATTLE_BGM_TRACKS).map(([key, track]) => `<option value="${key}"${battleState.bgmTrackMode === key ? ' selected' : ''}>${track.label}</option>`).join('')}</select></label>
           <div><button type="button" class="pk-button pk-danger" onclick="resetBattleAccountSave()">เริ่มเล่นใหม่</button></div>
         </section>
       </div>
