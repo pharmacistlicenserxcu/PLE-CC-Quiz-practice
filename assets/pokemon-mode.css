@@ -175,10 +175,10 @@
   gap: 12px;
   padding: clamp(9px, 2cqw, 22px);
   border-radius: 17px;
-  background: #b5daf1 var(--pk-town) center top / cover no-repeat;
+  background: linear-gradient(180deg, rgba(226, 242, 255, 0.22), rgba(226, 242, 255, 0.44)), var(--pk-city-bg, var(--pk-town)) center top / cover no-repeat;
   overflow-wrap: anywhere;
 }
-.pk-profile { background: transparent; }
+.pk-profile { background: linear-gradient(180deg, rgba(226, 242, 255, 0.22), rgba(226, 242, 255, 0.44)), var(--pk-city-bg, var(--pk-town)) center top / cover no-repeat; }
 .pk-scene *, .pk-section-title > * { min-width: 0; }
 .pk-scene p, .pk-scene h3, .pk-scene h4, .pk-scene dl, .pk-scene dd { margin: 0; }
 .pk-scene button { font: inherit; cursor: pointer; }
@@ -599,7 +599,7 @@ html:has(body.pokemon-mode-active), body.pokemon-mode-active, .quiz-battle-arena
   overflow-anchor: none;
 }
 body.pokemon-mode-active #appShell:has(#quizView:not([style*="display: none"]):not([style*="display:none"])) {
-  background: linear-gradient(135deg,#e6f4fbd9,#d9ecf3bd), url('../images/battle_bg/ref_route.jpg') center / cover fixed;
+  background: linear-gradient(135deg,#e6f4fbcc,#d9ecf3b0), var(--pk-city-bg, url('../images/battle_bg/ref_route.jpg')) center / cover fixed;
 }
 .quiz-battle-arena.show { margin-block: 12px 22px; }
 .quiz-battle-arena .battle-frame {

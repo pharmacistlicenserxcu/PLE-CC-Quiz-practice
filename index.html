@@ -29682,6 +29682,17 @@ function getBattleFlyArtwork(city, regionIdx, cityIdx) {
   return ((Number(regionIdx || 0) + Number(cityIdx || 0)) % 3 === 0) ? 'ref_town.jpg' : 'ref_route.jpg';
 }
 
+const BATTLE_REGION_SLUGS = ['kanto', 'johto', 'hoenn', 'sinnoh', 'unova', 'kalos', 'alola', 'galar', 'paldea'];
+
+function getBattleLocationArtwork(stageMeta) {
+  if (stageMeta?.mode === 'league') {
+    const slug = BATTLE_REGION_SLUGS[Number(stageMeta.regionIdx || 0) % BATTLE_REGION_SLUGS.length];
+    return slug ? `cities/${slug}_${slug}_league.webp` : 'ref_arena.jpg';
+  }
+  if (stageMeta?.city) return getBattleFlyArtwork(stageMeta.city, stageMeta.regionIdx, stageMeta.cityIdx);
+  return 'menu_town.webp';
+}
+
 function getBattleStageArtwork(stageMeta) {
   if (!stageMeta) return 'battle_meadow.webp';
   if (stageMeta.mode === 'league') {
@@ -31192,6 +31203,9 @@ function renderBattleModeUI() {
     fieldEl.style.backgroundImage = `url('./images/battle_bg/${art}'), url('./images/battle_bg/bg_meadow.jpg')`;
     if (frameEl) frameEl.style.setProperty('--battle-artwork', `url('./images/battle_bg/${art}')`);
   }
+  const cityArt = getBattleLocationArtwork(stageMeta);
+  const cityUrl = new URL('./images/battle_bg/' + cityArt, window.location.href).href;
+  document.documentElement.style.setProperty('--pk-city-bg', `url("${cityUrl}")`);
   if (frameEl) frameEl.classList.toggle('layout-split', battleState.layoutMode === 'split');
   const layoutButton = document.getElementById('btnBattleLayout');
   if (layoutButton) {
