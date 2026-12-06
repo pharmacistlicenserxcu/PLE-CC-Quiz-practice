@@ -27562,6 +27562,7 @@ let _cutsceneTimer = null;
 let _routeToastTimer = null;
 let _lastWildAreaKey = '';
 let _battleCatchInProgress = false;
+let _pendingEnemyReplacement = null;
 let _pokeMetaCache = {};
 try { _pokeMetaCache = JSON.parse(localStorage.getItem(POKEAPI_META_CACHE_KEY) || '{}') || {}; } catch (e) { _pokeMetaCache = {}; }
 let _pokeEvoCache = {};
@@ -27892,7 +27893,21 @@ function buildMoveObjFromPokeApi(rawName, lv, fallbackType) {
   return { name: disp, type: t, power, style: styleByType[t] || 'slash', kind: 'dmg', desc: `ท่าเฉพาะตัวธาตุ ${t} (Power ${power})` };
 }
 
-function prefetchPokeApiMovesForId(pokeId, fallbackType) {
+function cachePokemonLevelUpMoves(data, id, type) {
+  const moves = new Map();
+  for (const entry of data.moves || []) {
+    const detail = (entry.version_group_details || []).find(v => v.move_learn_method?.name === 'level-up');
+    if (!detail || !entry.move?.name) continue;
+    const name = formatMoveDisplayName(entry.move.name);
+    if (!moves.has(name)) moves.set(name, { lv: Math.max(1, Number(detail.level_learned_at) || 1), name, type });
+  }
+  const learnset = [...moves.values()].sort((a, b) => a.lv - b.lv);
+  _pokeMovesCache[id] = learnset.slice(0, 24);
+  try { localStorage.setItem(POKEAPI_MOVES_CACHE_KEY, JSON.stringify(_pokeMovesCache)); } catch (e) {}
+  return learnset;
+}
+
+function prefetchPokeApiMovesForId(pokeId, fallbackType, updateOwned = true) {
   const id = Number(pokeId);
   if (!id || _pokeMovesCache[id] !== undefined || _movesFetchInFlight.has(id)) return;
   _movesFetchInFlight.add(id);
@@ -27903,28 +27918,12 @@ function prefetchPokeApiMovesForId(pokeId, fallbackType) {
       if (!data) return;
       const pType = capWord((data.types && data.types[0] && data.types[0].type && data.types[0].type.name) || fallbackType || 'Normal');
       const pName = capWord(data.name || `#${id}`);
-      const list = [];
-      (data.moves || []).forEach(entry => {
-        const vgd = (entry.version_group_details || []).find(v => v.move_learn_method && v.move_learn_method.name === 'level-up');
-        if (!vgd) return;
-        const lv = Math.max(1, Number(vgd.level_learned_at) || 1);
-        const rawName = entry.move && entry.move.name;
-        if (!rawName) return;
-        list.push({ lv, name: formatMoveDisplayName(rawName), type: pType });
-      });
-      list.sort((a, b) => a.lv - b.lv);
-      const dedup = [];
-      const seenNames = new Set();
-      list.forEach(item => {
-        if (!seenNames.has(item.name)) { seenNames.add(item.name); dedup.push(item); }
-      });
-      _pokeMovesCache[id] = dedup.slice(0, 24);
-      try { localStorage.setItem(POKEAPI_MOVES_CACHE_KEY, JSON.stringify(_pokeMovesCache)); } catch (e) {}
+      const dedup = cachePokemonLevelUpMoves(data, id, pType);
       if (!_pokeMetaCache[id]) {
         _pokeMetaCache[id] = { name: pName, type: pType, move: (dedup[0] && dedup[0].name) || 'Tackle' };
         try { localStorage.setItem(POKEAPI_META_CACHE_KEY, JSON.stringify(_pokeMetaCache)); } catch (e) {}
       }
-      if (dedup.length) {
+      if (updateOwned && dedup.length) {
         let updatedAny = false;
         const allOwned = [
           ...(Array.isArray(battleState.party) ? battleState.party : []),
@@ -28194,6 +28193,7 @@ function toggleBattleFastMode() {
 
 function resetBattleStateDefaults() {
   resetPokemonMenuSession();
+  _pendingEnemyReplacement = null;
   battleState.enabled = false;
   battleState.layoutMode = 'stacked';
   battleState.muted = false;
@@ -28690,7 +28690,7 @@ function buildEnemyTeam(stage) {
       ownerLabel,
       trainerSprite: f.sprite || 'acetrainer',
       id, name: (db && (name.startsWith('Guard #') || name.startsWith('Elite #') || name.startsWith('Vanguard #'))) ? db.n : name,
-      type, move: `${type} Ace`,
+      type,
       ability: assignMonAbility(id, type),
       stages: createEmptyStages(),
       level: monLv, hp: maxHp, maxHp, atkMult: statAtkMult, defMult: openBuff * (0.85 + bDef / 300), spDefMult: openBuff * (0.85 + bSpd / 300), midBuffUsed: false
@@ -28940,7 +28940,6 @@ function spawnCurrentStageEnemy(playCry = true, autosave = true) {
       kind: 'wild', rarity, id, isShiny,
       name: evoResolved.nameOverride || (db ? db.n : (cached ? cached.name : `#${id} Wild`)),
       type: eType,
-      move: cached ? cached.move : 'Tackle',
       ability: assignMonAbility(id, eType),
       stages: createEmptyStages(),
       level: lv, hp: maxHp, maxHp, atkMult: 0.85 + Math.min(0.45, bOff / 260), defMult: 0.85 + bDefW / 320, spDefMult: 0.85 + bSpdW / 320, midBuffUsed: false
@@ -28956,20 +28955,20 @@ function spawnCurrentStageEnemy(playCry = true, autosave = true) {
           if (!data) return;
           const name = capWord(data.name || `#${id}`);
           const type = capWord((data.types && data.types[0] && data.types[0].type && data.types[0].type.name) || 'Normal');
-          const moveRaw = (data.moves && data.moves[0] && data.moves[0].move && data.moves[0].move.name) || 'tackle';
-          const move = moveRaw.split('-').map(capWord).join(' ');
-          _pokeMetaCache[id] = { name, type, move };
+          const learnset = _pokeMovesCache[id] || cachePokemonLevelUpMoves(data, id, type);
+          _pokeMetaCache[id] = { name, type, move: learnset[0]?.name || 'Tackle' };
           try { localStorage.setItem(POKEAPI_META_CACHE_KEY, JSON.stringify(_pokeMetaCache)); } catch (e) {}
           if (battleState.enemy !== wildMon) return;
           markPokemonSeen(id, name, type);
           wildMon.name = name;
           wildMon.type = type;
-          wildMon.move = move;
           const currentMon = getActiveMon();
           if (currentMon) currentMon.selectedMoveIdx = pickBestDefaultMoveIdx(currentMon, wildMon);
           if (autosave && battleState.starterChosen) saveBattleState();
           syncBattleModeUI();
         }).catch(() => {});
+    } else {
+      prefetchPokeApiMovesForId(id, eType, false);
     }
     if (playCry && battleState.enabled) playPokemonCry(id);
   } else {
@@ -28982,14 +28981,19 @@ function spawnCurrentStageEnemy(playCry = true, autosave = true) {
     team.forEach((em) => {
       if (em.name.startsWith('Guard #') || em.name.startsWith('Elite #') || em.name.startsWith('Vanguard #')) {
         const cached = _pokeMetaCache[em.id];
-        if (cached) { em.name = cached.name; }
+        if (cached) {
+          em.name = cached.name;
+          prefetchPokeApiMovesForId(em.id, em.type, false);
+        }
         else {
           fetch(`https://pokeapi.co/api/v2/pokemon/${em.id}`)
             .then(r => r.ok ? r.json() : null)
             .then(d => {
               if (!d) return;
               em.name = capWord(d.name || em.name);
-              _pokeMetaCache[em.id] = { name: em.name, type: em.type, move: em.move };
+              const type = capWord(d.types?.[0]?.type?.name || em.type);
+              const learnset = _pokeMovesCache[em.id] || cachePokemonLevelUpMoves(d, em.id, type);
+              _pokeMetaCache[em.id] = { name: em.name, type, move: learnset[0]?.name || 'Tackle' };
               if (battleState.enemy === em) {
                 markPokemonSeen(em.id, em.name, em.type);
                 if (autosave && battleState.starterChosen) saveBattleState();
@@ -28997,6 +29001,8 @@ function spawnCurrentStageEnemy(playCry = true, autosave = true) {
               }
             }).catch(() => {});
         }
+      } else {
+        prefetchPokeApiMovesForId(em.id, em.type, false);
       }
     });
     if (playCry && battleState.enabled) {
@@ -29354,7 +29360,7 @@ function toggleBattleBgm() {
   syncBattleModeUI();
 }
 
-function setPokemonSpriteWithFallback(imgEl, id, isBack, isShiny) {
+function setPokemonSpriteWithFallback(imgEl, id, isBack, isShiny, isAlive) {
   if (!imgEl || !id) return;
   const isGen1to5 = id <= 649;
   const shSeg = isShiny ? 'shiny/' : '';
@@ -29370,16 +29376,42 @@ function setPokemonSpriteWithFallback(imgEl, id, isBack, isShiny) {
     : `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shSeg}${id}.png`;
   const finalFallback = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${shSeg}${id}.png`;
 
-  if (imgEl.dataset.loadedId === String(id) && imgEl.dataset.isBack === String(!!isBack) && imgEl.dataset.isShiny === String(!!isShiny)) return;
-  imgEl.dataset.fallbackStage = '0';
-  imgEl.onerror = function () {
-    if (this.dataset.fallbackStage === '0') { this.dataset.fallbackStage = '1'; this.src = staticUrl; }
-    else if (this.dataset.fallbackStage === '1' && this.src !== finalFallback) { this.dataset.fallbackStage = '2'; this.src = finalFallback; }
-  };
+  const sameSprite = imgEl.dataset.loadedId === String(id) &&
+    imgEl.dataset.isBack === String(!!isBack) && imgEl.dataset.isShiny === String(!!isShiny);
+  if (sameSprite) {
+    if (isAlive) imgEl.classList.remove('anim-faint-drop');
+    return;
+  }
+
+  const isBattleSprite = typeof isAlive === 'boolean';
+  if (isBattleSprite) {
+    // A browser can keep painting the last decoded GIF while the new URL loads.
+    imgEl.style.visibility = 'hidden';
+    imgEl.onload = null;
+    imgEl.onerror = null;
+    imgEl.removeAttribute('src');
+    imgEl.classList.remove('anim-faint-drop', 'anim-hit-shake', 'anim-lunge-left', 'anim-lunge-right', 'absorbing', 'pop-out');
+    if (!isAlive) imgEl.classList.add('anim-faint-drop');
+  }
   imgEl.dataset.loadedId = String(id);
   imgEl.dataset.isBack = String(!!isBack);
   imgEl.dataset.isShiny = String(!!isShiny);
-  imgEl.src = animUrl;
+  const sources = [...new Set([animUrl, staticUrl, finalFallback])];
+  const loadSource = index => {
+    const src = sources[index];
+    imgEl.onload = () => {
+      if (imgEl.src !== src || imgEl.currentSrc !== src || !imgEl.naturalWidth) return;
+      if (isBattleSprite) imgEl.style.visibility = '';
+      imgEl.onload = null;
+      imgEl.onerror = null;
+    };
+    imgEl.onerror = () => {
+      if (imgEl.src !== src || !imgEl.complete || imgEl.naturalWidth > 0) return;
+      if (index + 1 < sources.length) loadSource(index + 1);
+    };
+    imgEl.src = src;
+  };
+  loadSource(0);
 }
 
 function getHpBarClass(pct) {
@@ -29720,7 +29752,7 @@ function renderBattleModeUI() {
   document.getElementById('battlePlayerExpFill').style.width = `${expPct}%`;
   const pShiny = document.getElementById('battlePlayerShiny');
   if (pShiny) pShiny.style.display = mon.isShiny ? 'inline-block' : 'none';
-  setPokemonSpriteWithFallback(document.getElementById('battlePlayerSprite'), mon.id, true, !!mon.isShiny);
+  setPokemonSpriteWithFallback(document.getElementById('battlePlayerSprite'), mon.id, true, !!mon.isShiny, mon.hp > 0);
 
   document.getElementById('battleEnemyName').textContent = e.ownerLabel ? `${e.ownerLabel}: ${e.name}` : e.name;
   document.getElementById('battleEnemyLv').textContent = `Lv.${e.level}`;
@@ -29739,7 +29771,7 @@ function renderBattleModeUI() {
   eFill.style.width = `${ePct}%`;
   eFill.className = getHpBarClass(ePct);
   document.getElementById('battleEnemyHpNums').textContent = `${e.hp}/${e.maxHp}`;
-  setPokemonSpriteWithFallback(document.getElementById('battleEnemySprite'), e.id, false, !!e.isShiny);
+  setPokemonSpriteWithFallback(document.getElementById('battleEnemySprite'), e.id, false, !!e.isShiny, e.hp > 0);
 
   const faintOverlay = document.getElementById('battleFaintOverlay');
   if (faintOverlay) {
@@ -30058,10 +30090,95 @@ function processEndOfTurnStatus(target, side) {
   return note;
 }
 
+function getEnemyMoves(enemy) {
+  if (Array.isArray(enemy.moves) && enemy.moves.length) return enemy.moves;
+
+  const types = getPokemonTypes(enemy);
+  const level = Math.max(1, Number(enemy.level) || 1);
+  const isWild = enemy.kind === 'wild';
+  const limit = isWild ? 2 : enemy.kind === 'trainer' ? (level >= 16 ? 3 : 2) : 4;
+  const candidates = new Map();
+  const addAttack = move => {
+    if (move?.kind === 'dmg' && move.power > 0 && !candidates.has(move.name)) {
+      candidates.set(move.name, move);
+    }
+  };
+
+  const learnset = _pokeMovesCache[enemy.id];
+  if (Array.isArray(learnset)) {
+    for (const { name } of learnset.filter(move => move.lv <= level).sort((a, b) => b.lv - a.lv)) {
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const detail = _pokeMoveDetailCache[slug];
+      if (MOVE_DEX[name] || KNOWN_MOVE_THAI_DESC[name] || detail) {
+        const move = buildMoveObjFromPokeApi(name, level, enemy.type);
+        addAttack({ ...move, acc: detail?.acc ?? move.acc, maxPp: detail?.maxPp ?? move.maxPp });
+      }
+    }
+  }
+
+  if (candidates.size < (isWild ? 1 : 2)) {
+    for (const type of types) {
+      const fallback = TYPE_LEARNSETS[type] || [];
+      for (const entry of [...fallback].reverse()) {
+        if (entry.lv <= level) addAttack(MOVE_DEX[entry.move]);
+      }
+      if (![...candidates.values()].some(move => move.type === type)) {
+        addAttack(Object.values(MOVE_DEX).find(move => move.type === type && move.kind === 'dmg'));
+      }
+    }
+    addAttack(MOVE_DEX.Tackle);
+    if (!isWild && candidates.size === 1) addAttack(MOVE_DEX['Quick Attack']);
+  }
+
+  // Give coverage moves a slot before filling the rest with attacks of the same type.
+  const available = [...candidates.values()];
+  const seenTypes = new Set();
+  const preferred = [];
+  for (const move of available) {
+    if (!seenTypes.has(move.type)) preferred.push(move);
+    seenTypes.add(move.type);
+  }
+  enemy.moves = [...new Set([...preferred, ...available])].slice(0, limit).map(move => {
+    const { maxPp, acc } = getMoveDefaults(move);
+    return { ...move, maxPp, acc, pp: maxPp };
+  });
+  return enemy.moves;
+}
+
+function evaluateEnemyAttack(enemy, defender, move) {
+  const typeMult = getTypeMultiplier(move.type, defender);
+  const isSpecial = getMoveDamageClass(move) === 'special';
+  const defStat = isSpecial ? (defender.spDef || defender.def || 15) : (defender.def || 15);
+  const defStage = getStageMult(defender.stages?.[isSpecial ? 'spDef' : 'def']);
+  const atkStage = getStageMult(enemy.stages?.[isSpecial ? 'spAtk' : 'atk']);
+  const stab = getPokemonTypes(enemy).includes(move.type) ? 1.5 : 1;
+  const burn = !isSpecial && enemy.status === 'BRN' ? 0.8 : 1;
+  const thickFat = defender.ability === 'ThickFat' && ['Fire', 'Ice'].includes(move.type) ? 0.65 : 1;
+  const shield = defender.nextDefMult || 1;
+  const power = Math.max(0.7, Math.min(1.33, move.power / 30));
+  const damageScale = power * (enemy.atkMult || 1) * atkStage * burn * thickFat * shield * typeMult * stab / (1 + defStat * defStage / 140);
+  return { move, typeMult, isSpecial, damageScale, score: damageScale * move.acc / 100 };
+}
+
+function chooseEnemyAttack(enemy, defender) {
+  const usable = getEnemyMoves(enemy).filter(move => move.pp > 0);
+  if (!usable.length) {
+    const struggle = { name: 'Struggle', type: 'Typeless', power: 28, acc: 100, style: 'slash', kind: 'dmg' };
+    return evaluateEnemyAttack(enemy, defender, struggle);
+  }
+  const attacks = usable.map(move => evaluateEnemyAttack(enemy, defender, move));
+  if (enemy.kind === 'wild') {
+    const hits = attacks.filter(choice => choice.typeMult > 0);
+    const choices = hits.length ? hits : attacks;
+    return choices[Math.floor(Math.random() * choices.length)];
+  }
+  return attacks.reduce((best, choice) => choice.score > best.score ? choice : best);
+}
+
 function triggerEnemyCounterattack(prefixMsg) {
   const mon = getActiveMon();
   const e = battleState.enemy;
-  if (!mon || !e || e.hp <= 0) return;
+  if (!mon || !e || e.hp <= 0 || e.captured) return;
 
   if (e.status === 'FRZ') {
     if (Math.random() < 0.2) {
@@ -30109,26 +30226,23 @@ function triggerEnemyCounterattack(prefixMsg) {
 
   const pSprite = document.getElementById('battlePlayerSprite');
   const eSprite = document.getElementById('battleEnemySprite');
-  const enemyMove = MOVE_DEX[e.move];
-  const enemyMoveType = enemyMove?.type || e.type;
-  const typeMult = getTypeMultiplier(enemyMoveType, mon);
-  const stab = getPokemonTypes(e).includes(enemyMoveType) ? 1.5 : 1;
-  const rawBase = 16 + Math.floor(Math.random() * 8) + Math.max(0, e.level - mon.level) * 2;
-  const isSpecialEnemy = getMoveDamageClass(enemyMove || { type: enemyMoveType }) === 'special';
-  const monDefStat = isSpecialEnemy ? (mon.spDef || mon.def || 15) : (mon.def || 15);
-  const defStage = getStageMult(mon.stages ? (isSpecialEnemy ? mon.stages.spDef : mon.stages.def) : 0);
-  const eAtkStage = getStageMult(e.stages ? (isSpecialEnemy ? e.stages.spAtk : e.stages.atk) : 0);
-  const defScale = 1 + (monDefStat * defStage) / 140;
-  const brnMult = (!isSpecialEnemy && e.status === 'BRN') ? 0.8 : 1.0;
-  const thickFatMult = (mon.ability === 'ThickFat' && (enemyMoveType === 'Fire' || enemyMoveType === 'Ice')) ? 0.65 : 1.0;
-  const shieldMult = mon.nextDefMult || 1.0;
-  mon.nextDefMult = 1.0;
-  let enemyDmg = typeMult === 0 ? 0 : Math.max(1, Math.round((rawBase * (e.atkMult || 1) * eAtkStage * brnMult * thickFatMult * shieldMult * typeMult * stab) / defScale));
-
   triggerBattleAnim(eSprite, 'anim-lunge-left');
   playPokemonCry(e.id);
 
   setTimeout(() => {
+    if (battleState.enemy !== e || e.hp <= 0 || e.captured || battleState.party[battleState.activePartyIdx] !== mon || mon.hp <= 0) return;
+    const { move: enemyMove, typeMult, isSpecial: isSpecialEnemy, damageScale } = chooseEnemyAttack(e, mon);
+    if (enemyMove.pp != null) enemyMove.pp--;
+    if (Math.random() * 100 >= enemyMove.acc) {
+      spawnBattleVfx('player', enemyMove.style, 'MISSED!', false, false);
+      setBattleDialog(`${prefixMsg ? prefixMsg + ' ' : ''}${e.name} ใช้ ${enemyMove.name} แต่โจมตีพลาด!`);
+      saveBattleState();
+      syncBattleModeUI();
+      return;
+    }
+    mon.nextDefMult = 1;
+    const rawBase = 16 + Math.floor(Math.random() * 8) + Math.max(0, e.level - mon.level) * 2;
+    let enemyDmg = typeMult === 0 ? 0 : Math.max(1, Math.round(rawBase * damageScale));
     let surviveNote = '';
     if (enemyDmg >= mon.hp && mon.hp === mon.maxHp) {
       if (mon.heldItem === 'focusSash') {
@@ -30142,13 +30256,12 @@ function triggerEnemyCounterattack(prefixMsg) {
     }
     mon.hp = Math.max(0, mon.hp - enemyDmg);
     triggerBattleAnim(pSprite, 'anim-hit-shake');
-    spawnBattleVfx('player', enemyMove?.style || 'slash', typeMult === 0 ? 'IMMUNE!' : `-${enemyDmg}`, typeMult > 1, false, enemyMove?.name || e.move, { type: enemyMoveType });
+    spawnBattleVfx('player', enemyMove.style, typeMult === 0 ? 'IMMUNE!' : `-${enemyDmg}`, typeMult > 1, false, enemyMove.name, { type: enemyMove.type });
     playBattleSfx(mon.hp <= 0 ? 'faint' : 'hit');
 
     let statusNote = '';
-    if (mon.hp > 0 && !mon.status && enemyDmg > 0 && Math.random() < 0.15) {
-      const eType = String(enemyMoveType || '').toLowerCase();
-      const procCode = eType === 'poison' ? 'PSN' : (eType === 'fire' ? 'BRN' : (eType === 'electric' ? 'PAR' : (eType === 'ice' ? 'FRZ' : ((eType === 'grass' || eType === 'psychic') ? 'SLP' : ''))));
+    if (mon.hp > 0 && enemyDmg > 0 && Math.random() < (enemyMove.statusEffect?.chance || 0)) {
+      const procCode = enemyMove.statusEffect.code;
       if (procCode && applyStatusToTarget(mon, procCode)) {
         statusNote = ` · ติดสถานะ ${procCode}!`;
         if (mon.ability === 'Synchronize' && (procCode === 'PSN' || procCode === 'BRN' || procCode === 'PAR')) {
@@ -30175,7 +30288,7 @@ function triggerEnemyCounterattack(prefixMsg) {
         setBattleDialog(`${prefixMsg ? prefixMsg + ' ' : ''}${e.name} ตีสวน (-${enemyDmg} HP${dotNote}) ${mon.name} หมดสติ!`);
       }
     } else {
-      setBattleDialog(`${prefixMsg ? prefixMsg + ' ' : ''}${e.name} ใช้ ${e.move}! โดน -${enemyDmg} HP${surviveNote}${statusNote}${dotNote}`);
+      setBattleDialog(`${prefixMsg ? prefixMsg + ' ' : ''}${e.name} ใช้ ${enemyMove.name}! โดน -${enemyDmg} HP${surviveNote}${statusNote}${dotNote}`);
     }
     saveBattleState();
     syncBattleModeUI();
@@ -30194,8 +30307,6 @@ function switchActiveParty(idx) {
   if (next.ability === 'Intimidate' && battleState.enemy) changeStatStage(battleState.enemy, 'atk', -1);
   prefetchEvoChainForId(next.id);
   prefetchPokeApiMovesForId(next.id, next.type);
-  const pSprite = document.getElementById('battlePlayerSprite');
-  if (pSprite) pSprite.classList.remove('anim-faint-drop');
   playPokemonCry(next.id);
   setBattleDialog(`ส่ง ${next.name} ลงสนาม!`);
   saveBattleState();
@@ -31229,7 +31340,7 @@ function useBagItem(itemId) {
     syncBattleModeUI();
   } else if (['pokeball', 'greatball', 'ultraball', 'quickball', 'duskball', 'timerball', 'masterball'].includes(itemId)) {
     const e = battleState.enemy;
-    if (!e || e.kind !== 'wild' || _battleCatchInProgress) return;
+    if (!e || e.kind !== 'wild' || e.hp <= 0 || e.captured || _battleCatchInProgress) return;
     _battleCatchInProgress = true;
     battleState.bag[itemId]--;
     const prob = getCatchProbability(itemId);
@@ -31338,11 +31449,31 @@ function useBagItem(itemId) {
   }
 }
 
+function finishEnemyReplacement(replacement) {
+  if (_pendingEnemyReplacement !== replacement) return;
+  _pendingEnemyReplacement = null;
+  if (battleState.enemy === replacement.enemy && replacement.enemy.hp <= 0) replacement.sendNext();
+}
+
+function queueEnemyReplacement(enemy, sprite, sendNext) {
+  const replacement = { enemy, sendNext };
+  _pendingEnemyReplacement = replacement;
+  setTimeout(() => {
+    if (_pendingEnemyReplacement !== replacement || battleState.enemy !== enemy || enemy.hp > 0) return;
+    triggerBattleAnim(sprite, 'anim-faint-drop');
+    playBattleSfx('victory');
+  }, battleDelay(180));
+  setTimeout(() => finishEnemyReplacement(replacement), battleDelay(1050));
+}
+
 function onBattleModeAnswer(isCorrect, question) {
   if (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam') return;
   if (!battleState.enabled || !battleState.starterChosen) return;
   const mon = getActiveMon();
   if (!mon || mon.hp <= 0) return;
+  if (_pendingEnemyReplacement && battleState.enemy === _pendingEnemyReplacement.enemy) {
+    finishEnemyReplacement(_pendingEnemyReplacement);
+  }
   if (!battleState.enemy || battleState.enemy.hp <= 0) spawnCurrentStageEnemy(false);
   recordPokemonQuizAnswer(isCorrect, question);
 
@@ -31504,6 +31635,7 @@ function onBattleModeAnswer(isCorrect, question) {
 
     // 180ms: Synced Impact SFX + Hit Shake + VFX + Damage + HP Bar Drop
     setTimeout(() => {
+      if (battleState.enemy !== e || e.hp <= 0 || e.captured || battleState.party[battleState.activePartyIdx] !== mon || mon.hp <= 0) return;
       let sturdyNote = '';
       if (dmg >= e.hp && e.hp === e.maxHp && e.ability === 'Sturdy') {
         dmg = e.hp - 1;
@@ -31550,28 +31682,24 @@ function onBattleModeAnswer(isCorrect, question) {
           const nextE = team[battleState.enemyTeamIdx];
           markPokemonSeen(nextE.id, nextE.name, nextE.type);
           setBattleDialog(`${mon.name} ใช้ ${move.name}${effText} โค่น ${e.name}! (+${gainedExp} EXP) — คู่แข่งกำลังส่ง ${nextE.name}!`);
-          setTimeout(() => { if (eSprite) eSprite.classList.add('anim-faint-drop'); playBattleSfx('victory'); }, battleDelay(180));
-          setTimeout(() => {
-            if (eSprite) eSprite.classList.remove('anim-faint-drop');
+          queueEnemyReplacement(e, eSprite, () => {
             battleState.enemy = nextE;
             mon.selectedMoveIdx = pickBestDefaultMoveIdx(mon, nextE);
             playPokemonCry(nextE.id);
             showTrainerCutin(nextE.trainerSprite, `${nextE.ownerLabel}: "ตัวต่อไป! ออกไปเลย ${nextE.name}!"`, battleDelay(2500));
             saveBattleState();
             syncBattleModeUI();
-          }, battleDelay(1050));
+          });
         } else {
           const progress = battleState.achievements;
           progress.winRun++;
           progress.bestWinRun = Math.max(progress.bestWinRun, progress.winRun);
           const stageReward = advanceStoryStageAfterWin();
           setBattleDialog(`${mon.name} ใช้ ${move.name}${effText} โค่น ${e.name}! (+${gainedExp} EXP)${stageReward}${expRes.activeLeveled ? ` Lv.${mon.level}` : ''}`);
-          setTimeout(() => { if (eSprite) eSprite.classList.add('anim-faint-drop'); playBattleSfx('victory'); }, battleDelay(180));
-          setTimeout(() => {
-            if (eSprite) eSprite.classList.remove('anim-faint-drop');
+          queueEnemyReplacement(e, eSprite, () => {
             spawnCurrentStageEnemy(true);
             syncBattleModeUI();
-          }, battleDelay(1050));
+          });
         }
       } else {
         awardPartyBattleExp(15);
