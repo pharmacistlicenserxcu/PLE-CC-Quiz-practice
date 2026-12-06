@@ -1,7 +1,7 @@
 /**
  * 📝 PLE-CC Quiz Practice -- Auto-compiled Offline Database (v2.1 Pro Edition)
  * Total Questions: 6911 across 35 Categories
- * Build Timestamp: 2026-12-06 17:18:55 (UTC+7)
+ * Build Timestamp: 2026-12-06 18:27:20 (UTC+7)
  * Build Source: Google Sheets (Live Sync)
  * Google Sheet ID: 1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w
  */
@@ -9,7 +9,7 @@
 window.QUIZ_GOOGLE_SHEET_ID = "1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w";
 window.QUIZ_GAS_SCRIPT_ID = '1LB8brFu49jQwb5xR3WeeyW2Su_M8e1X2XX3mxD6sxlO7yVwWpDPwG-tS';
 window.QUIZ_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycby14F6sdMW67mOv2D6EzRW3NMP6rVnzUHKWjwr_8i10y3NWTOrQPvqmmy6p9LIITNrM/exec';
-window.QUIZ_BUILD_TIMESTAMP = "2026-12-06 17:18:55";
+window.QUIZ_BUILD_TIMESTAMP = "2026-12-06 18:27:20";
 window.QUIZ_BUILD_SOURCE = "Google Sheets (Live Sync)";
 window.QUIZ_TOTAL_QUESTIONS = 6911;
 
@@ -10242,7 +10242,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-001-A | Diclofenac topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10271,7 +10271,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-001-B | Diclofenac topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10300,7 +10300,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-002-A | Naproxen | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10329,7 +10329,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-002-B | Naproxen | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10358,7 +10358,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-003-A | Celecoxib | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10387,7 +10387,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-003-B | Celecoxib | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10416,7 +10416,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-004-A | Paracetamol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10445,7 +10445,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-004-B | Paracetamol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10474,7 +10474,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-005-A | Duloxetine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10503,7 +10503,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-005-B | Duloxetine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10532,7 +10532,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-006-A | Triamcinolone intra-articular | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10561,7 +10561,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-006-B | Triamcinolone intra-articular | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10590,7 +10590,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-007-A | Alendronate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10619,7 +10619,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-007-B | Alendronate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10648,7 +10648,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-008-A | Risedronate immediate release | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10677,7 +10677,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-008-B | Risedronate immediate release | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10706,7 +10706,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-009-A | Zoledronic acid | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10735,7 +10735,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-009-B | Zoledronic acid | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10764,7 +10764,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-010-A | Denosumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10793,7 +10793,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-010-B | Denosumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10822,7 +10822,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-011-A | Teriparatide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10851,7 +10851,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-011-B | Teriparatide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10880,7 +10880,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-012-A | Romosozumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10909,7 +10909,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-012-B | Romosozumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10938,7 +10938,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-013-A | Raloxifene | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10967,7 +10967,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-013-B | Raloxifene | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -10996,7 +10996,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-014-A | Calcium citrate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11025,7 +11025,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-014-B | Calcium citrate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11054,7 +11054,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-015-A | Calcium carbonate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11083,7 +11083,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-015-B | Calcium carbonate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11112,7 +11112,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-016-A | Cholecalciferol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11141,7 +11141,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-016-B | Cholecalciferol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11170,7 +11170,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-017-A | Methotrexate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11199,7 +11199,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-017-B | Methotrexate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11228,7 +11228,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-018-A | Leflunomide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11257,7 +11257,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-018-B | Leflunomide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11286,7 +11286,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-019-A | Sulfasalazine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11315,7 +11315,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-019-B | Sulfasalazine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11344,7 +11344,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-020-A | Hydroxychloroquine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11373,7 +11373,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-020-B | Hydroxychloroquine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11402,7 +11402,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-021-A | Adalimumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11431,7 +11431,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-021-B | Adalimumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11460,7 +11460,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-022-A | Infliximab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11489,7 +11489,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-022-B | Infliximab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11518,7 +11518,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-023-A | Etanercept | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11547,7 +11547,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-023-B | Etanercept | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11576,7 +11576,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-024-A | Tocilizumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11605,7 +11605,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-024-B | Tocilizumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11634,7 +11634,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-025-A | Tofacitinib | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11663,7 +11663,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-025-B | Tofacitinib | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11692,7 +11692,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-026-A | Abatacept | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11721,7 +11721,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-026-B | Abatacept | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11750,7 +11750,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-027-A | Rituximab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11779,7 +11779,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-027-B | Rituximab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11808,7 +11808,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-028-A | Colchicine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11837,7 +11837,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-028-B | Colchicine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11866,7 +11866,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-029-A | Indomethacin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11895,7 +11895,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-029-B | Indomethacin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11924,7 +11924,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-030-A | Prednisolone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11953,7 +11953,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-030-B | Prednisolone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -11982,7 +11982,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-031-A | Allopurinol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -12011,7 +12011,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-031-B | Allopurinol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -12040,7 +12040,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-032-A | Febuxostat | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -12069,7 +12069,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-032-B | Febuxostat | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -12098,7 +12098,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-033-A | Probenecid | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -12127,7 +12127,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-033-B | Probenecid | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -12156,7 +12156,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-034-A | Pegloticase | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -12185,7 +12185,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-034-B | Pegloticase | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19046,7 +19046,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-035-A | Enalapril | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19075,7 +19075,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-035-B | Enalapril | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19104,7 +19104,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-036-A | Lisinopril | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19133,7 +19133,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-036-B | Lisinopril | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19162,7 +19162,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-037-A | Losartan | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19191,7 +19191,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-037-B | Losartan | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19220,7 +19220,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-038-A | Valsartan | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19249,7 +19249,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-038-B | Valsartan | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19278,7 +19278,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-039-A | Amlodipine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19307,7 +19307,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-039-B | Amlodipine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19336,7 +19336,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-040-A | Nifedipine extended release | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19365,7 +19365,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-040-B | Nifedipine extended release | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19394,7 +19394,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-041-A | Hydrochlorothiazide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19423,7 +19423,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-041-B | Hydrochlorothiazide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19452,7 +19452,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-042-A | Chlorthalidone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19481,7 +19481,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-042-B | Chlorthalidone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19510,7 +19510,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-043-A | Indapamide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19539,7 +19539,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-043-B | Indapamide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19568,7 +19568,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-044-A | Spironolactone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19597,7 +19597,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-044-B | Spironolactone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19626,7 +19626,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-045-A | Doxazosin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19655,7 +19655,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-045-B | Doxazosin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19684,7 +19684,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-046-A | Methyldopa | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19713,7 +19713,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-046-B | Methyldopa | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19742,7 +19742,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-047-A | Hydralazine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19771,7 +19771,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-047-B | Hydralazine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19800,7 +19800,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-048-A | Sacubitril/valsartan | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19829,7 +19829,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-048-B | Sacubitril/valsartan | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19858,7 +19858,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-049-A | Carvedilol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19887,7 +19887,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-049-B | Carvedilol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19916,7 +19916,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-050-A | Bisoprolol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19945,7 +19945,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-050-B | Bisoprolol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -19974,7 +19974,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-051-A | Metoprolol succinate extended release | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20003,7 +20003,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-051-B | Metoprolol succinate extended release | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20032,7 +20032,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-052-A | Eplerenone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20061,7 +20061,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-052-B | Eplerenone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20090,7 +20090,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-053-A | Dapagliflozin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20119,7 +20119,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-053-B | Dapagliflozin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20148,7 +20148,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-054-A | Empagliflozin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20177,7 +20177,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-054-B | Empagliflozin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20206,7 +20206,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-055-A | Furosemide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20235,7 +20235,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-055-B | Furosemide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20264,7 +20264,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-056-A | Digoxin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20293,7 +20293,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-056-B | Digoxin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20322,7 +20322,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-057-A | Ivabradine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20351,7 +20351,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-057-B | Ivabradine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20380,7 +20380,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-058-A | Aspirin low-dose | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20409,7 +20409,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-058-B | Aspirin low-dose | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20438,7 +20438,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-059-A | Clopidogrel | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20467,7 +20467,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-059-B | Clopidogrel | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20496,7 +20496,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-060-A | Ticagrelor | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20525,7 +20525,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-060-B | Ticagrelor | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20554,7 +20554,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-061-A | Prasugrel | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20583,7 +20583,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-061-B | Prasugrel | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20612,7 +20612,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-062-A | Nitroglycerin sublingual | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20641,7 +20641,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-062-B | Nitroglycerin sublingual | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20670,7 +20670,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-063-A | Isosorbide mononitrate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20699,7 +20699,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-063-B | Isosorbide mononitrate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20728,7 +20728,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-064-A | Ranolazine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20757,7 +20757,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-064-B | Ranolazine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20786,7 +20786,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-065-A | Atorvastatin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20815,7 +20815,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-065-B | Atorvastatin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20844,7 +20844,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-066-A | Rosuvastatin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20873,7 +20873,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-066-B | Rosuvastatin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20902,7 +20902,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-067-A | Simvastatin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20931,7 +20931,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-067-B | Simvastatin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20960,7 +20960,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-068-A | Ezetimibe | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -20989,7 +20989,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-068-B | Ezetimibe | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21018,7 +21018,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-069-A | Fenofibrate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21047,7 +21047,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-069-B | Fenofibrate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21076,7 +21076,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-070-A | Gemfibrozil | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21105,7 +21105,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-070-B | Gemfibrozil | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21134,7 +21134,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-071-A | Evolocumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21163,7 +21163,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-071-B | Evolocumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21192,7 +21192,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-072-A | Bempedoic acid | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21221,7 +21221,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-072-B | Bempedoic acid | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21250,7 +21250,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-073-A | Icosapent ethyl | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21279,7 +21279,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-073-B | Icosapent ethyl | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21308,7 +21308,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-074-A | Unfractionated heparin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21337,7 +21337,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-074-B | Unfractionated heparin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21366,7 +21366,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-075-A | Enoxaparin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21395,7 +21395,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-075-B | Enoxaparin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21424,7 +21424,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-076-A | Fondaparinux | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21453,7 +21453,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-076-B | Fondaparinux | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21482,7 +21482,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-077-A | Warfarin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21511,7 +21511,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-077-B | Warfarin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21540,7 +21540,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-078-A | Apixaban | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21569,7 +21569,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-078-B | Apixaban | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21598,7 +21598,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-079-A | Rivaroxaban | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21627,7 +21627,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-079-B | Rivaroxaban | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21656,7 +21656,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-080-A | Dabigatran etexilate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -21685,7 +21685,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-080-B | Dabigatran etexilate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28194,7 +28194,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-001 | จำแนกอาการ",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28223,7 +28223,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-002 | กลุ่มยาทาหลัก",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28252,7 +28252,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-033 | จำแนกรอยโรค",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28281,7 +28281,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-034 | สาเหตุ",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28310,7 +28310,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-081-A | Cetirizine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28339,7 +28339,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-081-B | Cetirizine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28368,7 +28368,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-082-A | Fexofenadine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28397,7 +28397,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-082-B | Fexofenadine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28426,7 +28426,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-083-A | Chlorpheniramine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28455,7 +28455,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-083-B | Chlorpheniramine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28484,7 +28484,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-084-A | Omalizumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28513,7 +28513,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-084-B | Omalizumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28542,7 +28542,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-085-A | Icatibant | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28571,7 +28571,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-085-B | Icatibant | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28600,7 +28600,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-086-A | Clotrimazole topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28629,7 +28629,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-086-B | Clotrimazole topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28658,7 +28658,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-087-A | Ketoconazole topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28687,7 +28687,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-087-B | Ketoconazole topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28716,7 +28716,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-088-A | Terbinafine topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28745,7 +28745,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-088-B | Terbinafine topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28774,7 +28774,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-089-A | Itraconazole oral | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28803,7 +28803,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-089-B | Itraconazole oral | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28832,7 +28832,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-090-A | Nystatin topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28861,7 +28861,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-090-B | Nystatin topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28890,7 +28890,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-091-A | Adapalene | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28919,7 +28919,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-091-B | Adapalene | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28948,7 +28948,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-092-A | Benzoyl peroxide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -28977,7 +28977,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-092-B | Benzoyl peroxide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29006,7 +29006,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-093-A | Clindamycin topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29035,7 +29035,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-093-B | Clindamycin topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29064,7 +29064,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-094-A | Doxycycline oral | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29093,7 +29093,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-094-B | Doxycycline oral | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29122,7 +29122,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-095-A | Isotretinoin oral | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29151,7 +29151,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-095-B | Isotretinoin oral | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29180,7 +29180,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-096-A | Azelaic acid | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29209,7 +29209,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-096-B | Azelaic acid | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29238,7 +29238,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-097-A | Hydrocortisone 1% topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29267,7 +29267,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-097-B | Hydrocortisone 1% topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29296,7 +29296,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-098-A | Clobetasol propionate topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29325,7 +29325,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-098-B | Clobetasol propionate topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29354,7 +29354,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-099-A | Tacrolimus topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29383,7 +29383,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-099-B | Tacrolimus topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29412,7 +29412,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-100-A | Pimecrolimus topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29441,7 +29441,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-100-B | Pimecrolimus topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29470,7 +29470,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-101-A | Crisaborole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29499,7 +29499,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-101-B | Crisaborole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29528,7 +29528,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-102-A | Dupilumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29557,7 +29557,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-102-B | Dupilumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29586,7 +29586,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-103-A | Acyclovir | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29615,7 +29615,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-103-B | Acyclovir | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29644,7 +29644,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-104-A | Valacyclovir | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29673,7 +29673,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-104-B | Valacyclovir | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29702,7 +29702,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-105-A | Famciclovir | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29731,7 +29731,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-105-B | Famciclovir | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29760,7 +29760,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-106-A | Sodium chloride 0.9% irrigation | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29789,7 +29789,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-106-B | Sodium chloride 0.9% irrigation | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29818,7 +29818,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-107-A | Povidone-iodine topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29847,7 +29847,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-107-B | Povidone-iodine topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29876,7 +29876,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-108-A | Chlorhexidine topical skin prep | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29905,7 +29905,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-108-B | Chlorhexidine topical skin prep | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29934,7 +29934,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-109-A | Silver sulfadiazine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29963,7 +29963,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-109-B | Silver sulfadiazine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -29992,7 +29992,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-110-A | Ketoconazole shampoo | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30021,7 +30021,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-110-B | Ketoconazole shampoo | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30050,7 +30050,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-111-A | Ciclopirox shampoo | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30079,7 +30079,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-111-B | Ciclopirox shampoo | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30108,7 +30108,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-112-A | Selenium sulfide shampoo | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30137,7 +30137,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-112-B | Selenium sulfide shampoo | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30166,7 +30166,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-113-A | Hydrocortisone topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30195,7 +30195,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-113-B | Hydrocortisone topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30224,7 +30224,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-114-A | Calcipotriol topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30253,7 +30253,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-114-B | Calcipotriol topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30282,7 +30282,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-115-A | Betamethasone dipropionate topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30311,7 +30311,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-115-B | Betamethasone dipropionate topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30340,7 +30340,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-116-A | Acitretin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30369,7 +30369,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-116-B | Acitretin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30398,7 +30398,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-117-A | Apremilast | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30427,7 +30427,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-117-B | Apremilast | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30456,7 +30456,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-118-A | Secukinumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30485,7 +30485,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-118-B | Secukinumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30514,7 +30514,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-119-A | Guselkumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30543,7 +30543,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-119-B | Guselkumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30572,7 +30572,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-120-A | Salicylic acid topical for warts | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -30601,7 +30601,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-120-B | Salicylic acid topical for warts | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -36644,7 +36644,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-042 | กลุ่มยาเสี่ยง hypoglycemia",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -36673,7 +36673,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-043 | การยืนยันผล",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -36702,7 +36702,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-121-A | Metformin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -36731,7 +36731,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-121-B | Metformin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -36760,7 +36760,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-122-A | Glipizide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -36789,7 +36789,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-122-B | Glipizide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -36818,7 +36818,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-123-A | Gliclazide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -36847,7 +36847,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-123-B | Gliclazide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -36876,7 +36876,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-124-A | Glibenclamide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -36905,7 +36905,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-124-B | Glibenclamide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -36934,7 +36934,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-125-A | Repaglinide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -36963,7 +36963,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-125-B | Repaglinide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -36992,7 +36992,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-126-A | Pioglitazone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37021,7 +37021,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-126-B | Pioglitazone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37050,7 +37050,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-127-A | Acarbose | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37079,7 +37079,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-127-B | Acarbose | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37108,7 +37108,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-128-A | Sitagliptin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37137,7 +37137,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-128-B | Sitagliptin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37166,7 +37166,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-129-A | Linagliptin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37195,7 +37195,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-129-B | Linagliptin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37224,7 +37224,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-130-A | Empagliflozin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37253,7 +37253,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-130-B | Empagliflozin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37282,7 +37282,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-131-A | Dapagliflozin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37311,7 +37311,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-131-B | Dapagliflozin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37340,7 +37340,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-132-A | Liraglutide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37369,7 +37369,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-132-B | Liraglutide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37398,7 +37398,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-133-A | Semaglutide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37427,7 +37427,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-133-B | Semaglutide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37456,7 +37456,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-134-A | Tirzepatide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37485,7 +37485,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-134-B | Tirzepatide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37514,7 +37514,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-135-A | Regular insulin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37543,7 +37543,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-135-B | Regular insulin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37572,7 +37572,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-136-A | Insulin lispro | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37601,7 +37601,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-136-B | Insulin lispro | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37630,7 +37630,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-137-A | NPH insulin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37659,7 +37659,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-137-B | NPH insulin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37688,7 +37688,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-138-A | Insulin glargine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37717,7 +37717,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-138-B | Insulin glargine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37746,7 +37746,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-139-A | Insulin degludec | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37775,7 +37775,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-139-B | Insulin degludec | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37804,7 +37804,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-140-A | Glucagon | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37833,7 +37833,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-140-B | Glucagon | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37862,7 +37862,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-141-A | Levothyroxine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37891,7 +37891,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-141-B | Levothyroxine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37920,7 +37920,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-142-A | Methimazole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37949,7 +37949,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-142-B | Methimazole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -37978,7 +37978,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-143-A | Propylthiouracil | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38007,7 +38007,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-143-B | Propylthiouracil | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38036,7 +38036,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-144-A | Propranolol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38065,7 +38065,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-144-B | Propranolol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38094,7 +38094,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-145-A | Radioactive iodine I-131 | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38123,7 +38123,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-145-B | Radioactive iodine I-131 | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38152,7 +38152,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-146-A | Orlistat | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38181,7 +38181,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-146-B | Orlistat | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38210,7 +38210,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-147-A | Liraglutide (weight management) | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38239,7 +38239,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-147-B | Liraglutide (weight management) | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38268,7 +38268,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-148-A | Semaglutide (weight management) | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38297,7 +38297,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-148-B | Semaglutide (weight management) | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38326,7 +38326,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-149-A | Tirzepatide (weight management) | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38355,7 +38355,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-149-B | Tirzepatide (weight management) | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38384,7 +38384,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-150-A | Naltrexone/bupropion | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -38413,7 +38413,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-150-B | Naltrexone/bupropion | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -45762,7 +45762,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-003 | ปัจจัยเสี่ยง",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -45791,7 +45791,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-004 | ทบทวนข้อบ่งใช้",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -45820,7 +45820,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-005 | จำแนกยา",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -45849,7 +45849,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-006 | เลือกรูปแบบยา",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -45878,7 +45878,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-151-A | Omeprazole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -45907,7 +45907,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-151-B | Omeprazole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -45936,7 +45936,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-152-A | Pantoprazole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -45965,7 +45965,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-152-B | Pantoprazole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -45994,7 +45994,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-153-A | Famotidine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46023,7 +46023,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-153-B | Famotidine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46052,7 +46052,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-154-A | Sodium alginate formulation | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46081,7 +46081,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-154-B | Sodium alginate formulation | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46110,7 +46110,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-155-A | Aluminum hydroxide/magnesium hydroxide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46139,7 +46139,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-155-B | Aluminum hydroxide/magnesium hydroxide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46168,7 +46168,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-156-A | Ondansetron | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46197,7 +46197,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-156-B | Ondansetron | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46226,7 +46226,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-157-A | Metoclopramide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46255,7 +46255,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-157-B | Metoclopramide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46284,7 +46284,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-158-A | Domperidone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46313,7 +46313,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-158-B | Domperidone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46342,7 +46342,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-159-A | Dimenhydrinate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46371,7 +46371,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-159-B | Dimenhydrinate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46400,7 +46400,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-160-A | Scopolamine transdermal | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46429,7 +46429,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-160-B | Scopolamine transdermal | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46458,7 +46458,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-161-A | Pyridoxine/doxylamine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46487,7 +46487,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-161-B | Pyridoxine/doxylamine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46516,7 +46516,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-162-A | Vonoprazan | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46545,7 +46545,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-162-B | Vonoprazan | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46574,7 +46574,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-163-A | Bismuth subcitrate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46603,7 +46603,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-163-B | Bismuth subcitrate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46632,7 +46632,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-164-A | Tetracycline | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46661,7 +46661,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-164-B | Tetracycline | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46690,7 +46690,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-165-A | Amoxicillin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46719,7 +46719,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-165-B | Amoxicillin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46748,7 +46748,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-166-A | Clarithromycin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46777,7 +46777,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-166-B | Clarithromycin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46806,7 +46806,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-167-A | Metronidazole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46835,7 +46835,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-167-B | Metronidazole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46864,7 +46864,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-168-A | Sucralfate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46893,7 +46893,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-168-B | Sucralfate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46922,7 +46922,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-169-A | Misoprostol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46951,7 +46951,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-169-B | Misoprostol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -46980,7 +46980,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-170-A | Oral rehydration salts | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47009,7 +47009,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-170-B | Oral rehydration salts | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47038,7 +47038,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-171-A | Loperamide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47067,7 +47067,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-171-B | Loperamide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47096,7 +47096,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-172-A | Polyethylene glycol 3350 | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47125,7 +47125,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-172-B | Polyethylene glycol 3350 | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47154,7 +47154,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-173-A | Lactulose | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47183,7 +47183,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-173-B | Lactulose | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47212,7 +47212,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-174-A | Bisacodyl | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47241,7 +47241,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-174-B | Bisacodyl | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47270,7 +47270,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-175-A | Senna | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47299,7 +47299,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-175-B | Senna | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47328,7 +47328,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-176-A | Psyllium | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47357,7 +47357,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-176-B | Psyllium | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47386,7 +47386,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-177-A | Linaclotide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47415,7 +47415,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-177-B | Linaclotide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47444,7 +47444,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-178-A | Pantoprazole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47473,7 +47473,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-178-B | Pantoprazole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47502,7 +47502,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-179-A | Famotidine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47531,7 +47531,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-179-B | Famotidine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47560,7 +47560,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-180-A | Tenofovir disoproxil fumarate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47589,7 +47589,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-180-B | Tenofovir disoproxil fumarate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47618,7 +47618,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-181-A | Tenofovir alafenamide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47647,7 +47647,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-181-B | Tenofovir alafenamide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47676,7 +47676,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-182-A | Entecavir | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47705,7 +47705,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-182-B | Entecavir | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47734,7 +47734,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-183-A | Peginterferon alfa-2a | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47763,7 +47763,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-183-B | Peginterferon alfa-2a | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47792,7 +47792,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-184-A | Mesalamine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47821,7 +47821,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-184-B | Mesalamine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47850,7 +47850,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-185-A | Budesonide MMX | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47879,7 +47879,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-185-B | Budesonide MMX | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47908,7 +47908,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-186-A | Azathioprine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47937,7 +47937,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-186-B | Azathioprine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47966,7 +47966,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-187-A | Infliximab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -47995,7 +47995,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-187-B | Infliximab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -48024,7 +48024,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-188-A | Vedolizumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -48053,7 +48053,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-188-B | Vedolizumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -48082,7 +48082,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-189-A | Ustekinumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -48111,7 +48111,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-189-B | Ustekinumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51502,7 +51502,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-190-A | Ferrous sulfate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51531,7 +51531,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-190-B | Ferrous sulfate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51560,7 +51560,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-191-A | Iron sucrose | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51589,7 +51589,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-191-B | Iron sucrose | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51618,7 +51618,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-192-A | Ferric carboxymaltose | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51647,7 +51647,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-192-B | Ferric carboxymaltose | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51676,7 +51676,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-193-A | Folic acid | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51705,7 +51705,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-193-B | Folic acid | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51734,7 +51734,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-194-A | Cyanocobalamin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51763,7 +51763,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-194-B | Cyanocobalamin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51792,7 +51792,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-195-A | Epoetin alfa | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51821,7 +51821,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-195-B | Epoetin alfa | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51850,7 +51850,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-196-A | Prednisone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51879,7 +51879,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-196-B | Prednisone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51908,7 +51908,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-197-A | Rituximab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51937,7 +51937,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-197-B | Rituximab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51966,7 +51966,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-198-A | Eculizumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -51995,7 +51995,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-198-B | Eculizumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56450,7 +56450,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-199-A | Fluticasone intranasal | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56479,7 +56479,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-199-B | Fluticasone intranasal | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56508,7 +56508,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-200-A | Azelastine intranasal | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56537,7 +56537,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-200-B | Azelastine intranasal | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56566,7 +56566,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-201-A | Loratadine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56595,7 +56595,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-201-B | Loratadine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56624,7 +56624,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-202-A | Oxymetazoline intranasal | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56653,7 +56653,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-202-B | Oxymetazoline intranasal | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56682,7 +56682,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-203-A | Montelukast | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56711,7 +56711,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-203-B | Montelukast | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56740,7 +56740,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-204-A | Epinephrine intramuscular | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56769,7 +56769,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-204-B | Epinephrine intramuscular | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56798,7 +56798,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-205-A | Cetirizine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56827,7 +56827,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-205-B | Cetirizine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56856,7 +56856,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-206-A | Salbutamol inhaled | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56885,7 +56885,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-206-B | Salbutamol inhaled | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56914,7 +56914,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-207-A | Hydroxychloroquine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56943,7 +56943,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-207-B | Hydroxychloroquine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -56972,7 +56972,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-208-A | Mycophenolate mofetil | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57001,7 +57001,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-208-B | Mycophenolate mofetil | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57030,7 +57030,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-209-A | Cyclophosphamide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57059,7 +57059,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-209-B | Cyclophosphamide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57088,7 +57088,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-210-A | Belimumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57117,7 +57117,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-210-B | Belimumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57146,7 +57146,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-211-A | Voclosporin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57175,7 +57175,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-211-B | Voclosporin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57204,7 +57204,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-212-A | BCG vaccine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57233,7 +57233,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-212-B | BCG vaccine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57262,7 +57262,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-213-A | Hepatitis B vaccine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57291,7 +57291,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-213-B | Hepatitis B vaccine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57320,7 +57320,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-214-A | DTwP-HB-Hib vaccine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57349,7 +57349,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-214-B | DTwP-HB-Hib vaccine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57378,7 +57378,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-215-A | Inactivated poliovirus vaccine (IPV) | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57407,7 +57407,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-215-B | Inactivated poliovirus vaccine (IPV) | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57436,7 +57436,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-216-A | Oral poliovirus vaccine (OPV) | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57465,7 +57465,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-216-B | Oral poliovirus vaccine (OPV) | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57494,7 +57494,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-217-A | Rotavirus vaccine oral | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57523,7 +57523,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-217-B | Rotavirus vaccine oral | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57552,7 +57552,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-218-A | MMR vaccine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57581,7 +57581,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-218-B | MMR vaccine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57610,7 +57610,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-219-A | Japanese encephalitis vaccine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57639,7 +57639,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-219-B | Japanese encephalitis vaccine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57668,7 +57668,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-220-A | HPV vaccine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -57697,7 +57697,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-220-B | HPV vaccine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -70640,7 +70640,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-037 | จำแนกรอยโรค",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -70669,7 +70669,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-038 | เลือกกลุ่มยา",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -70698,7 +70698,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-221-A | Tenofovir disoproxil fumarate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -70727,7 +70727,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-221-B | Tenofovir disoproxil fumarate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -70756,7 +70756,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-222-A | Tenofovir alafenamide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -70785,7 +70785,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-222-B | Tenofovir alafenamide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -70814,7 +70814,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-223-A | Lamivudine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -70843,7 +70843,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-223-B | Lamivudine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -70872,7 +70872,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-224-A | Emtricitabine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -70901,7 +70901,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-224-B | Emtricitabine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -70930,7 +70930,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-225-A | Abacavir | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -70959,7 +70959,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-225-B | Abacavir | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -70988,7 +70988,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-226-A | Zidovudine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71017,7 +71017,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-226-B | Zidovudine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71046,7 +71046,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-227-A | Dolutegravir | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71075,7 +71075,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-227-B | Dolutegravir | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71104,7 +71104,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-228-A | Bictegravir | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71133,7 +71133,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-228-B | Bictegravir | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71162,7 +71162,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-229-A | Raltegravir | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71191,7 +71191,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-229-B | Raltegravir | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71220,7 +71220,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-230-A | Efavirenz | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71249,7 +71249,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-230-B | Efavirenz | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71278,7 +71278,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-231-A | Rilpivirine oral | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71307,7 +71307,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-231-B | Rilpivirine oral | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71336,7 +71336,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-232-A | Darunavir | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71365,7 +71365,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-232-B | Darunavir | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71394,7 +71394,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-233-A | Ritonavir (booster) | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71423,7 +71423,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-233-B | Ritonavir (booster) | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71452,7 +71452,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-234-A | Cabotegravir/rilpivirine long acting | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71481,7 +71481,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-234-B | Cabotegravir/rilpivirine long acting | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71510,7 +71510,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-235-A | Albendazole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71539,7 +71539,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-235-B | Albendazole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71568,7 +71568,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-236-A | Mebendazole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71597,7 +71597,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-236-B | Mebendazole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71626,7 +71626,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-237-A | Praziquantel | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71655,7 +71655,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-237-B | Praziquantel | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71684,7 +71684,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-238-A | Ivermectin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71713,7 +71713,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-238-B | Ivermectin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71742,7 +71742,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-239-A | Metronidazole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71771,7 +71771,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-239-B | Metronidazole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71800,7 +71800,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-240-A | Pyrantel pamoate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71829,7 +71829,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-240-B | Pyrantel pamoate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71858,7 +71858,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-241-A | Ceftriaxone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71887,7 +71887,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-241-B | Ceftriaxone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71916,7 +71916,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-242-A | Doxycycline | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71945,7 +71945,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-242-B | Doxycycline | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -71974,7 +71974,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-243-A | Benzathine penicillin G | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72003,7 +72003,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-243-B | Benzathine penicillin G | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72032,7 +72032,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-244-A | Metronidazole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72061,7 +72061,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-244-B | Metronidazole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72090,7 +72090,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-245-A | Fluconazole oral | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72119,7 +72119,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-245-B | Fluconazole oral | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72148,7 +72148,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-246-A | Clotrimazole vaginal | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72177,7 +72177,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-246-B | Clotrimazole vaginal | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72206,7 +72206,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-247-A | Acyclovir | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72235,7 +72235,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-247-B | Acyclovir | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72264,7 +72264,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-248-A | Isoniazid | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72293,7 +72293,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-248-B | Isoniazid | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72322,7 +72322,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-249-A | Rifampicin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72351,7 +72351,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-249-B | Rifampicin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72380,7 +72380,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-250-A | Pyrazinamide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72409,7 +72409,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-250-B | Pyrazinamide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72438,7 +72438,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-251-A | Ethambutol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72467,7 +72467,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-251-B | Ethambutol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72496,7 +72496,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-252-A | Rifapentine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72525,7 +72525,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-252-B | Rifapentine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72554,7 +72554,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-253-A | Bedaquiline | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72583,7 +72583,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-253-B | Bedaquiline | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72612,7 +72612,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-254-A | Linezolid | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72641,7 +72641,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-254-B | Linezolid | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72670,7 +72670,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-255-A | Amoxicillin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72699,7 +72699,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-255-B | Amoxicillin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72728,7 +72728,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-256-A | Amoxicillin/clavulanate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72757,7 +72757,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-256-B | Amoxicillin/clavulanate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72786,7 +72786,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-257-A | Penicillin V | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72815,7 +72815,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-257-B | Penicillin V | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72844,7 +72844,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-258-A | Azithromycin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72873,7 +72873,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-258-B | Azithromycin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72902,7 +72902,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-259-A | Oseltamivir | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72931,7 +72931,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-259-B | Oseltamivir | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72960,7 +72960,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-260-A | Paracetamol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -72989,7 +72989,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-260-B | Paracetamol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73018,7 +73018,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-261-A | Nitrofurantoin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73047,7 +73047,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-261-B | Nitrofurantoin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73076,7 +73076,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-262-A | Fosfomycin trometamol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73105,7 +73105,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-262-B | Fosfomycin trometamol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73134,7 +73134,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-263-A | Trimethoprim/sulfamethoxazole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73163,7 +73163,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-263-B | Trimethoprim/sulfamethoxazole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73192,7 +73192,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-264-A | Cephalexin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73221,7 +73221,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-264-B | Cephalexin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73250,7 +73250,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-265-A | Amoxicillin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73279,7 +73279,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-265-B | Amoxicillin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73308,7 +73308,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-266-A | Azithromycin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73337,7 +73337,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-266-B | Azithromycin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73366,7 +73366,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-267-A | Doxycycline | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73395,7 +73395,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-267-B | Doxycycline | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73424,7 +73424,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-268-A | Ceftriaxone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73453,7 +73453,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-268-B | Ceftriaxone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73482,7 +73482,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-269-A | Levofloxacin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73511,7 +73511,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-269-B | Levofloxacin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73540,7 +73540,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-270-A | Mupirocin topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73569,7 +73569,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-270-B | Mupirocin topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73598,7 +73598,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-271-A | Cephalexin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73627,7 +73627,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-271-B | Cephalexin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73656,7 +73656,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-272-A | Clindamycin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73685,7 +73685,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-272-B | Clindamycin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73714,7 +73714,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-273-A | Trimethoprim/sulfamethoxazole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73743,7 +73743,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-273-B | Trimethoprim/sulfamethoxazole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73772,7 +73772,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-274-A | Vancomycin IV | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -73801,7 +73801,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-274-B | Vancomycin IV | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80521,7 +80521,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-275-A | Sumatriptan | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80550,7 +80550,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-275-B | Sumatriptan | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80579,7 +80579,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-276-A | Naproxen | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80608,7 +80608,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-276-B | Naproxen | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80637,7 +80637,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-277-A | Topiramate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80666,7 +80666,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-277-B | Topiramate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80695,7 +80695,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-278-A | Propranolol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80724,7 +80724,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-278-B | Propranolol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80753,7 +80753,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-279-A | Amitriptyline | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80782,7 +80782,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-279-B | Amitriptyline | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80811,7 +80811,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-280-A | Erenumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80840,7 +80840,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-280-B | Erenumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80869,7 +80869,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-281-A | Rimegepant | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80898,7 +80898,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-281-B | Rimegepant | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80927,7 +80927,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-282-A | Levetiracetam | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80956,7 +80956,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-282-B | Levetiracetam | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -80985,7 +80985,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-283-A | Lamotrigine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81014,7 +81014,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-283-B | Lamotrigine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81043,7 +81043,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-284-A | Carbamazepine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81072,7 +81072,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-284-B | Carbamazepine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81101,7 +81101,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-285-A | Phenytoin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81130,7 +81130,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-285-B | Phenytoin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81159,7 +81159,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-286-A | Valproate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81188,7 +81188,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-286-B | Valproate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81217,7 +81217,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-287-A | Ethosuximide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81246,7 +81246,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-287-B | Ethosuximide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81275,7 +81275,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-288-A | Lacosamide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81304,7 +81304,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-288-B | Lacosamide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81333,7 +81333,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-289-A | Phenobarbital | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81362,7 +81362,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-289-B | Phenobarbital | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81391,7 +81391,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-290-A | Midazolam rescue formulation | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81420,7 +81420,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-290-B | Midazolam rescue formulation | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81449,7 +81449,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-291-A | Paracetamol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81478,7 +81478,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-291-B | Paracetamol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81507,7 +81507,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-292-A | Ibuprofen | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81536,7 +81536,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-292-B | Ibuprofen | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81565,7 +81565,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-293-A | Morphine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81594,7 +81594,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-293-B | Morphine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81623,7 +81623,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-294-A | Fentanyl transdermal | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81652,7 +81652,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-294-B | Fentanyl transdermal | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81681,7 +81681,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-295-A | Tramadol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81710,7 +81710,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-295-B | Tramadol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81739,7 +81739,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-296-A | Lidocaine topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81768,7 +81768,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-296-B | Lidocaine topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81797,7 +81797,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-297-A | Alteplase | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81826,7 +81826,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-297-B | Alteplase | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81855,7 +81855,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-298-A | Tenecteplase | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81884,7 +81884,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-298-B | Tenecteplase | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81913,7 +81913,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-299-A | Aspirin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81942,7 +81942,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-299-B | Aspirin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -81971,7 +81971,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-300-A | Clopidogrel | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82000,7 +82000,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-300-B | Clopidogrel | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82029,7 +82029,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-301-A | Atorvastatin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82058,7 +82058,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-301-B | Atorvastatin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82087,7 +82087,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-302-A | Apixaban | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82116,7 +82116,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-302-B | Apixaban | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82145,7 +82145,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-303-A | Gabapentin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82174,7 +82174,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-303-B | Gabapentin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82203,7 +82203,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-304-A | Pregabalin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82232,7 +82232,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-304-B | Pregabalin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82261,7 +82261,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-305-A | Duloxetine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82290,7 +82290,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-305-B | Duloxetine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82319,7 +82319,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-306-A | Amitriptyline | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82348,7 +82348,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-306-B | Amitriptyline | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82377,7 +82377,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-307-A | Capsaicin topical | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82406,7 +82406,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-307-B | Capsaicin topical | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82435,7 +82435,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-308-A | Levodopa/carbidopa | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82464,7 +82464,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-308-B | Levodopa/carbidopa | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82493,7 +82493,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-309-A | Pramipexole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82522,7 +82522,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-309-B | Pramipexole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82551,7 +82551,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-310-A | Ropinirole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82580,7 +82580,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-310-B | Ropinirole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82609,7 +82609,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-311-A | Rasagiline | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82638,7 +82638,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-311-B | Rasagiline | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82667,7 +82667,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-312-A | Entacapone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82696,7 +82696,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-312-B | Entacapone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82725,7 +82725,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-313-A | Amantadine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82754,7 +82754,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-313-B | Amantadine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82783,7 +82783,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-314-A | Trihexyphenidyl | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82812,7 +82812,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-314-B | Trihexyphenidyl | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82841,7 +82841,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-315-A | Donepezil | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82870,7 +82870,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-315-B | Donepezil | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82899,7 +82899,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-316-A | Rivastigmine transdermal | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82928,7 +82928,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-316-B | Rivastigmine transdermal | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82957,7 +82957,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-317-A | Galantamine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -82986,7 +82986,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-317-B | Galantamine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -83015,7 +83015,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-318-A | Memantine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -83044,7 +83044,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-318-B | Memantine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -87686,7 +87686,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-319-A | Naltrexone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -87715,7 +87715,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-319-B | Naltrexone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -87744,7 +87744,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-320-A | Acamprosate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -87773,7 +87773,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-320-B | Acamprosate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -87802,7 +87802,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-321-A | Disulfiram | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -87831,7 +87831,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-321-B | Disulfiram | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -87860,7 +87860,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-322-A | Buprenorphine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -87889,7 +87889,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-322-B | Buprenorphine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -87918,7 +87918,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-323-A | Methadone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -87947,7 +87947,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-323-B | Methadone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -87976,7 +87976,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-324-A | Nicotine patch | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88005,7 +88005,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-324-B | Nicotine patch | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88034,7 +88034,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-325-A | Nicotine gum | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88063,7 +88063,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-325-B | Nicotine gum | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88092,7 +88092,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-326-A | Varenicline | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88121,7 +88121,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-326-B | Varenicline | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88150,7 +88150,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-327-A | Bupropion SR | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88179,7 +88179,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-327-B | Bupropion SR | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88208,7 +88208,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-328-A | Sertraline | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88237,7 +88237,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-328-B | Sertraline | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88266,7 +88266,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-329-A | Fluoxetine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88295,7 +88295,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-329-B | Fluoxetine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88324,7 +88324,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-330-A | Escitalopram | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88353,7 +88353,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-330-B | Escitalopram | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88382,7 +88382,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-331-A | Venlafaxine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88411,7 +88411,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-331-B | Venlafaxine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88440,7 +88440,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-332-A | Mirtazapine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88469,7 +88469,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-332-B | Mirtazapine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88498,7 +88498,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-333-A | Buspirone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88527,7 +88527,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-333-B | Buspirone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88556,7 +88556,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-334-A | Bupropion | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88585,7 +88585,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-334-B | Bupropion | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88614,7 +88614,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-335-A | Lorazepam | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88643,7 +88643,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-335-B | Lorazepam | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88672,7 +88672,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-336-A | Zolpidem | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88701,7 +88701,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-336-B | Zolpidem | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88730,7 +88730,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-337-A | Temazepam | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88759,7 +88759,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-337-B | Temazepam | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88788,7 +88788,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-338-A | Ramelteon | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88817,7 +88817,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-338-B | Ramelteon | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88846,7 +88846,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-339-A | Suvorexant | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88875,7 +88875,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-339-B | Suvorexant | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88904,7 +88904,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-340-A | Doxepin low dose | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -88933,7 +88933,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-340-B | Doxepin low dose | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93477,7 +93477,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-039 | บทบาท controller",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93506,7 +93506,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-040 | ประเมินก่อนเพิ่มยา",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93535,7 +93535,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-041 | เกณฑ์ยืนยัน",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93564,7 +93564,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-341-A | Salbutamol inhaled | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93593,7 +93593,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-341-B | Salbutamol inhaled | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93622,7 +93622,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-342-A | Beclomethasone inhaled | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93651,7 +93651,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-342-B | Beclomethasone inhaled | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93680,7 +93680,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-343-A | Budesonide inhaled | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93709,7 +93709,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-343-B | Budesonide inhaled | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93738,7 +93738,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-344-A | Fluticasone inhaled | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93767,7 +93767,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-344-B | Fluticasone inhaled | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93796,7 +93796,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-345-A | Budesonide/formoterol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93825,7 +93825,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-345-B | Budesonide/formoterol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93854,7 +93854,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-346-A | Fluticasone/salmeterol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93883,7 +93883,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-346-B | Fluticasone/salmeterol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93912,7 +93912,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-347-A | Salmeterol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93941,7 +93941,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-347-B | Salmeterol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93970,7 +93970,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-348-A | Ipratropium inhaled | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -93999,7 +93999,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-348-B | Ipratropium inhaled | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94028,7 +94028,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-349-A | Tiotropium inhaled | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94057,7 +94057,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-349-B | Tiotropium inhaled | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94086,7 +94086,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-350-A | Montelukast | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94115,7 +94115,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-350-B | Montelukast | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94144,7 +94144,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-351-A | Prednisolone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94173,7 +94173,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-351-B | Prednisolone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94202,7 +94202,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-352-A | Omalizumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94231,7 +94231,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-352-B | Omalizumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94260,7 +94260,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-353-A | Mepolizumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94289,7 +94289,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-353-B | Mepolizumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94318,7 +94318,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-354-A | Dupilumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94347,7 +94347,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-354-B | Dupilumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94376,7 +94376,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-355-A | Theophylline | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94405,7 +94405,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-355-B | Theophylline | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94434,7 +94434,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-356-A | Salbutamol inhaled | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94463,7 +94463,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-356-B | Salbutamol inhaled | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94492,7 +94492,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-357-A | Ipratropium inhaled | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94521,7 +94521,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-357-B | Ipratropium inhaled | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94550,7 +94550,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-358-A | Tiotropium inhaled | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94579,7 +94579,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-358-B | Tiotropium inhaled | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94608,7 +94608,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-359-A | Umeclidinium/vilanterol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94637,7 +94637,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-359-B | Umeclidinium/vilanterol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94666,7 +94666,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-360-A | Budesonide/glycopyrrolate/formoterol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94695,7 +94695,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-360-B | Budesonide/glycopyrrolate/formoterol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94724,7 +94724,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-361-A | Roflumilast | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94753,7 +94753,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-361-B | Roflumilast | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94782,7 +94782,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-362-A | Azithromycin preventive use | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -94811,7 +94811,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-362-B | Azithromycin preventive use | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -99684,7 +99684,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-363-A | Mefenamic acid | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -99713,7 +99713,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-363-B | Mefenamic acid | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -99742,7 +99742,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-364-A | Ibuprofen | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -99771,7 +99771,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-364-B | Ibuprofen | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -99800,7 +99800,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-365-A | Ethinyl estradiol/levonorgestrel combined pill | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -99829,7 +99829,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-365-B | Ethinyl estradiol/levonorgestrel combined pill | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -99858,7 +99858,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-366-A | Ethinyl estradiol/levonorgestrel combined pill | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -99887,7 +99887,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-366-B | Ethinyl estradiol/levonorgestrel combined pill | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -99916,7 +99916,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-367-A | Desogestrel progestin-only pill | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -99945,7 +99945,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-367-B | Desogestrel progestin-only pill | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -99974,7 +99974,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-368-A | Drospirenone progestin-only pill | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100003,7 +100003,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-368-B | Drospirenone progestin-only pill | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100032,7 +100032,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-369-A | Levonorgestrel emergency contraceptive | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100061,7 +100061,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-369-B | Levonorgestrel emergency contraceptive | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100090,7 +100090,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-370-A | Ulipristal acetate emergency contraceptive | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100119,7 +100119,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-370-B | Ulipristal acetate emergency contraceptive | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100148,7 +100148,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-371-A | Estradiol transdermal | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100177,7 +100177,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-371-B | Estradiol transdermal | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100206,7 +100206,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-372-A | Micronized progesterone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100235,7 +100235,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-372-B | Micronized progesterone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100264,7 +100264,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-373-A | Estradiol vaginal low-dose | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100293,7 +100293,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-373-B | Estradiol vaginal low-dose | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100322,7 +100322,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-374-A | Tibolone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100351,7 +100351,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-374-B | Tibolone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100380,7 +100380,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-375-A | Oxybutynin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100409,7 +100409,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-375-B | Oxybutynin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100438,7 +100438,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-376-A | Solifenacin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100467,7 +100467,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-376-B | Solifenacin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100496,7 +100496,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-377-A | Trospium chloride | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100525,7 +100525,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-377-B | Trospium chloride | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100554,7 +100554,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-378-A | Mirabegron | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100583,7 +100583,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-378-B | Mirabegron | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100612,7 +100612,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-379-A | Vibegron | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -100641,7 +100641,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-379-B | Vibegron | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -101027,7 +101027,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-435-A | Tamoxifen | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -101056,7 +101056,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-435-B | Tamoxifen | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -101085,7 +101085,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-436-A | Anastrozole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -101114,7 +101114,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-436-B | Anastrozole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -101143,7 +101143,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-437-A | Letrozole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -101172,7 +101172,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-437-B | Letrozole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -101201,7 +101201,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-438-A | Exemestane | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -101230,7 +101230,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-438-B | Exemestane | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -101259,7 +101259,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-439-A | Fulvestrant | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -101288,7 +101288,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-439-B | Fulvestrant | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -101317,7 +101317,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-440-A | Goserelin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -101346,7 +101346,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-440-B | Goserelin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -103607,7 +103607,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-007 | จำแนกอาการ",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -103636,7 +103636,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-008 | ดูแลเบื้องต้น",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -103665,7 +103665,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-380-A | Olopatadine eye drops | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -103694,7 +103694,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-380-B | Olopatadine eye drops | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -103723,7 +103723,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-381-A | Ketotifen eye drops | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -103752,7 +103752,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-381-B | Ketotifen eye drops | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -103781,7 +103781,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-382-A | Chloramphenicol eye drops | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -103810,7 +103810,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-382-B | Chloramphenicol eye drops | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -103839,7 +103839,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-383-A | Tobramycin eye drops | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -103868,7 +103868,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-383-B | Tobramycin eye drops | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -103897,7 +103897,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-384-A | Carboxymethylcellulose eye drops | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -103926,7 +103926,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-384-B | Carboxymethylcellulose eye drops | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -103955,7 +103955,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-385-A | Erythromycin ophthalmic ointment | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -103984,7 +103984,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-385-B | Erythromycin ophthalmic ointment | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104013,7 +104013,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-386-A | Preservative-free carboxymethylcellulose lubricant | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104042,7 +104042,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-386-B | Preservative-free carboxymethylcellulose lubricant | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104071,7 +104071,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-387-A | Latanoprost | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104100,7 +104100,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-387-B | Latanoprost | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104129,7 +104129,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-388-A | Timolol eye drops | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104158,7 +104158,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-388-B | Timolol eye drops | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104187,7 +104187,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-389-A | Brimonidine eye drops | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104216,7 +104216,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-389-B | Brimonidine eye drops | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104245,7 +104245,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-390-A | Dorzolamide eye drops | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104274,7 +104274,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-390-B | Dorzolamide eye drops | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104303,7 +104303,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-391-A | Acetazolamide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104332,7 +104332,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-391-B | Acetazolamide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104361,7 +104361,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-392-A | Pilocarpine eye drops | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104390,7 +104390,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-392-B | Pilocarpine eye drops | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104419,7 +104419,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-393-A | Netarsudil eye drops | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104448,7 +104448,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-393-B | Netarsudil eye drops | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104477,7 +104477,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-394-A | Ketorolac eye drops | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -104506,7 +104506,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-394-B | Ketorolac eye drops | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -106896,7 +106896,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-025 | จำแนกชนิด",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -106925,7 +106925,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-026 | หลักแบ่งระยะ",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -106954,7 +106954,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-027 | ปัจจัยเสี่ยง",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -106983,7 +106983,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-028 | วิธีคัดกรอง",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107012,7 +107012,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-395-A | Ondansetron | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107041,7 +107041,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-395-B | Ondansetron | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107070,7 +107070,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-396-A | Palonosetron | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107099,7 +107099,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-396-B | Palonosetron | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107128,7 +107128,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-397-A | Aprepitant | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107157,7 +107157,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-397-B | Aprepitant | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107186,7 +107186,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-398-A | Fosaprepitant | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107215,7 +107215,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-398-B | Fosaprepitant | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107244,7 +107244,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-399-A | Dexamethasone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107273,7 +107273,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-399-B | Dexamethasone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107302,7 +107302,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-400-A | Olanzapine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107331,7 +107331,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-400-B | Olanzapine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107360,7 +107360,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-401-A | Filgrastim | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107389,7 +107389,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-401-B | Filgrastim | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107418,7 +107418,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-402-A | Pegfilgrastim | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107447,7 +107447,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-402-B | Pegfilgrastim | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107476,7 +107476,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-403-A | Mesna | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107505,7 +107505,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-403-B | Mesna | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107534,7 +107534,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-404-A | Leucovorin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107563,7 +107563,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-404-B | Leucovorin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107592,7 +107592,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-405-A | Cisplatin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107621,7 +107621,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-405-B | Cisplatin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107650,7 +107650,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-406-A | Carboplatin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107679,7 +107679,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-406-B | Carboplatin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107708,7 +107708,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-407-A | Pemetrexed | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107737,7 +107737,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-407-B | Pemetrexed | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107766,7 +107766,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-408-A | Etoposide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107795,7 +107795,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-408-B | Etoposide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107824,7 +107824,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-409-A | Paclitaxel | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107853,7 +107853,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-409-B | Paclitaxel | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107882,7 +107882,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-410-A | Vinorelbine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107911,7 +107911,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-410-B | Vinorelbine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107940,7 +107940,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-423-A | Osimertinib | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107969,7 +107969,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-423-B | Osimertinib | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -107998,7 +107998,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-424-A | Erlotinib | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108027,7 +108027,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-424-B | Erlotinib | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108056,7 +108056,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-425-A | Alectinib | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108085,7 +108085,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-425-B | Alectinib | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108114,7 +108114,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-426-A | Trastuzumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108143,7 +108143,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-426-B | Trastuzumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108172,7 +108172,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-427-A | Bevacizumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108201,7 +108201,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-427-B | Bevacizumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108230,7 +108230,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-428-A | Pembrolizumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108259,7 +108259,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-428-B | Pembrolizumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108288,7 +108288,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-429-A | Nivolumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108317,7 +108317,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-429-B | Nivolumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108346,7 +108346,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-430-A | Atezolizumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108375,7 +108375,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-430-B | Atezolizumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108404,7 +108404,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-431-A | Ipilimumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108433,7 +108433,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-431-B | Ipilimumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108462,7 +108462,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-432-A | Imatinib | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108491,7 +108491,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-432-B | Imatinib | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108520,7 +108520,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-433-A | Rituximab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108549,7 +108549,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-433-B | Rituximab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108578,7 +108578,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-434-A | Palbociclib | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108607,7 +108607,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-434-B | Palbociclib | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108636,7 +108636,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-441-A | Tamoxifen | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108665,7 +108665,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-441-B | Tamoxifen | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108694,7 +108694,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-442-A | Raloxifene | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -108723,7 +108723,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-442-B | Raloxifene | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -111615,7 +111615,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-029 | ระบุตำแหน่งพิษ",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -111644,7 +111644,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-030 | ตีความการสูญเสีย phosphate",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -111673,7 +111673,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-443-A | Isotonic crystalloid (0.9% sodium chloride) | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -111702,7 +111702,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-443-B | Isotonic crystalloid (0.9% sodium chloride) | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -111731,7 +111731,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-444-A | Furosemide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -111760,7 +111760,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-444-B | Furosemide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -111789,7 +111789,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-445-A | Norepinephrine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -111818,7 +111818,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-445-B | Norepinephrine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -111847,7 +111847,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-446-A | Enalapril | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -111876,7 +111876,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-446-B | Enalapril | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -111905,7 +111905,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-447-A | Losartan | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -111934,7 +111934,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-447-B | Losartan | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -111963,7 +111963,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-448-A | Dapagliflozin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -111992,7 +111992,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-448-B | Dapagliflozin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112021,7 +112021,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-449-A | Finerenone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112050,7 +112050,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-449-B | Finerenone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112079,7 +112079,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-450-A | Sevelamer carbonate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112108,7 +112108,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-450-B | Sevelamer carbonate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112137,7 +112137,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-451-A | Calcium acetate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112166,7 +112166,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-451-B | Calcium acetate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112195,7 +112195,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-452-A | Calcitriol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112224,7 +112224,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-452-B | Calcitriol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112253,7 +112253,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-453-A | Cinacalcet | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112282,7 +112282,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-453-B | Cinacalcet | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112311,7 +112311,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-454-A | Epoetin alfa | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112340,7 +112340,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-454-B | Epoetin alfa | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112369,7 +112369,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-455-A | Potassium chloride | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112398,7 +112398,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-455-B | Potassium chloride | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112427,7 +112427,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-456-A | Magnesium sulfate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112456,7 +112456,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-456-B | Magnesium sulfate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112485,7 +112485,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-457-A | Calcium gluconate IV | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112514,7 +112514,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-457-B | Calcium gluconate IV | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112543,7 +112543,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-458-A | Regular insulin with glucose | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112572,7 +112572,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-458-B | Regular insulin with glucose | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112601,7 +112601,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-459-A | Sodium zirconium cyclosilicate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112630,7 +112630,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-459-B | Sodium zirconium cyclosilicate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112659,7 +112659,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-460-A | Patiromer | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112688,7 +112688,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-460-B | Patiromer | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112717,7 +112717,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-461-A | Sodium bicarbonate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112746,7 +112746,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-461-B | Sodium bicarbonate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112775,7 +112775,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-462-A | Sodium chloride 3% | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112804,7 +112804,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-462-B | Sodium chloride 3% | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112833,7 +112833,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-463-A | Tenofovir disoproxil fumarate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112862,7 +112862,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-463-B | Tenofovir disoproxil fumarate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112891,7 +112891,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-464-A | Gentamicin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112920,7 +112920,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-464-B | Gentamicin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112949,7 +112949,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-465-A | Cisplatin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -112978,7 +112978,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-465-B | Cisplatin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -113007,7 +113007,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-466-A | Ibuprofen | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -113036,7 +113036,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-466-B | Ibuprofen | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -113065,7 +113065,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-467-A | Omeprazole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -113094,7 +113094,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-467-B | Omeprazole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -118697,7 +118697,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-468-A | Diclofenac | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -118726,7 +118726,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-468-B | Diclofenac | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -118755,7 +118755,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-469-A | Lidocaine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -118784,7 +118784,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-469-B | Lidocaine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -118813,7 +118813,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-470-A | Mannitol | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -118842,7 +118842,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-470-B | Mannitol | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -118871,7 +118871,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-471-A | Escitalopram | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -118900,7 +118900,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-471-B | Escitalopram | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -118929,7 +118929,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-472-A | Esomeprazole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -118958,7 +118958,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-472-B | Esomeprazole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -118987,7 +118987,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-473-A | Levofloxacin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119016,7 +119016,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-473-B | Levofloxacin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119045,7 +119045,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-474-A | Enalapril | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119074,7 +119074,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-474-B | Enalapril | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119103,7 +119103,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-475-A | Oseltamivir | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119132,7 +119132,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-475-B | Oseltamivir | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119161,7 +119161,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-476-A | Clopidogrel | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119190,7 +119190,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-476-B | Clopidogrel | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119219,7 +119219,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-477-A | Valacyclovir | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119248,7 +119248,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-477-B | Valacyclovir | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119277,7 +119277,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-478-A | Amoxicillin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119306,7 +119306,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-478-B | Amoxicillin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119335,7 +119335,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-479-A | Captopril | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119364,7 +119364,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-479-B | Captopril | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119393,7 +119393,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-480-A | Omeprazole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119422,7 +119422,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-480-B | Omeprazole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119451,7 +119451,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-481-A | Sulfanilamide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -119480,7 +119480,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-481-B | Sulfanilamide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -120619,7 +120619,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-482-A | Thiamine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -120648,7 +120648,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-482-B | Thiamine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -120677,7 +120677,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-483-A | Parenteral dextrose | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -120706,7 +120706,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-483-B | Parenteral dextrose | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -120735,7 +120735,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-484-A | Intravenous lipid emulsion for nutrition | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -120764,7 +120764,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-484-B | Intravenous lipid emulsion for nutrition | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -120793,7 +120793,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-485-A | Amino acid infusion for nutrition | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -120822,7 +120822,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-485-B | Amino acid infusion for nutrition | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -124723,7 +124723,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-486-A | Senna (มะขามแขก) | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -124752,7 +124752,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-486-B | Senna (มะขามแขก) | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -124781,7 +124781,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-487-A | Capsaicin topical (พริก) | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -124810,7 +124810,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-487-B | Capsaicin topical (พริก) | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -124839,7 +124839,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-488-A | Curcuma longa preparation (ขมิ้นชัน) | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -124868,7 +124868,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-488-B | Curcuma longa preparation (ขมิ้นชัน) | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -124897,7 +124897,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-489-A | Andrographis paniculata preparation (ฟ้าทะลายโจร) | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -124926,7 +124926,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-489-B | Andrographis paniculata preparation (ฟ้าทะลายโจร) | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -124955,7 +124955,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-490-A | Zingiber officinale preparation (ขิง) | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -124984,7 +124984,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-490-B | Zingiber officinale preparation (ขิง) | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -125988,7 +125988,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-411-A | Cyclophosphamide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126017,7 +126017,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-411-B | Cyclophosphamide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126046,7 +126046,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-412-A | Ifosfamide | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126075,7 +126075,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-412-B | Ifosfamide | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126104,7 +126104,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-413-A | Cisplatin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126133,7 +126133,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-413-B | Cisplatin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126162,7 +126162,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-414-A | Doxorubicin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126191,7 +126191,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-414-B | Doxorubicin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126220,7 +126220,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-415-A | Fluorouracil | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126249,7 +126249,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-415-B | Fluorouracil | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126278,7 +126278,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-416-A | Capecitabine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126307,7 +126307,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-416-B | Capecitabine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126336,7 +126336,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-417-A | Methotrexate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126365,7 +126365,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-417-B | Methotrexate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126394,7 +126394,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-418-A | Cytarabine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126423,7 +126423,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-418-B | Cytarabine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126452,7 +126452,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-419-A | Vincristine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126481,7 +126481,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-419-B | Vincristine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126510,7 +126510,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-420-A | Docetaxel | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126539,7 +126539,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-420-B | Docetaxel | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126568,7 +126568,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-421-A | Irinotecan | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126597,7 +126597,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-421-B | Irinotecan | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126626,7 +126626,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-422-A | Bleomycin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -126655,7 +126655,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-422-B | Bleomycin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128324,7 +128324,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-491-A | N-acetylcysteine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128353,7 +128353,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-491-B | N-acetylcysteine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128382,7 +128382,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-492-A | Naloxone | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128411,7 +128411,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-492-B | Naloxone | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128440,7 +128440,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-493-A | Atropine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128469,7 +128469,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-493-B | Atropine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128498,7 +128498,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-494-A | Pralidoxime | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128527,7 +128527,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-494-B | Pralidoxime | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128556,7 +128556,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-495-A | Flumazenil | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128585,7 +128585,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-495-B | Flumazenil | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128614,7 +128614,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-496-A | Fomepizole | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128643,7 +128643,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-496-B | Fomepizole | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128672,7 +128672,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-497-A | Digoxin immune Fab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128701,7 +128701,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-497-B | Digoxin immune Fab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128730,7 +128730,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-498-A | Deferoxamine | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128759,7 +128759,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-498-B | Deferoxamine | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128788,7 +128788,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-499-A | Hydroxocobalamin | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128817,7 +128817,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-499-B | Hydroxocobalamin | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128846,7 +128846,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-500-A | Vitamin K1 (phytonadione) | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128875,7 +128875,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-500-B | Vitamin K1 (phytonadione) | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128904,7 +128904,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-501-A | Idarucizumab | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128933,7 +128933,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-501-B | Idarucizumab | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128962,7 +128962,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-502-A | Protamine sulfate | กลไก",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -128991,7 +128991,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "RX2-502-B | Protamine sulfate | กลไกและจุดใช้/ข้อควรระวัง",
       "examType": "แบบฝึกหัด",
-      "examYear": "รายยาชุด 02",
+      "examYear": "Pharmacology",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -150851,7 +150851,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-044 | คำนวณเจือจาง",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -150880,7 +150880,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-045 | แปลงความเข้มข้น",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -177925,7 +177925,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-035 | อ่าน PK",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -177954,7 +177954,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-036 | ตีความช่วงความเชื่อมั่น",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188354,7 +188354,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-009 | หาแหล่งกฎหมาย",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188383,7 +188383,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-010 | ขอบเขตนิยาม",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188412,7 +188412,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-011 | หลักการสกัด",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188441,7 +188441,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-012 | ตีความผลสกัด",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188470,7 +188470,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-013 | องค์ประกอบ specification",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188499,7 +188499,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-014 | ตีความเกณฑ์",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188530,7 +188530,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-015 | จำแนกอาหาร",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188559,7 +188559,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-016 | ขอบเขตอาหารปลอม",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188588,7 +188588,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-017 | หลัก Kjeldahl",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188617,7 +188617,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-018 | แปลผลความชื้น",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188646,7 +188646,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-019 | อ่านฉลาก",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188675,7 +188675,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-020 | คำนวณจากหน่วยบริโภค",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188704,7 +188704,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-021 | แยกดิบสุก",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188733,7 +188733,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-022 | จำแนกอันตราย",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188762,7 +188762,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-023 | จุดควบคุมวิกฤต",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -188791,7 +188791,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-024 | เมื่อเกินขอบเขต",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -199435,7 +199435,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-031 | สมัครใจและยินยอม",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -199464,7 +199464,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-032 | กระจายภาระเป็นธรรม",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -201964,7 +201964,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "พื้นฐาน | BASIC-01-046 | คำนวณ RR",
       "examType": "แบบฝึกหัด",
-      "examYear": "พื้นฐานชุด 01",
+      "examYear": "พื้นฐาน",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -212022,7 +212022,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-001-A | Diclofenac topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212051,7 +212051,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-001-B | Diclofenac topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212080,7 +212080,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-002-A | Naproxen | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212109,7 +212109,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-002-B | Naproxen | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212138,7 +212138,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-003-A | Celecoxib | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212167,7 +212167,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-003-B | Celecoxib | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212196,7 +212196,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-004-A | Paracetamol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212225,7 +212225,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-004-B | Paracetamol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212254,7 +212254,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-005-A | Duloxetine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212283,7 +212283,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-005-B | Duloxetine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212312,7 +212312,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-006-A | Triamcinolone intra-articular | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212341,7 +212341,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-006-B | Triamcinolone intra-articular | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212370,7 +212370,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-007-A | Alendronate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212399,7 +212399,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-007-B | Alendronate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212428,7 +212428,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-008-A | Risedronate immediate release | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212457,7 +212457,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-008-B | Risedronate immediate release | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212486,7 +212486,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-009-A | Zoledronic acid | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212515,7 +212515,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-009-B | Zoledronic acid | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212544,7 +212544,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-010-A | Denosumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212573,7 +212573,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-010-B | Denosumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212602,7 +212602,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-011-A | Teriparatide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212631,7 +212631,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-011-B | Teriparatide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212660,7 +212660,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-012-A | Romosozumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212689,7 +212689,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-012-B | Romosozumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212718,7 +212718,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-013-A | Raloxifene | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212747,7 +212747,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-013-B | Raloxifene | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212776,7 +212776,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-014-A | Calcium citrate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212805,7 +212805,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-014-B | Calcium citrate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212834,7 +212834,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-015-A | Calcium carbonate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212863,7 +212863,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-015-B | Calcium carbonate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212892,7 +212892,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-016-A | Cholecalciferol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212921,7 +212921,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-016-B | Cholecalciferol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212950,7 +212950,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-017-A | Methotrexate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -212979,7 +212979,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-017-B | Methotrexate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213008,7 +213008,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-018-A | Leflunomide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213037,7 +213037,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-018-B | Leflunomide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213066,7 +213066,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-019-A | Sulfasalazine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213095,7 +213095,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-019-B | Sulfasalazine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213124,7 +213124,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-020-A | Hydroxychloroquine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213153,7 +213153,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-020-B | Hydroxychloroquine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213182,7 +213182,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-021-A | Adalimumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213211,7 +213211,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-021-B | Adalimumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213240,7 +213240,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-022-A | Infliximab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213269,7 +213269,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-022-B | Infliximab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213298,7 +213298,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-023-A | Etanercept | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213327,7 +213327,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-023-B | Etanercept | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213356,7 +213356,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-024-A | Tocilizumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213385,7 +213385,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-024-B | Tocilizumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213414,7 +213414,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-025-A | Tofacitinib | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213443,7 +213443,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-025-B | Tofacitinib | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213472,7 +213472,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-026-A | Abatacept | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213501,7 +213501,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-026-B | Abatacept | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213530,7 +213530,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-027-A | Rituximab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213559,7 +213559,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-027-B | Rituximab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213588,7 +213588,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-028-A | Colchicine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213617,7 +213617,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-028-B | Colchicine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213646,7 +213646,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-029-A | Indomethacin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213675,7 +213675,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-029-B | Indomethacin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213704,7 +213704,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-030-A | Prednisolone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213733,7 +213733,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-030-B | Prednisolone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213762,7 +213762,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-031-A | Allopurinol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213791,7 +213791,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-031-B | Allopurinol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213820,7 +213820,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-032-A | Febuxostat | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213849,7 +213849,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-032-B | Febuxostat | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213878,7 +213878,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-033-A | Probenecid | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213907,7 +213907,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-033-B | Probenecid | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213936,7 +213936,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-034-A | Pegloticase | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -213965,7 +213965,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-034-B | Pegloticase | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -220824,7 +220824,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-035-A | Enalapril | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -220853,7 +220853,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-035-B | Enalapril | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -220882,7 +220882,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-036-A | Lisinopril | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -220911,7 +220911,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-036-B | Lisinopril | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -220940,7 +220940,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-037-A | Losartan | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -220969,7 +220969,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-037-B | Losartan | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -220998,7 +220998,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-038-A | Valsartan | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221027,7 +221027,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-038-B | Valsartan | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221056,7 +221056,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-039-A | Amlodipine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221085,7 +221085,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-039-B | Amlodipine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221114,7 +221114,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-040-A | Nifedipine extended release | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221143,7 +221143,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-040-B | Nifedipine extended release | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221172,7 +221172,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-041-A | Hydrochlorothiazide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221201,7 +221201,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-041-B | Hydrochlorothiazide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221230,7 +221230,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-042-A | Chlorthalidone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221259,7 +221259,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-042-B | Chlorthalidone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221288,7 +221288,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-043-A | Indapamide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221317,7 +221317,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-043-B | Indapamide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221346,7 +221346,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-044-A | Spironolactone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221375,7 +221375,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-044-B | Spironolactone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221404,7 +221404,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-045-A | Doxazosin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221433,7 +221433,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-045-B | Doxazosin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221462,7 +221462,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-046-A | Methyldopa | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221491,7 +221491,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-046-B | Methyldopa | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221520,7 +221520,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-047-A | Hydralazine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221549,7 +221549,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-047-B | Hydralazine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221578,7 +221578,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-048-A | Sacubitril/valsartan | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221607,7 +221607,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-048-B | Sacubitril/valsartan | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221636,7 +221636,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-049-A | Carvedilol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221665,7 +221665,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-049-B | Carvedilol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221694,7 +221694,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-050-A | Bisoprolol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221723,7 +221723,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-050-B | Bisoprolol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221752,7 +221752,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-051-A | Metoprolol succinate extended release | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221781,7 +221781,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-051-B | Metoprolol succinate extended release | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221810,7 +221810,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-052-A | Eplerenone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221839,7 +221839,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-052-B | Eplerenone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221868,7 +221868,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-053-A | Dapagliflozin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221897,7 +221897,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-053-B | Dapagliflozin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221926,7 +221926,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-054-A | Empagliflozin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221955,7 +221955,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-054-B | Empagliflozin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -221984,7 +221984,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-055-A | Furosemide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222013,7 +222013,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-055-B | Furosemide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222042,7 +222042,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-056-A | Digoxin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222071,7 +222071,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-056-B | Digoxin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222100,7 +222100,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-057-A | Ivabradine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222129,7 +222129,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-057-B | Ivabradine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222158,7 +222158,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-058-A | Aspirin low-dose | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222187,7 +222187,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-058-B | Aspirin low-dose | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222216,7 +222216,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-059-A | Clopidogrel | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222245,7 +222245,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-059-B | Clopidogrel | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222274,7 +222274,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-060-A | Ticagrelor | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222303,7 +222303,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-060-B | Ticagrelor | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222332,7 +222332,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-061-A | Prasugrel | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222361,7 +222361,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-061-B | Prasugrel | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222390,7 +222390,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-062-A | Nitroglycerin sublingual | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222419,7 +222419,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-062-B | Nitroglycerin sublingual | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222448,7 +222448,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-063-A | Isosorbide mononitrate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222477,7 +222477,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-063-B | Isosorbide mononitrate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222506,7 +222506,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-064-A | Ranolazine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222535,7 +222535,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-064-B | Ranolazine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222564,7 +222564,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-065-A | Atorvastatin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222593,7 +222593,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-065-B | Atorvastatin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222622,7 +222622,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-066-A | Rosuvastatin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222651,7 +222651,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-066-B | Rosuvastatin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222680,7 +222680,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-067-A | Simvastatin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222709,7 +222709,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-067-B | Simvastatin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222738,7 +222738,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-068-A | Ezetimibe | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222767,7 +222767,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-068-B | Ezetimibe | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222796,7 +222796,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-069-A | Fenofibrate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222825,7 +222825,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-069-B | Fenofibrate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222854,7 +222854,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-070-A | Gemfibrozil | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222883,7 +222883,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-070-B | Gemfibrozil | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222912,7 +222912,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-071-A | Evolocumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222941,7 +222941,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-071-B | Evolocumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222970,7 +222970,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-072-A | Bempedoic acid | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -222999,7 +222999,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-072-B | Bempedoic acid | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223028,7 +223028,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-073-A | Icosapent ethyl | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223057,7 +223057,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-073-B | Icosapent ethyl | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223086,7 +223086,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-074-A | Unfractionated heparin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223115,7 +223115,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-074-B | Unfractionated heparin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223144,7 +223144,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-075-A | Enoxaparin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223173,7 +223173,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-075-B | Enoxaparin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223202,7 +223202,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-076-A | Fondaparinux | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223231,7 +223231,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-076-B | Fondaparinux | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223260,7 +223260,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-077-A | Warfarin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223289,7 +223289,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-077-B | Warfarin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223318,7 +223318,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-078-A | Apixaban | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223347,7 +223347,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-078-B | Apixaban | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223376,7 +223376,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-079-A | Rivaroxaban | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223405,7 +223405,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-079-B | Rivaroxaban | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223434,7 +223434,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-080-A | Dabigatran etexilate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -223463,7 +223463,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-080-B | Dabigatran etexilate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -229970,7 +229970,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-001 | จำแนกอาการ",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -229999,7 +229999,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-002 | กลุ่มยาทาหลัก",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230028,7 +230028,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-033 | จำแนกรอยโรค",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230057,7 +230057,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-034 | สาเหตุ",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230086,7 +230086,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-081-A | Cetirizine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230115,7 +230115,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-081-B | Cetirizine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230144,7 +230144,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-082-A | Fexofenadine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230173,7 +230173,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-082-B | Fexofenadine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230202,7 +230202,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-083-A | Chlorpheniramine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230231,7 +230231,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-083-B | Chlorpheniramine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230260,7 +230260,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-084-A | Omalizumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230289,7 +230289,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-084-B | Omalizumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230318,7 +230318,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-085-A | Icatibant | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230347,7 +230347,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-085-B | Icatibant | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230376,7 +230376,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-086-A | Clotrimazole topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230405,7 +230405,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-086-B | Clotrimazole topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230434,7 +230434,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-087-A | Ketoconazole topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230463,7 +230463,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-087-B | Ketoconazole topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230492,7 +230492,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-088-A | Terbinafine topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230521,7 +230521,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-088-B | Terbinafine topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230550,7 +230550,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-089-A | Itraconazole oral | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230579,7 +230579,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-089-B | Itraconazole oral | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230608,7 +230608,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-090-A | Nystatin topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230637,7 +230637,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-090-B | Nystatin topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230666,7 +230666,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-091-A | Adapalene | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230695,7 +230695,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-091-B | Adapalene | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230724,7 +230724,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-092-A | Benzoyl peroxide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230753,7 +230753,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-092-B | Benzoyl peroxide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230782,7 +230782,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-093-A | Clindamycin topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230811,7 +230811,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-093-B | Clindamycin topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230840,7 +230840,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-094-A | Doxycycline oral | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230869,7 +230869,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-094-B | Doxycycline oral | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230898,7 +230898,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-095-A | Isotretinoin oral | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230927,7 +230927,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-095-B | Isotretinoin oral | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230956,7 +230956,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-096-A | Azelaic acid | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -230985,7 +230985,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-096-B | Azelaic acid | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231014,7 +231014,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-097-A | Hydrocortisone 1% topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231043,7 +231043,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-097-B | Hydrocortisone 1% topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231072,7 +231072,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-098-A | Clobetasol propionate topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231101,7 +231101,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-098-B | Clobetasol propionate topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231130,7 +231130,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-099-A | Tacrolimus topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231159,7 +231159,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-099-B | Tacrolimus topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231188,7 +231188,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-100-A | Pimecrolimus topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231217,7 +231217,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-100-B | Pimecrolimus topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231246,7 +231246,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-101-A | Crisaborole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231275,7 +231275,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-101-B | Crisaborole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231304,7 +231304,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-102-A | Dupilumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231333,7 +231333,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-102-B | Dupilumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231362,7 +231362,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-103-A | Acyclovir | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231391,7 +231391,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-103-B | Acyclovir | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231420,7 +231420,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-104-A | Valacyclovir | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231449,7 +231449,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-104-B | Valacyclovir | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231478,7 +231478,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-105-A | Famciclovir | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231507,7 +231507,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-105-B | Famciclovir | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231536,7 +231536,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-106-A | Sodium chloride 0.9% irrigation | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231565,7 +231565,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-106-B | Sodium chloride 0.9% irrigation | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231594,7 +231594,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-107-A | Povidone-iodine topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231623,7 +231623,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-107-B | Povidone-iodine topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231652,7 +231652,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-108-A | Chlorhexidine topical skin prep | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231681,7 +231681,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-108-B | Chlorhexidine topical skin prep | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231710,7 +231710,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-109-A | Silver sulfadiazine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231739,7 +231739,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-109-B | Silver sulfadiazine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231768,7 +231768,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-110-A | Ketoconazole shampoo | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231797,7 +231797,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-110-B | Ketoconazole shampoo | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231826,7 +231826,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-111-A | Ciclopirox shampoo | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231855,7 +231855,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-111-B | Ciclopirox shampoo | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231884,7 +231884,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-112-A | Selenium sulfide shampoo | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231913,7 +231913,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-112-B | Selenium sulfide shampoo | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231942,7 +231942,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-113-A | Hydrocortisone topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -231971,7 +231971,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-113-B | Hydrocortisone topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -232000,7 +232000,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-114-A | Calcipotriol topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -232029,7 +232029,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-114-B | Calcipotriol topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -232058,7 +232058,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-115-A | Betamethasone dipropionate topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -232087,7 +232087,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-115-B | Betamethasone dipropionate topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -232116,7 +232116,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-116-A | Acitretin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -232145,7 +232145,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-116-B | Acitretin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -232174,7 +232174,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-117-A | Apremilast | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -232203,7 +232203,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-117-B | Apremilast | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -232232,7 +232232,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-118-A | Secukinumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -232261,7 +232261,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-118-B | Secukinumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -232290,7 +232290,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-119-A | Guselkumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -232319,7 +232319,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-119-B | Guselkumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -232348,7 +232348,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-120-A | Salicylic acid topical for warts | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -232377,7 +232377,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-120-B | Salicylic acid topical for warts | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238418,7 +238418,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-042 | กลุ่มยาเสี่ยง hypoglycemia",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238447,7 +238447,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-043 | การยืนยันผล",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238476,7 +238476,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-121-A | Metformin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238505,7 +238505,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-121-B | Metformin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238534,7 +238534,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-122-A | Glipizide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238563,7 +238563,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-122-B | Glipizide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238592,7 +238592,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-123-A | Gliclazide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238621,7 +238621,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-123-B | Gliclazide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238650,7 +238650,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-124-A | Glibenclamide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238679,7 +238679,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-124-B | Glibenclamide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238708,7 +238708,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-125-A | Repaglinide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238737,7 +238737,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-125-B | Repaglinide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238766,7 +238766,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-126-A | Pioglitazone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238795,7 +238795,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-126-B | Pioglitazone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238824,7 +238824,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-127-A | Acarbose | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238853,7 +238853,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-127-B | Acarbose | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238882,7 +238882,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-128-A | Sitagliptin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238911,7 +238911,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-128-B | Sitagliptin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238940,7 +238940,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-129-A | Linagliptin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238969,7 +238969,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-129-B | Linagliptin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -238998,7 +238998,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-130-A | Empagliflozin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239027,7 +239027,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-130-B | Empagliflozin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239056,7 +239056,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-131-A | Dapagliflozin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239085,7 +239085,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-131-B | Dapagliflozin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239114,7 +239114,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-132-A | Liraglutide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239143,7 +239143,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-132-B | Liraglutide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239172,7 +239172,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-133-A | Semaglutide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239201,7 +239201,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-133-B | Semaglutide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239230,7 +239230,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-134-A | Tirzepatide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239259,7 +239259,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-134-B | Tirzepatide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239288,7 +239288,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-135-A | Regular insulin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239317,7 +239317,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-135-B | Regular insulin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239346,7 +239346,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-136-A | Insulin lispro | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239375,7 +239375,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-136-B | Insulin lispro | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239404,7 +239404,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-137-A | NPH insulin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239433,7 +239433,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-137-B | NPH insulin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239462,7 +239462,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-138-A | Insulin glargine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239491,7 +239491,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-138-B | Insulin glargine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239520,7 +239520,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-139-A | Insulin degludec | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239549,7 +239549,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-139-B | Insulin degludec | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239578,7 +239578,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-140-A | Glucagon | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239607,7 +239607,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-140-B | Glucagon | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239636,7 +239636,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-141-A | Levothyroxine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239665,7 +239665,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-141-B | Levothyroxine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239694,7 +239694,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-142-A | Methimazole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239723,7 +239723,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-142-B | Methimazole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239752,7 +239752,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-143-A | Propylthiouracil | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239781,7 +239781,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-143-B | Propylthiouracil | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239810,7 +239810,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-144-A | Propranolol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239839,7 +239839,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-144-B | Propranolol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239868,7 +239868,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-145-A | Radioactive iodine I-131 | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239897,7 +239897,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-145-B | Radioactive iodine I-131 | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239926,7 +239926,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-146-A | Orlistat | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239955,7 +239955,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-146-B | Orlistat | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -239984,7 +239984,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-147-A | Liraglutide (weight management) | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -240013,7 +240013,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-147-B | Liraglutide (weight management) | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -240042,7 +240042,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-148-A | Semaglutide (weight management) | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -240071,7 +240071,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-148-B | Semaglutide (weight management) | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -240100,7 +240100,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-149-A | Tirzepatide (weight management) | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -240129,7 +240129,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-149-B | Tirzepatide (weight management) | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -240158,7 +240158,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-150-A | Naltrexone/bupropion | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -240187,7 +240187,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-150-B | Naltrexone/bupropion | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247534,7 +247534,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-003 | ปัจจัยเสี่ยง",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247563,7 +247563,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-004 | ทบทวนข้อบ่งใช้",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247592,7 +247592,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-005 | จำแนกยา",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247621,7 +247621,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-006 | เลือกรูปแบบยา",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247650,7 +247650,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-151-A | Omeprazole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247679,7 +247679,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-151-B | Omeprazole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247708,7 +247708,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-152-A | Pantoprazole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247737,7 +247737,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-152-B | Pantoprazole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247766,7 +247766,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-153-A | Famotidine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247795,7 +247795,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-153-B | Famotidine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247824,7 +247824,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-154-A | Sodium alginate formulation | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247853,7 +247853,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-154-B | Sodium alginate formulation | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247882,7 +247882,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-155-A | Aluminum hydroxide/magnesium hydroxide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247911,7 +247911,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-155-B | Aluminum hydroxide/magnesium hydroxide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247940,7 +247940,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-156-A | Ondansetron | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247969,7 +247969,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-156-B | Ondansetron | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -247998,7 +247998,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-157-A | Metoclopramide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248027,7 +248027,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-157-B | Metoclopramide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248056,7 +248056,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-158-A | Domperidone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248085,7 +248085,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-158-B | Domperidone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248114,7 +248114,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-159-A | Dimenhydrinate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248143,7 +248143,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-159-B | Dimenhydrinate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248172,7 +248172,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-160-A | Scopolamine transdermal | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248201,7 +248201,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-160-B | Scopolamine transdermal | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248230,7 +248230,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-161-A | Pyridoxine/doxylamine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248259,7 +248259,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-161-B | Pyridoxine/doxylamine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248288,7 +248288,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-162-A | Vonoprazan | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248317,7 +248317,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-162-B | Vonoprazan | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248346,7 +248346,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-163-A | Bismuth subcitrate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248375,7 +248375,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-163-B | Bismuth subcitrate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248404,7 +248404,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-164-A | Tetracycline | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248433,7 +248433,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-164-B | Tetracycline | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248462,7 +248462,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-165-A | Amoxicillin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248491,7 +248491,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-165-B | Amoxicillin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248520,7 +248520,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-166-A | Clarithromycin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248549,7 +248549,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-166-B | Clarithromycin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248578,7 +248578,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-167-A | Metronidazole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248607,7 +248607,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-167-B | Metronidazole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248636,7 +248636,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-168-A | Sucralfate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248665,7 +248665,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-168-B | Sucralfate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248694,7 +248694,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-169-A | Misoprostol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248723,7 +248723,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-169-B | Misoprostol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248752,7 +248752,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-170-A | Oral rehydration salts | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248781,7 +248781,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-170-B | Oral rehydration salts | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248810,7 +248810,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-171-A | Loperamide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248839,7 +248839,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-171-B | Loperamide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248868,7 +248868,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-172-A | Polyethylene glycol 3350 | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248897,7 +248897,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-172-B | Polyethylene glycol 3350 | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248926,7 +248926,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-173-A | Lactulose | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248955,7 +248955,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-173-B | Lactulose | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -248984,7 +248984,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-174-A | Bisacodyl | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249013,7 +249013,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-174-B | Bisacodyl | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249042,7 +249042,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-175-A | Senna | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249071,7 +249071,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-175-B | Senna | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249100,7 +249100,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-176-A | Psyllium | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249129,7 +249129,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-176-B | Psyllium | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249158,7 +249158,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-177-A | Linaclotide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249187,7 +249187,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-177-B | Linaclotide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249216,7 +249216,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-178-A | Pantoprazole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249245,7 +249245,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-178-B | Pantoprazole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249274,7 +249274,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-179-A | Famotidine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249303,7 +249303,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-179-B | Famotidine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249332,7 +249332,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-180-A | Tenofovir disoproxil fumarate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249361,7 +249361,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-180-B | Tenofovir disoproxil fumarate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249390,7 +249390,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-181-A | Tenofovir alafenamide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249419,7 +249419,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-181-B | Tenofovir alafenamide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249448,7 +249448,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-182-A | Entecavir | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249477,7 +249477,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-182-B | Entecavir | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249506,7 +249506,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-183-A | Peginterferon alfa-2a | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249535,7 +249535,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-183-B | Peginterferon alfa-2a | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249564,7 +249564,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-184-A | Mesalamine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249593,7 +249593,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-184-B | Mesalamine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249622,7 +249622,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-185-A | Budesonide MMX | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249651,7 +249651,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-185-B | Budesonide MMX | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249680,7 +249680,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-186-A | Azathioprine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249709,7 +249709,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-186-B | Azathioprine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249738,7 +249738,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-187-A | Infliximab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249767,7 +249767,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-187-B | Infliximab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249796,7 +249796,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-188-A | Vedolizumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249825,7 +249825,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-188-B | Vedolizumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249854,7 +249854,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-189-A | Ustekinumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -249883,7 +249883,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-189-B | Ustekinumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253272,7 +253272,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-190-A | Ferrous sulfate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253301,7 +253301,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-190-B | Ferrous sulfate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253330,7 +253330,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-191-A | Iron sucrose | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253359,7 +253359,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-191-B | Iron sucrose | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253388,7 +253388,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-192-A | Ferric carboxymaltose | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253417,7 +253417,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-192-B | Ferric carboxymaltose | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253446,7 +253446,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-193-A | Folic acid | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253475,7 +253475,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-193-B | Folic acid | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253504,7 +253504,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-194-A | Cyanocobalamin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253533,7 +253533,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-194-B | Cyanocobalamin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253562,7 +253562,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-195-A | Epoetin alfa | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253591,7 +253591,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-195-B | Epoetin alfa | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253620,7 +253620,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-196-A | Prednisone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253649,7 +253649,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-196-B | Prednisone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253678,7 +253678,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-197-A | Rituximab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253707,7 +253707,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-197-B | Rituximab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253736,7 +253736,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-198-A | Eculizumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -253765,7 +253765,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-198-B | Eculizumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258218,7 +258218,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-199-A | Fluticasone intranasal | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258247,7 +258247,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-199-B | Fluticasone intranasal | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258276,7 +258276,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-200-A | Azelastine intranasal | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258305,7 +258305,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-200-B | Azelastine intranasal | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258334,7 +258334,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-201-A | Loratadine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258363,7 +258363,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-201-B | Loratadine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258392,7 +258392,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-202-A | Oxymetazoline intranasal | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258421,7 +258421,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-202-B | Oxymetazoline intranasal | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258450,7 +258450,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-203-A | Montelukast | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258479,7 +258479,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-203-B | Montelukast | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258508,7 +258508,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-204-A | Epinephrine intramuscular | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258537,7 +258537,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-204-B | Epinephrine intramuscular | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258566,7 +258566,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-205-A | Cetirizine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258595,7 +258595,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-205-B | Cetirizine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258624,7 +258624,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-206-A | Salbutamol inhaled | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258653,7 +258653,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-206-B | Salbutamol inhaled | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258682,7 +258682,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-207-A | Hydroxychloroquine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258711,7 +258711,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-207-B | Hydroxychloroquine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258740,7 +258740,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-208-A | Mycophenolate mofetil | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258769,7 +258769,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-208-B | Mycophenolate mofetil | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258798,7 +258798,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-209-A | Cyclophosphamide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258827,7 +258827,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-209-B | Cyclophosphamide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258856,7 +258856,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-210-A | Belimumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258885,7 +258885,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-210-B | Belimumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258914,7 +258914,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-211-A | Voclosporin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258943,7 +258943,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-211-B | Voclosporin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -258972,7 +258972,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-212-A | BCG vaccine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259001,7 +259001,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-212-B | BCG vaccine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259030,7 +259030,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-213-A | Hepatitis B vaccine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259059,7 +259059,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-213-B | Hepatitis B vaccine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259088,7 +259088,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-214-A | DTwP-HB-Hib vaccine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259117,7 +259117,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-214-B | DTwP-HB-Hib vaccine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259146,7 +259146,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-215-A | Inactivated poliovirus vaccine (IPV) | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259175,7 +259175,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-215-B | Inactivated poliovirus vaccine (IPV) | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259204,7 +259204,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-216-A | Oral poliovirus vaccine (OPV) | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259233,7 +259233,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-216-B | Oral poliovirus vaccine (OPV) | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259262,7 +259262,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-217-A | Rotavirus vaccine oral | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259291,7 +259291,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-217-B | Rotavirus vaccine oral | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259320,7 +259320,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-218-A | MMR vaccine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259349,7 +259349,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-218-B | MMR vaccine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259378,7 +259378,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-219-A | Japanese encephalitis vaccine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259407,7 +259407,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-219-B | Japanese encephalitis vaccine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259436,7 +259436,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-220-A | HPV vaccine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -259465,7 +259465,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-220-B | HPV vaccine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272406,7 +272406,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-037 | จำแนกรอยโรค",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272435,7 +272435,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-038 | เลือกกลุ่มยา",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272464,7 +272464,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-221-A | Tenofovir disoproxil fumarate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272493,7 +272493,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-221-B | Tenofovir disoproxil fumarate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272522,7 +272522,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-222-A | Tenofovir alafenamide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272551,7 +272551,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-222-B | Tenofovir alafenamide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272580,7 +272580,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-223-A | Lamivudine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272609,7 +272609,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-223-B | Lamivudine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272638,7 +272638,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-224-A | Emtricitabine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272667,7 +272667,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-224-B | Emtricitabine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272696,7 +272696,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-225-A | Abacavir | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272725,7 +272725,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-225-B | Abacavir | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272754,7 +272754,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-226-A | Zidovudine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272783,7 +272783,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-226-B | Zidovudine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272812,7 +272812,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-227-A | Dolutegravir | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272841,7 +272841,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-227-B | Dolutegravir | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272870,7 +272870,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-228-A | Bictegravir | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272899,7 +272899,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-228-B | Bictegravir | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272928,7 +272928,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-229-A | Raltegravir | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272957,7 +272957,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-229-B | Raltegravir | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -272986,7 +272986,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-230-A | Efavirenz | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273015,7 +273015,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-230-B | Efavirenz | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273044,7 +273044,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-231-A | Rilpivirine oral | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273073,7 +273073,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-231-B | Rilpivirine oral | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273102,7 +273102,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-232-A | Darunavir | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273131,7 +273131,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-232-B | Darunavir | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273160,7 +273160,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-233-A | Ritonavir (booster) | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273189,7 +273189,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-233-B | Ritonavir (booster) | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273218,7 +273218,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-234-A | Cabotegravir/rilpivirine long acting | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273247,7 +273247,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-234-B | Cabotegravir/rilpivirine long acting | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273276,7 +273276,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-235-A | Albendazole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273305,7 +273305,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-235-B | Albendazole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273334,7 +273334,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-236-A | Mebendazole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273363,7 +273363,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-236-B | Mebendazole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273392,7 +273392,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-237-A | Praziquantel | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273421,7 +273421,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-237-B | Praziquantel | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273450,7 +273450,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-238-A | Ivermectin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273479,7 +273479,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-238-B | Ivermectin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273508,7 +273508,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-239-A | Metronidazole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273537,7 +273537,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-239-B | Metronidazole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273566,7 +273566,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-240-A | Pyrantel pamoate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273595,7 +273595,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-240-B | Pyrantel pamoate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273624,7 +273624,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-241-A | Ceftriaxone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273653,7 +273653,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-241-B | Ceftriaxone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273682,7 +273682,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-242-A | Doxycycline | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273711,7 +273711,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-242-B | Doxycycline | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273740,7 +273740,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-243-A | Benzathine penicillin G | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273769,7 +273769,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-243-B | Benzathine penicillin G | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273798,7 +273798,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-244-A | Metronidazole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273827,7 +273827,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-244-B | Metronidazole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273856,7 +273856,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-245-A | Fluconazole oral | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273885,7 +273885,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-245-B | Fluconazole oral | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273914,7 +273914,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-246-A | Clotrimazole vaginal | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273943,7 +273943,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-246-B | Clotrimazole vaginal | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -273972,7 +273972,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-247-A | Acyclovir | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274001,7 +274001,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-247-B | Acyclovir | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274030,7 +274030,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-248-A | Isoniazid | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274059,7 +274059,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-248-B | Isoniazid | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274088,7 +274088,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-249-A | Rifampicin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274117,7 +274117,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-249-B | Rifampicin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274146,7 +274146,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-250-A | Pyrazinamide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274175,7 +274175,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-250-B | Pyrazinamide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274204,7 +274204,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-251-A | Ethambutol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274233,7 +274233,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-251-B | Ethambutol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274262,7 +274262,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-252-A | Rifapentine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274291,7 +274291,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-252-B | Rifapentine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274320,7 +274320,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-253-A | Bedaquiline | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274349,7 +274349,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-253-B | Bedaquiline | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274378,7 +274378,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-254-A | Linezolid | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274407,7 +274407,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-254-B | Linezolid | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274436,7 +274436,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-255-A | Amoxicillin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274465,7 +274465,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-255-B | Amoxicillin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274494,7 +274494,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-256-A | Amoxicillin/clavulanate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274523,7 +274523,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-256-B | Amoxicillin/clavulanate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274552,7 +274552,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-257-A | Penicillin V | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274581,7 +274581,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-257-B | Penicillin V | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274610,7 +274610,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-258-A | Azithromycin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274639,7 +274639,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-258-B | Azithromycin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274668,7 +274668,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-259-A | Oseltamivir | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274697,7 +274697,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-259-B | Oseltamivir | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274726,7 +274726,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-260-A | Paracetamol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274755,7 +274755,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-260-B | Paracetamol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274784,7 +274784,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-261-A | Nitrofurantoin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274813,7 +274813,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-261-B | Nitrofurantoin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274842,7 +274842,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-262-A | Fosfomycin trometamol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274871,7 +274871,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-262-B | Fosfomycin trometamol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274900,7 +274900,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-263-A | Trimethoprim/sulfamethoxazole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274929,7 +274929,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-263-B | Trimethoprim/sulfamethoxazole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274958,7 +274958,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-264-A | Cephalexin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -274987,7 +274987,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-264-B | Cephalexin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275016,7 +275016,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-265-A | Amoxicillin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275045,7 +275045,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-265-B | Amoxicillin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275074,7 +275074,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-266-A | Azithromycin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275103,7 +275103,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-266-B | Azithromycin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275132,7 +275132,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-267-A | Doxycycline | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275161,7 +275161,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-267-B | Doxycycline | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275190,7 +275190,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-268-A | Ceftriaxone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275219,7 +275219,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-268-B | Ceftriaxone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275248,7 +275248,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-269-A | Levofloxacin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275277,7 +275277,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-269-B | Levofloxacin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275306,7 +275306,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-270-A | Mupirocin topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275335,7 +275335,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-270-B | Mupirocin topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275364,7 +275364,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-271-A | Cephalexin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275393,7 +275393,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-271-B | Cephalexin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275422,7 +275422,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-272-A | Clindamycin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275451,7 +275451,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-272-B | Clindamycin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275480,7 +275480,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-273-A | Trimethoprim/sulfamethoxazole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275509,7 +275509,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-273-B | Trimethoprim/sulfamethoxazole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275538,7 +275538,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-274-A | Vancomycin IV | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -275567,7 +275567,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-274-B | Vancomycin IV | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282285,7 +282285,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-275-A | Sumatriptan | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282314,7 +282314,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-275-B | Sumatriptan | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282343,7 +282343,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-276-A | Naproxen | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282372,7 +282372,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-276-B | Naproxen | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282401,7 +282401,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-277-A | Topiramate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282430,7 +282430,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-277-B | Topiramate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282459,7 +282459,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-278-A | Propranolol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282488,7 +282488,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-278-B | Propranolol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282517,7 +282517,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-279-A | Amitriptyline | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282546,7 +282546,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-279-B | Amitriptyline | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282575,7 +282575,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-280-A | Erenumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282604,7 +282604,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-280-B | Erenumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282633,7 +282633,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-281-A | Rimegepant | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282662,7 +282662,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-281-B | Rimegepant | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282691,7 +282691,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-282-A | Levetiracetam | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282720,7 +282720,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-282-B | Levetiracetam | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282749,7 +282749,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-283-A | Lamotrigine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282778,7 +282778,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-283-B | Lamotrigine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282807,7 +282807,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-284-A | Carbamazepine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282836,7 +282836,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-284-B | Carbamazepine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282865,7 +282865,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-285-A | Phenytoin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282894,7 +282894,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-285-B | Phenytoin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282923,7 +282923,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-286-A | Valproate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282952,7 +282952,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-286-B | Valproate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -282981,7 +282981,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-287-A | Ethosuximide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283010,7 +283010,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-287-B | Ethosuximide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283039,7 +283039,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-288-A | Lacosamide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283068,7 +283068,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-288-B | Lacosamide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283097,7 +283097,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-289-A | Phenobarbital | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283126,7 +283126,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-289-B | Phenobarbital | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283155,7 +283155,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-290-A | Midazolam rescue formulation | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283184,7 +283184,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-290-B | Midazolam rescue formulation | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283213,7 +283213,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-291-A | Paracetamol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283242,7 +283242,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-291-B | Paracetamol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283271,7 +283271,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-292-A | Ibuprofen | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283300,7 +283300,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-292-B | Ibuprofen | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283329,7 +283329,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-293-A | Morphine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283358,7 +283358,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-293-B | Morphine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283387,7 +283387,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-294-A | Fentanyl transdermal | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283416,7 +283416,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-294-B | Fentanyl transdermal | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283445,7 +283445,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-295-A | Tramadol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283474,7 +283474,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-295-B | Tramadol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283503,7 +283503,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-296-A | Lidocaine topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283532,7 +283532,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-296-B | Lidocaine topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283561,7 +283561,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-297-A | Alteplase | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283590,7 +283590,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-297-B | Alteplase | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283619,7 +283619,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-298-A | Tenecteplase | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283648,7 +283648,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-298-B | Tenecteplase | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283677,7 +283677,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-299-A | Aspirin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283706,7 +283706,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-299-B | Aspirin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283735,7 +283735,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-300-A | Clopidogrel | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283764,7 +283764,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-300-B | Clopidogrel | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283793,7 +283793,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-301-A | Atorvastatin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283822,7 +283822,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-301-B | Atorvastatin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283851,7 +283851,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-302-A | Apixaban | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283880,7 +283880,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-302-B | Apixaban | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283909,7 +283909,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-303-A | Gabapentin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283938,7 +283938,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-303-B | Gabapentin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283967,7 +283967,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-304-A | Pregabalin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -283996,7 +283996,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-304-B | Pregabalin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284025,7 +284025,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-305-A | Duloxetine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284054,7 +284054,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-305-B | Duloxetine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284083,7 +284083,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-306-A | Amitriptyline | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284112,7 +284112,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-306-B | Amitriptyline | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284141,7 +284141,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-307-A | Capsaicin topical | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284170,7 +284170,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-307-B | Capsaicin topical | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284199,7 +284199,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-308-A | Levodopa/carbidopa | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284228,7 +284228,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-308-B | Levodopa/carbidopa | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284257,7 +284257,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-309-A | Pramipexole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284286,7 +284286,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-309-B | Pramipexole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284315,7 +284315,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-310-A | Ropinirole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284344,7 +284344,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-310-B | Ropinirole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284373,7 +284373,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-311-A | Rasagiline | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284402,7 +284402,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-311-B | Rasagiline | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284431,7 +284431,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-312-A | Entacapone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284460,7 +284460,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-312-B | Entacapone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284489,7 +284489,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-313-A | Amantadine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284518,7 +284518,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-313-B | Amantadine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284547,7 +284547,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-314-A | Trihexyphenidyl | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284576,7 +284576,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-314-B | Trihexyphenidyl | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284605,7 +284605,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-315-A | Donepezil | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284634,7 +284634,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-315-B | Donepezil | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284663,7 +284663,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-316-A | Rivastigmine transdermal | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284692,7 +284692,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-316-B | Rivastigmine transdermal | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284721,7 +284721,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-317-A | Galantamine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284750,7 +284750,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-317-B | Galantamine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284779,7 +284779,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-318-A | Memantine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -284808,7 +284808,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-318-B | Memantine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289448,7 +289448,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-319-A | Naltrexone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289477,7 +289477,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-319-B | Naltrexone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289506,7 +289506,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-320-A | Acamprosate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289535,7 +289535,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-320-B | Acamprosate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289564,7 +289564,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-321-A | Disulfiram | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289593,7 +289593,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-321-B | Disulfiram | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289622,7 +289622,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-322-A | Buprenorphine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289651,7 +289651,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-322-B | Buprenorphine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289680,7 +289680,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-323-A | Methadone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289709,7 +289709,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-323-B | Methadone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289738,7 +289738,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-324-A | Nicotine patch | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289767,7 +289767,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-324-B | Nicotine patch | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289796,7 +289796,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-325-A | Nicotine gum | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289825,7 +289825,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-325-B | Nicotine gum | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289854,7 +289854,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-326-A | Varenicline | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289883,7 +289883,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-326-B | Varenicline | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289912,7 +289912,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-327-A | Bupropion SR | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289941,7 +289941,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-327-B | Bupropion SR | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289970,7 +289970,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-328-A | Sertraline | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -289999,7 +289999,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-328-B | Sertraline | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290028,7 +290028,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-329-A | Fluoxetine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290057,7 +290057,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-329-B | Fluoxetine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290086,7 +290086,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-330-A | Escitalopram | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290115,7 +290115,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-330-B | Escitalopram | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290144,7 +290144,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-331-A | Venlafaxine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290173,7 +290173,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-331-B | Venlafaxine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290202,7 +290202,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-332-A | Mirtazapine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290231,7 +290231,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-332-B | Mirtazapine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290260,7 +290260,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-333-A | Buspirone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290289,7 +290289,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-333-B | Buspirone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290318,7 +290318,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-334-A | Bupropion | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290347,7 +290347,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-334-B | Bupropion | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290376,7 +290376,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-335-A | Lorazepam | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290405,7 +290405,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-335-B | Lorazepam | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290434,7 +290434,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-336-A | Zolpidem | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290463,7 +290463,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-336-B | Zolpidem | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290492,7 +290492,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-337-A | Temazepam | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290521,7 +290521,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-337-B | Temazepam | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290550,7 +290550,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-338-A | Ramelteon | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290579,7 +290579,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-338-B | Ramelteon | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290608,7 +290608,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-339-A | Suvorexant | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290637,7 +290637,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-339-B | Suvorexant | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290666,7 +290666,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-340-A | Doxepin low dose | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -290695,7 +290695,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-340-B | Doxepin low dose | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295237,7 +295237,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-039 | บทบาท controller",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295266,7 +295266,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-040 | ประเมินก่อนเพิ่มยา",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295295,7 +295295,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-041 | เกณฑ์ยืนยัน",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295324,7 +295324,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-341-A | Salbutamol inhaled | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295353,7 +295353,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-341-B | Salbutamol inhaled | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295382,7 +295382,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-342-A | Beclomethasone inhaled | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295411,7 +295411,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-342-B | Beclomethasone inhaled | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295440,7 +295440,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-343-A | Budesonide inhaled | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295469,7 +295469,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-343-B | Budesonide inhaled | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295498,7 +295498,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-344-A | Fluticasone inhaled | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295527,7 +295527,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-344-B | Fluticasone inhaled | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295556,7 +295556,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-345-A | Budesonide/formoterol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295585,7 +295585,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-345-B | Budesonide/formoterol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295614,7 +295614,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-346-A | Fluticasone/salmeterol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295643,7 +295643,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-346-B | Fluticasone/salmeterol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295672,7 +295672,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-347-A | Salmeterol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295701,7 +295701,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-347-B | Salmeterol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295730,7 +295730,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-348-A | Ipratropium inhaled | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295759,7 +295759,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-348-B | Ipratropium inhaled | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295788,7 +295788,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-349-A | Tiotropium inhaled | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295817,7 +295817,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-349-B | Tiotropium inhaled | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295846,7 +295846,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-350-A | Montelukast | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295875,7 +295875,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-350-B | Montelukast | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295904,7 +295904,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-351-A | Prednisolone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295933,7 +295933,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-351-B | Prednisolone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295962,7 +295962,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-352-A | Omalizumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -295991,7 +295991,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-352-B | Omalizumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296020,7 +296020,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-353-A | Mepolizumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296049,7 +296049,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-353-B | Mepolizumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296078,7 +296078,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-354-A | Dupilumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296107,7 +296107,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-354-B | Dupilumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296136,7 +296136,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-355-A | Theophylline | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296165,7 +296165,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-355-B | Theophylline | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296194,7 +296194,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-356-A | Salbutamol inhaled | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296223,7 +296223,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-356-B | Salbutamol inhaled | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296252,7 +296252,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-357-A | Ipratropium inhaled | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296281,7 +296281,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-357-B | Ipratropium inhaled | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296310,7 +296310,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-358-A | Tiotropium inhaled | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296339,7 +296339,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-358-B | Tiotropium inhaled | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296368,7 +296368,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-359-A | Umeclidinium/vilanterol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296397,7 +296397,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-359-B | Umeclidinium/vilanterol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296426,7 +296426,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-360-A | Budesonide/glycopyrrolate/formoterol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296455,7 +296455,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-360-B | Budesonide/glycopyrrolate/formoterol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296484,7 +296484,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-361-A | Roflumilast | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296513,7 +296513,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-361-B | Roflumilast | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296542,7 +296542,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-362-A | Azithromycin preventive use | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -296571,7 +296571,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-362-B | Azithromycin preventive use | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301442,7 +301442,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-363-A | Mefenamic acid | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301471,7 +301471,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-363-B | Mefenamic acid | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301500,7 +301500,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-364-A | Ibuprofen | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301529,7 +301529,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-364-B | Ibuprofen | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301558,7 +301558,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-365-A | Ethinyl estradiol/levonorgestrel combined pill | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301587,7 +301587,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-365-B | Ethinyl estradiol/levonorgestrel combined pill | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301616,7 +301616,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-366-A | Ethinyl estradiol/levonorgestrel combined pill | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301645,7 +301645,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-366-B | Ethinyl estradiol/levonorgestrel combined pill | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301674,7 +301674,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-367-A | Desogestrel progestin-only pill | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301703,7 +301703,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-367-B | Desogestrel progestin-only pill | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301732,7 +301732,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-368-A | Drospirenone progestin-only pill | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301761,7 +301761,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-368-B | Drospirenone progestin-only pill | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301790,7 +301790,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-369-A | Levonorgestrel emergency contraceptive | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301819,7 +301819,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-369-B | Levonorgestrel emergency contraceptive | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301848,7 +301848,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-370-A | Ulipristal acetate emergency contraceptive | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301877,7 +301877,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-370-B | Ulipristal acetate emergency contraceptive | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301906,7 +301906,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-371-A | Estradiol transdermal | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301935,7 +301935,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-371-B | Estradiol transdermal | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301964,7 +301964,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-372-A | Micronized progesterone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -301993,7 +301993,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-372-B | Micronized progesterone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -302022,7 +302022,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-373-A | Estradiol vaginal low-dose | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -302051,7 +302051,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-373-B | Estradiol vaginal low-dose | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -302080,7 +302080,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-374-A | Tibolone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -302109,7 +302109,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-374-B | Tibolone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -302138,7 +302138,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-375-A | Oxybutynin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -302167,7 +302167,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-375-B | Oxybutynin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -302196,7 +302196,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-376-A | Solifenacin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -302225,7 +302225,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-376-B | Solifenacin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -302254,7 +302254,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-377-A | Trospium chloride | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -302283,7 +302283,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-377-B | Trospium chloride | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -302312,7 +302312,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-378-A | Mirabegron | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -302341,7 +302341,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-378-B | Mirabegron | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -302370,7 +302370,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-379-A | Vibegron | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -302399,7 +302399,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-379-B | Vibegron | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -304658,7 +304658,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-007 | จำแนกอาการ",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -304687,7 +304687,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-008 | ดูแลเบื้องต้น",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -304716,7 +304716,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-380-A | Olopatadine eye drops | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -304745,7 +304745,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-380-B | Olopatadine eye drops | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -304774,7 +304774,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-381-A | Ketotifen eye drops | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -304803,7 +304803,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-381-B | Ketotifen eye drops | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -304832,7 +304832,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-382-A | Chloramphenicol eye drops | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -304861,7 +304861,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-382-B | Chloramphenicol eye drops | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -304890,7 +304890,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-383-A | Tobramycin eye drops | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -304919,7 +304919,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-383-B | Tobramycin eye drops | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -304948,7 +304948,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-384-A | Carboxymethylcellulose eye drops | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -304977,7 +304977,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-384-B | Carboxymethylcellulose eye drops | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305006,7 +305006,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-385-A | Erythromycin ophthalmic ointment | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305035,7 +305035,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-385-B | Erythromycin ophthalmic ointment | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305064,7 +305064,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-386-A | Preservative-free carboxymethylcellulose lubricant | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305093,7 +305093,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-386-B | Preservative-free carboxymethylcellulose lubricant | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305122,7 +305122,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-387-A | Latanoprost | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305151,7 +305151,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-387-B | Latanoprost | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305180,7 +305180,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-388-A | Timolol eye drops | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305209,7 +305209,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-388-B | Timolol eye drops | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305238,7 +305238,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-389-A | Brimonidine eye drops | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305267,7 +305267,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-389-B | Brimonidine eye drops | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305296,7 +305296,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-390-A | Dorzolamide eye drops | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305325,7 +305325,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-390-B | Dorzolamide eye drops | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305354,7 +305354,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-391-A | Acetazolamide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305383,7 +305383,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-391-B | Acetazolamide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305412,7 +305412,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-392-A | Pilocarpine eye drops | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305441,7 +305441,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-392-B | Pilocarpine eye drops | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305470,7 +305470,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-393-A | Netarsudil eye drops | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305499,7 +305499,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-393-B | Netarsudil eye drops | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305528,7 +305528,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-394-A | Ketorolac eye drops | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -305557,7 +305557,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-394-B | Ketorolac eye drops | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309275,7 +309275,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-025 | จำแนกชนิด",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309304,7 +309304,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-026 | หลักแบ่งระยะ",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309333,7 +309333,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-027 | ปัจจัยเสี่ยง",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309362,7 +309362,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-028 | วิธีคัดกรอง",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309391,7 +309391,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-395-A | Ondansetron | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309420,7 +309420,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-395-B | Ondansetron | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309449,7 +309449,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-396-A | Palonosetron | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309478,7 +309478,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-396-B | Palonosetron | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309507,7 +309507,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-397-A | Aprepitant | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309536,7 +309536,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-397-B | Aprepitant | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309565,7 +309565,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-398-A | Fosaprepitant | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309594,7 +309594,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-398-B | Fosaprepitant | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309623,7 +309623,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-399-A | Dexamethasone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309652,7 +309652,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-399-B | Dexamethasone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309681,7 +309681,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-400-A | Olanzapine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309710,7 +309710,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-400-B | Olanzapine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309739,7 +309739,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-401-A | Filgrastim | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309768,7 +309768,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-401-B | Filgrastim | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309797,7 +309797,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-402-A | Pegfilgrastim | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309826,7 +309826,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-402-B | Pegfilgrastim | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309855,7 +309855,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-403-A | Mesna | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309884,7 +309884,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-403-B | Mesna | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309913,7 +309913,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-404-A | Leucovorin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309942,7 +309942,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-404-B | Leucovorin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -309971,7 +309971,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-405-A | Cisplatin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310000,7 +310000,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-405-B | Cisplatin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310029,7 +310029,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-406-A | Carboplatin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310058,7 +310058,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-406-B | Carboplatin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310087,7 +310087,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-407-A | Pemetrexed | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310116,7 +310116,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-407-B | Pemetrexed | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310145,7 +310145,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-408-A | Etoposide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310174,7 +310174,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-408-B | Etoposide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310203,7 +310203,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-409-A | Paclitaxel | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310232,7 +310232,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-409-B | Paclitaxel | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310261,7 +310261,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-410-A | Vinorelbine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310290,7 +310290,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-410-B | Vinorelbine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310319,7 +310319,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-411-A | Cyclophosphamide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310348,7 +310348,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-411-B | Cyclophosphamide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310377,7 +310377,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-412-A | Ifosfamide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310406,7 +310406,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-412-B | Ifosfamide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310435,7 +310435,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-413-A | Cisplatin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310464,7 +310464,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-413-B | Cisplatin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310493,7 +310493,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-414-A | Doxorubicin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310522,7 +310522,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-414-B | Doxorubicin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310551,7 +310551,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-415-A | Fluorouracil | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310580,7 +310580,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-415-B | Fluorouracil | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310609,7 +310609,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-416-A | Capecitabine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310638,7 +310638,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-416-B | Capecitabine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310667,7 +310667,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-417-A | Methotrexate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310696,7 +310696,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-417-B | Methotrexate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310725,7 +310725,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-418-A | Cytarabine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310754,7 +310754,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-418-B | Cytarabine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310783,7 +310783,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-419-A | Vincristine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310812,7 +310812,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-419-B | Vincristine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310841,7 +310841,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-420-A | Docetaxel | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310870,7 +310870,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-420-B | Docetaxel | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310899,7 +310899,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-421-A | Irinotecan | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310928,7 +310928,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-421-B | Irinotecan | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310957,7 +310957,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-422-A | Bleomycin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -310986,7 +310986,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-422-B | Bleomycin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311015,7 +311015,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-423-A | Osimertinib | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311044,7 +311044,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-423-B | Osimertinib | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311073,7 +311073,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-424-A | Erlotinib | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311102,7 +311102,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-424-B | Erlotinib | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311131,7 +311131,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-425-A | Alectinib | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311160,7 +311160,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-425-B | Alectinib | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311189,7 +311189,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-426-A | Trastuzumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311218,7 +311218,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-426-B | Trastuzumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311247,7 +311247,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-427-A | Bevacizumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311276,7 +311276,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-427-B | Bevacizumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311305,7 +311305,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-428-A | Pembrolizumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311334,7 +311334,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-428-B | Pembrolizumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311363,7 +311363,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-429-A | Nivolumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311392,7 +311392,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-429-B | Nivolumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311421,7 +311421,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-430-A | Atezolizumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311450,7 +311450,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-430-B | Atezolizumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311479,7 +311479,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-431-A | Ipilimumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311508,7 +311508,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-431-B | Ipilimumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311537,7 +311537,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-432-A | Imatinib | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311566,7 +311566,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-432-B | Imatinib | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311595,7 +311595,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-433-A | Rituximab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311624,7 +311624,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-433-B | Rituximab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311653,7 +311653,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-434-A | Palbociclib | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311682,7 +311682,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-434-B | Palbociclib | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311711,7 +311711,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-435-A | Tamoxifen | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311740,7 +311740,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-435-B | Tamoxifen | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311769,7 +311769,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-436-A | Anastrozole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311798,7 +311798,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-436-B | Anastrozole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311827,7 +311827,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-437-A | Letrozole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311856,7 +311856,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-437-B | Letrozole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311885,7 +311885,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-438-A | Exemestane | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311914,7 +311914,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-438-B | Exemestane | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311943,7 +311943,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-439-A | Fulvestrant | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -311972,7 +311972,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-439-B | Fulvestrant | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -312001,7 +312001,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-440-A | Goserelin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -312030,7 +312030,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-440-B | Goserelin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -312059,7 +312059,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-441-A | Tamoxifen | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -312088,7 +312088,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-441-B | Tamoxifen | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -312117,7 +312117,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-442-A | Raloxifene | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -312146,7 +312146,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-442-B | Raloxifene | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315036,7 +315036,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-029 | ระบุตำแหน่งพิษ",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315065,7 +315065,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-030 | ตีความการสูญเสีย phosphate",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315094,7 +315094,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-443-A | Isotonic crystalloid (0.9% sodium chloride) | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315123,7 +315123,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-443-B | Isotonic crystalloid (0.9% sodium chloride) | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315152,7 +315152,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-444-A | Furosemide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315181,7 +315181,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-444-B | Furosemide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315210,7 +315210,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-445-A | Norepinephrine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315239,7 +315239,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-445-B | Norepinephrine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315268,7 +315268,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-446-A | Enalapril | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315297,7 +315297,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-446-B | Enalapril | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315326,7 +315326,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-447-A | Losartan | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315355,7 +315355,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-447-B | Losartan | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315384,7 +315384,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-448-A | Dapagliflozin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315413,7 +315413,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-448-B | Dapagliflozin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315442,7 +315442,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-449-A | Finerenone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315471,7 +315471,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-449-B | Finerenone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315500,7 +315500,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-450-A | Sevelamer carbonate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315529,7 +315529,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-450-B | Sevelamer carbonate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315558,7 +315558,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-451-A | Calcium acetate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315587,7 +315587,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-451-B | Calcium acetate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315616,7 +315616,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-452-A | Calcitriol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315645,7 +315645,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-452-B | Calcitriol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315674,7 +315674,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-453-A | Cinacalcet | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315703,7 +315703,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-453-B | Cinacalcet | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315732,7 +315732,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-454-A | Epoetin alfa | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315761,7 +315761,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-454-B | Epoetin alfa | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315790,7 +315790,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-455-A | Potassium chloride | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315819,7 +315819,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-455-B | Potassium chloride | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315848,7 +315848,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-456-A | Magnesium sulfate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315877,7 +315877,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-456-B | Magnesium sulfate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315906,7 +315906,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-457-A | Calcium gluconate IV | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315935,7 +315935,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-457-B | Calcium gluconate IV | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315964,7 +315964,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-458-A | Regular insulin with glucose | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -315993,7 +315993,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-458-B | Regular insulin with glucose | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316022,7 +316022,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-459-A | Sodium zirconium cyclosilicate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316051,7 +316051,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-459-B | Sodium zirconium cyclosilicate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316080,7 +316080,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-460-A | Patiromer | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316109,7 +316109,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-460-B | Patiromer | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316138,7 +316138,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-461-A | Sodium bicarbonate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316167,7 +316167,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-461-B | Sodium bicarbonate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316196,7 +316196,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-462-A | Sodium chloride 3% | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316225,7 +316225,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-462-B | Sodium chloride 3% | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316254,7 +316254,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-463-A | Tenofovir disoproxil fumarate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316283,7 +316283,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-463-B | Tenofovir disoproxil fumarate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316312,7 +316312,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-464-A | Gentamicin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316341,7 +316341,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-464-B | Gentamicin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316370,7 +316370,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-465-A | Cisplatin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316399,7 +316399,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-465-B | Cisplatin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316428,7 +316428,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-466-A | Ibuprofen | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316457,7 +316457,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-466-B | Ibuprofen | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316486,7 +316486,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-467-A | Omeprazole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -316515,7 +316515,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-467-B | Omeprazole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318184,7 +318184,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-491-A | N-acetylcysteine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318213,7 +318213,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-491-B | N-acetylcysteine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318242,7 +318242,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-492-A | Naloxone | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318271,7 +318271,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-492-B | Naloxone | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318300,7 +318300,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-493-A | Atropine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318329,7 +318329,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-493-B | Atropine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318358,7 +318358,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-494-A | Pralidoxime | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318387,7 +318387,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-494-B | Pralidoxime | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318416,7 +318416,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-495-A | Flumazenil | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318445,7 +318445,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-495-B | Flumazenil | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318474,7 +318474,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-496-A | Fomepizole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318503,7 +318503,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-496-B | Fomepizole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318532,7 +318532,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-497-A | Digoxin immune Fab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318561,7 +318561,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-497-B | Digoxin immune Fab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318590,7 +318590,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-498-A | Deferoxamine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318619,7 +318619,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-498-B | Deferoxamine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318648,7 +318648,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-499-A | Hydroxocobalamin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318677,7 +318677,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-499-B | Hydroxocobalamin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318706,7 +318706,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-500-A | Vitamin K1 (phytonadione) | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318735,7 +318735,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-500-B | Vitamin K1 (phytonadione) | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318764,7 +318764,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-501-A | Idarucizumab | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318793,7 +318793,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-501-B | Idarucizumab | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318822,7 +318822,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-502-A | Protamine sulfate | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -318851,7 +318851,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-502-B | Protamine sulfate | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -319988,7 +319988,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-482-A | Thiamine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -320017,7 +320017,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-482-B | Thiamine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -320046,7 +320046,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-483-A | Parenteral dextrose | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -320075,7 +320075,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-483-B | Parenteral dextrose | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -320104,7 +320104,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-484-A | Intravenous lipid emulsion for nutrition | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -320133,7 +320133,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-484-B | Intravenous lipid emulsion for nutrition | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -320162,7 +320162,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-485-A | Amino acid infusion for nutrition | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -320191,7 +320191,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-485-B | Amino acid infusion for nutrition | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -325659,7 +325659,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-009 | หาแหล่งกฎหมาย",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -325688,7 +325688,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-010 | ขอบเขตนิยาม",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -325717,7 +325717,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-011 | หลักการสกัด",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -325746,7 +325746,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-012 | ตีความผลสกัด",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -325775,7 +325775,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-013 | องค์ประกอบ specification",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -325804,7 +325804,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-014 | ตีความเกณฑ์",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -325833,7 +325833,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-486-A | Senna (มะขามแขก) | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -325862,7 +325862,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-486-B | Senna (มะขามแขก) | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -325891,7 +325891,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-487-A | Capsaicin topical (พริก) | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -325920,7 +325920,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-487-B | Capsaicin topical (พริก) | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -325949,7 +325949,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-488-A | Curcuma longa preparation (ขมิ้นชัน) | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -325978,7 +325978,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-488-B | Curcuma longa preparation (ขมิ้นชัน) | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -326007,7 +326007,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-489-A | Andrographis paniculata preparation (ฟ้าทะลายโจร) | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -326036,7 +326036,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-489-B | Andrographis paniculata preparation (ฟ้าทะลายโจร) | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -326065,7 +326065,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-490-A | Zingiber officinale preparation (ขิง) | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -326094,7 +326094,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-490-B | Zingiber officinale preparation (ขิง) | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -347944,7 +347944,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-044 | คำนวณเจือจาง",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -347973,7 +347973,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-045 | แปลงความเข้มข้น",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -375012,7 +375012,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-035 | อ่าน PK",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -375041,7 +375041,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-036 | ตีความช่วงความเชื่อมั่น",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -383866,7 +383866,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-015 | จำแนกอาหาร",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -383895,7 +383895,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-016 | ขอบเขตอาหารปลอม",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -383924,7 +383924,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-017 | หลัก Kjeldahl",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -383953,7 +383953,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-018 | แปลผลความชื้น",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -383982,7 +383982,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-019 | อ่านฉลาก",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -384011,7 +384011,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-020 | คำนวณจากหน่วยบริโภค",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -384040,7 +384040,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-021 | แยกดิบสุก",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -384069,7 +384069,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-022 | จำแนกอันตราย",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -384098,7 +384098,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-023 | จุดควบคุมวิกฤต",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -384127,7 +384127,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-024 | เมื่อเกินขอบเขต",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -389728,7 +389728,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-468-A | Diclofenac | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -389757,7 +389757,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-468-B | Diclofenac | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -389786,7 +389786,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-469-A | Lidocaine | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -389815,7 +389815,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-469-B | Lidocaine | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -389844,7 +389844,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-470-A | Mannitol | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -389873,7 +389873,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-470-B | Mannitol | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -389902,7 +389902,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-471-A | Escitalopram | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -389931,7 +389931,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-471-B | Escitalopram | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -389960,7 +389960,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-472-A | Esomeprazole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -389989,7 +389989,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-472-B | Esomeprazole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390018,7 +390018,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-473-A | Levofloxacin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390047,7 +390047,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-473-B | Levofloxacin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390076,7 +390076,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-474-A | Enalapril | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390105,7 +390105,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-474-B | Enalapril | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390134,7 +390134,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-475-A | Oseltamivir | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390163,7 +390163,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-475-B | Oseltamivir | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390192,7 +390192,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-476-A | Clopidogrel | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390221,7 +390221,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-476-B | Clopidogrel | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390250,7 +390250,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-477-A | Valacyclovir | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390279,7 +390279,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-477-B | Valacyclovir | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390308,7 +390308,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-478-A | Amoxicillin | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390337,7 +390337,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-478-B | Amoxicillin | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390366,7 +390366,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-479-A | Captopril | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390395,7 +390395,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-479-B | Captopril | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390424,7 +390424,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-480-A | Omeprazole | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390453,7 +390453,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-480-B | Omeprazole | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390482,7 +390482,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-481-A | Sulfanilamide | กลไก",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -390511,7 +390511,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "RX2-481-B | Sulfanilamide | กลไกและจุดใช้/ข้อควรระวัง",
     "examType": "แบบฝึกหัด",
-    "examYear": "รายยาชุด 02",
+    "examYear": "Pharmacology",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -398014,7 +398014,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-031 | สมัครใจและยินยอม",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -398043,7 +398043,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-032 | กระจายภาระเป็นธรรม",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -403676,7 +403676,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "พื้นฐาน | BASIC-01-046 | คำนวณ RR",
     "examType": "แบบฝึกหัด",
-    "examYear": "พื้นฐานชุด 01",
+    "examYear": "พื้นฐาน",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
