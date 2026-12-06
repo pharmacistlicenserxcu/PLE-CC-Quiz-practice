@@ -59,7 +59,6 @@ function onOpen() {
     .addItem('🤖 ตั้งค่าชีตรายงานปัญหา (Setup Report_Quiz_Issues)', 'setupReportIssuesSheet')
     .addSeparator()
     .addItem('🔗 เชื่อมไฟล์ Quiz กับบัญชี Cloud', 'setupQuizAccountSheet')
-    .addItem('🔐 ออกรหัสเปิดบัญชี Quiz เดิม', 'issueQuizActivationCode')
     .addItem('🔑 ตรวจสอบสิทธิ์ AI (Authorize & Test Gemini)', 'testGeminiConnectionManual')
     .addItem('⏱️ ตั้งเวลาระบบ AI ตรวจสอบอัตโนมัติทุก 10 นาที (Install Auto-Retry Trigger)', 'installReportAutoTrigger')
     .addToUi();

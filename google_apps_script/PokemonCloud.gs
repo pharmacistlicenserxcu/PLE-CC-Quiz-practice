@@ -7,7 +7,6 @@ function handlePokemonCloud_(data) {
   try {
     if (data.action === 'pokemonCloudStatus') return { ok: true, version: 1 };
     if (data.action === 'pokemonCloudLeaderboardGet') return pokemonCloudLeaderboardGet_(data);
-    if (data.action === 'pokemonCloudQuizClaim') return quizCloudClaim_(data);
     if (data.action === 'pokemonCloudQuizRead' || data.action === 'pokemonCloudQuizWrite') return handleQuizCloud_(data);
     if (data.action === 'pokemonCloudSignIn' || data.action === 'pokemonCloudCreate') {
       return pokemonCloudAuth_(data, data.action === 'pokemonCloudCreate');
@@ -132,13 +131,11 @@ function pokemonCloudAuth_(data, create) {
     const signups = Number(cache.get(signupKey)) || 0;
     if (create && signups >= 30) return { ok: false, code: 'retry_later' };
     const linkedProfiles = typeof quizProfilesSheet_ === 'function' ? quizProfilesSheet_() : null;
-    if (create) {
-      if (!linkedProfiles) return { ok: false, code: 'quiz_link_unavailable' };
-      if (quizProfileRow_(linkedProfiles, username)) return { ok: false, code: 'quiz_claim_required' };
-    }
+    if (create && !linkedProfiles) return { ok: false, code: 'quiz_link_unavailable' };
+    const profileRow = linkedProfiles ? quizProfileRow_(linkedProfiles, username) : 0;
     const book = pokemonCloudBook_(create);
     if (!book) {
-      if (linkedProfiles && quizProfileRow_(linkedProfiles, username)) return { ok: false, code: 'quiz_claim_required' };
+      if (profileRow) return { ok: false, code: 'legacy_profile_found' };
       return { ok: false, code: 'account_missing' };
     }
     const secret = PropertiesService.getScriptProperties().getProperty('POKEMON_CLOUD_SECRET');
@@ -147,26 +144,34 @@ function pokemonCloudAuth_(data, create) {
     const usernameKey = 'u:' + pokemonCloudMac_(secret, 'user:' + username);
     const row = pokemonCloudRow_(accounts, usernameKey);
     if (!row) {
-      if (!linkedProfiles && !create) return { ok: false, code: 'account_missing' };
-      if (linkedProfiles && quizProfileRow_(linkedProfiles, username)) return { ok: false, code: 'quiz_claim_required' };
-      if (!create) return { ok: false, code: 'account_missing' };
+      if (!create) return { ok: false, code: profileRow ? 'legacy_profile_found' : 'account_missing' };
+      if (profileRow && String(linkedProfiles.getRange(profileRow, 8).getValue() || '').trim()) {
+        return { ok: false, code: 'quiz_link_conflict' };
+      }
+      if (profileRow && data.legacyProfileLink !== true) return { ok: false, code: 'legacy_profile_found' };
       const owner = Utilities.getUuid();
       const salt = Utilities.getUuid();
       const hash = 'h:' + pokemonCloudMac_(secret, 'password:' + salt + ':' + verifier);
       accounts.appendRow([usernameKey, owner, salt, hash]);
+      if (profileRow) {
+        const binding = quizCloudBindProfile_(linkedProfiles, username, owner);
+        if (!binding.ok) {
+          accounts.deleteRow(accounts.getLastRow());
+          return binding;
+        }
+      }
       cache.put(signupKey, String(signups + 1), 3600);
       cache.remove(attemptKey);
-      return { ok: true, created: true, ...pokemonCloudToken_(secret, owner) };
+      return { ok: true, created: true, linkedQuizProfile: !!profileRow, ...pokemonCloudToken_(secret, owner) };
     }
     const [owner, salt, expected] = accounts.getRange(row, 2, 1, 3).getValues()[0];
     const actual = 'h:' + pokemonCloudMac_(secret, 'password:' + salt + ':' + verifier);
     if (!pokemonCloudSame_(String(expected), actual)) return { ok: false, code: 'credentials' };
-    const profiles = typeof quizProfilesSheet_ === 'function' ? quizProfilesSheet_() : null;
-    const profileRow = profiles ? quizProfileRow_(profiles, username) : 0;
     if (profileRow) {
-      const linkedOwner = String(profiles.getRange(profileRow, 8).getValue() || '').trim();
+      const linkedOwner = String(linkedProfiles.getRange(profileRow, 8).getValue() || '').trim();
       if (linkedOwner && linkedOwner !== String(owner)) return { ok: false, code: 'quiz_link_conflict' };
-      if (!linkedOwner) return { ok: false, code: 'quiz_claim_required' };
+      const binding = quizCloudBindProfile_(linkedProfiles, username, owner);
+      if (!binding.ok) return binding;
     }
     cache.remove(attemptKey);
     if (create) return { ok: false, code: 'already_registered' };

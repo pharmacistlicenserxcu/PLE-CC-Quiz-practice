@@ -22,52 +22,15 @@ function setupQuizAccountSheet() {
   SpreadsheetApp.getUi().alert('เชื่อมไฟล์ Quiz กับบัญชี Cloud แล้ว');
 }
 
-function quizActivationProperty_(secret, username) {
-  return 'quiz_activation:' + pokemonCloudMac_(secret, 'user:' + username);
-}
-
-function quizActivationValid_(secret, username, code) {
-  if (typeof code !== 'string' || !/^[a-f0-9]{32}$/.test(code)) return false;
-  const raw = PropertiesService.getScriptProperties().getProperty(quizActivationProperty_(secret, username));
-  let entry = null;
-  try { entry = raw ? JSON.parse(raw) : null; } catch (_) {}
-  return !!entry && typeof entry.hash === 'string' && entry.expires > Date.now() &&
-    pokemonCloudSame_(entry.hash, pokemonCloudMac_(secret, 'quiz-activation:' + username + ':' + code));
-}
-
-function issueQuizActivationCode() {
-  const ui = SpreadsheetApp.getUi();
-  const response = ui.prompt('เปิดใช้บัญชี Quiz เดิม', 'กรอก Username ที่ยืนยันกับเจ้าของบัญชีแล้ว', ui.ButtonSet.OK_CANCEL);
-  if (response.getSelectedButton() !== ui.Button.OK) return;
-  const username = response.getResponseText().trim().toLowerCase();
-  if (!/^[a-z0-9][a-z0-9_.-]{2,39}$/.test(username) || username === 'anonymous') {
-    ui.alert('Username ไม่ถูกต้อง');
-    return;
-  }
-  const result = pokemonCloudLocked_(() => {
-    const props = PropertiesService.getScriptProperties();
-    const activeBook = SpreadsheetApp.getActiveSpreadsheet();
-    if (props.getProperty('PLE_QUIZ_SHEET_ID') !== activeBook?.getId()) {
-      return { error: 'ใช้เมนูเชื่อมชีต Quiz กับบัญชี Cloud ในไฟล์นี้ก่อน' };
-    }
-    if (!quizProfileRow_(quizProfilesSheet_(), username)) return { error: 'ไม่พบชื่อใน User_Profiles' };
-    const profileSheet = quizProfilesSheet_();
-    const profileRow = quizProfileRow_(profileSheet, username);
-    if (String(profileSheet.getRange(profileRow, 8).getValue() || '').trim()) {
-      return { error: 'โปรไฟล์นี้เชื่อมบัญชีแล้ว หรือมีรหัสเปิดใช้ค้างอยู่' };
-    }
-    const book = pokemonCloudBook_(true);
-    const secret = props.getProperty('POKEMON_CLOUD_SECRET');
-    const code = Utilities.getUuid().replace(/-/g, '').toLowerCase();
-    props.setProperty(quizActivationProperty_(secret, username), JSON.stringify({
-      hash: pokemonCloudMac_(secret, 'quiz-activation:' + username + ':' + code),
-      expires: Date.now() + 24 * 60 * 60 * 1000
-    }));
-    return { code };
-  });
-  ui.alert(result.code
-    ? 'รหัสเปิดใช้สำหรับ ' + username + ' (ใช้ได้ครั้งเดียวภายใน 24 ชม.)\n\n' + result.code
-    : result.error || 'ระบบกำลังยุ่ง กรุณาลองใหม่');
+function quizCloudBindProfile_(sheet, username, owner) {
+  const row = quizProfileRow_(sheet, username);
+  if (!row) return { ok: true, linked: false };
+  const ownerCell = sheet.getRange(row, 8);
+  const existingOwner = String(ownerCell.getValue() || '').trim();
+  if (existingOwner && existingOwner !== String(owner)) return { ok: false, code: 'quiz_link_conflict' };
+  if (!String(sheet.getRange(2, 8).getValue() || '').trim()) sheet.getRange(2, 8).setValue('Cloud Owner ID');
+  if (!existingOwner) ownerCell.setValue(owner);
+  return { ok: true, linked: true };
 }
 
 function quizCloudIdentity_(data) {
@@ -84,64 +47,6 @@ function quizCloudIdentity_(data) {
   const profileRow = quizProfileRow_(profiles, username);
   if (profileRow && String(profiles.getRange(profileRow, 8).getValue() || '').trim() !== owner) return null;
   return { owner, username, book, profiles };
-}
-
-function quizCloudClaim_(data) {
-  const username = typeof data.username === 'string' ? data.username.trim().toLowerCase() : '';
-  const verifier = typeof data.verifier === 'string' ? data.verifier : '';
-  const code = typeof data.activationCode === 'string' ? data.activationCode.trim().toLowerCase() : '';
-  if (!/^[a-z0-9][a-z0-9_.-]{2,39}$/.test(username) || username === 'anonymous' ||
-      !/^[a-f0-9]{64}$/.test(verifier) || !/^[a-f0-9]{32}$/.test(code)) {
-    return { ok: false, code: 'credentials' };
-  }
-  const cache = CacheService.getScriptCache();
-  return pokemonCloudLocked_(() => {
-    const attemptKey = 'pk_login:' + username;
-    const attempts = Number(cache.get(attemptKey)) || 0;
-    if (attempts >= 8) return { ok: false, code: 'retry_later' };
-    cache.put(attemptKey, String(attempts + 1), 600);
-    const props = PropertiesService.getScriptProperties();
-    const secret = props.getProperty('POKEMON_CLOUD_SECRET');
-    const profiles = quizProfilesSheet_();
-    if (!secret || !profiles || !props.getProperty('PLE_QUIZ_SHEET_ID')) {
-      return { ok: false, code: 'quiz_link_unavailable' };
-    }
-    const profileRow = quizProfileRow_(profiles, username);
-    if (!profileRow) return { ok: false, code: 'account_missing' };
-    const ownerCell = profiles.getRange(profileRow, 8);
-    if (String(ownerCell.getValue() || '').trim()) return { ok: false, code: 'already_linked' };
-    if (!quizActivationValid_(secret, username, code)) return { ok: false, code: 'activation_invalid' };
-    const book = pokemonCloudBook_(false);
-    const accounts = book?.getSheetByName('Pokemon Accounts');
-    if (!accounts) return { ok: false, code: 'unavailable' };
-    const usernameKey = 'u:' + pokemonCloudMac_(secret, 'user:' + username);
-    const accountRow = pokemonCloudRow_(accounts, usernameKey);
-    let owner;
-    let created = false;
-    if (accountRow) {
-      const [existingOwner, salt, expected] = accounts.getRange(accountRow, 2, 1, 3).getValues()[0];
-      const actual = 'h:' + pokemonCloudMac_(secret, 'password:' + salt + ':' + verifier);
-      if (!pokemonCloudSame_(String(expected), actual)) return { ok: false, code: 'credentials' };
-      owner = String(existingOwner);
-    } else {
-      const signupKey = 'pk_signup_rate';
-      const signups = Number(cache.get(signupKey)) || 0;
-      if (signups >= 30) return { ok: false, code: 'retry_later' };
-      owner = Utilities.getUuid();
-      const salt = Utilities.getUuid();
-      const hash = 'h:' + pokemonCloudMac_(secret, 'password:' + salt + ':' + verifier);
-      accounts.appendRow([usernameKey, owner, salt, hash]);
-      created = true;
-      cache.put(signupKey, String(signups + 1), 3600);
-    }
-    if (!String(profiles.getRange(2, 8).getValue() || '').trim()) {
-      profiles.getRange(2, 8).setValue('Cloud Owner ID');
-    }
-    ownerCell.setValue(owner);
-    props.deleteProperty(quizActivationProperty_(secret, username));
-    cache.remove(attemptKey);
-    return { ok: true, created, claimed: true, ...pokemonCloudToken_(secret, owner) };
-  });
 }
 
 function quizCloudDate_(value) {

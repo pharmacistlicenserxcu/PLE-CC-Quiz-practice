@@ -7792,15 +7792,6 @@
 
         </button>
 
-        <details style="margin-top:12px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; background:rgba(255,255,255,.56);">
-          <summary style="cursor:pointer; font-size:12px; font-weight:700; color:var(--ink-soft);">มีโปรไฟล์ Quiz เดิม? เชื่อมบัญชี Cloud</summary>
-          <p style="font-size:11px; line-height:1.5; color:var(--ink-soft); margin:8px 0;">ใช้รหัสเปิดใช้ครั้งเดียวจากผู้ดูแล · ถ้ามีบัญชี Pokémon Cloud แล้วให้ใช้รหัสเดิม ถ้ายังไม่มี รหัสนี้จะเป็นรหัสเดียวสำหรับ Quiz และ Pokémon</p>
-          <input class="form-input" type="text" id="siActivationCode" placeholder="รหัสเปิดใช้ 32 ตัว" autocomplete="one-time-code" maxlength="32" style="margin-bottom:8px;">
-          <button class="submit-btn" id="claimQuizAccountBtn" type="button" onclick="claimExistingQuizAccount()" style="background:#0f766e;">
-            <span>เชื่อมโปรไฟล์เดิม</span>
-          </button>
-        </details>
-
         <div class="auth-anon" style="margin-top:14px; text-align:center;">
 
           <button class="btn-anon" type="button" onclick="doAnonymousLogin()" style="background:none; border:1px dashed var(--border); padding:8px 16px; border-radius:8px; color:var(--ink-soft); font-size:12px; cursor:pointer; width:100%;">เข้าใช้งานแบบไม่ระบุตัวตน (บุคคลทั่วไป)</button>
@@ -14016,6 +14007,7 @@ async function submitQuizLogin(signup) {
   const local = Object.hasOwn(users, u) ? users[u] : null;
   if (signup && local) return showQuizAuthError(err, 'Username นี้มีบัญชีในเครื่องแล้ว กรุณาเข้าสู่ระบบ');
   const verifiedLocal = !signup && !!local?.pass && !local.cloud;
+  if (verifiedLocal && local.pass !== p) return showQuizAuthError(err, 'Username หรือ Password ไม่ถูกต้อง');
 
   const button = document.getElementById(signup ? 'signupBtn' : 'signinBtn');
   const label = button.querySelector('span');
@@ -14024,7 +14016,7 @@ async function submitQuizLogin(signup) {
   button.disabled = true;
   label.textContent = 'กำลังตรวจสอบบัญชี…';
   try {
-    const cloud = await authenticatePokemonCloud(u, p, signup || verifiedLocal);
+    const cloud = await authenticatePokemonCloud(u, p, signup || verifiedLocal, verifiedLocal);
     if (signup && cloud.ok && !cloud.created) {
       return showQuizAuthError(err, 'Username นี้มีบัญชีอยู่แล้ว กรุณาเข้าสู่ระบบ');
     }
@@ -14032,7 +14024,7 @@ async function submitQuizLogin(signup) {
       const errors = {
         credentials: 'Username หรือ Password ไม่ถูกต้อง',
         account_missing: 'ยังไม่มีบัญชีนี้ กรุณาสมัครสมาชิกก่อนเข้าสู่ระบบ',
-        quiz_claim_required: 'พบโปรไฟล์ Quiz เดิม · ไปแท็บเข้าสู่ระบบ แล้วเปิด “มีโปรไฟล์ Quiz เดิม?” เพื่อใช้รหัสเปิดใช้ครั้งเดียว',
+        legacy_profile_found: 'พบโปรไฟล์ Quiz เดิม · เข้าสู่ระบบจากเบราว์เซอร์เดิมด้วยรหัสเดิมเพื่อเชื่อม Cloud อัตโนมัติ',
         quiz_link_unavailable: 'ระบบบัญชียังตั้งค่าไม่ครบ กรุณาแจ้งผู้ดูแลให้เชื่อมไฟล์ Quiz กับ Cloud ก่อน',
         quiz_link_conflict: 'โปรไฟล์ Quiz นี้ผูกกับบัญชี Cloud อื่นแล้ว กรุณาติดต่อผู้ดูแล',
         short_password: 'รหัสผ่านบัญชีนี้สั้นเกินไปสำหรับเปิด Cloud · เปลี่ยนรหัสผ่านให้ยาวอย่างน้อย 10 ตัวอักษรก่อน',
@@ -14051,52 +14043,6 @@ async function submitQuizLogin(signup) {
     await finishQuizLogin(u, displayName);
   } catch (_) {
     showQuizAuthError(err, 'เข้าสู่ระบบไม่สำเร็จ กรุณาลองอีกครั้ง');
-  } finally {
-    quizLoginInProgress = false;
-    button.disabled = false;
-    label.textContent = original;
-  }
-}
-
-async function claimExistingQuizAccount() {
-  if (quizLoginInProgress) return;
-  const u = document.getElementById('siUsername').value.trim().toLowerCase();
-  const p = document.getElementById('siPassword').value.trim();
-  const code = document.getElementById('siActivationCode').value.trim();
-  const err = document.getElementById('signinError');
-  err.classList.remove('show');
-  if (!u || !p || !code) return showQuizAuthError(err, 'กรอก Username, Password และรหัสเปิดใช้ให้ครบ');
-  const button = document.getElementById('claimQuizAccountBtn');
-  const label = button.querySelector('span');
-  const original = label.textContent;
-  quizLoginInProgress = true;
-  button.disabled = true;
-  label.textContent = 'กำลังเชื่อมบัญชี…';
-  try {
-    const result = await claimQuizCloudAccount(u, p, code);
-    if (!result.ok) {
-      const messages = {
-        credentials: 'Username หรือ Password ของบัญชี Cloud ไม่ถูกต้อง',
-        account_missing: 'ไม่พบโปรไฟล์ Quiz ชื่อนี้ใน Google Sheets',
-        already_linked: 'โปรไฟล์นี้เชื่อมกับ Cloud แล้ว กรุณาเข้าสู่ระบบตามปกติ',
-        already_registered: 'บัญชี Cloud นี้ผูกกับโปรไฟล์อื่นอยู่ กรุณาติดต่อผู้ดูแล',
-        activation_invalid: 'รหัสเปิดใช้ไม่ถูกต้อง หมดอายุ หรือถูกใช้แล้ว',
-        quiz_link_unavailable: 'ยังเชื่อม Google Sheet ไม่สำเร็จ กรุณาแจ้งผู้ดูแล',
-        retry_later: 'ลองหลายครั้งเกินไป กรุณารอสักครู่แล้วลองใหม่',
-        unavailable: 'เชื่อมบัญชีไม่ได้ กรุณาตรวจอินเทอร์เน็ตแล้วลองใหม่'
-      };
-      return showQuizAuthError(err, messages[result.code] || 'เชื่อมบัญชีไม่ได้ กรุณาลองใหม่');
-    }
-    const users = getLocalUsers();
-    const old = users[u] || {};
-    const displayName = old.displayName || u.charAt(0).toUpperCase() + u.slice(1);
-    const { pass, ...profile } = old;
-    saveLocalUsers({ ...users, [u]: { ...profile, username: u, displayName, cloud: true } });
-    setPokemonCloudLogin(u, result);
-    document.getElementById('siActivationCode').value = '';
-    await finishQuizLogin(u, displayName);
-  } catch (_) {
-    showQuizAuthError(err, 'เชื่อมบัญชีไม่สำเร็จ กรุณาลองอีกครั้ง');
   } finally {
     quizLoginInProgress = false;
     button.disabled = false;

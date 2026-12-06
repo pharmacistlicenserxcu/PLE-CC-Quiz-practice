@@ -40,12 +40,16 @@ async function pokemonCloudLeaderboardGet() {
   return pokemonCloudRequest('LeaderboardGet', login ? { token: login.token } : {});
 }
 
-async function authenticatePokemonCloud(username, password, createIfMissing) {
+async function authenticatePokemonCloud(username, password, createIfMissing, allowLegacyProfileLink = false) {
   if (!canUsePokemonCloud(username)) return { ok: false, code: 'username' };
   if (!window.crypto?.subtle || !navigator.onLine) return { ok: false, code: 'unavailable' };
-  const fields = { username, verifier: await derivePokemonCloudVerifier(username, password) };
+  const fields = {
+    username,
+    verifier: await derivePokemonCloudVerifier(username, password),
+    legacyProfileLink: allowLegacyProfileLink === true
+  };
   let result = await pokemonCloudRequest('SignIn', fields);
-  if (createIfMissing && result.code === 'account_missing') {
+  if (createIfMissing && ['account_missing', 'legacy_profile_found'].includes(result.code)) {
     result = await pokemonCloudRequest('Create', fields);
     if (result.code === 'already_registered') result = await pokemonCloudRequest('SignIn', fields);
   }
@@ -59,16 +63,6 @@ async function derivePokemonCloudVerifier(username, password) {
     name: 'PBKDF2', hash: 'SHA-256', salt: encoder.encode('ple-cc-pokemon-cloud-v1:' + username), iterations: 600000
   }, key, 256);
   return Array.from(new Uint8Array(bits), n => n.toString(16).padStart(2, '0')).join('');
-}
-
-async function claimQuizCloudAccount(username, password, activationCode) {
-  if (!canUsePokemonCloud(username)) return { ok: false, code: 'username' };
-  if (!window.crypto?.subtle || !navigator.onLine) return { ok: false, code: 'unavailable' };
-  return pokemonCloudRequest('QuizClaim', {
-    username,
-    verifier: await derivePokemonCloudVerifier(username, password),
-    activationCode: String(activationCode || '').trim().toLowerCase()
-  });
 }
 
 function setPokemonCloudLogin(username, result) {
@@ -136,13 +130,14 @@ async function autoLinkLocalPokemonSaveToCloud() {
   if (pokemonCloudAutoLinkPromise) return pokemonCloudAutoLinkPromise;
 
   pokemonCloudAutoLinkPromise = (async () => {
-    const result = await authenticatePokemonCloud(username, local.pass, true);
+    const result = await authenticatePokemonCloud(username, local.pass, true, true);
     if (currentUser?.username !== username) return { ok: false, code: 'sign_in' };
     if (!result.ok) {
       const messages = {
         credentials: 'บัญชี Cloud ชื่อนี้มีอยู่แล้ว แต่รหัสผ่านไม่ตรงกับบัญชี local · เซฟเดิมยังอยู่ในเครื่อง',
         short_password: 'รหัสผ่านบัญชี local สั้นเกินไปสำหรับ Cloud (ต้องมีอย่างน้อย 10 ตัว) · เซฟยังอยู่ในเครื่อง',
-        quiz_claim_required: 'โปรไฟล์ Quiz เดิมต้องเชื่อมก่อน · ออกจากระบบแล้วเปิด “มีโปรไฟล์ Quiz เดิม?” เพื่อใช้รหัสเปิดใช้ครั้งเดียว',
+        legacy_profile_found: 'พบโปรไฟล์ Quiz เดิม · เข้าสู่ระบบจากเบราว์เซอร์เดิมด้วยรหัสเดิมเพื่อเชื่อม Cloud อัตโนมัติ',
+        quiz_link_conflict: 'โปรไฟล์ Quiz นี้ผูกกับบัญชี Cloud อื่นอยู่ · กรุณาติดต่อผู้ดูแล',
         quiz_link_unavailable: 'ผู้ดูแลยังไม่ได้เชื่อมไฟล์ Google Sheets Quiz กับ Cloud · เซฟในเครื่องยังอยู่',
         username: 'ชื่อบัญชีนี้ใช้กับ Cloud ไม่ได้ · เซฟเดิมยังอยู่ในเครื่อง',
         retry_later: 'Cloud ขอให้รอสักครู่ก่อนเชื่อมบัญชี · เซฟยังอยู่ในเครื่อง',
