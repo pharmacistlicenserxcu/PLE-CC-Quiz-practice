@@ -1,4 +1,4 @@
-/* Stone and friendship routes for species supported by the offline Pokédex. */
+/* Evolution routes curated against the Complete Pokédex Dataset; see POKEMON_EVOLUTION_ATTRIBUTION.md. */
 const POKEMON_BOND_MAX = 255;
 const POKEMON_BOND_GAIN = { correct: 1, victory: 2, sharedVictory: 1, level: 3 };
 
@@ -84,6 +84,17 @@ for (const [fromId, toId, toName, minBond, conditions] of BATTLE_FRIENDSHIP_ROUT
 }
 addPokemonEvolutionRule(281, { toId: 282, toName: 'Gardevoir', minLevel: 30, condition: 'เลเวล 30' });
 addPokemonEvolutionRule(361, { toId: 362, toName: 'Glalie', minLevel: 42, condition: 'เลเวล 42' });
+addPokemonEvolutionRule(54, { toId: 55, toName: 'Golduck', minLevel: 33, condition: 'เลเวล 33' });
+addPokemonEvolutionRule(52, { toId: 53, toName: 'Persian', minLevel: 28, condition: 'เลเวล 28' });
+addPokemonEvolutionRule(744, { toId: 745, toName: 'Lycanroc (Midday)', minLevel: 25, time: 'day', condition: 'เลเวล 25 · กลางวัน' });
+addPokemonEvolutionRule(744, {
+  toId: 745, toName: 'Lycanroc (Midnight)', minLevel: 25, time: 'night', condition: 'เลเวล 25 · กลางคืน',
+  formData: { name: 'Midnight Lycanroc', pokemonId: 10126, types: ['Rock'], stats: [85, 115, 75, 55, 75, 82], ability: 'Keen Eye', category: 'alternate' }
+});
+addPokemonEvolutionRule(744, {
+  toId: 745, toName: 'Lycanroc (Dusk)', minLevel: 25, time: 'dusk', requiresAbility: 'OwnTempo', condition: 'เลเวล 25 · ช่วงพลบค่ำ · Ability Own Tempo',
+  formData: { name: 'Dusk Lycanroc', pokemonId: 10152, types: ['Rock'], stats: [75, 117, 65, 55, 65, 110], ability: 'Tough Claws', category: 'alternate' }
+});
 
 function getPokemonBond(mon) {
   const value = Number(mon?.friendship);
@@ -100,6 +111,14 @@ function getEvolutionRulesForMon(mon) {
 }
 
 function getEvolutionRuleStatus(mon, rule) {
+  const hour = new Date().getHours();
+  const isNight = hour >= 18 || hour < 6;
+  const isDusk = hour >= 17 && hour < 18;
+  const isDay = !isNight && !isDusk;
+  if (rule.time === 'day' && !isDay) return { eligible: false, label: 'รอกลางวัน' };
+  if (rule.time === 'night' && !isNight) return { eligible: false, label: 'รอกลางคืน' };
+  if (rule.time === 'dusk' && !isDusk) return { eligible: false, label: 'รอช่วงพลบค่ำ' };
+  if (rule.requiresAbility && mon.ability !== rule.requiresAbility) return { eligible: false, label: 'ต้องมี Ability ' + rule.requiresAbility };
   if (rule.gender && mon.gender !== rule.gender) {
     return { eligible: false, label: rule.gender === 'male' ? 'ต้องเป็นเพศผู้' : 'ต้องเป็นเพศเมีย' };
   }
@@ -108,10 +127,6 @@ function getEvolutionRuleStatus(mon, rule) {
   }
   if (rule.minBond != null) {
     if (getPokemonBond(mon) < rule.minBond) return { eligible: false, label: 'Bond ยังไม่ถึง ' + rule.minBond };
-    const hour = new Date().getHours();
-    const night = hour >= 18 || hour < 6;
-    if (rule.time === 'day' && night) return { eligible: false, label: 'รอกลางวัน' };
-    if (rule.time === 'night' && !night) return { eligible: false, label: 'รอกลางคืน' };
     const knowsFairyMove = (mon.moves || []).some(move => move.type === 'Fairy');
     if (rule.fairyMove === true && !knowsFairyMove) return { eligible: false, label: 'ต้องมีท่าธาตุ Fairy' };
     if (rule.fairyMove === false && knowsFairyMove) return { eligible: false, label: 'ท่าธาตุ Fairy จะนำไปสู่ Sylveon' };

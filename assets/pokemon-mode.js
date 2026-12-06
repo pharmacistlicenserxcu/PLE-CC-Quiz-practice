@@ -281,9 +281,9 @@ function renderPokemonTeam(el) {
   </section>`;
   el.querySelectorAll('[data-party-sprite]').forEach(img => {
     const member = battleState.party[Number(img.dataset.partySprite)];
-    setPokemonSpriteWithFallback(img, member.id, false, !!member.isShiny);
+    setPokemonSpriteWithFallback(img, member.evolutionFormData?.pokemonId || member.id, false, !!member.isShiny);
   });
-  setPokemonSpriteWithFallback(document.getElementById('inspMonAnimImg'), mon.id, false, !!mon.isShiny);
+  setPokemonSpriteWithFallback(document.getElementById('inspMonAnimImg'), mon.evolutionFormData?.pokemonId || mon.id, false, !!mon.isShiny);
 }
 
 const ACHIEVEMENT_GROUPS = [
@@ -860,7 +860,7 @@ function renderPokemonDexEntry(tab, restoreFocus = false) {
     <div class="pk-dex-filter-choice" aria-label="ข้อมูลโปเกมอน">${[['about', 'ข้อมูล'], ['stats', 'ค่าสถานะ'], ['moves', 'ท่า']].map(([key, label]) => `<button type="button" id="pkDexTab-${key}" class="pk-button" aria-pressed="${key === tab}" onclick="renderPokemonDexEntry('${key}', true)">${label}</button>`).join('')}</div>
     <div class="pk-dex-entry-data">${content}</div>`;
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setPokemonSpriteWithFallback(document.getElementById('pkDexHeroSprite'), id, false, !!member?.isShiny);
+    setPokemonSpriteWithFallback(document.getElementById('pkDexHeroSprite'), member?.evolutionFormData?.pokemonId || id, false, !!member?.isShiny);
   }
   if (restoreFocus) document.getElementById(`pkDexTab-${tab}`).focus({ preventScroll: true });
 }

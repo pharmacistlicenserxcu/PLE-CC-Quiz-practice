@@ -27082,7 +27082,16 @@ const REGIONAL_STARTERS = [
   // Gen 9 — Paldea
   { id: 906, region: 'Paldea', name: 'Sprigatito', type: 'Grass', evolvesTo: { lv: 16, id: 907, name: 'Floragato', next: { lv: 36, id: 908, name: 'Meowscarada' } }, moves: [{ name: 'Razor Leaf', type: 'Grass', power: 32, style: 'slash', kind: 'dmg' }, { name: 'Bite', type: 'Dark', power: 31, style: 'slash', kind: 'dmg' }] },
   { id: 909, region: 'Paldea', name: 'Fuecoco', type: 'Fire', evolvesTo: { lv: 16, id: 910, name: 'Crocalor', next: { lv: 36, id: 911, name: 'Skeledirge' } }, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire', kind: 'dmg' }, { name: 'Bite', type: 'Dark', power: 31, style: 'slash', kind: 'dmg' }] },
-  { id: 912, region: 'Paldea', name: 'Quaxly', type: 'Water', evolvesTo: { lv: 16, id: 913, name: 'Quaxwell', next: { lv: 36, id: 914, name: 'Quaquaval' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam', kind: 'dmg' }, { name: 'Peck', type: 'Flying', power: 29, style: 'slash', kind: 'dmg' }] }
+  { id: 912, region: 'Paldea', name: 'Quaxly', type: 'Water', evolvesTo: { lv: 16, id: 913, name: 'Quaxwell', next: { lv: 36, id: 914, name: 'Quaquaval' } }, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam', kind: 'dmg' }, { name: 'Peck', type: 'Flying', power: 29, style: 'slash', kind: 'dmg' }] },
+  // Anime and partner Pokémon are an optional first-partner group, not a region.
+  { id: 133, region: 'Special', name: 'Eevee', type: 'Normal', friendship: 50, moves: [{ name: 'Tackle', type: 'Normal', power: 26, style: 'slash', kind: 'dmg' }, { name: 'Quick Attack', type: 'Normal', power: 28, style: 'slash', kind: 'dmg' }] },
+  { id: 447, region: 'Special', name: 'Riolu', type: 'Fighting', friendship: 50, moves: [{ name: 'Quick Attack', type: 'Normal', power: 28, style: 'slash', kind: 'dmg' }, { name: 'Tackle', type: 'Normal', power: 25, style: 'slash', kind: 'dmg' }] },
+  { id: 25, region: 'Special', name: 'Pikachu', type: 'Electric', friendship: 50, moves: [{ name: 'Thunder Shock', type: 'Electric', power: 30, style: 'bolt', kind: 'dmg' }, { name: 'Quick Attack', type: 'Normal', power: 28, style: 'slash', kind: 'dmg' }] },
+  { id: 175, region: 'Special', name: 'Togepi', type: 'Fairy', friendship: 50, moves: [{ name: 'Pound', type: 'Normal', power: 26, style: 'slash', kind: 'dmg' }, { name: 'Growl', type: 'Normal', power: 0, style: 'buff', kind: 'buff' }] },
+  { id: 54, region: 'Special', name: 'Psyduck', type: 'Water', friendship: 50, moves: [{ name: 'Water Gun', type: 'Water', power: 30, style: 'beam', kind: 'dmg' }, { name: 'Confusion', type: 'Psychic', power: 30, style: 'shadow', kind: 'dmg' }] },
+  { id: 37, region: 'Special', name: 'Vulpix', type: 'Fire', friendship: 50, moves: [{ name: 'Ember', type: 'Fire', power: 30, style: 'fire', kind: 'dmg' }, { name: 'Quick Attack', type: 'Normal', power: 28, style: 'slash', kind: 'dmg' }] },
+  { id: 744, region: 'Special', name: 'Rockruff', type: 'Rock', friendship: 50, ability: 'OwnTempo', moves: [{ name: 'Rock Throw', type: 'Rock', power: 31, style: 'slash', kind: 'dmg' }, { name: 'Bite', type: 'Dark', power: 32, style: 'slash', kind: 'dmg' }] },
+  { id: 52, region: 'Special', name: 'Meowth', type: 'Normal', friendship: 50, moves: [{ name: 'Scratch', type: 'Normal', power: 26, style: 'slash', kind: 'dmg' }, { name: 'Bite', type: 'Dark', power: 32, style: 'slash', kind: 'dmg' }] }
 ];
 
 // Type matchup data from PokeAPI/pokeapi data/v2/csv/type_efficacy.csv.
@@ -27111,6 +27120,7 @@ function getPokemonTypes(pokemon) {
   if (typeof pokemon === 'string') return pokemon.split('/').map(type => type.trim()).filter(Boolean);
   if (Array.isArray(pokemon)) return pokemon;
   if (!pokemon) return [];
+  if (Array.isArray(pokemon.evolutionFormData?.types) && pokemon.evolutionFormData.types.length) return pokemon.evolutionFormData.types;
   const data = _pokedexStatsDb?.[pokemon.id];
   if (data?.t?.length) return data.t;
   return Array.isArray(pokemon.types) && pokemon.types.length ? pokemon.types : getPokemonTypes(pokemon.type);
@@ -27401,6 +27411,7 @@ const MOVE_DEX = {
   'Flash Cannon': { name: 'Flash Cannon', type: 'Steel', power: 39, style: 'beam', kind: 'dmg', desc: 'ปืนใหญ่แสงเหล็ก' },
   'Dazzling Gleam': { name: 'Dazzling Gleam', type: 'Fairy', power: 38, style: 'beam', kind: 'dmg', desc: 'แสงแฟรี่เจิดจ้า' },
   'Moonblast': { name: 'Moonblast', type: 'Fairy', power: 41, style: 'beam', kind: 'dmg', desc: 'พลังแสงจันทร์ขั้นสูง' },
+  'Baby-Doll Eyes': { name: 'Baby-Doll Eyes', type: 'Fairy', power: 0, style: 'beam', kind: 'buff', desc: 'ลด ATK ของคู่ต่อสู้ 1 Stage และเป็นท่า Fairy สำหรับวิวัฒนาการของ Eevee' },
   // Status / Support / Buff / Heal Moves
   'Toxic': { name: 'Toxic', type: 'Poison', power: 0, style: 'shadow', kind: 'status', statusEffect: { code: 'PSN', chance: 1.0 }, desc: 'ทำให้ศัตรูติดพิษทันที (PSN: -10% HP/เทิร์น)' },
   'Will-O-Wisp': { name: 'Will-O-Wisp', type: 'Fire', power: 0, style: 'fire', kind: 'status', statusEffect: { code: 'BRN', chance: 1.0 }, desc: 'เผาศัตรูให้ติดไฟไหม้ (BRN: -8% HP/เทิร์น, ATK -20%)' },
@@ -27432,6 +27443,11 @@ const TYPE_LEARNSETS = {
   Flying: [{ lv: 5, move: 'Peck' }, { lv: 10, move: 'Focus Energy' }, { lv: 16, move: 'Air Slash' }, { lv: 24, move: 'Body Slam' }, { lv: 34, move: 'Hyper Beam' }],
   Poison: [{ lv: 5, move: 'Bug Bite' }, { lv: 8, move: 'Toxic' }, { lv: 10, move: 'Calm Mind' }, { lv: 16, move: 'Sludge Bomb' }, { lv: 24, move: 'Dark Pulse' }, { lv: 34, move: 'Recover' }],
   Fairy: [{ lv: 5, move: 'Psybeam' }, { lv: 10, move: 'Calm Mind' }, { lv: 16, move: 'Dazzling Gleam' }, { lv: 24, move: 'Moonblast' }, { lv: 34, move: 'Recover' }]
+};
+
+// Species-specific level-up moves supplement the shared type learnsets.
+const SPECIES_LEVEL_LEARNSETS = {
+  133: [{ lv: 9, move: 'Baby-Doll Eyes', learnedKey: 'species:133:9:Baby-Doll Eyes' }]
 };
 
 const TYPE_ICON_ID = {
@@ -27720,12 +27736,14 @@ const ABILITY_META = {
   Blaze: { name: 'Blaze', desc: 'HP ≤ 35% ท่าธาตุ Fire แรงขึ้น +35%' },
   Torrent: { name: 'Torrent', desc: 'HP ≤ 35% ท่าธาตุ Water แรงขึ้น +35%' },
   Static: { name: 'Static', desc: 'ศัตรูตีประชิดมีโอกาส 20% ติดอัมพาต (PAR)' },
+  OwnTempo: { name: 'Own Tempo', desc: 'ป้องกันสับสน และเป็นเงื่อนไข Lycanroc ร่าง Dusk' },
   ThickFat: { name: 'Thick Fat', desc: 'ลดดาเมจธาตุ Fire และ Ice ลง 35%' },
   Synchronize: { name: 'Synchronize', desc: 'ถ่ายทอดสถานะผิดปกติกลับไปยังศัตรู' },
   Technician: { name: 'Technician', desc: 'ท่าที่ Power ≤ 32 แรงขึ้น +25%' }
 };
 
 function assignMonAbility(id, type) {
+  if (Number(id) === 744) return Math.random() < 0.1 ? 'OwnTempo' : 'Sturdy';
   const t = String(type || 'Normal');
   if (t === 'Grass') return (id % 3 === 0) ? 'Overgrow' : 'Synchronize';
   if (t === 'Fire') return (id % 2 === 0) ? 'Blaze' : 'Intimidate';
@@ -27886,6 +27904,7 @@ function getUpcomingMovesForMon(mon) {
   if (!mon) return [];
   const apiMoves = Array.isArray(_pokeMovesCache[mon.id]) ? _pokeMovesCache[mon.id] : [];
   const learnset = TYPE_LEARNSETS[mon.type] || TYPE_LEARNSETS.Normal;
+  const speciesLearnset = SPECIES_LEVEL_LEARNSETS[mon.id] || [];
   const upcoming = [];
   const seen = new Set((mon.moves || []).map(m => m.name));
   apiMoves.forEach(entry => {
@@ -27895,6 +27914,12 @@ function getUpcomingMovesForMon(mon) {
     }
   });
   learnset.forEach(entry => {
+    if (entry.lv > mon.level && !seen.has(entry.move) && MOVE_DEX[entry.move]) {
+      seen.add(entry.move);
+      upcoming.push({ lv: entry.lv, move: MOVE_DEX[entry.move] });
+    }
+  });
+  speciesLearnset.forEach(entry => {
     if (entry.lv > mon.level && !seen.has(entry.move) && MOVE_DEX[entry.move]) {
       seen.add(entry.move);
       upcoming.push({ lv: entry.lv, move: MOVE_DEX[entry.move] });
@@ -27915,6 +27940,11 @@ function getRelearnableMovesForMon(mon) {
   });
   const learnset = TYPE_LEARNSETS[mon.type] || TYPE_LEARNSETS.Normal;
   learnset.forEach(entry => {
+    if (entry.lv <= mon.level && MOVE_DEX[entry.move]) {
+      moves.set(entry.move, { ...MOVE_DEX[entry.move], lv: entry.lv });
+    }
+  });
+  (SPECIES_LEVEL_LEARNSETS[mon.id] || []).forEach(entry => {
     if (entry.lv <= mon.level && MOVE_DEX[entry.move]) {
       moves.set(entry.move, { ...MOVE_DEX[entry.move], lv: entry.lv });
     }
@@ -28127,7 +28157,8 @@ function computeMonStats(id, lv, isStarter, traits) {
   const ivs = (traits && traits.ivs) || { hp: 15, atk: 15, def: 15, spAtk: 15, spDef: 15, spd: 15 };
   const natObj = POKEMON_NATURES.find(n => n.name === (traits && traits.nature)) || POKEMON_NATURES[0];
   const natMult = (stat) => (natObj.up === stat ? 1.1 : (natObj.down === stat ? 0.9 : 1.0));
-  const db = _pokedexStatsDb && _pokedexStatsDb[String(id)];
+  const formStats = traits?.evolutionFormData?.stats;
+  const db = Array.isArray(formStats) ? { s: formStats } : (_pokedexStatsDb && _pokedexStatsDb[String(id)]);
   if (db && Array.isArray(db.s)) {
     const [bHp, bAtk, bDef, bSpa, bSpd, bSpe] = db.s;
     return {
@@ -29895,7 +29926,8 @@ function chooseFirstStarter(id) {
   if (!s || battleState.starterChosen) return;
   const mon = ensureMonStats({
     id: s.id, starterId: s.id, name: s.name, type: s.type,
-    level: 1, exp: 0, isStarter: true, declinedEvoLv: 0,
+    level: 1, exp: 0, isStarter: true, declinedEvoLv: 0, friendship: s.friendship ?? 50,
+    ...(s.ability ? { ability: s.ability } : {}),
     moves: s.moves.map(m => MOVE_DEX[m.name] || { ...m })
   });
   mon.hp = mon.maxHp;
@@ -29981,13 +30013,13 @@ function renderBattleModeUI() {
             <div class="onboard-carousel-meta"><strong>Trainer ${curAv.name}</strong><span>พร้อมออกผจญภัยกับคู่หู Lv.1</span></div>
             <button type="button" class="pk-button pk-primary" onclick="setOnboardStep(2)">เลือก Starter →</button>`;
         } else {
-          if (titleEl) titleEl.textContent = 'ขั้นตอน 2/2: เลือก Starter คู่หูตัวแรก (Gen 1–9)';
-          const regList = ['Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Unova', 'Kalos', 'Alola', 'Galar', 'Paldea'];
+          if (titleEl) titleEl.textContent = 'ขั้นตอน 2/2: เลือก Starter คู่หูตัวแรก';
+          const regList = [...BATTLE_REGIONS.map(region => region.name), 'Special'];
           const curReg = battleState.onboardRegionFilter || 'Kanto';
           const regStarters = REGIONAL_STARTERS.filter(s => s.region === curReg);
           const previewMon = regStarters.find(s => s.id === battleState.previewStarterId) || regStarters[0];
           const regTabsHtml = regList.map((r, idx) => `
-            <button type="button" class="gba-item-btn${curReg === r ? ' primary' : ''}" style="margin:0;padding:3px 8px;font-size:11px;min-height:28px;" onclick="setOnboardRegion('${r}')">G${idx + 1} ${r}</button>`).join('');
+            <button type="button" class="gba-item-btn${curReg === r ? ' primary' : ''}" style="margin:0;padding:3px 8px;font-size:11px;min-height:28px;" onclick="setOnboardRegion('${r}')">${r === 'Special' ? '✦ Special' : `G${idx + 1} ${r}`}</button>`).join('');
           const starterIndex = Math.max(0, regStarters.findIndex(s => s.id === previewMon.id));
           const starterCarouselHtml = renderOnboardCarousel(regStarters, starterIndex, item => `previewOnboardStarter(${item.id})`);
 
@@ -30121,7 +30153,7 @@ function renderBattleModeUI() {
   document.getElementById('battlePlayerExpFill').style.width = `${expPct}%`;
   const pShiny = document.getElementById('battlePlayerShiny');
   if (pShiny) pShiny.style.display = mon.isShiny ? 'inline-block' : 'none';
-  setPokemonSpriteWithFallback(document.getElementById('battlePlayerSprite'), mon.id, true, !!mon.isShiny, mon.hp > 0);
+  setPokemonSpriteWithFallback(document.getElementById('battlePlayerSprite'), mon.evolutionFormData?.pokemonId || mon.id, true, !!mon.isShiny, mon.hp > 0);
 
   document.getElementById('battleEnemyName').textContent = e.ownerLabel ? `${e.ownerLabel}: ${e.name}` : e.name;
   document.getElementById('battleEnemyLv').textContent = `Lv.${e.level}`;
@@ -30411,6 +30443,7 @@ const STATUS_TYPE_IMMUNITIES = { PSN: ['Poison', 'Steel'], BRN: ['Fire'], PAR: [
 function applyStatusToTarget(target, code) {
   if (!target || !code) return false;
   if (code === 'CONFUSE') {
+    if (target.ability === 'OwnTempo') return false;
     if (target.confused) return false;
     target.confused = true;
     target.confuseTurns = 1 + Math.floor(Math.random() * 4);
@@ -31207,7 +31240,7 @@ function healPlayerAtPokemonCenter() {
   healButtons.forEach(button => { button.disabled = true; });
   const healingParty = battleState.party.slice(0, 6);
   ballTray.innerHTML = healingParty.map((mon, index) => {
-    const id = Math.max(1, Math.min(1025, Number(mon.id) || 1));
+    const id = Math.max(1, Math.min(10152, Number(mon.evolutionFormData?.pokemonId || mon.id) || 1));
     const name = escapeHtml(mon.name || _pokedexStatsDb?.[String(id)]?.n || `#${id}`);
     return `<span class="center-heal-unit" style="--ball-order:${index}">
       <img class="center-heal-pokemon" data-heal-pokemon-id="${id}" data-heal-shiny="${mon.isShiny ? 'true' : 'false'}" alt="${name}" title="${name}" draggable="false">
@@ -31283,7 +31316,7 @@ function getNextEvoTarget(mon, leveledUp = false) {
   if (rules.length) {
     const rule = rules.find(entry => !entry.itemId && (entry.minBond == null || leveledUp) &&
       getEvolutionRuleStatus(mon, entry).eligible);
-    return rule ? { id: rule.toId, name: rule.toName, type: rule.toType } : null;
+    return rule ? { id: rule.toId, name: rule.toName, type: rule.toType, formData: rule.formData || null } : null;
   }
   const evo = _pokeEvoCache[mon.id];
   if (evo && evo.toId && mon.level >= evo.lv) {
@@ -31365,7 +31398,7 @@ function confirmPendingEvolution(accept) {
     playBattleSfx('victory');
     setTimeout(() => {
       if (_pendingEvolution !== pending || !sprite) return;
-      setPokemonSpriteWithFallback(sprite, target.id, false, mon.isShiny);
+      setPokemonSpriteWithFallback(sprite, target.formData?.pokemonId || target.id, false, mon.isShiny);
       if (title) title.textContent = `วิวัฒนาการเป็น ${target.name} สำเร็จ!`;
       if (desc) desc.textContent = 'รูปร่างใหม่พร้อมออกผจญภัยแล้ว';
     }, 650);
@@ -31379,7 +31412,11 @@ function confirmPendingEvolution(accept) {
       if (target.itemId) battleState.bag[target.itemId]--;
       mon.id = target.id;
       mon.name = target.name;
-      const types = _pokedexStatsDb?.[target.id]?.t;
+      if (target.formData) mon.evolutionFormData = { ...target.formData };
+      else delete mon.evolutionFormData;
+      if (target.formData?.ability) mon.ability = target.formData.ability;
+      else if (target.id !== pending.fromId) mon.ability = assignMonAbility(target.id, target.type || mon.type);
+      const types = target.formData?.types || _pokedexStatsDb?.[target.id]?.t;
       if (types?.length) {
         mon.types = [...types];
         mon.type = types[0];
@@ -31451,7 +31488,7 @@ function openMonZoomModal(source, idx) {
     </div>
     ${source === 'box' ? `<button type="button" class="gba-item-btn primary" onclick="closeMonZoomModal();swapBoxWithParty(${idx});">ย้าย ${mon.name} เข้าทีมปัจจุบัน</button>` : ''}`;
   modal.style.display = 'flex';
-  setPokemonSpriteWithFallback(document.getElementById('monZoomAnimSprite'), mon.id, false, !!mon.isShiny);
+  setPokemonSpriteWithFallback(document.getElementById('monZoomAnimSprite'), mon.evolutionFormData?.pokemonId || mon.id, false, !!mon.isShiny);
 }
 
 function closeMonZoomModal() {
@@ -31521,6 +31558,7 @@ function awardBattleExp(mon, gainedExp, partyIdx) {
   let pendingNewMove = null;
   ensureMonMoves(mon);
   const learnset = TYPE_LEARNSETS[mon.type] || TYPE_LEARNSETS.Normal;
+  const levelLearnset = [...learnset, ...(SPECIES_LEVEL_LEARNSETS[mon.id] || [])];
   const apiMoves = Array.isArray(_pokeMovesCache[mon.id]) ? _pokeMovesCache[mon.id] : [];
 
   while (mon.level < cap && mon.exp >= getBattleExpNeeded(mon.level)) {
@@ -31542,9 +31580,10 @@ function awardBattleExp(mon, gainedExp, partyIdx) {
       }
     });
 
-    learnset.forEach(entry => {
-      if (mon.level >= entry.lv && !mon.learnedLvs.includes(entry.lv)) {
-        mon.learnedLvs.push(entry.lv);
+    levelLearnset.forEach(entry => {
+      const learnedKey = entry.learnedKey || entry.lv;
+      if (mon.level >= entry.lv && !mon.learnedLvs.includes(learnedKey)) {
+        mon.learnedLvs.push(learnedKey);
         const moveObj = MOVE_DEX[entry.move];
         if (moveObj && !mon.moves.some(m => m.name === moveObj.name)) {
           if (mon.moves.length < 4) {
@@ -32034,6 +32073,9 @@ function onBattleModeAnswer(isCorrect, question) {
         } else if (move.name === 'Growl') {
           const r = changeStatStage(e, 'atk', -1);
           buffTxt = `ศัตรู ATK Stage ${r.level}!`;
+        } else if (move.name === 'Baby-Doll Eyes') {
+          const r = changeStatStage(e, 'atk', -1);
+          buffTxt = `ศัตรู ATK Stage ${r.level}!`;
         } else if (move.name === 'Tail Whip' || move.name === 'Leer') {
           const r = changeStatStage(e, 'def', -1);
           buffTxt = `ศัตรู DEF Stage ${r.level}!`;
@@ -32042,7 +32084,7 @@ function onBattleModeAnswer(isCorrect, question) {
           changeStatStage(mon, 'spAtk', 1);
           buffTxt = 'ATK/Sp.ATK Stage +1!';
         }
-        const targetSide = ['Growl', 'Tail Whip', 'Leer'].includes(move.name) ? 'enemy' : 'player';
+        const targetSide = ['Growl', 'Baby-Doll Eyes', 'Tail Whip', 'Leer'].includes(move.name) ? 'enemy' : 'player';
         spawnBattleVfx(targetSide, move.style, buffTxt, false, targetSide === 'player', move.name, { sourceSide: 'player', type: move.type });
         setBattleDialog(`${mon.name} ใช้ ${move.name}! ${buffTxt} (+15 EXP, +₽50)`);
       } else if (move.kind === 'crit') {
