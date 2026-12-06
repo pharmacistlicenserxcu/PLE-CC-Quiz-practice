@@ -9296,11 +9296,14 @@
           </div>
 
           <div class="pokemon-center-animation" id="pokemonCenterAnimation" aria-hidden="true">
+            <button type="button" class="fly-anim-skip" style="top:16px; right:16px;" onclick="finishPokemonCenterHeal()">ข้าม ⏭</button>
             <div class="pokemon-center-machine">
+              <div class="center-machine-aura" aria-hidden="true"></div>
               <img src="./assets/pokemon-center-machine.svg" alt="">
               <div class="pokemon-center-balls" id="pokemonCenterBalls"></div>
+              <div class="center-heal-sparkles" id="pokemonCenterSparkles" aria-hidden="true"></div>
             </div>
-            <strong>กำลังรักษาทีม Pokémon</strong>
+            <strong class="center-heal-dialog" id="pokemonCenterTitle">ยินดีต้อนรับสู่ Pokémon Center! กำลังนำ Pokéball เข้าเครื่องรักษา…</strong>
           </div>
 
           <!-- First-Time Trainer + Regional Starter Onboarding -->
@@ -32628,14 +32631,91 @@ function playBattleSfx(type) {
   } catch (e) {}
 }
 
+let centerHealInProgress = false;
+let _centerHealTimers = [];
+let _centerHealResumeBgm = false;
+
+function clearCenterHealTimers() {
+  _centerHealTimers.forEach(id => clearTimeout(id));
+  _centerHealTimers = [];
+}
+
+function playPokemonCenterDockTone(idx) {
+  if (battleState.muted) return;
+  let ctx = null;
+  try { ctx = getBattleAudioContext(); } catch (_) {}
+  if (!ctx) return;
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  if (typeof evoPlayTone === 'function') evoPlayTone(ctx, 520 + idx * 35, 0.055, 'triangle', 0.045);
+}
+
+function spawnCenterHealSparkles(count = 8) {
+  const host = document.getElementById('pokemonCenterSparkles');
+  if (!host) return;
+  for (let i = 0; i < count; i++) {
+    const sp = document.createElement('div');
+    sp.className = 'center-sparkle';
+    sp.style.left = `${14 + Math.random() * 72}%`;
+    sp.style.bottom = `${18 + Math.random() * 34}%`;
+    sp.style.background = i % 2 === 0 ? '#fde047' : '#f9a8d4';
+    sp.style.setProperty('--sx', `${Math.round((Math.random() - 0.5) * 44)}px`);
+    host.appendChild(sp);
+    setTimeout(() => sp.remove(), 860);
+  }
+}
+
+function playPokemonCenterJingle(onBeat, scale = 1) {
+  const ms = t => Math.max(40, Math.round(t * scale));
+  // Iconic 5-note Pokemon Center healing jingle: B4 - B4 - B4 - G#4 - E5
+  const notes = [
+    { offset: 0, lead: 493.88, harm: 329.63, dur: 0.19, final: false },
+    { offset: 260, lead: 493.88, harm: 329.63, dur: 0.19, final: false },
+    { offset: 520, lead: 493.88, harm: 329.63, dur: 0.19, final: false },
+    { offset: 780, lead: 415.30, harm: 246.94, dur: 0.21, final: false },
+    { offset: 1060, lead: 659.25, harm: 329.63, dur: 0.68, final: true }
+  ];
+  let ctx = null;
+  if (!battleState.muted) {
+    try { ctx = getBattleAudioContext(); } catch (_) {}
+    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+  }
+  notes.forEach((n, beatIdx) => {
+    _centerHealTimers.push(setTimeout(() => {
+      if (!centerHealInProgress) return;
+      if (ctx && !battleState.muted && typeof evoPlayTone === 'function') {
+        const d = n.dur * Math.max(0.65, scale);
+        evoPlayTone(ctx, n.lead, d, 'triangle', 0.07);
+        evoPlayTone(ctx, n.harm, d, 'sine', 0.04);
+        if (n.final) {
+          evoPlayTone(ctx, 415.30, d, 'sine', 0.035);
+          evoPlayTone(ctx, 493.88, d, 'sine', 0.035);
+        }
+      }
+      if (onBeat) onBeat(beatIdx);
+    }, ms(n.offset)));
+  });
+  return ms(1060 + 1020);
+}
+
 function healPlayerAtPokemonCenter() {
   if (centerHealInProgress || battleState.centerHealsLeft <= 0 || !battleState.party.length) return;
   centerHealInProgress = true;
+  clearCenterHealTimers();
+
   const overlay = document.getElementById('pokemonCenterAnimation');
   const ballTray = document.getElementById('pokemonCenterBalls');
+  const sparkles = document.getElementById('pokemonCenterSparkles');
+  const healTitle = document.getElementById('pokemonCenterTitle') || overlay?.querySelector('strong');
   const healButtons = [...document.querySelectorAll('.pk-center .pk-button, #btnFaintCenterHeal')];
   healButtons.forEach(button => { button.disabled = true; });
+
+  if (overlay && overlay.parentElement !== document.body) document.body.append(overlay);
+  if (sparkles) sparkles.replaceChildren();
+
+  const scale = battleState.fastMode ? 0.55 : 1;
+  const ms = t => Math.max(40, Math.round(t * scale));
   const healingParty = battleState.party.slice(0, 6);
+
   ballTray.innerHTML = healingParty.map((mon, index) => {
     const id = Math.max(1, Math.min(10152, Number(mon.evolutionFormData?.pokemonId || mon.id) || 1));
     const name = escapeHtml(mon.name || _pokedexStatsDb?.[String(id)]?.n || `#${id}`);
@@ -32647,19 +32727,52 @@ function healPlayerAtPokemonCenter() {
   ballTray.querySelectorAll('[data-heal-pokemon-id]').forEach(img => {
     setPokemonSpriteWithFallback(img, Number(img.dataset.healPokemonId), false, img.dataset.healShiny === 'true');
   });
-  const healTitle = overlay?.querySelector('strong');
-  if (healTitle) healTitle.textContent = `กำลังรักษา Pokémon ${healingParty.length} ตัว`;
-  overlay?.classList.add('is-healing');
-  playBattleSfx('heal');
-  centerHealTimer = setTimeout(finishPokemonCenterHeal, 2400);
+
+  if (overlay) {
+    overlay.style.setProperty('--dock-step', `${(ms(140) / 1000).toFixed(3)}s`);
+    overlay.classList.remove('is-beat', 'is-revealed');
+    overlay.classList.add('is-healing');
+  }
+  if (healTitle) healTitle.textContent = `กำลังนำ Pokéball ${healingParty.length} ลูกวางบนเครื่องรักษา…`;
+
+  _centerHealResumeBgm = !!battleState.bgmEnabled;
+  if (_centerHealResumeBgm && typeof stopBattleBgm === 'function') stopBattleBgm();
+
+  // Phase 1: Dock each Pokéball one-by-one onto the machine tray
+  healingParty.forEach((_, idx) => {
+    _centerHealTimers.push(setTimeout(() => {
+      if (!centerHealInProgress) return;
+      playPokemonCenterDockTone(idx);
+    }, ms(idx * 140 + 80)));
+  });
+
+  // Phase 2 & 3: Start 5-beat healing jingle synchronized with machine light pulse
+  const jingleDelay = ms(healingParty.length * 140 + 260);
+  _centerHealTimers.push(setTimeout(() => {
+    if (!centerHealInProgress) return;
+    if (healTitle) healTitle.textContent = 'กำลังฟื้นฟู HP, PP และล้างสถานะผิดปกติ…';
+    const jingleDuration = playPokemonCenterJingle(beatIdx => {
+      if (!overlay) return;
+      overlay.classList.add('is-beat');
+      spawnCenterHealSparkles(beatIdx === 4 ? 16 : 6);
+      _centerHealTimers.push(setTimeout(() => {
+        overlay?.classList.remove('is-beat');
+      }, ms(170)));
+      if (beatIdx === 4) {
+        overlay.classList.add('is-revealed');
+        if (healTitle) healTitle.textContent = 'ขอบคุณที่รอค่ะ! Pokémon ทั้งทีมแข็งแรงสมบูรณ์แล้ว!';
+        const activeId = getActiveMon()?.id;
+        if (activeId && typeof playPokemonCry === 'function') playPokemonCry(activeId);
+      }
+    }, scale);
+
+    // Phase 4: Finish cleanly after final chime
+    _centerHealTimers.push(setTimeout(finishPokemonCenterHeal, jingleDuration));
+  }, jingleDelay));
 }
 
-let centerHealInProgress = false;
-let centerHealTimer = null;
-
 function finishPokemonCenterHeal() {
-  clearTimeout(centerHealTimer);
-  centerHealTimer = null;
+  clearCenterHealTimers();
   if (!centerHealInProgress) return;
   battleState.centerHealsLeft--;
   battleState.party.forEach(m => {
@@ -32673,10 +32786,14 @@ function finishPokemonCenterHeal() {
   if (pSprite) pSprite.classList.remove('anim-faint-drop');
   spawnBattleVfx('player', 'beam', 'FULL HEAL', false, true);
   setBattleDialog(`รักษา HP, PP และล้างสถานะทั้งทีมที่ Pokémon Center แล้ว (เหลือ ${battleState.centerHealsLeft}/2)`);
-  document.getElementById('pokemonCenterAnimation')?.classList.remove('is-healing');
+  const overlay = document.getElementById('pokemonCenterAnimation');
+  overlay?.classList.remove('is-healing', 'is-beat', 'is-revealed');
+  const shouldResume = _centerHealResumeBgm;
+  _centerHealResumeBgm = false;
   centerHealInProgress = false;
   saveBattleState();
   syncBattleModeUI();
+  if (shouldResume && typeof updateBattleBgmTheme === 'function') updateBattleBgmTheme();
 }
 
 function buyMartItem(itemId, qty = 1) {
