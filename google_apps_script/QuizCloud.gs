@@ -1,7 +1,31 @@
-function quizProfilesSheet_() {
-  const id = PropertiesService.getScriptProperties().getProperty('PLE_QUIZ_SHEET_ID');
-  const book = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
-  return book?.getSheetByName('User_Profiles') || null;
+function appDataBook_(create) {
+  return pokemonCloudBook_(create === true);
+}
+
+function findSheetByName_(book, name) {
+  if (!book) return null;
+  const sheets = book.getSheets();
+  for (let i = 0; i < sheets.length; i++) {
+    if (sheets[i].getName() === name) return sheets[i];
+  }
+  return null;
+}
+
+function quizProfilesSheet_(create) {
+  const book = appDataBook_(create === true);
+  if (!book) return null;
+  let sheet = book.getSheetByName('User_Profiles');
+  if (!sheet && create === true) {
+    sheet = book.insertSheet('User_Profiles');
+    sheet.getRange(1, 1).setValue('PLE-CC Quiz — User Profiles (Cloud)');
+    sheet.getRange(2, 1, 1, 8).setValues([[
+      'Username', 'Display Name', 'Total Answered', 'Total Correct',
+      'Accuracy', 'Streak', 'Last Active', 'Cloud Owner ID'
+    ]]);
+    sheet.getRange(2, 1, 1, 8).setFontWeight('bold').setBackground('#1E3A8A').setFontColor('#FFFFFF');
+    sheet.setFrozenRows(2);
+  }
+  return sheet || null;
 }
 
 function quizProfileRow_(sheet, username) {
@@ -12,14 +36,80 @@ function quizProfileRow_(sheet, username) {
   return match ? match.getRow() : 0;
 }
 
+function ensureCommunityChatSheet_(book) {
+  if (!book) return null;
+  let sheet = book.getSheetByName('Community_Chat');
+  if (!sheet) {
+    sheet = book.insertSheet('Community_Chat');
+    sheet.getRange(1, 1).setValue('PLE-CC Quiz — Community Chat (Cloud)');
+    sheet.getRange(2, 1, 1, 7).setValues([[
+      'Message ID', 'Timestamp', 'Username', 'Display Name', 'Message', 'Reply To ID', 'Topic Tag'
+    ]]);
+    sheet.getRange(2, 1, 1, 7).setFontWeight('bold').setBackground('#0F766E').setFontColor('#FFFFFF');
+    sheet.setFrozenRows(2);
+  }
+  return sheet;
+}
+
+function migrateUserDataToCloudSheet() {
+  const source = SpreadsheetApp.getActiveSpreadsheet();
+  const target = appDataBook_(true);
+  if (!source || !target) {
+    const msg = 'ไม่พบไฟล์ต้นทางหรือไฟล์ Cloud ปลายทาง';
+    Logger.log(msg);
+    try { SpreadsheetApp.getUi().alert(msg); } catch (_) {}
+    return msg;
+  }
+  if (source.getId() === target.getId()) {
+    const msg = 'Active spreadsheet และไฟล์ Cloud เป็นไฟล์เดียวกันอยู่แล้ว';
+    Logger.log(msg);
+    try { SpreadsheetApp.getUi().alert(msg); } catch (_) {}
+    return msg;
+  }
+  const tabs = [
+    'User_Profiles',
+    'Log_Quiz_Results',
+    'Community_Chat',
+    'Log_Question_Validations',
+    'Question_Validation_Counts'
+  ];
+  const copied = [];
+  const skipped = [];
+  tabs.forEach(name => {
+    const src = findSheetByName_(source, name);
+    if (!src || src.getLastRow() < 1 || src.getLastColumn() < 1) {
+      skipped.push(name + ' (ไม่มีข้อมูลในต้นทาง)');
+      return;
+    }
+    const headerRows = (name === 'User_Profiles' || name === 'Community_Chat') ? 2 : 1;
+    let dst = findSheetByName_(target, name);
+    if (dst && dst.getLastRow() > headerRows) {
+      skipped.push(name + ' (มีข้อมูลใน Cloud อยู่แล้ว)');
+      return;
+    }
+    if (!dst) dst = target.insertSheet(name);
+    else dst.clearContents();
+    const rows = src.getLastRow();
+    const cols = src.getLastColumn();
+    const values = src.getRange(1, 1, rows, cols).getValues();
+    dst.getRange(1, 1, rows, cols).setValues(values);
+    dst.setFrozenRows(Math.min(headerRows, rows));
+    copied.push(name + ' (' + rows + ' แถว)');
+  });
+  SpreadsheetApp.flush();
+  const summary = 'ย้ายข้อมูลผู้ใช้เข้า Cloud Sheet เสร็จสิ้น\n' +
+    '• Source: ' + source.getName() + ' (' + source.getId() + ')\n' +
+    '• Target: ' + target.getName() + ' (' + target.getId() + ')\n' +
+    '• คัดลอกแล้ว: ' + (copied.length ? copied.join(', ') : '-') + '\n' +
+    '• ข้าม: ' + (skipped.length ? skipped.join(', ') : '-') + '\n' +
+    '(ข้อมูลเดิมในไฟล์ข้อสอบยังคงอยู่ครบ ไม่ถูกลบ)';
+  Logger.log(summary);
+  try { SpreadsheetApp.getUi().alert(summary); } catch (_) {}
+  return summary;
+}
+
 function setupQuizAccountSheet() {
-  const book = SpreadsheetApp.getActiveSpreadsheet();
-  if (!book?.getSheetByName('User_Profiles')) throw new Error('ไม่พบชีต User_Profiles');
-  const props = PropertiesService.getScriptProperties();
-  const linked = props.getProperty('PLE_QUIZ_SHEET_ID');
-  if (linked && linked !== book.getId()) throw new Error('โปรเจกต์นี้เชื่อมกับไฟล์ Quiz อีกชุดอยู่แล้ว');
-  props.setProperty('PLE_QUIZ_SHEET_ID', book.getId());
-  SpreadsheetApp.getUi().alert('เชื่อมไฟล์ Quiz กับบัญชี Cloud แล้ว');
+  return migrateUserDataToCloudSheet();
 }
 
 function quizCloudBindProfile_(sheet, username, owner) {
@@ -43,7 +133,7 @@ function quizCloudIdentity_(data) {
   if (!accounts) return null;
   const row = pokemonCloudRow_(accounts, 'u:' + pokemonCloudMac_(secret, 'user:' + username));
   if (!row || accounts.getRange(row, 2).getValue() !== owner) return null;
-  const profiles = quizProfilesSheet_();
+  const profiles = quizProfilesSheet_(true);
   const profileRow = quizProfileRow_(profiles, username);
   if (profileRow && String(profiles.getRange(profileRow, 8).getValue() || '').trim() !== owner) return null;
   return { owner, username, book, profiles };

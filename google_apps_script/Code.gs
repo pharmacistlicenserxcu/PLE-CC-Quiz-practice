@@ -519,8 +519,8 @@ function doGet(e) {
 
     // 4. ดึงข้อมูลตารางอันดับคนขยัน (Leaderboard Top 50) & สถิติจำนวนสมาชิก
     if (action === 'getLeaderboard') {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
-      const sheet = ss.getSheetByName('User_Profiles');
+      const sheet = (typeof quizProfilesSheet_ === 'function' ? quizProfilesSheet_(false) : null) ||
+        SpreadsheetApp.getActiveSpreadsheet().getSheetByName('User_Profiles');
       if (!sheet) {
         return jsonResponse_({ success: true, totalMembers: 0, totalAnsweredAll: 0, leaderboard: [], data: { totalMembers: 0, totalAnsweredAll: 0, leaderboard: [] } });
       }
@@ -592,8 +592,9 @@ function doGet(e) {
 
     // 5. ดึงข้อความแชทและกระดานสนทนาล่าสุด (Community Messages)
     if (action === 'getCommunityMessages') {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
-      const sheet = ss.getSheetByName('Community_Chat');
+      const dataBook = typeof appDataBook_ === 'function' ? appDataBook_(false) : null;
+      const sheet = (dataBook && dataBook.getSheetByName('Community_Chat')) ||
+        SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Community_Chat');
       if (!sheet) {
         return jsonResponse_({ success: true, messages: [] });
       }
@@ -631,8 +632,9 @@ function doGet(e) {
 
     // 6. ดึงข้อมูลจำนวนการยืนยันข้อสอบถูกต้อง (Question Validation Counts)
     if (action === 'getValidationCounts') {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
-      const sheet = ss.getSheetByName('Question_Validation_Counts');
+      const dataBook = typeof appDataBook_ === 'function' ? appDataBook_(false) : null;
+      const sheet = (dataBook && dataBook.getSheetByName('Question_Validation_Counts')) ||
+        SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Question_Validation_Counts');
       const counts = {};
       if (sheet) {
         const lastRow = sheet.getLastRow();
@@ -1230,7 +1232,8 @@ function doPost(e) {
     }
 
     if (action === 'validateQuestion') {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const ss = (typeof appDataBook_ === 'function' ? appDataBook_(true) : null) ||
+        SpreadsheetApp.getActiveSpreadsheet();
       let sheet = ss.getSheetByName('Log_Question_Validations');
       if (!sheet) {
         sheet = ss.insertSheet('Log_Question_Validations');
@@ -1381,8 +1384,11 @@ function doPost(e) {
 
     // บันทึกข้อความแชท Community ใหม่
     if (action === 'postCommunityMessage') {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
-      let sheet = ss.getSheetByName('Community_Chat');
+      const ss = (typeof appDataBook_ === 'function' ? appDataBook_(true) : null) ||
+        SpreadsheetApp.getActiveSpreadsheet();
+      const sheet = typeof ensureCommunityChatSheet_ === 'function'
+        ? ensureCommunityChatSheet_(ss)
+        : ss.getSheetByName('Community_Chat');
       if (!sheet) {
         return jsonResponse_({ success: false, error: 'Community_Chat sheet not found' });
       }

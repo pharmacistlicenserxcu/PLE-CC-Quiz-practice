@@ -6960,13 +6960,129 @@
       border-radius: 22px;
       overflow-wrap: anywhere;
     }
-    dialog.battle-evo-overlay::backdrop { background: rgba(8, 20, 42, 0.64); }
-    .battle-evo-overlay.is-evolving { background:radial-gradient(circle at center,rgba(250,204,21,.97),rgba(37,99,235,.96) 58%,rgba(15,23,42,.98)); }
-    .battle-evo-overlay.is-evolving .battle-evo-sprite { animation:evolutionTransform 1.15s ease-in-out infinite; }
-    .battle-evo-overlay.is-evolving #battleEvoActions { visibility:hidden; }
-    @keyframes evolutionTransform {
-      0%,100% { opacity:.38; transform:scale(.72) rotate(-7deg); filter:brightness(2.5) drop-shadow(0 0 8px #fff); }
-      45%,55% { opacity:1; transform:scale(1.28) rotate(5deg); filter:brightness(3.2) drop-shadow(0 0 28px #fff); }
+    dialog.battle-evo-overlay::backdrop { background: rgba(8, 20, 42, 0.68); }
+    .battle-evo-overlay.is-evolving { background: radial-gradient(circle at center, rgba(30,58,138,0.98), rgba(15,23,42,0.99) 72%); }
+    .battle-evo-overlay.is-evolving #battleEvoActions { visibility: hidden; }
+    .evo-stage {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #1e3a8a 0%, #0f172a 72%, #020617 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      box-shadow: inset 0 0 28px rgba(59, 130, 246, 0.25);
+    }
+    #battleEvoCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .evo-aura-capsule {
+      position: absolute;
+      width: 132px;
+      height: 156px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(147,197,253,0.72) 48%, rgba(59,130,246,0) 76%);
+      filter: blur(10px);
+      opacity: 0;
+      transform: scale(0.5);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .evo-aura-capsule.active {
+      opacity: 0.92;
+      transform: scale(1.08);
+      animation: evoCapsulePulse 0.9s ease-in-out infinite alternate;
+    }
+    .evo-sprite-layer {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .evo-sprite-layer .battle-evo-sprite {
+      position: absolute;
+      inset: 0;
+      width: 136px;
+      height: 136px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      transition: transform 0.14s ease, opacity 0.12s ease, filter 0.35s ease;
+    }
+    .battle-evo-sprite.evo-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.76);
+    }
+    .battle-evo-sprite.evo-silhouette {
+      filter: brightness(0) invert(1) drop-shadow(0 0 18px #ffffff) drop-shadow(0 0 34px #60a5fa) !important;
+      animation: none !important;
+    }
+    .battle-evo-sprite.evo-revealed {
+      filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.85)) !important;
+      animation: evoRevealPop 0.55s cubic-bezier(0.22, 1.3, 0.36, 1) both !important;
+    }
+    .evo-flash-layer {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.28s ease;
+    }
+    .evo-flash-layer.flash-on { opacity: 1; }
+    .evo-skip-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 6;
+      display: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.45);
+      background: rgba(15, 23, 42, 0.72);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .battle-evo-overlay.is-evolving .evo-skip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .evo-dialog-box {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.86);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    @keyframes evoCapsulePulse {
+      from { transform: scale(0.96); opacity: 0.78; }
+      to { transform: scale(1.16); opacity: 0.98; }
+    }
+    @keyframes evoRevealPop {
+      0% { transform: scale(0.72); filter: brightness(2.2) drop-shadow(0 0 28px #fff); }
+      65% { transform: scale(1.12); }
+      100% { transform: scale(1); }
     }
     .battle-heal-btn {
       padding: 8px 16px;
@@ -8584,9 +8700,20 @@
 
           <!-- Evolution Animation Overlay -->
           <dialog class="battle-evo-overlay" id="battleEvoOverlay" aria-labelledby="battleEvoTitle" aria-describedby="battleEvoDesc" oncancel="event.preventDefault(); confirmPendingEvolution(false)">
-            <div style="font-size:15px; font-weight:700; color:#fde047;" id="battleEvoTitle">กำลังจะวิวัฒนาการ!</div>
-            <img class="battle-evo-sprite" id="battleEvoSprite" src="" alt="Evolution">
-            <div style="font-size:13px; color:#e2e8f0;" id="battleEvoDesc">ต้องการให้วิวัฒนาการเป็นร่างใหม่หรือไม่?</div>
+            <div class="evo-stage">
+              <canvas id="battleEvoCanvas" width="380" height="220"></canvas>
+              <div class="evo-aura-capsule" id="battleEvoCapsule"></div>
+              <div class="evo-sprite-layer">
+                <img class="battle-evo-sprite" id="battleEvoSprite" src="" alt="Evolution">
+                <img class="battle-evo-sprite evo-hidden" id="battleEvoSpriteNext" src="" alt="Evolved form">
+              </div>
+              <div class="evo-flash-layer" id="battleEvoFlash"></div>
+              <button type="button" class="evo-skip-btn" id="battleEvoSkipBtn" onclick="skipEvolutionAnimation()">ข้าม ⏭</button>
+            </div>
+            <div class="evo-dialog-box">
+              <div style="font-size:15px; font-weight:700; color:#fde047;" id="battleEvoTitle">กำลังจะวิวัฒนาการ!</div>
+              <div style="font-size:13px; color:#e2e8f0;" id="battleEvoDesc">ต้องการให้วิวัฒนาการเป็นร่างใหม่หรือไม่?</div>
+            </div>
             <div id="battleEvoActions" style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
               <button type="button" class="battle-heal-btn" style="background:#16a34a; border-color:#86efac;" onclick="confirmPendingEvolution(true)">วิวัฒนาการ</button>
               <button type="button" class="battle-heal-btn" style="background:#334155; border-color:#94a3b8;" onclick="confirmPendingEvolution(false)">ยกเลิก</button>
@@ -13991,6 +14118,18 @@ async function doSignUp() {
   await submitQuizLogin(true);
 }
 
+function hasLocalLegacyAccountData(u) {
+  if (!u || u === 'anonymous') return false;
+  const users = getLocalUsers();
+  if (Object.hasOwn(users, u)) return true;
+  try {
+    if (localStorage.getItem(`${PROGRESS_STORAGE_KEY}__${u}`)) return true;
+    const prefix = typeof BATTLE_STORAGE_PREFIX !== 'undefined' ? BATTLE_STORAGE_PREFIX : 'ple_quiz_battle_v4';
+    if (localStorage.getItem(`${prefix}__${u}`)) return true;
+  } catch (_) {}
+  return false;
+}
+
 async function submitQuizLogin(signup) {
   if (quizLoginInProgress) return;
   const prefix = signup ? 'su' : 'si';
@@ -14019,17 +14158,22 @@ async function submitQuizLogin(signup) {
     // A verified pre-Cloud account must be migrated through the local-save
     // bridge after the app session is established. Trying here can fail open
     // to local login while showApp() skips its auto-link (login is still busy).
-    const cloud = verifiedLocal
+    let cloud = verifiedLocal
       ? { ok: false, code: 'local_legacy_pending' }
       : await authenticatePokemonCloud(u, p, signup, false);
+    if (!signup && !verifiedLocal && !cloud.ok &&
+        ['account_missing', 'legacy_profile_found'].includes(cloud.code) &&
+        hasLocalLegacyAccountData(u)) {
+      cloud = await authenticatePokemonCloud(u, p, true, true);
+    }
     if (signup && cloud.ok && !cloud.created) {
       return showQuizAuthError(err, 'Username นี้มีบัญชีอยู่แล้ว กรุณาเข้าสู่ระบบ');
     }
     if (!cloud.ok && !verifiedLocal) {
       const errors = {
         credentials: 'Username หรือ Password ไม่ถูกต้อง',
-        account_missing: 'ยังไม่มีบัญชีนี้ กรุณาสมัครสมาชิกก่อนเข้าสู่ระบบ',
-        legacy_profile_found: 'พบโปรไฟล์ Quiz เดิม · เข้าสู่ระบบจากเบราว์เซอร์เดิมด้วยรหัสเดิมเพื่อเชื่อม Cloud อัตโนมัติ',
+        account_missing: 'ยังไม่มีบัญชี Cloud นี้ กรุณาไปแท็บสมัครสมาชิกเพื่อตั้งรหัสผ่าน',
+        legacy_profile_found: 'ยังไม่มีบัญชี Cloud นี้ กรุณาไปแท็บสมัครสมาชิกเพื่อตั้งรหัสผ่าน',
         quiz_link_unavailable: 'ระบบบัญชียังตั้งค่าไม่ครบ กรุณาแจ้งผู้ดูแลให้เชื่อมไฟล์ Quiz กับ Cloud ก่อน',
         quiz_link_conflict: 'โปรไฟล์ Quiz นี้ผูกกับบัญชี Cloud อื่นแล้ว กรุณาติดต่อผู้ดูแล',
         short_password: 'รหัสผ่านบัญชีนี้สั้นเกินไปสำหรับเปิด Cloud · เปลี่ยนรหัสผ่านให้ยาวอย่างน้อย 10 ตัวอักษรก่อน',
@@ -31333,20 +31477,269 @@ function getNextEvoTarget(mon, leveledUp = false, battleWon = false) {
   return null;
 }
 
+let _evoAnimTimers = [];
+let _evoRafId = null;
+let _evoBgmTimer = null;
+let _evoCanvasMode = null;
+let _evoParticles = [];
+let _evoShouldResumeBgm = false;
+
+function clearEvolutionAnimTimers() {
+  _evoAnimTimers.forEach(id => clearTimeout(id));
+  _evoAnimTimers = [];
+  if (_evoRafId !== null) {
+    cancelAnimationFrame(_evoRafId);
+    _evoRafId = null;
+  }
+}
+
+function stopEvolutionBgm() {
+  if (_evoBgmTimer !== null) {
+    clearInterval(_evoBgmTimer);
+    _evoBgmTimer = null;
+  }
+}
+
+function evoPlayTone(ctx, freq, dur, type, vol, startOffset = 0) {
+  if (!ctx || battleState.muted) return;
+  try {
+    const t0 = ctx.currentTime + startOffset;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.02);
+  } catch (_) {}
+}
+
+function startEvolutionBgm() {
+  stopEvolutionBgm();
+  if (battleState.muted) return;
+  let ctx = null;
+  try { ctx = getBattleAudioContext(); } catch (_) {}
+  if (!ctx) return;
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  const bassPattern = [130.81, 130.81, 196.0, 130.81, 146.83, 146.83, 220.0, 146.83];
+  const arpPattern = [261.63, 329.63, 392.0, 523.25, 293.66, 369.99, 440.0, 587.33];
+  let step = 0;
+  const tick = () => {
+    if (battleState.muted) { stopEvolutionBgm(); return; }
+    const idx = step % bassPattern.length;
+    evoPlayTone(ctx, bassPattern[idx], 0.14, 'triangle', 0.045);
+    evoPlayTone(ctx, arpPattern[idx], 0.12, 'square', 0.022);
+    step++;
+  };
+  tick();
+  _evoBgmTimer = setInterval(tick, 170);
+}
+
+function playEvolutionSfx(cue, stepIdx = 0) {
+  if (battleState.muted) return;
+  let ctx = null;
+  try { ctx = getBattleAudioContext(); } catch (_) {}
+  if (!ctx) return;
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  if (cue === 'evo_start') {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => evoPlayTone(ctx, f, 0.18, 'triangle', 0.055, i * 0.055));
+  } else if (cue === 'evo_morph') {
+    const freq = Math.min(1180, 330 + stepIdx * 38);
+    evoPlayTone(ctx, freq, 0.075, 'sine', 0.048);
+  } else if (cue === 'evo_burst') {
+    [523.25, 659.25, 783.99, 1046.5].forEach(f => evoPlayTone(ctx, f, 0.48, 'triangle', 0.05));
+  } else if (cue === 'evo_fanfare') {
+    const melody = [
+      [523.25, 0.0, 0.11],
+      [523.25, 0.12, 0.11],
+      [523.25, 0.24, 0.11],
+      [659.25, 0.36, 0.16],
+      [587.33, 0.54, 0.12],
+      [659.25, 0.68, 0.16],
+      [783.99, 0.86, 0.22],
+      [1046.5, 1.08, 0.52]
+    ];
+    melody.forEach(([f, off, d]) => evoPlayTone(ctx, f, d, 'triangle', 0.065, off));
+    evoPlayTone(ctx, 523.25, 0.52, 'sine', 0.04, 1.08);
+    evoPlayTone(ctx, 783.99, 0.52, 'sine', 0.035, 1.08);
+  }
+}
+
+function stopEvoCanvasLoop() {
+  _evoCanvasMode = null;
+  _evoParticles = [];
+  if (_evoRafId !== null) {
+    cancelAnimationFrame(_evoRafId);
+    _evoRafId = null;
+  }
+  const canvas = document.getElementById('battleEvoCanvas');
+  if (canvas) {
+    const cctx = canvas.getContext('2d');
+    if (cctx) cctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+}
+
+function startEvoCanvasLoop(mode) {
+  const canvas = document.getElementById('battleEvoCanvas');
+  if (!canvas) return;
+  const cctx = canvas.getContext('2d');
+  if (!cctx) return;
+  _evoCanvasMode = mode;
+  const w = canvas.width;
+  const h = canvas.height;
+  const cx = w / 2;
+  const cy = h / 2;
+
+  if (mode === 'gather') {
+    _evoParticles = Array.from({ length: 28 }, (_, i) => {
+      const ang = (Math.PI * 2 * i) / 28 + Math.random() * 0.2;
+      return { ang, dist: 90 + Math.random() * 110, speed: 1.4 + Math.random() * 1.4, size: 2 + Math.random() * 2.5 };
+    });
+  } else if (mode === 'morph') {
+    _evoParticles = Array.from({ length: 24 }, () => ({
+      x: cx + (Math.random() - 0.5) * 160,
+      y: h - Math.random() * 30,
+      vy: -(2.2 + Math.random() * 2.5),
+      size: 1.5 + Math.random() * 2.5,
+      alpha: 0.4 + Math.random() * 0.6
+    }));
+  } else if (mode === 'burst') {
+    _evoParticles = Array.from({ length: 48 }, (_, i) => {
+      const ang = (Math.PI * 2 * i) / 48 + Math.random() * 0.12;
+      const spd = 2.4 + Math.random() * 4.4;
+      return {
+        x: cx,
+        y: cy,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        size: 2 + Math.random() * 3.5,
+        life: 1,
+        gold: i % 3 !== 0
+      };
+    });
+  }
+
+  let tick = 0;
+  if (_evoRafId !== null) cancelAnimationFrame(_evoRafId);
+  const draw = () => {
+    if (!_evoCanvasMode) return;
+    tick++;
+    cctx.clearRect(0, 0, w, h);
+
+    // Subtle cosmic twinkle backdrop
+    for (let i = 0; i < 14; i++) {
+      const sx = ((i * 73 + 29) % w);
+      const sy = ((i * 47 + 19) % h);
+      const alpha = 0.25 + 0.35 * Math.sin(tick * 0.08 + i);
+      cctx.fillStyle = `rgba(191, 219, 254, ${Math.max(0.08, alpha)})`;
+      cctx.fillRect(sx, sy, 2, 2);
+    }
+
+    if (_evoCanvasMode === 'gather') {
+      cctx.save();
+      cctx.translate(cx, cy);
+      cctx.rotate(tick * 0.015);
+      for (let r = 0; r < 6; r++) {
+        cctx.rotate(Math.PI / 3);
+        const grad = cctx.createLinearGradient(0, 0, 180, 0);
+        grad.addColorStop(0, 'rgba(147, 197, 253, 0.22)');
+        grad.addColorStop(1, 'rgba(147, 197, 253, 0)');
+        cctx.fillStyle = grad;
+        cctx.beginPath();
+        cctx.moveTo(0, -6);
+        cctx.lineTo(180, -24);
+        cctx.lineTo(180, 24);
+        cctx.lineTo(0, 6);
+        cctx.closePath();
+        cctx.fill();
+      }
+      cctx.restore();
+
+      _evoParticles.forEach(p => {
+        p.dist -= p.speed;
+        p.ang += 0.035;
+        if (p.dist < 10) p.dist = 140 + Math.random() * 70;
+        const px = cx + Math.cos(p.ang) * p.dist;
+        const py = cy + Math.sin(p.ang) * p.dist * 0.72;
+        cctx.beginPath();
+        cctx.arc(px, py, p.size, 0, Math.PI * 2);
+        cctx.fillStyle = 'rgba(224, 242, 254, 0.88)';
+        cctx.fill();
+      });
+    } else if (_evoCanvasMode === 'morph') {
+      const ringR = 32 + ((tick * 3.2) % 92);
+      const ringAlpha = Math.max(0, 0.55 - ringR / 175);
+      cctx.strokeStyle = `rgba(191, 219, 254, ${ringAlpha})`;
+      cctx.lineWidth = 2;
+      cctx.beginPath();
+      cctx.ellipse(cx, cy, ringR, ringR * 0.82, 0, 0, Math.PI * 2);
+      cctx.stroke();
+
+      _evoParticles.forEach(p => {
+        p.y += p.vy;
+        if (p.y < -10) {
+          p.y = h + 8;
+          p.x = cx + (Math.random() - 0.5) * 170;
+        }
+        cctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+        cctx.fillRect(p.x, p.y, 2, p.size * 3.5);
+      });
+    } else if (_evoCanvasMode === 'burst') {
+      _evoParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= 0.97;
+        p.vy *= 0.97;
+        p.life = Math.max(0, p.life - 0.016);
+        if (p.life <= 0) return;
+        cctx.beginPath();
+        cctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+        cctx.fillStyle = p.gold
+          ? `rgba(253, 224, 71, ${p.life})`
+          : `rgba(255, 255, 255, ${p.life})`;
+        cctx.fill();
+      });
+    }
+    _evoRafId = requestAnimationFrame(draw);
+  };
+  _evoRafId = requestAnimationFrame(draw);
+}
+
 function showEvolutionPrompt(partyIdx, mon, target) {
   if (_pendingEvolution || battleState.party[partyIdx] !== mon) return false;
   const overlay = document.getElementById('battleEvoOverlay');
   const sprite = document.getElementById('battleEvoSprite');
+  const nextSprite = document.getElementById('battleEvoSpriteNext');
+  const capsule = document.getElementById('battleEvoCapsule');
+  const flash = document.getElementById('battleEvoFlash');
   const title = document.getElementById('battleEvoTitle');
   const desc = document.getElementById('battleEvoDesc');
   if (!overlay || !sprite) return false;
+  clearEvolutionAnimTimers();
+  stopEvoCanvasLoop();
+  stopEvolutionBgm();
+  _evoShouldResumeBgm = false;
   _pendingEvolution = { mon, fromId: mon.id, fromName: mon.name, target };
   if (overlay.parentElement !== document.body) document.body.append(overlay);
   title.textContent = `${mon.name} กำลังจะวิวัฒนาการ!`;
   desc.textContent = target.itemId
     ? `ใช้ ${target.itemName} 1 ชิ้น เพื่อวิวัฒนาการเป็น ${target.name}?`
     : `ต้องการให้เปลี่ยนร่างเป็น ${target.name} หรือไม่?`;
+  sprite.className = 'battle-evo-sprite';
+  sprite.style.transform = '';
   setPokemonSpriteWithFallback(sprite, mon.id, false, mon.isShiny);
+  if (nextSprite) {
+    nextSprite.className = 'battle-evo-sprite evo-hidden';
+    nextSprite.style.transform = '';
+    setPokemonSpriteWithFallback(nextSprite, target.formData?.pokemonId || target.id, false, mon.isShiny);
+  }
+  capsule?.classList.remove('active');
+  flash?.classList.remove('flash-on');
+  overlay.classList.remove('is-evolving');
   overlay.classList.add('show');
   overlay.showModal();
   playBattleSfx('heal');
@@ -31355,9 +31748,29 @@ function showEvolutionPrompt(partyIdx, mon, target) {
 
 function dismissEvolutionPrompt() {
   const overlay = document.getElementById('battleEvoOverlay');
+  const sprite = document.getElementById('battleEvoSprite');
+  const nextSprite = document.getElementById('battleEvoSpriteNext');
+  const capsule = document.getElementById('battleEvoCapsule');
+  const flash = document.getElementById('battleEvoFlash');
+  const shouldResume = _evoShouldResumeBgm;
+  clearEvolutionAnimTimers();
+  stopEvoCanvasLoop();
+  stopEvolutionBgm();
+  _evoShouldResumeBgm = false;
   _pendingEvolution = null;
+  if (sprite) {
+    sprite.className = 'battle-evo-sprite';
+    sprite.style.transform = '';
+  }
+  if (nextSprite) {
+    nextSprite.className = 'battle-evo-sprite evo-hidden';
+    nextSprite.style.transform = '';
+  }
+  capsule?.classList.remove('active');
+  flash?.classList.remove('flash-on');
   overlay?.classList.remove('show', 'is-evolving');
   if (overlay?.open) overlay.close();
+  if (shouldResume && typeof updateBattleBgmTheme === 'function') updateBattleBgmTheme();
 }
 
 function showNextEvolutionPrompt() {
@@ -31386,6 +31799,56 @@ function isPendingEvolutionValid(pending) {
   return !target.rule || getEvolutionRuleStatus(mon, target.rule).eligible;
 }
 
+function commitPendingEvolution(pending) {
+  if (!pending || _pendingEvolution !== pending) return;
+  if (!isPendingEvolutionValid(pending)) {
+    dismissEvolutionPrompt();
+    showNextEvolutionPrompt();
+    return;
+  }
+  const { mon, target } = pending;
+  if (target.itemId) battleState.bag[target.itemId]--;
+  if (target.rule?.heldItemId && mon.heldItem === target.rule.heldItemId) {
+    mon.heldItem = null;
+  }
+  mon.id = target.id;
+  mon.name = target.name;
+  if (target.formData) mon.evolutionFormData = { ...target.formData };
+  else delete mon.evolutionFormData;
+  if (target.formData?.ability) mon.ability = target.formData.ability;
+  else if (target.id !== pending.fromId) mon.ability = assignMonAbility(target.id, target.type || mon.type);
+  const types = target.formData?.types || _pokedexStatsDb?.[target.id]?.t;
+  if (types?.length) {
+    mon.types = [...types];
+    mon.type = types[0];
+  } else {
+    delete mon.types;
+    mon.type = target.type || mon.type;
+  }
+  battleState.achievements.evolutions++;
+  ensureMonStats(mon);
+  mon.hp = mon.maxHp;
+  battleState.caughtMap[mon.id] = { id: mon.id, name: mon.name, type: mon.type };
+  markPokemonSeen(mon.id, mon.name, mon.type);
+  prefetchEvoChainForId(mon.id);
+  prefetchPokeApiMovesForId(mon.id, mon.type);
+  setBattleDialog(`ยินดีด้วย! ${pending.fromName} วิวัฒนาการเป็น ${mon.name} แล้ว!`);
+  dismissEvolutionPrompt();
+  saveBattleState();
+  syncBattleModeUI();
+  showNextEvolutionPrompt();
+}
+
+function skipEvolutionAnimation() {
+  if (!_pendingEvolution) return;
+  const pending = _pendingEvolution;
+  clearEvolutionAnimTimers();
+  stopEvoCanvasLoop();
+  stopEvolutionBgm();
+  playPokemonCry(pending.target?.formData?.pokemonId || pending.target?.id);
+  commitPendingEvolution(pending);
+}
+
 function confirmPendingEvolution(accept) {
   const overlay = document.getElementById('battleEvoOverlay');
   if (!_pendingEvolution || !overlay || overlay.classList.contains('is-evolving')) return;
@@ -31398,57 +31861,90 @@ function confirmPendingEvolution(accept) {
   }
   if (accept) {
     const sprite = document.getElementById('battleEvoSprite');
+    const nextSprite = document.getElementById('battleEvoSpriteNext');
+    const capsule = document.getElementById('battleEvoCapsule');
+    const flash = document.getElementById('battleEvoFlash');
     const title = document.getElementById('battleEvoTitle');
     const desc = document.getElementById('battleEvoDesc');
+    const toId = target.formData?.pokemonId || target.id;
+    const scale = battleState.fastMode ? 0.45 : 1;
+    const ms = t => Math.max(40, Math.round(t * scale));
+
+    clearEvolutionAnimTimers();
+    _evoShouldResumeBgm = !!battleState.bgmEnabled;
+    stopBattleBgm();
+    startEvolutionBgm();
     overlay.classList.add('is-evolving');
-    if (title) title.textContent = `${pending.fromName} กำลังเปลี่ยนร่าง!`;
-    if (desc) desc.textContent = 'แสงแห่งวิวัฒนาการกำลังสว่างขึ้น';
-    playBattleSfx('victory');
-    setTimeout(() => {
-      if (_pendingEvolution !== pending || !sprite) return;
-      setPokemonSpriteWithFallback(sprite, target.formData?.pokemonId || target.id, false, mon.isShiny);
-      if (title) title.textContent = `วิวัฒนาการเป็น ${target.name} สำเร็จ!`;
-      if (desc) desc.textContent = 'รูปร่างใหม่พร้อมออกผจญภัยแล้ว';
-    }, 650);
-    setTimeout(() => {
+    if (title) title.textContent = `อะไรกัน!? ${pending.fromName} กำลังเปลี่ยนร่าง!`;
+    if (desc) desc.textContent = 'แสงแห่งวิวัฒนาการกำลังรวมตัว…';
+
+    // Phase 1 (0ms): Energy Gather + Silhouette
+    playEvolutionSfx('evo_start');
+    playPokemonCry(pending.fromId);
+    startEvoCanvasLoop('gather');
+    sprite?.classList.add('evo-silhouette');
+    capsule?.classList.add('active');
+    if (nextSprite) {
+      nextSprite.className = 'battle-evo-sprite evo-silhouette evo-hidden';
+      setPokemonSpriteWithFallback(nextSprite, toId, false, mon.isShiny);
+    }
+
+    // Phase 2 (~1100ms): Accelerating Dual-Sprite Silhouette Morph
+    const swapDurations = [360, 300, 240, 190, 150, 120, 95, 75, 65, 60];
+    let elapsed = ms(1100);
+    _evoAnimTimers.push(setTimeout(() => {
       if (_pendingEvolution !== pending) return;
-      if (!isPendingEvolutionValid(pending)) {
-        dismissEvolutionPrompt();
-        showNextEvolutionPrompt();
-        return;
+      startEvoCanvasLoop('morph');
+      if (desc) desc.textContent = 'กำลังเปลี่ยนโครงสร้างสู่ร่างใหม่…';
+    }, elapsed));
+
+    swapDurations.forEach((stepDur, i) => {
+      _evoAnimTimers.push(setTimeout(() => {
+        if (_pendingEvolution !== pending) return;
+        const showNext = i % 2 === 0;
+        const bounce = showNext ? 'scale(1.1)' : 'scale(0.96)';
+        if (sprite) {
+          sprite.classList.toggle('evo-hidden', showNext);
+          sprite.style.transform = showNext ? '' : bounce;
+        }
+        if (nextSprite) {
+          nextSprite.classList.toggle('evo-hidden', !showNext);
+          nextSprite.style.transform = showNext ? bounce : '';
+        }
+        playEvolutionSfx('evo_morph', i);
+      }, elapsed));
+      elapsed += ms(stepDur);
+    });
+
+    // Phase 3 (~4000ms): Climax Whiteout Flash + Burst
+    _evoAnimTimers.push(setTimeout(() => {
+      if (_pendingEvolution !== pending) return;
+      flash?.classList.add('flash-on');
+      playEvolutionSfx('evo_burst');
+      startEvoCanvasLoop('burst');
+    }, elapsed));
+
+    // Phase 4 (~4420ms): Full-Color Reveal + Fanfare + Cry
+    _evoAnimTimers.push(setTimeout(() => {
+      if (_pendingEvolution !== pending) return;
+      stopEvolutionBgm();
+      sprite?.classList.add('evo-hidden');
+      if (nextSprite) {
+        nextSprite.className = 'battle-evo-sprite evo-revealed';
+        nextSprite.style.transform = '';
       }
-      if (target.itemId) battleState.bag[target.itemId]--;
-      if (target.rule?.heldItemId && mon.heldItem === target.rule.heldItemId) {
-        mon.heldItem = null;
-      }
-      mon.id = target.id;
-      mon.name = target.name;
-      if (target.formData) mon.evolutionFormData = { ...target.formData };
-      else delete mon.evolutionFormData;
-      if (target.formData?.ability) mon.ability = target.formData.ability;
-      else if (target.id !== pending.fromId) mon.ability = assignMonAbility(target.id, target.type || mon.type);
-      const types = target.formData?.types || _pokedexStatsDb?.[target.id]?.t;
-      if (types?.length) {
-        mon.types = [...types];
-        mon.type = types[0];
-      } else {
-        delete mon.types;
-        mon.type = target.type || mon.type;
-      }
-      battleState.achievements.evolutions++;
-      ensureMonStats(mon);
-      mon.hp = mon.maxHp;
-      battleState.caughtMap[mon.id] = { id: mon.id, name: mon.name, type: mon.type };
-      markPokemonSeen(mon.id, mon.name, mon.type);
-      prefetchEvoChainForId(mon.id);
-      prefetchPokeApiMovesForId(mon.id, mon.type);
-      playPokemonCry(mon.id);
-      setBattleDialog(`ยินดีด้วย! ${pending.fromName} วิวัฒนาการเป็น ${mon.name} แล้ว!`);
-      dismissEvolutionPrompt();
-      saveBattleState();
-      syncBattleModeUI();
-      showNextEvolutionPrompt();
-    }, 1750);
+      capsule?.classList.remove('active');
+      flash?.classList.remove('flash-on');
+      playEvolutionSfx('evo_fanfare');
+      playPokemonCry(toId);
+      if (title) title.textContent = `ยินดีด้วย! ${pending.fromName} วิวัฒนาการเป็น ${target.name} แล้ว!`;
+      if (desc) desc.textContent = 'รูปร่างใหม่พร้อมออกผจญภัยแล้ว';
+    }, elapsed + ms(420)));
+
+    // Phase 5 (~5820ms): Commit State & Close
+    _evoAnimTimers.push(setTimeout(() => {
+      commitPendingEvolution(pending);
+    }, elapsed + ms(1820)));
     return;
   }
   dismissEvolutionPrompt();

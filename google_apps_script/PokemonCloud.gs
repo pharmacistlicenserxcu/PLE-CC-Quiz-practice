@@ -130,25 +130,21 @@ function pokemonCloudAuth_(data, create) {
     const signupKey = 'pk_signup_rate';
     const signups = Number(cache.get(signupKey)) || 0;
     if (create && signups >= 30) return { ok: false, code: 'retry_later' };
-    const linkedProfiles = typeof quizProfilesSheet_ === 'function' ? quizProfilesSheet_() : null;
+    const linkedProfiles = typeof quizProfilesSheet_ === 'function' ? quizProfilesSheet_(create) : null;
     if (create && !linkedProfiles) return { ok: false, code: 'quiz_link_unavailable' };
     const profileRow = linkedProfiles ? quizProfileRow_(linkedProfiles, username) : 0;
     const book = pokemonCloudBook_(create);
-    if (!book) {
-      if (profileRow) return { ok: false, code: 'legacy_profile_found' };
-      return { ok: false, code: 'account_missing' };
-    }
+    if (!book) return { ok: false, code: 'account_missing' };
     const secret = PropertiesService.getScriptProperties().getProperty('POKEMON_CLOUD_SECRET');
     if (!secret) return { ok: false, code: 'unavailable' };
     const accounts = book.getSheetByName('Pokemon Accounts');
     const usernameKey = 'u:' + pokemonCloudMac_(secret, 'user:' + username);
     const row = pokemonCloudRow_(accounts, usernameKey);
     if (!row) {
-      if (!create) return { ok: false, code: profileRow ? 'legacy_profile_found' : 'account_missing' };
+      if (!create) return { ok: false, code: 'account_missing' };
       if (profileRow && String(linkedProfiles.getRange(profileRow, 8).getValue() || '').trim()) {
         return { ok: false, code: 'quiz_link_conflict' };
       }
-      if (profileRow && data.legacyProfileLink !== true) return { ok: false, code: 'legacy_profile_found' };
       const owner = Utilities.getUuid();
       const salt = Utilities.getUuid();
       const hash = 'h:' + pokemonCloudMac_(secret, 'password:' + salt + ':' + verifier);
