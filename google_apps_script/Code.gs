@@ -282,25 +282,48 @@ function doGet(e) {
     // Test Gemini Direct Call
     if (action === 'testGemini') {
       const apiKey = getGeminiApiKey_();
-      const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=' + apiKey;
-      try {
-        const response = UrlFetchApp.fetch(url, {
-          method: 'post',
-          contentType: 'application/json',
-          payload: JSON.stringify({
-            contents: [{ parts: [{ text: 'Hello' }] }]
-          }),
-          muteHttpExceptions: true
-        });
-        return jsonResponse_({
-          apiKeyLen: apiKey ? apiKey.length : 0,
-          apiKeyPrefix: apiKey ? apiKey.substring(0, 8) : '',
-          status: response.getResponseCode(),
-          body: response.getContentText()
-        });
-      } catch (e) {
-        return jsonResponse_({ error: e.toString() });
+      const testModels = ['gemini-3.6-flash', 'gemini-3-flash-preview'];
+      const results = {};
+      for (let i = 0; i < testModels.length; i++) {
+        const modelName = testModels[i];
+        const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent?key=' + apiKey;
+        try {
+          const response = UrlFetchApp.fetch(url, {
+            method: 'post',
+            contentType: 'application/json',
+            payload: JSON.stringify({
+              contents: [{ parts: [{ text: 'Reply with JSON only: {"ok":true}' }] }],
+              generationConfig: {
+                temperature: 0.1,
+                thinkingConfig: { thinkingLevel: 'high' },
+                responseMimeType: 'application/json'
+              }
+            }),
+            muteHttpExceptions: true
+          });
+          const status = response.getResponseCode();
+          const rawText = response.getContentText();
+          let modelVersion = '';
+          if (status === 200) {
+            try {
+              modelVersion = JSON.parse(rawText).modelVersion || '';
+            } catch (pe) {}
+          }
+          results[modelName] = {
+            status: status,
+            modelVersion: modelVersion,
+            body: rawText.substring(0, 300)
+          };
+        } catch (e) {
+          results[modelName] = { status: 0, error: e.toString() };
+        }
       }
+      return jsonResponse_({
+        probeVersion: 'final-v1',
+        apiKeyLen: apiKey ? apiKey.length : 0,
+        apiKeyPrefix: apiKey ? apiKey.substring(0, 8) : '',
+        results: results
+      });
     }
 
     // Trigger Process Pending Reports
@@ -1184,7 +1207,7 @@ function doPost(e) {
         Logger.log('AI resolver call error: ' + aiErr.toString());
       }
 
-      const aiDiagnosis = aiResult ? ('[' + aiResult.verdict + '] ' + aiResult.diagnosis) : 'AI อยู่ระหว่างเตรียมประมวลผล หรือกรุณากดเมนูเพื่อรันย้อนหลัง';
+      const aiDiagnosis = aiResult ? formatAiDiagnosisCell_(aiResult) : 'AI อยู่ระหว่างเตรียมประมวลผล หรือกรุณากดเมนูเพื่อรันย้อนหลัง';
       const aiProposedCase = aiResult ? (aiResult.proposedCaseContext || '') : '';
       const aiProposedQ = aiResult ? (aiResult.proposedQuestion || '') : '';
       const aiProposedChoices = (aiResult && Array.isArray(aiResult.proposedChoices)) ? aiResult.proposedChoices.map((c, i) => `${i+1}. ${c}`).join('\n') : '';
@@ -1194,7 +1217,9 @@ function doPost(e) {
       const aiProposedTopicSubtopic = aiResult ? ((aiResult.proposedTopic || '') + (aiResult.proposedSubtopic ? ' | ' + aiResult.proposedSubtopic : '')) : '';
       const aiProposedTrack = aiResult ? (aiResult.proposedTrack || '') : '';
       const aiLogMsg = aiResult
-        ? 'AI วิเคราะห์ครบทุกฟิลด์สำเร็จ พร้อมให้ประธานตรวจสอบ'
+        ? (aiResult.verdict === 'NEED_REVIEW'
+            ? '⚠️ AI ติดธง NEED_REVIEW (ความมั่นใจต่ำ/หลักฐานไม่ชัด — แนะนำประธานตรวจยืนยันเอง)'
+            : '✅ AI วิเคราะห์สำเร็จ (' + (aiResult._modelUsed || 'gemini') + (aiResult._searchGrounded ? ' + Search' : '') + ') พร้อมให้ประธานตรวจสอบ')
         : '⏳ รอประมวลผล AI (ยังไม่สำเร็จในรอบแรก กดเมนู ⚡ ประมวลผล AI ย้อนหลัง)';
 
       const newRow = [
@@ -1863,24 +1888,130 @@ function getGeminiApiKey_() {
 function sanitizeAndParseJson_(rawText) {
   if (!rawText) return null;
   var cleaned = String(rawText).trim();
-  if (cleaned.indexOf('```json') === 0) {
-    cleaned = cleaned.replace(/^```json\s*/i, '').replace(/\s*```$/, '');
-  } else if (cleaned.indexOf('```') === 0) {
-    cleaned = cleaned.replace(/^```\s*/, '').replace(/\s*```$/, '');
+  cleaned = cleaned.replace(/^```json\s*/i, '').replace(/^```\s*/, '').replace(/\s*```$/g, '').trim();
+
+  var candidates = [cleaned];
+  var firstBrace = cleaned.indexOf('{');
+  var lastBrace = cleaned.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    var sliced = cleaned.substring(firstBrace, lastBrace + 1);
+    if (sliced !== cleaned) candidates.push(sliced);
   }
 
-  try {
-    return JSON.parse(cleaned);
-  } catch (e1) {
+  for (var i = 0; i < candidates.length; i++) {
+    var cand = candidates[i];
     try {
-      // Fix unescaped backslashes in KaTeX formulas (e.g. \sqrt, \frac, \alpha, \pm, \mu, \times)
-      var fixed = cleaned.replace(/\\([^"\\\/bfnrtu])/g, '\\\\$1');
-      return JSON.parse(fixed);
-    } catch (e2) {
-      Logger.log('sanitizeAndParseJson_ error: ' + e2.toString());
-      return null;
+      var parsed = JSON.parse(cand);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+    } catch (e1) {
+      try {
+        // Fix unescaped backslashes in KaTeX formulas (e.g. \sqrt, \frac, \alpha, \pm, \mu, \times)
+        var fixed = cand.replace(/\\([^"\\\/bfnrtu])/g, '\\\\$1');
+        var parsedFixed = JSON.parse(fixed);
+        if (parsedFixed && typeof parsedFixed === 'object' && !Array.isArray(parsedFixed)) return parsedFixed;
+      } catch (e2) {}
     }
   }
+  Logger.log('sanitizeAndParseJson_ error: unable to parse JSON object from response');
+  return null;
+}
+
+function stripMarkdownBold_(text) {
+  if (text === null || text === undefined) return '';
+  return String(text).replace(/\*\*([^*]+)\*\*/g, '$1');
+}
+
+function validateAiResolverOutput_(parsed, originalQ, meta) {
+  if (!parsed || typeof parsed !== 'object') return null;
+
+  parsed.diagnosis = stripMarkdownBold_(parsed.diagnosis || '').trim();
+  parsed.proposedCaseContext = stripMarkdownBold_(parsed.proposedCaseContext || '').trim();
+  parsed.proposedQuestion = stripMarkdownBold_(parsed.proposedQuestion || '').trim();
+  parsed.proposedExplanation = stripMarkdownBold_(parsed.proposedExplanation || '').trim();
+  if (Array.isArray(parsed.proposedChoices)) {
+    parsed.proposedChoices = parsed.proposedChoices.map(function(c) {
+      return stripMarkdownBold_(c).trim();
+    });
+  }
+
+  var verdict = String(parsed.verdict || '').trim().toUpperCase();
+  if (['AGREE', 'DISAGREE', 'PARTIAL', 'NEED_REVIEW'].indexOf(verdict) === -1) {
+    verdict = 'NEED_REVIEW';
+  }
+  var confidence = String(parsed.confidence || '').trim().toUpperCase();
+  if (['HIGH', 'MEDIUM', 'LOW'].indexOf(confidence) === -1) {
+    confidence = 'MEDIUM';
+  }
+
+  var origAns = parseInt(originalQ && originalQ.answer, 10);
+  var hasValidOrigAns = !isNaN(origAns) && origAns >= 1 && origAns <= 5;
+  var proposedAns = parseInt(parsed.proposedAnswer, 10);
+  if (isNaN(proposedAns) || proposedAns < 1 || proposedAns > 5) {
+    proposedAns = hasValidOrigAns ? origAns : 1;
+    verdict = 'NEED_REVIEW';
+    confidence = 'LOW';
+  }
+
+  // Cross-check proposedAnswer against "คำตอบที่ถูกต้อง: ข้อ [ก-จ]" in proposedExplanation
+  var thaiLetterMap = { 'ก': 1, 'ข': 2, 'ค': 3, 'ง': 4, 'จ': 5 };
+  var expMatch = parsed.proposedExplanation.match(/✅\s*คำตอบที่ถูกต้อง\s*:\s*ข้อ\s*([กขคงจ])/);
+  if (expMatch && expMatch[1]) {
+    var letterNum = thaiLetterMap[expMatch[1]];
+    if (letterNum && letterNum !== proposedAns) {
+      verdict = 'NEED_REVIEW';
+      confidence = 'LOW';
+      parsed.diagnosis = '[⚠️ เฉลยกับคำอธิบายขัดกัน: proposedAnswer=' + proposedAns + ' แต่คำอธิบายระบุข้อ ' + expMatch[1] + ' — ต้องตรวจเอง] ' + parsed.diagnosis;
+    }
+  }
+
+  // Anti-overwrite safeguard: do not allow low-confidence / uncertain runs to silently alter the answer key
+  if (verdict === 'NEED_REVIEW' || confidence === 'LOW') {
+    verdict = 'NEED_REVIEW';
+    if (hasValidOrigAns && proposedAns !== origAns) {
+      var suspectedAnswer = proposedAns;
+      proposedAns = origAns;
+      parsed.diagnosis = parsed.diagnosis + ' (คงเฉลยเดิมข้อ ' + origAns + ' ไว้ก่อน; AI สงสัยข้อ ' + suspectedAnswer + ' แต่ยังไม่มั่นใจพอ)';
+    }
+  }
+
+  parsed.verdict = verdict;
+  parsed.confidence = confidence;
+  parsed.proposedAnswer = proposedAns;
+
+  var rawRefs = Array.isArray(parsed.references) ? parsed.references : (parsed.references ? [parsed.references] : []);
+  parsed.references = rawRefs.map(function(r) { return stripMarkdownBold_(r).trim(); }).filter(Boolean);
+
+  var grounded = (meta && Array.isArray(meta.groundedSources)) ? meta.groundedSources : [];
+  parsed._modelUsed = (meta && meta.model) ? meta.model : '';
+  parsed._searchGrounded = grounded.length > 0;
+  parsed._groundedSources = grounded;
+
+  return parsed;
+}
+
+function formatAiDiagnosisCell_(ai) {
+  if (!ai) return '';
+  var tagParts = [ai.verdict || 'NEED_REVIEW'];
+  if (ai.confidence) tagParts.push(ai.confidence);
+  if (ai._modelUsed) tagParts.push(ai._modelUsed + (ai._searchGrounded ? ' + Search' : ''));
+  var header = '[' + tagParts.join(' | ') + '] ';
+
+  var refSet = [];
+  var seen = {};
+  var combinedRefs = (ai.references || []).concat(ai._groundedSources || []);
+  for (var i = 0; i < combinedRefs.length && refSet.length < 4; i++) {
+    var item = String(combinedRefs[i] || '').trim();
+    if (item && !seen[item]) {
+      seen[item] = true;
+      refSet.push(item);
+    }
+  }
+
+  var diag = ai.diagnosis || '';
+  if (refSet.length > 0) {
+    diag += '\n📚 อ้างอิง: ' + refSet.join(' | ');
+  }
+  return header + diag;
 }
 
 function callGeminiQuizResolver(category, questionId, originalQ, studentReport) {
@@ -1890,11 +2021,10 @@ function callGeminiQuizResolver(category, questionId, originalQ, studentReport) 
     return null;
   }
 
-  const candidateModels = [
-    'gemini-2.5-flash-lite',
-    'gemini-2.5-flash',
-    'gemini-flash-lite-latest',
-    'gemini-flash-latest'
+  const candidateConfigs = [
+    { model: 'gemini-3.6-flash', useSearch: false, thinkingLevel: 'high' },
+    { model: 'gemini-3-flash-preview', useSearch: false, thinkingLevel: 'high' },
+    { model: 'gemini-flash-lite-latest', useSearch: false, thinkingLevel: 'high' }
   ];
 
   const systemInstruction = `คุณเป็นประธานและเภสัชกรผู้เชี่ยวชาญ คณะกรรมการเตรียมสอบใบประกอบวิชาชีพเภสัชกรรม (PLE-CC)
@@ -1908,7 +2038,7 @@ function callGeminiQuizResolver(category, questionId, originalQ, studentReport) 
 2. ตรวจสอบและเกลาตัวเลือกทั้ง 5 ข้อ (Choices 1-5):
    - ส่งคืน Array proposedChoices ครบทั้ง 5 ข้อเสมอ โดยแก้ไขคำสะกดผิด ชื่อยาผิด หน่วยผิด หรือปรับตัวลวงให้สอดคล้องกับหลักวิชาการ
 3. ตรวจสอบความถูกต้องของเฉลยและคำอธิบาย 3 ส่วน:
-   - proposedAnswer เป็นตัวเลข 1 ถึง 5 (1=ก, 2=ข, 3=ค, 4=ง, 5=จ) สอดคล้องกับแนวทางเวชปฏิบัติปัจจุบัน (CPG ล่าสุด)
+   - proposedAnswer เป็นตัวเลข 1 ถึง 5 (1=ก, 2=ข, 3=ค, 4=ง, 5=จ) สอดคล้องกับแนวทางเวชปฏิบัติปัจจุบัน (CPG ล่าสุด) และต้องตรงกับข้อ ก-จ ในบรรทัด ✅ คำตอบที่ถูกต้อง เสมอ
    - proposedExplanation ต้องมีโครงสร้าง 3 ส่วนอย่างเคร่งครัด:
      ✅ คำตอบที่ถูกต้อง: ข้อ [ก-จ]. [ข้อความตัวเลือก]
      🎯 ทำไมข้อนี้ถึงถูก:
@@ -1969,7 +2099,12 @@ function callGeminiQuizResolver(category, questionId, originalQ, studentReport) 
    - หากโจทย์เดิมเป็นการทดสอบทางเคมี, การตรวจเอกลักษณ์ทางเคมี (Identification / Color test เช่น Dragendorff, Shinoda), การสังเคราะห์/โครงสร้างเคมี, เภสัชวิเคราะห์ หรือเทคโนโลยีเภสัชกรรม ห้ามแปลงโจทย์เป็นแบบประเมินทางจิตเวชหรือการซักประวัติทางคลินิกเด็ดขาด
    - หากข้อสอบเดิมอยู่ในหมวดวิชาที่ไม่ตรงกับแก่นคำถาม (Misplaced Subject/Sheet) เช่น ข้อสอบเคมี/เทคโนฯ ไปอยู่ในหมวดจิตเวช ให้คงตัวข้อสอบเดิมไว้ แล้วทำการย้ายหมวดวิชาผ่าน proposedTargetSheet (เช่น 13. Medicinal Chemistry หรือชีต Product ที่ถูกต้อง) แทนที่จะดัดแปลงตัวข้อสอบให้กลืนไปกับชีตที่วางผิด
    - ทุกการบูรณะตัวเลือก (Choices Reconstruction) ต้องรักษาโครงข้อสอบเดิมและบูรณะตัวลวงในศาสตร์เดียวกันเท่านั้น (เช่น ถาม Alkaloid test ตัวลวงต้องเป็น Dragendorff, Mayer, Wagner, Shinoda ห้ามนำชื่อยาจิตเวชมาใส่เด็ดขาด)
-8. ตอบกลับเป็น JSON เท่านั้น`;
+8. กฎเหล็กการตรวจสอบหลักฐานและห้ามเดาเฉลย (Evidence-First & Anti-Hallucination):
+   - ใช้ Google Search (หากเปิดใช้งาน) ค้นหาและยืนยันแนวทางเวชปฏิบัติล่าสุด (Thai CPG, ADA, KDIGO, GINA, GOLD, ESC/ACC), กฎหมายไทย (พ.ร.บ. ยา/สมุนไพร/ยาเสพติด/วิชาชีพ), หรือมาตรฐาน USP/BP ก่อนฟันธงทุกครั้ง
+   - ข้อสอบคำนวณ (PK, CrCl, Titration, Assay, Alligation, Biostats) ต้องคำนวณทีละขั้นและตรวจเช็กหน่วยเทียบกับตัวเลือกทั้ง 5 ข้อให้แม่นยำก่อนเลือกคำตอบ
+   - ระบุ confidence เป็น "HIGH" เฉพาะเมื่อมีหลักฐาน/การคำนวณชัดเจน; หากข้อมูลโจทย์ไม่ครบ หลักฐานขัดแย้ง หรือไม่มั่นใจ 100% ห้ามเดาเปลี่ยนเลขเฉลยเดิมเด็ดขาด ให้ตั้ง "verdict": "NEED_REVIEW", "confidence": "LOW" และคง "proposedAnswer" เท่ากับเฉลยเดิมไว้
+   - ตรวจสอบให้แน่ใจว่า "proposedAnswer" (1-5) ตรงกับ "ข้อ ก-จ" ใน "proposedExplanation" เสมอ
+9. ตอบกลับเป็น JSON Object ที่ถูกต้องเพียงก้อนเดียวเท่านั้น ห้ามพิมพ์ข้อความอธิบายอื่นนอกเหนือจาก JSON`;
 
   const userPrompt = `หมวดวิชาปัจจุบัน: ` + (category || 'ไม่ระบุ') + `\n` +
     `รหัสข้อสอบ: ` + (questionId || 'ไม่ระบุ') + `\n` +
@@ -1978,9 +2113,11 @@ function callGeminiQuizResolver(category, questionId, originalQ, studentReport) 
     `สิ่งที่นิสิตรายงานปัญหา:\n` +
     `- ประเภทปัญหา: ` + (studentReport.issueType || 'ทั่วไป') + `\n` +
     `- รายละเอียด: ` + (studentReport.detail || 'ไม่มี') + `\n\n` +
-    `กรุณาวินิจฉัยและส่งออก JSON ในรูปแบบนี้เท่านั้น:\n` +
+    `กรุณาวินิจฉัยและส่งออก JSON ในรูปแบบนี้เท่านั้น (ห้ามมีข้อความอื่นนอกปีกกา { ... }):\n` +
     `{\n` +
-    `  "verdict": "AGREE / DISAGREE / PARTIAL",\n` +
+    `  "verdict": "AGREE / DISAGREE / PARTIAL / NEED_REVIEW",\n` +
+    `  "confidence": "HIGH / MEDIUM / LOW",\n` +
+    `  "references": ["ชื่อ CPG / พ.ร.บ. / ตำราอ้างอิงที่ยืนยันได้"],\n` +
     `  "diagnosis": "สรุปผลการวินิจฉัยและ CPG/หลักวิชาอ้างอิง สั้นกระชับ 1-3 บรรทัด",\n` +
     `  "proposedCaseContext": "สถานการณ์เคส/ข้อมูลผู้ป่วย (หรือเว้นว่างถ้าเป็นข้อเดี่ยว)",\n` +
     `  "proposedQuestion": "ประโยคคำถามเฉพาะข้อที่ปรับปรุงแล้ว",\n` +
@@ -1994,9 +2131,18 @@ function callGeminiQuizResolver(category, questionId, originalQ, studentReport) 
     `  "proposedCaseId": "รหัสเคส (ถ้ามี)"\n` +
     `}`;
 
-  for (let m = 0; m < candidateModels.length; m++) {
-    const model = candidateModels[m];
-    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + apiKey;
+  for (let m = 0; m < candidateConfigs.length; m++) {
+    const cfg = candidateConfigs[m];
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + cfg.model + ':generateContent?key=' + apiKey;
+
+    const generationConfig = {
+      temperature: 0.1,
+      maxOutputTokens: 8192,
+      thinkingConfig: { thinkingLevel: cfg.thinkingLevel }
+    };
+    if (!cfg.useSearch) {
+      generationConfig.responseMimeType = 'application/json';
+    }
 
     const payload = {
       contents: [{
@@ -2006,12 +2152,12 @@ function callGeminiQuizResolver(category, questionId, originalQ, studentReport) 
       systemInstruction: {
         parts: [{ text: systemInstruction }]
       },
-      generationConfig: {
-        temperature: 0.1,
-        maxOutputTokens: 4096,
-        responseMimeType: 'application/json'
-      }
+      generationConfig: generationConfig
     };
+
+    if (cfg.useSearch) {
+      payload.tools = [{ google_search: {} }];
+    }
 
     try {
       const resp = UrlFetchApp.fetch(url, {
@@ -2025,19 +2171,46 @@ function callGeminiQuizResolver(category, questionId, originalQ, studentReport) 
       if (status === 200) {
         const json = JSON.parse(resp.getContentText());
         const candidate = json.candidates && json.candidates[0];
-        const text = candidate && candidate.content && candidate.content.parts && candidate.content.parts[0] && candidate.content.parts[0].text;
+        const parts = (candidate && candidate.content && Array.isArray(candidate.content.parts)) ? candidate.content.parts : [];
+        const textParts = [];
+        for (let pIdx = 0; pIdx < parts.length; pIdx++) {
+          const part = parts[pIdx];
+          if (part && !part.thought && typeof part.text === 'string' && part.text.trim()) {
+            textParts.push(part.text);
+          }
+        }
+        const text = textParts.join('\n').trim();
         if (text) {
           const parsed = sanitizeAndParseJson_(text);
-          if (parsed) return parsed;
+          if (parsed) {
+            const groundedSources = [];
+            const gm = candidate && candidate.groundingMetadata;
+            const chunks = (gm && Array.isArray(gm.groundingChunks)) ? gm.groundingChunks : [];
+            const seenSrc = {};
+            for (let cIdx = 0; cIdx < chunks.length && groundedSources.length < 4; cIdx++) {
+              const web = chunks[cIdx] && chunks[cIdx].web;
+              const label = web && (web.title || web.uri);
+              if (label && !seenSrc[label]) {
+                seenSrc[label] = true;
+                groundedSources.push(String(label).trim());
+              }
+            }
+            return validateAiResolverOutput_(parsed, originalQ, {
+              model: cfg.model,
+              groundedSources: groundedSources
+            });
+          } else {
+            Logger.log('Model ' + cfg.model + ' (search=' + cfg.useSearch + ') returned unparseable JSON');
+          }
         }
       } else {
-        Logger.log('Model ' + model + ' failed with status ' + status + ': ' + resp.getContentText());
+        Logger.log('Model ' + cfg.model + ' (search=' + cfg.useSearch + ') failed with status ' + status + ': ' + resp.getContentText().substring(0, 400));
         if (status === 429 || status >= 500) {
           Utilities.sleep(1200);
         }
       }
     } catch (err) {
-      Logger.log('Model ' + model + ' fetch error: ' + err.toString());
+      Logger.log('Model ' + cfg.model + ' (search=' + cfg.useSearch + ') fetch error: ' + err.toString());
     }
   }
 
@@ -2524,8 +2697,11 @@ function processPendingReportsInternal_() {
     if (ai) {
       const choicesStr = Array.isArray(ai.proposedChoices) ? ai.proposedChoices.map((c, cIdx) => `${cIdx + 1}. ${c}`).join('\n') : '';
       const topicSubStr = (ai.proposedTopic || '') + (ai.proposedSubtopic ? ' | ' + ai.proposedSubtopic : '');
+      const aiLogMsg = ai.verdict === 'NEED_REVIEW'
+        ? '⚠️ AI ติดธง NEED_REVIEW (ความมั่นใจต่ำ/หลักฐานไม่ชัด — แนะนำประธานตรวจยืนยันเอง)'
+        : '✅ AI วิเคราะห์สำเร็จ (' + (ai._modelUsed || 'gemini') + (ai._searchGrounded ? ' + Search' : '') + ') พร้อมให้ประธานกดอนุมัติ';
       const rowUpdate = [[
-        '[' + (ai.verdict || 'AGREE') + '] ' + (ai.diagnosis || ''),
+        formatAiDiagnosisCell_(ai),
         ai.proposedCaseContext || '',
         ai.proposedQuestion || '',
         choicesStr,
@@ -2535,7 +2711,7 @@ function processPendingReportsInternal_() {
         topicSubStr,
         ai.proposedTrack || '',
         '⏳ รอประธานอนุมัติ (Pending)',
-        'AI วิเคราะห์ครบทุกฟิลด์สำเร็จ พร้อมให้ประธานกดอนุมัติ',
+        aiLogMsg,
         JSON.stringify(ai)
       ]];
       sheet.getRange(rowNum, 8, 1, 12).setValues(rowUpdate);
@@ -2679,38 +2855,50 @@ function autoProcessPendingReportsTrigger() {
 }
 
 function testGeminiConnectionManual() {
-  console.log('=== เริ่มทดสอบการเชื่อมต่อ Gemini API ===');
+  console.log('=== เริ่มทดสอบการเชื่อมต่อ Gemini API (Pro & Flash + Thinking) ===');
   const apiKey = getGeminiApiKey_();
   console.log('API Key length: ' + (apiKey ? apiKey.length : 0));
-  
+
   if (!apiKey) {
     try { SpreadsheetApp.getUi().alert('❌ ไม่พบ GEMINI_API_KEY ใน Script Properties'); } catch (e) {}
     console.error('❌ ไม่พบ GEMINI_API_KEY ใน Script Properties');
     return 'ไม่พบคีย์ GEMINI_API_KEY';
   }
 
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=' + apiKey;
-  const response = UrlFetchApp.fetch(url, {
-    method: 'post',
-    contentType: 'application/json',
-    payload: JSON.stringify({
-      contents: [{ parts: [{ text: 'Hello, reply OK' }] }]
-    }),
-    muteHttpExceptions: true
-  });
-  
-  const status = response.getResponseCode();
-  const text = response.getContentText();
-  console.log('HTTP Status: ' + status);
-  console.log('Response: ' + text);
-  
-  if (status === 200) {
-    console.log('🟢 การเชื่อมต่อ Gemini API สำเร็จ 100% พร้อมใช้งาน!');
-    try { SpreadsheetApp.getUi().alert('🟢 การเชื่อมต่อ Gemini AI สำเร็จ 100% พร้อมใช้งาน!'); } catch (e) {}
-  } else {
-    console.error('⚠️ การเชื่อมต่อไม่สำเร็จ: ' + text);
-    try { SpreadsheetApp.getUi().alert('⚠️ การเชื่อมต่อไม่สำเร็จ (HTTP ' + status + '):\n' + text.substring(0, 200)); } catch (e) {}
+  const testModels = ['gemini-3.6-flash', 'gemini-3-flash-preview'];
+  const summaryLines = [];
+  let anyOk = false;
+
+  for (let i = 0; i < testModels.length; i++) {
+    const modelName = testModels[i];
+    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent?key=' + apiKey;
+    try {
+      const response = UrlFetchApp.fetch(url, {
+        method: 'post',
+        contentType: 'application/json',
+        payload: JSON.stringify({
+          contents: [{ parts: [{ text: 'Hello, reply OK' }] }],
+          generationConfig: { thinkingConfig: { thinkingLevel: 'high' } }
+        }),
+        muteHttpExceptions: true
+      });
+      const status = response.getResponseCode();
+      const text = response.getContentText();
+      console.log(modelName + ' -> HTTP ' + status + ': ' + text.substring(0, 200));
+      if (status === 200) {
+        anyOk = true;
+        summaryLines.push('🟢 ' + modelName + ': HTTP 200 OK');
+      } else {
+        summaryLines.push('🔴 ' + modelName + ': HTTP ' + status + ' (' + text.substring(0, 120) + ')');
+      }
+    } catch (e) {
+      summaryLines.push('🔴 ' + modelName + ': ' + e.toString());
+    }
   }
-  
-  return 'HTTP ' + status;
+
+  const msg = summaryLines.join('\n');
+  try {
+    SpreadsheetApp.getUi().alert((anyOk ? 'ผลการทดสอบ Gemini AI:\n' : '⚠️ การเชื่อมต่อมีปัญหา:\n') + msg);
+  } catch (e) {}
+  return msg;
 }
