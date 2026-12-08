@@ -21823,15 +21823,14 @@ function submitAnswerPracticeMode() {
 
 
 function submitExamModeWholeSession(isTimeout = false) {
-  document.getElementById("examNavPalette").close();
+  if (currentAppMode === "result") return;
+  document.getElementById("examNavPalette")?.close();
 
   const answeredCount = Object.keys(userAnswersExamMode).length;
-  const unanswered = activeQuizQuestions.length - answeredCount;
+  const total = activeQuizQuestions.length;
+  const unanswered = total - answeredCount;
   if (!isTimeout && !confirm(`ยังไม่ได้ตอบ ${unanswered} ข้อ ต้องการส่งข้อสอบหรือไม่?`)) return;
   stopQuizCountdownTimer();
-  simulatedExamSnapshot = null;
-  try { localStorage.removeItem(simulatedExamStorageKey()); } catch (_) {}
-  document.getElementById('resumeExamButton').hidden = true;
 
   // Grade exam session
 
@@ -21888,6 +21887,9 @@ function submitExamModeWholeSession(isTimeout = false) {
 
 
   showQuizResultSummary();
+  simulatedExamSnapshot = null;
+  try { localStorage.removeItem(simulatedExamStorageKey()); } catch (_) {}
+  document.getElementById('resumeExamButton').hidden = true;
 
 }
 
@@ -29566,7 +29568,7 @@ updateDbTimestampUI();
 // AUTO-UPDATE & FORCE-REFRESH VERSION GUARD
 // ═══════════════════════════════════════════════════════════════
 (function() {
-  const APP_CLIENT_SW_VERSION = 275;
+  const APP_CLIENT_SW_VERSION = 276;
   const CHECK_INTERVAL_MS = 180000; // 3 minutes
   const MIN_CHECK_GAP_MS = 25000;
 
