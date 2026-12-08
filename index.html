@@ -3312,6 +3312,14 @@
 
       background: var(--bg); font-size: 13.5px; line-height: 1.45;
 
+      cursor: pointer; transition: all 0.15s ease; user-select: none;
+
+    }
+
+    .browse-choice-row:hover {
+
+      border-color: var(--clinic); background: rgba(15, 118, 110, 0.04);
+
     }
 
     .browse-choice-letter {
@@ -3340,11 +3348,131 @@
 
     .browse-choice-row.is-correct .browse-choice-text { color: #14532D; }
 
+    .browse-choice-row.user-wrong {
+
+      background: #FEF2F2 !important; border-color: #FCA5A5 !important; font-weight: 600;
+
+    }
+
+    .browse-choice-row.user-wrong .browse-choice-letter {
+
+      background: #DC2626 !important; color: #fff !important; border-color: #DC2626 !important;
+
+    }
+
+    .browse-choice-row.user-wrong .browse-choice-text { color: #991B1B; }
+
     .browse-correct-pill {
 
       font-size: 11px; font-weight: 700; background: #DCFCE7; color: #15803D;
 
       border: 1px solid #86EFAC; padding: 2px 7px; border-radius: 6px; white-space: nowrap;
+
+    }
+
+    .browse-wrong-pill {
+
+      font-size: 11px; font-weight: 700; background: #FEE2E2; color: #B91C1C;
+
+      border: 1px solid #FCA5A5; padding: 2px 7px; border-radius: 6px; white-space: nowrap;
+
+    }
+
+    .browse-sheet-ref-badge {
+
+      font-size: 10.5px; font-weight: 600; color: var(--ink-faint);
+
+      background: rgba(100, 116, 139, 0.09); border: 1px solid var(--border);
+
+      padding: 2px 7px; border-radius: 6px; white-space: nowrap;
+
+    }
+
+    .browse-admin-toggle-btn {
+
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px;
+
+      border-radius: 10px; border: 1.5px solid var(--border); background: var(--card);
+
+      color: var(--ink-soft); font-family: inherit; font-size: 12px; font-weight: 700;
+
+      cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+
+    }
+
+    .browse-admin-toggle-btn:hover { border-color: #f59e0b; color: #b45309; }
+
+    .browse-admin-toggle-btn.active {
+
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
+
+      border-color: #d97706; box-shadow: 0 2px 8px rgba(217, 119, 6, 0.25);
+
+    }
+
+    .btn-admin-del-icon {
+
+      display: inline-flex; align-items: center; justify-content: center;
+
+      padding: 3px 8px; border-radius: 7px; border: 1px solid #FECACA;
+
+      background: #FEF2F2; color: #DC2626; font-size: 12px; font-weight: 700;
+
+      cursor: pointer; transition: all 0.15s;
+
+    }
+
+    .btn-admin-del-icon:hover { background: #FEE2E2; border-color: #EF4444; }
+
+    .browse-admin-gap-bar {
+
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+
+      flex-wrap: wrap; padding: 9px 14px; margin: 8px 0;
+
+      border-radius: 12px; border: 1.5px dashed #F59E0B;
+
+      background: linear-gradient(90deg, rgba(254, 243, 199, 0.72), rgba(254, 249, 195, 0.45));
+
+      color: #92400E; font-size: 12.5px; font-weight: 700;
+
+    }
+
+    .browse-admin-insert-bar {
+
+      display: flex; align-items: center; justify-content: center;
+
+      margin: 4px 0; padding: 3px 0; opacity: 0.72; transition: opacity 0.15s;
+
+    }
+
+    .browse-admin-insert-bar:hover { opacity: 1; }
+
+    .browse-admin-insert-btn {
+
+      display: inline-flex; align-items: center; gap: 5px;
+
+      padding: 5px 12px; border-radius: 999px; border: 1px dashed #10B981;
+
+      background: rgba(16, 185, 129, 0.08); color: #047857;
+
+      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+
+      transition: all 0.15s;
+
+    }
+
+    .browse-admin-insert-btn:hover { background: #10B981; color: #fff; border-style: solid; }
+
+    .browse-admin-gap-bar .browse-admin-insert-btn {
+
+      border-color: #D97706; background: #fff; color: #B45309;
+
+    }
+
+    .browse-admin-gap-bar .browse-admin-insert-btn:hover {
+
+      background: #D97706; color: #fff; border-style: solid;
 
     }
 
@@ -10586,7 +10714,9 @@
 
       </div>
 
-      <div class="topbar-right">
+      <div class="topbar-right" style="display:flex; align-items:center; gap:8px;">
+
+        <button type="button" class="browse-admin-toggle-btn" id="btnToggleBrowseAdmin" onclick="toggleBrowseAdminMode()" style="display:none;" title="เปิด/ปิด โหมด Admin สำหรับเพิ่ม/แทรก/ลบข้อสอบ">🛠️ โหมด Admin</button>
 
         <button class="icon-btn" onclick="toggleAllBrowseAnswers()" title="แสดง/ซ่อน คำอธิบายเฉลยทั้งหมด">
 
@@ -10637,16 +10767,6 @@
         <select class="browse-select" id="browseSubtopicFilter" onchange="renderBrowseList()">
 
           <option value="all">📂 ทุกหัวข้อย่อย</option>
-
-        </select>
-
-        <select class="browse-select" id="browseCaseFilter" onchange="renderBrowseList()">
-
-          <option value="all">📋 ทุกข้อสอบ (เดี่ยว + เคส)</option>
-
-          <option value="case_only">🔗 เฉพาะข้อสอบกรณีศึกษา (Case Clusters)</option>
-
-          <option value="standalone_only">📄 เฉพาะข้อสอบเดี่ยว (Standalone)</option>
 
         </select>
 
@@ -15642,6 +15762,16 @@ function updateLobbyAdminUI() {
 
   if (addBrowseBtn) addBrowseBtn.style.display = isAdmin ? 'inline-flex' : 'none';
 
+  const toggleBrowseAdminBtn = document.getElementById('btnToggleBrowseAdmin');
+
+  if (toggleBrowseAdminBtn) {
+
+    toggleBrowseAdminBtn.style.display = isAdmin ? 'inline-flex' : 'none';
+
+    toggleBrowseAdminBtn.classList.toggle('active', !!(isAdmin && browseAdminMode));
+
+  }
+
 }
 
 
@@ -16554,6 +16684,10 @@ function startConfiguredQuiz() {
 
     const poolClusters = groupQuestionsIntoClusters(pool);
 
+    if (!setupIsRandom) {
+      poolClusters.sort((a, b) => compareQuestionsByNoteOrder(a.questions[0], b.questions[0]));
+    }
+
     if (setupIsRandom || setupQuestionCount !== 'all') {
 
       for (let i = poolClusters.length - 1; i > 0; i--) {
@@ -16608,6 +16742,10 @@ function startConfiguredQuiz() {
 
     finalQuestions = pickedClusters.flatMap(c => c.questions);
 
+  }
+
+  if (!setupIsRandom) {
+    finalQuestions = sortQuestionsClusterAwareByNote(finalQuestions);
   }
 
 
@@ -17288,13 +17426,64 @@ function selectSimOrder(val, el) {
 
 
 
+function getNoteQuestionNumber(q) {
+  if (!q) return null;
+  let noteStr = String(q.note || '');
+  if (!noteStr) return null;
+  const thaiDigits = '๐๑๒๓๔๕๖๗๘๙';
+  noteStr = noteStr.replace(/[๐-๙]/g, d => String(thaiDigits.indexOf(d)));
+  const m = noteStr.match(/ข้อ(?:ที่)?\s*(\d+)/);
+  if (m) {
+    const num = parseInt(m[1], 10);
+    if (Number.isFinite(num) && num > 0) return num;
+  }
+  return null;
+}
+
+function getQuestionDisplayNumber(q, fallback = '') {
+  const noteNum = getNoteQuestionNumber(q);
+  if (noteNum !== null) return noteNum;
+  if (q && q.itemNo) return q.itemNo;
+  return fallback;
+}
+
+function compareQuestionsByNoteOrder(a, b) {
+  const na = getNoteQuestionNumber(a);
+  const nb = getNoteQuestionNumber(b);
+  const ordA = (na !== null) ? na : 999999;
+  const ordB = (nb !== null) ? nb : 999999;
+  if (ordA !== ordB) return ordA - ordB;
+  const coA = (a && a.caseOrder) ? Number(a.caseOrder) : 0;
+  const coB = (b && b.caseOrder) ? Number(b.caseOrder) : 0;
+  if (coA !== coB) return coA - coB;
+  const yrA = String((a && a.examYear) || '');
+  const yrB = String((b && b.examYear) || '');
+  if (yrA !== yrB) return yrA.localeCompare(yrB, 'th');
+  const catA = String((a && a.category) || '');
+  const catB = String((b && b.category) || '');
+  if (catA !== catB) return catA.localeCompare(catB, 'th');
+  return (parseInt(String((a && a.itemNo) || ''), 10) || 999999) - (parseInt(String((b && b.itemNo) || ''), 10) || 999999);
+}
+
+function sortQuestionsClusterAwareByNote(questions) {
+  if (!Array.isArray(questions) || questions.length <= 1) return (questions || []).slice();
+  const clusters = groupQuestionsIntoClusters(questions);
+  clusters.forEach(c => {
+    if (c.questions.length > 1) {
+      c.questions.sort(compareQuestionsByNoteOrder);
+    }
+  });
+  clusters.sort((a, b) => compareQuestionsByNoteOrder(a.questions[0], b.questions[0]));
+  return clusters.flatMap(c => c.questions);
+}
+
 function getOriginalQuestionOrder(q) {
 
+  const noteNum = getNoteQuestionNumber(q);
+
+  if (noteNum !== null) return noteNum;
+
   if (q && q.sourceOrder) return Number(q.sourceOrder);
-
-  const m = String((q && q.note) || '').match(/ข้อ\s*(\d+)/);
-
-  if (m) return parseInt(m[1], 10);
 
   if (q && q.caseOrder && Number(q.caseOrder) > 0) return Number(q.caseOrder);
 
@@ -20789,7 +20978,11 @@ function renderScrollPractice() {
 
 
 
-    const refBadge = q.itemNo ? `<span style="font-size:10.5px; opacity:0.65; margin-left:4px;">(Ref: ${q.itemNo})</span>` : '';
+    const noteNum = getNoteQuestionNumber(q);
+    const refParts = [];
+    if (noteNum !== null) refParts.push(`ข้อเดิม ${noteNum}`);
+    if (q.itemNo) refParts.push(`Sheet #${q.itemNo}`);
+    const refBadge = refParts.length ? `<span style="font-size:10.5px; opacity:0.68; margin-left:4px;">(${refParts.join(' · ')})</span>` : '';
 
 
 
@@ -21265,7 +21458,15 @@ function renderQuizQuestion(direction) {
 
     // PRACTICE MODE: Show full details, clean session number, and internal Ref ID
 
-    const refBadge = q.itemNo ? `<span style="font-size:10.5px; opacity:0.65; margin-left:4px;">(Ref: ${q.itemNo})</span>` : '';
+    const noteNum = getNoteQuestionNumber(q);
+
+    const refParts = [];
+
+    if (noteNum !== null) refParts.push(`ข้อเดิม ${noteNum}`);
+
+    if (q.itemNo) refParts.push(`Sheet #${q.itemNo}`);
+
+    const refBadge = refParts.length ? `<span style="font-size:10.5px; opacity:0.68; margin-left:4px;">(${refParts.join(' · ')})</span>` : '';
 
     const subs = getQuestionSubtopics(q);
 
@@ -22586,17 +22787,152 @@ const BROWSE_CHUNK_SIZE = 15;
 
 
 
+let browseUserAnswers = {};
+let browseAllAnswersRevealed = false;
+let browseAdminMode = (typeof localStorage !== 'undefined' && localStorage.getItem('ple_browse_admin_mode') === '1');
+
+function toggleBrowseAdminMode() {
+  const isAdmin = (typeof isUserAllowedAdmin === 'function') && currentUser && isUserAllowedAdmin(currentUser.username);
+  if (!isAdmin) {
+    showToast('⚠️ สิทธิ์ Admin เท่านั้นที่สามารถเปิดโหมด Admin ได้');
+    return;
+  }
+  browseAdminMode = !browseAdminMode;
+  try { localStorage.setItem('ple_browse_admin_mode', browseAdminMode ? '1' : '0'); } catch(e) {}
+  const btn = document.getElementById('btnToggleBrowseAdmin');
+  if (btn) btn.classList.toggle('active', browseAdminMode);
+  showToast(browseAdminMode ? '🛠️ เปิดโหมด Admin แล้ว (แทรก/แก้ไข/ลบข้อสอบได้)' : 'ปิดโหมด Admin แล้ว');
+  renderBrowseList(true);
+}
+
+function selectBrowseChoice(idx, cNum) {
+  const q = browseFilteredList[idx];
+  if (!q) return;
+  const isCorrect = (cNum === q.answer);
+  browseUserAnswers[q.id] = { choice: cNum, isCorrect };
+
+  const choicesWrap = document.getElementById('browseChoices_' + idx);
+  if (choicesWrap) {
+    const rows = choicesWrap.querySelectorAll('.browse-choice-row');
+    rows.forEach((row, rIdx) => {
+      const rNum = rIdx + 1;
+      row.classList.remove('is-correct', 'user-wrong');
+      const oldPill = row.querySelector('.browse-correct-pill, .browse-wrong-pill');
+      if (oldPill) oldPill.remove();
+
+      if (rNum === q.answer) {
+        row.classList.add('is-correct');
+        const pill = document.createElement('span');
+        pill.className = 'browse-correct-pill';
+        pill.textContent = (cNum === q.answer) ? '✅ คุณตอบถูก' : '✅ คำตอบที่ถูกต้อง';
+        row.appendChild(pill);
+      } else if (rNum === cNum) {
+        row.classList.add('user-wrong');
+        const pill = document.createElement('span');
+        pill.className = 'browse-wrong-pill';
+        pill.textContent = '❌ คุณตอบข้อนี้';
+        row.appendChild(pill);
+      }
+    });
+  }
+
+  const box = document.getElementById('browseExpBox_' + idx);
+  const arrow = document.getElementById('browseExpArrow_' + idx);
+  if (box && !box.classList.contains('show')) {
+    box.classList.add('show');
+    if (arrow) arrow.textContent = '▲';
+  }
+}
+
+function openBrowseInsertQuestion(afterIdx, suggestedNoteNum = '') {
+  const prevQ = (afterIdx >= 0 && browseFilteredList[afterIdx]) ? browseFilteredList[afterIdx] : null;
+  const catFilter = document.getElementById('browseCategoryFilter')?.value;
+  const targetCat = (prevQ && (prevQ.sheetName || prevQ.category)) || (catFilter && catFilter !== 'all' ? catFilter : '');
+  const prevRow = prevQ && prevQ.id && String(prevQ.id).includes('::')
+    ? parseInt(String(prevQ.id).split('::')[1], 10)
+    : (prevQ && prevQ.rowIndex ? parseInt(prevQ.rowIndex, 10) : null);
+
+  openPaperEditorForNewQuestion(targetCat, {
+    insertAfterRow: (prevRow && !isNaN(prevRow) && prevRow >= 2) ? prevRow : null,
+    targetNoteNum: suggestedNoteNum ? String(suggestedNoteNum) : '',
+    category: targetCat,
+    track: prevQ ? prevQ.track : '',
+    examType: prevQ ? prevQ.examType : '',
+    examYear: prevQ ? prevQ.examYear : '',
+    subtopic: prevQ ? prevQ.subtopic : '',
+    topic: prevQ ? prevQ.topic : ''
+  });
+}
+
+async function deleteBrowseQuestionById(qId) {
+  if (!isUserAllowedAdmin(currentUser?.username)) {
+    showToast('⚠️ สิทธิ์ Admin เท่านั้นที่สามารถลบข้อสอบได้');
+    return;
+  }
+  if (!qId) return;
+  let sheetName = qId.includes('::') ? qId.split('::')[0].trim() : '';
+  let targetQ = null;
+  if (sheetName && allQuestionsMap[sheetName]) {
+    targetQ = allQuestionsMap[sheetName].find(item => item && String(item.id) === String(qId));
+  }
+  if (!targetQ && Array.isArray(browseFilteredList)) {
+    targetQ = browseFilteredList.find(item => item && String(item.id) === String(qId));
+    if (targetQ) sheetName = targetQ.sheetName || targetQ.category || sheetName;
+  }
+  const qSnippet = ((targetQ && targetQ.question) || '').replace(/<[^>]*>/g, '').substring(0, 80);
+  const noteNum = getNoteQuestionNumber(targetQ);
+  if (!confirm(`⚠️ ยืนยันการลบข้อสอบ${noteNum ? ' ข้อที่ ' + noteNum : ''} หรือไม่?\n\nหมวด: ${sheetName}\nรหัส: ${qId}\nโจทย์: ${qSnippet}...\n\n*ระบบจะลบออกจาก Google Sheet และบันทึก Log ไว้*`)) {
+    return;
+  }
+
+  deleteAdminLocalOverride(qId);
+  if (sheetName && allQuestionsMap[sheetName]) {
+    allQuestionsMap[sheetName] = allQuestionsMap[sheetName].filter(item => item && String(item.id) !== String(qId));
+  }
+  if (Array.isArray(activeQuizQuestions)) {
+    activeQuizQuestions = activeQuizQuestions.filter(item => item && String(item.id) !== String(qId));
+  }
+  if (typeof categories !== 'undefined' && Array.isArray(categories)) {
+    const catObj = categories.find(c => c.name === sheetName);
+    if (catObj && catObj.count > 0) catObj.count--;
+  }
+  renderBrowseList(true);
+  showToast('🗑️ ลบข้อสอบออกจากระบบแล้ว กำลังซิงค์กับ Google Sheet...');
+
+  try {
+    await sendGasPostRequest({
+      action: 'deleteQuestion',
+      questionId: qId,
+      editorUsername: currentUser?.username || 'admin',
+      editorName: currentUser?.name || 'Administrator'
+    });
+    showToast('✅ ลบข้อสอบใน Google Sheet สำเร็จแล้ว');
+  } catch (err) {
+    showToast('⚠️ ลบในเครื่องแล้ว แต่ซิงค์ Google Sheet ไม่สำเร็จ: ' + err.message);
+  }
+}
+
 function renderBrowseList(reset = true) {
 
   const container = document.getElementById('browseContainer');
+
+  const isAdmin = (typeof isUserAllowedAdmin === 'function') && currentUser && isUserAllowedAdmin(currentUser.username);
 
   const btnAddBrowse = document.getElementById('btnAdminAddBrowse');
 
   if (btnAddBrowse) {
 
-    const isAdmin = (typeof isUserAllowedAdmin === 'function') && currentUser && isUserAllowedAdmin(currentUser.username);
-
     btnAddBrowse.style.display = isAdmin ? 'inline-flex' : 'none';
+
+  }
+
+  const btnToggleAdmin = document.getElementById('btnToggleBrowseAdmin');
+
+  if (btnToggleAdmin) {
+
+    btnToggleAdmin.style.display = isAdmin ? 'inline-flex' : 'none';
+
+    btnToggleAdmin.classList.toggle('active', !!(isAdmin && browseAdminMode));
 
   }
 
@@ -22658,10 +22994,6 @@ function renderBrowseList(reset = true) {
 
 
 
-    const caseFilterSel = document.getElementById('browseCaseFilter');
-
-    const selectedCaseFilter = caseFilterSel ? caseFilterSel.value : 'all';
-
     const sortSel = document.getElementById('browseSortFilter');
 
     const selectedSort = sortSel ? sortSel.value : 'item_asc';
@@ -22673,20 +23005,6 @@ function renderBrowseList(reset = true) {
     if (selectedSub !== 'all') {
 
       list = list.filter(q => questionMatchesSubtopic(q, selectedSub));
-
-    }
-
-
-
-    // Filter Case Scenario
-
-    if (selectedCaseFilter === 'case_only') {
-
-      list = list.filter(q => q.caseGroupId || q.caseOrder || q.caseType === 'INT');
-
-    } else if (selectedCaseFilter === 'standalone_only') {
-
-      list = list.filter(q => !q.caseGroupId && !q.caseOrder && q.caseType !== 'INT');
 
     }
 
@@ -22722,11 +23040,11 @@ function renderBrowseList(reset = true) {
 
 
 
-    // Sort order
+    // Sort order (based on Note Question Number, NOT Google Sheet row itemNo)
 
     if (selectedSort === 'item_desc') {
 
-      list.sort((a, b) => (b.itemNo || 0) - (a.itemNo || 0));
+      list.sort((a, b) => compareQuestionsByNoteOrder(b, a));
 
     } else if (selectedSort === 'case_group') {
 
@@ -22750,7 +23068,7 @@ function renderBrowseList(reset = true) {
 
         }
 
-        return (a.itemNo || 0) - (b.itemNo || 0);
+        return compareQuestionsByNoteOrder(a, b);
 
       });
 
@@ -22764,7 +23082,7 @@ function renderBrowseList(reset = true) {
 
         if (subA !== subB) return subA.localeCompare(subB, 'th');
 
-        return (a.itemNo || 0) - (b.itemNo || 0);
+        return compareQuestionsByNoteOrder(a, b);
 
       });
 
@@ -22774,23 +23092,9 @@ function renderBrowseList(reset = true) {
 
     } else {
 
-      // Default: 'item_asc' (เรียงตามเลขข้อ 1 -> มาก)
+      // Default: 'item_asc' (เรียงตามเลขข้อใน Note 1 -> มาก)
 
-      list.sort((a, b) => {
-
-        if (selectedCat !== 'all') {
-
-          const aIsMain = (a.id && a.id.startsWith(selectedCat)) ? 0 : 1;
-
-          const bIsMain = (b.id && b.id.startsWith(selectedCat)) ? 0 : 1;
-
-          if (aIsMain !== bIsMain) return aIsMain - bIsMain;
-
-        }
-
-        return (a.itemNo || 0) - (b.itemNo || 0);
-
-      });
+      list.sort(compareQuestionsByNoteOrder);
 
     }
 
@@ -22836,6 +23140,9 @@ function renderBrowseList(reset = true) {
 
 
 
+  const sortValNow = document.getElementById('browseSortFilter')?.value || 'item_asc';
+  const showAdminTools = !!(isAdmin && browseAdminMode);
+
   nextSlice.forEach((q, sliceIdx) => {
 
     const idx = browseRenderedCount + sliceIdx;
@@ -22846,11 +23153,14 @@ function renderBrowseList(reset = true) {
 
     const examBadge = getExamBadgeInfo(q);
 
-    const itemNo = q.itemNo || (idx + 1);
+    const noteNum = getNoteQuestionNumber(q);
+    const displayNum = noteNum !== null ? noteNum : (q.itemNo || (idx + 1));
+    const userAns = browseUserAnswers[q.id];
+    const isRevealed = !!(userAns || browseAllAnswersRevealed);
 
 
 
-    // Build Choices
+    // Build Interactive Choices (hide answer by default until clicked or revealed)
 
     let choicesHtml = '';
 
@@ -22862,21 +23172,35 @@ function renderBrowseList(reset = true) {
 
       const isCorrect = (cNum === q.answer);
 
+      const isUserPick = !!(userAns && userAns.choice === cNum);
+
       const cleanC = cleanChoiceString(c);
 
       const thaiLetter = THAI_CHOICE_LETTERS[cIdx] || (cNum + '.');
+
+      let rowClass = 'browse-choice-row';
+      let pillHtml = '';
+      if (isRevealed) {
+        if (isCorrect) {
+          rowClass += ' is-correct';
+          pillHtml = `<span class="browse-correct-pill">${isUserPick ? '✅ คุณตอบถูก' : '✅ คำตอบที่ถูกต้อง'}</span>`;
+        } else if (isUserPick) {
+          rowClass += ' user-wrong';
+          pillHtml = '<span class="browse-wrong-pill">❌ คุณตอบข้อนี้</span>';
+        }
+      }
 
 
 
       choicesHtml += `
 
-        <div class="browse-choice-row ${isCorrect ? 'is-correct' : ''}">
+        <div class="${rowClass}" onclick="selectBrowseChoice(${idx}, ${cNum})">
 
           <div class="browse-choice-letter">${thaiLetter}</div>
 
           <div class="browse-choice-text">${formatChoiceText(cleanC)}</div>
 
-          ${isCorrect ? '<span class="browse-correct-pill">✅ คำตอบที่ถูกต้อง</span>' : ''}
+          ${pillHtml}
 
         </div>`;
 
@@ -22896,9 +23220,11 @@ function renderBrowseList(reset = true) {
 
         <div class="browse-card-head">
 
-          <div style="display:flex; align-items:center; gap:6px;">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
 
-            <span class="browse-item-num-badge">ข้อที่ ${itemNo}</span>
+            <span class="browse-item-num-badge">ข้อที่ ${displayNum}</span>
+
+            ${q.itemNo ? `<span class="browse-sheet-ref-badge" title="ลำดับแถวใน Google Sheet (${escapeAttr(q.id || '')})">Sheet #${q.itemNo}</span>` : ''}
 
             <span class="tag ${trackBadgeClass}">${q.track || 'Clinic'} · ${getQuestionSubtopics(q).length ? getQuestionSubtopics(q).join(' / ') : (q.subtopic || q.category)}</span>
 
@@ -22922,7 +23248,7 @@ function renderBrowseList(reset = true) {
 
             </button>
 
-            ${(typeof isUserAllowedAdmin === 'function' && currentUser && isUserAllowedAdmin(currentUser.username)) ? `<button class="btn-admin-edit-icon" onclick="openPaperEditorModalByQuestionId('${escapeAttr(q.id)}')" title="✏️ แก้ไขข้อสอบบนแผ่นกระดาษ (Admin)">✏️</button>` : ''}
+            ${showAdminTools ? `<button class="btn-admin-edit-icon" onclick="openPaperEditorModalByQuestionId('${escapeAttr(q.id)}')" title="✏️ แก้ไขข้อสอบบนแผ่นกระดาษ (Admin)">✏️</button><button class="btn-admin-del-icon" onclick="deleteBrowseQuestionById('${escapeAttr(q.id)}')" title="🗑️ ลบข้อสอบนี้ (Admin)">🗑️</button>` : ''}
 
           </div>
 
@@ -22945,7 +23271,7 @@ function renderBrowseList(reset = true) {
 
 
 
-        <div class="browse-choices-list">
+        <div class="browse-choices-list" id="browseChoices_${idx}">
 
           ${choicesHtml}
 
@@ -22957,13 +23283,13 @@ function renderBrowseList(reset = true) {
 
           <span>💡 ดูคำอธิบายเฉลย & จุดเน้น</span>
 
-          <span id="browseExpArrow_${idx}">▼</span>
+          <span id="browseExpArrow_${idx}">${browseAllAnswersRevealed ? '▲' : '▼'}</span>
 
         </button>
 
 
 
-        <div class="browse-exp-box" id="browseExpBox_${idx}">
+        <div class="browse-exp-box ${browseAllAnswersRevealed ? 'show' : ''}" id="browseExpBox_${idx}">
 
           <div class="browse-exp-title">💡 คำอธิบายเฉลยละเอียด (เฉลยตัวเลือกที่ ${q.answer} / ${THAI_CHOICE_LETTERS[q.answer - 1] || q.answer}):</div>
 
@@ -22976,6 +23302,28 @@ function renderBrowseList(reset = true) {
         </div>
 
       </div>`;
+
+    // Admin Mode: Gap detection & in-between insert bar
+    if (showAdminTools) {
+      const nextQ = list[idx + 1] || null;
+      const nextNote = nextQ ? getNoteQuestionNumber(nextQ) : null;
+      if (sortValNow === 'item_asc' && noteNum !== null && nextNote !== null && (nextNote - noteNum) > 1) {
+        const missingStart = noteNum + 1;
+        const missingEnd = nextNote - 1;
+        const missingLabel = (missingStart === missingEnd) ? `ข้อที่ ${missingStart}` : `ข้อที่ ${missingStart}–${missingEnd}`;
+        html += `
+          <div class="browse-admin-gap-bar">
+            <span>⚠️ พบข้อสอบขาดหายระหว่าง ข้อ ${noteNum} → ข้อ ${nextNote} (ขาด ${missingLabel})</span>
+            <button type="button" class="browse-admin-insert-btn" onclick="openBrowseInsertQuestion(${idx}, ${missingStart})">➕ แทรกข้อที่ ${missingStart} ตรงนี้</button>
+          </div>`;
+      } else {
+        const suggested = (noteNum !== null) ? (noteNum + 1) : '';
+        html += `
+          <div class="browse-admin-insert-bar">
+            <button type="button" class="browse-admin-insert-btn" onclick="openBrowseInsertQuestion(${idx}, '${suggested}')">➕ แทรกข้อสอบตรงนี้${suggested ? ' (ข้อ ' + suggested + ')' : ''}</button>
+          </div>`;
+      }
+    }
 
   });
 
@@ -23043,17 +23391,9 @@ function toggleBrowseExp(idx) {
 
 
 function toggleAllBrowseAnswers() {
-
-  const boxes = document.querySelectorAll('.browse-exp-box');
-
-  const arrows = document.querySelectorAll('[id^="browseExpArrow_"]');
-
-  const anyHidden = Array.from(boxes).some(b => !b.classList.contains('show'));
-
-  boxes.forEach(b => b.classList.toggle('show', anyHidden));
-
-  arrows.forEach(a => a.textContent = anyHidden ? '▲' : '▼');
-
+  browseAllAnswersRevealed = !browseAllAnswersRevealed;
+  renderBrowseList(true);
+  showToast(browseAllAnswersRevealed ? '👁️ แสดงเฉลยทั้งหมดในหน้า Browse แล้ว' : '🙈 ซ่อนเฉลยแล้ว (กดเลือกตอบได้)');
 }
 
 
@@ -24681,7 +25021,7 @@ function refreshAppViewsAfterQuestionEdit() {
 
 
 
-function openPaperEditorForNewQuestion(defaultCat) {
+function openPaperEditorForNewQuestion(defaultCat, insertCtx = null) {
 
   if (!isUserAllowedAdmin(currentUser?.username)) {
 
@@ -24691,13 +25031,11 @@ function openPaperEditorForNewQuestion(defaultCat) {
 
   }
 
-
+  window._paperEditorInsertContext = insertCtx || null;
 
   currentEditingQuestion = null;
 
-
-
-  let cat = defaultCat;
+  let cat = (insertCtx && insertCtx.category) ? insertCtx.category : defaultCat;
 
   if (!cat || cat === 'all' || cat === '__all__') {
 
@@ -24721,7 +25059,11 @@ function openPaperEditorForNewQuestion(defaultCat) {
 
   const rBadge = document.getElementById('peRowNumBadge');
 
-  if (rBadge) rBadge.textContent = 'แถวใหม่ (New Row)';
+  if (rBadge) {
+    rBadge.textContent = (insertCtx && insertCtx.insertAfterRow)
+      ? `แทรกหลังแถว #${insertCtx.insertAfterRow}`
+      : 'แถวใหม่ (New Row)';
+  }
 
   const tBadge = document.getElementById('peTrackBadge');
 
@@ -24839,19 +25181,19 @@ function openPaperEditorForNewQuestion(defaultCat) {
 
   populatePaperSubtopicDatalist(cat);
 
-  populatePaperExamTypeSelect('ข้อสอบจริง');
+  populatePaperExamTypeSelect((insertCtx && insertCtx.examType) ? insertCtx.examType : 'ข้อสอบจริง');
 
   const subInput = document.getElementById('peSubtopicInput');
 
-  if (subInput) subInput.value = '';
+  if (subInput) subInput.value = (insertCtx && insertCtx.subtopic) ? insertCtx.subtopic : '';
   const topInput = document.getElementById('peTopicInput');
-  if (topInput) topInput.value = '';
+  if (topInput) topInput.value = (insertCtx && insertCtx.topic) ? insertCtx.topic : '';
 
   const trkSelect = document.getElementById('peTrackSelect');
 
   if (trkSelect) {
 
-    const trkVal = (currentTrack || 'clinic').toLowerCase();
+    const trkVal = ((insertCtx && insertCtx.track) ? insertCtx.track : (currentTrack || 'clinic')).toLowerCase();
 
     trkSelect.value = trkVal === 'product' ? 'Product' : (trkVal === 'sap' ? 'SAP' : 'Clinic');
 
@@ -24859,11 +25201,11 @@ function openPaperEditorForNewQuestion(defaultCat) {
 
   const exYearInput = document.getElementById('peExamYearInput');
 
-  if (exYearInput) exYearInput.value = '';
+  if (exYearInput) exYearInput.value = (insertCtx && insertCtx.examYear) ? insertCtx.examYear : '';
 
   const noteInput = document.getElementById('peNoteInput');
 
-  if (noteInput) noteInput.value = '';
+  if (noteInput) noteInput.value = (insertCtx && insertCtx.targetNoteNum) ? `ข้อ ${insertCtx.targetNoteNum}` : '';
 
 
 
@@ -25530,6 +25872,8 @@ async function savePaperEditorData() {
 
         sheetName: selectedCat,
 
+        insertAfterRow: (window._paperEditorInsertContext && window._paperEditorInsertContext.insertAfterRow) ? window._paperEditorInsertContext.insertAfterRow : '',
+
         itemNo: itemNo,
 
         caseGroupId: caseGroupId,
@@ -25672,6 +26016,8 @@ async function savePaperEditorData() {
 
 
         showToast('✅ เพิ่มข้อสอบใหม่ในหมวด ' + selectedCat + ' สำเร็จแล้ว!');
+
+        window._paperEditorInsertContext = null;
 
         closePaperEditorModal();
 
@@ -26321,9 +26667,11 @@ function executePrintExam() {
 
   } else {
 
-    questions = pool.slice(0, targetCount);
+    questions = sortQuestionsClusterAwareByNote(pool).slice(0, targetCount);
 
   }
+
+  questions = sortQuestionsClusterAwareByNote(questions);
 
 
 
@@ -26424,14 +26772,15 @@ function executePrintExam() {
       caseBoxHtml = '';
     }
 
+    const printItemNo = getQuestionDisplayNumber(q, idx + 1);
     qHtml += `
       <div class="print-q-card">
         ${caseClusterHtml}
         ${caseBoxHtml}
         <div class="print-q-title">
-          <span>ข้อที่ ${idx + 1}.</span> ${formatQuestionText(displayQText || 'ไม่มีข้อความโจทย์')}
+          <span>ข้อที่ ${printItemNo}.</span> ${formatQuestionText(displayQText || 'ไม่มีข้อความโจทย์')}
         </div>
-        ${q.questionImage ? `<div class="print-img-wrap"><img class="print-q-img" src="${q.questionImage}" alt="รูปประกอบข้อที่ ${idx + 1}"></div>` : ''}
+        ${q.questionImage ? `<div class="print-img-wrap"><img class="print-q-img" src="${q.questionImage}" alt="รูปประกอบข้อที่ ${printItemNo}"></div>` : ''}
         <div class="print-choices">
           ${choicesHtml}
         </div>

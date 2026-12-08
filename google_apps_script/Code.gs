@@ -918,8 +918,16 @@ function doPost(e) {
       };
 
       const rowData = buildRowArrayForSheet_(colMap, addData);
-      targetSheet.appendRow(rowData);
-      const actualRow = targetSheet.getLastRow();
+      const requestedAfterRow = parseInt(data.insertAfterRow, 10);
+      let actualRow = 0;
+      if (!isNaN(requestedAfterRow) && requestedAfterRow >= 2 && requestedAfterRow <= targetSheet.getLastRow()) {
+        targetSheet.insertRowAfter(requestedAfterRow);
+        actualRow = requestedAfterRow + 1;
+        targetSheet.getRange(actualRow, 1, 1, rowData.length).setValues([rowData]);
+      } else {
+        targetSheet.appendRow(rowData);
+        actualRow = targetSheet.getLastRow();
+      }
       const newQId = `${sheetName}::${actualRow}`;
 
       if (qImg && qImg.startsWith('http')) {
