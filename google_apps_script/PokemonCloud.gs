@@ -141,6 +141,7 @@ function pokemonCloudAuth_(data, create) {
     const usernameKey = 'u:' + pokemonCloudMac_(secret, 'user:' + username);
     const row = pokemonCloudRow_(accounts, usernameKey);
     if (!row) {
+      if (username === 'admin') return { ok: false, code: 'account_missing' };
       if (!create) return { ok: false, code: 'account_missing' };
       if (profileRow && String(linkedProfiles.getRange(profileRow, 8).getValue() || '').trim()) {
         return { ok: false, code: 'quiz_link_conflict' };

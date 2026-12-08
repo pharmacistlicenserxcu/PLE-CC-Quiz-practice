@@ -326,30 +326,7 @@ function doGet(e) {
       });
     }
 
-    // Trigger Process Pending Reports
-    if (action === 'processReports') {
-      const count = processPendingReportsInternal_();
-      return jsonResponse_({ success: true, processedCount: count });
-    }
-
-    // Trigger Apply All Approved Reports
-    if (action === 'applyAllApproved') {
-      const count = applyAllApprovedReportsInternal_();
-      return jsonResponse_({ success: true, appliedCount: count });
-    }
-
-    // Trigger Approve All Pending Reports in One Click
-    if (action === 'approveAllPending') {
-      const res = approveAllPendingReportsInternal_();
-      return jsonResponse_(res);
-    }
-
-    // Trigger Install Auto Background Trigger
-    if (action === 'installAutoTrigger') {
-      installReportAutoTrigger();
-      return jsonResponse_({ success: true, message: 'Auto-retry trigger installed successfully' });
-    }
-
+    if (['approveAllPending','applyAllApproved','processReports','installAutoTrigger'].includes(action)) return jsonResponse_({success:false,error:'ใช้เมนูในชีตสำหรับเจ้าของไฟล์'});
     if (action === 'getReports') {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
       const sheet = ss.getSheetByName('Report_Quiz_Issues');
@@ -699,6 +676,15 @@ function doPost(e) {
       return jsonResponse_(handlePokemonCloud_(data));
     }
 
+    if (QUESTION_ADMIN_ACTIONS.includes(action)) return jsonResponse_(questionAdmin_(data));
+    return handleQuizActivity_(data);
+  } catch (err) {
+    return jsonResponse_({success:false,error:String(err.message || err)});
+  }
+}
+
+function writeQuestion_(data) {
+  const action = data.action;
     // ════════════════════════════════════════════════════════════════════════
     // ✏️ อัปเดตและแก้ไขข้อสอบแบบ Real-time (Admin Only) พร้อม Audit Trail
     // ════════════════════════════════════════════════════════════════════════
@@ -972,64 +958,6 @@ function doPost(e) {
     // ════════════════════════════════════════════════════════════════════════
     // 🗑️ ลบข้อสอบออกจากชีต (Admin Only) พร้อมบันทึก Snapshot กู้คืนได้
     // ════════════════════════════════════════════════════════════════════════
-    if (action === 'deleteQuestion') {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
-      const qId = String(data.questionId || '').trim();
-      if (!qId || !qId.includes('::')) {
-        return jsonResponse_({ success: false, error: 'Question ID ไม่ถูกต้อง' });
-      }
-
-      const parts = qId.split('::');
-      const sheetName = parts[0].trim();
-      const rowNum = parseInt(parts[1], 10);
-
-      if (isNaN(rowNum) || rowNum < 3) {
-        return jsonResponse_({ success: false, error: 'เลขแถวไม่ถูกต้อง (ต้อง >= 3): ' + rowNum });
-      }
-
-      const targetSheet = findSheetSafely_(ss, sheetName);
-      if (!targetSheet) {
-        return jsonResponse_({ success: false, error: 'ไม่พบชีตเป้าหมาย: ' + sheetName });
-      }
-
-      // Snapshot ข้อมูลก่อนลบ
-      const lastCol = Math.max(targetSheet.getLastColumn(), 16);
-      const oldValues = targetSheet.getRange(rowNum, 1, 1, Math.min(lastCol, 17)).getValues()[0];
-
-      let logSheet = ss.getSheetByName('Log_Question_Edits');
-      if (logSheet) {
-        const thaiTimestamp = Utilities.formatDate(new Date(), "Asia/Bangkok", "dd/MM/yyyy HH:mm:ss");
-        logSheet.appendRow([
-          thaiTimestamp,
-          String(data.editorName || 'Admin'),
-          qId,
-          sheetName,
-          rowNum,
-          String(oldValues[1] || '').substring(0, 200),
-          "[DELETED]",
-          String(oldValues[8] || ''),
-          "-",
-          String(oldValues[9] || '').substring(0, 200),
-          "-",
-          "Deleted"
-        ]);
-      }
-
-      // ลบแถวออกจากชีต
-      targetSheet.deleteRow(rowNum);
-
-      return jsonResponse_({
-        success: true,
-        message: `ลบข้อสอบรหัส ${qId} ออกจาก Google Sheet สำเร็จแล้ว`,
-        questionId: qId,
-        sheet: sheetName,
-        row: rowNum
-      });
-    }
-
-    // ════════════════════════════════════════════════════════════════════════
-    // 📦 ย้ายข้อสอบข้ามหมวดหมู่ใหญ่ (Move Category / Sheet) (Admin Only)
-    // ════════════════════════════════════════════════════════════════════════
     if (action === 'moveQuestion') {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
       const qId = String(data.questionId || data.sourceQuestionId || '').trim();
@@ -1135,6 +1063,11 @@ function doPost(e) {
       });
     }
 
+}
+
+function handleQuizActivity_(data) {
+  const action = data.action;
+  try {
     if (action === 'reportIssue') {
       const ss = SpreadsheetApp.getActiveSpreadsheet();
       let sheet = ss.getSheetByName('Report_Quiz_Issues');

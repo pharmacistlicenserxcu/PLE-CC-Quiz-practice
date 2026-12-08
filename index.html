@@ -10716,6 +10716,7 @@
 
       <div class="topbar-right" style="display:flex; align-items:center; gap:8px;">
 
+        <button id="historyOpen" hidden onclick="openQuestionHistory()">ประวัติการแก้ไข</button>
         <button type="button" class="browse-admin-toggle-btn" id="btnToggleBrowseAdmin" onclick="toggleBrowseAdminMode()" style="display:none;" title="เปิด/ปิด โหมด Admin สำหรับเพิ่ม/แทรก/ลบข้อสอบ">🛠️ โหมด Admin</button>
 
         <button class="icon-btn" onclick="toggleAllBrowseAnswers()" title="แสดง/ซ่อน คำอธิบายเฉลยทั้งหมด">
@@ -13772,77 +13773,11 @@ function getExamHistoryStorageKey() {
 
 function sendGasPostRequest(payload) {
 
-  if (!window.QUIZ_GAS_WEBAPP_URL || window.QUIZ_GAS_WEBAPP_URL.includes('SAMPLE')) {
-
-    return Promise.resolve({ success: false, offline: true });
-
+  if (['addQuestion','updateQuestion','moveQuestion','deleteQuestion','questionHistory','undoQuestion'].includes(payload.action)) {
+    return sendQuestionAdminRequest(payload);
   }
-
+  if (!window.QUIZ_GAS_WEBAPP_URL) return Promise.resolve({success:false,offline:true});
   const bodyStr = JSON.stringify(payload);
-
-  
-
-  // For question editor actions: prioritize standard text/plain POST to await completion
-
-  const isQuestionEditorAction = ['updateQuestion', 'addQuestion', 'deleteQuestion', 'moveQuestion'].includes(payload.action);
-
-  if (isQuestionEditorAction) {
-
-    const ctrl = new AbortController();
-
-    const timeoutId = setTimeout(() => ctrl.abort(), 25000);
-
-    return fetch(window.QUIZ_GAS_WEBAPP_URL, {
-
-      method: 'POST',
-
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-
-      body: bodyStr,
-
-      signal: ctrl.signal
-
-    }).then(async r => {
-
-      clearTimeout(timeoutId);
-
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-
-      return r.json();
-
-    }).catch(async err => {
-
-      clearTimeout(timeoutId);
-
-      console.warn('sendGasPostRequest fetch warning:', err);
-
-      try {
-
-        await fetch(window.QUIZ_GAS_WEBAPP_URL, {
-
-          method: 'POST',
-
-          mode: 'no-cors',
-
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-
-          body: bodyStr
-
-        });
-
-        return { success: true, message: 'บันทึกสำเร็จ (Background Sync)' };
-
-      } catch (e2) {
-
-        return { success: false, error: err.message || 'Connection error' };
-
-      }
-
-    });
-
-  }
-
-  
 
   // 1. Try navigator.sendBeacon first if available (safelisted text/plain, no preflight)
 
@@ -15205,7 +15140,7 @@ async function fetchLiveSheetQuestions(sheetName) {
 
 const MAINTENANCE_MODE = false;
 
-const ALLOWED_ADMIN_USERS = ['maxnum', 'maxnux', 'thanadol', 'max', 'admin', 'administrator', 'root'];
+const ALLOWED_ADMIN_USERS = ['maxnum', 'admin'];
 
 function checkMaintenanceOverlay() {
   const ov = document.getElementById('maintenanceOverlay');
@@ -15228,7 +15163,7 @@ function isUserAllowedAdmin(username) {
 
   const u = String(username).trim().toLowerCase();
 
-  return ALLOWED_ADMIN_USERS.includes(u);
+  return ALLOWED_ADMIN_USERS.includes(u) && pokemonCloudLogin()?.username === u;
 
 }
 
@@ -22885,6 +22820,13 @@ async function deleteBrowseQuestionById(qId) {
     return;
   }
 
+  try {
+    await sendGasPostRequest({
+      action: 'deleteQuestion',
+      questionId: qId,
+      editorUsername: currentUser?.username || 'admin',
+      editorName: currentUser?.name || 'Administrator'
+    });
   deleteAdminLocalOverride(qId);
   if (sheetName && allQuestionsMap[sheetName]) {
     allQuestionsMap[sheetName] = allQuestionsMap[sheetName].filter(item => item && String(item.id) !== String(qId));
@@ -22897,18 +22839,9 @@ async function deleteBrowseQuestionById(qId) {
     if (catObj && catObj.count > 0) catObj.count--;
   }
   renderBrowseList(true);
-  showToast('🗑️ ลบข้อสอบออกจากระบบแล้ว กำลังซิงค์กับ Google Sheet...');
-
-  try {
-    await sendGasPostRequest({
-      action: 'deleteQuestion',
-      questionId: qId,
-      editorUsername: currentUser?.username || 'admin',
-      editorName: currentUser?.name || 'Administrator'
-    });
     showToast('✅ ลบข้อสอบใน Google Sheet สำเร็จแล้ว');
   } catch (err) {
-    showToast('⚠️ ลบในเครื่องแล้ว แต่ซิงค์ Google Sheet ไม่สำเร็จ: ' + err.message);
+    showToast('⚠️ ลบข้อสอบไม่สำเร็จ: ' + err.message);
   }
 }
 
@@ -22926,6 +22859,7 @@ function renderBrowseList(reset = true) {
 
   }
 
+  document.getElementById('historyOpen').hidden = !(isAdmin && browseAdminMode);
   const btnToggleAdmin = document.getElementById('btnToggleBrowseAdmin');
 
   if (btnToggleAdmin) {
@@ -25579,7 +25513,26 @@ async function deleteCurrentPaperQuestion() {
 
 
 
-  // Optimistic local deletion
+  try {
+
+    const payload = {
+
+      action: 'deleteQuestion',
+
+      questionId: qId,
+
+      sheetName: sheetName,
+
+      editorUsername: currentUser?.username || 'admin',
+
+      editorName: currentUser?.name || 'Administrator'
+
+    };
+
+    const res = await sendGasPostRequest(payload);
+
+    if (res && res.success) {
+
 
   deleteAdminLocalOverride(qId);
 
@@ -25607,7 +25560,7 @@ async function deleteCurrentPaperQuestion() {
 
   closePaperEditorModal();
 
-  showToast('🗑️ ลบข้อสอบออกจากระบบแล้ว กำลังซิงค์กับ Google Sheet...');
+
 
 
 
@@ -25625,25 +25578,7 @@ async function deleteCurrentPaperQuestion() {
 
 
 
-  try {
 
-    const payload = {
-
-      action: 'deleteQuestion',
-
-      questionId: qId,
-
-      sheetName: sheetName,
-
-      editorUsername: currentUser?.username || 'admin',
-
-      editorName: currentUser?.name || 'Administrator'
-
-    };
-
-    const res = await sendGasPostRequest(payload);
-
-    if (res && res.success) {
 
       showToast('✅ ลบข้อสอบและอัปเดต Google Sheet เรียบร้อยแล้ว');
 
@@ -25659,7 +25594,7 @@ async function deleteCurrentPaperQuestion() {
 
     console.error('Error deleting question:', err);
 
-    showToast('⚠️ ลบในระบบเว็บแล้ว แต่การเชื่อมต่อชีตขัดข้อง: ' + err.message);
+    showToast('⚠️ ลบข้อสอบไม่สำเร็จ: ' + err.message);
 
   } finally {
 
@@ -26289,6 +26224,21 @@ async function savePaperEditorData() {
 
 
 
+    if (saveBtn) {
+
+      saveBtn.disabled = true;
+
+      saveBtn.innerHTML = '⏳ กำลังส่งข้อมูลไปยัง Google Sheets...';
+
+    }
+
+
+
+    try {
+
+      const res = await sendGasPostRequest(payload);
+
+      if (res && res.success) {
     if (currentEditingQuestion) patchQuestionObject(currentEditingQuestion);
 
     if (typeof activeQuizQuestions !== 'undefined' && Array.isArray(activeQuizQuestions)) {
@@ -26311,29 +26261,7 @@ async function savePaperEditorData() {
 
 
 
-    // Persist immediately in localStorage so changes survive page reload
 
-    saveAdminLocalOverride(currentEditingQuestion || foundInMap);
-
-    refreshAppViewsAfterQuestionEdit();
-
-
-
-    if (saveBtn) {
-
-      saveBtn.disabled = true;
-
-      saveBtn.innerHTML = '⏳ กำลังส่งข้อมูลไปยัง Google Sheets...';
-
-    }
-
-
-
-    try {
-
-      const res = await sendGasPostRequest(payload);
-
-      if (res && res.success) {
 
         if (res.questionImage) {
 
@@ -26373,9 +26301,7 @@ async function savePaperEditorData() {
 
       console.error('Error saving question to Google Sheet:', err);
 
-      showToast('⚠️ บันทึกในระบบเว็บแล้ว แต่การเชื่อมต่อ Google Sheets ขัดข้อง: ' + err.message);
-
-      closePaperEditorModal();
+      showToast('⚠️ บันทึกไม่สำเร็จ: ' + err.message);
 
     } finally {
 
@@ -29661,7 +29587,7 @@ updateDbTimestampUI();
 // AUTO-UPDATE & FORCE-REFRESH VERSION GUARD
 // ═══════════════════════════════════════════════════════════════
 (function() {
-  const APP_CLIENT_SW_VERSION = 271;
+  const APP_CLIENT_SW_VERSION = 272;
   const CHECK_INTERVAL_MS = 180000; // 3 minutes
   const MIN_CHECK_GAP_MS = 25000;
 
@@ -29876,6 +29802,14 @@ updateDbTimestampUI();
   </div>
 </div>
 
+<dialog id="questionHistoryDialog" style="width:min(850px,92vw);max-height:85vh;border-radius:12px;padding:18px">
+  <form method="dialog"><button style="float:right">ปิด</button></form>
+  <h2>ประวัติการแก้ไขข้อสอบ</h2>
+  <form id="historySearch"><input aria-label="ค้นหาประวัติ" placeholder="ค้นหาหมวด ผู้แก้ หรือรหัสข้อสอบ"><button>ค้นหา</button></form>
+  <section id="historyRows" aria-live="polite"></section>
+  <button id="historyMore" hidden>ดูรายการถัดไป</button>
+</dialog>
+<script src="assets/question-history.js"></script>
 <script src="assets/pokemon-cloud.js"></script>
 <script src="assets/pokemon-mode.js"></script>
 <script src="assets/pokemon-evolution.js"></script>
