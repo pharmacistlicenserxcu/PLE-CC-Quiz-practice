@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v276';
+const CACHE_NAME = 'ple-cc-quiz-practice-v277';
 const GYM_BADGE_REGIONS = ['kanto', 'johto', 'hoenn', 'sinnoh', 'unova', 'kalos', 'alola', 'galar', 'paldea'];
 const CHAOS_PURPLE_ASSETS = [
   ...Array.from({ length: 34 }, (_, i) => `./assets/chaos_purple/battle_platforms/plat_${String(i).padStart(3, '0')}.png`),

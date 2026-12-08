@@ -13257,11 +13257,11 @@ function applyAdminLocalOverrides() {
 
 
 
-function saveQuestionProgress(qId, selectedChoice, isCorrect, category) {
+function saveQuestionProgress(qId, selectedChoice, isCorrect, category, pendingProgress) {
 
   try {
 
-    const p = getQuizProgress();
+    const p = pendingProgress ?? getQuizProgress();
 
     const prev = p[qId] || {};
 
@@ -13288,6 +13288,8 @@ function saveQuestionProgress(qId, selectedChoice, isCorrect, category) {
       lastWrongAt: isCorrect ? (prev.lastWrongAt || null) : nowIso
 
     };
+
+    if (pendingProgress) return;
 
     localStorage.setItem(getProgressStorageKey(), JSON.stringify(p));
 
@@ -21823,13 +21825,23 @@ function submitAnswerPracticeMode() {
 
 
 function submitExamModeWholeSession(isTimeout = false) {
-  if (currentAppMode === "result") return;
-  document.getElementById("examNavPalette")?.close();
+  if (currentAppMode !== 'quiz' || appQuizMode !== 'exam') return;
+  document.getElementById('examNavPalette')?.close();
+  const dialog = document.getElementById('examSubmitDialog');
+  if (!isTimeout) {
+    const unanswered = activeQuizQuestions.length - Object.keys(userAnswersExamMode).length;
+    document.getElementById('examSubmitMessage').textContent = `ยังไม่ได้ตอบ ${unanswered} ข้อ ต้องการส่งข้อสอบหรือไม่?`;
+    if (!dialog.open) dialog.showModal();
+    return;
+  }
+  finishSimulatedExam();
+}
 
-  const answeredCount = Object.keys(userAnswersExamMode).length;
+function finishSimulatedExam() {
+  if (currentAppMode !== 'quiz' || appQuizMode !== 'exam') return;
+  document.getElementById('examSubmitDialog').close();
   const total = activeQuizQuestions.length;
-  const unanswered = total - answeredCount;
-  if (!isTimeout && !confirm(`ยังไม่ได้ตอบ ${unanswered} ข้อ ต้องการส่งข้อสอบหรือไม่?`)) return;
+  const progress = getQuizProgress();
   stopQuizCountdownTimer();
 
   // Grade exam session
@@ -21862,7 +21874,7 @@ function submitExamModeWholeSession(isTimeout = false) {
 
     }
 
-    saveQuestionProgress(q.id, userChoice || 0, isCorrect, q.category);
+    saveQuestionProgress(q.id, userChoice || 0, isCorrect, q.category, progress);
 
   });
 
@@ -21880,6 +21892,8 @@ function submitExamModeWholeSession(isTimeout = false) {
 
 
 
+  try { localStorage.setItem(getProgressStorageKey(), JSON.stringify(progress)); } catch (_) {}
+
   // Save to Exam History of this user
 
   saveExamHistoryRecord(document.getElementById('quizCategoryTitle').textContent, score, total, 'exam');
@@ -21890,6 +21904,7 @@ function submitExamModeWholeSession(isTimeout = false) {
   simulatedExamSnapshot = null;
   try { localStorage.removeItem(simulatedExamStorageKey()); } catch (_) {}
   document.getElementById('resumeExamButton').hidden = true;
+  setTimeout(syncCurrentUserProfile, 0);
 
 }
 
@@ -29568,7 +29583,7 @@ updateDbTimestampUI();
 // AUTO-UPDATE & FORCE-REFRESH VERSION GUARD
 // ═══════════════════════════════════════════════════════════════
 (function() {
-  const APP_CLIENT_SW_VERSION = 276;
+  const APP_CLIENT_SW_VERSION = 277;
   const CHECK_INTERVAL_MS = 180000; // 3 minutes
   const MIN_CHECK_GAP_MS = 25000;
 
@@ -29789,6 +29804,14 @@ updateDbTimestampUI();
   <form id="historySearch"><input aria-label="ค้นหาประวัติ" placeholder="ค้นหาหมวด ผู้แก้ หรือรหัสข้อสอบ"><button>ค้นหา</button></form>
   <section id="historyRows" aria-live="polite"></section>
   <button id="historyMore" hidden>ดูรายการถัดไป</button>
+</dialog>
+<dialog id="examSubmitDialog" class="question-map-dialog" aria-labelledby="examSubmitTitle">
+  <h2 id="examSubmitTitle">ส่งข้อสอบ</h2>
+  <p id="examSubmitMessage"></p>
+  <div style="display:flex;justify-content:flex-end;gap:8px">
+    <form method="dialog"><button class="icon-btn">ทำต่อ</button></form>
+    <button type="button" class="icon-btn" onclick="finishSimulatedExam()">ยืนยันส่งข้อสอบ</button>
+  </div>
 </dialog>
 <dialog id="examNavPalette" class="question-map-dialog" aria-labelledby="examMapTitle">
   <header>
