@@ -7,6 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
+  <meta name="quiz-app-version" content="280">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
@@ -11895,7 +11896,8 @@
 
       <div id="reportModalStaleBanner" style="display:none; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; margin-bottom:12px; border-radius:10px; background:#fef3c7; border:1px solid #f59e0b; color:#92400e; font-size:12px; line-height:1.45; flex-wrap:wrap;">
         <span>มีการอัปเดตข้อสอบใหม่บนระบบแล้ว กรุณารีเฟรชก่อนแจ้งปัญหาเพื่อป้องกันการรายงานข้อที่แก้ไขไปแล้ว</span>
-        <button type="button" onclick="forceAppUpdateReload()" style="border:none; border-radius:7px; padding:6px 12px; background:#b45309; color:#fff; font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap;">รีเฟรชตอนนี้</button>
+        <button type="button" onclick="dismissQuizAppUpdate()" class="back-home-btn" aria-label="ปิดแจ้งเตือนอัปเดต">×</button>
+    <button type="button" onclick="forceAppUpdateReload()" style="border:none; border-radius:7px; padding:6px 12px; background:#b45309; color:#fff; font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap;">รีเฟรชตอนนี้</button>
       </div>
 
 
@@ -11961,11 +11963,15 @@
         </div>
       </div>
       <p style="margin:0 0 18px; font-size:13.5px; line-height:1.6; color:var(--ink-soft);">
-        ระบบตรวจพบชุดข้อสอบหรือการแก้ไขเฉลยใหม่ล่าสุดบนเซิร์ฟเวอร์ กรุณากดรีเฟรชเพื่อโหลดข้อสอบล่าสุดก่อนใช้งานต่อ (ข้อมูลโน้ตและประวัติการทำข้อสอบในเครื่องจะไม่สูญหาย)
+        มีข้อมูลใหม่พร้อมใช้งาน คุณสามารถรีเฟรชตอนนี้หรือทำต่อแล้วอัปเดตทีหลังได้
       </p>
-      <button type="button" id="btnForceAppUpdateNow" class="submit-btn" onclick="forceAppUpdateReload()" style="width:100%; background:var(--ink); color:var(--surface); border-radius:8px; font-weight:600;">
-        อัปเดตและรีเฟรชตอนนี้
-      </button>
+      <div style="display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="back-home-btn" onclick="dismissQuizAppUpdate()">ไว้ทีหลัง</button>
+        <button type="button" id="btnForceAppUpdateNow" class="submit-btn" onclick="forceAppUpdateReload()" style="width:auto; background:var(--ink); color:var(--surface);">
+          อัปเดตและรีเฟรช
+        </button>
+      </div>
+      <p id="appUpdateStatus" role="status" style="margin:8px 0 0; color:var(--ink-soft); font-size:12px;" hidden></p>
     </div>
   </div>
 
@@ -13050,7 +13056,7 @@
 
 <!-- ══ SCRIPT INCLUSION & RUNTIME LOGIC ══ -->
 
-<script src="quiz-data-offline.js?v=20261021_v79"></script>
+<script src="quiz-data-offline.js?v=280"></script>
 
 <script>
 
@@ -29669,25 +29675,27 @@ updateDbTimestampUI();
 // AUTO-UPDATE & FORCE-REFRESH VERSION GUARD
 // ═══════════════════════════════════════════════════════════════
 (function() {
-  const APP_CLIENT_SW_VERSION = 278;
+  const appVersion = Number(document.querySelector('meta[name="quiz-app-version"]').content);
   const CHECK_INTERVAL_MS = 180000; // 3 minutes
   const MIN_CHECK_GAP_MS = 25000;
 
-  let bootSwVersion = null;
   let lastCheckAt = 0;
   let updateCheckInFlight = false;
   let pendingAppUpdateInfo = null;
   let isReloadingForUpdate = false;
+  let dismissedUpdateKey = "";
 
   function showUpdatePrompt(info) {
-    pendingAppUpdateInfo = info || pendingAppUpdateInfo || { reason: 'new-version' };
+    const key = [info.remoteAppVersion, info.remoteBuildTs].join('|');
+    if (key === dismissedUpdateKey) return;
+    pendingAppUpdateInfo = { ...info, key };
     syncReportModalUpdateBanner();
 
     const metaEl = document.getElementById('appUpdateMetaText');
     if (metaEl && pendingAppUpdateInfo) {
       const parts = [];
-      if (pendingAppUpdateInfo.remoteSwVer) {
-        parts.push(`v${APP_CLIENT_SW_VERSION} -> v${pendingAppUpdateInfo.remoteSwVer}`);
+      if (pendingAppUpdateInfo.remoteAppVersion) {
+        parts.push(`v${appVersion} → v${pendingAppUpdateInfo.remoteAppVersion}`);
       }
       if (pendingAppUpdateInfo.remoteBuildTs) {
         parts.push(`DB: ${pendingAppUpdateInfo.remoteBuildTs}`);
@@ -29721,103 +29729,101 @@ updateDbTimestampUI();
     }
   };
 
+  function hideUpdatePrompt() {
+    document.getElementById('appUpdateModal').classList.remove('show');
+    document.getElementById('appUpdateExamBanner').style.display = 'none';
+  }
+
+  window.dismissQuizAppUpdate = function() {
+    dismissedUpdateKey = pendingAppUpdateInfo?.key || '';
+    pendingAppUpdateInfo = null;
+    hideUpdatePrompt();
+    syncReportModalUpdateBanner();
+  };
+
+  async function readUpdatePrefix(url, limit) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4000);
+    let reader;
+    try {
+      const response = await fetch(url, {
+        cache: 'no-store',
+        headers: { Range: `bytes=0-${limit - 1}` },
+        signal: controller.signal
+      });
+      if (!response.ok || !response.body) return '';
+      reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let prefix = '';
+      let bytesRead = 0;
+      while (bytesRead < limit) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        const chunk = value.subarray(0, limit - bytesRead);
+        bytesRead += chunk.byteLength;
+        prefix += decoder.decode(chunk, { stream: true });
+      }
+      return prefix + decoder.decode();
+    } catch (_) {
+      return '';
+    } finally {
+      // A cloned response can keep its other stream open. Do not wait for cancellation.
+      if (reader) void reader.cancel().catch(() => {});
+      controller.abort();
+      clearTimeout(timeout);
+    }
+  }
+
   window.forceAppUpdateReload = async function() {
     if (isReloadingForUpdate) return;
     isReloadingForUpdate = true;
-    const btn = document.getElementById('btnForceAppUpdateNow');
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = 'กำลังล้างแคชและรีเฟรช...';
+    const pendingUpdate = pendingAppUpdateInfo;
+    const button = document.getElementById('btnForceAppUpdateNow');
+    const status = document.getElementById('appUpdateStatus');
+    const originalLabel = button.textContent;
+    button.disabled = true;
+    button.textContent = 'กำลังเชื่อมต่อ…';
+    status.hidden = true;
+
+    const target = new URL('./index.html', window.location.href);
+    target.searchParams.set('_v', Date.now());
+    target.hash = window.location.hash;
+    const prefix = await readUpdatePrefix(target, 2048);
+    button.disabled = false;
+    button.textContent = originalLabel;
+    isReloadingForUpdate = false;
+    if (pendingUpdate && pendingAppUpdateInfo !== pendingUpdate) return;
+
+    if (!prefix.includes('<meta name="quiz-app-version"')) {
+      const message = 'โหลดอัปเดตไม่ได้ในขณะนี้ คุณยังใช้งานต่อได้';
+      status.textContent = message;
+      status.hidden = false;
+      if (!document.getElementById('appUpdateModal').classList.contains('show')) showToast(message);
+      return;
     }
-    try {
-      if ('caches' in window) {
-        const keys = await caches.keys();
-        await Promise.all(keys.map(k => caches.delete(k)));
-      }
-      if ('serviceWorker' in navigator) {
-        const regs = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(regs.map(r => r.unregister().catch(() => {})));
-      }
-    } catch (e) {}
-    const sep = window.location.pathname + '?_v=' + Date.now() + (window.location.hash || '');
-    window.location.replace(sep);
+    if (typeof saveSimulatedExam === 'function') saveSimulatedExam();
+    window.dismissQuizAppUpdate();
+    window.location.replace(target.href);
   };
 
   window.checkForQuizAppUpdate = async function(opts = {}) {
-    if (isReloadingForUpdate || updateCheckInFlight) return;
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    if (isReloadingForUpdate || updateCheckInFlight || navigator.onLine === false) return;
     const now = Date.now();
-    if (!opts.force && !opts.fromReport && (now - lastCheckAt < MIN_CHECK_GAP_MS)) return;
+    if (!opts.force && !opts.fromReport && now - lastCheckAt < MIN_CHECK_GAP_MS) return;
     lastCheckAt = now;
     updateCheckInFlight = true;
-
     try {
-      let remoteSwVer = null;
-      let remoteBuildTs = '';
-
-      // 1. Check live sw.js version (tiny ~8KB, no-store)
-      try {
-        const swResp = await fetch('./sw.js?_nocache=' + Date.now(), { cache: 'no-store' });
-        if (swResp.ok) {
-          const swText = await swResp.text();
-          const m = swText.match(/ple-cc-quiz-practice-v(\d+)/);
-          if (m && m[1]) {
-            remoteSwVer = parseInt(m[1], 10);
-            if (bootSwVersion === null) bootSwVersion = remoteSwVer;
-          }
-        }
-      } catch (_) {}
-
-      // 2. Check live quiz-data-offline.js header (first ~1KB only, stream-cancelled if server ignores Range)
-      try {
-        const localTs = (window.QUIZ_BUILD_TIMESTAMP || '').trim();
-        if (localTs) {
-          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-          const timer = ctrl ? setTimeout(() => ctrl.abort(), 3000) : null;
-          try {
-            const dbResp = await fetch('./quiz-data-offline.js?_nocache=' + Date.now(), {
-              cache: 'no-store',
-              headers: { Range: 'bytes=0-700' },
-              signal: ctrl ? ctrl.signal : undefined
-            });
-            if (dbResp.ok && (dbResp.status === 206 || dbResp.status === 200)) {
-              let headText = '';
-              if (dbResp.body && typeof dbResp.body.getReader === 'function') {
-                const reader = dbResp.body.getReader();
-                const decoder = new TextDecoder('utf-8');
-                while (headText.length < 1024) {
-                  const { value, done } = await reader.read();
-                  if (done) break;
-                  if (value) headText += decoder.decode(value, { stream: true });
-                }
-                try { await reader.cancel(); } catch (_) {}
-                if (ctrl) ctrl.abort();
-              } else {
-                headText = (await dbResp.text()).slice(0, 1024);
-              }
-              const tsMatch = headText.match(/window\.QUIZ_BUILD_TIMESTAMP\s*=\s*["']([^"']+)["']/);
-              if (tsMatch && tsMatch[1]) {
-                const candidateTs = tsMatch[1].trim();
-                if (candidateTs && candidateTs !== localTs) {
-                  remoteBuildTs = candidateTs;
-                }
-              }
-            }
-          } finally {
-            if (timer) clearTimeout(timer);
-          }
-        }
-      } catch (_) {}
-
-      const swUpdated = (remoteSwVer !== null) && (
-        remoteSwVer > APP_CLIENT_SW_VERSION ||
-        (bootSwVersion !== null && remoteSwVer > bootSwVersion)
-      );
-
-      if (swUpdated || remoteBuildTs) {
+      const localTs = window.QUIZ_BUILD_TIMESTAMP || '';
+      const [html, data] = await Promise.all([
+        readUpdatePrefix('./index.html', 2048),
+        localTs ? readUpdatePrefix('./quiz-data-offline.js', 1024) : ''
+      ]);
+      const remoteAppVersion = Number(html.match(/<meta name="quiz-app-version" content="(\d+)"/)?.[1] || 0);
+      const remoteBuildTs = data.match(/window\.QUIZ_BUILD_TIMESTAMP\s*=\s*["']([^"']+)["']/)?.[1] || '';
+      if (remoteAppVersion > appVersion || remoteBuildTs > localTs) {
         showUpdatePrompt({
-          remoteSwVer: remoteSwVer,
-          remoteBuildTs: remoteBuildTs
+          remoteAppVersion: remoteAppVersion > appVersion ? remoteAppVersion : null,
+          remoteBuildTs: remoteBuildTs > localTs ? remoteBuildTs : ''
         });
       }
     } finally {

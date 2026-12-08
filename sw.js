@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v279';
+const CACHE_NAME = 'ple-cc-quiz-practice-v280';
 const GYM_BADGE_REGIONS = ['kanto', 'johto', 'hoenn', 'sinnoh', 'unova', 'kalos', 'alola', 'galar', 'paldea'];
 const CHAOS_PURPLE_ASSETS = [
   ...Array.from({ length: 34 }, (_, i) => `./assets/chaos_purple/battle_platforms/plat_${String(i).padStart(3, '0')}.png`),
@@ -224,7 +224,7 @@ self.addEventListener('activate', (e) => {
     caches.keys().then((keys) => {
       return Promise.all(
         keys.map((key) => {
-          if (key !== CACHE_NAME) {
+          if (key.startsWith('ple-cc-quiz-practice-v') && key !== CACHE_NAME) {
             console.log('[SW] Deleting old cache:', key);
             return caches.delete(key);
           }
@@ -237,12 +237,15 @@ self.addEventListener('activate', (e) => {
 
 // Network-First for HTML and JS to ensure fresh Google Sheet data
 self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
+  const request = e.request;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope) ||
+      request.cache === 'no-store' || request.headers.has('Range')) return;
+  const url = new URL(request.url);
   const isCodeOrData = url.pathname.endsWith('.html') || url.pathname.endsWith('.js') || url.pathname.endsWith('/') || url.pathname.endsWith('.json');
 
   if (isCodeOrData) {
     e.respondWith(
-      fetch(e.request)
+      fetch(request, { cache: 'no-cache' })
         .then((networkRes) => {
           if (networkRes && networkRes.status === 200) {
             try {
