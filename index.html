@@ -13773,7 +13773,7 @@ function getExamHistoryStorageKey() {
 
 function sendGasPostRequest(payload) {
 
-  if (['addQuestion','updateQuestion','moveQuestion','deleteQuestion','questionHistory','undoQuestion'].includes(payload.action)) {
+  if (['addQuestion','updateQuestion','moveQuestion','deleteQuestion','questionHistory','questionHistoryDetail','undoQuestion'].includes(payload.action)) {
     return sendQuestionAdminRequest(payload);
   }
   if (!window.QUIZ_GAS_WEBAPP_URL) return Promise.resolve({success:false,offline:true});
@@ -29587,7 +29587,7 @@ updateDbTimestampUI();
 // AUTO-UPDATE & FORCE-REFRESH VERSION GUARD
 // ═══════════════════════════════════════════════════════════════
 (function() {
-  const APP_CLIENT_SW_VERSION = 272;
+  const APP_CLIENT_SW_VERSION = 273;
   const CHECK_INTERVAL_MS = 180000; // 3 minutes
   const MIN_CHECK_GAP_MS = 25000;
 

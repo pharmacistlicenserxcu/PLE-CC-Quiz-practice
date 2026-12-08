@@ -42,6 +42,37 @@ async function openQuestionHistory() {
         pre.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere';
         pre.textContent = ['รหัสข้อสอบ '+uuid,parent && 'ย้อนรายการ '+parent,'ก่อนเปลี่ยน',before || '—','หลังเปลี่ยน',after || '—'].filter(Boolean).join('\n');
         details.append(pre);
+        let detailLoaded = false;
+        details.ontoggle = async () => {
+          if (!details.open || detailLoaded) return;
+          detailLoaded = true;
+          try {
+            const snapshots = await sendQuestionAdminRequest({action:'questionHistoryDetail',event:id});
+            const content = document.createDocumentFragment();
+            for (const [label,cells] of [['ก่อนเปลี่ยน',snapshots.before],['หลังเปลี่ยน',snapshots.after]]) {
+              const heading = document.createElement('h4');
+              heading.textContent = label;
+              content.append(heading);
+              for (const cell of cells || []) {
+                const line = document.createElement('div');
+                line.style.whiteSpace = 'pre-wrap';
+                line.textContent = [cell.label,cell.text,cell.note].filter(Boolean).join(' · ');
+                content.append(line);
+                if (cell.image && /^https:\/\//i.test(cell.image)) {
+                  const image = document.createElement('img');
+                  image.src = cell.image;
+                  image.alt = cell.label;
+                  image.referrerPolicy = 'no-referrer';
+                  image.style.cssText = 'max-width:100%;max-height:300px';
+                  content.append(image);
+                }
+              }
+            }
+            const metadata = document.createElement('div');
+            metadata.textContent = ['รหัสข้อสอบ '+uuid,parent && 'ย้อนรายการ '+parent].filter(Boolean).join(' · ');
+            pre.replaceChildren(metadata,content);
+          } catch (e) { detailLoaded = false; showToast(e.message); }
+        };
         if (eligible) {
           const undo = document.createElement('button');
           undo.textContent = 'ย้อนรายการ';

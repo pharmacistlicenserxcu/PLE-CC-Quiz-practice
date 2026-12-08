@@ -1,4 +1,4 @@
-const QUESTION_ADMIN_ACTIONS = ['addQuestion','updateQuestion','moveQuestion','deleteQuestion','questionHistory','undoQuestion'];
+const QUESTION_ADMIN_ACTIONS = ['addQuestion','updateQuestion','moveQuestion','deleteQuestion','questionHistory','questionHistoryDetail','undoQuestion'];
 
 function questionAdmin_(data) {
   if (!['admin','maxnum'].includes(data.username)) throw Error('เฉพาะ Admin เท่านั้น');
@@ -18,9 +18,14 @@ function questionAdmin_(data) {
     const events = log.getDataRange().getValues().slice(1);
     if (data.action === 'questionHistory') {
       const latest = new Map(events.map(e=>[e[4],e[0]]));
-      const matching = events.reverse().filter(e => e.slice(0,6).join(' ').toLowerCase().includes(String(data.search || '').toLowerCase()));
+      const matching = events.reverse().filter(e => e.slice(0,8).join(' ').toLowerCase().includes(String(data.search || '').toLowerCase()));
       const offset = Math.max(0, Number(data.offset) || 0);
       return {success:true,total:matching.length,rows:matching.slice(offset,offset+25).map(e=>[...e.slice(0,11),latest.get(e[4])===e[0] && e[9]==="done" && ["deleteQuestion","updateQuestion"].includes(e[3])])};
+    }
+    if (data.action === 'questionHistoryDetail') {
+      const event = events.find(row=>row[0]===data.event);
+      if (!event) throw Error('ไม่พบรายการ');
+      return {success:true,before:readQuestionSnapshot_(book,'Snapshot '+event[0]),after:readQuestionSnapshot_(book,'After '+event[0])};
     }
     if (data.action === 'undoQuestion') {
       const e = events.find(r => r[0] === data.event);
@@ -78,7 +83,7 @@ function questionAdmin_(data) {
   } finally { lock.releaseLock(); }
 }
 
-function normalizeQuestion_(v) { return String(v).replace(/<[^>]*>/g,'').replace(/\*\*/g,'').replace(/\s+/g,' ').trim(); }
+function normalizeQuestion_(v) { return String(v).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]*>/g,'').replace(/\*\*/g,'').replace(/\s+/g,' ').trim(); }
 function questionRange_(sheet,row) { return sheet.getRange(row,1,1,Math.max(sheet.getLastColumn(),19)); }
 function questionKey_(sheet,row,id) {
   const full = sheet.getRange(row+':'+row);
@@ -134,4 +139,24 @@ function finishQuestionEvent_(log,event,r) {
   SpreadsheetApp.flush();
   saveQuestionSnapshot_(log.getParent(),r,'After '+log.getRange(event,1).getValue());
   log.getRange(event,8,1,3).setValues([[questionPreview_(r).slice(0,48000),digestQuestion_(r),'done']]);
+}
+
+function readQuestionSnapshot_(book,title) {
+  const sheet = book.getSheetByName(title);
+  if (!sheet) return null;
+  const width = sheet.getLastColumn();
+  const headers = sheet.getRange(1,1,1,width).getDisplayValues()[0];
+  const range = sheet.getRange(2,1,1,width);
+  const values = range.getValues()[0], display = range.getDisplayValues()[0], notes = range.getNotes()[0];
+  const formulas = sheet.getRange(3,1,1,width).getNotes()[0];
+  return values.map((value,i)=>{
+    let image = '';
+    if (value && value.valueType === SpreadsheetApp.ValueType.IMAGE) image = value.getContentUrl();
+    if (!image && /รูป|image/i.test(headers[i])) {
+      const match = String(formulas[i] || '').match(/IMAGE\(\s*"([^"]+)"/i);
+      const url = match ? match[1] : (notes[i] || display[i]);
+      if (/^https:\/\//i.test(url)) image = url;
+    }
+    return {label:headers[i] || String(i+1),text:formulas[i] || display[i],note:notes[i],image};
+  }).filter(cell=>cell.text || cell.note || cell.image);
 }

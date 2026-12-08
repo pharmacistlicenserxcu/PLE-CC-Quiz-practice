@@ -709,43 +709,10 @@ function writeQuestion_(data) {
       }
 
       const colMap = resolveSheetColumnMap_(targetSheet);
-      const lastCol = Math.max(targetSheet.getLastColumn(), 19);
-      const oldValues = targetSheet.getRange(rowNum, 1, 1, lastCol).getValues()[0];
-
-      // บันทึกลง Log_Question_Edits (Audit Trail)
-      let logSheet = ss.getSheetByName('Log_Question_Edits');
-      if (!logSheet) {
-        logSheet = ss.insertSheet('Log_Question_Edits');
-        logSheet.appendRow([
-          "Timestamp (เวลาไทย)", "Editor", "Question ID", "Sheet Name", "Row Number",
-          "Old Question", "New Question", "Old Answer", "New Answer",
-          "Old Explanation", "New Explanation", "Status"
-        ]);
-        logSheet.getRange(1, 1, 1, 12).setFontWeight("bold").setBackground("#1e3a8a").setFontColor("#ffffff");
-        logSheet.setFrozenRows(1);
-      }
-
-      const thaiTimestamp = Utilities.formatDate(new Date(), "Asia/Bangkok", "dd/MM/yyyy HH:mm:ss");
-      const editor = String(data.editorName || 'Admin');
       const newCaseContext = String(data.caseContext || data.caseStem || '').replace(/\*\*/g, '').trim();
       const newQuestion = String(data.question || '').replace(/\*\*/g, '').trim();
       const newAns = parseInt(data.correctAnswer != null ? data.correctAnswer : data.answer, 10) || 1;
       const newExplanation = String(data.explanation || '').replace(/\*\*/g, '').replace(/<br\s*\/?>/gi, '\n').trim();
-
-      logSheet.appendRow([
-        thaiTimestamp,
-        editor,
-        qId,
-        sheetName,
-        rowNum,
-        String(oldValues[colMap.question - 1] || '').substring(0, 200),
-        newQuestion.substring(0, 200),
-        String(oldValues[colMap.answer - 1] || ''),
-        String(newAns),
-        String(oldValues[colMap.explanation - 1] || '').substring(0, 200),
-        newExplanation.substring(0, 200),
-        "Updated"
-      ]);
 
       const choices = Array.isArray(data.choices) ? data.choices : [];
       const cleanChoices = choices.map(c => String(c || '').replace(/\*\*/g, '').trim());
@@ -923,26 +890,6 @@ function writeQuestion_(data) {
         try { targetSheet.getRange(actualRow, 11).setNote(aImg); } catch(e) {}
       }
 
-      // บันทึกลง Audit Trail
-      let logSheet = ss.getSheetByName('Log_Question_Edits');
-      if (logSheet) {
-        const thaiTimestamp = Utilities.formatDate(new Date(), "Asia/Bangkok", "dd/MM/yyyy HH:mm:ss");
-        logSheet.appendRow([
-          thaiTimestamp,
-          String(data.editorName || 'Admin'),
-          newQId,
-          sheetName,
-          actualRow,
-          "-",
-          newQuestion.substring(0, 200),
-          "-",
-          String(newAns),
-          "-",
-          newExplanation.substring(0, 200),
-          "Created"
-        ]);
-      }
-
       return jsonResponse_({
         success: true,
         message: `เพิ่มข้อสอบใหม่ลงในหมวด ${sheetName} แถวที่ ${actualRow} สำเร็จแล้ว`,
@@ -1032,25 +979,6 @@ function writeQuestion_(data) {
         try {
           sourceSheet.getRange(sourceRowNum, sourceColMap.question).setValue(`[ย้ายไป ${newQId}] ${moveData.question}`);
         } catch (e) {}
-      }
-
-      let logSheet = ss.getSheetByName('Log_Question_Edits');
-      if (logSheet) {
-        const thaiTimestamp = Utilities.formatDate(new Date(), "Asia/Bangkok", "dd/MM/yyyy HH:mm:ss");
-        logSheet.appendRow([
-          thaiTimestamp,
-          String(data.editorName || 'Admin'),
-          qId + ' -> ' + newQId,
-          targetSheetName,
-          newRowNum,
-          String(oldVals[sourceColMap.question - 1] || '').substring(0, 150),
-          moveData.question.substring(0, 150),
-          String(oldVals[sourceColMap.answer - 1] || ''),
-          String(moveData.answer),
-          String(oldVals[sourceColMap.explanation - 1] || '').substring(0, 150),
-          moveData.explanation.substring(0, 150),
-          'Moved to ' + targetSheetName
-        ]);
       }
 
       return jsonResponse_({
