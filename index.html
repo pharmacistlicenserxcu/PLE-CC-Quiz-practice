@@ -8811,6 +8811,17 @@
   </style>
 
   <link rel="stylesheet" href="assets/pokemon-mode.css">
+<style>
+#resumeExamButton[hidden], #submitExamTop[hidden], #examStarButton[hidden] { display:none !important; }
+.quiz-ink-quick-actions { margin-left:auto; justify-content:flex-end; }
+#quizInkPadSheet, #quizInkSurfacePad, #quizInkPadSheet .quiz-ink-pad-header { background:#fff; border:0; box-shadow:none; }
+#quizInkPadSheet .quiz-ink-pad-header { justify-content:flex-end; }
+.reset-note-menu { font-size:13px; }
+.reset-note-menu summary { cursor:pointer; }
+#browseQuestionMap { max-width:min(36rem,92vw); max-height:80vh; border:1px solid var(--border); border-radius:12px; }
+#browseMapGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(42px,1fr)); gap:6px; width:min(30rem,80vw); }
+#examStarButton[aria-pressed="true"] { color:#a16207; }
+</style>
 </head>
 
 <body>
@@ -8983,6 +8994,7 @@
   <!-- ══ LOBBY VIEW ══ -->
 
   <div id="lobbyView" style="display:none;">
+    <button class="icon-btn" id="resumeExamButton" hidden onclick="resumeSimulatedExam()">ทำข้อสอบต่อ</button>
 
     <div class="lobby-header">
 
@@ -9498,6 +9510,7 @@
 
       <!-- Live Sticky Countdown Timer -->
 
+      <button class="icon-btn" id="submitExamTop" hidden onclick="submitExamModeWholeSession()">ส่งข้อสอบ</button>
       <div class="timer-chip" id="quizTimerChip" style="display:none;" title="เวลานับถอยหลัง">
 
         <span id="quizTimerIcon">⏱️</span>
@@ -10070,21 +10083,17 @@
         <div class="quiz-ink-toolbar-row">
           <div class="quiz-ink-group">
             <div class="quiz-ink-segmented" role="group" aria-label="โหมดปากกา">
-              <button type="button" class="ink-tool-btn" id="inkToolHand" onclick="setQuizInkTool('hand')" title="เลื่อนหน้าจอและเลือกคำตอบ (Apple Pencil เขียนได้ทันที)">
+              <button type="button" class="ink-tool-btn" id="inkToolHand" aria-label="เลื่อน" onclick="setQuizInkTool('hand')" title="เลื่อนหน้าจอและเลือกคำตอบ (Apple Pencil เขียนได้ทันที)">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
-                <span>เลื่อน</span>
               </button>
-              <button type="button" class="ink-tool-btn active" id="inkToolPen" onclick="setQuizInkTool('pen')" title="ปากกา">
+              <button type="button" class="ink-tool-btn active" id="inkToolPen" aria-label="ปากกา" onclick="setQuizInkTool('pen')" title="ปากกา">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                <span>ปากกา</span>
               </button>
-              <button type="button" class="ink-tool-btn" id="inkToolHighlighter" onclick="setQuizInkTool('highlighter')" title="ปากกาไฮไลต์">
+              <button type="button" class="ink-tool-btn" id="inkToolHighlighter" aria-label="ไฮไลต์" onclick="setQuizInkTool('highlighter')" title="ปากกาไฮไลต์">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
-                <span>ไฮไลต์</span>
               </button>
-              <button type="button" class="ink-tool-btn" id="inkToolEraser" onclick="setQuizInkTool('eraser')" title="ยางลบ">
+              <button type="button" class="ink-tool-btn" id="inkToolEraser" aria-label="ยางลบ" onclick="setQuizInkTool('eraser')" title="ยางลบ">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
-                <span>ยางลบ</span>
               </button>
             </div>
 
@@ -10127,7 +10136,7 @@
             </div>
           </div>
 
-          <div class="quiz-ink-group">
+          <div class="quiz-ink-group quiz-ink-quick-actions">
             <button type="button" class="ink-tool-btn outlined" id="btnInkUndo" onclick="undoQuizInk()" title="ย้อนกลับ" disabled>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
             </button>
@@ -10137,9 +10146,8 @@
             <button type="button" class="ink-tool-btn outlined" id="btnInkVisibility" onclick="toggleQuizInkVisibility()" title="ซ่อนหรือแสดงเส้น">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
             </button>
-            <button type="button" class="ink-tool-btn outlined" id="btnInkAddSpace" onclick="addQuizInkSpace()" title="เพิ่มพื้นที่กระดาษทดด้านล่าง">
+            <button type="button" class="ink-tool-btn outlined" id="btnInkAddSpace" onclick="addQuizInkSpace()" title="Add space" aria-label="Add space">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-              <span>เพิ่มกระดาษ</span>
             </button>
           </div>
         </div>
@@ -10147,13 +10155,11 @@
         <div class="quiz-ink-toolbar-row" style="padding-top:4px; border-top:1px solid var(--border);">
           <span class="ink-status-meta" id="inkPersistBadge">บันทึกในเครื่อง</span>
           <div class="quiz-ink-group">
-            <button type="button" class="ink-tool-btn danger" id="btnInkClearOne" onclick="clearCurrentQuestionInk()" title="ลบโน้ตเฉพาะข้อนี้">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-              <span>ลบข้อนี้</span>
-            </button>
-            <button type="button" class="ink-tool-btn danger" id="btnInkClearAll" onclick="clearAllQuizInkForMode()" title="ลบโน้ตทั้งหมดในโหมดนี้">
-              <span>ลบทั้งหมด</span>
-            </button>
+            <details class="reset-note-menu">
+              <summary>Reset note</summary>
+              <button type="button" id="btnInkClearOne" onclick="if (confirm('Reset notes for this question?')) clearCurrentQuestionInk()">This question</button>
+              <button type="button" id="btnInkClearAll" onclick="clearAllQuizInkForMode()">All questions</button>
+            </details>
             <div class="quiz-ink-divider"></div>
             <button type="button" class="ink-tool-btn" onclick="toggleQuizNoteMode(false)" title="ปิดแถบเครื่องมือ">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -10178,6 +10184,7 @@
 
           <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
 
+            <button class="icon-btn" id="examStarButton" hidden onclick="toggleExamStar()" aria-label="ติดดาวข้อนี้" aria-pressed="false">☆</button>
             <button class="btn-note-card" id="btnToggleQuizNote" onclick="toggleQuizNoteMode()" title="เปิดกระดาษทดและปากกา (คีย์ลัด N)">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
               <span class="note-btn-label">Note</span>
@@ -10348,11 +10355,7 @@
         <!-- Unified Full-Width Scratchpad Sheet (Spans beneath both Question & Choices in 1-col & 2-col) -->
         <div class="quiz-ink-pad-sheet" id="quizInkPadSheet" style="display:none;">
           <div class="quiz-ink-pad-header">
-            <span>กระดาษทด</span>
-            <div class="quiz-ink-pad-actions">
-              <button type="button" class="quiz-ink-pad-btn" id="btnPadShrink" onclick="shrinkQuizInkSpace()">ลดพื้นที่</button>
-              <button type="button" class="quiz-ink-pad-btn" id="btnPadGrow" onclick="addQuizInkSpace()">+ เพิ่มพื้นที่</button>
-            </div>
+            <button type="button" class="quiz-ink-pad-btn" id="btnPadGrow" onclick="addQuizInkSpace()">+ Add space</button>
           </div>
           <div class="quiz-ink-surface quiz-ink-pad-surface" id="quizInkSurfacePad" data-surface="pad">
             <canvas class="quiz-ink-canvas" id="quizInkCanvasPad"></canvas>
@@ -10362,7 +10365,7 @@
         <div class="quiz-ink-sheet-trigger visible" id="quizInkSheetTrigger">
           <button type="button" class="quiz-ink-add-sheet-btn" onclick="addQuizInkSpace()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-            <span>เพิ่มกระดาษทดด้านล่าง</span>
+            <span>Add space</span>
           </button>
         </div>
 
@@ -10716,6 +10719,7 @@
 
       <div class="topbar-right" style="display:flex; align-items:center; gap:8px;">
 
+        <button type="button" class="icon-btn" onclick="openBrowseMap()" aria-label="ผังข้อสอบ" title="ผังข้อสอบ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
         <button id="historyOpen" hidden onclick="openQuestionHistory()">ประวัติการแก้ไข</button>
         <button type="button" class="browse-admin-toggle-btn" id="btnToggleBrowseAdmin" onclick="toggleBrowseAdminMode()" style="display:none;" title="เปิด/ปิด โหมด Admin สำหรับเพิ่ม/แทรก/ลบข้อสอบ">🛠️ โหมด Admin</button>
 
@@ -15712,6 +15716,9 @@ function updateLobbyAdminUI() {
 
 
 function showLobby() {
+  saveSimulatedExam();
+  stopQuizCountdownTimer();
+  document.getElementById("resumeExamButton").hidden = !readSimulatedExam();
 
   if (typeof clearSimExamInkSession === 'function') clearSimExamInkSession();
   if (typeof toggleQuizNoteMode === 'function') toggleQuizNoteMode(false);
@@ -15941,6 +15948,8 @@ function cleanChoiceString(text) {
 let quizCountdownTimer = null;
 
 let quizRemainingSeconds = 0;
+let simulatedExamStars = {};
+let simulatedExamSnapshot = null;
 
 let quizTimerTotalSeconds = 0;
 
@@ -15957,6 +15966,7 @@ function startQuizCountdownTimer(seconds) {
   quizRemainingSeconds = seconds || 0;
 
   quizSessionStartTime = Date.now();
+  saveSimulatedExam();
 
 
 
@@ -15989,6 +15999,7 @@ function startQuizCountdownTimer(seconds) {
   quizCountdownTimer = setInterval(() => {
 
     quizRemainingSeconds--;
+    if (quizRemainingSeconds > 0) saveSimulatedExam();
 
     updateQuizTimerDisplay();
 
@@ -19587,11 +19598,23 @@ function onQuizExamYearFilterChange() {
 function startQuizWithQuestions(qs, titleText, options = {}) {
   const skipRestore = !!(options && options.skipRestore);
   if (appQuizMode === 'exam' && typeof resetSimExamInkSession === 'function') {
-    resetSimExamInkSession();
+    if (!options.resumeExam) {
+      stopQuizCountdownTimer();
+      quizRemainingSeconds = 0;
+      quizTimerTotalSeconds = 0;
+      resetSimExamInkSession();
+    }
   }
   activeQuizQuestions = qs.slice();
   currentQuestionIndex = 0;
-  userAnswersExamMode = {};
+  const resume = options.resumeExam;
+  userAnswersExamMode = resume?.answers || {};
+  simulatedExamStars = resume?.stars || {};
+  simulatedExamSnapshot = appQuizMode === 'exam' ? (resume || {
+    questions: qs, title: titleText, category: currentCategory, remaining: 0
+  }) : null;
+  if (resume) currentQuestionIndex = Math.min(resume.index, qs.length - 1);
+  document.getElementById('submitExamTop').hidden = appQuizMode !== 'exam';
   selectedChoiceIndex = null;
   isAnswerSubmitted = false;
   scrollUserAnswers = {};
@@ -21310,6 +21333,8 @@ function updateSingleScrollCardDOM(qIdx) {
 // ─── RENDER QUESTION ───
 
 function renderCurrentQuestion(direction) {
+  updateExamStarButton();
+  saveSimulatedExam();
   if (currentQuestionIndex < activeQuizQuestions.length &&
       typeof battleState !== 'undefined' && battleState.enabled && appQuizMode !== 'exam') {
     return preservePokemonScroll(() => renderQuizQuestion(direction));
@@ -21638,6 +21663,7 @@ function selectChoice(choiceNum) {
   if (appQuizMode === 'exam') {
 
     userAnswersExamMode[currentQuestionIndex] = choiceNum;
+    saveSimulatedExam();
 
   }
 
@@ -21845,23 +21871,13 @@ function submitAnswerPracticeMode() {
 
 function submitExamModeWholeSession(isTimeout = false) {
 
-  stopQuizCountdownTimer();
-
   const answeredCount = Object.keys(userAnswersExamMode).length;
-
-  const total = activeQuizQuestions.length;
-
-  if (!isTimeout && answeredCount < total) {
-
-    if (!confirm(`คุณยังทำข้อสอบไม่ครบ (ตอบไปแล้ว ${answeredCount}/${total} ข้อ) ต้องการส่งข้อสอบและตรวจผลคะแนนหรือไม่?`)) {
-
-      return;
-
-    }
-
-  }
-
-
+  const unanswered = activeQuizQuestions.length - answeredCount;
+  if (!isTimeout && !confirm(`ยังไม่ได้ตอบ ${unanswered} ข้อ ต้องการส่งข้อสอบหรือไม่?`)) return;
+  stopQuizCountdownTimer();
+  simulatedExamSnapshot = null;
+  try { localStorage.removeItem(simulatedExamStorageKey()); } catch (_) {}
+  document.getElementById('resumeExamButton').hidden = true;
 
   // Grade exam session
 
@@ -21955,7 +21971,7 @@ function renderExamPalette() {
 
       <button class="palette-btn ${isCurrent ? 'current' : ''} ${isAnswered ? 'answered' : ''}" onclick="jumpToExamQuestion(${i})" title="ข้อ ${i + 1}${isAnswered ? ' (ตอบแล้ว)' : ''}">
 
-        ${i + 1}
+        ${i + 1}${simulatedExamStars[i] ? " ★" : ""}
 
       </button>`;
 
@@ -28691,6 +28707,14 @@ updateDbTimestampUI();
     } catch (e) {}
   }
 
+  window.exportSimulatedExamInk = () => Object.fromEntries(simExamNotesMap);
+  window.restoreSimulatedExamInk = (notes) => {
+    currentSimInkSessionId = 'sim_' + Date.now();
+    simExamNotesMap.clear();
+    inkHistoryByQId.clear();
+    for (const [key, value] of Object.entries(notes || {})) simExamNotesMap.set(key, value);
+  };
+
   window.resetSimExamInkSession = function() {
     currentSimInkSessionId = 'sim_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
     simExamNotesMap.clear();
@@ -28729,6 +28753,7 @@ updateDbTimestampUI();
         simExamNotesMap.set(qId, cloneNoteDoc(doc));
       }
       persistSimSessionStorage();
+      saveSimulatedExam();
     } else {
       persistPracticeNoteToDb(qId, doc);
     }
@@ -29484,12 +29509,12 @@ updateDbTimestampUI();
       if (typeof showToast === 'function') showToast('ยังไม่มีโน้ตที่บันทึกไว้ในโหมดนี้');
       return;
     }
-    const label = scope === 'exam' ? 'ในรอบสอบจำลองนี้' : 'ที่บันทึกไว้ในเครื่อง (โหมดฝึกทำ)';
-    if (!confirm(`ต้องการลบโน้ตทั้งหมด ${nonEmptyCount} ข้อ ${label} หรือไม่\n(การกระทำนี้ไม่สามารถกู้คืนได้)`)) {
+    if (!confirm('Reset notes for all questions in this mode?')) {
       return;
     }
     if (scope === 'exam') {
       simExamNotesMap.clear();
+      saveSimulatedExam();
       try { sessionStorage.removeItem(SIM_SESSION_STORAGE_KEY); } catch (e) {}
     } else {
       await clearAllPracticeNotesFromDb();
@@ -29587,7 +29612,7 @@ updateDbTimestampUI();
 // AUTO-UPDATE & FORCE-REFRESH VERSION GUARD
 // ═══════════════════════════════════════════════════════════════
 (function() {
-  const APP_CLIENT_SW_VERSION = 273;
+  const APP_CLIENT_SW_VERSION = 274;
   const CHECK_INTERVAL_MS = 180000; // 3 minutes
   const MIN_CHECK_GAP_MS = 25000;
 
@@ -29809,6 +29834,104 @@ updateDbTimestampUI();
   <section id="historyRows" aria-live="polite"></section>
   <button id="historyMore" hidden>ดูรายการถัดไป</button>
 </dialog>
+<dialog id="browseQuestionMap">
+  <form method="dialog"><button class="icon-btn" style="float:right" aria-label="ปิด">×</button></form>
+  <h2>ผังข้อสอบ</h2>
+  <div id="browseMapGrid"></div>
+</dialog>
+<script>
+function simulatedExamStorageKey() {
+  return 'ple_sim_exam_v1:' + (currentUser?.username || 'guest');
+}
+
+function readSimulatedExam() {
+  try {
+    const exam = JSON.parse(localStorage.getItem(simulatedExamStorageKey()));
+    return exam?.questions?.length && (exam.remaining > 0 || !exam.timed) ? exam : null;
+  } catch (_) { return null; }
+}
+
+function saveSimulatedExam() {
+  if (!simulatedExamSnapshot || appQuizMode !== 'exam' || currentAppMode !== 'quiz') return;
+  try {
+    localStorage.setItem(simulatedExamStorageKey(), JSON.stringify({
+      ...simulatedExamSnapshot,
+      answers: userAnswersExamMode,
+      stars: simulatedExamStars,
+      index: currentQuestionIndex,
+      remaining: quizRemainingSeconds,
+      timed: Boolean(quizTimerTotalSeconds),
+      notes: window.exportSimulatedExamInk?.()
+    }));
+  } catch (_) {}
+}
+
+function resumeSimulatedExam() {
+  const exam = readSimulatedExam();
+  if (!exam) return;
+  appQuizMode = 'exam';
+  currentCategory = exam.category;
+  quizRemainingSeconds = exam.remaining;
+  quizTimerTotalSeconds = exam.remaining;
+  window.restoreSimulatedExamInk?.(exam.notes);
+  startQuizWithQuestions(exam.questions, exam.title, { resumeExam: exam });
+  if (exam.timed) {
+    startQuizCountdownTimer(exam.remaining);
+  }
+}
+
+function updateExamStarButton() {
+  const button = document.getElementById('examStarButton');
+  const starred = Boolean(simulatedExamStars[currentQuestionIndex]);
+  button.hidden = appQuizMode !== 'exam';
+  button.textContent = starred ? '★' : '☆';
+  button.setAttribute('aria-pressed', String(starred));
+  button.setAttribute('aria-label', starred ? 'เอาดาวออก' : 'ติดดาวข้อนี้');
+}
+
+function toggleExamStar() {
+  if (appQuizMode !== 'exam') return;
+  if (simulatedExamStars[currentQuestionIndex]) delete simulatedExamStars[currentQuestionIndex];
+  else simulatedExamStars[currentQuestionIndex] = true;
+  updateExamStarButton();
+  renderExamPalette();
+  saveSimulatedExam();
+}
+
+function openBrowseMap() {
+  const dialog = document.getElementById('browseQuestionMap');
+  const grid = document.getElementById('browseMapGrid');
+  grid.replaceChildren(...browseFilteredList.map((question,index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'palette-btn';
+    button.textContent = index + 1;
+    button.title = question.question?.replace(/<[^>]*>/g,'').slice(0,120) || '';
+    button.onclick = () => {
+      dialog.close();
+      while (browseRenderedCount <= index) {
+        const previous = browseRenderedCount;
+        loadMoreBrowseQuestions();
+        if (browseRenderedCount <= previous) break;
+      }
+      const card = document.getElementById('browseCard_' + index);
+      if (card) {
+        card.tabIndex = -1;
+        card.focus({preventScroll:true});
+        card.scrollIntoView({block:'start'});
+      }
+    };
+    return button;
+  }));
+  if (!browseFilteredList.length) grid.textContent = 'ไม่พบข้อสอบ';
+  dialog.showModal();
+}
+
+window.addEventListener('pagehide', saveSimulatedExam);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') saveSimulatedExam();
+});
+</script>
 <script src="assets/question-history.js"></script>
 <script src="assets/pokemon-cloud.js"></script>
 <script src="assets/pokemon-mode.js"></script>
