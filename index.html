@@ -8812,7 +8812,7 @@
 
       <div style="display:flex; align-items:center; gap:5px;">
 
-                <div class="countdown-nav-pill" title="นับถอยหลัง D-DAY สอบใบประกอบวิชาชีพ (11 ธ.ค. 2569)">
+                <div class="countdown-nav-pill" title="นับถอยหลัง D-DAY สอบใบประกอบวิชาชีพ (12 ธ.ค. 2569 เวลา 14:00 น.)">
           <img id="navCountdownIcon" src="images/countdown/countdown_t24.png" alt="ไข่ตุ๋น" style="width:20px; height:24px; object-fit:contain; border-radius:3px;">
           <span id="navCountdownText" style="font-weight:700; font-size:11.5px; color:#c2410c; font-family:'IBM Plex Mono', monospace;">T-24 (11 ธ.ค.)</span>
         </div>
@@ -8955,7 +8955,7 @@
                   </span>
                   <span class="countdown-dday-target">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    <span>D-DAY: 11 ธันวาคม 2569 (08:30 น.)</span>
+                    <span>D-DAY: 12 ธันวาคม 2569 (14:00 น.)</span>
                   </span>
                 </div>
                 <div class="countdown-big-timer">
@@ -19402,10 +19402,12 @@ function startQuizWithQuestions(qs, titleText, options = {}) {
     wrongQuestions: []
   };
 
+  const preservedQuizMode = appQuizMode;
   currentAppMode = 'quiz';
-  // Ensure all setting / setup modals are completely closed
+  // Ensure all setting / setup modals are completely closed without clobbering exam mode
   if (typeof closeRandomModal === 'function') closeRandomModal();
   if (typeof closeQuizSetupModal === 'function') closeQuizSetupModal();
+  appQuizMode = preservedQuizMode;
   document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
 
   document.getElementById('lobbyView').style.display = 'none';
@@ -27734,9 +27736,11 @@ const PLE_COUNTDOWN_ROOSTER = [
   { tag: "T-6",  date: "2026-12-05", thaiDate: "5 ธ.ค. 2569", file: "countdown_t06.png", title: "Fighting ชูป้ายสู้", quote: "ชูป้าย Fighting ส่งพลังใจให้ทุกคน วันสอบใกล้เข้ามาแล้ว สู้สุดใจ! 🎌✨" },
   { tag: "T-5",  date: "2026-12-06", thaiDate: "6 ธ.ค. 2569", file: "countdown_t05.png", title: "เช็กใบสั่งยาและเคสคลินิก", quote: "ทบทวนการจ่ายยา ตรวจสอบ DRP และเคสผู้ป่วยให้เฉียบคม 💊🩺" },
   { tag: "T-4",  date: "2026-12-07", thaiDate: "7 ธ.ค. 2569", file: "countdown_t04.png", title: "ตรวจความพร้อมรอบด้าน", quote: "เช็ก Checklist ทุกวิชาว่าเก็บตกครบถ้วนแล้วหรือยัง 📋✔️" },
-  { tag: "T-3",  date: "2026-12-08", thaiDate: "8 ธ.ค. 2569", file: "countdown_t03.png", title: "จำลองสอบวันสุดท้าย", quote: "3 วันสุดท้าย ทบทวนประเด็นไฮไลต์ รักษาสุขภาพกายและใจให้พร้อมที่สุด 🧘‍♂️✨" },
-  { tag: "T-2",  date: "2026-12-10", thaiDate: "10 ธ.ค. 2569", file: "countdown_t02.png", title: "ใส่แว่นพร้อมลุย", quote: "วันพรุ่งนี้คือวันสำคัญ! เตรียมอุปกรณ์ บัตรประชาชน และความมั่นใจเต็มร้อย 👓👍" },
-  { tag: "D-DAY", date: "2026-12-11", thaiDate: "11 ธ.ค. 2569", file: "countdown_dday.png", title: "วันสอบใบประกอบวิชาชีพ", quote: "D-DAY! ก้าวเข้าสู่ห้องสอบด้วยความสง่างาม คว้าชัยชนะและใบประกอบวิชาชีพมาให้ได้! 🎓🎉" }
+  { tag: "T-4",  date: "2026-12-08", thaiDate: "8 ธ.ค. 2569", file: "countdown_t04.png", title: "ตรวจความพร้อมรอบด้าน", quote: "โค้งสุดท้ายแล้ว เช็ก Checklist ทุกวิชาว่าเก็บตกครบถ้วนหรือยัง 📋✔️" },
+  { tag: "T-3",  date: "2026-12-09", thaiDate: "9 ธ.ค. 2569", file: "countdown_t03.png", title: "จำลองสอบรอบสุดท้าย", quote: "3 วันสุดท้าย ทบทวนประเด็นไฮไลต์ รักษาสุขภาพกายและใจให้พร้อมที่สุด 🧘‍♂️✨" },
+  { tag: "T-2",  date: "2026-12-10", thaiDate: "10 ธ.ค. 2569", file: "countdown_t02.png", title: "เก็บตกจุดสำคัญ", quote: "อีก 2 วัน! ทบทวนสูตรคำนวณ กฎหมาย และจุดจำที่ออกบ่อยให้แม่นยำ 👓👍" },
+  { tag: "T-1",  date: "2026-12-11", thaiDate: "11 ธ.ค. 2569", file: "countdown_t02.png", title: "เตรียมพร้อมก่อนวันสอบ", quote: "พรุ่งนี้ 14:00 น. แล้ว! เตรียมบัตรประชาชน อุปกรณ์ และพักผ่อนให้เต็มที่ 👓👍" },
+  { tag: "D-DAY", date: "2026-12-12", thaiDate: "12 ธ.ค. 2569", file: "countdown_dday.png", title: "วันสอบใบประกอบวิชาชีพ (14:00 - 17:00 น.)", quote: "D-DAY! 13:30 น. พร้อมในห้องสอบ ก้าวเข้าสู่สนามสอบด้วยความมั่นใจ คว้าใบประกอบฯ มาให้ได้! 🎓🎉" }
 ];
 
 let pleLiveCountdownTimer = null;
@@ -27808,8 +27812,8 @@ function startLiveExamCountdown() {
 
   function tick() {
     const now = new Date();
-    // D-DAY Target: 11 December 2026, 08:30:00 Bangkok Time (UTC+7)
-    const target = new Date('2026-12-11T08:30:00+07:00');
+    // D-DAY Target: 12 December 2026, 14:00:00 Bangkok Time (UTC+7)
+    const target = new Date('2026-12-12T14:00:00+07:00');
     const diff = target - now;
 
     const elDays = document.getElementById('cdDays');
