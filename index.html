@@ -8382,6 +8382,242 @@
       .pokemon-save-notice-actions { padding: 8px 16px 16px; }
       .pokemon-save-notice-actions button { flex:1 1 100%; min-height:44px; }
     }
+    /* ════ GOODNOTES-STYLE SCRATCHPAD & INK ANNOTATION ════ */
+    body.pokemon-mode-active #cardPracticeViewport .quiz-ink-toolbar-wrap {
+      display: none !important;
+    }
+
+    .btn-note-card {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 28px; padding: 0 9px; border: 1px solid var(--border); border-radius: 7px;
+      background: var(--card); color: var(--ink-soft); font-family: inherit;
+      font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.16s ease;
+      position: relative; flex-shrink: 0; user-select: none;
+    }
+    .btn-note-card:hover {
+      border-color: #2563eb; color: #1d4ed8; background: #eff6ff; transform: translateY(-1px);
+    }
+    .btn-note-card.active {
+      background: #2563eb; color: #ffffff; border-color: #1d4ed8;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+    }
+    .btn-note-card .note-has-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: #ef4444;
+      box-shadow: 0 0 0 1.5px #fff; flex-shrink: 0;
+    }
+    .btn-note-card.active .note-has-dot {
+      background: #fde047; box-shadow: 0 0 0 1.5px #1d4ed8;
+    }
+    [data-theme="dark"] .btn-note-card:hover {
+      background: rgba(37, 99, 235, 0.2); color: #93c5fd; border-color: #3b82f6;
+    }
+
+    .quiz-ink-toolbar-wrap {
+      width: 100%; max-width: 720px; margin: 0 auto 10px;
+      position: sticky; top: 6px; z-index: 45;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid #cbd5e1; border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+      padding: 8px 10px; display: none; flex-direction: column; gap: 7px;
+      box-sizing: border-box;
+    }
+    .quiz-ink-toolbar-wrap.show { display: flex; }
+    body.quiz-split-mode .quiz-ink-toolbar-wrap {
+      max-width: min(1200px, 96vw) !important;
+    }
+    [data-theme="dark"] .quiz-ink-toolbar-wrap {
+      background: rgba(15, 23, 42, 0.94); border-color: #334155;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .quiz-ink-toolbar-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 6px;
+    }
+    .quiz-ink-group {
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    .quiz-ink-divider {
+      width: 1px; height: 22px; background: var(--border); margin: 0 2px; flex-shrink: 0;
+    }
+    .ink-tool-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      min-height: 32px; padding: 4px 9px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: all 0.14s ease; user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    .ink-tool-btn:hover:not(:disabled) { border-color: #3b82f6; background: rgba(59, 130, 246, 0.08); }
+    .ink-tool-btn.active {
+      background: #1d4ed8; color: #ffffff; border-color: #1e40af;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.28);
+    }
+    .ink-tool-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .ink-tool-btn.danger:hover:not(:disabled) {
+      border-color: #ef4444; background: #fef2f2; color: #dc2626;
+    }
+    [data-theme="dark"] .ink-tool-btn.danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.16); color: #fca5a5;
+    }
+
+    .ink-color-dot-btn {
+      width: 28px; height: 28px; border-radius: 50%; border: 2.5px solid transparent;
+      padding: 2px; background: transparent; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .ink-color-dot-btn span {
+      width: 18px; height: 18px; border-radius: 50%; display: block;
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15);
+    }
+    .ink-color-dot-btn.active {
+      border-color: #2563eb; transform: scale(1.1);
+      background: rgba(37, 99, 235, 0.1);
+    }
+
+    .ink-size-control {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 9px; padding: 3px 8px; min-height: 32px;
+    }
+    .ink-size-preview-wrap {
+      width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .ink-size-preview-dot {
+      border-radius: 50%; display: block; transition: all 0.1s ease;
+    }
+    .ink-size-preset {
+      border: 1px solid var(--border); background: var(--card); color: var(--ink-soft);
+      border-radius: 6px; font-size: 10.5px; font-weight: 800; padding: 2px 6px;
+      cursor: pointer; font-family: 'IBM Plex Mono', monospace;
+    }
+    .ink-size-preset.active {
+      background: #2563eb; color: #fff; border-color: #1d4ed8;
+    }
+    .ink-size-slider {
+      width: 78px; accent-color: #2563eb; cursor: pointer; margin: 0;
+    }
+    .ink-size-val {
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
+      color: var(--ink-soft); min-width: 28px; text-align: right;
+    }
+
+    .ink-persist-badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0;
+      white-space: nowrap;
+    }
+    .ink-persist-badge.session-only {
+      background: #fffbeb; color: #b45309; border-color: #fde68a;
+    }
+    [data-theme="dark"] .ink-persist-badge {
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35);
+    }
+    [data-theme="dark"] .ink-persist-badge.session-only {
+      background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    /* Ink Surface & Canvas Layer */
+    .quiz-ink-surface {
+      position: relative;
+      width: 100%;
+    }
+    .quiz-ink-surface.ink-draw-active {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .quiz-ink-canvas {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 10px;
+    }
+    .quiz-ink-surface.ink-draw-active .quiz-ink-canvas {
+      pointer-events: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .quiz-ink-surface.ink-eraser-active .quiz-ink-canvas {
+      cursor: none;
+    }
+
+    .quiz-ink-eraser-cursor {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      border: 2px solid #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+
+    /* Expandable GoodNotes Dot-Grid Scratchpad Paper */
+    .quiz-ink-pad {
+      position: relative;
+      margin-top: 10px;
+      border: 1.5px dashed #93c5fd;
+      border-radius: 12px;
+      background-color: #fdfefe;
+      background-image: radial-gradient(#cbd5e1 1.15px, transparent 1.15px);
+      background-size: 18px 18px;
+      min-height: 0;
+      box-sizing: border-box;
+      transition: background-color 0.2s ease;
+    }
+    [data-theme="dark"] .quiz-ink-pad {
+      background-color: #0f172a;
+      background-image: radial-gradient(#334155 1.15px, transparent 1.15px);
+      border-color: #1e40af;
+    }
+    .quiz-ink-pad-controls {
+      position: relative;
+      z-index: 5;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 10px;
+      font-size: 11px; font-weight: 700; color: #64748b;
+      border-bottom: 1px dashed rgba(148, 163, 184, 0.35);
+      pointer-events: auto;
+    }
+    .quiz-ink-pad-btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--ink-soft);
+      border-radius: 6px; padding: 2px 8px; font-size: 11px; font-weight: 700;
+      cursor: pointer; font-family: inherit;
+    }
+    .quiz-ink-pad-btn:hover { border-color: #2563eb; color: #2563eb; }
+
+    /* Quick bottom Add-Space strip inside surface when Note toolbar is open */
+    .quiz-ink-inline-add-bar {
+      position: relative; z-index: 5;
+      display: none; justify-content: center; margin-top: 8px;
+      pointer-events: auto;
+    }
+    body.quiz-note-open .quiz-ink-inline-add-bar {
+      display: flex;
+    }
+    .quiz-ink-inline-add-btn {
+      border: 1px dashed #93c5fd; background: rgba(239, 246, 255, 0.65);
+      color: #1d4ed8; border-radius: 999px; padding: 4px 12px;
+      font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .quiz-ink-inline-add-btn:hover {
+      background: #dbeafe; border-style: solid;
+    }
+    [data-theme="dark"] .quiz-ink-inline-add-btn {
+      background: rgba(30, 58, 138, 0.25); color: #93c5fd; border-color: #2563eb;
+    }
+
+    @media (max-width: 640px) {
+      .quiz-ink-toolbar-wrap { padding: 7px 8px; border-radius: 12px; }
+      .ink-tool-btn { padding: 4px 7px; font-size: 11.5px; min-height: 30px; }
+      .ink-size-slider { width: 58px; }
+      .btn-note-card .note-btn-label { display: none; }
+    }
   </style>
 
   <link rel="stylesheet" href="assets/pokemon-mode.css">
@@ -9639,6 +9875,67 @@
 
 
 
+      <!-- GoodNotes-Style Floating Scratchpad Toolbar -->
+      <div class="quiz-ink-toolbar-wrap" id="quizInkToolbar" role="toolbar" aria-label="เครื่องมือกระดาษทด">
+        <div class="quiz-ink-toolbar-row">
+          <div class="quiz-ink-group">
+            <button type="button" class="ink-tool-btn" id="inkToolHand" onclick="setQuizInkTool('hand')" title="เลื่อนหน้าจอ / จิ้มเลือกคำตอบ (Apple Pencil ยังเขียนได้ทันที)">
+              <span>✋</span><span>เลื่อน/ตอบ</span>
+            </button>
+            <button type="button" class="ink-tool-btn active" id="inkToolPen" onclick="setQuizInkTool('pen')" title="ปากกา (เขียนบนโจทย์/ตัวเลือก)">
+              <span>🖊️</span><span>ปากกา</span>
+            </button>
+            <button type="button" class="ink-color-dot-btn active" id="inkColorBlack" data-ink-color="black" onclick="setQuizInkColor('black')" title="หมึกดำ">
+              <span style="background:#111827;"></span>
+            </button>
+            <button type="button" class="ink-color-dot-btn" id="inkColorRed" data-ink-color="red" onclick="setQuizInkColor('red')" title="หมึกแดง">
+              <span style="background:#DC2626;"></span>
+            </button>
+            <button type="button" class="ink-color-dot-btn" id="inkColorBlue" data-ink-color="blue" onclick="setQuizInkColor('blue')" title="หมึกน้ำเงิน">
+              <span style="background:#2563EB;"></span>
+            </button>
+            <button type="button" class="ink-tool-btn" id="inkToolEraser" onclick="setQuizInkTool('eraser')" title="ยางลบ (ลบเฉพาะช่วงเส้นที่ลากผ่าน)">
+              <span>🧽</span><span>ยางลบ</span>
+            </button>
+          </div>
+
+          <div class="quiz-ink-group">
+            <div class="ink-size-control" title="ปรับขนาดปากกา / ยางลบ">
+              <div class="ink-size-preview-wrap">
+                <span class="ink-size-preview-dot" id="inkSizePreviewDot" style="width:4px;height:4px;background:#111827;"></span>
+              </div>
+              <button type="button" class="ink-size-preset" id="inkSizePresetS" onclick="setQuizInkPresetSize('S')">S</button>
+              <button type="button" class="ink-size-preset active" id="inkSizePresetM" onclick="setQuizInkPresetSize('M')">M</button>
+              <button type="button" class="ink-size-preset" id="inkSizePresetL" onclick="setQuizInkPresetSize('L')">L</button>
+              <input type="range" class="ink-size-slider" id="inkSizeSlider" min="1.5" max="10" step="0.5" value="3" oninput="onQuizInkSizeSlider(this.value)">
+              <span class="ink-size-val" id="inkSizeValueLabel">3px</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-ink-toolbar-row">
+          <div class="quiz-ink-group">
+            <button type="button" class="ink-tool-btn" id="btnInkUndo" onclick="undoQuizInk()" title="ย้อนกลับ (Undo)" disabled>↩️</button>
+            <button type="button" class="ink-tool-btn" id="btnInkRedo" onclick="redoQuizInk()" title="ทำซ้ำ (Redo)" disabled>↪️</button>
+            <button type="button" class="ink-tool-btn" id="btnInkVisibility" onclick="toggleQuizInkVisibility()" title="ซ่อน/แสดงโน้ตชั่วคราว">👁️</button>
+            <button type="button" class="ink-tool-btn" id="btnInkAddSpace" onclick="addQuizInkSpace('auto')" title="เพิ่มพื้นที่กระดาษทดด้านล่าง (Add Space)">
+              <span>➕</span><span>Add Space</span>
+            </button>
+          </div>
+
+          <div class="quiz-ink-group">
+            <span class="ink-persist-badge" id="inkPersistBadge">💾 เซฟค้างในเครื่อง</span>
+            <button type="button" class="ink-tool-btn danger" id="btnInkClearOne" onclick="clearCurrentQuestionInk()" title="ลบโน้ตเฉพาะข้อนี้">
+              <span>🗑️</span><span>ลบข้อนี้</span>
+            </button>
+            <button type="button" class="ink-tool-btn danger" id="btnInkClearAll" onclick="clearAllQuizInkForMode()" title="ลบโน้ตทั้งหมดในโหมดนี้">
+              <span>🧹</span><span>ลบทั้งหมด</span>
+            </button>
+            <button type="button" class="ink-tool-btn" onclick="toggleQuizNoteMode(false)" title="ปิดแถบเครื่องมือโน้ต (โน้ตที่เขียนยังแสดงค้างไว้)">✕</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Main Quiz Card -->
 
       <div class="card-scene">
@@ -9654,6 +9951,10 @@
           <span class="tag clinic-tag" id="quizCardTag">Clinic · Cardiovascular</span>
 
           <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+
+            <button class="btn-note-card" id="btnToggleQuizNote" onclick="toggleQuizNoteMode()" title="เปิด/ปิดกระดาษทด & ปากกา (คีย์ลัด N)">
+              <span>📝</span><span class="note-btn-label">Note</span><span class="note-has-dot" id="quizNoteHasDot" style="display:none;"></span>
+            </button>
 
             <button class="btn-validate-card" id="btnValidateCard" onclick="handleValidateCurrentCardQuestion()" title="ยืนยันว่าข้อสอบและเฉลยนี้ถูกต้อง (คลิกเพื่อยืนยัน)">
 
@@ -9681,37 +9982,59 @@
 
 
 
-        <div class="case-cluster-banner" id="caseClusterBanner" style="display:none;"></div>
+        <div class="quiz-ink-surface" id="quizInkSurfaceLeft" data-surface="left">
+          <div class="case-cluster-banner" id="caseClusterBanner" style="display:none;"></div>
 
-        <div class="case-scenario-card" id="caseScenarioCard" style="display:none;">
-          <div class="case-scenario-header">
-            <span class="case-scenario-badge">📋 ข้อมูลผู้ป่วย / บริบทสถานการณ์</span>
+          <div class="case-scenario-card" id="caseScenarioCard" style="display:none;">
+            <div class="case-scenario-header">
+              <span class="case-scenario-badge">📋 ข้อมูลผู้ป่วย / บริบทสถานการณ์</span>
+            </div>
+            <div class="case-scenario-body" id="caseScenarioBody"></div>
           </div>
-          <div class="case-scenario-body" id="caseScenarioBody"></div>
+
+          <div class="question-img-wrap" id="qImgWrap">
+            <img class="question-img" id="qImg" src="" alt="รูปคำถาม" onclick="openImgLightbox(this.src)">
+          </div>
+
+          <div class="question-text" id="questionText">กำลังโหลดโจทย์...</div>
+
+          <div class="quiz-ink-pad" id="quizInkPadLeft" style="display:none;">
+            <div class="quiz-ink-pad-controls">
+              <span>📝 กระดาษทด (ฝั่งโจทย์)</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="quiz-ink-pad-btn" onclick="shrinkQuizInkSpace('left')">- ลด</button>
+                <button type="button" class="quiz-ink-pad-btn" onclick="addQuizInkSpace('left')">+ เพิ่มพื้นที่</button>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-ink-inline-add-bar" id="quizInkAddBarLeft">
+            <button type="button" class="quiz-ink-inline-add-btn" onclick="addQuizInkSpace('left')">➕ เพิ่มพื้นที่ทดใต้โจทย์ (Add Space)</button>
+          </div>
+          <canvas class="quiz-ink-canvas" id="quizInkCanvasLeft"></canvas>
         </div>
-
-
-
-        <div class="question-img-wrap" id="qImgWrap">
-
-          <img class="question-img" id="qImg" src="" alt="รูปคำถาม" onclick="openImgLightbox(this.src)">
-
-        </div>
-
-
-
-        <div class="question-text" id="questionText">กำลังโหลดโจทย์...</div>
 
           </div>
 
           <div class="quiz-card-col-right">
 
-            <!-- 5 Choices List -->
-
-        <div class="choices-list" id="choicesContainer">
-
-          <!-- Choices rendered dynamically -->
-
+            <!-- 5 Choices List + Right Ink Surface -->
+        <div class="quiz-ink-surface" id="quizInkSurfaceRight" data-surface="right">
+          <div class="choices-list" id="choicesContainer">
+            <!-- Choices rendered dynamically -->
+          </div>
+          <div class="quiz-ink-pad" id="quizInkPadRight" style="display:none;">
+            <div class="quiz-ink-pad-controls">
+              <span>📝 กระดาษทด (ฝั่งตัวเลือก)</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="quiz-ink-pad-btn" onclick="shrinkQuizInkSpace('right')">- ลด</button>
+                <button type="button" class="quiz-ink-pad-btn" onclick="addQuizInkSpace('right')">+ เพิ่มพื้นที่</button>
+              </div>
+            </div>
+          </div>
+          <div class="quiz-ink-inline-add-bar" id="quizInkAddBarRight">
+            <button type="button" class="quiz-ink-inline-add-btn" onclick="addQuizInkSpace('right')">➕ เพิ่มพื้นที่ทด (Add Space)</button>
+          </div>
+          <canvas class="quiz-ink-canvas" id="quizInkCanvasRight"></canvas>
         </div>
 
 
@@ -9829,6 +10152,7 @@
       </div>
 
       </div><!-- end card-scene -->
+      <div class="quiz-ink-eraser-cursor" id="quizInkEraserCursor"></div>
 
 
 
@@ -14762,6 +15086,7 @@ function showApp() {
   if (typeof syncCurrentUserProfile === 'function') syncCurrentUserProfile();
 
   if (battleStateLoadedKey !== getBattleStorageKey()) loadBattleState();
+  if (typeof preloadPracticeNotesForUser === 'function') preloadPracticeNotesForUser();
   if (pokemonCloudLogin()) {
     startPokemonCloudSync();
     startQuizCloudSync();
@@ -15192,6 +15517,9 @@ function updateLobbyAdminUI() {
 
 
 function showLobby() {
+
+  if (typeof clearSimExamInkSession === 'function') clearSimExamInkSession();
+  if (typeof toggleQuizNoteMode === 'function') toggleQuizNoteMode(false);
 
   currentAppMode = 'lobby';
 
@@ -16836,7 +17164,13 @@ function getOriginalQuestionOrder(q) {
 
   const m = String((q && q.note) || '').match(/ข้อ\s*(\d+)/);
 
-  return m ? parseInt(m[1], 10) : 999999;
+  if (m) return parseInt(m[1], 10);
+
+  if (q && q.caseOrder && Number(q.caseOrder) > 0) return Number(q.caseOrder);
+
+  const itemNum = parseInt(String((q && q.itemNo) || ''), 10);
+
+  return Number.isFinite(itemNum) ? itemNum : 999999;
 
 }
 
@@ -18110,11 +18444,24 @@ function groupQuestionsIntoClusters(questions) {
 
   const clusters = [];
 
+  // Fallback map: group identical caseContext (> 60 chars) within same examYear when caseGroupId is absent
+  const ctxCount = new Map();
+  questions.forEach(q => {
+    if (!getEffectiveCaseGroupId(q) && q.caseContext && String(q.caseContext).trim().length > 60) {
+      const ck = `${q.examYear || 'all'}__${String(q.caseContext).replace(/\s+/g, ' ').trim().slice(0, 180)}`;
+      ctxCount.set(ck, (ctxCount.get(ck) || 0) + 1);
+    }
+  });
+
 
 
   questions.forEach(q => {
 
-    const effCaseId = getEffectiveCaseGroupId(q);
+    let effCaseId = getEffectiveCaseGroupId(q);
+    if (!effCaseId && q.caseContext && String(q.caseContext).trim().length > 60) {
+      const ck = `${q.examYear || 'all'}__${String(q.caseContext).replace(/\s+/g, ' ').trim().slice(0, 180)}`;
+      if ((ctxCount.get(ck) || 0) > 1) effCaseId = 'AUTO_CTX_' + ck.slice(0, 80);
+    }
 
     let gid = effCaseId ? `${q.examYear || 'all'}__${effCaseId}` : null;
 
@@ -18985,6 +19332,9 @@ function onQuizExamYearFilterChange() {
 
 function startQuizWithQuestions(qs, titleText, options = {}) {
   const skipRestore = !!(options && options.skipRestore);
+  if (appQuizMode === 'exam' && typeof resetSimExamInkSession === 'function') {
+    resetSimExamInkSession();
+  }
   activeQuizQuestions = qs.slice();
   currentQuestionIndex = 0;
   userAnswersExamMode = {};
@@ -19514,6 +19864,7 @@ function setPracticeViewLayout(layout) {
   } else {
 
     renderCurrentQuestion();
+    if (typeof scheduleQuizInkResize === 'function') scheduleQuizInkResize();
 
   }
 
@@ -20917,6 +21268,7 @@ function renderQuizQuestion(direction) {
   
   const cardElem = document.getElementById('quizCard');
   if (cardElem) renderMathInContainer(cardElem);
+  if (typeof syncQuizInkForCurrentQuestion === 'function') syncQuizInkForCurrentQuestion(q);
   if (typeof battleState !== 'undefined' && battleState.enabled) {
     if (typeof renderGbaQuizPanel === 'function') renderGbaQuizPanel();
     if (typeof renderGbaActiveTabContent === 'function') renderGbaActiveTabContent();
@@ -21939,6 +22291,8 @@ function renderExamReview() {
 
           ${q.note ? `<div style="font-size:12px; color:var(--ink-soft); margin-top:8px; border-top:1px dashed var(--border); padding-top:6px;">📌 หมายเหตุ: ${formatQuestionText(sanitizeExamNote(q.note))}</div>` : ''}
 
+          ${(typeof buildExamReviewInkHtml === 'function') ? buildExamReviewInkHtml(q) : ''}
+
         </div>
 
       </div>`;
@@ -21955,6 +22309,7 @@ function renderExamReview() {
 
     container.innerHTML = html;
     renderMathInContainer(container);
+    if (typeof renderExamReviewInkPreviews === 'function') renderExamReviewInkPreviews(container);
 
   }
 
@@ -22898,6 +23253,13 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
 
     goNextQuestion();
+
+  } else if (!e.ctrlKey && !e.metaKey && !e.altKey && (e.code === 'KeyN' || e.key === 'n' || e.key === 'N')) {
+
+    if (typeof toggleQuizNoteMode === 'function' && !(typeof battleState !== 'undefined' && battleState.enabled && appQuizMode !== 'exam')) {
+      e.preventDefault();
+      toggleQuizNoteMode();
+    }
 
   }
 
@@ -27609,6 +27971,1064 @@ function updateDbTimestampUI() {
 // Initial card animation state & database status
 if (typeof updateAnimBtnUI === 'function') updateAnimBtnUI();
 updateDbTimestampUI();
+
+// ═══════════════════════════════════════════════════════════════
+// GOODNOTES-STYLE SCRATCHPAD & VECTOR INK SYSTEM (CC1 QUIZ)
+// ═══════════════════════════════════════════════════════════════
+(function() {
+  const INK_DB_NAME = 'ple_quiz_notes_db_v1';
+  const INK_STORE_NAME = 'practice_notes';
+  const SIM_SESSION_STORAGE_KEY = 'ple_quiz_sim_ink_v1';
+  const PRACTICE_FALLBACK_LS_PREFIX = 'ple_quiz_notes_fallback_v1__';
+  const INK_SPACE_STEP_PX = 220;
+  const INK_SPACE_MAX_PX = 2200;
+  const MAX_UNDO_STEPS = 30;
+
+  const INK_COLOR_LIGHT = {
+    black: '#111827',
+    red: '#DC2626',
+    blue: '#2563EB'
+  };
+  const INK_COLOR_DARK = {
+    black: '#F1F5F9',
+    red: '#F87171',
+    blue: '#60A5FA'
+  };
+
+  let noteToolbarOpen = false;
+  let inkTool = 'pen'; // 'pen' | 'eraser' | 'hand'
+  let inkLastDrawTool = 'pen';
+  let inkColor = 'black'; // 'black' | 'red' | 'blue'
+  let inkPenSize = 3;
+  let inkEraserSize = 18;
+  let inkVisible = true;
+
+  let currentInkQId = '';
+  let inkIdbPromise = null;
+  let loadedPracticeUserKey = '';
+  const practiceNotesCache = new Map(); // qId -> NoteDoc
+  const simExamNotesMap = new Map(); // qId -> NoteDoc
+  let currentSimInkSessionId = '';
+  const inkHistoryByQId = new Map(); // qId -> { undo: [], redo: [] }
+
+  // Active pointer drawing state
+  let activeDrawState = null;
+  let resizeObserver = null;
+  let resizeRafId = 0;
+
+  function getCurrentInkUserKey() {
+    const raw = (typeof currentUser !== 'undefined' && currentUser && currentUser.username)
+      ? String(currentUser.username).trim().toLowerCase()
+      : 'anonymous';
+    return raw || 'anonymous';
+  }
+
+  function getActiveInkScope() {
+    return (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam') ? 'exam' : 'practice';
+  }
+
+  function getQuestionInkId(q) {
+    if (!q) return '';
+    return String(q.id || ((q.category || 'q') + '::' + (q.itemNo || currentQuestionIndex)));
+  }
+
+  function createEmptyNoteDoc(qId) {
+    return {
+      qId: String(qId || ''),
+      updatedAt: Date.now(),
+      left: { extraPx: 0, strokes: [] },
+      right: { extraPx: 0, strokes: [] }
+    };
+  }
+
+  function cloneNoteDoc(doc) {
+    return JSON.parse(JSON.stringify(doc));
+  }
+
+  function isNoteDocEmpty(doc) {
+    if (!doc) return true;
+    const l = doc.left || {};
+    const r = doc.right || {};
+    return !(
+      (Array.isArray(l.strokes) && l.strokes.length > 0) ||
+      (Array.isArray(r.strokes) && r.strokes.length > 0) ||
+      (l.extraPx > 0) ||
+      (r.extraPx > 0)
+    );
+  }
+
+  function isDarkThemeActive() {
+    return document.documentElement.getAttribute('data-theme') === 'dark';
+  }
+
+  function resolveStrokeColor(colorKey) {
+    const palette = isDarkThemeActive() ? INK_COLOR_DARK : INK_COLOR_LIGHT;
+    return palette[colorKey] || palette.black;
+  }
+
+  // ── IndexedDB Persistence for Practice / Mock Mode ──
+  function openInkDatabase() {
+    if (inkIdbPromise) return inkIdbPromise;
+    inkIdbPromise = new Promise((resolve) => {
+      if (typeof indexedDB === 'undefined') {
+        resolve(null);
+        return;
+      }
+      try {
+        const req = indexedDB.open(INK_DB_NAME, 1);
+        req.onupgradeneeded = (ev) => {
+          const db = ev.target.result;
+          if (!db.objectStoreNames.contains(INK_STORE_NAME)) {
+            const store = db.createObjectStore(INK_STORE_NAME, { keyPath: 'storageKey' });
+            store.createIndex('userKey', 'userKey', { unique: false });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch (e) {
+        resolve(null);
+      }
+    });
+    return inkIdbPromise;
+  }
+
+  async function preloadPracticeNotesForUser(force = false) {
+    const userKey = getCurrentInkUserKey();
+    if (!force && loadedPracticeUserKey === userKey) return;
+    loadedPracticeUserKey = userKey;
+    practiceNotesCache.clear();
+
+    // Load localStorage fallback first
+    try {
+      const fbRaw = localStorage.getItem(PRACTICE_FALLBACK_LS_PREFIX + userKey);
+      if (fbRaw) {
+        const fbMap = JSON.parse(fbRaw);
+        Object.keys(fbMap || {}).forEach((qId) => {
+          if (fbMap[qId] && !isNoteDocEmpty(fbMap[qId])) {
+            practiceNotesCache.set(qId, fbMap[qId]);
+          }
+        });
+      }
+    } catch (e) {}
+
+    const db = await openInkDatabase();
+    if (db) {
+      await new Promise((resolve) => {
+        try {
+          const tx = db.transaction(INK_STORE_NAME, 'readonly');
+          const store = tx.objectStore(INK_STORE_NAME);
+          const idx = store.index('userKey');
+          const req = idx.getAll(IDBKeyRange.only(userKey));
+          req.onsuccess = () => {
+            const rows = req.result || [];
+            rows.forEach((row) => {
+              if (row && row.qId && row.doc && !isNoteDocEmpty(row.doc)) {
+                practiceNotesCache.set(String(row.qId), row.doc);
+              }
+            });
+            resolve();
+          };
+          req.onerror = () => resolve();
+        } catch (e) {
+          resolve();
+        }
+      });
+    }
+
+    if (typeof currentAppMode !== 'undefined' && currentAppMode === 'quiz' && currentInkQId) {
+      syncQuizInkForCurrentQuestion();
+    }
+  }
+
+  async function persistPracticeNoteToDb(qId, doc) {
+    const userKey = getCurrentInkUserKey();
+    const storageKey = userKey + '::' + qId;
+    const empty = isNoteDocEmpty(doc);
+
+    if (empty) {
+      practiceNotesCache.delete(qId);
+    } else {
+      doc.updatedAt = Date.now();
+      practiceNotesCache.set(qId, cloneNoteDoc(doc));
+    }
+
+    const db = await openInkDatabase();
+    if (db) {
+      try {
+        const tx = db.transaction(INK_STORE_NAME, 'readwrite');
+        const store = tx.objectStore(INK_STORE_NAME);
+        if (empty) {
+          store.delete(storageKey);
+        } else {
+          store.put({
+            storageKey: storageKey,
+            userKey: userKey,
+            qId: qId,
+            doc: cloneNoteDoc(doc),
+            updatedAt: doc.updatedAt
+          });
+        }
+        return;
+      } catch (e) {}
+    }
+
+    // Fallback to localStorage if IndexedDB unavailable
+    try {
+      const obj = {};
+      practiceNotesCache.forEach((v, k) => { obj[k] = v; });
+      localStorage.setItem(PRACTICE_FALLBACK_LS_PREFIX + userKey, JSON.stringify(obj));
+    } catch (e) {}
+  }
+
+  async function clearAllPracticeNotesFromDb() {
+    const userKey = getCurrentInkUserKey();
+    practiceNotesCache.clear();
+    try { localStorage.removeItem(PRACTICE_FALLBACK_LS_PREFIX + userKey); } catch (e) {}
+    const db = await openInkDatabase();
+    if (!db) return;
+    await new Promise((resolve) => {
+      try {
+        const tx = db.transaction(INK_STORE_NAME, 'readwrite');
+        const store = tx.objectStore(INK_STORE_NAME);
+        const idx = store.index('userKey');
+        const req = idx.getAllKeys(IDBKeyRange.only(userKey));
+        req.onsuccess = () => {
+          (req.result || []).forEach((k) => store.delete(k));
+          resolve();
+        };
+        req.onerror = () => resolve();
+      } catch (e) {
+        resolve();
+      }
+    });
+  }
+
+  // ── Session-Only Persistence for Simulated Exam ──
+  function persistSimSessionStorage() {
+    try {
+      const notesObj = {};
+      simExamNotesMap.forEach((v, k) => {
+        if (!isNoteDocEmpty(v)) notesObj[k] = v;
+      });
+      sessionStorage.setItem(SIM_SESSION_STORAGE_KEY, JSON.stringify({
+        sessionId: currentSimInkSessionId,
+        notes: notesObj
+      }));
+    } catch (e) {}
+  }
+
+  window.resetSimExamInkSession = function() {
+    currentSimInkSessionId = 'sim_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+    simExamNotesMap.clear();
+    inkHistoryByQId.clear();
+    try { sessionStorage.removeItem(SIM_SESSION_STORAGE_KEY); } catch (e) {}
+    updateInkToolbarUI();
+  };
+
+  window.clearSimExamInkSession = function() {
+    simExamNotesMap.clear();
+    currentSimInkSessionId = '';
+    try { sessionStorage.removeItem(SIM_SESSION_STORAGE_KEY); } catch (e) {}
+  };
+
+  function getActiveNoteMap() {
+    return getActiveInkScope() === 'exam' ? simExamNotesMap : practiceNotesCache;
+  }
+
+  function getOrCreateNoteDoc(qId) {
+    if (!qId) return createEmptyNoteDoc('');
+    const map = getActiveNoteMap();
+    let doc = map.get(qId);
+    if (!doc) {
+      doc = createEmptyNoteDoc(qId);
+    }
+    return doc;
+  }
+
+  function saveNoteDoc(qId, doc) {
+    if (!qId) return;
+    if (getActiveInkScope() === 'exam') {
+      if (isNoteDocEmpty(doc)) {
+        simExamNotesMap.delete(qId);
+      } else {
+        doc.updatedAt = Date.now();
+        simExamNotesMap.set(qId, cloneNoteDoc(doc));
+      }
+      persistSimSessionStorage();
+    } else {
+      persistPracticeNoteToDb(qId, doc);
+    }
+    updateNoteIndicatorDot(doc);
+  }
+
+  window.hasQuizInkForQuestionId = function(qId) {
+    if (!qId) return false;
+    const key = String(qId);
+    const map = getActiveNoteMap();
+    const doc = map.get(key);
+    return !!(doc && !isNoteDocEmpty(doc));
+  };
+
+  // ── Undo / Redo History (Per Question) ──
+  function getHistoryEntry(qId) {
+    let h = inkHistoryByQId.get(qId);
+    if (!h) {
+      h = { undo: [], redo: [] };
+      inkHistoryByQId.set(qId, h);
+    }
+    return h;
+  }
+
+  function pushUndoSnapshot(qId, snapshotDoc) {
+    if (!qId) return;
+    const h = getHistoryEntry(qId);
+    h.undo.push(cloneNoteDoc(snapshotDoc));
+    if (h.undo.length > MAX_UNDO_STEPS) h.undo.shift();
+    h.redo = [];
+    updateUndoRedoButtons();
+  }
+
+  function updateUndoRedoButtons() {
+    const h = currentInkQId ? inkHistoryByQId.get(currentInkQId) : null;
+    const uBtn = document.getElementById('btnInkUndo');
+    const rBtn = document.getElementById('btnInkRedo');
+    if (uBtn) uBtn.disabled = !(h && h.undo.length > 0);
+    if (rBtn) rBtn.disabled = !(h && h.redo.length > 0);
+  }
+
+  window.undoQuizInk = function() {
+    if (!currentInkQId) return;
+    const h = getHistoryEntry(currentInkQId);
+    if (!h.undo.length) return;
+    const currentDoc = getOrCreateNoteDoc(currentInkQId);
+    h.redo.push(cloneNoteDoc(currentDoc));
+    const prevDoc = h.undo.pop();
+    saveNoteDoc(currentInkQId, prevDoc);
+    applyPadHeightsFromDoc(prevDoc);
+    redrawAllInkSurfaces(prevDoc);
+    updateUndoRedoButtons();
+  };
+
+  window.redoQuizInk = function() {
+    if (!currentInkQId) return;
+    const h = getHistoryEntry(currentInkQId);
+    if (!h.redo.length) return;
+    const currentDoc = getOrCreateNoteDoc(currentInkQId);
+    h.undo.push(cloneNoteDoc(currentDoc));
+    const nextDoc = h.redo.pop();
+    saveNoteDoc(currentInkQId, nextDoc);
+    applyPadHeightsFromDoc(nextDoc);
+    redrawAllInkSurfaces(nextDoc);
+    updateUndoRedoButtons();
+  };
+
+  // ── Surface & Canvas Geometry + Rendering ──
+  function getSurfaceEls(surfaceName) {
+    const isLeft = (surfaceName === 'left');
+    return {
+      surfaceEl: document.getElementById(isLeft ? 'quizInkSurfaceLeft' : 'quizInkSurfaceRight'),
+      canvasEl: document.getElementById(isLeft ? 'quizInkCanvasLeft' : 'quizInkCanvasRight'),
+      padEl: document.getElementById(isLeft ? 'quizInkPadLeft' : 'quizInkPadRight')
+    };
+  }
+
+  function applyPadHeightsFromDoc(doc) {
+    ['left', 'right'].forEach((name) => {
+      const { padEl } = getSurfaceEls(name);
+      if (!padEl) return;
+      const extraPx = (doc && doc[name] && Number(doc[name].extraPx)) || 0;
+      if (extraPx > 0) {
+        padEl.style.display = 'block';
+        padEl.style.height = extraPx + 'px';
+      } else {
+        padEl.style.display = 'none';
+        padEl.style.height = '0px';
+      }
+    });
+    scheduleQuizInkResize();
+  }
+
+  function syncCanvasSizeAndRedraw(surfaceName, docOverride) {
+    const { surfaceEl, canvasEl } = getSurfaceEls(surfaceName);
+    if (!surfaceEl || !canvasEl) return;
+    const rect = surfaceEl.getBoundingClientRect();
+    const w = Math.max(0, Math.round(rect.width));
+    const h = Math.max(0, Math.round(rect.height));
+    if (w === 0 || h === 0) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const targetW = Math.round(w * dpr);
+    const targetH = Math.round(h * dpr);
+    if (canvasEl.width !== targetW || canvasEl.height !== targetH) {
+      canvasEl.width = targetW;
+      canvasEl.height = targetH;
+    }
+
+    const ctx = canvasEl.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    if (!inkVisible) return;
+    const doc = docOverride || (currentInkQId ? getActiveNoteMap().get(currentInkQId) : null);
+    if (!doc || !doc[surfaceName] || !Array.isArray(doc[surfaceName].strokes)) return;
+    drawStrokesOnContext(ctx, doc[surfaceName].strokes, w);
+  }
+
+  function drawStrokesOnContext(ctx, strokes, surfaceWidth) {
+    if (!ctx || !strokes || !strokes.length || !surfaceWidth) return;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    for (let i = 0; i < strokes.length; i++) {
+      const s = strokes[i];
+      if (!s || !Array.isArray(s.pts) || s.pts.length === 0) continue;
+      const color = resolveStrokeColor(s.color || 'black');
+      const size = Number(s.size) || 3;
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = size;
+
+      const pts = s.pts;
+      if (pts.length === 1) {
+        ctx.beginPath();
+        ctx.arc(pts[0][0] * surfaceWidth, pts[0][1], size * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+        continue;
+      }
+
+      ctx.beginPath();
+      const x0 = pts[0][0] * surfaceWidth;
+      const y0 = pts[0][1];
+      ctx.moveTo(x0, y0);
+      if (pts.length === 2) {
+        ctx.lineTo(pts[1][0] * surfaceWidth, pts[1][1]);
+      } else {
+        for (let j = 1; j < pts.length - 1; j++) {
+          const x1 = pts[j][0] * surfaceWidth;
+          const y1 = pts[j][1];
+          const x2 = pts[j + 1][0] * surfaceWidth;
+          const y2 = pts[j + 1][1];
+          const midX = (x1 + x2) * 0.5;
+          const midY = (y1 + y2) * 0.5;
+          ctx.quadraticCurveTo(x1, y1, midX, midY);
+        }
+        const last = pts[pts.length - 1];
+        ctx.lineTo(last[0] * surfaceWidth, last[1]);
+      }
+      ctx.stroke();
+    }
+  }
+
+  function redrawAllInkSurfaces(docOverride) {
+    syncCanvasSizeAndRedraw('left', docOverride);
+    syncCanvasSizeAndRedraw('right', docOverride);
+  }
+
+  window.scheduleQuizInkResize = function() {
+    if (resizeRafId) cancelAnimationFrame(resizeRafId);
+    resizeRafId = requestAnimationFrame(() => {
+      resizeRafId = 0;
+      redrawAllInkSurfaces();
+    });
+  };
+
+  function decimateStrokePoints(pts, surfaceWidth) {
+    if (!pts || pts.length <= 2) return pts;
+    const out = [pts[0]];
+    let prevX = pts[0][0] * surfaceWidth;
+    let prevY = pts[0][1];
+    for (let i = 1; i < pts.length - 1; i++) {
+      const cx = pts[i][0] * surfaceWidth;
+      const cy = pts[i][1];
+      const dx = cx - prevX;
+      const dy = cy - prevY;
+      if (dx * dx + dy * dy >= 2.2) {
+        out.push(pts[i]);
+        prevX = cx;
+        prevY = cy;
+      }
+    }
+    out.push(pts[pts.length - 1]);
+    return out;
+  }
+
+  // ── Vector Segment Eraser Math ──
+  function distPointToSegmentSq(px, py, ax, ay, bx, by) {
+    const abx = bx - ax;
+    const aby = by - ay;
+    const lenSq = abx * abx + aby * aby;
+    if (lenSq <= 0.0001) {
+      const dx = px - ax;
+      const dy = py - ay;
+      return dx * dx + dy * dy;
+    }
+    let t = ((px - ax) * abx + (py - ay) * aby) / lenSq;
+    if (t < 0) t = 0;
+    else if (t > 1) t = 1;
+    const cx = ax + t * abx;
+    const cy = ay + t * aby;
+    const dx = px - cx;
+    const dy = py - cy;
+    return dx * dx + dy * dy;
+  }
+
+  function eraseStrokesAt(surfaceName, cxPx, cyPx, radiusPx) {
+    if (!currentInkQId) return false;
+    const { surfaceEl } = getSurfaceEls(surfaceName);
+    if (!surfaceEl) return false;
+    const w = surfaceEl.getBoundingClientRect().width || 1;
+    const doc = getOrCreateNoteDoc(currentInkQId);
+    const strokes = doc[surfaceName].strokes;
+    if (!strokes || !strokes.length) return false;
+
+    let changed = false;
+    const nextStrokes = [];
+
+    for (let i = 0; i < strokes.length; i++) {
+      const s = strokes[i];
+      const pts = s.pts;
+      if (!pts || !pts.length) continue;
+      const hitR = radiusPx + (Number(s.size) || 3) * 0.45;
+      const hitRSq = hitR * hitR;
+
+      if (pts.length === 1) {
+        const dx = pts[0][0] * w - cxPx;
+        const dy = pts[0][1] - cyPx;
+        if (dx * dx + dy * dy <= hitRSq) {
+          changed = true;
+        } else {
+          nextStrokes.push(s);
+        }
+        continue;
+      }
+
+      let currentRun = [];
+      let strokeTouched = false;
+      for (let j = 0; j < pts.length - 1; j++) {
+        const ax = pts[j][0] * w;
+        const ay = pts[j][1];
+        const bx = pts[j + 1][0] * w;
+        const by = pts[j + 1][1];
+        const dSq = distPointToSegmentSq(cxPx, cyPx, ax, ay, bx, by);
+        if (dSq <= hitRSq) {
+          strokeTouched = true;
+          if (currentRun.length >= 2) {
+            nextStrokes.push({ tool: 'pen', color: s.color, size: s.size, pts: currentRun });
+          }
+          currentRun = [];
+        } else {
+          if (currentRun.length === 0) currentRun.push(pts[j]);
+          currentRun.push(pts[j + 1]);
+        }
+      }
+
+      if (!strokeTouched) {
+        nextStrokes.push(s);
+      } else {
+        changed = true;
+        if (currentRun.length >= 2) {
+          nextStrokes.push({ tool: 'pen', color: s.color, size: s.size, pts: currentRun });
+        }
+      }
+    }
+
+    if (changed) {
+      doc[surfaceName].strokes = nextStrokes;
+      syncCanvasSizeAndRedraw(surfaceName, doc);
+    }
+    return changed;
+  }
+
+  // ── Pointer & Apple Pencil Interaction ──
+  function getLocalCoords(surfaceEl, clientX, clientY) {
+    const rect = surfaceEl.getBoundingClientRect();
+    const w = Math.max(rect.width, 1);
+    const xPx = Math.max(0, Math.min(w, clientX - rect.left));
+    const yPx = Math.max(0, Math.min(rect.height, clientY - rect.top));
+    return {
+      w: w,
+      xPx: xPx,
+      xNorm: Math.round((xPx / w) * 10000) / 10000,
+      yPx: Math.round(yPx * 10) / 10
+    };
+  }
+
+  function updateEraserCursor(clientX, clientY, show) {
+    const cursorEl = document.getElementById('quizInkEraserCursor');
+    if (!cursorEl) return;
+    if (!show) {
+      cursorEl.style.display = 'none';
+      return;
+    }
+    cursorEl.style.display = 'block';
+    cursorEl.style.left = clientX + 'px';
+    cursorEl.style.top = clientY + 'px';
+    cursorEl.style.width = inkEraserSize + 'px';
+    cursorEl.style.height = inkEraserSize + 'px';
+  }
+
+  function startPointerStroke(surfaceName, e, forcedTool) {
+    if (!currentInkQId) return;
+    const { surfaceEl, canvasEl } = getSurfaceEls(surfaceName);
+    if (!surfaceEl || !canvasEl) return;
+
+    const toolToUse = forcedTool || inkTool;
+    if (toolToUse === 'hand') return;
+
+    if (!inkVisible) {
+      inkVisible = true;
+      updateInkToolbarUI();
+      redrawAllInkSurfaces();
+    }
+
+    const doc = getOrCreateNoteDoc(currentInkQId);
+    const preSnapshot = cloneNoteDoc(doc);
+    const pt = getLocalCoords(surfaceEl, e.clientX, e.clientY);
+
+    try { canvasEl.setPointerCapture(e.pointerId); } catch (_) {}
+
+    if (toolToUse === 'eraser') {
+      const erased = eraseStrokesAt(surfaceName, pt.xPx, pt.yPx, inkEraserSize * 0.5);
+      activeDrawState = {
+        pointerId: e.pointerId,
+        surfaceName: surfaceName,
+        tool: 'eraser',
+        preSnapshot: preSnapshot,
+        mutated: erased,
+        tempPen: e.pointerType === 'pen' && inkTool === 'hand'
+      };
+      if (e.pointerType !== 'touch') updateEraserCursor(e.clientX, e.clientY, true);
+      return;
+    }
+
+    const stroke = {
+      tool: 'pen',
+      color: inkColor,
+      size: inkPenSize,
+      pts: [[pt.xNorm, pt.yPx]]
+    };
+    doc[surfaceName].strokes.push(stroke);
+    if (getActiveInkScope() === 'exam') simExamNotesMap.set(currentInkQId, doc);
+    else practiceNotesCache.set(currentInkQId, doc);
+
+    activeDrawState = {
+      pointerId: e.pointerId,
+      surfaceName: surfaceName,
+      tool: 'pen',
+      preSnapshot: preSnapshot,
+      stroke: stroke,
+      surfaceWidth: pt.w,
+      tempPen: e.pointerType === 'pen' && inkTool === 'hand'
+    };
+    syncCanvasSizeAndRedraw(surfaceName, doc);
+  }
+
+  function movePointerStroke(surfaceName, e) {
+    if (!activeDrawState && noteToolbarOpen && inkTool === 'eraser' && e.pointerType === 'mouse') {
+      updateEraserCursor(e.clientX, e.clientY, true);
+      return;
+    }
+    if (!activeDrawState || activeDrawState.pointerId !== e.pointerId || activeDrawState.surfaceName !== surfaceName) return;
+
+    const { surfaceEl } = getSurfaceEls(surfaceName);
+    if (!surfaceEl) return;
+
+    const events = (typeof e.getCoalescedEvents === 'function') ? e.getCoalescedEvents() : [e];
+    const list = events && events.length ? events : [e];
+
+    if (activeDrawState.tool === 'eraser') {
+      if (e.pointerType !== 'touch') updateEraserCursor(e.clientX, e.clientY, true);
+      for (let i = 0; i < list.length; i++) {
+        const pt = getLocalCoords(surfaceEl, list[i].clientX, list[i].clientY);
+        if (eraseStrokesAt(surfaceName, pt.xPx, pt.yPx, inkEraserSize * 0.5)) {
+          activeDrawState.mutated = true;
+        }
+      }
+      return;
+    }
+
+    const doc = getOrCreateNoteDoc(currentInkQId);
+    const stroke = activeDrawState.stroke;
+    for (let i = 0; i < list.length; i++) {
+      const pt = getLocalCoords(surfaceEl, list[i].clientX, list[i].clientY);
+      const last = stroke.pts[stroke.pts.length - 1];
+      if (!last || Math.hypot((pt.xNorm - last[0]) * pt.w, pt.yPx - last[1]) >= 1.2) {
+        stroke.pts.push([pt.xNorm, pt.yPx]);
+      }
+    }
+    syncCanvasSizeAndRedraw(surfaceName, doc);
+  }
+
+  function finishPointerStroke(surfaceName, e) {
+    if (!activeDrawState || activeDrawState.pointerId !== e.pointerId || activeDrawState.surfaceName !== surfaceName) return;
+    const state = activeDrawState;
+    activeDrawState = null;
+
+    const { canvasEl } = getSurfaceEls(surfaceName);
+    try { if (canvasEl && canvasEl.hasPointerCapture(e.pointerId)) canvasEl.releasePointerCapture(e.pointerId); } catch (_) {}
+    if (state.tool === 'eraser') updateEraserCursor(0, 0, false);
+
+    const doc = getOrCreateNoteDoc(currentInkQId);
+    if (state.tool === 'pen') {
+      state.stroke.pts = decimateStrokePoints(state.stroke.pts, state.surfaceWidth);
+      pushUndoSnapshot(currentInkQId, state.preSnapshot);
+      saveNoteDoc(currentInkQId, doc);
+      syncCanvasSizeAndRedraw(surfaceName, doc);
+    } else if (state.tool === 'eraser' && state.mutated) {
+      pushUndoSnapshot(currentInkQId, state.preSnapshot);
+      saveNoteDoc(currentInkQId, doc);
+    }
+    updateUndoRedoButtons();
+  }
+
+  function bindSurfaceListeners(surfaceName) {
+    const { surfaceEl, canvasEl } = getSurfaceEls(surfaceName);
+    if (!surfaceEl || !canvasEl || surfaceEl.dataset.inkBound === '1') return;
+    surfaceEl.dataset.inkBound = '1';
+
+    // Apple Pencil palm-rejection in Hand mode on iPadOS Safari
+    surfaceEl.addEventListener('touchstart', (e) => {
+      if (!noteToolbarOpen || !inkVisible) return;
+      if (e.target && e.target.closest && e.target.closest('.quiz-ink-pad-controls, .quiz-ink-inline-add-bar')) return;
+      const t = e.touches && e.touches[0];
+      if (t && t.touchType === 'stylus') {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    // Surface pointerdown handles Apple Pencil even when inkTool === 'hand'
+    surfaceEl.addEventListener('pointerdown', (e) => {
+      if (!noteToolbarOpen || !inkVisible) return;
+      if (e.target && e.target.closest && e.target.closest('.quiz-ink-pad-controls, .quiz-ink-inline-add-bar')) return;
+      if (e.pointerType === 'pen' && inkTool === 'hand') {
+        e.preventDefault();
+        startPointerStroke(surfaceName, e, inkLastDrawTool || 'pen');
+      }
+    });
+
+    canvasEl.addEventListener('pointerdown', (e) => {
+      if (!noteToolbarOpen || inkTool === 'hand') return;
+      if (e.button && e.button !== 0 && e.pointerType === 'mouse') return;
+      e.preventDefault();
+      startPointerStroke(surfaceName, e, inkTool);
+    });
+
+    canvasEl.addEventListener('pointermove', (e) => {
+      movePointerStroke(surfaceName, e);
+    });
+
+    canvasEl.addEventListener('pointerup', (e) => {
+      finishPointerStroke(surfaceName, e);
+    });
+
+    canvasEl.addEventListener('pointercancel', (e) => {
+      finishPointerStroke(surfaceName, e);
+    });
+
+    canvasEl.addEventListener('pointerleave', () => {
+      if (!activeDrawState) updateEraserCursor(0, 0, false);
+    });
+
+    if (typeof ResizeObserver !== 'undefined') {
+      if (!resizeObserver) {
+        resizeObserver = new ResizeObserver(() => {
+          scheduleQuizInkResize();
+        });
+      }
+      resizeObserver.observe(surfaceEl);
+    }
+  }
+
+  // ── Toolbar UI State & Public Controls ──
+  function updateNoteIndicatorDot(docOverride) {
+    const dot = document.getElementById('quizNoteHasDot');
+    if (!dot) return;
+    const doc = docOverride || (currentInkQId ? getActiveNoteMap().get(currentInkQId) : null);
+    dot.style.display = (doc && !isNoteDocEmpty(doc)) ? 'inline-block' : 'none';
+  }
+
+  function updateInkToolbarUI() {
+    const toolbar = document.getElementById('quizInkToolbar');
+    const toggleBtn = document.getElementById('btnToggleQuizNote');
+    document.body.classList.toggle('quiz-note-open', noteToolbarOpen);
+    if (toolbar) toolbar.classList.toggle('show', noteToolbarOpen);
+    if (toggleBtn) toggleBtn.classList.toggle('active', noteToolbarOpen);
+
+    const isDrawMode = noteToolbarOpen && (inkTool === 'pen' || inkTool === 'eraser') && inkVisible;
+    ['left', 'right'].forEach((name) => {
+      const { surfaceEl } = getSurfaceEls(name);
+      if (!surfaceEl) return;
+      surfaceEl.classList.toggle('ink-draw-active', isDrawMode);
+      surfaceEl.classList.toggle('ink-eraser-active', isDrawMode && inkTool === 'eraser');
+    });
+
+    const handBtn = document.getElementById('inkToolHand');
+    const penBtn = document.getElementById('inkToolPen');
+    const eraserBtn = document.getElementById('inkToolEraser');
+    if (handBtn) handBtn.classList.toggle('active', inkTool === 'hand');
+    if (penBtn) penBtn.classList.toggle('active', inkTool === 'pen');
+    if (eraserBtn) eraserBtn.classList.toggle('active', inkTool === 'eraser');
+
+    document.querySelectorAll('.ink-color-dot-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.inkColor === inkColor);
+    });
+
+    const visBtn = document.getElementById('btnInkVisibility');
+    if (visBtn) {
+      visBtn.textContent = inkVisible ? '👁️' : '🙈';
+      visBtn.classList.toggle('active', !inkVisible);
+    }
+
+    const badge = document.getElementById('inkPersistBadge');
+    if (badge) {
+      const isExam = getActiveInkScope() === 'exam';
+      badge.classList.toggle('session-only', isExam);
+      badge.textContent = isExam ? '⏱️ เซฟเฉพาะรอบสอบนี้' : '💾 เซฟค้างในเครื่อง';
+    }
+
+    // Update size slider & preview dot for current tool
+    const slider = document.getElementById('inkSizeSlider');
+    const valLbl = document.getElementById('inkSizeValueLabel');
+    const dot = document.getElementById('inkSizePreviewDot');
+    const isEraser = (inkTool === 'eraser');
+    const curVal = isEraser ? inkEraserSize : inkPenSize;
+    if (slider) {
+      slider.min = isEraser ? '8' : '1.5';
+      slider.max = isEraser ? '44' : '10';
+      slider.step = isEraser ? '2' : '0.5';
+      slider.value = String(curVal);
+    }
+    if (valLbl) valLbl.textContent = curVal + 'px';
+    if (dot) {
+      const visualSize = isEraser ? Math.min(20, Math.max(8, Math.round(curVal * 0.45))) : Math.min(14, Math.max(3, Math.round(curVal * 1.4)));
+      dot.style.width = visualSize + 'px';
+      dot.style.height = visualSize + 'px';
+      dot.style.background = isEraser ? 'transparent' : resolveStrokeColor(inkColor);
+      dot.style.border = isEraser ? '2px solid #ef4444' : 'none';
+    }
+
+    // Highlight S / M / L preset
+    const presets = isEraser ? { S: 12, M: 20, L: 34 } : { S: 2, M: 3, L: 6 };
+    ['S', 'M', 'L'].forEach((p) => {
+      const el = document.getElementById('inkSizePreset' + p);
+      if (el) el.classList.toggle('active', Math.abs(curVal - presets[p]) < 0.3);
+    });
+
+    updateUndoRedoButtons();
+  }
+
+  window.toggleQuizNoteMode = function(forceVal) {
+    noteToolbarOpen = (typeof forceVal === 'boolean') ? forceVal : !noteToolbarOpen;
+    if (noteToolbarOpen && !inkVisible) inkVisible = true;
+    updateInkToolbarUI();
+    scheduleQuizInkResize();
+  };
+
+  window.setQuizInkTool = function(tool) {
+    if (!['pen', 'eraser', 'hand'].includes(tool)) return;
+    inkTool = tool;
+    if (tool === 'pen' || tool === 'eraser') {
+      inkLastDrawTool = tool;
+      if (!inkVisible) {
+        inkVisible = true;
+        redrawAllInkSurfaces();
+      }
+    }
+    updateEraserCursor(0, 0, false);
+    updateInkToolbarUI();
+  };
+
+  window.setQuizInkColor = function(colorKey) {
+    if (!['black', 'red', 'blue'].includes(colorKey)) return;
+    inkColor = colorKey;
+    inkTool = 'pen';
+    inkLastDrawTool = 'pen';
+    if (!inkVisible) {
+      inkVisible = true;
+      redrawAllInkSurfaces();
+    }
+    updateInkToolbarUI();
+  };
+
+  window.onQuizInkSizeSlider = function(val) {
+    const num = parseFloat(val);
+    if (isNaN(num)) return;
+    if (inkTool === 'eraser') inkEraserSize = num;
+    else inkPenSize = num;
+    updateInkToolbarUI();
+  };
+
+  window.setQuizInkPresetSize = function(preset) {
+    const isEraser = (inkTool === 'eraser');
+    const map = isEraser ? { S: 12, M: 20, L: 34 } : { S: 2, M: 3, L: 6 };
+    if (!map[preset]) return;
+    if (isEraser) inkEraserSize = map[preset];
+    else inkPenSize = map[preset];
+    updateInkToolbarUI();
+  };
+
+  window.toggleQuizInkVisibility = function() {
+    inkVisible = !inkVisible;
+    updateInkToolbarUI();
+    redrawAllInkSurfaces();
+  };
+
+  window.addQuizInkSpace = function(surfaceTarget) {
+    if (!currentInkQId) return;
+    let target = surfaceTarget;
+    if (!target || target === 'auto') {
+      target = 'right';
+    }
+    const doc = getOrCreateNoteDoc(currentInkQId);
+    const cur = Number(doc[target].extraPx) || 0;
+    if (cur >= INK_SPACE_MAX_PX) {
+      if (typeof showToast === 'function') showToast('📏 ขยายพื้นที่กระดาษทดเต็มขนาดแล้ว');
+      return;
+    }
+    pushUndoSnapshot(currentInkQId, doc);
+    doc[target].extraPx = Math.min(INK_SPACE_MAX_PX, cur + INK_SPACE_STEP_PX);
+    saveNoteDoc(currentInkQId, doc);
+    applyPadHeightsFromDoc(doc);
+    redrawAllInkSurfaces(doc);
+    updateUndoRedoButtons();
+  };
+
+  window.shrinkQuizInkSpace = function(surfaceTarget) {
+    if (!currentInkQId || (surfaceTarget !== 'left' && surfaceTarget !== 'right')) return;
+    const doc = getOrCreateNoteDoc(currentInkQId);
+    const cur = Number(doc[surfaceTarget].extraPx) || 0;
+    if (cur <= 0) return;
+    pushUndoSnapshot(currentInkQId, doc);
+    doc[surfaceTarget].extraPx = Math.max(0, cur - INK_SPACE_STEP_PX);
+    saveNoteDoc(currentInkQId, doc);
+    applyPadHeightsFromDoc(doc);
+    redrawAllInkSurfaces(doc);
+    updateUndoRedoButtons();
+  };
+
+  window.clearCurrentQuestionInk = function() {
+    if (!currentInkQId) return;
+    const doc = getActiveNoteMap().get(currentInkQId);
+    if (!doc || isNoteDocEmpty(doc)) {
+      if (typeof showToast === 'function') showToast('ข้อนี้ยังไม่มีโน้ตให้ลบครับ');
+      return;
+    }
+    pushUndoSnapshot(currentInkQId, doc);
+    const emptyDoc = createEmptyNoteDoc(currentInkQId);
+    saveNoteDoc(currentInkQId, emptyDoc);
+    applyPadHeightsFromDoc(emptyDoc);
+    redrawAllInkSurfaces(emptyDoc);
+    updateUndoRedoButtons();
+    if (typeof showToast === 'function') showToast('🗑️ ลบโน้ตข้อนี้แล้ว (กด ↩️ เพื่อกู้คืนได้)');
+  };
+
+  window.clearAllQuizInkForMode = async function() {
+    const scope = getActiveInkScope();
+    const map = getActiveNoteMap();
+    let nonEmptyCount = 0;
+    map.forEach((doc) => {
+      if (!isNoteDocEmpty(doc)) nonEmptyCount++;
+    });
+    if (nonEmptyCount === 0) {
+      if (typeof showToast === 'function') showToast('ยังไม่มีโน้ตที่บันทึกไว้ในโหมดนี้ครับ');
+      return;
+    }
+    const label = scope === 'exam' ? 'ในรอบสอบจำลอง (Simulated Exam) นี้' : 'ที่บันทึกไว้ในเครื่อง (โหมดฝึกทำ)';
+    if (!confirm(`ต้องการลบโน้ตทั้งหมด ${nonEmptyCount} ข้อ ${label} หรือไม่?\n(การกระทำนี้ไม่สามารถกู้คืนได้)`)) {
+      return;
+    }
+    if (scope === 'exam') {
+      simExamNotesMap.clear();
+      try { sessionStorage.removeItem(SIM_SESSION_STORAGE_KEY); } catch (e) {}
+    } else {
+      await clearAllPracticeNotesFromDb();
+    }
+    inkHistoryByQId.clear();
+    const freshDoc = createEmptyNoteDoc(currentInkQId);
+    applyPadHeightsFromDoc(freshDoc);
+    redrawAllInkSurfaces(freshDoc);
+    updateNoteIndicatorDot(freshDoc);
+    updateUndoRedoButtons();
+    if (typeof showToast === 'function') showToast(`🧹 ลบโน้ตทั้งหมด (${nonEmptyCount} ข้อ) เรียบร้อย`);
+  };
+
+  window.syncQuizInkForCurrentQuestion = function(qObj) {
+    bindSurfaceListeners('left');
+    bindSurfaceListeners('right');
+
+    const q = qObj || (typeof activeQuizQuestions !== 'undefined' ? activeQuizQuestions[currentQuestionIndex] : null);
+    currentInkQId = getQuestionInkId(q);
+    activeDrawState = null;
+
+    const doc = currentInkQId ? (getActiveNoteMap().get(currentInkQId) || createEmptyNoteDoc(currentInkQId)) : createEmptyNoteDoc('');
+    applyPadHeightsFromDoc(doc);
+    updateNoteIndicatorDot(doc);
+    updateInkToolbarUI();
+    redrawAllInkSurfaces(doc);
+    setTimeout(() => redrawAllInkSurfaces(), 360);
+  };
+
+  // ── Read-Only Preview in Exam Review ──
+  window.buildExamReviewInkHtml = function(q) {
+    const qId = getQuestionInkId(q);
+    if (!qId) return '';
+    const doc = getActiveNoteMap().get(qId);
+    if (!doc || isNoteDocEmpty(doc)) return '';
+    const hasLeft = (doc.left && doc.left.strokes && doc.left.strokes.length > 0);
+    const hasRight = (doc.right && doc.right.strokes && doc.right.strokes.length > 0);
+    if (!hasLeft && !hasRight) return '';
+    const safeId = qId.replace(/"/g, '&quot;');
+    return `
+      <div style="margin-top:10px; padding:10px; border-radius:10px; border:1px dashed #93c5fd; background:rgba(239,246,255,0.45);">
+        <div style="font-size:11.5px; font-weight:700; color:#1d4ed8; margin-bottom:8px;">📝 โน้ตกระดาษทดที่เขียนไว้ในข้อนี้</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:8px;">
+          ${hasLeft ? `<div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:6px;"><div style="font-size:10.5px; color:var(--ink-soft); margin-bottom:4px;">ฝั่งโจทย์</div><canvas class="review-ink-thumb" data-ink-qid="${safeId}" data-ink-side="left" style="width:100%; height:140px; display:block;"></canvas></div>` : ''}
+          ${hasRight ? `<div style="background:var(--card); border:1px solid var(--border); border-radius:8px; padding:6px;"><div style="font-size:10.5px; color:var(--ink-soft); margin-bottom:4px;">ฝั่งตัวเลือก</div><canvas class="review-ink-thumb" data-ink-qid="${safeId}" data-ink-side="right" style="width:100%; height:140px; display:block;"></canvas></div>` : ''}
+        </div>
+      </div>`;
+  };
+
+  window.renderExamReviewInkPreviews = function(container) {
+    if (!container) return;
+    container.querySelectorAll('canvas.review-ink-thumb').forEach((canvas) => {
+      const qId = canvas.dataset.inkQid;
+      const side = canvas.dataset.inkSide;
+      const doc = qId ? getActiveNoteMap().get(qId) : null;
+      const sideData = doc && doc[side];
+      if (!sideData || !sideData.strokes || !sideData.strokes.length) return;
+      const rect = canvas.getBoundingClientRect();
+      const cw = Math.max(220, Math.round(rect.width || 240));
+      const ch = 140;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = cw * dpr;
+      canvas.height = ch * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      let maxY = 120;
+      sideData.strokes.forEach((s) => (s.pts || []).forEach((p) => { if (p[1] > maxY) maxY = p[1]; }));
+      const scaleY = (ch - 12) / Math.max(120, maxY + 12);
+      ctx.save();
+      ctx.scale(1, scaleY);
+      drawStrokesOnContext(ctx, sideData.strokes, cw);
+      ctx.restore();
+    });
+  };
+
+  window.preloadPracticeNotesForUser = preloadPracticeNotesForUser;
+
+  // Theme & image load listeners
+  const qImgEl = document.getElementById('qImg');
+  if (qImgEl) qImgEl.addEventListener('load', scheduleQuizInkResize);
+
+  if (typeof MutationObserver !== 'undefined') {
+    const themeObs = new MutationObserver(() => redrawAllInkSurfaces());
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
+  window.addEventListener('resize', scheduleQuizInkResize);
+  preloadPracticeNotesForUser();
+})();
 
 </script>
 
