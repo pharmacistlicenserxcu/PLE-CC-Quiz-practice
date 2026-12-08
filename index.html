@@ -8812,14 +8812,23 @@
 
   <link rel="stylesheet" href="assets/pokemon-mode.css">
 <style>
-#resumeExamButton[hidden], #submitExamTop[hidden], #examStarButton[hidden] { display:none !important; }
+#resumeExamButton[hidden], #submitExamTop[hidden], #examStarButton[hidden], #examMapButton[hidden] { display:none !important; }
 .quiz-ink-quick-actions { margin-left:auto; justify-content:flex-end; }
 #quizInkPadSheet, #quizInkSurfacePad, #quizInkPadSheet .quiz-ink-pad-header { background:#fff; border:0; box-shadow:none; }
 #quizInkPadSheet .quiz-ink-pad-header { justify-content:flex-end; }
 .reset-note-menu { font-size:13px; }
 .reset-note-menu summary { cursor:pointer; }
-#browseQuestionMap { max-width:min(36rem,92vw); max-height:80vh; border:1px solid var(--border); border-radius:12px; }
-#browseMapGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(42px,1fr)); gap:6px; width:min(30rem,80vw); }
+.question-map-dialog {
+  position: fixed; inset: 0; margin: auto;
+  width: min(36rem, calc(100% - 2rem)); max-height: 80vh;
+  padding: 1rem; overflow: auto;
+  background: var(--card); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 12px;
+}
+.question-map-dialog::backdrop { background: rgba(15, 23, 42, .48); }
+.question-map-dialog header { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.question-map-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(46px,1fr)); gap:6px; }
+.question-map-grid .palette-btn { width:100%; min-height:40px; }
 #examStarButton[aria-pressed="true"] { color:#a16207; }
 </style>
 </head>
@@ -9510,6 +9519,7 @@
 
       <!-- Live Sticky Countdown Timer -->
 
+      <button type="button" class="icon-btn" id="examMapButton" hidden onclick="openExamMap()" aria-label="ผังข้อสอบ" title="ผังข้อสอบ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
       <button class="icon-btn" id="submitExamTop" hidden onclick="submitExamModeWholeSession()">ส่งข้อสอบ</button>
       <div class="timer-chip" id="quizTimerChip" style="display:none;" title="เวลานับถอยหลัง">
 
@@ -10016,35 +10026,7 @@
 
 
 
-      <!-- Collapsible Palette Toggle Bar (Compact) -->
 
-      <div class="exam-palette-toggle-bar" id="examPaletteToggleBar" onclick="toggleExamPalette()">
-
-        <div style="display:flex; align-items:center; gap:6px;">
-
-          <span>🗺️ ผังข้อสอบ</span>
-
-          <span id="examAnsweredCountText" style="color:#0891B2; font-weight:700;">(ตอบแล้ว 0/0 ข้อ)</span>
-
-        </div>
-
-        <div id="examPaletteToggleText" style="font-size:11.5px; color:var(--ink-soft); display:flex; align-items:center; gap:4px;">
-
-          <span id="examPaletteToggleLabel">แสดงผัง</span> <span id="examPaletteArrow">▼</span>
-
-        </div>
-
-      </div>
-
-
-
-      <!-- Question Navigator Palette (Exam Mode Collapsible Grid) -->
-
-      <div class="exam-nav-palette" id="examNavPalette">
-
-        <div class="exam-palette-grid" id="examPaletteGrid"></div>
-
-      </div>
 
 
 
@@ -16137,29 +16119,11 @@ function confirmExitQuiz() {
 
 // ─── COMPACT EXAM PALETTE TOGGLE ───
 
-let isPaletteOpen = false;
-
-
-
-function toggleExamPalette() {
-
-  isPaletteOpen = !isPaletteOpen;
-
-  const pal = document.getElementById('examNavPalette');
-
-  const label = document.getElementById('examPaletteToggleLabel');
-
-  const arrow = document.getElementById('examPaletteArrow');
-
-  if (pal) pal.classList.toggle('is-open', isPaletteOpen);
-
-  if (label) label.textContent = isPaletteOpen ? 'ซ่อนผัง' : 'แสดงผัง';
-
-  if (arrow) arrow.textContent = isPaletteOpen ? '▲' : '▼';
-
+function openExamMap() {
+  if (appQuizMode !== 'exam') return;
+  renderExamPalette();
+  document.getElementById('examNavPalette').showModal();
 }
-
-
 
 // ─── PRE-QUIZ SETUP MODAL LOGIC ───
 
@@ -19703,9 +19667,7 @@ function startQuizWithQuestions(qs, titleText, options = {}) {
   document.getElementById('quizCategoryTitle').textContent = titleText;
   document.getElementById('quizCategorySub').textContent = `${modeBadge} (${activeQuizQuestions.length} ข้อ)`;
 
-  // Palette toggle bar visibility
-  const toggleBar = document.getElementById('examPaletteToggleBar');
-  if (toggleBar) toggleBar.classList.toggle('show', appQuizMode === 'exam');
+  document.getElementById('examMapButton').hidden = appQuizMode !== 'exam';
 
   // Shuffle, Search/Navigator & Reset buttons in practice and scroll mode
   const shuffleBtn = document.getElementById('btnShufflePractice');
@@ -19728,15 +19690,6 @@ function startQuizWithQuestions(qs, titleText, options = {}) {
   }
   if (typeof loadBattleState === 'function') loadBattleState();
   if (typeof syncBattleModeUI === 'function') syncBattleModeUI();
-
-  // Collapse palette by default
-  isPaletteOpen = false;
-  const pal = document.getElementById('examNavPalette');
-  if (pal) pal.classList.remove('is-open');
-  const arrow = document.getElementById('examPaletteArrow');
-  if (arrow) arrow.textContent = '▼';
-  const label = document.getElementById('examPaletteToggleLabel');
-  if (label) label.textContent = 'แสดงผัง';
 
   if (appQuizMode === 'scroll' || (appQuizMode === 'practice' && practiceViewStyle === 'scroll')) {
     showScrollViewport();
@@ -21870,6 +21823,7 @@ function submitAnswerPracticeMode() {
 
 
 function submitExamModeWholeSession(isTimeout = false) {
+  document.getElementById("examNavPalette").close();
 
   const answeredCount = Object.keys(userAnswersExamMode).length;
   const unanswered = activeQuizQuestions.length - answeredCount;
@@ -21969,7 +21923,7 @@ function renderExamPalette() {
 
     html += `
 
-      <button class="palette-btn ${isCurrent ? 'current' : ''} ${isAnswered ? 'answered' : ''}" onclick="jumpToExamQuestion(${i})" title="ข้อ ${i + 1}${isAnswered ? ' (ตอบแล้ว)' : ''}">
+      <button class="palette-btn ${isCurrent ? 'current' : ''} ${isAnswered ? 'answered' : ''}" onclick="this.closest('dialog').close(); jumpToExamQuestion(${i})" title="ข้อ ${i + 1}${isAnswered ? ' (ตอบแล้ว)' : ''}">
 
         ${i + 1}${simulatedExamStars[i] ? " ★" : ""}
 
@@ -29612,7 +29566,7 @@ updateDbTimestampUI();
 // AUTO-UPDATE & FORCE-REFRESH VERSION GUARD
 // ═══════════════════════════════════════════════════════════════
 (function() {
-  const APP_CLIENT_SW_VERSION = 274;
+  const APP_CLIENT_SW_VERSION = 275;
   const CHECK_INTERVAL_MS = 180000; // 3 minutes
   const MIN_CHECK_GAP_MS = 25000;
 
@@ -29834,10 +29788,20 @@ updateDbTimestampUI();
   <section id="historyRows" aria-live="polite"></section>
   <button id="historyMore" hidden>ดูรายการถัดไป</button>
 </dialog>
-<dialog id="browseQuestionMap">
-  <form method="dialog"><button class="icon-btn" style="float:right" aria-label="ปิด">×</button></form>
-  <h2>ผังข้อสอบ</h2>
-  <div id="browseMapGrid"></div>
+<dialog id="examNavPalette" class="question-map-dialog" aria-labelledby="examMapTitle">
+  <header>
+    <h2 id="examMapTitle">ผังข้อสอบ</h2>
+    <form method="dialog"><button class="icon-btn" aria-label="ปิด">×</button></form>
+  </header>
+  <p id="examAnsweredCountText"></p>
+  <div class="question-map-grid" id="examPaletteGrid"></div>
+</dialog>
+<dialog id="browseQuestionMap" class="question-map-dialog" aria-labelledby="browseMapTitle">
+  <header>
+    <h2 id="browseMapTitle">ผังข้อสอบ</h2>
+    <form method="dialog"><button class="icon-btn" aria-label="ปิด">×</button></form>
+  </header>
+  <div class="question-map-grid" id="browseMapGrid"></div>
 </dialog>
 <script>
 function simulatedExamStorageKey() {
