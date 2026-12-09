@@ -11,8 +11,7 @@ echo   Google Sheet : 1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w
 echo ================================================================
 echo.
 echo [ข้อกำหนดความปลอดภัย]
-echo ระบบจะดึงข้อมูลสดจาก Google Sheets เท่านั้น (ไม่ใช้ Local Cache เก่า)
-echo เพื่อป้องกันการนำข้อสอบเก่าที่ไม่ได้อัปเดตขึ้นเว็บ
+echo ระบบจะดึงข้อมูลสดจาก Google Sheets เท่านั้น และจะไม่เขียนทับไฟล์โค้ดอื่น
 echo.
 
 set "CONFIRM="
@@ -26,10 +25,10 @@ if /i not "!CONFIRM!"=="Y" (
 )
 
 echo.
-echo [0/3] กำลังเคลียร์สถานะ Git และดึงความเปลี่ยนแปลงล่าสุดจาก Remote...
+echo [0/3] กำลังซิงก์โค้ดล่าสุดจาก Remote (git pull --rebase)...
 git rebase --abort 2>nul
 git merge --abort 2>nul
-git fetch origin main
+git pull --rebase --autostash origin main
 
 echo.
 echo [1/3] กำลังดาวน์โหลดและ Compile ข้อมูลสดจาก Google Sheets...
@@ -37,8 +36,8 @@ python compile_offline_db.py --source sheets
 if errorlevel 1 (
     echo.
     echo ================================================================
-    echo  [ERROR] การ Compile ข้อมูลจาก Google Sheets ล้มเหลว!
-    echo  ระบบยกเลิกการ Push เพื่อป้องกันข้อสอบเสียหาย กรุณาตรวจสอบข้อผิดพลาด
+    echo   [ERROR] การ Compile ข้อมูลจาก Google Sheets ล้มเหลว!
+    echo   ระบบยกเลิกการ Push เพื่อป้องกันข้อสอบเสียหาย
     echo ================================================================
     echo.
     pause
@@ -46,10 +45,17 @@ if errorlevel 1 (
 )
 echo.
 
-echo [2/3] ตรวจสอบไฟล์ที่มีการเปลี่ยนแปลงและเตรียม Commit...
-git fetch origin main
-git reset --soft origin/main
-git add -A
+echo [2/3] ตรวจสอบเฉพาะไฟล์ฐานข้อมูลข้อสอบและเตรียม Commit...
+git add quiz-data-offline.js sw.js "PLE CC QUIZ.xlsx"
+if exist images git add images
+
+git diff --staged --quiet
+if not errorlevel 1 (
+    echo [INFO] ไม่พบการเปลี่ยนแปลงของไฟล์ฐานข้อมูลข้อสอบ ข้ามการ Commit/Push
+    echo.
+    pause
+    exit /b 0
+)
 
 for /f "tokens=2 delims==" %%I in ('wmic os get localdatetime /value 2^>nul') do set "dt=%%I"
 if defined dt (
@@ -71,23 +77,21 @@ echo [3/3] กำลัง Push ขึ้น GitHub origin main...
 git push origin main
 if errorlevel 1 (
     echo.
-    echo [INFO] Remote มีการเปลี่ยนแปลงใหม่ กำลังซิงก์และ Push ซ้ำ...
-    git fetch origin main
-    git reset --soft origin/main
-    git commit -m "!COMMIT_MSG!"
+    echo [INFO] Remote มีการเปลี่ยนแปลงใหม่ กำลังซิงก์ (pull --rebase) และ Push ซ้ำ...
+    git pull --rebase --autostash origin main
     git push origin main
 )
 
 if errorlevel 1 (
     echo.
     echo ================================================================
-    echo  [ERROR] Push ขึ้น GitHub ไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต
+    echo   [ERROR] Push ขึ้น GitHub ไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่อ
     echo ================================================================
 ) else (
     echo.
     echo ================================================================
     echo   [SUCCESS] Deploy ข้อสอบจาก Google Sheets สำเร็จเรียบร้อยแล้ว!
-    echo   เว็บไซต์พร้อมใช้งานที่: https://pharmacistlicenserxcu.github.io/PLE-CC-Quiz-practice/
+    echo   เว็บไซต์: https://pharmacistlicenserxcu.github.io/PLE-CC-Quiz-practice/
     echo ================================================================
 )
 echo.

@@ -12,80 +12,90 @@ echo ================================================================
 echo.
 
 if not "%~1"=="" (
+    git rebase --abort 2>nul
+    git merge --abort 2>nul
+    git pull --rebase --autostash origin main
     python compile_offline_db.py %*
+    if errorlevel 1 exit /b 1
     goto :GIT_DEPLOY
 )
 
 echo เลือกโหมดการทำงาน:
-echo   [1] Cloud Sync Compile (ดึงสดจาก Google Sheets) และ Push ขึ้น GitHub [ค่าเริ่มต้น แนะนำ]
+echo   [1] Cloud Sync Compile (ดึงสดจาก Google Sheets) และ Push ขึ้น GitHub [แนะนำ]
 echo   [2] Rebuild เฉพาะหมวดวิชา (Selective Category)
-echo   [3] Git Push ทันที (ไม่ Recompile ข้อมูล)
-echo   [9] [คำเตือน] Fast Local Compile (ใช้ไฟล์ Excel เก่าบนเครื่อง - เสี่ยงข้อมูลไม่อัปเดต)
+echo   [3] Git Push ข้อมูลข้อสอบที่ Compile ไว้แล้ว
+echo   [9] Fast Local Compile (ใช้ไฟล์ Excel ในเครื่อง)
 echo.
 set "CHOICE=1"
-set /p "CHOICE=กรุณาเลือก [1-3, 9] (กด Enter เลือก [1] ดึงสดจาก Google Sheets): "
+set /p "CHOICE=กรุณาเลือก [1-3, 9] (กด Enter เลือก [1]): "
 
-if "%CHOICE%"=="1" (
-    echo.
-    echo ================================================================
-    echo  ยืนยันการดึงข้อมูลสดจาก Google Sheets และ Push ขึ้น GitHub
-    echo ================================================================
-    set "CONFIRM="
-    set /p "CONFIRM=กด Y เพื่อเริ่ม (หรือ N เพื่อยกเลิก) [Y/N]: "
-    if /i not "!CONFIRM!"=="Y" (
-        echo [CANCELLED] ยกเลิกการทำงาน
-        pause
-        exit /b 0
-    )
-    echo.
-    echo [0/3] กำลังเคลียร์สถานะ Git...
-    git rebase --abort 2>nul
-    git merge --abort 2>nul
-    git fetch origin main
+if "%CHOICE%"=="1" goto :MODE_CLOUD
+if "%CHOICE%"=="2" goto :MODE_CATEGORY
+if "%CHOICE%"=="3" goto :MODE_PUSH_ONLY
+if "%CHOICE%"=="9" goto :MODE_LOCAL
+goto :MODE_CLOUD
 
-    echo.
-    echo [1/3] กำลังดึงข้อมูลสดและ Recompile จาก Google Sheets...
-    python compile_offline_db.py --source sheets
-) else if "%CHOICE%"=="2" (
-    echo.
-    set /p "CAT_QUERY=พิมพ์ชื่อหมวดวิชา (เช่น Musculo, Cardio, Calc, Titration): "
-    git rebase --abort 2>nul
-    git merge --abort 2>nul
-    git fetch origin main
-    python compile_offline_db.py --mode category --query "!CAT_QUERY!"
-) else if "%CHOICE%"=="3" (
-    echo.
-    echo [INFO] ข้ามขั้นตอน Compile...
-    goto :GIT_DEPLOY
-) else if "%CHOICE%"=="9" (
-    echo.
-    echo ================================================================
-    echo  [คำเตือนความเสี่ยง] โหมด Fast Local จะใช้ไฟล์ PLE CC QUIZ.xlsx เก่าบนเครื่อง
-    echo  ข้อสอบที่เพิ่งแก้หรือเพิ่มบน Google Sheets จะไม่ถูกนำมาประมวลผล!
-    echo ================================================================
-    set "CONFIRM_LOCAL="
-    set /p "CONFIRM_LOCAL=หากต้องการใช้ไฟล์เก่าบนเครื่องจริง ให้พิมพ์คำว่า YES: "
-    if not "!CONFIRM_LOCAL!"=="YES" (
-        echo [CANCELLED] ยกเลิกโหมด Local เพื่อความปลอดภัย แนะนำให้ใช้โหมด [1]
-        pause
-        exit /b 0
-    )
-    echo.
-    echo [1/3] กำลัง Recompile จากไฟล์ Excel ในเครื่อง...
-    python compile_offline_db.py --source excel --allow-local
-) else (
-    echo.
-    echo [1/3] กำลังดึงข้อมูลสดและ Recompile จาก Google Sheets...
-    git rebase --abort 2>nul
-    git merge --abort 2>nul
-    git fetch origin main
-    python compile_offline_db.py --source sheets
+:MODE_CLOUD
+echo.
+echo ================================================================
+echo   ยืนยันการดึงข้อมูลสดจาก Google Sheets และ Push ขึ้น GitHub
+echo ================================================================
+set "CONFIRM="
+set /p "CONFIRM=กด Y เพื่อเริ่ม (หรือ N เพื่อยกเลิก) [Y/N]: "
+if /i not "!CONFIRM!"=="Y" (
+    echo [CANCELLED] ยกเลิกการทำงาน
+    pause
+    exit /b 0
 )
+echo.
+echo [0/3] กำลังซิงก์โค้ดล่าสุดจาก GitHub (pull --rebase)...
+git rebase --abort 2>nul
+git merge --abort 2>nul
+git pull --rebase --autostash origin main
+echo.
+echo [1/3] กำลังดึงข้อมูลสดและ Recompile จาก Google Sheets...
+python compile_offline_db.py --source sheets
+goto :CHECK_COMPILE
 
-if %ERRORLEVEL% NEQ 0 (
+:MODE_CATEGORY
+echo.
+set /p "CAT_QUERY=พิมพ์ชื่อหมวดวิชา (เช่น Musculo, Cardio, Calc, Titration): "
+echo [0/3] กำลังซิงก์โค้ดล่าสุดจาก GitHub (pull --rebase)...
+git rebase --abort 2>nul
+git merge --abort 2>nul
+git pull --rebase --autostash origin main
+echo.
+echo [1/3] กำลัง Recompile เฉพาะหมวด !CAT_QUERY!...
+python compile_offline_db.py --mode category --query "!CAT_QUERY!"
+goto :CHECK_COMPILE
+
+:MODE_PUSH_ONLY
+echo.
+echo [INFO] ข้ามขั้นตอน Compile...
+goto :GIT_DEPLOY
+
+:MODE_LOCAL
+echo.
+echo ================================================================
+echo   [คำเตือน] โหมด Fast Local ใช้ไฟล์ PLE CC QUIZ.xlsx บนเครื่อง
+echo   ข้อสอบที่เพิ่งแก้บน Google Sheets จะไม่ถูกนำมาประมวลผล!
+echo ================================================================
+set "CONFIRM_LOCAL="
+set /p "CONFIRM_LOCAL=หากต้องการใช้ไฟล์เก่าบนเครื่องจริง ให้พิมพ์ YES: "
+if not "!CONFIRM_LOCAL!"=="YES" (
+    echo [CANCELLED] ยกเลิกโหมด Local แนะนำให้ใช้โหมด [1]
+    pause
+    exit /b 0
+)
+echo.
+echo [1/3] กำลัง Recompile จากไฟล์ Excel ในเครื่อง...
+python compile_offline_db.py --source excel --allow-local
+
+:CHECK_COMPILE
+if errorlevel 1 (
     echo.
     echo ================================================================
-    echo  [ERROR] การ Compile ข้อมูลไม่สำเร็จ ยกเลิกการ Push ขึ้น GitHub
+    echo   [ERROR] การ Compile ข้อมูลไม่สำเร็จ ยกเลิกการ Push ขึ้น GitHub
     echo ================================================================
     pause
     exit /b 1
@@ -93,10 +103,17 @@ if %ERRORLEVEL% NEQ 0 (
 
 :GIT_DEPLOY
 echo.
-echo [2/3] กำลังเตรียม Push ไฟล์ขึ้น GitHub...
-git fetch origin main
-git reset --soft origin/main
-git add -A
+echo [2/3] กำลังเตรียม Push เฉพาะไฟล์ฐานข้อมูลข้อสอบขึ้น GitHub...
+git add quiz-data-offline.js sw.js "PLE CC QUIZ.xlsx"
+if exist images git add images
+
+git diff --staged --quiet
+if not errorlevel 1 (
+    echo [INFO] ไม่พบการเปลี่ยนแปลงของไฟล์ฐานข้อมูลข้อสอบ ข้ามการ Commit/Push
+    echo.
+    pause
+    exit /b 0
+)
 
 for /f "tokens=2 delims==" %%I in ('wmic os get localdatetime /value 2^>nul') do set "dt=%%I"
 if defined dt (
@@ -116,25 +133,22 @@ echo [3/3] กำลัง Push ขึ้น GitHub origin main...
 git push origin main
 if errorlevel 1 (
     echo.
-    echo [INFO] Remote มีการอัปเดตใหม่ กำลังซิงก์และ Push ซ้ำ...
-    git fetch origin main
-    git reset --soft origin/main
-    git commit -m "!COMMIT_MSG!"
+    echo [INFO] Remote มีการอัปเดตใหม่ กำลังซิงก์ (pull --rebase) และ Push ซ้ำ...
+    git pull --rebase --autostash origin main
     git push origin main
 )
 
-if %ERRORLEVEL% EQU 0 (
+if errorlevel 1 (
     echo.
     echo ================================================================
-    echo   [SUCCESS] Deploy สำเร็จเรียบร้อยแล้ว!
-    echo   เว็บไซต์พร้อมใช้งานที่: https://pharmacistlicenserxcu.github.io/PLE-CC-Quiz-practice/
+    echo   [WARNING] Git Push ไม่สำเร็จ กรุณาตรวจสอบ Git / อินเทอร์เน็ต
     echo ================================================================
 ) else (
     echo.
     echo ================================================================
-    echo   [WARNING] Git Push ไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต
+    echo   [SUCCESS] Deploy สำเร็จเรียบร้อยแล้ว!
+    echo   เว็บไซต์: https://pharmacistlicenserxcu.github.io/PLE-CC-Quiz-practice/
     echo ================================================================
 )
-
 echo.
 pause

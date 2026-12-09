@@ -1,7 +1,7 @@
 /**
  * 📝 PLE-CC Quiz Practice -- Auto-compiled Offline Database (v2.1 Pro Edition)
  * Total Questions: 8305 across 35 Categories
- * Build Timestamp: 2026-12-09 23:58:51 (UTC+7)
+ * Build Timestamp: 2026-12-10 00:11:03 (UTC+7)
  * Build Source: Google Sheets (Live Sync)
  * Google Sheet ID: 1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w
  */
@@ -9,7 +9,7 @@
 window.QUIZ_GOOGLE_SHEET_ID = "1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w";
 window.QUIZ_GAS_SCRIPT_ID = '1LB8brFu49jQwb5xR3WeeyW2Su_M8e1X2XX3mxD6sxlO7yVwWpDPwG-tS';
 window.QUIZ_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycby14F6sdMW67mOv2D6EzRW3NMP6rVnzUHKWjwr_8i10y3NWTOrQPvqmmy6p9LIITNrM/exec';
-window.QUIZ_BUILD_TIMESTAMP = "2026-12-09 23:58:51";
+window.QUIZ_BUILD_TIMESTAMP = "2026-12-10 00:11:03";
 window.QUIZ_BUILD_SOURCE = "Google Sheets (Live Sync)";
 window.QUIZ_TOTAL_QUESTIONS = 8305;
 
@@ -9024,7 +9024,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_RA_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "1. Musculoskeleton::301",
@@ -9054,7 +9054,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_RA_01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "1. Musculoskeleton::302",
@@ -13376,7 +13376,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-2564-12-D04",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 2
     },
     {
       "id": "1. Musculoskeleton::455",
@@ -19386,7 +19386,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_ANGINA_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "2. Cardiovascular::190",
@@ -19416,7 +19416,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_ANGINA_01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "2. Cardiovascular::191",
@@ -19446,7 +19446,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_ANGINA_01",
       "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "2. Cardiovascular::192",
@@ -45203,7 +45203,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_DIABETES_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 3
     },
     {
       "id": "4. Endocrine::182",
@@ -45233,7 +45233,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_DIABETES_01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 3
     },
     {
       "id": "4. Endocrine::183",
@@ -48798,7 +48798,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-2564-12-M11",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 2
     },
     {
       "id": "4. Endocrine::305",
@@ -55280,7 +55280,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 66 [CASE_2566_GERD_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 1",
+      "examYear": "2566",
       "caseGroupId": "CASE-GI-2566-GERD-01",
       "caseOrder": 1,
       "caseType": "",
@@ -55310,7 +55310,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 67 [CASE_2566_GERD_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 1",
+      "examYear": "2566",
       "caseGroupId": "CASE-GI-2566-GERD-01",
       "caseOrder": 2,
       "caseType": "",
@@ -55340,7 +55340,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 69 [CASE_2566_GERD_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 1",
+      "examYear": "2566",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -55369,7 +55369,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 70 [CASE_2566_GERD_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 1",
+      "examYear": "2566",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -55398,7 +55398,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 9 [CASE_2566_HEMORRHOID_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE-GI-2566-HEMORRHOID-01",
       "caseOrder": 1,
       "caseType": "",
@@ -55428,7 +55428,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 36 [CASE_2566_BREAST_CANCER_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE-GI-2566-CINV-01",
       "caseOrder": 1,
       "caseType": "",
@@ -55458,7 +55458,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 37 [CASE_2566_BREAST_CANCER_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE-GI-2566-CINV-01",
       "caseOrder": 2,
       "caseType": "",
@@ -63926,7 +63926,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_ANEMIA_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "6. Hematologic::99",
@@ -63952,11 +63952,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 91 [CASE_2566_ANEMIA_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 1",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_ANEMIA_01",
-      "caseOrder": 1,
+      "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 4
     },
     {
       "id": "6. Hematologic::100",
@@ -65864,7 +65864,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-2559-04-D11",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 2
     },
     {
       "id": "6. Hematologic::165",
@@ -68882,11 +68882,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 6 [CASE_2566_COPD_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_COPD_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 4
     },
     {
       "id": "7. Immunologic::99",
@@ -83544,7 +83544,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_TAPEWORM_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "8. Infectious diseases::354",
@@ -83574,7 +83574,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_TAPEWORM_01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "8. Infectious diseases::355",
@@ -83604,7 +83604,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_TAPEWORM_01",
       "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "8. Infectious diseases::356",
@@ -83634,7 +83634,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_HERPES_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "8. Infectious diseases::357",
@@ -83664,7 +83664,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_HERPES_01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "8. Infectious diseases::358",
@@ -83694,7 +83694,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_PHARYNGITIS_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 4
     },
     {
       "id": "8. Infectious diseases::359",
@@ -83724,7 +83724,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_PHARYNGITIS_01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 4
     },
     {
       "id": "8. Infectious diseases::360",
@@ -83750,11 +83750,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 69 [CASE_2566_PHARYNGITIS_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_PHARYNGITIS_01",
-      "caseOrder": 1,
+      "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 4
     },
     {
       "id": "8. Infectious diseases::361",
@@ -83780,11 +83780,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 100 [CASE_2566_TRICHOMONAS_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_TRICHOMONAS_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 4
     },
     {
       "id": "8. Infectious diseases::362",
@@ -85999,11 +85999,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 97 [CASE_2566_TRICHOMONAS_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_TRICHOMONAS_01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 4
     },
     {
       "id": "8. Infectious diseases::438",
@@ -90432,7 +90432,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. ยับยั้งการสร้าง DNA<br><br>💡 Background: ยาปฏิชีวนะแต่ละกลุ่มมีเป้าหมายการออกฤทธิ์ต่อเซลล์แบคทีเรียแตกต่างกัน เช่น ผนังเซลล์ โปรตีน หรือกรดนิวคลีอิก<br><br>🎯 ทำไมข้อนี้ถึงถูก: Ciprofloxacin เป็นยาปฏิชีวนะกลุ่ม Fluoroquinolones ออกฤทธิ์ยับยั้งเอนไซม์ DNA gyrase (Topoisomerase II) และ Topoisomerase IV ของแบคทีเรีย จึงยับยั้งการจำลองตัวและการสร้างสาย DNA<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ก. ยับยั้งการสร้างผนังเซลล์เป็นกลไกของกลุ่ม Beta-lactams และ Glycopeptides ข้อ ข. ยับยั้งเยื่อหุ้มเซลล์เป็นกลไกของ Polymyxin หรือ Daptomycin ข้อ ค. ยับยั้งการสร้างโปรตีนเป็นกลไกของ Aminoglycosides, Macrolides, Tetracyclines ข้อ จ. ไม่ได้ออกฤทธิ์ยับยั้งการแบ่งเซลล์โดยตรงเหมือนยาเคมีบำบัดกลุ่ม mitotic inhibitors<br><br>📖 Guideline อ้างอิง: เภสัชวิทยาของยาต้านจุลชีพกลุ่ม Fluoroquinolones<br><br>📌 จุดจำก่อนสอบ: Fluoroquinolones ยับยั้ง DNA gyrase / Topoisomerase IV ทำให้สร้าง DNA ของแบคทีเรียไม่ได้",
       "answerImage": "",
       "note": "ข้อสอบเก่า PLE CC1 (ปี 2555 · MCQ 12 (วันที่ 1) · ข้อ 92)",
-      "examType": "MCQ",
+      "examType": "ข้อสอบจริง",
       "examYear": "2555",
       "caseGroupId": "CASE_CLINIC_2555_1_CYSTITIS_1_Q1",
       "caseOrder": 1,
@@ -90462,7 +90462,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. หยุดใช้ยา ciprofloxacin<br><br>💡 Background: ยากลุ่ม Fluoroquinolones มีคำเตือนสำคัญ (Boxed warning) เกี่ยวกับผลข้างเคียงต่อระบบกล้ามเนื้อ เอ็น และข้อ ได้แก่ เอ็นอักเสบ (tendinitis) และเอ็นฉีกขาด (tendon rupture)<br><br>🎯 ทำไมข้อนี้ถึงถูก: เมื่อผู้ป่วยที่ได้รับ ciprofloxacin เกิดอาการปวดข้อหรือปวดเส้นเอ็น ต้องสงสัยอาการไม่พึงประสงค์จากยาและให้หยุดใช้ ciprofloxacin ทันทีเพื่อป้องกันการเกิดเอ็นฉีกขาด<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ก. การใช้ยาต่อจะเพิ่มความเสี่ยงเอ็นฉีกขาดรุนแรง ข้อ ข. Hyoscine ไม่ใช่สาเหตุของอาการปวดข้อ ข้อ ง. แม้ต้องเปลี่ยนยาแต่หลักปฏิบัติเร่งด่วนเมื่อเกิดพิษต่อเอ็นและข้อคือหยุด ciprofloxacin ทันทีและประเมินทางเลือกอื่นตามผลเพาะเชื้อหรืออาการ ข้อ จ. ไม่จำเป็นต้องหยุด hyoscine หากยังมีอาการปวดเกร็ง<br><br>📖 Guideline อ้างอิง: FDA Boxed Warning for Fluoroquinolones (Tendinitis and Tendon Rupture)<br><br>📌 จุดจำก่อนสอบ: ปวดข้อหรือปวดเอ็นร้อยหวายระหว่างใช้ Fluoroquinolones ต้องหยุดยาตัวนั้นทันที",
       "answerImage": "",
       "note": "ข้อสอบเก่า PLE CC1 (ปี 2555 · MCQ 12 (วันที่ 1) · ข้อ 94)",
-      "examType": "MCQ",
+      "examType": "ข้อสอบจริง",
       "examYear": "2555",
       "caseGroupId": "CASE_CLINIC_2555_1_CYSTITIS_1_Q2",
       "caseOrder": 1,
@@ -90697,7 +90697,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. ไม่ไอ<br><br>💡 Background: เกณฑ์ Centor score (Modified Centor / McIsaac score) ใช้ประเมินโอกาสการติดเชื้อแบคทีเรีย Group A Beta-hemolytic Streptococcus (GABHS) ในผู้ป่วยคออักเสบเฉียบพลัน<br><br>🎯 ทำไมข้อนี้ถึงถูก: เกณฑ์การให้คะแนน Modified Centor score มี 5 ข้อ ได้แก่ (1) มีไข้ > 38 °C (+1), (2) ไม่มีอาการไอ (+1), (3) ต่อมน้ำเหลืองที่คอหน้าโตและกดเจ็บ (+1), (4) ทอนซิลบวมหรือมีหนอง (+1) และ (5) อายุ 3-14 ปี (+1), อายุ 15-44 ปี (0), อายุ >= 45 ปี (-1) ดังนั้นผู้ป่วยรายนี้ได้ 1 คะแนนจากข้อ \"ไม่ไอ\"<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ก. อาการเจ็บคอไม่ใช่เกณฑ์ให้คะแนน ข้อ ข. ไม่มีไข้ไม่ได้คะแนน ข้อ ง. อายุ 15 ปีได้ 0 คะแนน ข้อ จ. ในโจทย์ผู้ป่วยไม่ได้ระบุว่ามีต่อมน้ำเหลืองโต<br><br>📖 Guideline อ้างอิง: แนวทางการใช้ยาปฏิชีวนะอย่างสมเหตุผลในโรคติดเชื้อทางเดินหายใจส่วนบน (RDU / Centor Criteria)<br><br>📌 จุดจำก่อนสอบ: Centor Score (4 อาการ + 1 อายุ): ไข้สูง, ไม่ไอ, ต่อมน้ำเหลืองโตกดเจ็บ, ทอนซิลมีจุดหนอง, อายุ 3-14 ปี (+1)",
       "answerImage": "",
       "note": "ปี 2559 (ชุด 24 เม.ย. 2559 ข้อ 43)",
-      "examType": "MCQ",
+      "examType": "ข้อสอบจริง",
       "examYear": "2559",
       "caseGroupId": "",
       "caseOrder": 0,
@@ -90726,7 +90726,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. ยับยั้ง tRNA<br><br>💡 Background: Mupirocin เป็นยาต้านแบคทีเรียชนิดใช้ภายนอกที่มีโครงสร้างและกลไกการออกฤทธิ์จำเพาะต่างจากยาปฏิชีวนะกลุ่มอื่น จึงไม่เกิดการดื้อยาข้ามกลุ่มกับยาอื่น<br><br>🎯 ทำไมข้อนี้ถึงถูก: Mupirocin ออกฤทธิ์ยับยั้งเอนไซม์ Isoleucyl-tRNA synthetase ของแบคทีเรียอย่างจำเพาะ ทำให้แบคทีเรียไม่สามารถนำกรดอะมิโน Isoleucine ไปสร้างโปรตีนได้<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ก. ยับยั้ง transpeptidase เป็นกลไกของ Beta-lactams ข้อ ข. ยับยั้ง transglycosylase เป็นกลไกของ Vancomycin ข้อ ค. ยับยั้ง DNA synthesis เป็นกลไกของ Fluoroquinolones ข้อ ง. ยับยั้ง RNA synthesis เป็นกลไกของ Rifampicin<br><br>📖 Guideline อ้างอิง: เภสัชวิทยาของยาปฏิชีวนะชนิดทาภายนอก (Mupirocin Mechanism of Action)<br><br>📌 จุดจำก่อนสอบ: Mupirocin ยับยั้ง Isoleucyl-tRNA synthetase (tRNA) ของเชื้อแกรมบวก เช่น S. aureus (รวมถึง MRSA)",
       "answerImage": "",
       "note": "ข้อสอบเก่า PLE CC1 (ปี 2563 · ชุด 2 · ข้อ 52)",
-      "examType": "MCQ",
+      "examType": "ข้อสอบจริง",
       "examYear": "2563",
       "caseGroupId": "CASE_CLINIC_2563_2_WOUND_1_Q2",
       "caseOrder": 1,
@@ -98028,7 +98028,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE-2566-MIGRAINE-01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 3
     },
     {
       "id": "9. Neurologic::177",
@@ -98054,11 +98054,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 25 [CASE_2566_MIGRAINE_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE-2566-MIGRAINE-01",
-      "caseOrder": 1,
+      "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 3
     },
     {
       "id": "9. Neurologic::178",
@@ -98084,11 +98084,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 26 [CASE_2566_MIGRAINE_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE-2566-MIGRAINE-01",
-      "caseOrder": 2,
+      "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 3
     },
     {
       "id": "9. Neurologic::179",
@@ -114907,9 +114907,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจริง",
       "examYear": "2566",
       "caseGroupId": "CASE_2566_COPD_01",
-      "caseOrder": 1,
+      "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "11. Pulmonary::140",
@@ -114937,9 +114937,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจริง",
       "examYear": "2566",
       "caseGroupId": "CASE_2566_COPD_01",
-      "caseOrder": 2,
+      "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "11. Pulmonary::141",
@@ -121428,9 +121428,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจริง",
       "examYear": "2566",
       "caseGroupId": "CASE_2566_TRICHOMONAS_01",
-      "caseOrder": 1,
+      "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 4
     },
     {
       "id": "12. GynaecologicGenitourinary::129",
@@ -121458,9 +121458,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจริง",
       "examYear": "2566",
       "caseGroupId": "CASE_2566_TRICHOMONAS_01",
-      "caseOrder": 2,
+      "caseOrder": 4,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 4
     },
     {
       "id": "12. GynaecologicGenitourinary::130",
@@ -130614,7 +130614,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_BREAST_CANCER_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 6
+      "caseTotal": 7
     },
     {
       "id": "14. Oncologic::98",
@@ -130644,7 +130644,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_BREAST_CANCER_01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 6
+      "caseTotal": 7
     },
     {
       "id": "14. Oncologic::99",
@@ -130674,7 +130674,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_BREAST_CANCER_01",
       "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 6
+      "caseTotal": 7
     },
     {
       "id": "14. Oncologic::100",
@@ -130704,7 +130704,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_BREAST_CANCER_01",
       "caseOrder": 4,
       "caseType": "",
-      "caseTotal": 6
+      "caseTotal": 7
     },
     {
       "id": "14. Oncologic::101",
@@ -136263,7 +136263,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 38 [CASE_2566_ELECTROLYTE_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 1",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_ELECTROLYTE_01",
       "caseOrder": 1,
       "caseType": "",
@@ -143634,7 +143634,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 44 [CASE_2566_ACNE_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 1",
+      "examYear": "2566",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -143663,7 +143663,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 53 [CASE_2566_AEROSOL_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 1",
+      "examYear": "2566",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -143692,7 +143692,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 64 [CASE_2566_GERD_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 1",
+      "examYear": "2566",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -152125,7 +152125,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_HERPES_01",
       "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "17. Herbal Medicine & Products::159",
@@ -160251,9 +160251,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจริง",
       "examYear": "2566",
       "caseGroupId": "CASE_2566_ANEMIA_01",
-      "caseOrder": 2,
+      "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "1. Titrations::72",
@@ -164241,7 +164241,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_RA_01",
       "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "2. Chromatography::85",
@@ -164267,11 +164267,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 93 [CASE_2566_RA_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_RA_01",
-      "caseOrder": 1,
+      "caseOrder": 4,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 4
     },
     {
       "id": "2. Chromatography::86",
@@ -165632,7 +165632,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. High performance liquid chromatography<br><br>💡 Background: ยาเม็ดคุมกำเนิดมักประกอบด้วยฮอร์โมนมากกว่า 1 ชนิดในปริมาณน้อยมาก (ไมโครกรัม) และมีสารช่วยในเม็ดยาปะปนอยู่ จึงต้องใช้วิธีที่แยกสารและวิเคราะห์ปริมาณได้อย่างแม่นยำ<br><br>🎯 ทำไมข้อนี้ถึงถูก: High performance liquid chromatography (HPLC) สามารถแยก ethinyl estradiol ออกจากโปรเจสตินและสารช่วยอื่นๆ ในตำรับได้อย่างจำเพาะเจาะจง มีความไวและความเที่ยงตรงสูง ตามวิธีมาตรฐานในเภสัชตำรับ (USP/BP)<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ก. TLC ใช้เพื่อแยกและพิสูจน์เอกลักษณ์เชิงคุณภาพเป็นหลัก ไม่แม่นยำพอสำหรับการหาปริมาณยาเม็ด ข้อ ข. GC ต้องใช้กับสารที่ระเหยง่ายและทนความร้อน ซึ่งสเตียรอยด์มีความผันผวนต่ำและต้องทำ derivatization ข้อ ค. MS มักใช้ตรวจพิสูจน์โครงสร้างหรือต่อพ่วงเป็นตัวตรวจวัด ข้อ ง. UV โดยตรงจะถูกรบกวนจากสเปกตรัมของฮอร์โมนอีกตัวและสารช่วย<br><br>📖 Guideline อ้างอิง: USP Monograph for Ethinyl Estradiol Tablets (Assay by HPLC)<br><br>📌 จุดจำก่อนสอบ: การวิเคราะห์ปริมาณยาในรูปแบบยาเม็ดผสมที่มีความเข้มข้นต่ำเช่นยาคุมกำเนิด วิธีมาตรฐานหลักคือ HPLC",
       "answerImage": "",
       "note": "ข้อสอบเก่า PLE CC1 (ปี 2555 · MCQ 12 (วันที่ 1) · ข้อ 75)",
-      "examType": "MCQ",
+      "examType": "ข้อสอบจริง",
       "examYear": "2555",
       "caseGroupId": "",
       "caseOrder": 0,
@@ -165661,7 +165661,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. HPLC<br><br>💡 Background:<br>USP Monograph สำหรับการวิเคราะห์หาปริมาณตัวยาสำคัญ (% Label Amount) ของ Simvastatin ใช้เทคนิคโครมาโทกราฟีของเหลวสมรรถนะสูง<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อมูลใน Monograph ระบุถึง \"liquid chromatograph\", ตัวตรวจจับ UV ที่ 238 nm, คอลัมน์ขนาด 4.6 x 33 mm บรรจุ stationary phase L1 (C18 / Octadecylsilane) และ mobile phase ที่เป็นของเหลวผสม (acetonitrile + dilute phosphoric acid) ที่อัตราการไหล 3.0 mL/min ซึ่งเป็นองค์ประกอบจำเพาะของวิธี High Performance Liquid Chromatography (HPLC)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>- ข้อ ข: GC (Gas Chromatography) ใช้แก๊สเป็น mobile phase สำหรับสารระเหยง่าย<br>- ข้อ ค: TLC ใช้แผ่นเพลตแบบระนาบ ไม่มี pump หรือ flow rate 3.0 mL/min<br>- ข้อ ง, จ: Mass spectroscopy และ UV-visible spectroscopy ไม่ใช่ระบบโครมาโทกราฟีที่มีคอลัมน์ L1 และ relative retention time<br><br>📖 Guideline อ้างอิง:<br>USP Monograph: Simvastatin และ USP General Chapter <621> Chromatography<br><br>📌 จุดจำก่อนสอบ:<br>USP <621> Packing L1 = C18 (Octadecylsilane) column ในระบบ Reverse-phase HPLC",
       "answerImage": "",
       "note": "ข้อสอบเก่า PLE CC1 (ปี 2562 · ชุดรวม · กรณีศึกษาที่ 7 · ข้อ 71)",
-      "examType": "MCQ",
+      "examType": "ข้อสอบจริง",
       "examYear": "2562",
       "caseGroupId": "-",
       "caseOrder": 6,
@@ -174990,7 +174990,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 119 [CASE_2566_LAW_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 1",
+      "examYear": "2566",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -175019,11 +175019,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 51 [CASE_2566_ANGINA_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_ANGINA_01",
-      "caseOrder": 1,
+      "caseOrder": 4,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 5
     },
     {
       "id": "4. Preformulation & GMP::189",
@@ -175049,11 +175049,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 56 [CASE_2566_HERPES_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_HERPES_01",
-      "caseOrder": 1,
+      "caseOrder": 4,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 4
     },
     {
       "id": "4. Preformulation & GMP::190",
@@ -175079,11 +175079,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 66 [CASE_2566_DIABETES_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_DIABETES_01",
-      "caseOrder": 1,
+      "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 3
     },
     {
       "id": "4. Preformulation & GMP::191",
@@ -175109,11 +175109,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 73 [CASE_2566_PHARYNGITIS_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_PHARYNGITIS_01",
-      "caseOrder": 2,
+      "caseOrder": 4,
       "caseType": "",
-      "caseTotal": 2
+      "caseTotal": 4
     },
     {
       "id": "4. Preformulation & GMP::192",
@@ -175139,7 +175139,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 85 [CASE_2566_KINETICS_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_KINETICS_01",
       "caseOrder": 1,
       "caseType": "",
@@ -175169,7 +175169,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 86 [CASE_2566_KINETICS_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_KINETICS_01",
       "caseOrder": 2,
       "caseType": "",
@@ -179794,9 +179794,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจริง",
       "examYear": "2566",
       "caseGroupId": "CASE_2566_ANEMIA_01",
-      "caseOrder": 3,
+      "caseOrder": 4,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "5. Pharmaceutical Calc::93",
@@ -179884,9 +179884,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจริง",
       "examYear": "2566",
       "caseGroupId": "CASE_2566_ANGINA_01",
-      "caseOrder": 4,
+      "caseOrder": 5,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "5. Pharmaceutical Calc::96",
@@ -182134,7 +182134,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. กำหนดวันสิ้นอายุ 14 วัน หลังจากผสมครั้งแรก<br><br>💡 Background: การเตรียมยาเฉพาะราย (Extemporaneous compounding) ในรูปแบบยาน้ำจากยาเม็ดเป็นการเตรียมตำรับที่มีน้ำเป็นส่วนประกอบและมักไม่มีข้อมูลความคงตัวระยะยาวหรือสารกันเสียที่เหมาะสม<br><br>🎯 ทำไมข้อนี้ถึงถูก: ตามมาตรฐาน USP <795> สำหรับตำรับยาน้ำรับประทานที่มีน้ำเป็นส่วนประกอบและไม่มีสารกันเสีย (nonsterile water-containing oral formulations) กำหนด Beyond-Use Date (BUD) ไม่เกิน 14 วันเมื่อเก็บในตู้เย็น (2-8 องศาเซลเซียส)<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ข. และ ค. ใช้หลักวันหมดอายุของยาเม็ดเดิมไม่ได้เพราะเมื่อนำมาบดผสมน้ำความคงตัวจะลดลงอย่างมาก ข้อ ง. 1 เดือนเป็นเกณฑ์สำหรับตำรับปราศจากสารกันเสียแบบไม่มีน้ำหรือตำรับทาภายนอกบางชนิด (30 วัน) ข้อ จ. ระยะเวลาที่แพทย์สั่งอาจนานกว่าความคงตัวจริงของยา<br><br>📖 Guideline อ้างอิง: USP <795> Pharmaceutical Compounding — Nonsterile Preparations<br><br>📌 จุดจำก่อนสอบ: ยาน้ำรับประทานเตรียมเฉพาะรายที่มีน้ำเป็นส่วนประกอบ (ไม่ใส่สารกันเสีย) มี BUD ไม่เกิน 14 วันในตู้เย็น",
       "answerImage": "",
       "note": "ข้อสอบเก่า PLE CC1 (ปี 2555 · MCQ 12 (วันที่ 1) · ข้อ 87)",
-      "examType": "MCQ",
+      "examType": "ข้อสอบจริง",
       "examYear": "2555",
       "caseGroupId": "",
       "caseOrder": 0,
@@ -182163,7 +182163,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. 500 mg<br><br>💡 Background: Aminophylline เป็นเกลือ ethylenediamine ของ Theophylline จึงมีสัดส่วนของตัวยาสำคัญ (Salt factor; S) น้อยกว่า 1 (S = 0.8)<br><br>🎯 ทำไมข้อนี้ถึงถูก: ผู้ป่วยได้รับ Theophylline ขนาด 200 mg วันละ 2 ครั้ง = 400 mg/day เมื่อเปลี่ยนเป็น Aminophylline (S = 0.8) ต้องคำนวณขนาดยาให้ได้ปริมาณ Theophylline เท่าเดิม: ขนาด Aminophylline = 400 / 0.8 = 500 mg/day<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ข. 320 mg เกิดจากการนำ 400 มาคูณ 0.8 แทนที่จะหาร ข้อ ก. ค. และ ง. คำนวณผิดจากขนาดยาต่อวันหรือใช้ salt factor ไม่ถูกต้อง<br><br>📖 Guideline อ้างอิง: หลักการคำนวณ Salt Factor ทางเภสัชกรรม (Applied Clinical Pharmacokinetics)<br><br>📌 จุดจำก่อนสอบ: เปลี่ยนจาก Base เป็น Salt ให้หารด้วย S (400 / 0.8 = 500 mg); เปลี่ยนจาก Salt เป็น Base ให้คูณด้วย S",
       "answerImage": "",
       "note": "ปี 2559 (ชุด 30 ม.ค. 2559 หมวด Asthma ข้อ 4)",
-      "examType": "MCQ",
+      "examType": "ข้อสอบจริง",
       "examYear": "2559",
       "caseGroupId": "CASE_CLINIC_2559_2_ASTHMA_1_Q4",
       "caseOrder": 1,
@@ -182193,7 +182193,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. 160 mg<br><br>💡 Background: การปรับเปลี่ยนขนาดยาระหว่างกลุ่มคอร์ติโคสเตียรอยด์ต้องเทียบความแรงต้านการอักเสบสัมพัทธ์ (Equivalent anti-inflammatory dose)<br><br>🎯 ทำไมข้อนี้ถึงถูก: ผู้ป่วยน้ำหนัก 80 kg ได้รับ Prednisolone 0.5 mg/kg/day = 0.5 x 80 = 40 mg/day โดยอัตราส่วนเทียบเท่า Hydrocortisone 20 mg : Prednisolone 5 mg (เท่ากับ 4 : 1) ดังนั้นขนาด Hydrocortisone = 40 x 4 = 160 mg/day<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ก. ค. ง. และ จ. เป็นตัวเลขที่คำนวณน้ำหนักตัวหรืออัตราส่วนเทียบเท่าคลาดเคลื่อน<br><br>📖 Guideline อ้างอิง: ตารางเทียบเท่าความแรงของยา Systemic Corticosteroids<br><br>📌 จุดจำก่อนสอบ: Prednisolone 5 mg เทียบเท่า Hydrocortisone 20 mg (คูณ 4) และ Dexamethasone 0.75 mg",
       "answerImage": "",
       "note": "ปี 2559 (ชุด 30 ม.ค. 2559 หมวด Gout ข้อ 3)",
-      "examType": "MCQ",
+      "examType": "ข้อสอบจริง",
       "examYear": "2559",
       "caseGroupId": "CASE_CLINIC_2559_2_GOUT_1_Q1",
       "caseOrder": 1,
@@ -182339,7 +182339,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 0.1 mg/mL<br><br>💡 Background:<br>ความเข้มข้นร้อยละโดยน้ำหนักต่อปริมาตร (% w/v) หมายถึงจำนวนกรัมของตัวยาสำคัญในสารละลายปริมาตร 100 มิลลิลิตร<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ความเข้มข้น 0.01% w/v หมายถึงมีตัวยา 0.01 g ในสารละลาย 100 mL<br>แปลงหน่วยเป็นมิลลิกรัม: 0.01 g = 10 mg ใน 100 mL<br>หารด้วย 100 จะได้ = 0.1 mg/mL (เทียบเท่าอัตราส่วน 1:10,000)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>- ข้อ ก. 1 g/mL: เท่ากับ 100% w/v<br>- ข้อ ข. 1 mg/mL: เท่ากับ 0.1% w/v (อัตราส่วน 1:1,000 ซึ่งเป็นความเข้มข้นของ Adrenaline ampoule ทั่วไป)<br>- ข้อ ง. 0.01 mg/mL: เท่ากับ 0.001% w/v (อัตราส่วน 1:100,000)<br>- ข้อ จ. 0.001 mg/mL: เท่ากับ 0.0001% w/v (อัตราส่วน 1:1,000,000)<br><br>📖 Guideline อ้างอิง:<br>Pharmaceutical Calculations (Ansel)<br><br>📌 จุดจำก่อนสอบ:<br>สูตรลัดแปลง % w/v เป็น mg/mL = คูณด้วย 10 (0.01% x 10 = 0.1 mg/mL = 1:10,000 / 0.1% x 10 = 1 mg/mL = 1:1,000)",
       "answerImage": "",
       "note": "2565 Day2 Q26",
-      "examType": "สภาวิชาชีพเภสัชกรรม (PLE)",
+      "examType": "ข้อสอบจริง",
       "examYear": "2565",
       "caseGroupId": "CASE-2565-D2-09",
       "caseOrder": 1,
@@ -182369,12 +182369,12 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. 89<br><br>💡 Background:<br>การประเมินความร่วมมือในการใช้ยา (Medication adherence) ด้วยวิธีนับเม็ดยา (Pill count) คำนวณจากอัตราส่วนของจำนวนยาที่ผู้ป่วยรับประทานไปจริงเทียบกับจำนวนยาที่ควรรับประทานตามแผนการรักษาในช่วงเวลาที่นัดติดตาม<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>จำนวนยาที่ผู้ป่วยรับประทานไปจริง = 180 - 30 = 150 เม็ด จำนวนยาที่ควรรับประทานใน 8 สัปดาห์ (56 วัน) วันละ 3 เม็ด = 56 x 3 = 168 เม็ด ดังนั้น %Adherence = (150 / 168) x 100 = 89.29% หรือประมาณ 89%<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>ข้อ ก, ข, ค, จ ผิด เพราะ 10, 12, 30 เป็นตัวเลขที่ไม่ได้คำนวณจากอัตราส่วน (150/168) x 100 (เช่น 30 คือจำนวนเม็ดยาที่เหลือ) และ 100% จะต้องเหลือยาเพียง 180 - 168 = 12 เม็ด<br><br>📖 Guideline อ้างอิง:<br>หลักเภสัชกรรมปฏิบัติและการประเมินความร่วมมือในการใช้ยา (Pill Count Method)<br><br>📌 จุดจำก่อนสอบ:<br>%Adherence = [(ยาที่จ่าย - ยาที่เหลือ) / (จำนวนวันที่นัด x ขนาดยาต่อวัน)] x 100",
       "answerImage": "",
       "note": "ข้อสอบเก่า PLE CC1 (18 ธันวาคม 2564 · วันที่ 1 ข้อ 58)",
-      "examType": "จริง",
-      "examYear": "2564 (18 ธ.ค. 64 วันที่ 1)",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2564",
       "caseGroupId": "CASE-2564-12-M11",
-      "caseOrder": 1,
+      "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 2
     },
     {
       "id": "5. Pharmaceutical Calc::182",
@@ -182399,12 +182399,12 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Calcium carbonate 1,500 mg<br><br>💡 Background:<br>เกลือแคลเซียมแต่ละชนิดมีสัดส่วนของแคลเซียมอิสระ (Elemental calcium) แตกต่างกัน จึงต้องคำนวณตามน้ำหนักโมเลกุลเพื่อให้ได้ปริมาณ Elemental calcium ตามเป้าหมาย<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Calcium carbonate (CaCO3, MW 100) มีแคลเซียม (AW 40) อยู่ร้อยละ (40/100) x 100 = 40% ดังนั้นหากต้องการ Elemental calcium 600 mg จะต้องรับประทาน Calcium carbonate = 600 / 0.40 = 1,500 mg<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>ข้อ ก, ค ผิด เพราะ Calcium carbonate 3,000 mg ให้ Elemental calcium 1,200 mg ส่วน 600 mg ให้เพียง 240 mg<br>ข้อ ง, จ ผิด เพราะ Calcium citrate (MW 498 มี Ca 3 อะตอม = 120) มี Elemental calcium ประมาณ 24% (600 / 0.24 = 2,500 mg ไม่ใช่ 6,000 หรือ 600 mg)<br><br>📖 Guideline อ้างอิง:<br>หลักการคำนวณทางเภสัชกรรมและ AACE/ACE Osteoporosis Guidelines<br><br>📌 จุดจำก่อนสอบ:<br>Calcium carbonate มี Elemental Ca 40% (1,500 mg ได้ Ca 600 mg) | Calcium citrate มี Elemental Ca ~21-24%",
       "answerImage": "",
       "note": "ข้อสอบเก่า PLE CC1 (19 ธันวาคม 2564 · วันที่ 2 ข้อ 22)",
-      "examType": "จริง",
-      "examYear": "2564 (19 ธ.ค. 64 วันที่ 2)",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2564",
       "caseGroupId": "CASE-2564-12-D04",
-      "caseOrder": 1,
+      "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 2
     },
     {
       "id": "5. Pharmaceutical Calc::183",
@@ -182429,8 +182429,8 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. 2,800 mg<br><br>💡 Background:<br>การคำนวณปริมาณยาสะสมทั้งหมดที่ผู้ป่วยได้รับตลอดระยะเวลาการรักษาเป็นการคำนวณพื้นฐานเพื่อตรวจสอบขนาดยาและจัดเตรียมยาให้ครบตามแผนการรักษา<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ขนาดยาต่อวัน = 100 mg x 2 ครั้ง/วัน = 200 mg/วัน ระยะเวลา 2 สัปดาห์ = 14 วัน ดังนั้นปริมาณยาทั้งหมด = 200 mg/วัน x 14 วัน = 2,800 mg (28 แคปซูล)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>ข้อ ก ผิด เพราะ 1,400 mg เป็นปริมาณยาสำหรับรับประทานวันละ 1 ครั้ง (OD) นาน 14 วัน หรือ BID นาน 1 สัปดาห์<br>ข้อ ค, ง, จ ผิด เพราะคำนวณจำนวนวันหรือจำนวนมื้อไม่ถูกต้อง (5,600 mg คือขนาดยาสำหรับ 4 สัปดาห์)<br><br>📖 Guideline อ้างอิง:<br>หลักการคำนวณทางเภสัชกรรม (Pharmaceutical Calculations)<br><br>📌 จุดจำก่อนสอบ:<br>ปริมาณยารวม = ขนาดยาต่อมื้อ x จำนวนมื้อต่อวัน x จำนวนวันทั้งหมด (100 x 2 x 14 = 2,800 mg)",
       "answerImage": "",
       "note": "ข้อสอบเก่า PLE CC1 (19 ธันวาคม 2564 · วันที่ 2 ข้อ 54)",
-      "examType": "จริง",
-      "examYear": "2564 (19 ธ.ค. 64 วันที่ 2)",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2564",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -182458,8 +182458,8 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 4 เม็ด<br><br>💡 Background:<br>การเตรียมตำรับยาเตรียมเฉพาะราย (Extemporaneous preparation) จากยาเม็ดที่มีจำหน่าย ต้องคำนวณปริมาณตัวยาสำคัญที่ต้องการเป็นมิลลิกรัมแล้วหารด้วยความแรงของยาต่อเม็ด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ความเข้มข้น 0.2% w/v หมายถึงมีตัวยา 0.2 g ในสารละลาย 100 mL ดังนั้นในปริมาตร 50 mL ต้องใช้ตัวยา = (0.2 / 100) x 50 = 0.1 g = 100 mg เมื่อใช้ยาเม็ด Atenolol ขนาด 25 mg/เม็ด จึงต้องใช้ = 100 / 25 = 4 เม็ด<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>ข้อ ก, ข, ง, จ ผิด เพราะ 2 เม็ดให้ยา 50 mg (0.1%), 3 เม็ดให้ยา 75 mg (0.15%), 5 เม็ดให้ยา 125 mg (0.25%) และ 6 เม็ดให้ยา 150 mg (0.3%)<br><br>📖 Guideline อ้างอิง:<br>หลักการคำนวณทางเภสัชกรรม (Pharmaceutical Calculations)<br><br>📌 จุดจำก่อนสอบ:<br>% w/v = กรัมต่อ 100 mL -> แปลงเป็น mg/mL ง่ายๆ โดยคูณ 10 (0.2% = 2 mg/mL -> 50 mL = 100 mg = 4 เม็ด)",
       "answerImage": "",
       "note": "ข้อสอบเก่า PLE CC1 (20 มีนาคม 2564 ข้อ 111)",
-      "examType": "จริง",
-      "examYear": "2564 (20 มี.ค. 64 วันที่ 1)",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2564",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -182487,12 +182487,12 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 3 เม็ด<br><br>💡 Background:<br>การสั่งจ่ายยาธาตุเหล็กในทางคลินิกต้องคำนวณจากปริมาณธาตุเหล็กอิสระ (Elemental iron) ที่ร่างกายได้รับจริง ไม่ใช่จากน้ำหนักเกลือทั้งหมด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>แปลงหน่วย 0.06 g = 0.06 x 1,000 = 60 mg ของ Elemental iron ยาเม็ด Ferrous sulfate 1 เม็ด ให้ Elemental iron 20 mg ดังนั้นต้องรับประทาน = 60 / 20 = 3 เม็ดต่อวัน<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>ข้อ ก, ข, ง, จ ผิด เพราะ 1 เม็ดได้ 20 mg, 2 เม็ดได้ 40 mg, 4 เม็ดได้ 80 mg และ 5 เม็ดได้ 100 mg<br><br>📖 Guideline อ้างอิง:<br>หลักการคำนวณทางเภสัชกรรม (Pharmaceutical Calculations)<br><br>📌 จุดจำก่อนสอบ:<br>1 g = 1,000 mg -> 0.06 g = 60 mg -> หาร 20 mg/เม็ด = 3 เม็ด",
       "answerImage": "",
       "note": "ข้อสอบเก่า PLE CC1 (24 เมษายน 2559 · MCQ 12 Case 11 ข้อ 4)",
-      "examType": "จริง",
-      "examYear": "2559 (24 เม.ย. 59 วันที่ 2)",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2559",
       "caseGroupId": "CASE-2559-04-D11",
-      "caseOrder": 1,
+      "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 2
     },
     {
       "id": "5. Pharmaceutical Calc::186",
@@ -182517,8 +182517,8 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 5 วัน<br><br>💡 Background:<br>การกำจัดยาที่เป็นไปตามจลนพลศาสตร์อันดับหนึ่ง (First-order kinetics) จะลดความเข้มข้นของยาลงครึ่งหนึ่งทุกๆ 1 ค่าครึ่งชีวิต (t1/2) โดยยาจะถูกกำจัดออกจากร่างกายเกือบสมบูรณ์ (ประมาณ 94–97%) เมื่อผ่านไป 4–5 ค่าครึ่งชีวิต<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การกำจัดยา 95% ใช้เวลาประมาณ 4.32 ถึง 5 เท่าของค่าครึ่งชีวิต:<br>4.32 x 30 ชั่วโมง = 129.6 ชั่วโมง = 129.6 / 24 = 5.4 วัน (หรือประมาณ 5 วัน)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>ข้อ ก, ข ผิด เพราะ 1 วัน (24 ชม.) และ 3 วัน (72 ชม.) เพิ่งผ่านไปเพียง 0.8 และ 2.4 เท่าของ t1/2 ซึ่งกำจัดยาได้เพียง ~43% และ ~81%<br>ข้อ ง, จ ผิด เพราะ 7 วัน และ 9 วัน เกิน 5.6–7.2 เท่าของ t1/2<br><br>📖 Guideline อ้างอิง:<br>Rowland and Tozer's Clinical Pharmacokinetics and Pharmacodynamics<br><br>📌 จุดจำก่อนสอบ:<br>กำจัดยา 95% (หรือเข้าสู่ Steady state) ใช้เวลาประมาณ 4–5 ค่าครึ่งชีวิต (t1/2)",
       "answerImage": "",
       "note": "ข้อสอบเก่า PLE CC1 (2 กุมภาพันธ์ 2556 · ข้อ 26)",
-      "examType": "จริง",
-      "examYear": "2556 (2 ก.พ. 56 วันที่ 1)",
+      "examType": "ข้อสอบจริง",
+      "examYear": "2556",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -221766,7 +221766,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_BREAST_CANCER_01",
       "caseOrder": 5,
       "caseType": "",
-      "caseTotal": 6
+      "caseTotal": 7
     },
     {
       "id": "10. Biotech Products::71",
@@ -221796,7 +221796,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_BREAST_CANCER_01",
       "caseOrder": 6,
       "caseType": "",
-      "caseTotal": 6
+      "caseTotal": 7
     },
     {
       "id": "10. Biotech Products::72",
@@ -224236,9 +224236,9 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "examType": "ข้อสอบจริง",
       "examYear": "2566",
       "caseGroupId": "CASE_2566_COPD_01",
-      "caseOrder": 3,
+      "caseOrder": 4,
       "caseType": "",
-      "caseTotal": 3
+      "caseTotal": 4
     },
     {
       "id": "17. Herbal Medicine & Products::167",
@@ -230958,7 +230958,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_TAPEWORM_01",
       "caseOrder": 4,
       "caseType": "",
-      "caseTotal": 4
+      "caseTotal": 5
     },
     {
       "id": "1. Pharmacy Laws & Ethics::184",
@@ -230988,7 +230988,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_PHARM_PRACTICE_01",
       "caseOrder": 1,
       "caseType": "",
-      "caseTotal": 5
+      "caseTotal": 6
     },
     {
       "id": "1. Pharmacy Laws & Ethics::185",
@@ -231018,7 +231018,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_PHARM_PRACTICE_01",
       "caseOrder": 2,
       "caseType": "",
-      "caseTotal": 5
+      "caseTotal": 6
     },
     {
       "id": "1. Pharmacy Laws & Ethics::186",
@@ -231048,7 +231048,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_PHARM_PRACTICE_01",
       "caseOrder": 3,
       "caseType": "",
-      "caseTotal": 5
+      "caseTotal": 6
     },
     {
       "id": "1. Pharmacy Laws & Ethics::187",
@@ -231078,7 +231078,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_PHARM_PRACTICE_01",
       "caseOrder": 4,
       "caseType": "",
-      "caseTotal": 5
+      "caseTotal": 6
     },
     {
       "id": "1. Pharmacy Laws & Ethics::188",
@@ -231108,7 +231108,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "caseGroupId": "CASE_2566_PHARM_PRACTICE_01",
       "caseOrder": 5,
       "caseType": "",
-      "caseTotal": 5
+      "caseTotal": 6
     },
     {
       "id": "1. Pharmacy Laws & Ethics::189",
@@ -232584,11 +232584,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 34 [CASE_2566_TAPEWORM_01] [ย้ายจาก 1. Pharmacy Laws & Ethics::232]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_TAPEWORM_01",
-      "caseOrder": 1,
+      "caseOrder": 5,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 5
     },
     {
       "id": "1. Pharmacy Laws & Ethics::240",
@@ -240142,7 +240142,7 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 78 [CASE_2566_STROKE_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 1",
+      "examYear": "2566",
       "caseGroupId": "",
       "caseOrder": 0,
       "caseType": ""
@@ -241711,11 +241711,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 44 [CASE_2566_BREAST_CANCER_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_BREAST_CANCER_01",
-      "caseOrder": 1,
+      "caseOrder": 7,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 7
     },
     {
       "id": "3. Research & Biostats::67",
@@ -241741,11 +241741,11 @@ window.QUIZ_OFFLINE_QUESTIONS = {
       "answerImage": "",
       "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 114 [CASE_2566_PHARM_PRACTICE_01]",
       "examType": "ข้อสอบจริง",
-      "examYear": "2566 Day 2",
+      "examYear": "2566",
       "caseGroupId": "CASE_2566_PHARM_PRACTICE_01",
-      "caseOrder": 1,
+      "caseOrder": 6,
       "caseType": "",
-      "caseTotal": 1
+      "caseTotal": 6
     },
     {
       "id": "3. Research & Biostats::78",
@@ -252189,7 +252189,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_RA_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "1. Musculoskeleton::301",
@@ -252219,7 +252219,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_RA_01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "1. Musculoskeleton::302",
@@ -256541,7 +256541,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-2564-12-D04",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 2
   },
   {
     "id": "1. Musculoskeleton::455",
@@ -262459,7 +262459,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_ANGINA_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "2. Cardiovascular::190",
@@ -262489,7 +262489,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_ANGINA_01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "2. Cardiovascular::191",
@@ -262519,7 +262519,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_ANGINA_01",
     "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "2. Cardiovascular::192",
@@ -288121,7 +288121,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_DIABETES_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 3
   },
   {
     "id": "4. Endocrine::182",
@@ -288151,7 +288151,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_DIABETES_01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 3
   },
   {
     "id": "4. Endocrine::183",
@@ -291716,7 +291716,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-2564-12-M11",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 2
   },
   {
     "id": "4. Endocrine::305",
@@ -298165,7 +298165,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 66 [CASE_2566_GERD_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 1",
+    "examYear": "2566",
     "caseGroupId": "CASE-GI-2566-GERD-01",
     "caseOrder": 1,
     "caseType": "",
@@ -298195,7 +298195,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 67 [CASE_2566_GERD_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 1",
+    "examYear": "2566",
     "caseGroupId": "CASE-GI-2566-GERD-01",
     "caseOrder": 2,
     "caseType": "",
@@ -298225,7 +298225,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 69 [CASE_2566_GERD_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 1",
+    "examYear": "2566",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -298254,7 +298254,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 70 [CASE_2566_GERD_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 1",
+    "examYear": "2566",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -298283,7 +298283,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 9 [CASE_2566_HEMORRHOID_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE-GI-2566-HEMORRHOID-01",
     "caseOrder": 1,
     "caseType": "",
@@ -298313,7 +298313,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 36 [CASE_2566_BREAST_CANCER_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE-GI-2566-CINV-01",
     "caseOrder": 1,
     "caseType": "",
@@ -298343,7 +298343,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 37 [CASE_2566_BREAST_CANCER_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE-GI-2566-CINV-01",
     "caseOrder": 2,
     "caseType": "",
@@ -306719,7 +306719,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_ANEMIA_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "6. Hematologic::99",
@@ -306745,11 +306745,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 91 [CASE_2566_ANEMIA_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 1",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_ANEMIA_01",
-    "caseOrder": 1,
+    "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 4
   },
   {
     "id": "6. Hematologic::100",
@@ -308657,7 +308657,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-2559-04-D11",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 2
   },
   {
     "id": "6. Hematologic::165",
@@ -311644,11 +311644,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 6 [CASE_2566_COPD_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_COPD_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 4
   },
   {
     "id": "7. Immunologic::99",
@@ -326186,7 +326186,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_TAPEWORM_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "8. Infectious diseases::354",
@@ -326216,7 +326216,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_TAPEWORM_01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "8. Infectious diseases::355",
@@ -326246,7 +326246,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_TAPEWORM_01",
     "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "8. Infectious diseases::356",
@@ -326276,7 +326276,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_HERPES_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "8. Infectious diseases::357",
@@ -326306,7 +326306,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_HERPES_01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "8. Infectious diseases::358",
@@ -326336,7 +326336,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_PHARYNGITIS_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 4
   },
   {
     "id": "8. Infectious diseases::359",
@@ -326366,7 +326366,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_PHARYNGITIS_01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 4
   },
   {
     "id": "8. Infectious diseases::360",
@@ -326392,11 +326392,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 69 [CASE_2566_PHARYNGITIS_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_PHARYNGITIS_01",
-    "caseOrder": 1,
+    "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 4
   },
   {
     "id": "8. Infectious diseases::361",
@@ -326422,11 +326422,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 100 [CASE_2566_TRICHOMONAS_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_TRICHOMONAS_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 4
   },
   {
     "id": "8. Infectious diseases::362",
@@ -328641,11 +328641,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 97 [CASE_2566_TRICHOMONAS_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_TRICHOMONAS_01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 4
   },
   {
     "id": "8. Infectious diseases::438",
@@ -333074,7 +333074,7 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. ยับยั้งการสร้าง DNA<br><br>💡 Background: ยาปฏิชีวนะแต่ละกลุ่มมีเป้าหมายการออกฤทธิ์ต่อเซลล์แบคทีเรียแตกต่างกัน เช่น ผนังเซลล์ โปรตีน หรือกรดนิวคลีอิก<br><br>🎯 ทำไมข้อนี้ถึงถูก: Ciprofloxacin เป็นยาปฏิชีวนะกลุ่ม Fluoroquinolones ออกฤทธิ์ยับยั้งเอนไซม์ DNA gyrase (Topoisomerase II) และ Topoisomerase IV ของแบคทีเรีย จึงยับยั้งการจำลองตัวและการสร้างสาย DNA<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ก. ยับยั้งการสร้างผนังเซลล์เป็นกลไกของกลุ่ม Beta-lactams และ Glycopeptides ข้อ ข. ยับยั้งเยื่อหุ้มเซลล์เป็นกลไกของ Polymyxin หรือ Daptomycin ข้อ ค. ยับยั้งการสร้างโปรตีนเป็นกลไกของ Aminoglycosides, Macrolides, Tetracyclines ข้อ จ. ไม่ได้ออกฤทธิ์ยับยั้งการแบ่งเซลล์โดยตรงเหมือนยาเคมีบำบัดกลุ่ม mitotic inhibitors<br><br>📖 Guideline อ้างอิง: เภสัชวิทยาของยาต้านจุลชีพกลุ่ม Fluoroquinolones<br><br>📌 จุดจำก่อนสอบ: Fluoroquinolones ยับยั้ง DNA gyrase / Topoisomerase IV ทำให้สร้าง DNA ของแบคทีเรียไม่ได้",
     "answerImage": "",
     "note": "ข้อสอบเก่า PLE CC1 (ปี 2555 · MCQ 12 (วันที่ 1) · ข้อ 92)",
-    "examType": "MCQ",
+    "examType": "ข้อสอบจริง",
     "examYear": "2555",
     "caseGroupId": "CASE_CLINIC_2555_1_CYSTITIS_1_Q1",
     "caseOrder": 1,
@@ -333104,7 +333104,7 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. หยุดใช้ยา ciprofloxacin<br><br>💡 Background: ยากลุ่ม Fluoroquinolones มีคำเตือนสำคัญ (Boxed warning) เกี่ยวกับผลข้างเคียงต่อระบบกล้ามเนื้อ เอ็น และข้อ ได้แก่ เอ็นอักเสบ (tendinitis) และเอ็นฉีกขาด (tendon rupture)<br><br>🎯 ทำไมข้อนี้ถึงถูก: เมื่อผู้ป่วยที่ได้รับ ciprofloxacin เกิดอาการปวดข้อหรือปวดเส้นเอ็น ต้องสงสัยอาการไม่พึงประสงค์จากยาและให้หยุดใช้ ciprofloxacin ทันทีเพื่อป้องกันการเกิดเอ็นฉีกขาด<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ก. การใช้ยาต่อจะเพิ่มความเสี่ยงเอ็นฉีกขาดรุนแรง ข้อ ข. Hyoscine ไม่ใช่สาเหตุของอาการปวดข้อ ข้อ ง. แม้ต้องเปลี่ยนยาแต่หลักปฏิบัติเร่งด่วนเมื่อเกิดพิษต่อเอ็นและข้อคือหยุด ciprofloxacin ทันทีและประเมินทางเลือกอื่นตามผลเพาะเชื้อหรืออาการ ข้อ จ. ไม่จำเป็นต้องหยุด hyoscine หากยังมีอาการปวดเกร็ง<br><br>📖 Guideline อ้างอิง: FDA Boxed Warning for Fluoroquinolones (Tendinitis and Tendon Rupture)<br><br>📌 จุดจำก่อนสอบ: ปวดข้อหรือปวดเอ็นร้อยหวายระหว่างใช้ Fluoroquinolones ต้องหยุดยาตัวนั้นทันที",
     "answerImage": "",
     "note": "ข้อสอบเก่า PLE CC1 (ปี 2555 · MCQ 12 (วันที่ 1) · ข้อ 94)",
-    "examType": "MCQ",
+    "examType": "ข้อสอบจริง",
     "examYear": "2555",
     "caseGroupId": "CASE_CLINIC_2555_1_CYSTITIS_1_Q2",
     "caseOrder": 1,
@@ -333339,7 +333339,7 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. ไม่ไอ<br><br>💡 Background: เกณฑ์ Centor score (Modified Centor / McIsaac score) ใช้ประเมินโอกาสการติดเชื้อแบคทีเรีย Group A Beta-hemolytic Streptococcus (GABHS) ในผู้ป่วยคออักเสบเฉียบพลัน<br><br>🎯 ทำไมข้อนี้ถึงถูก: เกณฑ์การให้คะแนน Modified Centor score มี 5 ข้อ ได้แก่ (1) มีไข้ > 38 °C (+1), (2) ไม่มีอาการไอ (+1), (3) ต่อมน้ำเหลืองที่คอหน้าโตและกดเจ็บ (+1), (4) ทอนซิลบวมหรือมีหนอง (+1) และ (5) อายุ 3-14 ปี (+1), อายุ 15-44 ปี (0), อายุ >= 45 ปี (-1) ดังนั้นผู้ป่วยรายนี้ได้ 1 คะแนนจากข้อ \"ไม่ไอ\"<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ก. อาการเจ็บคอไม่ใช่เกณฑ์ให้คะแนน ข้อ ข. ไม่มีไข้ไม่ได้คะแนน ข้อ ง. อายุ 15 ปีได้ 0 คะแนน ข้อ จ. ในโจทย์ผู้ป่วยไม่ได้ระบุว่ามีต่อมน้ำเหลืองโต<br><br>📖 Guideline อ้างอิง: แนวทางการใช้ยาปฏิชีวนะอย่างสมเหตุผลในโรคติดเชื้อทางเดินหายใจส่วนบน (RDU / Centor Criteria)<br><br>📌 จุดจำก่อนสอบ: Centor Score (4 อาการ + 1 อายุ): ไข้สูง, ไม่ไอ, ต่อมน้ำเหลืองโตกดเจ็บ, ทอนซิลมีจุดหนอง, อายุ 3-14 ปี (+1)",
     "answerImage": "",
     "note": "ปี 2559 (ชุด 24 เม.ย. 2559 ข้อ 43)",
-    "examType": "MCQ",
+    "examType": "ข้อสอบจริง",
     "examYear": "2559",
     "caseGroupId": "",
     "caseOrder": 0,
@@ -333368,7 +333368,7 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. ยับยั้ง tRNA<br><br>💡 Background: Mupirocin เป็นยาต้านแบคทีเรียชนิดใช้ภายนอกที่มีโครงสร้างและกลไกการออกฤทธิ์จำเพาะต่างจากยาปฏิชีวนะกลุ่มอื่น จึงไม่เกิดการดื้อยาข้ามกลุ่มกับยาอื่น<br><br>🎯 ทำไมข้อนี้ถึงถูก: Mupirocin ออกฤทธิ์ยับยั้งเอนไซม์ Isoleucyl-tRNA synthetase ของแบคทีเรียอย่างจำเพาะ ทำให้แบคทีเรียไม่สามารถนำกรดอะมิโน Isoleucine ไปสร้างโปรตีนได้<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ก. ยับยั้ง transpeptidase เป็นกลไกของ Beta-lactams ข้อ ข. ยับยั้ง transglycosylase เป็นกลไกของ Vancomycin ข้อ ค. ยับยั้ง DNA synthesis เป็นกลไกของ Fluoroquinolones ข้อ ง. ยับยั้ง RNA synthesis เป็นกลไกของ Rifampicin<br><br>📖 Guideline อ้างอิง: เภสัชวิทยาของยาปฏิชีวนะชนิดทาภายนอก (Mupirocin Mechanism of Action)<br><br>📌 จุดจำก่อนสอบ: Mupirocin ยับยั้ง Isoleucyl-tRNA synthetase (tRNA) ของเชื้อแกรมบวก เช่น S. aureus (รวมถึง MRSA)",
     "answerImage": "",
     "note": "ข้อสอบเก่า PLE CC1 (ปี 2563 · ชุด 2 · ข้อ 52)",
-    "examType": "MCQ",
+    "examType": "ข้อสอบจริง",
     "examYear": "2563",
     "caseGroupId": "CASE_CLINIC_2563_2_WOUND_1_Q2",
     "caseOrder": 1,
@@ -340487,7 +340487,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE-2566-MIGRAINE-01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 3
   },
   {
     "id": "9. Neurologic::177",
@@ -340513,11 +340513,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 25 [CASE_2566_MIGRAINE_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE-2566-MIGRAINE-01",
-    "caseOrder": 1,
+    "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 3
   },
   {
     "id": "9. Neurologic::178",
@@ -340543,11 +340543,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 26 [CASE_2566_MIGRAINE_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE-2566-MIGRAINE-01",
-    "caseOrder": 2,
+    "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 3
   },
   {
     "id": "9. Neurologic::179",
@@ -357182,9 +357182,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจริง",
     "examYear": "2566",
     "caseGroupId": "CASE_2566_COPD_01",
-    "caseOrder": 1,
+    "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "11. Pulmonary::140",
@@ -357212,9 +357212,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจริง",
     "examYear": "2566",
     "caseGroupId": "CASE_2566_COPD_01",
-    "caseOrder": 2,
+    "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "11. Pulmonary::141",
@@ -363670,9 +363670,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจริง",
     "examYear": "2566",
     "caseGroupId": "CASE_2566_TRICHOMONAS_01",
-    "caseOrder": 1,
+    "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 4
   },
   {
     "id": "12. GynaecologicGenitourinary::129",
@@ -363700,9 +363700,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจริง",
     "examYear": "2566",
     "caseGroupId": "CASE_2566_TRICHOMONAS_01",
-    "caseOrder": 2,
+    "caseOrder": 4,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 4
   },
   {
     "id": "12. GynaecologicGenitourinary::130",
@@ -373212,7 +373212,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_BREAST_CANCER_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 6
+    "caseTotal": 7
   },
   {
     "id": "14. Oncologic::98",
@@ -373242,7 +373242,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_BREAST_CANCER_01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 6
+    "caseTotal": 7
   },
   {
     "id": "14. Oncologic::99",
@@ -373272,7 +373272,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_BREAST_CANCER_01",
     "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 6
+    "caseTotal": 7
   },
   {
     "id": "14. Oncologic::100",
@@ -373302,7 +373302,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_BREAST_CANCER_01",
     "caseOrder": 4,
     "caseType": "",
-    "caseTotal": 6
+    "caseTotal": 7
   },
   {
     "id": "14. Oncologic::101",
@@ -379988,7 +379988,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 38 [CASE_2566_ELECTROLYTE_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 1",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_ELECTROLYTE_01",
     "caseOrder": 1,
     "caseType": "",
@@ -392301,9 +392301,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจริง",
     "examYear": "2566",
     "caseGroupId": "CASE_2566_COPD_01",
-    "caseOrder": 3,
+    "caseOrder": 4,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "17. Herbal Medicine & Products::156",
@@ -392393,7 +392393,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_HERPES_01",
     "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "17. Herbal Medicine & Products::159",
@@ -396966,9 +396966,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจริง",
     "examYear": "2566",
     "caseGroupId": "CASE_2566_ANEMIA_01",
-    "caseOrder": 2,
+    "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "1. Titrations::72",
@@ -400894,7 +400894,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_RA_01",
     "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "2. Chromatography::85",
@@ -400920,11 +400920,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 93 [CASE_2566_RA_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_RA_01",
-    "caseOrder": 1,
+    "caseOrder": 4,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 4
   },
   {
     "id": "2. Chromatography::86",
@@ -402285,7 +402285,7 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. High performance liquid chromatography<br><br>💡 Background: ยาเม็ดคุมกำเนิดมักประกอบด้วยฮอร์โมนมากกว่า 1 ชนิดในปริมาณน้อยมาก (ไมโครกรัม) และมีสารช่วยในเม็ดยาปะปนอยู่ จึงต้องใช้วิธีที่แยกสารและวิเคราะห์ปริมาณได้อย่างแม่นยำ<br><br>🎯 ทำไมข้อนี้ถึงถูก: High performance liquid chromatography (HPLC) สามารถแยก ethinyl estradiol ออกจากโปรเจสตินและสารช่วยอื่นๆ ในตำรับได้อย่างจำเพาะเจาะจง มีความไวและความเที่ยงตรงสูง ตามวิธีมาตรฐานในเภสัชตำรับ (USP/BP)<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ก. TLC ใช้เพื่อแยกและพิสูจน์เอกลักษณ์เชิงคุณภาพเป็นหลัก ไม่แม่นยำพอสำหรับการหาปริมาณยาเม็ด ข้อ ข. GC ต้องใช้กับสารที่ระเหยง่ายและทนความร้อน ซึ่งสเตียรอยด์มีความผันผวนต่ำและต้องทำ derivatization ข้อ ค. MS มักใช้ตรวจพิสูจน์โครงสร้างหรือต่อพ่วงเป็นตัวตรวจวัด ข้อ ง. UV โดยตรงจะถูกรบกวนจากสเปกตรัมของฮอร์โมนอีกตัวและสารช่วย<br><br>📖 Guideline อ้างอิง: USP Monograph for Ethinyl Estradiol Tablets (Assay by HPLC)<br><br>📌 จุดจำก่อนสอบ: การวิเคราะห์ปริมาณยาในรูปแบบยาเม็ดผสมที่มีความเข้มข้นต่ำเช่นยาคุมกำเนิด วิธีมาตรฐานหลักคือ HPLC",
     "answerImage": "",
     "note": "ข้อสอบเก่า PLE CC1 (ปี 2555 · MCQ 12 (วันที่ 1) · ข้อ 75)",
-    "examType": "MCQ",
+    "examType": "ข้อสอบจริง",
     "examYear": "2555",
     "caseGroupId": "",
     "caseOrder": 0,
@@ -402314,7 +402314,7 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. HPLC<br><br>💡 Background:<br>USP Monograph สำหรับการวิเคราะห์หาปริมาณตัวยาสำคัญ (% Label Amount) ของ Simvastatin ใช้เทคนิคโครมาโทกราฟีของเหลวสมรรถนะสูง<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ข้อมูลใน Monograph ระบุถึง \"liquid chromatograph\", ตัวตรวจจับ UV ที่ 238 nm, คอลัมน์ขนาด 4.6 x 33 mm บรรจุ stationary phase L1 (C18 / Octadecylsilane) และ mobile phase ที่เป็นของเหลวผสม (acetonitrile + dilute phosphoric acid) ที่อัตราการไหล 3.0 mL/min ซึ่งเป็นองค์ประกอบจำเพาะของวิธี High Performance Liquid Chromatography (HPLC)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>- ข้อ ข: GC (Gas Chromatography) ใช้แก๊สเป็น mobile phase สำหรับสารระเหยง่าย<br>- ข้อ ค: TLC ใช้แผ่นเพลตแบบระนาบ ไม่มี pump หรือ flow rate 3.0 mL/min<br>- ข้อ ง, จ: Mass spectroscopy และ UV-visible spectroscopy ไม่ใช่ระบบโครมาโทกราฟีที่มีคอลัมน์ L1 และ relative retention time<br><br>📖 Guideline อ้างอิง:<br>USP Monograph: Simvastatin และ USP General Chapter <621> Chromatography<br><br>📌 จุดจำก่อนสอบ:<br>USP <621> Packing L1 = C18 (Octadecylsilane) column ในระบบ Reverse-phase HPLC",
     "answerImage": "",
     "note": "ข้อสอบเก่า PLE CC1 (ปี 2562 · ชุดรวม · กรณีศึกษาที่ 7 · ข้อ 71)",
-    "examType": "MCQ",
+    "examType": "ข้อสอบจริง",
     "examYear": "2562",
     "caseGroupId": "-",
     "caseOrder": 6,
@@ -411429,7 +411429,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 119 [CASE_2566_LAW_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 1",
+    "examYear": "2566",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -411458,11 +411458,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 51 [CASE_2566_ANGINA_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_ANGINA_01",
-    "caseOrder": 1,
+    "caseOrder": 4,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 5
   },
   {
     "id": "4. Preformulation & GMP::189",
@@ -411488,11 +411488,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 56 [CASE_2566_HERPES_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_HERPES_01",
-    "caseOrder": 1,
+    "caseOrder": 4,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 4
   },
   {
     "id": "4. Preformulation & GMP::190",
@@ -411518,11 +411518,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 66 [CASE_2566_DIABETES_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_DIABETES_01",
-    "caseOrder": 1,
+    "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 3
   },
   {
     "id": "4. Preformulation & GMP::191",
@@ -411548,11 +411548,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 73 [CASE_2566_PHARYNGITIS_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_PHARYNGITIS_01",
-    "caseOrder": 2,
+    "caseOrder": 4,
     "caseType": "",
-    "caseTotal": 2
+    "caseTotal": 4
   },
   {
     "id": "4. Preformulation & GMP::192",
@@ -411578,7 +411578,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 85 [CASE_2566_KINETICS_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_KINETICS_01",
     "caseOrder": 1,
     "caseType": "",
@@ -411608,7 +411608,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 86 [CASE_2566_KINETICS_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_KINETICS_01",
     "caseOrder": 2,
     "caseType": "",
@@ -416051,9 +416051,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจริง",
     "examYear": "2566",
     "caseGroupId": "CASE_2566_ANEMIA_01",
-    "caseOrder": 3,
+    "caseOrder": 4,
     "caseType": "",
-    "caseTotal": 3
+    "caseTotal": 4
   },
   {
     "id": "5. Pharmaceutical Calc::93",
@@ -416141,9 +416141,9 @@ window.QUIZ_OFFLINE_DB = [
     "examType": "ข้อสอบจริง",
     "examYear": "2566",
     "caseGroupId": "CASE_2566_ANGINA_01",
-    "caseOrder": 4,
+    "caseOrder": 5,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "5. Pharmaceutical Calc::96",
@@ -418420,7 +418420,7 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ก. กำหนดวันสิ้นอายุ 14 วัน หลังจากผสมครั้งแรก<br><br>💡 Background: การเตรียมยาเฉพาะราย (Extemporaneous compounding) ในรูปแบบยาน้ำจากยาเม็ดเป็นการเตรียมตำรับที่มีน้ำเป็นส่วนประกอบและมักไม่มีข้อมูลความคงตัวระยะยาวหรือสารกันเสียที่เหมาะสม<br><br>🎯 ทำไมข้อนี้ถึงถูก: ตามมาตรฐาน USP <795> สำหรับตำรับยาน้ำรับประทานที่มีน้ำเป็นส่วนประกอบและไม่มีสารกันเสีย (nonsterile water-containing oral formulations) กำหนด Beyond-Use Date (BUD) ไม่เกิน 14 วันเมื่อเก็บในตู้เย็น (2-8 องศาเซลเซียส)<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ข. และ ค. ใช้หลักวันหมดอายุของยาเม็ดเดิมไม่ได้เพราะเมื่อนำมาบดผสมน้ำความคงตัวจะลดลงอย่างมาก ข้อ ง. 1 เดือนเป็นเกณฑ์สำหรับตำรับปราศจากสารกันเสียแบบไม่มีน้ำหรือตำรับทาภายนอกบางชนิด (30 วัน) ข้อ จ. ระยะเวลาที่แพทย์สั่งอาจนานกว่าความคงตัวจริงของยา<br><br>📖 Guideline อ้างอิง: USP <795> Pharmaceutical Compounding — Nonsterile Preparations<br><br>📌 จุดจำก่อนสอบ: ยาน้ำรับประทานเตรียมเฉพาะรายที่มีน้ำเป็นส่วนประกอบ (ไม่ใส่สารกันเสีย) มี BUD ไม่เกิน 14 วันในตู้เย็น",
     "answerImage": "",
     "note": "ข้อสอบเก่า PLE CC1 (ปี 2555 · MCQ 12 (วันที่ 1) · ข้อ 87)",
-    "examType": "MCQ",
+    "examType": "ข้อสอบจริง",
     "examYear": "2555",
     "caseGroupId": "",
     "caseOrder": 0,
@@ -418449,7 +418449,7 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ จ. 500 mg<br><br>💡 Background: Aminophylline เป็นเกลือ ethylenediamine ของ Theophylline จึงมีสัดส่วนของตัวยาสำคัญ (Salt factor; S) น้อยกว่า 1 (S = 0.8)<br><br>🎯 ทำไมข้อนี้ถึงถูก: ผู้ป่วยได้รับ Theophylline ขนาด 200 mg วันละ 2 ครั้ง = 400 mg/day เมื่อเปลี่ยนเป็น Aminophylline (S = 0.8) ต้องคำนวณขนาดยาให้ได้ปริมาณ Theophylline เท่าเดิม: ขนาด Aminophylline = 400 / 0.8 = 500 mg/day<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ข. 320 mg เกิดจากการนำ 400 มาคูณ 0.8 แทนที่จะหาร ข้อ ก. ค. และ ง. คำนวณผิดจากขนาดยาต่อวันหรือใช้ salt factor ไม่ถูกต้อง<br><br>📖 Guideline อ้างอิง: หลักการคำนวณ Salt Factor ทางเภสัชกรรม (Applied Clinical Pharmacokinetics)<br><br>📌 จุดจำก่อนสอบ: เปลี่ยนจาก Base เป็น Salt ให้หารด้วย S (400 / 0.8 = 500 mg); เปลี่ยนจาก Salt เป็น Base ให้คูณด้วย S",
     "answerImage": "",
     "note": "ปี 2559 (ชุด 30 ม.ค. 2559 หมวด Asthma ข้อ 4)",
-    "examType": "MCQ",
+    "examType": "ข้อสอบจริง",
     "examYear": "2559",
     "caseGroupId": "CASE_CLINIC_2559_2_ASTHMA_1_Q4",
     "caseOrder": 1,
@@ -418479,7 +418479,7 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. 160 mg<br><br>💡 Background: การปรับเปลี่ยนขนาดยาระหว่างกลุ่มคอร์ติโคสเตียรอยด์ต้องเทียบความแรงต้านการอักเสบสัมพัทธ์ (Equivalent anti-inflammatory dose)<br><br>🎯 ทำไมข้อนี้ถึงถูก: ผู้ป่วยน้ำหนัก 80 kg ได้รับ Prednisolone 0.5 mg/kg/day = 0.5 x 80 = 40 mg/day โดยอัตราส่วนเทียบเท่า Hydrocortisone 20 mg : Prednisolone 5 mg (เท่ากับ 4 : 1) ดังนั้นขนาด Hydrocortisone = 40 x 4 = 160 mg/day<br><br>🔍 ข้ออื่นผิดเพราะอะไร: ข้อ ก. ค. ง. และ จ. เป็นตัวเลขที่คำนวณน้ำหนักตัวหรืออัตราส่วนเทียบเท่าคลาดเคลื่อน<br><br>📖 Guideline อ้างอิง: ตารางเทียบเท่าความแรงของยา Systemic Corticosteroids<br><br>📌 จุดจำก่อนสอบ: Prednisolone 5 mg เทียบเท่า Hydrocortisone 20 mg (คูณ 4) และ Dexamethasone 0.75 mg",
     "answerImage": "",
     "note": "ปี 2559 (ชุด 30 ม.ค. 2559 หมวด Gout ข้อ 3)",
-    "examType": "MCQ",
+    "examType": "ข้อสอบจริง",
     "examYear": "2559",
     "caseGroupId": "CASE_CLINIC_2559_2_GOUT_1_Q1",
     "caseOrder": 1,
@@ -418625,7 +418625,7 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 0.1 mg/mL<br><br>💡 Background:<br>ความเข้มข้นร้อยละโดยน้ำหนักต่อปริมาตร (% w/v) หมายถึงจำนวนกรัมของตัวยาสำคัญในสารละลายปริมาตร 100 มิลลิลิตร<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ความเข้มข้น 0.01% w/v หมายถึงมีตัวยา 0.01 g ในสารละลาย 100 mL<br>แปลงหน่วยเป็นมิลลิกรัม: 0.01 g = 10 mg ใน 100 mL<br>หารด้วย 100 จะได้ = 0.1 mg/mL (เทียบเท่าอัตราส่วน 1:10,000)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>- ข้อ ก. 1 g/mL: เท่ากับ 100% w/v<br>- ข้อ ข. 1 mg/mL: เท่ากับ 0.1% w/v (อัตราส่วน 1:1,000 ซึ่งเป็นความเข้มข้นของ Adrenaline ampoule ทั่วไป)<br>- ข้อ ง. 0.01 mg/mL: เท่ากับ 0.001% w/v (อัตราส่วน 1:100,000)<br>- ข้อ จ. 0.001 mg/mL: เท่ากับ 0.0001% w/v (อัตราส่วน 1:1,000,000)<br><br>📖 Guideline อ้างอิง:<br>Pharmaceutical Calculations (Ansel)<br><br>📌 จุดจำก่อนสอบ:<br>สูตรลัดแปลง % w/v เป็น mg/mL = คูณด้วย 10 (0.01% x 10 = 0.1 mg/mL = 1:10,000 / 0.1% x 10 = 1 mg/mL = 1:1,000)",
     "answerImage": "",
     "note": "2565 Day2 Q26",
-    "examType": "สภาวิชาชีพเภสัชกรรม (PLE)",
+    "examType": "ข้อสอบจริง",
     "examYear": "2565",
     "caseGroupId": "CASE-2565-D2-09",
     "caseOrder": 1,
@@ -418655,12 +418655,12 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ง. 89<br><br>💡 Background:<br>การประเมินความร่วมมือในการใช้ยา (Medication adherence) ด้วยวิธีนับเม็ดยา (Pill count) คำนวณจากอัตราส่วนของจำนวนยาที่ผู้ป่วยรับประทานไปจริงเทียบกับจำนวนยาที่ควรรับประทานตามแผนการรักษาในช่วงเวลาที่นัดติดตาม<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>จำนวนยาที่ผู้ป่วยรับประทานไปจริง = 180 - 30 = 150 เม็ด จำนวนยาที่ควรรับประทานใน 8 สัปดาห์ (56 วัน) วันละ 3 เม็ด = 56 x 3 = 168 เม็ด ดังนั้น %Adherence = (150 / 168) x 100 = 89.29% หรือประมาณ 89%<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>ข้อ ก, ข, ค, จ ผิด เพราะ 10, 12, 30 เป็นตัวเลขที่ไม่ได้คำนวณจากอัตราส่วน (150/168) x 100 (เช่น 30 คือจำนวนเม็ดยาที่เหลือ) และ 100% จะต้องเหลือยาเพียง 180 - 168 = 12 เม็ด<br><br>📖 Guideline อ้างอิง:<br>หลักเภสัชกรรมปฏิบัติและการประเมินความร่วมมือในการใช้ยา (Pill Count Method)<br><br>📌 จุดจำก่อนสอบ:<br>%Adherence = [(ยาที่จ่าย - ยาที่เหลือ) / (จำนวนวันที่นัด x ขนาดยาต่อวัน)] x 100",
     "answerImage": "",
     "note": "ข้อสอบเก่า PLE CC1 (18 ธันวาคม 2564 · วันที่ 1 ข้อ 58)",
-    "examType": "จริง",
-    "examYear": "2564 (18 ธ.ค. 64 วันที่ 1)",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2564",
     "caseGroupId": "CASE-2564-12-M11",
-    "caseOrder": 1,
+    "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 2
   },
   {
     "id": "5. Pharmaceutical Calc::182",
@@ -418685,12 +418685,12 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. Calcium carbonate 1,500 mg<br><br>💡 Background:<br>เกลือแคลเซียมแต่ละชนิดมีสัดส่วนของแคลเซียมอิสระ (Elemental calcium) แตกต่างกัน จึงต้องคำนวณตามน้ำหนักโมเลกุลเพื่อให้ได้ปริมาณ Elemental calcium ตามเป้าหมาย<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>Calcium carbonate (CaCO3, MW 100) มีแคลเซียม (AW 40) อยู่ร้อยละ (40/100) x 100 = 40% ดังนั้นหากต้องการ Elemental calcium 600 mg จะต้องรับประทาน Calcium carbonate = 600 / 0.40 = 1,500 mg<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>ข้อ ก, ค ผิด เพราะ Calcium carbonate 3,000 mg ให้ Elemental calcium 1,200 mg ส่วน 600 mg ให้เพียง 240 mg<br>ข้อ ง, จ ผิด เพราะ Calcium citrate (MW 498 มี Ca 3 อะตอม = 120) มี Elemental calcium ประมาณ 24% (600 / 0.24 = 2,500 mg ไม่ใช่ 6,000 หรือ 600 mg)<br><br>📖 Guideline อ้างอิง:<br>หลักการคำนวณทางเภสัชกรรมและ AACE/ACE Osteoporosis Guidelines<br><br>📌 จุดจำก่อนสอบ:<br>Calcium carbonate มี Elemental Ca 40% (1,500 mg ได้ Ca 600 mg) | Calcium citrate มี Elemental Ca ~21-24%",
     "answerImage": "",
     "note": "ข้อสอบเก่า PLE CC1 (19 ธันวาคม 2564 · วันที่ 2 ข้อ 22)",
-    "examType": "จริง",
-    "examYear": "2564 (19 ธ.ค. 64 วันที่ 2)",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2564",
     "caseGroupId": "CASE-2564-12-D04",
-    "caseOrder": 1,
+    "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 2
   },
   {
     "id": "5. Pharmaceutical Calc::183",
@@ -418715,8 +418715,8 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ข. 2,800 mg<br><br>💡 Background:<br>การคำนวณปริมาณยาสะสมทั้งหมดที่ผู้ป่วยได้รับตลอดระยะเวลาการรักษาเป็นการคำนวณพื้นฐานเพื่อตรวจสอบขนาดยาและจัดเตรียมยาให้ครบตามแผนการรักษา<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ขนาดยาต่อวัน = 100 mg x 2 ครั้ง/วัน = 200 mg/วัน ระยะเวลา 2 สัปดาห์ = 14 วัน ดังนั้นปริมาณยาทั้งหมด = 200 mg/วัน x 14 วัน = 2,800 mg (28 แคปซูล)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>ข้อ ก ผิด เพราะ 1,400 mg เป็นปริมาณยาสำหรับรับประทานวันละ 1 ครั้ง (OD) นาน 14 วัน หรือ BID นาน 1 สัปดาห์<br>ข้อ ค, ง, จ ผิด เพราะคำนวณจำนวนวันหรือจำนวนมื้อไม่ถูกต้อง (5,600 mg คือขนาดยาสำหรับ 4 สัปดาห์)<br><br>📖 Guideline อ้างอิง:<br>หลักการคำนวณทางเภสัชกรรม (Pharmaceutical Calculations)<br><br>📌 จุดจำก่อนสอบ:<br>ปริมาณยารวม = ขนาดยาต่อมื้อ x จำนวนมื้อต่อวัน x จำนวนวันทั้งหมด (100 x 2 x 14 = 2,800 mg)",
     "answerImage": "",
     "note": "ข้อสอบเก่า PLE CC1 (19 ธันวาคม 2564 · วันที่ 2 ข้อ 54)",
-    "examType": "จริง",
-    "examYear": "2564 (19 ธ.ค. 64 วันที่ 2)",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2564",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -418744,8 +418744,8 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 4 เม็ด<br><br>💡 Background:<br>การเตรียมตำรับยาเตรียมเฉพาะราย (Extemporaneous preparation) จากยาเม็ดที่มีจำหน่าย ต้องคำนวณปริมาณตัวยาสำคัญที่ต้องการเป็นมิลลิกรัมแล้วหารด้วยความแรงของยาต่อเม็ด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>ความเข้มข้น 0.2% w/v หมายถึงมีตัวยา 0.2 g ในสารละลาย 100 mL ดังนั้นในปริมาตร 50 mL ต้องใช้ตัวยา = (0.2 / 100) x 50 = 0.1 g = 100 mg เมื่อใช้ยาเม็ด Atenolol ขนาด 25 mg/เม็ด จึงต้องใช้ = 100 / 25 = 4 เม็ด<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>ข้อ ก, ข, ง, จ ผิด เพราะ 2 เม็ดให้ยา 50 mg (0.1%), 3 เม็ดให้ยา 75 mg (0.15%), 5 เม็ดให้ยา 125 mg (0.25%) และ 6 เม็ดให้ยา 150 mg (0.3%)<br><br>📖 Guideline อ้างอิง:<br>หลักการคำนวณทางเภสัชกรรม (Pharmaceutical Calculations)<br><br>📌 จุดจำก่อนสอบ:<br>% w/v = กรัมต่อ 100 mL -> แปลงเป็น mg/mL ง่ายๆ โดยคูณ 10 (0.2% = 2 mg/mL -> 50 mL = 100 mg = 4 เม็ด)",
     "answerImage": "",
     "note": "ข้อสอบเก่า PLE CC1 (20 มีนาคม 2564 ข้อ 111)",
-    "examType": "จริง",
-    "examYear": "2564 (20 มี.ค. 64 วันที่ 1)",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2564",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -418773,12 +418773,12 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 3 เม็ด<br><br>💡 Background:<br>การสั่งจ่ายยาธาตุเหล็กในทางคลินิกต้องคำนวณจากปริมาณธาตุเหล็กอิสระ (Elemental iron) ที่ร่างกายได้รับจริง ไม่ใช่จากน้ำหนักเกลือทั้งหมด<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>แปลงหน่วย 0.06 g = 0.06 x 1,000 = 60 mg ของ Elemental iron ยาเม็ด Ferrous sulfate 1 เม็ด ให้ Elemental iron 20 mg ดังนั้นต้องรับประทาน = 60 / 20 = 3 เม็ดต่อวัน<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>ข้อ ก, ข, ง, จ ผิด เพราะ 1 เม็ดได้ 20 mg, 2 เม็ดได้ 40 mg, 4 เม็ดได้ 80 mg และ 5 เม็ดได้ 100 mg<br><br>📖 Guideline อ้างอิง:<br>หลักการคำนวณทางเภสัชกรรม (Pharmaceutical Calculations)<br><br>📌 จุดจำก่อนสอบ:<br>1 g = 1,000 mg -> 0.06 g = 60 mg -> หาร 20 mg/เม็ด = 3 เม็ด",
     "answerImage": "",
     "note": "ข้อสอบเก่า PLE CC1 (24 เมษายน 2559 · MCQ 12 Case 11 ข้อ 4)",
-    "examType": "จริง",
-    "examYear": "2559 (24 เม.ย. 59 วันที่ 2)",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2559",
     "caseGroupId": "CASE-2559-04-D11",
-    "caseOrder": 1,
+    "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 2
   },
   {
     "id": "5. Pharmaceutical Calc::186",
@@ -418803,8 +418803,8 @@ window.QUIZ_OFFLINE_DB = [
     "explanation": "✅ คำตอบที่ถูกต้อง: ข้อ ค. 5 วัน<br><br>💡 Background:<br>การกำจัดยาที่เป็นไปตามจลนพลศาสตร์อันดับหนึ่ง (First-order kinetics) จะลดความเข้มข้นของยาลงครึ่งหนึ่งทุกๆ 1 ค่าครึ่งชีวิต (t1/2) โดยยาจะถูกกำจัดออกจากร่างกายเกือบสมบูรณ์ (ประมาณ 94–97%) เมื่อผ่านไป 4–5 ค่าครึ่งชีวิต<br><br>🎯 ทำไมข้อนี้ถึงถูก:<br>การกำจัดยา 95% ใช้เวลาประมาณ 4.32 ถึง 5 เท่าของค่าครึ่งชีวิต:<br>4.32 x 30 ชั่วโมง = 129.6 ชั่วโมง = 129.6 / 24 = 5.4 วัน (หรือประมาณ 5 วัน)<br><br>🔍 ข้ออื่นผิดเพราะอะไร:<br>ข้อ ก, ข ผิด เพราะ 1 วัน (24 ชม.) และ 3 วัน (72 ชม.) เพิ่งผ่านไปเพียง 0.8 และ 2.4 เท่าของ t1/2 ซึ่งกำจัดยาได้เพียง ~43% และ ~81%<br>ข้อ ง, จ ผิด เพราะ 7 วัน และ 9 วัน เกิน 5.6–7.2 เท่าของ t1/2<br><br>📖 Guideline อ้างอิง:<br>Rowland and Tozer's Clinical Pharmacokinetics and Pharmacodynamics<br><br>📌 จุดจำก่อนสอบ:<br>กำจัดยา 95% (หรือเข้าสู่ Steady state) ใช้เวลาประมาณ 4–5 ค่าครึ่งชีวิต (t1/2)",
     "answerImage": "",
     "note": "ข้อสอบเก่า PLE CC1 (2 กุมภาพันธ์ 2556 · ข้อ 26)",
-    "examType": "จริง",
-    "examYear": "2556 (2 ก.พ. 56 วันที่ 1)",
+    "examType": "ข้อสอบจริง",
+    "examYear": "2556",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -457292,7 +457292,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_BREAST_CANCER_01",
     "caseOrder": 5,
     "caseType": "",
-    "caseTotal": 6
+    "caseTotal": 7
   },
   {
     "id": "10. Biotech Products::71",
@@ -457322,7 +457322,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_BREAST_CANCER_01",
     "caseOrder": 6,
     "caseType": "",
-    "caseTotal": 6
+    "caseTotal": 7
   },
   {
     "id": "10. Biotech Products::72",
@@ -463095,7 +463095,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 44 [CASE_2566_ACNE_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 1",
+    "examYear": "2566",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -463124,7 +463124,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 53 [CASE_2566_AEROSOL_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 1",
+    "examYear": "2566",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -463153,7 +463153,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 64 [CASE_2566_GERD_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 1",
+    "examYear": "2566",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -471269,7 +471269,7 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 1 ข้อ 78 [CASE_2566_STROKE_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 1",
+    "examYear": "2566",
     "caseGroupId": "",
     "caseOrder": 0,
     "caseType": ""
@@ -471449,7 +471449,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_TAPEWORM_01",
     "caseOrder": 4,
     "caseType": "",
-    "caseTotal": 4
+    "caseTotal": 5
   },
   {
     "id": "1. Pharmacy Laws & Ethics::184",
@@ -471479,7 +471479,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_PHARM_PRACTICE_01",
     "caseOrder": 1,
     "caseType": "",
-    "caseTotal": 5
+    "caseTotal": 6
   },
   {
     "id": "1. Pharmacy Laws & Ethics::185",
@@ -471509,7 +471509,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_PHARM_PRACTICE_01",
     "caseOrder": 2,
     "caseType": "",
-    "caseTotal": 5
+    "caseTotal": 6
   },
   {
     "id": "1. Pharmacy Laws & Ethics::186",
@@ -471539,7 +471539,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_PHARM_PRACTICE_01",
     "caseOrder": 3,
     "caseType": "",
-    "caseTotal": 5
+    "caseTotal": 6
   },
   {
     "id": "1. Pharmacy Laws & Ethics::187",
@@ -471569,7 +471569,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_PHARM_PRACTICE_01",
     "caseOrder": 4,
     "caseType": "",
-    "caseTotal": 5
+    "caseTotal": 6
   },
   {
     "id": "1. Pharmacy Laws & Ethics::188",
@@ -471599,7 +471599,7 @@ window.QUIZ_OFFLINE_DB = [
     "caseGroupId": "CASE_2566_PHARM_PRACTICE_01",
     "caseOrder": 5,
     "caseType": "",
-    "caseTotal": 5
+    "caseTotal": 6
   },
   {
     "id": "1. Pharmacy Laws & Ethics::189",
@@ -473075,11 +473075,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 34 [CASE_2566_TAPEWORM_01] [ย้ายจาก 1. Pharmacy Laws & Ethics::232]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_TAPEWORM_01",
-    "caseOrder": 1,
+    "caseOrder": 5,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 5
   },
   {
     "id": "1. Pharmacy Laws & Ethics::240",
@@ -480613,11 +480613,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 44 [CASE_2566_BREAST_CANCER_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_BREAST_CANCER_01",
-    "caseOrder": 1,
+    "caseOrder": 7,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 7
   },
   {
     "id": "3. Research & Biostats::67",
@@ -480643,11 +480643,11 @@ window.QUIZ_OFFLINE_DB = [
     "answerImage": "",
     "note": "ข้อสอบจริง PLE-CC1 ปี 2566 Day 2 ข้อ 114 [CASE_2566_PHARM_PRACTICE_01]",
     "examType": "ข้อสอบจริง",
-    "examYear": "2566 Day 2",
+    "examYear": "2566",
     "caseGroupId": "CASE_2566_PHARM_PRACTICE_01",
-    "caseOrder": 1,
+    "caseOrder": 6,
     "caseType": "",
-    "caseTotal": 1
+    "caseTotal": 6
   },
   {
     "id": "3. Research & Biostats::68",
