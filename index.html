@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="280">
+  <meta name="quiz-app-version" content="281">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
@@ -3122,58 +3122,108 @@
 
 
     /* ══ RESULT / SUMMARY VIEW ══ */
-
-    .result-view {
-
-      width: 100%; max-width: 640px; margin: 10px auto; background: var(--card);
-
-      border: 1px solid var(--border); border-radius: 24px; padding: 28px 22px;
-
-      text-align: center; box-shadow: var(--shadow-md); animation: popIn 0.3s ease-out;
-
+    #resultView {
+      flex: 1;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: clamp(14px, 4vw, 44px);
     }
 
-    .result-icon { font-size: 52px; margin-bottom: 8px; animation: bounce 0.6s infinite alternate ease-in-out; }
-
-    @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-6px); } }
-
-    .result-score-banner {
-
-      background: var(--bg); border: 1.5px solid var(--border); border-radius: 18px;
-
-      padding: 16px; margin: 16px 0; display: flex; align-items: center; justify-content: space-around;
-
+    .result-sheet {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(18px, 4vw, 38px);
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 14px;
     }
 
-    .rs-num { font-size: 36px; font-weight: 700; font-family: 'IBM Plex Mono', monospace; line-height: 1; }
-
-    .rs-num.good { color: var(--confident); }
-
-    .rs-num.bad { color: var(--unsure); }
-
-    .rs-label { font-size: 12px; color: var(--ink-soft); font-weight: 600; margin-top: 4px; }
-
-
-
-    .result-breakdown-list {
-
-      text-align: left; margin: 16px 0; border: 1px solid var(--border); border-radius: 12px;
-
-      overflow: hidden; max-height: 220px; overflow-y: auto;
-
+    .result-sheet-header, .result-breakdown-header, .result-score-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-
-    .rb-item {
-
-      display: flex; align-items: center; justify-content: space-between;
-
-      padding: 9px 12px; border-bottom: 1px solid #F0EFEA; font-size: 12.5px;
-
+    .result-sheet-header { align-items: flex-start; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .result-sheet-header h2 { font-size: clamp(23px, 4vw, 32px); line-height: 1.25; margin: 0; }
+    #resultTitle:focus { outline: none; }
+    .result-sheet-header p { font-size: 13px; color: var(--ink-soft); margin: 5px 0 0; overflow-wrap: anywhere; }
+    .result-sheet-header .back-home-btn { min-height: 36px; }
+    .result-score-line { align-items: flex-end; margin: 20px 0 12px; }
+    .result-score-label { display: block; font-size: 12px; color: var(--ink-soft); }
+    .result-score { font-size: clamp(34px, 7vw, 54px); font-weight: 700; line-height: 1.12; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+    .result-rate { margin-left: auto; text-align: right; }
+    .result-rate-value { display: block; font-size: 24px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .result-verdict { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-soft); }
+    .result-verdict.passed { color: var(--confident); font-weight: 700; }
+    .result-meter { height: 6px; overflow: hidden; border-radius: 999px; background: var(--border); }
+    .result-meter span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent); }
+    .result-breakdown-header p { margin: 0; font-size: 12px; color: var(--ink-soft); }
+    .result-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 24px; }
+    .result-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 8px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
-
-    .rb-item:last-child { border-bottom: none; }
-
-
+    .result-action[hidden] { display: none; }
+    .result-action:hover { background: var(--bg); }
+    .result-action-primary { border-color: #0e7490; background: #0e7490; color: #fff; }
+    .result-action-primary:hover { background: #155e75; }
+    .result-action:focus-visible, .result-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .result-breakdown-header { padding: 12px 0 10px; border-top: 1px solid var(--border); }
+    .result-breakdown-header h3 { margin: 0; font-size: 15px; }
+    .result-breakdown-list { max-height: clamp(230px, 42vh, 440px); overflow-y: auto; border-top: 1px solid var(--border); }
+    .result-row {
+      display: grid;
+      grid-template-columns: 3ch minmax(0, 1fr) auto 12px;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 4px;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .result-row:hover { background: var(--bg); }
+    .result-row-number { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+    .result-row-preview { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .result-row-status { color: var(--ink-soft); font-size: 12px; white-space: nowrap; }
+    .result-row-status.correct { color: var(--confident); }
+    .result-row-status.wrong { color: var(--unsure); }
+    .result-row svg { color: var(--ink-faint); }
+    .result-empty { color: var(--ink-soft); margin: 12px 0; font-size: 13px; }
+    @media (max-width: 480px) {
+      .result-actions .result-action { flex: 1 1 auto; }
+      .result-actions .result-action-primary { flex-basis: 100%; }
+      .result-row { gap: 7px; }
+      .result-row-preview {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+    }
 
     /* ══ TIMER CHIP IN TOPBAR ══ */
 
@@ -10595,93 +10645,49 @@
 
   <!-- ══ RESULT SUMMARY VIEW ══ -->
 
-  <div id="resultView" style="display:none; flex-direction:column; flex:1; padding:20px; overflow-y:auto;">
-
-    <div class="result-view">
-
-      <div class="result-icon" id="resultIcon">🎉</div>
-
-      <h2 style="font-size:22px; font-weight:700; color:var(--ink);" id="resultTitle">ทำข้อสอบครบแล้ว!</h2>
-
-      <p style="font-size:13.5px; color:var(--ink-soft); margin-top:4px;" id="resultSubtitle">สรุปผลคะแนนการทำแบบฝึกหัดชุดนี้</p>
-
-
-
-      <div class="result-score-banner">
-
+  <div id="resultView" style="display:none;">
+    <section class="result-sheet" aria-labelledby="resultTitle">
+      <header class="result-sheet-header">
         <div>
-
-          <div class="rs-num" id="rsScoreNum">0/0</div>
-
-          <div class="rs-label">คะแนนที่ได้</div>
-
+          <h2 id="resultTitle" tabindex="-1">สรุปผลสอบ</h2>
+          <p id="resultSubtitle"></p>
         </div>
+        <button type="button" class="back-home-btn" onclick="showLobby()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+          หน้าหลัก
+        </button>
+      </header>
 
-        <div style="width:1px; height:50px; background:var(--border);"></div>
-
+      <div class="result-score-line">
         <div>
-
-          <div class="rs-num" id="rsPctNum">0%</div>
-
-          <div class="rs-label">เปอร์เซ็นต์ความถูกต้อง</div>
-
+          <span class="result-score-label">คะแนนที่ได้</span>
+          <span id="rsScoreNum" class="result-score">0/0</span>
         </div>
-
-      </div>
-
-
-
-      <div style="font-size:13px; font-weight:700; text-align:left; color:var(--ink); margin-bottom:6px;">
-
-        ผลการทำข้อสอบรายข้อ:
-
-      </div>
-
-      <div class="result-breakdown-list" id="resultBreakdownList">
-
-        <!-- Breakdown list items -->
-
-      </div>
-
-
-
-      <div style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
-
-        <button class="submit-btn" id="btnReviewAll" onclick="openExamReviewView('all')" style="background:var(--clinic); color:#fff; font-size:15px; font-weight:700; padding:12px 18px; border-radius:12px; box-shadow:0 3px 10px rgba(8,145,178,0.25);">
-
-          📖 ดูเฉลยละเอียดและคำอธิบายทั้งหมด
-
-        </button>
-
-        <button class="submit-btn" id="btnReviewWrong" onclick="openExamReviewView('wrong')" style="background:#dc2626; color:#fff; font-size:14px; font-weight:700; padding:11px 16px; border-radius:12px; display:none;">
-
-          🔍 ดูเฉลยเฉพาะข้อที่ตอบผิด
-
-        </button>
-
-        <div style="display:flex; gap:10px; margin-top:2px;">
-
-          <button class="submit-btn" onclick="restartQuizSession()" style="flex:1; background:var(--surface); color:var(--ink); border:1.5px solid var(--border); font-size:13.5px; font-weight:700; padding:11px 14px; border-radius:12px;">
-
-            🔄 ทำชุดนี้ใหม่
-
-          </button>
-
-          <button class="submit-btn" onclick="showLobby()" style="flex:1; background:#0F172A; color:#FFFFFF; border:none; font-size:13.5px; font-weight:700; padding:11px 14px; border-radius:12px; box-shadow:var(--shadow-sm);">
-
-            🏠 กลับหน้าหลัก (Lobby)
-
-          </button>
-
+        <div class="result-rate">
+          <span id="rsPctNum" class="result-rate-value">0%</span>
+          <span id="resultVerdict" class="result-verdict"></span>
         </div>
+      </div>
+      <div class="result-meter" aria-hidden="true"><span id="resultMeterFill"></span></div>
 
+      <div class="result-actions">
+        <button type="button" class="result-action result-action-primary" id="btnReviewAll" onclick="openExamReviewView('all')">
+          ดูเฉลยทั้งหมด
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </button>
+        <button type="button" class="result-action" id="btnReviewWrong" onclick="openExamReviewView('wrong')" hidden>ทบทวนข้อที่พลาด</button>
+        <button type="button" class="result-action" onclick="restartQuizSession()">ทำชุดนี้ใหม่</button>
       </div>
 
-    </div>
-
+      <section aria-labelledby="resultBreakdownTitle">
+        <div class="result-breakdown-header">
+          <h3 id="resultBreakdownTitle">ผลรายข้อ</h3>
+          <p id="resultCounts"></p>
+        </div>
+        <div class="result-breakdown-list" id="resultBreakdownList"></div>
+      </section>
+    </section>
   </div>
-
-
 
   <!-- ══ 4.5 EXAM REVIEW VIEW (BROWSE-STYLE REVIEW OF EXAM SESSION) ══ -->
 
@@ -22171,134 +22177,69 @@ function updateQuizNav() {
 // ─── RESULT SUMMARY ───
 
 function showQuizResultSummary() {
-
   stopQuizCountdownTimer();
+  switchAppMode('result');
 
-  currentAppMode = 'result';
-
-  document.getElementById('lobbyView').style.display = 'none';
-
-  document.getElementById('quizView').style.display = 'none';
-
-  document.getElementById('resultView').style.display = 'flex';
-
-  document.getElementById('browseView').style.display = 'none';
-
-  const revView = document.getElementById('examReviewView');
-
-  if (revView) revView.style.display = 'none';
-
-
-
-  const total = sessionResults.total;
-
-  const score = sessionResults.score;
-
+  const { total, score, wrongQuestions } = sessionResults;
   const pct = total ? Math.round((score / total) * 100) : 0;
-
-
-
+  const passed = pct >= 60;
+  document.getElementById('resultSubtitle').textContent = document.getElementById('quizCategoryTitle')
+    .textContent.replace(/^⏱️\s*/, '');
   document.getElementById('rsScoreNum').textContent = `${score}/${total}`;
-
   document.getElementById('rsPctNum').textContent = `${pct}%`;
+  const verdict = document.getElementById('resultVerdict');
+  verdict.textContent = total ? (passed ? 'ผ่านเกณฑ์ 60%' : 'ยังไม่ถึงเกณฑ์ 60%') : '';
+  verdict.classList.toggle('passed', passed);
+  document.getElementById('resultMeterFill').style.width = `${Math.min(100, Math.max(0, pct))}%`;
 
+  const wrongById = new Map(wrongQuestions.map(entry => [entry.question.id, entry.userChoice]));
+  const counts = { correct: 0, wrong: 0, skipped: 0 };
+  const labels = { correct: 'ถูก', wrong: 'ผิด', skipped: 'ไม่ได้ตอบ' };
+  const rows = document.createDocumentFragment();
+  activeQuizQuestions.forEach((question, index) => {
+    const choice = appQuizMode === 'exam' ? userAnswersExamMode[index] :
+      (practiceSessionAnswers[question.id]?.choice ?? wrongById.get(question.id));
+    const status = !choice ? 'skipped' : (choice === question.answer ? 'correct' : 'wrong');
+    counts[status]++;
 
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'result-row';
+    button.onclick = () => openExamReviewView('all', index);
 
-  const scoreEl = document.getElementById('rsScoreNum');
-
-  const pctEl = document.getElementById('rsPctNum');
-
-  if (pct >= 60) {
-
-    scoreEl.className = 'rs-num good';
-
-    pctEl.className = 'rs-num good';
-
-    document.getElementById('resultIcon').textContent = '🎉';
-
-    document.getElementById('resultTitle').textContent = 'ผ่านเกณฑ์แล้ว! ยอดเยี่ยมมาก';
-
-    document.getElementById('resultSubtitle').textContent = `คุณทำคะแนนได้เกินเกณฑ์ 60% สำหรับการสอบ PLE-CC (${pct}%)`;
-
-  } else {
-
-    scoreEl.className = 'rs-num bad';
-
-    pctEl.className = 'rs-num bad';
-
-    document.getElementById('resultIcon').textContent = '💪';
-
-    document.getElementById('resultTitle').textContent = 'ยังไม่ผ่านเกณฑ์ มาฝึกอีกนิด!';
-
-    document.getElementById('resultSubtitle').textContent = `คะแนนยังไม่ถึงเกณฑ์ 60% (${pct}%) แนะนำให้ทบทวนข้อที่ผิด`;
-
-  }
-
-
-
-  // Result Breakdown List
-
-  const listContainer = document.getElementById('resultBreakdownList');
-
-  let bHtml = '';
-
-  activeQuizQuestions.forEach((q, idx) => {
-
-    const isWrong = sessionResults.wrongQuestions.some(w => w.question.id === q.id);
-
-    const itemNo = q.itemNo || (idx + 1);
-
-    bHtml += `
-
-      <div class="rb-item" onclick="openExamReviewView('all')" style="cursor:pointer;" title="คลิกเพื่อเปิดหน้าดูเฉลยละเอียดและทบทวนข้อนี้">
-
-        <span style="font-weight:600;">ข้อ ${itemNo}. ${(q.question || '').replace(/<[^>]*>/g, '').substring(0, 50)}...</span>
-
-        <span style="font-weight:700; color:${isWrong ? '#dc2626' : '#16a34a'};">${isWrong ? '❌ ผิด' : '✅ ถูก'}</span>
-
-      </div>`;
-
+    const number = document.createElement('span');
+    number.className = 'result-row-number';
+    number.textContent = index + 1;
+    const preview = document.createElement('span');
+    preview.className = 'result-row-preview';
+    preview.textContent = String(question.question || question.caseContext || question.caseStem || 'ดูคำถาม')
+      .replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    const label = document.createElement('span');
+    label.className = `result-row-status ${status}`;
+    label.textContent = labels[status];
+    button.append(number, preview, label);
+    button.insertAdjacentHTML('beforeend', '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>');
+    rows.append(button);
   });
 
-  listContainer.innerHTML = bHtml;
-
-
-
-  // Update Review All button label with total count
-
-  const btnRevAll = document.getElementById('btnReviewAll');
-
-  if (btnRevAll) {
-
-    btnRevAll.textContent = `📖 ดูเฉลยละเอียดและคำอธิบายทั้งหมด (${total} ข้อ)`;
-
+  const list = document.getElementById('resultBreakdownList');
+  list.replaceChildren(rows);
+  if (!total) {
+    const empty = document.createElement('p');
+    empty.className = 'result-empty';
+    empty.textContent = 'ไม่มีข้อสอบในรอบนี้';
+    list.append(empty);
   }
+  document.getElementById('resultCounts').textContent = total
+    ? `ถูก ${counts.correct} · ผิด ${counts.wrong} · เว้น ${counts.skipped}`
+    : '';
+  document.getElementById('btnReviewAll').hidden = !total;
+  document.getElementById('btnReviewWrong').hidden = counts.wrong + counts.skipped === 0;
 
-
-
-  // Toggle Review Wrong button (only show when there's an actual mix of wrong and correct)
-
-  const btnRev = document.getElementById('btnReviewWrong');
-
-  const wrongCount = sessionResults.wrongQuestions ? sessionResults.wrongQuestions.length : 0;
-
-  if (wrongCount > 0 && wrongCount < total) {
-
-    btnRev.style.display = 'block';
-
-    btnRev.textContent = `🔍 ดูเฉลยเฉพาะข้อที่ตอบผิด (${wrongCount} ข้อ)`;
-
-  } else {
-
-    // If all wrong (like 0/120) or all correct (like 120/120), keep only the main Review button
-
-    btnRev.style.display = 'none';
-
-  }
-
+  document.getElementById('resultView').scrollTop = 0;
+  window.scrollTo(0, 0);
+  document.getElementById('resultTitle').focus({ preventScroll: true });
 }
-
-
 
 // ─── EXAM REVIEW (BROWSE VIEW OF SESSION ATTEMPT) ───
 
@@ -22306,7 +22247,7 @@ let currentReviewFilter = 'all'; // 'all' | 'wrong' | 'correct'
 
 
 
-function openExamReviewView(filter = 'all') {
+function openExamReviewView(filter = 'all', questionIndex = null) {
 
   currentAppMode = 'examReview';
 
@@ -22366,6 +22307,14 @@ function openExamReviewView(filter = 'all') {
 
   setReviewFilter(filter);
 
+  if (questionIndex !== null) {
+    const card = document.getElementById('reviewQuestion_' + questionIndex);
+    if (card) {
+      card.focus({ preventScroll: true });
+      card.scrollIntoView({ block: 'start' });
+      return;
+    }
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
 }
@@ -22566,7 +22515,7 @@ function renderExamReview() {
 
     html += `
 
-      <div class="browse-card" style="border-left: 5px solid ${isCorrect ? '#16A34A' : '#DC2626'};">
+      <div class="browse-card" id="reviewQuestion_${idx}" tabindex="-1" style="scroll-margin-top:80px; border-left: 5px solid ${isCorrect ? '#16A34A' : '#DC2626'};">
 
         <div class="browse-card-head">
 
