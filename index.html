@@ -8945,6 +8945,7 @@
 .question-map-dialog header { display:flex; align-items:center; justify-content:space-between; gap:1rem; }
 .question-map-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(46px,1fr)); gap:6px; }
 .question-map-grid .palette-btn { width:100%; min-height:40px; }
+#examPaletteGrid .palette-btn.starred { border:2px solid #eab308; }
 #examStarButton[aria-pressed="true"] { color:#a16207; }
 </style>
 </head>
@@ -22035,12 +22036,13 @@ function renderExamPalette() {
     const isCurrent = (i === currentQuestionIndex);
 
     const isAnswered = (userAnswersExamMode[i] != null);
+    const isStarred = Boolean(simulatedExamStars[i]);
 
     html += `
 
-      <button class="palette-btn ${isCurrent ? 'current' : ''} ${isAnswered ? 'answered' : ''}" onclick="this.closest('dialog').close(); jumpToExamQuestion(${i})" title="ข้อ ${i + 1}${isAnswered ? ' (ตอบแล้ว)' : ''}">
+      <button class="palette-btn ${isCurrent ? 'current' : ''} ${isAnswered ? 'answered' : ''} ${isStarred ? 'starred' : ''}" onclick="this.closest('dialog').close(); jumpToExamQuestion(${i})" title="ข้อ ${i + 1}${isAnswered ? ' (ตอบแล้ว)' : ''}${isStarred ? ' (ติดดาว)' : ''}">
 
-        ${i + 1}${simulatedExamStars[i] ? " ★" : ""}
+        ${i + 1}${isStarred ? " ★" : ""}
 
       </button>`;
 
