@@ -750,11 +750,11 @@ function writeQuestion_(data) {
         itemNo: (data.itemNo != null && String(data.itemNo).trim() !== '') ? parseInt(data.itemNo, 10) : undefined,
         caseContext: newCaseContext,
         question: newQuestion,
-        imgQ: qImgCellValue,
+        imgQ: data.keepQuestionImage ? undefined : qImgCellValue,
         choices: cleanChoices,
         answer: newAns,
         explanation: newExplanation,
-        imgA: aImgCellValue,
+        imgA: data.keepAnswerImage ? undefined : aImgCellValue,
         topic: topic,
         subtopic: subtopic,
         track: track,
@@ -766,10 +766,10 @@ function writeQuestion_(data) {
 
       applyUpdatesToRowValues_(targetSheet, rowNum, colMap, updates);
 
-      if (qImg && qImg.startsWith('http') && colMap.imgQ) {
+      if (!data.keepQuestionImage && colMap.imgQ) {
         try { targetSheet.getRange(rowNum, colMap.imgQ).setNote(qImg); } catch(e) {}
       }
-      if (aImg && aImg.startsWith('http') && colMap.imgA) {
+      if (!data.keepAnswerImage && colMap.imgA) {
         try { targetSheet.getRange(rowNum, colMap.imgA).setNote(aImg); } catch(e) {}
       }
 
@@ -1441,7 +1441,9 @@ function buildRowArrayForSheet_(colMap, data) {
 
 function applyUpdatesToRowValues_(targetSheet, rowNum, colMap, updates) {
   const lastCol = Math.max(19, targetSheet.getLastColumn());
-  const existingRow = targetSheet.getRange(rowNum, 1, 1, lastCol).getValues()[0];
+  const range = targetSheet.getRange(rowNum, 1, 1, lastCol);
+  const formulas = range.getFormulas()[0];
+  const existingRow = range.getValues()[0].map((value, index) => formulas[index] || value);
 
   if (updates.itemNo != null && updates.itemNo !== '') existingRow[0] = updates.itemNo;
   if (colMap.caseContext && colMap.caseContext > 0 && updates.caseContext !== undefined) {

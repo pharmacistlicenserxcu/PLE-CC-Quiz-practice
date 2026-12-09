@@ -7,11 +7,18 @@ async function sendQuestionAdminRequest(payload) {
     || (id && Object.values(allQuestionsMap).flat().find(q=>String(q.id) === id));
   const response = await fetch(window.QUIZ_GAS_WEBAPP_URL, {
     method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'}, cache:'no-store',
-    body:JSON.stringify({...payload, expectedQuestion:original?.question, username:login.username, token:login.token})
+    body:JSON.stringify({expectedQuestion:original?.question, expectedStem:original?.caseStem,
+      expectedItem:original?.itemNo, expectedChoices:original?.choices, ...payload,
+      username:login.username, token:login.token})
   });
   if (!response.ok) throw Error('เชื่อมต่อ Google Sheet ไม่สำเร็จ');
   const result = await response.json();
-  if (!result.success) throw Error(result.error || result.message || 'บันทึกไม่สำเร็จ');
+  if (!result.success) {
+    const error = new Error(result.error || result.message || 'บันทึกไม่สำเร็จ');
+    error.code = result.code;
+    if (error.code === 'EDIT_CONFLICT') window.showPaperEditorConflict?.();
+    throw error;
+  }
   return result;
 }
 

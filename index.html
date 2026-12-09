@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="281">
+  <meta name="quiz-app-version" content="282">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
@@ -8932,6 +8932,13 @@
 .quiz-ink-quick-actions { margin-left:auto; justify-content:flex-end; }
 #quizInkPadSheet, #quizInkSurfacePad, #quizInkPadSheet .quiz-ink-pad-header { background:#fff; border:0; box-shadow:none; }
 #quizInkPadSheet .quiz-ink-pad-header { justify-content:flex-end; }
+#quizView:has(#submitExamTop:not([hidden])) #btnTogglePracticeViewStyle { display: inline-flex !important; }
+.exam-scroll-active .scroll-practice-only { display: none !important; }
+.exam-scroll-active .scroll-q-card { scroll-margin-top: 135px; }
+.scroll-choice-btn.exam-choice-selected { background: var(--clinic-soft); border-color: var(--clinic); }
+.scroll-exam-note-host { margin-top: 12px; }
+.scroll-exam-note-host .quiz-ink-toolbar-wrap { position: static; }
+[id^="scrollExamStar_"][aria-pressed="true"] { color: #a16207; }
 .reset-note-menu { font-size:13px; }
 .reset-note-menu summary { cursor:pointer; }
 .question-map-dialog {
@@ -10188,6 +10195,7 @@
 
 
       <!-- Clinical Paper-and-Ink Scratchpad Toolbar -->
+      <span id="quizInkToolbarHome" hidden></span>
       <div class="quiz-ink-toolbar-wrap" id="quizInkToolbar" role="toolbar" aria-label="เครื่องมือกระดาษทด">
         <div class="quiz-ink-toolbar-row">
           <div class="quiz-ink-group">
@@ -10462,6 +10470,7 @@
         </div>
 
         <!-- Unified Full-Width Scratchpad Sheet (Spans beneath both Question & Choices in 1-col & 2-col) -->
+        <span id="quizInkPadHome" hidden></span>
         <div class="quiz-ink-pad-sheet" id="quizInkPadSheet" style="display:none;">
           <div class="quiz-ink-pad-header">
             <button type="button" class="quiz-ink-pad-btn" id="btnPadGrow" onclick="addQuizInkSpace()">+ Add space</button>
@@ -10543,11 +10552,11 @@
 
             <span class="scroll-stat-pill" id="scrollStatAnsweredPill">📝 ทำแล้ว <b id="scrollStatAnswered">0</b>/<span id="scrollStatTotal">0</span> ข้อ</span>
 
-            <span class="scroll-stat-pill correct">✅ ถูก <b id="scrollStatCorrect">0</b></span>
+            <span class="scroll-stat-pill correct scroll-practice-only">✅ ถูก <b id="scrollStatCorrect">0</b></span>
 
-            <span class="scroll-stat-pill wrong">❌ ผิด <b id="scrollStatWrong">0</b></span>
+            <span class="scroll-stat-pill wrong scroll-practice-only">❌ ผิด <b id="scrollStatWrong">0</b></span>
 
-            <span class="scroll-stat-pill acc">🎯 แม่นยำ <b id="scrollStatAccuracy">0%</b></span>
+            <span class="scroll-stat-pill acc scroll-practice-only">🎯 แม่นยำ <b id="scrollStatAccuracy">0%</b></span>
 
           </div>
 
@@ -10555,13 +10564,13 @@
 
           <div class="scroll-controls-actions">
 
-            <button class="scroll-action-btn" id="btnScrollToggleAllExp" onclick="toggleAllScrollExp()" title="แสดงหรือซ่อนคำอธิบายเฉลยทุกข้อ">
+            <button class="scroll-action-btn scroll-practice-only" id="btnScrollToggleAllExp" onclick="toggleAllScrollExp()" title="แสดงหรือซ่อนคำอธิบายเฉลยทุกข้อ">
 
               <span>👁️ แสดงเฉลยทั้งหมด</span>
 
             </button>
 
-            <button class="scroll-action-btn" onclick="resetScrollAnswers()" title="ล้างคำตอบที่ตอบไปเพื่อเริ่มทำใหม่">
+            <button class="scroll-action-btn scroll-practice-only" onclick="resetScrollAnswers()" title="ล้างคำตอบที่ตอบไปเพื่อเริ่มทำใหม่">
 
               <span>🔄 ล้างคำตอบ</span>
 
@@ -10597,7 +10606,7 @@
 
         <!-- Subtopic & Exam Type & Search row in scroll mode -->
 
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <div class="scroll-practice-only" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
 
           <!-- 1. ประเภทข้อสอบ (Col P) -->
           <div style="position:relative; flex:1; min-width:150px;" id="scrollExamTypeWrap">
@@ -13027,6 +13036,12 @@
 
         <div class="paper-btn-group">
 
+          <div id="paperEditorConflict" hidden>
+            <p>ข้อนี้ถูกแก้หลังเปิดฟอร์ม ข้อความที่พิมพ์ไว้ยังอยู่</p>
+            <button type="button" class="back-home-btn" onclick="previewLatestPaperQuestion()">ดูข้อมูลล่าสุด</button>
+            <pre id="paperEditorLatest" style="white-space:pre-wrap;max-height:180px;overflow:auto;" hidden></pre>
+            <button type="button" class="back-home-btn" id="paperEditorUseLatest" hidden>โหลดข้อมูลล่าสุดเข้าฟอร์ม</button>
+          </div>
           <button type="button" class="paper-btn-delete" id="btnDeletePaperQuestion" onclick="deleteCurrentPaperQuestion()" style="background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; font-weight:700; padding:9px 16px; border-radius:10px; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">🗑️ ลบข้อนี้</button>
 
           <button type="button" class="paper-btn-cancel" onclick="closePaperEditorModal()">✕ ยกเลิก</button>
@@ -15793,6 +15808,7 @@ function updateLobbyAdminUI() {
 
 function showLobby() {
   saveSimulatedExam();
+  restoreScrollExamNote();
   stopQuizCountdownTimer();
   const pendingExam = readSimulatedExam();
   document.getElementById('resumeExamButton').hidden = !pendingExam;
@@ -19787,12 +19803,12 @@ function startQuizWithQuestions(qs, titleText, options = {}) {
   // Toggle button between card and scroll view
   const viewToggleBtn = document.getElementById('btnTogglePracticeViewStyle');
   if (viewToggleBtn) {
-    viewToggleBtn.style.display = (appQuizMode !== 'exam') ? 'inline-flex' : 'none';
+    viewToggleBtn.style.display = 'inline-flex';
   }
   if (typeof loadBattleState === 'function') loadBattleState();
   if (typeof syncBattleModeUI === 'function') syncBattleModeUI();
 
-  if (appQuizMode === 'scroll' || (appQuizMode === 'practice' && practiceViewStyle === 'scroll')) {
+  if (appQuizMode === 'scroll' || practiceViewStyle === 'scroll') {
     showScrollViewport();
     if (currentQuestionIndex > 0) {
       setTimeout(() => {
@@ -19916,7 +19932,7 @@ function updateScrollPracticeStats() {
 
   const ansKeys = Object.keys(scrollUserAnswers);
 
-  const answered = ansKeys.length;
+  const answered = appQuizMode === 'exam' ? Object.keys(userAnswersExamMode).length : ansKeys.length;
 
   const correct = ansKeys.filter(k => scrollUserAnswers[k] && scrollUserAnswers[k].isCorrect).length;
 
@@ -20020,20 +20036,6 @@ function toggleCardAnimation() {
 
 function togglePracticeViewStyle() {
 
-  if (appQuizMode === 'exam') {
-
-    if (typeof showToast === 'function') showToast('⚠️ ในโหมดสอบจับเวลาจำลอง บังคับใช้มุมมองทีละข้อ');
-
-    const next = (practiceViewStyle === 'split') ? 'single' : 'split';
-
-    setPracticeViewLayout(next);
-
-    if (typeof showToast === 'function') showToast(next === 'split' ? '📑 สลับเป็น 2 คอลัมน์' : '📖 สลับเป็น 1 คอลัมน์');
-
-    return;
-
-  }
-
   let next = 'split';
 
   if (practiceViewStyle === 'single') next = 'split';
@@ -20058,16 +20060,6 @@ function togglePracticeViewStyle() {
 
 function setPracticeViewLayout(layout) {
 
-  if (appQuizMode === 'exam' && layout === 'scroll') {
-
-    if (typeof showToast === 'function') showToast('⚠️ ในโหมดสอบจับเวลาจำลอง บังคับใช้มุมมองทีละข้อ');
-
-    layout = 'split';
-
-  }
-
-
-
   // Normalize: 'card' maps to 'split' on desktop/tablet (>=880px), or 'single'
 
   if (layout === 'card') {
@@ -20084,6 +20076,13 @@ function setPracticeViewLayout(layout) {
 
 
 
+  if (currentAppMode === 'quiz' && appQuizMode === 'exam' && practiceViewStyle === 'scroll' && layout !== 'scroll') {
+    const top = document.querySelector('#scrollPracticeViewport .scroll-practice-controls').getBoundingClientRect().bottom;
+    const visibleCard = [...document.querySelectorAll('#scrollQuestionsList .scroll-q-card')]
+      .find(card => card.getBoundingClientRect().bottom > top + 1);
+    if (visibleCard) currentQuestionIndex = Number(visibleCard.dataset.questionIndex);
+    restoreScrollExamNote();
+  }
   practiceViewStyle = layout;
 
   try { localStorage.setItem(LS_PRACTICE_VIEW_STYLE, layout); } catch(e) {}
@@ -20192,7 +20191,14 @@ function setPracticeViewLayout(layout) {
 
     updateScrollPracticeStats();
 
+    const exam = appQuizMode === 'exam';
+    if (scrollVp) scrollVp.classList.toggle('exam-scroll-active', exam);
     renderScrollPractice();
+    if (currentAppMode === 'quiz' && exam) {
+      updateQuizNav();
+      document.getElementById('scrollCard_' + currentQuestionIndex)?.scrollIntoView({ block: 'start' });
+      saveSimulatedExam();
+    }
 
   } else {
 
@@ -20215,7 +20221,7 @@ function showScrollViewport() {
 
 function showCardViewport() {
 
-  const saved = localStorage.getItem(LS_PRACTICE_VIEW_STYLE);
+  const saved = appQuizMode === 'exam' ? practiceViewStyle : localStorage.getItem(LS_PRACTICE_VIEW_STYLE);
 
   const target = (saved === 'single' || saved === 'split') ? saved : (window.innerWidth >= 880 ? 'split' : 'single');
 
@@ -20226,6 +20232,7 @@ function showCardViewport() {
 
 
 function toggleAllScrollExp() {
+  if (appQuizMode === 'exam') return;
 
   scrollShowAllExp = !scrollShowAllExp;
 
@@ -20270,6 +20277,7 @@ function toggleAllScrollExp() {
 
 
 function resetScrollAnswers() {
+  if (appQuizMode === 'exam') return;
 
   if (Object.keys(scrollUserAnswers).length === 0) {
 
@@ -20292,6 +20300,7 @@ function resetScrollAnswers() {
 
 
 function toggleScrollCardExp(qIdx) {
+  if (appQuizMode === 'exam') return;
 
   const box = document.getElementById(`scrollExpBox_${qIdx}`);
 
@@ -20885,6 +20894,8 @@ function renderScrollPractice() {
   const container = document.getElementById('scrollQuestionsList');
 
   if (!container) return;
+  restoreScrollExamNote();
+  const exam = appQuizMode === 'exam';
 
 
 
@@ -20914,13 +20925,13 @@ function renderScrollPractice() {
 
     // Subtopic filter
 
-    if (subtopicFilter !== '__all__' && !questionMatchesSubtopic(q, subtopicFilter)) return;
+    if (!exam && subtopicFilter !== '__all__' && !questionMatchesSubtopic(q, subtopicFilter)) return;
 
 
 
     // Search query filter (matches question text, choices, subtopic, or explanation)
 
-    if (query) {
+    if (!exam && query) {
 
       const qText = (q.question || '').toLowerCase();
 
@@ -20944,7 +20955,8 @@ function renderScrollPractice() {
 
     const qNum = idx + 1;
 
-    const ansState = scrollUserAnswers[idx];
+    const examChoice = userAnswersExamMode[idx];
+    const ansState = exam ? (examChoice == null ? null : { choice: examChoice }) : scrollUserAnswers[idx];
 
     const isAnswered = (ansState != null);
 
@@ -20958,7 +20970,7 @@ function renderScrollPractice() {
 
     let cardClass = 'scroll-q-card';
 
-    if (isAnswered) {
+    if (isAnswered && !exam) {
 
       cardClass += isCorrect ? ' answered-correct' : ' answered-wrong';
 
@@ -20972,7 +20984,9 @@ function renderScrollPractice() {
 
     let statusBadge = '<span class="scroll-status-badge">⚪ ยังไม่ได้ตอบ</span>';
 
-    if (isAnswered) {
+    if (exam) {
+      statusBadge = '<span class="scroll-status-badge" id="scrollExamStatus_' + idx + '">' + (isAnswered ? 'ตอบแล้ว' : 'ยังไม่ได้ตอบ') + '</span>';
+    } else if (isAnswered) {
 
       if (isCorrect) {
 
@@ -21028,7 +21042,9 @@ function renderScrollPractice() {
 
 
 
-      if (isAnswered) {
+      if (exam) {
+        if (cNum === selectedChoice) btnClass += ' exam-choice-selected';
+      } else if (isAnswered) {
 
         if (cNum === correctChoice) {
 
@@ -21050,7 +21066,7 @@ function renderScrollPractice() {
 
       choicesHtml += `
 
-        <button class="${btnClass}" onclick="onScrollChoiceClick(${idx}, ${cNum})" id="scrollChoice_${idx}_${cNum}">
+        <button class="${btnClass}" onclick="onScrollChoiceClick(${idx}, ${cNum})" id="scrollChoice_${idx}_${cNum}" ${exam ? 'aria-pressed="' + (cNum === selectedChoice) + '"' : ''}>
 
           <div class="scroll-choice-letter">${letter}</div>
 
@@ -21066,7 +21082,7 @@ function renderScrollPractice() {
 
 
 
-    const showExp = scrollShowAllExp || isAnswered;
+    const showExp = !exam && (scrollShowAllExp || isAnswered);
 
     const isExpWrong = isAnswered && !isCorrect;
 
@@ -21140,7 +21156,7 @@ function renderScrollPractice() {
 
     html += `
 
-      <div class="${cardClass}" id="scrollCard_${idx}">
+      <div class="${cardClass}" id="scrollCard_${idx}" data-question-index="${idx}">
 
         <div class="scroll-q-head">
 
@@ -21160,6 +21176,10 @@ function renderScrollPractice() {
 
             ${statusBadge}
 
+            ${exam ? `
+            <button type="button" class="icon-btn" id="scrollExamStar_${idx}" onclick="toggleScrollExamStar(${idx})" aria-label="ติดดาวข้อนี้" aria-pressed="${!!simulatedExamStars[idx]}">${simulatedExamStars[idx] ? '★' : '☆'}</button>
+            <button type="button" class="btn-note-card" id="scrollExamNote_${idx}" onclick="toggleScrollExamNote(${idx})" aria-expanded="false">Note</button>
+            ` : `
             <button class="btn-validate-card ${isValidated ? 'validated' : ''}" id="btnValScroll_${idx}" onclick="handleValidateScrollQuestion(${idx})" title="ยืนยันว่าข้อสอบและเฉลยนี้ถูกต้อง (คลิกเพื่อยืนยัน)">
 
               <span>✅</span>
@@ -21175,6 +21195,7 @@ function renderScrollPractice() {
             </button>
 
             ${(typeof isUserAllowedAdmin === 'function' && currentUser && isUserAllowedAdmin(currentUser.username)) ? `<button class="btn-admin-edit-icon" onclick="openPaperEditorModalByQuestionId('${escapeAttr(q.id)}')" title="✏️ แก้ไขข้อสอบบนแผ่นกระดาษ (Admin)">✏️</button>` : ''}
+            `}
 
           </div>
 
@@ -21206,6 +21227,7 @@ function renderScrollPractice() {
 
 
 
+        ${exam ? `<div id="scrollExamNoteHost_${idx}" class="scroll-exam-note-host" hidden></div>` : `
         <div class="scroll-exp-box ${showExp ? 'show' : ''} ${isExpWrong ? 'is-wrong' : ''}" id="scrollExpBox_${idx}" data-qindex="${idx}">
 
           <div class="scroll-exp-title">💡 คำอธิบายเฉลย (ตอบข้อ ${correctLetter}):</div>
@@ -21229,6 +21251,7 @@ function renderScrollPractice() {
           </button>
 
         </div>
+        `}
 
       </div>
 
@@ -21261,6 +21284,22 @@ function onScrollChoiceClick(qIdx, choiceNum) {
 
 
 
+  if (appQuizMode === 'exam') {
+    userAnswersExamMode[qIdx] = choiceNum;
+    currentQuestionIndex = qIdx;
+    const card = document.getElementById('scrollCard_' + qIdx);
+    card.querySelectorAll('.scroll-choice-btn').forEach(button => {
+      const selected = button.id === 'scrollChoice_' + qIdx + '_' + choiceNum;
+      button.classList.toggle('exam-choice-selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+    document.getElementById('scrollExamStatus_' + qIdx).textContent = 'ตอบแล้ว';
+    document.getElementById('scrollStatAnswered').textContent = Object.keys(userAnswersExamMode).length;
+    updateQuizNav();
+    renderExamPalette();
+    saveSimulatedExam();
+    return;
+  }
   const isCorrect = (choiceNum === q.answer);
   const wasAnsweredInScroll = !!scrollUserAnswers[qIdx];
 
@@ -21283,6 +21322,42 @@ function onScrollChoiceClick(qIdx, choiceNum) {
 }
 
 
+
+function restoreScrollExamNote() {
+  const toolbar = document.getElementById('quizInkToolbar');
+  const host = toolbar.closest('.scroll-exam-note-host');
+  if (!host) return;
+  document.getElementById('quizInkToolbarHome').after(toolbar);
+  document.getElementById('quizInkPadHome').after(document.getElementById('quizInkPadSheet'));
+  host.hidden = true;
+  document.querySelector('[id^="scrollExamNote_"][aria-expanded="true"]')?.setAttribute('aria-expanded', 'false');
+  toggleQuizNoteMode(false);
+}
+
+function toggleScrollExamNote(index) {
+  const host = document.getElementById('scrollExamNoteHost_' + index);
+  const wasOpen = !host.hidden;
+  restoreScrollExamNote();
+  if (wasOpen) return;
+  currentQuestionIndex = index;
+  host.hidden = false;
+  host.append(document.getElementById('quizInkToolbar'), document.getElementById('quizInkPadSheet'));
+  document.getElementById('scrollExamNote_' + index).setAttribute('aria-expanded', 'true');
+  syncQuizInkForCurrentQuestion(activeQuizQuestions[index]);
+  toggleQuizNoteMode(true);
+  if (document.getElementById('quizInkPadSheet').style.display === 'none') addQuizInkSpace();
+  saveSimulatedExam();
+}
+
+function toggleScrollExamStar(index) {
+  currentQuestionIndex = index;
+  toggleExamStar();
+  const button = document.getElementById('scrollExamStar_' + index);
+  const starred = !!simulatedExamStars[index];
+  button.textContent = starred ? '★' : '☆';
+  button.setAttribute('aria-pressed', String(starred));
+  button.setAttribute('aria-label', starred ? 'เอาดาวออก' : 'ติดดาวข้อนี้');
+}
 
 function updateSingleScrollCardDOM(qIdx) {
 
@@ -22057,6 +22132,12 @@ function renderExamPalette() {
 function jumpToExamQuestion(idx) {
 
   currentQuestionIndex = idx;
+  if (practiceViewStyle === 'scroll') {
+    document.getElementById('scrollCard_' + idx)?.scrollIntoView({ block: 'start' });
+    updateQuizNav();
+    saveSimulatedExam();
+    return;
+  }
 
   renderCurrentQuestion();
 
@@ -22065,6 +22146,11 @@ function jumpToExamQuestion(idx) {
 
 
 function goPrevQuestion() {
+  if (appQuizMode === 'exam' && practiceViewStyle === 'scroll' && currentQuestionIndex > 0) {
+    jumpToExamQuestion(currentQuestionIndex -1);
+    return;
+  }
+
 
   if (currentQuestionIndex > 0) {
 
@@ -22081,6 +22167,11 @@ function goPrevQuestion() {
 
 
 function goNextQuestion() {
+  if (appQuizMode === 'exam' && practiceViewStyle === 'scroll' && currentQuestionIndex + 1 < activeQuizQuestions.length) {
+    jumpToExamQuestion(currentQuestionIndex +1);
+    return;
+  }
+
 
   if (currentQuestionIndex + 1 < activeQuizQuestions.length) {
 
@@ -22183,6 +22274,7 @@ function showQuizResultSummary() {
   switchAppMode('result');
 
   const { total, score, wrongQuestions } = sessionResults;
+  restoreScrollExamNote();
   const pct = total ? Math.round((score / total) * 100) : 0;
   const passed = pct >= 60;
   document.getElementById('resultSubtitle').textContent = document.getElementById('quizCategoryTitle')
@@ -24883,7 +24975,7 @@ function openPaperEditorForCurrentCard() {
 
   }
 
-  openPaperEditorModal(q);
+  loadPaperEditorQuestion(q);
 
 }
 
@@ -24927,7 +25019,7 @@ function openPaperEditorModalByQuestionId(qId) {
 
   }
 
-  openPaperEditorModal(q);
+  loadPaperEditorQuestion(q);
 
 }
 
@@ -24986,6 +25078,8 @@ function refreshAppViewsAfterQuestionEdit() {
 
 
 function openPaperEditorForNewQuestion(defaultCat, insertCtx = null) {
+  ++paperEditorLoadId;
+  document.getElementById("paperEditorConflict").hidden = true;
 
   if (!isUserAllowedAdmin(currentUser?.username)) {
 
@@ -25205,6 +25299,56 @@ function openPaperEditorForNewQuestion(defaultCat, insertCtx = null) {
 
 
 
+let paperEditorLoadId = 0;
+
+async function loadPaperEditorQuestion(q) {
+  const request = ++paperEditorLoadId;
+  try {
+    showToast('กำลังโหลดข้อสอบล่าสุดจาก Google Sheet…');
+    const { question } = await sendQuestionAdminRequest({
+      action: 'readQuestionForEdit', questionId: q.id, questionKey: q.questionKey,
+      expectedQuestion: q.question, expectedStem: q.caseStem, expectedItem: q.itemNo,
+      expectedChoices: q.choices
+    });
+    if (request !== paperEditorLoadId) return;
+    q.questionKey = question.questionKey;
+    document.getElementById('paperEditorConflict').hidden = true;
+    openPaperEditorModal(question);
+  } catch (error) {
+    if (request === paperEditorLoadId) showToast(error.message);
+  }
+}
+
+window.showPaperEditorConflict = function() {
+  const panel = document.getElementById('paperEditorConflict');
+  if (currentEditingQuestion?.questionKey) panel.hidden = false;
+};
+
+async function previewLatestPaperQuestion() {
+  const q = currentEditingQuestion;
+  if (!q?.questionKey) return;
+  const preview = document.getElementById('paperEditorLatest');
+  try {
+    const { question } = await sendQuestionAdminRequest({
+      action: 'readQuestionForEdit', questionId: q.id, questionKey: q.questionKey
+    });
+    if (q !== currentEditingQuestion) return;
+    preview.textContent = [question.caseContext, question.question,
+      ...question.choices.map((text, i) => text && ((i + 1) + '. ' + text)),
+      'คำตอบ: ' + question.answer, question.explanation, question.note,
+      question.questionImage, question.answerImage].filter(Boolean).join('\n');
+    preview.hidden = false;
+    document.getElementById('paperEditorUseLatest').onclick = () => {
+      if (!confirm('เปิดเวอร์ชันล่าสุดแทนข้อความที่พิมพ์ไว้ในฟอร์มนี้หรือไม่?')) return;
+      document.getElementById('paperEditorConflict').hidden = true;
+      openPaperEditorModal(question);
+    };
+    document.getElementById('paperEditorUseLatest').hidden = false;
+  } catch (error) {
+    showToast(error.message);
+  }
+}
+
 function openPaperEditorModal(q) {
 
   if (!q) return;
@@ -25212,6 +25356,8 @@ function openPaperEditorModal(q) {
   try {
 
     currentEditingQuestion = q;
+    document.getElementById('paperEditorLatest').hidden = true;
+    document.getElementById('paperEditorUseLatest').hidden = true;
 
     resetPaperEditorSaveButtonUI();
 
@@ -25472,6 +25618,7 @@ function openPaperEditorModal(q) {
 
 
 function closePaperEditorModal() {
+  ++paperEditorLoadId;
 
   const modal = document.getElementById('adminPaperEditorModal');
 
@@ -25548,6 +25695,8 @@ async function deleteCurrentPaperQuestion() {
     const payload = {
 
       action: 'deleteQuestion',
+      questionKey: currentEditingQuestion?.questionKey,
+      revision: currentEditingQuestion?.revision,
 
       questionId: qId,
 
@@ -26023,6 +26172,8 @@ async function savePaperEditorData() {
       const payload = {
 
         action: 'moveQuestion',
+      questionKey: currentEditingQuestion?.questionKey,
+      revision: currentEditingQuestion?.revision,
 
         sourceQuestionId: qId,
 
@@ -26199,6 +26350,8 @@ async function savePaperEditorData() {
     const payload = {
 
       action: 'updateQuestion',
+      questionKey: currentEditingQuestion?.questionKey,
+      revision: currentEditingQuestion?.revision,
 
       questionId: qId,
 
@@ -26226,6 +26379,8 @@ async function savePaperEditorData() {
 
       questionImage: questionImg,
 
+      keepQuestionImage: questionImg === (currentEditingQuestion?.questionImage || ''),
+      keepAnswerImage: answerImg === (currentEditingQuestion?.answerImage || ''),
       choices: choices,
 
       answer: ansNum,
@@ -26269,11 +26424,14 @@ async function savePaperEditorData() {
       const res = await sendGasPostRequest(payload);
 
       if (res && res.success) {
+    const matchesEditedQuestion = (item) => item && (currentEditingQuestion?.questionKey
+      ? item.questionKey === currentEditingQuestion.questionKey
+      : String(item.id) === String(qId));
     if (currentEditingQuestion) patchQuestionObject(currentEditingQuestion);
 
     if (typeof activeQuizQuestions !== 'undefined' && Array.isArray(activeQuizQuestions)) {
 
-      const found = activeQuizQuestions.find(item => item && (item.id === qId || String(item.id) === String(qId)));
+      const found = activeQuizQuestions.find(matchesEditedQuestion);
 
       if (found) patchQuestionObject(found);
 
@@ -26283,7 +26441,7 @@ async function savePaperEditorData() {
 
     if (typeof allQuestionsMap !== 'undefined' && allQuestionsMap[originalSheet]) {
 
-      foundInMap = allQuestionsMap[originalSheet].find(item => item && (item.id === qId || String(item.id) === String(qId)));
+      foundInMap = allQuestionsMap[originalSheet].find(matchesEditedQuestion);
 
       if (foundInMap) patchQuestionObject(foundInMap);
 
@@ -29891,6 +30049,7 @@ function saveSimulatedExam() {
       answers: userAnswersExamMode,
       stars: simulatedExamStars,
       index: currentQuestionIndex,
+      layout: practiceViewStyle,
       remaining: quizRemainingSeconds,
       timed: Boolean(quizTimerTotalSeconds),
       notes: window.exportSimulatedExamInk?.()
@@ -29903,6 +30062,7 @@ function resumeSimulatedExam() {
   if (!exam) return;
   appQuizMode = 'exam';
   currentCategory = exam.category;
+  if (['single', 'split', 'scroll'].includes(exam.layout)) practiceViewStyle = exam.layout;
   quizRemainingSeconds = exam.remaining;
   quizTimerTotalSeconds = exam.remaining;
   window.restoreSimulatedExamInk?.(exam.notes);

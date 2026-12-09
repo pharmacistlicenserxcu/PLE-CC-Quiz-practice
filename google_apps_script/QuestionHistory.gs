@@ -1,4 +1,4 @@
-const QUESTION_ADMIN_ACTIONS = ['addQuestion','updateQuestion','moveQuestion','deleteQuestion','questionHistory','questionHistoryDetail','undoQuestion'];
+const QUESTION_ADMIN_ACTIONS = ['addQuestion','updateQuestion','moveQuestion','deleteQuestion','readQuestionForEdit','questionHistory','questionHistoryDetail','undoQuestion'];
 
 function questionAdmin_(data) {
   if (!['admin','maxnum'].includes(data.username)) throw Error('เฉพาะ Admin เท่านั้น');
@@ -8,6 +8,7 @@ function questionAdmin_(data) {
   lock.waitLock(30000);
   try {
     const db = SpreadsheetApp.getActiveSpreadsheet();
+    if (data.action === 'readQuestionForEdit') return readQuestionForEdit_(db, data);
     const book = user.book;
     let log = book.getSheetByName('Question History');
     if (!log) {
@@ -47,6 +48,15 @@ function questionAdmin_(data) {
       finishQuestionEvent_(log,event,current);
       return {success:true,sheet:e[5],questionId:e[5]+'::'+current.getRow()};
     }
+    const located = data.questionKey ? locateQuestion_(db, data.questionKey) : null;
+    if (data.questionKey && (!located || !data.revision || digestQuestion_(located) !== data.revision)) {
+      return { success: false, code: 'EDIT_CONFLICT', error: 'ข้อสอบเปลี่ยนหลังเปิดฟอร์ม กรุณาเปิดข้อมูลล่าสุดเพื่อตรวจเทียบ' };
+    }
+    if (located) {
+      const id = located.getSheet().getName() + '::' + located.getRow();
+      data.questionId = id;
+      data.sourceQuestionId = id;
+    }
     const source = String(data.questionId || data.sourceQuestionId || '').split('::');
     const name = data.action === 'addQuestion' ? data.sheetName : source[0];
     const sheet = findSheetSafely_(db,name);
@@ -58,8 +68,10 @@ function questionAdmin_(data) {
       const row = Number(source[1]);
       if (!Number.isInteger(row) || row < 3 || row > sheet.getLastRow()) throw Error('ไม่พบข้อสอบ');
       range = questionRange_(sheet,row);
-      const text = sheet.getRange(row,resolveSheetColumnMap_(sheet).question).getDisplayValue();
-      if (!text || !data.expectedQuestion || normalizeQuestion_(text) !== normalizeQuestion_(data.expectedQuestion)) throw Error('โจทย์เปลี่ยนแล้ว กรุณาซิงค์คลังก่อนทำรายการ');
+      const map = resolveSheetColumnMap_(sheet);
+      if (!located && !matchesEditorQuestion_(range.getDisplayValues()[0], map, data)) {
+        throw Error('ระบุข้อสอบจากข้อมูลเดิมไม่ได้ กรุณาโหลดหมวดนี้ใหม่');
+      }
       uuid = questionKey_(sheet,row);
     }
     const event = beginQuestionEvent_(log,book,range,user,data.action,uuid,'',sheet.getName());
@@ -83,7 +95,80 @@ function questionAdmin_(data) {
   } finally { lock.releaseLock(); }
 }
 
-function normalizeQuestion_(v) { return String(v).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]*>/g,'').replace(/\*\*/g,'').replace(/\s+/g,' ').trim(); }
+function normalizeQuestion_(value) {
+  return String(value || '').normalize('NFC')
+    .replace(/<\/?(?:br|p|div)\b[^>]*>/gi, ' ')
+    .replace(/<\/?[a-z][a-z0-9]*\b[^>]*>/gi, '')
+    .replace(/&(?:nbsp|amp|lt|gt|quot|#39);/gi, entity => ({
+      '&nbsp;': ' ', '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'"
+    })[entity.toLowerCase()])
+    .replace(/\*\*/g, '').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function matchesEditorQuestion_(row, map, data) {
+  const cell = normalizeQuestion_(row[map.question - 1]);
+  const context = normalizeQuestion_(row[map.caseContext - 1]);
+  const expected = normalizeQuestion_(data.expectedQuestion);
+  const stem = normalizeQuestion_(data.expectedStem);
+  if (!cell || !expected) return false;
+  if (data.expectedItem && String(row[0]).trim() !== String(data.expectedItem).trim()) return false;
+  if (data.expectedChoices?.length) {
+    const choicesMatch = data.expectedChoices.every((choice, index) =>
+      normalizeQuestion_(choice).replace(/---/g, '').trim() ===
+      normalizeQuestion_(row[map['c' + (index + 1)] - 1]).replace(/---/g, '').trim());
+    if (!choicesMatch) return false;
+  }
+  return expected === cell || (context && (expected === context + ' ' + cell ||
+    (stem === cell && expected.endsWith(' ' + cell))));
+}
+
+function readQuestionForEdit_(db, data) {
+  const [name] = String(data.questionId || '').split('::');
+  const sheet = findSheetSafely_(db, name);
+  if (!sheet || isSystemSheet_(sheet.getName())) throw Error('ไม่พบหมวดข้อสอบ');
+  let range = data.questionKey ? locateQuestion_(db, data.questionKey) : null;
+  if (data.questionKey && !range) throw Error('ไม่พบข้อสอบนี้ในชีต');
+  if (!range) {
+    const map = resolveSheetColumnMap_(sheet);
+    const last = sheet.getLastRow();
+    if (last < 3) throw Error('ไม่พบข้อสอบในหมวดนี้');
+    const rows = sheet.getRange(3, 1, last - 2, questionRange_(sheet, 3).getNumColumns()).getDisplayValues();
+    const matches = rows.flatMap((values, index) => matchesEditorQuestion_(values, map, data) ? [index + 3] : []);
+    if (matches.length !== 1) throw Error('ระบุข้อสอบจากข้อมูลเดิมไม่ได้ กรุณาโหลดหมวดนี้ใหม่');
+    range = questionRange_(sheet, matches[0]);
+  }
+
+  const target = range.getSheet();
+  const row = range.getRow();
+  const map = resolveSheetColumnMap_(target);
+  const values = range.getValues()[0];
+  const display = range.getDisplayValues()[0];
+  const formulas = range.getFormulas()[0];
+  const notes = range.getNotes()[0];
+  const read = key => display[map[key] - 1] || '';
+  const nameNow = target.getName();
+  if (!read('question') && !read('c1')) throw Error('ข้อสอบนี้ถูกลบแล้ว');
+  const image = key => {
+    const col = map[key];
+    return resolveImageUrl_(formulas[col - 1] || values[col - 1] || notes[col - 1], nameNow, row, col);
+  };
+  const caseMatch = read('caseId').replace(/^\[CASE:\s*/i, '').replace(/\]$/, '').match(/^(CASE[_-].*?)(?:[_-]Q(\d+))?$/i);
+  const caseGroupId = caseMatch?.[1] || '';
+  return {
+    success: true,
+    question: {
+      id: nameNow + '::' + row, rowIndex: row, itemNo: display[0], sheetName: nameNow, category: nameNow,
+      questionKey: questionKey_(target, row), revision: digestQuestion_(range),
+      question: read('question'), caseContext: read('caseContext'),
+      caseGroupId, caseOrder: Number(caseMatch?.[2] || 0),
+      caseType: caseGroupId.match(/^CASE[_-]([A-Z]+)[_-]/i)?.[1] || '',
+      choices: ['c1', 'c2', 'c3', 'c4', 'c5'].map(read), answer: parseInt(read('answer'), 10) || 1,
+      questionImage: image('imgQ'), answerImage: image('imgA'), explanation: read('explanation'),
+      topic: read('topic'), subtopic: read('subtopic'), track: read('track'),
+      note: read('note'), examType: read('examType'), examYear: read('examYear')
+    }
+  };
+}
 function questionRange_(sheet,row) { return sheet.getRange(row,1,1,Math.max(sheet.getLastColumn(),19)); }
 function questionKey_(sheet,row,id) {
   const full = sheet.getRange(row+':'+row);
