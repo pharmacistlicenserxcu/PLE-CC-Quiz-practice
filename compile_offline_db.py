@@ -24,6 +24,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.request
 import zipfile
@@ -126,9 +127,10 @@ def write_offline_quiz_data(output_js, categories, questions, source_label, flat
     flat_indices = [indexed_ids[question_id] for question_id in flat_order] if flat_order is not None else None
     if flat_indices is not None and all(index == requested for index, requested in enumerate(flat_indices)):
         flat_indices = None
-    temp_js = f'{output_js}.tmp'
-    with open(temp_js, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(f'''/** PLE-CC Quiz Practice - Offline Database (v2.2 Compact)
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(output_js)), prefix='quiz-data-') as temp_dir:
+        temp_js = os.path.join(temp_dir, 'quiz-data-offline.js')
+        with open(temp_js, 'w', encoding='utf-8', newline='\n') as f:
+            f.write(f'''/** PLE-CC Quiz Practice - Offline Database (v2.2 Compact)
  * Total Questions: {total} across {len(categories)} Categories
  * Build Timestamp: {timestamp} (UTC+7)
  * Build Source: {source_label}
@@ -144,10 +146,10 @@ window.QUIZ_OFFLINE_CATEGORIES = {compact_json(categories)};
 (() => {{
 const packedQuizQuestions = {{
 ''')
-        f.write(',\n'.join(f'{compact_json(name)}:"{pack_rows(rows)}"' for name, rows in questions.items()))
-        f.write('\n};\n')
-        f.write(f'const flatIndices = {compact_json(flat_indices)};\n')
-        f.write('''
+            f.write(',\n'.join(f'{compact_json(name)}:"{pack_rows(rows)}"' for name, rows in questions.items()))
+            f.write('\n};\n')
+            f.write(f'const flatIndices = {compact_json(flat_indices)};\n')
+            f.write('''
   const decoder = new TextDecoder('windows-874');
   const entries = Object.entries(packedQuizQuestions).map(([name, packed]) => {
     const binary = atob(packed);
@@ -165,7 +167,7 @@ const packedQuizQuestions = {{
   window.QUIZ_OFFLINE_DB = flatIndices ? flatIndices.map(index => flat[index]) : flat;
 })();
 ''')
-    os.replace(temp_js, output_js)
+        os.replace(temp_js, output_js)
 
 
 CHOICE_LETTERS = 'กขคงจ'
