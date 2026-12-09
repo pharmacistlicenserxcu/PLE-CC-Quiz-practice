@@ -8985,12 +8985,6 @@
 
         </button>
 
-        <button class="icon-btn topbar-secondary-btn" onclick="syncDataFromSheet()" title="อัปเดตข้อมูลจาก Google Sheet">
-
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg>
-
-        </button>
-
         <button class="icon-btn topbar-secondary-btn" onclick="forceClearCacheAndReload()" title="ล้างแคชและรีโหลดข้อสอบล่าสุดใหม่ทั้งหมด">
 
           <span style="font-size:13px;">🧹</span>
@@ -9416,7 +9410,7 @@
 
       <div>© 2026 คณะทำงานโครงการเตรียมสอบใบประกอบวิชาชีพเภสัชกรรม ปีการศึกษา 2569 | ฝ่ายวิชาการ · พัฒนาโดย แม็กนั่ม นิสิตเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย ชั้นปีที่ 5</div>
 
-      <div style="margin-top:4px;"><a onclick="openGuidelineModal()">📖 คู่มือการใช้งาน & คีย์ลัด</a> · <a onclick="openReportIssueModal()">🚩 แจ้งปัญหาข้อสอบ</a> · <a onclick="syncDataFromSheet()">🔄 ซิงค์ข้อมูลชีต</a></div>
+      <div style="margin-top:4px;"><a onclick="openGuidelineModal()">📖 คู่มือการใช้งาน & คีย์ลัด</a> · <a onclick="openReportIssueModal()">🚩 แจ้งปัญหาข้อสอบ</a></div>
 
     </div>
 
@@ -11418,9 +11412,6 @@
           </button>
           <button class="tools-action-btn" onclick="closeUnifiedToolsModal(); openGuidelineModal();">
             <span>📖 คู่มือ & คีย์ลัด</span>
-          </button>
-          <button class="tools-action-btn lobby-only-item" onclick="closeUnifiedToolsModal(); syncDataFromSheet();">
-            <span>🔄 อัปเดตจาก Sheet</span>
           </button>
           <button class="tools-action-btn lobby-only-item" onclick="closeUnifiedToolsModal(); forceClearCacheAndReload();">
             <span>🧹 ล้างแคช & รีโหลด</span>
@@ -14765,6 +14756,20 @@ async function fetchLiveSheetQuestions(sheetName) {
               else if (h.includes('ปี') || h.includes('เลขชุด') || h.includes('year')) colMap.examYear = idx;
               else if (h.includes('case') || h.includes('เคส')) colMap.caseId = idx;
             });
+          }
+
+          // Guard against GViz silent fallback to non-question sheets (e.g., Report_Quiz_Issues)
+          const allHeaderText = [
+            ...cols.map(col => String(col?.label || '').toLowerCase()),
+            ...((rows[0]?.c || []).map(cell => String(cell?.v || '').toLowerCase()))
+          ].join(' | ');
+          if (allHeaderText.includes('ai proposed') || allHeaderText.includes('ปัญหาที่พบ') || allHeaderText.includes('report_quiz_issues')) {
+            console.warn('GViz returned non-question sheet (Report_Quiz_Issues); rejecting fallback for:', sheetName);
+            return null;
+          }
+          if (colMap.qText == null || colMap.c1 == null) {
+            console.warn('GViz missing required question/choice headers for:', sheetName);
+            return null;
           }
 
           // Active 19-Column Schema Defaults (0-indexed)
@@ -23787,12 +23792,12 @@ async function forceClearCacheAndReload() {
 }
 
 function purgeLocalOverridesAndResync() {
-  if (!confirm('ต้องการล้างประวัติการแก้ไขและแคชในเครื่องทั้งหมด เพื่อให้ข้อสอบอิงตาม Google Sheet จริง 100% หรือไม่?')) return;
+  if (!confirm('ต้องการล้างประวัติการแก้ไขและแคชในเครื่องทั้งหมด เพื่อให้ข้อสอบอิงตามฐานข้อมูลล่าสุด 100% หรือไม่?')) return;
   try {
     localStorage.removeItem(LS_ADMIN_OVERRIDES);
     localStorage.removeItem('ple_quiz_admin_overrides_v1');
-    showToast('🧹 ล้างแคชค้างในเครื่องเรียบร้อย กำลังซิงค์ข้อมูลจาก Google Sheet...');
-    syncDataFromSheet();
+    showToast('🧹 ล้างแคชค้างในเครื่องเรียบร้อย กำลังรีโหลดฐานข้อมูลล่าสุด...');
+    setTimeout(() => window.location.reload(true), 400);
   } catch(e) {
     console.error('purgeLocalOverridesAndResync error:', e);
     showToast('⚠️ เกิดข้อผิดพลาดในการล้างแคช');
