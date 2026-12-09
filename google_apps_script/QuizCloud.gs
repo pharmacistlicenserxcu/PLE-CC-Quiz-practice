@@ -30,10 +30,14 @@ function quizProfilesSheet_(create) {
 
 function quizProfileRow_(sheet, username) {
   const count = sheet ? sheet.getLastRow() - 2 : 0;
-  if (count <= 0) return 0;
-  const match = sheet.getRange(3, 1, count, 1).createTextFinder(username)
-    .matchCase(false).matchEntireCell(true).findNext();
-  return match ? match.getRow() : 0;
+  const key = String(username ?? '').trim().toLowerCase();
+  if (count <= 0 || !key) return 0;
+  // Sheets may store an older all-numeric username as a number.
+  const values = sheet.getRange(3, 1, count, 1).getValues();
+  for (let index = values.length - 1; index >= 0; index--) {
+    if (String(values[index][0] ?? '').trim().toLowerCase() === key) return index + 3;
+  }
+  return 0;
 }
 
 function ensureCommunityChatSheet_(book) {
@@ -272,7 +276,9 @@ function quizCloudUpdateProfile_(sheet, username, displayName, progress, owner, 
   const correct = baseline.correct + newAnswers.filter(answer => answer.isCorrect).length;
   const accuracy = total ? Math.round(correct * 100 / total) : 0;
   if (!String(sheet.getRange(2, 8).getValue() || '').trim()) sheet.getRange(2, 8).setValue('Cloud Owner ID');
-  sheet.getRange(row || Math.max(3, sheet.getLastRow() + 1), 1, 1, 8).setValues([[
+  const targetRow = row || Math.max(3, sheet.getLastRow() + 1);
+  if (!row) sheet.getRange(targetRow, 1).setNumberFormat('@');
+  sheet.getRange(targetRow, 1, 1, 8).setValues([[
     username, quizCloudSheetText_(name), total, correct, accuracy + '%', Number(old[4]) || 1,
     new Date().toISOString(), owner
   ]]);
