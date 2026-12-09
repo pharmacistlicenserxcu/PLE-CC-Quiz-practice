@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="285">
+  <meta name="quiz-app-version" content="289">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
@@ -4652,184 +4652,57 @@
     /* Floating Stats & Control Bar */
 
     .scroll-practice-controls {
-
       position: sticky;
-
       top: 0;
-
       z-index: 20;
-
-      background: rgba(255, 255, 255, 0.95);
-
-      backdrop-filter: blur(8px);
-
-      border: 1px solid var(--border);
-
-      border-radius: 14px;
-
-      padding: 9px 12px;
-
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-
-      display: flex;
-
-      flex-direction: column;
-
-      gap: 8px;
-
-      margin-bottom: 4px;
-
-    }
-
-
-
-    .scroll-controls-top {
-
-      display: flex;
-
-      align-items: center;
-
-      justify-content: space-between;
-
-      flex-wrap: wrap;
-
-      gap: 8px;
-
-    }
-
-
-
-    .scroll-stats-pills {
-
-      display: flex;
-
-      align-items: center;
-
-      gap: 5px;
-
-      flex-wrap: wrap;
-
-    }
-
-
-
-    .scroll-stat-pill {
-
-      font-size: 11px;
-
-      font-weight: 700;
-
-      padding: 3px 8px;
-
-      border-radius: 7px;
-
-      background: var(--bg);
-
-      border: 1px solid var(--border);
-
-      color: var(--ink-soft);
-
-      font-family: 'IBM Plex Mono', 'Bai Jamjuree', monospace;
-
-    }
-
-    .scroll-stat-pill.correct {
-
-      background: #DCFCE7;
-
-      color: #15803D;
-
-      border-color: #86EFAC;
-
-    }
-
-    .scroll-stat-pill.wrong {
-
-      background: #FEE2E2;
-
-      color: #B91C1C;
-
-      border-color: #FECACA;
-
-    }
-
-    .scroll-stat-pill.acc {
-
-      background: #EFF6FF;
-
-      color: #1D4ED8;
-
-      border-color: #BFDBFE;
-
-    }
-
-
-
-    .scroll-controls-actions {
-
-      display: flex;
-
-      align-items: center;
-
-      gap: 6px;
-
-      flex-wrap: wrap;
-
-    }
-
-
-
-    .scroll-action-btn {
-
-      padding: 5px 9px;
-
-      border-radius: 8px;
-
-      border: 1px solid var(--border);
-
+      display: grid;
+      gap: 12px;
+      padding: 12px 16px;
       background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .scroll-practice-controls[hidden] { display: none; }
 
-      font-family: inherit;
-
-      font-size: 11.5px;
-
-      font-weight: 700;
-
-      color: var(--ink-soft);
-
-      cursor: pointer;
-
-      transition: all 0.15s ease;
-
-      display: inline-flex;
-
+    .scroll-controls-top, .scroll-stats-pills, .scroll-controls-actions {
+      display: flex;
       align-items: center;
-
-      gap: 4px;
-
+      flex-wrap: wrap;
     }
-
-    .scroll-action-btn:hover {
-
-      background: var(--surface);
-
-      border-color: var(--clinic);
-
-      color: var(--clinic);
-
+    .scroll-controls-top { justify-content: space-between; gap: 8px 16px; }
+    .scroll-stats-pills { gap: 4px 12px; }
+    .scroll-stat-pill {
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
     }
+    .scroll-stat-pill b { color: var(--ink); font-weight: 700; }
+    .scroll-controls-actions { gap: 8px; }
 
-    .scroll-action-btn.active {
-
-      background: var(--clinic-soft);
-
-      border-color: var(--clinic-border);
-
-      color: var(--clinic);
-
+    .scroll-action-btn, .scroll-practice-filters :is(select, input) {
+      min-height: 36px;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
     }
-
-
+    .scroll-action-btn { cursor: pointer; }
+    .scroll-action-btn:hover, .scroll-action-btn.active { border-color: var(--clinic); }
+    .scroll-action-btn:focus-visible, .scroll-practice-filters :is(select, input):focus-visible {
+      outline: 2px solid var(--clinic);
+      outline-offset: 2px;
+    }
+    .scroll-practice-filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr));
+      gap: 8px;
+    }
+    .scroll-practice-filters > div { min-width: 0; }
+    .scroll-practice-filters :is(select, input) { width: 100%; }
+    .scroll-practice-filters select { appearance: auto; }
 
     /* Scroll Question Card */
 
@@ -8860,11 +8733,11 @@
 #quizInkPadSheet, #quizInkSurfacePad, #quizInkPadSheet .quiz-ink-pad-header { background:#fff; border:0; box-shadow:none; }
 #quizInkPadSheet .quiz-ink-pad-header { justify-content:flex-end; }
 #quizView:has(#submitExamTop:not([hidden])) #btnTogglePracticeViewStyle { display: inline-flex !important; }
-.exam-scroll-active .scroll-practice-only { display: none !important; }
 #quizMainTopbar { position: sticky; top: 0; z-index: 65; }
 #scrollPracticeViewport { overflow: visible; }
 #scrollPracticeViewport .scroll-practice-controls { top: var(--quiz-topbar-height, 56px); }
 #scrollPracticeViewport .scroll-q-card { scroll-margin-top: calc(var(--quiz-topbar-height, 56px) + var(--quiz-scroll-controls-height, 72px) + 12px); }
+#scrollPracticeViewport:has(#scrollPracticeControls[hidden]) .scroll-q-card { scroll-margin-top: calc(var(--quiz-topbar-height, 56px) + 12px); }
 #quizView:has(#submitExamTop:not([hidden])) #quizSubtopicRow { display: none !important; }
 .result-star-summary { font-size: 13px; color: var(--ink-soft); margin: 12px 0 0; }
 .result-row-star { color: #a16207; margin-inline-end: 4px; }
@@ -10431,81 +10304,40 @@
 
     <div class="scroll-practice-viewport" id="scrollPracticeViewport" style="display:none;">
 
-      <!-- Sticky Stats & Control Header -->
-
-      <div class="scroll-practice-controls">
-
+      <div class="scroll-practice-controls" id="scrollPracticeControls">
         <div class="scroll-controls-top">
-
           <div class="scroll-stats-pills">
-
-            <span class="scroll-stat-pill" id="scrollStatAnsweredPill">📝 ทำแล้ว <b id="scrollStatAnswered">0</b>/<span id="scrollStatTotal">0</span> ข้อ</span>
-
-            <span class="scroll-stat-pill correct scroll-practice-only">✅ ถูก <b id="scrollStatCorrect">0</b></span>
-
-            <span class="scroll-stat-pill wrong scroll-practice-only">❌ ผิด <b id="scrollStatWrong">0</b></span>
-
-            <span class="scroll-stat-pill acc scroll-practice-only">🎯 แม่นยำ <b id="scrollStatAccuracy">0%</b></span>
-
+            <span class="scroll-stat-pill" id="scrollStatAnsweredPill">ตอบแล้ว <b id="scrollStatAnswered">0</b>/<span id="scrollStatTotal">0</span></span>
+            <span class="scroll-stat-pill">ถูก <b id="scrollStatCorrect">0</b></span>
+            <span class="scroll-stat-pill">ผิด <b id="scrollStatWrong">0</b></span>
+            <span class="scroll-stat-pill">แม่นยำ <b id="scrollStatAccuracy">0%</b></span>
           </div>
-
-
-
           <div class="scroll-controls-actions">
-
-            <button class="scroll-action-btn scroll-practice-only" id="btnScrollToggleAllExp" onclick="toggleAllScrollExp()" title="แสดงหรือซ่อนคำอธิบายเฉลยทุกข้อ">
-
-              <span>👁️ แสดงเฉลยทั้งหมด</span>
-
-            </button>
-
-            <button class="scroll-action-btn scroll-practice-only" onclick="resetScrollAnswers()" title="ล้างคำตอบที่ตอบไปเพื่อเริ่มทำใหม่">
-
-              <span>🔄 ล้างคำตอบ</span>
-
-            </button>
-
-
+            <button type="button" class="scroll-action-btn" id="btnScrollToggleAllExp" onclick="toggleAllScrollExp()" aria-pressed="false">แสดงเฉลยทั้งหมด</button>
+            <button type="button" class="scroll-action-btn" onclick="resetScrollAnswers()">ล้างคำตอบ</button>
           </div>
-
         </div>
-
-
-
-        <!-- Subtopic & Exam Type & Search row in scroll mode -->
-
-        <div class="scroll-practice-only" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-
-          <!-- 1. ประเภทข้อสอบ (Col P) -->
-          <div style="position:relative; flex:1; min-width:150px;" id="scrollExamTypeWrap">
-            <select class="subtopic-dropdown" id="scrollExamTypeSelect" onchange="onScrollExamTypeFilterChange()" style="width:100%; padding:6px 28px 6px 10px; border-radius:8px; border:1px solid var(--border); font-size:12px; font-weight:700; color:var(--clinic); outline:none; background:var(--card);">
-              <option value="all">🎯 ทุกประเภทข้อสอบ</option>
+        <div class="scroll-practice-filters">
+          <div id="scrollExamTypeWrap">
+            <select class="subtopic-dropdown" id="scrollExamTypeSelect" aria-label="ประเภทข้อสอบ" onchange="onScrollExamTypeFilterChange()">
+              <option value="all">ทุกประเภทข้อสอบ</option>
             </select>
           </div>
-
-          <!-- 2. ชุดข้อสอบ / ปี (Col Q) -->
-          <div style="position:relative; flex:1; min-width:150px;" id="scrollExamYearWrap">
-            <select class="subtopic-dropdown" id="scrollExamYearSelect" onchange="onScrollExamYearFilterChange()" style="width:100%; padding:6px 28px 6px 10px; border-radius:8px; border:1px solid var(--border); font-size:12px; font-weight:700; color:var(--clinic); outline:none; background:var(--card);">
-              <option value="all">📅 ทุกชุด / ทุกปี</option>
+          <div id="scrollExamYearWrap">
+            <select class="subtopic-dropdown" id="scrollExamYearSelect" aria-label="ปีข้อสอบ" onchange="onScrollExamYearFilterChange()">
+              <option value="all">ทุกปีข้อสอบ</option>
             </select>
           </div>
-
-          <!-- 3. หัวข้อย่อย (Col M) -->
-          <div style="position:relative; flex:1; min-width:150px;" id="scrollSubtopicWrap">
-            <select class="subtopic-dropdown" id="scrollSubtopicSelect" onchange="onScrollSubtopicChange()" style="width:100%; padding:6px 28px 6px 10px; border-radius:8px; border:1px solid var(--border); font-size:12px; font-weight:700; color:var(--clinic); outline:none; background:var(--card);">
-              <option value="__all__">📂 ทุกหัวข้อย่อย</option>
+          <div id="scrollSubtopicWrap">
+            <select class="subtopic-dropdown" id="scrollSubtopicSelect" aria-label="หัวข้อย่อย" onchange="onScrollSubtopicChange()">
+              <option value="__all__">ทุกหัวข้อย่อย</option>
             </select>
           </div>
-
-          <div style="position:relative; width:170px; min-width:140px;">
-            <input type="text" id="scrollSearchInput" placeholder="🔍 ค้นหาในชุดนี้..." oninput="onScrollSearchChange()" style="width:100%; padding:6px 10px; border-radius:8px; border:1px solid var(--border); font-size:12px; outline:none; background:var(--card);">
+          <div>
+            <input type="search" id="scrollSearchInput" aria-label="ค้นหาข้อสอบในชุดนี้" placeholder="ค้นหาในชุดนี้" oninput="onScrollSearchChange()">
           </div>
-
         </div>
-
       </div>
-
-
 
       <!-- Vertical Feed of Question Cards -->
 
@@ -19320,7 +19152,7 @@ function populatePracticeSubtopicDropdowns(poolQs) {
   const scrollSubWrap = document.getElementById('scrollSubtopicWrap');
   const scrollSubSel = document.getElementById('scrollSubtopicSelect');
   if (scrollSubSel) {
-    let sHtml = `<option value="__all__">📂 ทุกหัวข้อย่อย (${list.length} ข้อ)</option>`;
+    let sHtml = `<option value="__all__">ทุกหัวข้อย่อย (${list.length} ข้อ)</option>`;
     subs.forEach(s => {
       const c = list.filter(q => questionMatchesSubtopic(q, s)).length;
       sHtml += `<option value="${s}">📌 ${s} (${c} ข้อ)</option>`;
@@ -19342,7 +19174,7 @@ function populatePracticeExamTypeDropdowns(poolQs) {
     if (t) typeSet.add(t);
   });
 
-  let html = '<option value="all">🎯 ทุกประเภทข้อสอบ</option>';
+  let html = '<option value="all">ทุกประเภทข้อสอบ</option>';
 
   const sortedTypes = Array.from(typeSet).sort((a, b) => {
     const order = { 'ข้อสอบจริง': 1, 'ข้อสอบเก่า': 1, 'ข้อสอบจำลอง': 2, 'แบบฝึกหัด': 3 };
@@ -19354,8 +19186,7 @@ function populatePracticeExamTypeDropdowns(poolQs) {
 
   sortedTypes.forEach(type => {
     const count = list.filter(q => (q.examType || '').trim() === type).length;
-    const icon = type.includes('เก่า') ? '🎯' : type.includes('จำลอง') ? '📝' : type.includes('แบบฝึกหัด') ? '📚' : '📌';
-    html += `<option value="${type}">${icon} ${type} (${count} ข้อ)</option>`;
+    html += `<option value="${type}">${type} (${count} ข้อ)</option>`;
   });
 
   const cardExamSel = document.getElementById('quizExamTypeSelect');
@@ -19385,7 +19216,7 @@ function populatePracticeExamYearDropdowns(poolQs) {
     if (y) yearSet.add(y);
   });
 
-  let html = '<option value="all">📅 ทุกชุด / ทุกปี</option>';
+  let html = '<option value="all">ทุกปีข้อสอบ</option>';
 
   const sortedYears = Array.from(yearSet).sort((a, b) => {
     const numA = parseInt((a.match(/\d+/) || [0])[0], 10);
@@ -19396,7 +19227,7 @@ function populatePracticeExamYearDropdowns(poolQs) {
 
   sortedYears.forEach(year => {
     const count = list.filter(q => (q.examYear || '').trim() === year).length;
-    html += `<option value="${year}">📅 ${year} (${count} ข้อ)</option>`;
+    html += `<option value="${year}">${year} (${count} ข้อ)</option>`;
   });
 
   const cardYearSel = document.getElementById('quizExamYearSelect');
@@ -19876,7 +19707,7 @@ function setPracticeViewLayout(layout) {
 
 
   if (currentAppMode === 'quiz' && appQuizMode === 'exam' && practiceViewStyle === 'scroll' && layout !== 'scroll') {
-    const top = document.querySelector('#scrollPracticeViewport .scroll-practice-controls').getBoundingClientRect().bottom;
+    const top = document.getElementById('quizMainTopbar').getBoundingClientRect().bottom;
     const visibleCard = [...document.querySelectorAll('#scrollQuestionsList .scroll-q-card')]
       .find(card => card.getBoundingClientRect().bottom > top + 1);
     if (visibleCard) currentQuestionIndex = Number(visibleCard.dataset.questionIndex);
@@ -19888,10 +19719,12 @@ function setPracticeViewLayout(layout) {
 
 
 
+  const exam = appQuizMode === 'exam';
+  const controls = document.getElementById('scrollPracticeControls');
+  controls.hidden = exam;
   const topbar = document.getElementById('quizMainTopbar');
   if (!topbar.dataset.stickyMeasured && typeof ResizeObserver !== 'undefined') {
     const quiz = document.getElementById('quizView');
-    const controls = document.querySelector('#scrollPracticeViewport .scroll-practice-controls');
     const observer = new ResizeObserver(() => {
       quiz.style.setProperty('--quiz-topbar-height', topbar.offsetHeight + 'px');
       quiz.style.setProperty('--quiz-scroll-controls-height', controls.offsetHeight + 'px');
@@ -19972,8 +19805,6 @@ function setPracticeViewLayout(layout) {
 
     updateScrollPracticeStats();
 
-    const exam = appQuizMode === 'exam';
-    if (scrollVp) scrollVp.classList.toggle('exam-scroll-active', exam);
     renderScrollPractice();
     if (currentAppMode === 'quiz' && exam) {
       updateQuizNav();
@@ -20021,7 +19852,8 @@ function toggleAllScrollExp() {
 
   if (btn) {
 
-    btn.innerHTML = scrollShowAllExp ? '<span>🙈 ซ่อนเฉลยทั้งหมด</span>' : '<span>👁️ แสดงเฉลยทั้งหมด</span>';
+    btn.textContent = scrollShowAllExp ? 'ซ่อนเฉลยทั้งหมด' : 'แสดงเฉลยทั้งหมด';
+    btn.setAttribute('aria-pressed', String(scrollShowAllExp));
 
     btn.classList.toggle('active', scrollShowAllExp);
 
