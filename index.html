@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="284">
+  <meta name="quiz-app-version" content="285">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
@@ -15203,10 +15203,6 @@ function showAuth() {
 
 function showApp() {
 
-  document.getElementById('authOverlay').classList.add('hide');
-
-  setTimeout(() => document.getElementById('authOverlay').style.display = 'none', 300);
-
   const dn = currentUser ? (currentUser.displayName || currentUser.username) : 'ผู้ใช้งาน';
 
   document.getElementById('lobbyUserNameBadge').textContent = dn;
@@ -15227,6 +15223,10 @@ function showApp() {
   applyFontScale(currentFontScale, false);
 
   loadInitialData();
+
+  const authOverlay = document.getElementById('authOverlay');
+  authOverlay.classList.add('hide');
+  setTimeout(() => { if (authOverlay.classList.contains('hide')) authOverlay.style.display = 'none'; }, 300);
 
   if (typeof syncCurrentUserProfile === 'function') syncCurrentUserProfile();
 
@@ -19964,6 +19964,7 @@ function setPracticeViewLayout(layout) {
   populatePracticeSubtopicDropdowns();
 
   populatePracticeExamTypeDropdowns();
+  if (currentAppMode !== 'quiz') return;
 
 
 
@@ -21253,12 +21254,12 @@ function renderCurrentQuestion() {
   saveSimulatedExam();
   if (currentQuestionIndex < activeQuizQuestions.length &&
       typeof battleState !== 'undefined' && battleState.enabled && appQuizMode !== 'exam') {
-    return preservePokemonScroll(() => renderQuizQuestion(direction));
+    return preservePokemonScroll(renderQuizQuestion);
   }
-  return renderQuizQuestion(direction);
+  return renderQuizQuestion();
 }
 
-function renderQuizQuestion(direction) {
+function renderQuizQuestion() {
 
   if (currentQuestionIndex >= activeQuizQuestions.length) {
 
