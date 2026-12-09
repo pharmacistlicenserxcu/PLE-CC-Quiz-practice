@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="282">
+  <meta name="quiz-app-version" content="283">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
@@ -3204,6 +3204,7 @@
       text-align: left;
       cursor: pointer;
     }
+    .result-row[hidden] { display: none; }
     .result-row:hover { background: var(--bg); }
     .result-row-number { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
     .result-row-preview { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -8934,7 +8935,16 @@
 #quizInkPadSheet .quiz-ink-pad-header { justify-content:flex-end; }
 #quizView:has(#submitExamTop:not([hidden])) #btnTogglePracticeViewStyle { display: inline-flex !important; }
 .exam-scroll-active .scroll-practice-only { display: none !important; }
-.exam-scroll-active .scroll-q-card { scroll-margin-top: 135px; }
+#quizMainTopbar { position: sticky; top: 0; z-index: 65; }
+#scrollPracticeViewport { overflow: visible; }
+#scrollPracticeViewport .scroll-practice-controls { top: var(--quiz-topbar-height, 56px); }
+#scrollPracticeViewport .scroll-q-card { scroll-margin-top: calc(var(--quiz-topbar-height, 56px) + var(--quiz-scroll-controls-height, 72px) + 12px); }
+#quizView:has(#submitExamTop:not([hidden])) #quizSubtopicRow { display: none !important; }
+.result-star-summary { font-size: 13px; color: var(--ink-soft); margin: 12px 0 0; }
+.result-row-star { color: #a16207; margin-inline-end: 4px; }
+#examSubmitDialog dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; margin: 14px 0 20px; }
+#examSubmitDialog dd { margin: 0; font-weight: 700; }
+#examSubmitDialog .result-action { width: auto; }
 .scroll-choice-btn.exam-choice-selected { background: var(--clinic-soft); border-color: var(--clinic); }
 .scroll-exam-note-host { margin-top: 12px; }
 .scroll-exam-note-host .quiz-ink-toolbar-wrap { position: static; }
@@ -9625,7 +9635,7 @@
 
   <div id="quizView" style="display:none; flex-direction:column; flex:1;">
 
-    <div class="topbar">
+    <div class="topbar" id="quizMainTopbar">
 
       <div class="topbar-left">
 
@@ -10689,11 +10699,13 @@
         <button type="button" class="result-action" onclick="restartQuizSession()">ทำชุดนี้ใหม่</button>
       </div>
 
+      <p class="result-star-summary" id="resultStarSummary" hidden></p>
       <section aria-labelledby="resultBreakdownTitle">
         <div class="result-breakdown-header">
           <h3 id="resultBreakdownTitle">ผลรายข้อ</h3>
           <p id="resultCounts"></p>
         </div>
+        <label id="resultStarFilter" hidden><input type="checkbox" id="resultStarOnly" onchange="filterStarredResultRows()"> เฉพาะข้อที่ติดดาว</label>
         <div class="result-breakdown-list" id="resultBreakdownList"></div>
       </section>
     </section>
@@ -19781,7 +19793,7 @@ function startQuizWithQuestions(qs, titleText, options = {}) {
   if (qv) qv.scrollTop = 0;
 
   const modeBadge = appQuizMode === 'exam' ? '⏱️ โหมดสอบจริง' : (appQuizMode === 'scroll' ? '📜 เลื่อนอ่านโหมด' : '📖 โหมดฝึกฝน');
-  document.getElementById('quizCategoryTitle').textContent = titleText;
+  document.getElementById('quizCategoryTitle').textContent = appQuizMode === 'exam' ? 'จำลองสอบ' : titleText;
   document.getElementById('quizCategorySub').textContent = `${modeBadge} (${activeQuizQuestions.length} ข้อ)`;
 
   document.getElementById('examMapButton').hidden = appQuizMode !== 'exam';
@@ -20088,6 +20100,19 @@ function setPracticeViewLayout(layout) {
   try { localStorage.setItem(LS_PRACTICE_VIEW_STYLE, layout); } catch(e) {}
 
 
+
+  const topbar = document.getElementById('quizMainTopbar');
+  if (!topbar.dataset.stickyMeasured && typeof ResizeObserver !== 'undefined') {
+    const quiz = document.getElementById('quizView');
+    const controls = document.querySelector('#scrollPracticeViewport .scroll-practice-controls');
+    const observer = new ResizeObserver(() => {
+      quiz.style.setProperty('--quiz-topbar-height', topbar.offsetHeight + 'px');
+      quiz.style.setProperty('--quiz-scroll-controls-height', controls.offsetHeight + 'px');
+    });
+    observer.observe(topbar);
+    observer.observe(controls);
+    topbar.dataset.stickyMeasured = 'true';
+  }
 
   const cardVp = document.getElementById('cardPracticeViewport');
 
@@ -21120,7 +21145,7 @@ function renderScrollPractice() {
 
     let caseBannerHtml = '';
 
-    if (q.caseGroupId && (q.caseTotal > 1 || q.caseType === 'INT')) {
+    if (!exam && q.caseGroupId && (q.caseTotal > 1 || q.caseType === 'INT')) {
 
       const isInt = (q.caseType === 'INT' || (q.caseGroupId && q.caseGroupId.includes('_INT_')));
 
@@ -21164,11 +21189,7 @@ function renderScrollPractice() {
 
             <span class="scroll-item-num">ข้อ ${qNum}</span>
 
-            ${renderSubtopicBadgesHtml(q.subtopic || q.category || 'Clinic', 'clinic-tag')}
-
-            ${refBadge}
-
-            ${examBadge.html}
+            ${exam ? '' : renderSubtopicBadgesHtml(q.subtopic || q.category || 'Clinic', 'clinic-tag') + refBadge + examBadge.html}
 
           </div>
 
@@ -21203,6 +21224,7 @@ function renderScrollPractice() {
 
 
 
+        <div class="${exam ? 'quiz-ink-surface' : ''}" data-scroll-ink="left">
         ${caseBannerHtml}
 
         ${(q.caseContext || q.caseStem) ? `
@@ -21216,13 +21238,16 @@ function renderScrollPractice() {
         <div class="scroll-q-text">${formatPlainTextToHtml(q.question || '')}</div>
 
         ${imgHtml}
+        </div>
 
 
 
+        <div class="quiz-ink-surface" data-scroll-ink="right">
         <div class="scroll-choices-list">
 
           ${choicesHtml}
 
+        </div>
         </div>
 
 
@@ -21327,6 +21352,7 @@ function restoreScrollExamNote() {
   const toolbar = document.getElementById('quizInkToolbar');
   const host = toolbar.closest('.scroll-exam-note-host');
   if (!host) return;
+  detachScrollExamInkSurfaces(host.closest('.scroll-q-card'));
   document.getElementById('quizInkToolbarHome').after(toolbar);
   document.getElementById('quizInkPadHome').after(document.getElementById('quizInkPadSheet'));
   host.hidden = true;
@@ -21342,6 +21368,12 @@ function toggleScrollExamNote(index) {
   currentQuestionIndex = index;
   host.hidden = false;
   host.append(document.getElementById('quizInkToolbar'), document.getElementById('quizInkPadSheet'));
+  for (const surface of host.closest('.scroll-q-card').querySelectorAll('[data-scroll-ink]')) {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'quiz-ink-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    surface.append(canvas);
+  }
   document.getElementById('scrollExamNote_' + index).setAttribute('aria-expanded', 'true');
   syncQuizInkForCurrentQuestion(activeQuizQuestions[index]);
   toggleQuizNoteMode(true);
@@ -21541,7 +21573,7 @@ function renderQuizQuestion(direction) {
 
     // BLIND EXAM MODE: Hide subtopic & category name so user cannot guess disease/drug class
 
-    tagEl.innerHTML = `<span>ข้อที่ ${currentDisplayNumber} / ${totalQuestions}</span> ${examBadge.html}`;
+    tagEl.textContent = `ข้อที่ ${currentDisplayNumber} / ${totalQuestions}`;
 
   } else {
 
@@ -21565,7 +21597,7 @@ function renderQuizQuestion(direction) {
 
   }
 
-  tagEl.className = `tag ${norm.includes('prod') ? 'product-tag' : norm.includes('sap') ? 'sap-tag' : 'clinic-tag'}`;
+  tagEl.className = appQuizMode === 'exam' ? 'tag' : `tag ${norm.includes('prod') ? 'product-tag' : norm.includes('sap') ? 'sap-tag' : 'clinic-tag'}`;
 
 
 
@@ -21575,7 +21607,7 @@ function renderQuizQuestion(direction) {
 
   if (caseBanner) {
 
-    if (q.caseGroupId && (q.caseTotal > 1 || q.caseType === 'INT')) {
+    if (appQuizMode !== 'exam' && q.caseGroupId && (q.caseTotal > 1 || q.caseType === 'INT')) {
 
       const isInt = (q.caseType === 'INT' || (q.caseGroupId && q.caseGroupId.includes('_INT_')));
 
@@ -22003,8 +22035,23 @@ function submitExamModeWholeSession(isTimeout = false) {
   document.getElementById('examNavPalette')?.close();
   const dialog = document.getElementById('examSubmitDialog');
   if (!isTimeout) {
-    const unanswered = activeQuizQuestions.length - Object.keys(userAnswersExamMode).length;
-    document.getElementById('examSubmitMessage').textContent = `ยังไม่ได้ตอบ ${unanswered} ข้อ ต้องการส่งข้อสอบหรือไม่?`;
+    const total = activeQuizQuestions.length;
+    let answered = 0;
+    let starred = 0;
+    let starredUnanswered = 0;
+    activeQuizQuestions.forEach((_, index) => {
+      const hasAnswer = userAnswersExamMode[index] != null;
+      if (hasAnswer) answered++;
+      if (simulatedExamStars[index]) {
+        starred++;
+        if (!hasAnswer) starredUnanswered++;
+      }
+    });
+    const remaining = total - answered;
+    document.getElementById('examSubmitMessage').textContent = remaining ? `ยังไม่ได้ตอบ ${remaining} ข้อ` : 'ตอบครบแล้ว';
+    document.getElementById('examSubmitAnswered').textContent = `${answered} / ${total} ข้อ`;
+    document.getElementById('examSubmitStarred').textContent = `${starred} ข้อ`;
+    document.getElementById('examSubmitStarredUnanswered').textContent = `${starredUnanswered} ข้อ`;
     if (!dialog.open) dialog.showModal();
     return;
   }
@@ -22070,7 +22117,9 @@ function finishSimulatedExam() {
 
   // Save to Exam History of this user
 
-  saveExamHistoryRecord(document.getElementById('quizCategoryTitle').textContent, score, total, 'exam');
+  const title = document.getElementById('quizCategoryTitle');
+  title.textContent = simulatedExamSnapshot?.title || title.textContent;
+  saveExamHistoryRecord(title.textContent, score, total, 'exam');
 
 
 
@@ -22288,6 +22337,7 @@ function showQuizResultSummary() {
 
   const wrongById = new Map(wrongQuestions.map(entry => [entry.question.id, entry.userChoice]));
   const counts = { correct: 0, wrong: 0, skipped: 0 };
+  const starredCounts = { correct: 0, wrong: 0, skipped: 0 };
   const labels = { correct: 'ถูก', wrong: 'ผิด', skipped: 'ไม่ได้ตอบ' };
   const rows = document.createDocumentFragment();
   activeQuizQuestions.forEach((question, index) => {
@@ -22295,10 +22345,13 @@ function showQuizResultSummary() {
       (practiceSessionAnswers[question.id]?.choice ?? wrongById.get(question.id));
     const status = !choice ? 'skipped' : (choice === question.answer ? 'correct' : 'wrong');
     counts[status]++;
+    const starred = appQuizMode === 'exam' && !!simulatedExamStars[index];
+    if (starred) starredCounts[status]++;
 
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'result-row';
+    if (starred) button.dataset.starred = 'true';
     button.onclick = () => openExamReviewView('all', index);
 
     const number = document.createElement('span');
@@ -22311,6 +22364,13 @@ function showQuizResultSummary() {
     const label = document.createElement('span');
     label.className = `result-row-status ${status}`;
     label.textContent = labels[status];
+    if (starred) {
+      const marker = document.createElement('span');
+      marker.className = 'result-row-star';
+      marker.textContent = '★';
+      marker.setAttribute('aria-label', 'ติดดาว');
+      preview.prepend(marker);
+    }
     button.append(number, preview, label);
     button.insertAdjacentHTML('beforeend', '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>');
     rows.append(button);
@@ -22327,12 +22387,25 @@ function showQuizResultSummary() {
   document.getElementById('resultCounts').textContent = total
     ? `ถูก ${counts.correct} · ผิด ${counts.wrong} · เว้น ${counts.skipped}`
     : '';
+  const starredTotal = starredCounts.correct + starredCounts.wrong + starredCounts.skipped;
+  const starSummary = document.getElementById('resultStarSummary');
+  starSummary.hidden = appQuizMode !== 'exam';
+  starSummary.textContent = `ติดดาว ${starredTotal} ข้อ · ถูก ${starredCounts.correct} · ผิด ${starredCounts.wrong} · ไม่ได้ตอบ ${starredCounts.skipped}`;
+  document.getElementById('resultStarFilter').hidden = !starredTotal;
+  document.getElementById('resultStarOnly').checked = false;
   document.getElementById('btnReviewAll').hidden = !total;
   document.getElementById('btnReviewWrong').hidden = counts.wrong + counts.skipped === 0;
 
   document.getElementById('resultView').scrollTop = 0;
   window.scrollTo(0, 0);
   document.getElementById('resultTitle').focus({ preventScroll: true });
+}
+
+function filterStarredResultRows() {
+  const onlyStarred = document.getElementById('resultStarOnly').checked;
+  document.querySelectorAll('#resultBreakdownList .result-row').forEach(row => {
+    row.hidden = onlyStarred && row.dataset.starred !== 'true';
+  });
 }
 
 // ─── EXAM REVIEW (BROWSE VIEW OF SESSION ATTEMPT) ───
@@ -29003,6 +29076,11 @@ updateDbTimestampUI();
         triggerEl: document.getElementById('quizInkSheetTrigger')
       };
     }
+    const scrollCard = document.getElementById('quizInkToolbar')?.closest('.scroll-q-card');
+    if (scrollCard) {
+      const surfaceEl = scrollCard.querySelector('[data-scroll-ink="' + surfaceName + '"]');
+      return { surfaceEl, canvasEl: surfaceEl?.querySelector('canvas') };
+    }
     const isLeft = (surfaceName === 'left');
     return {
       surfaceEl: document.getElementById(isLeft ? 'quizInkSurfaceLeft' : 'quizInkSurfaceRight'),
@@ -29380,30 +29458,42 @@ updateDbTimestampUI();
     updateUndoRedoButtons();
   }
 
+  window.detachScrollExamInkSurfaces = function(card) {
+    for (const surface of card.querySelectorAll('[data-scroll-ink]')) {
+      resizeObserver?.unobserve(surface);
+      surface.classList.remove('ink-draw-active', 'ink-eraser-active');
+      surface.querySelector('canvas')?.remove();
+    }
+  };
+
   function bindSurfaceListeners(surfaceName) {
     const { surfaceEl, canvasEl } = getSurfaceEls(surfaceName);
-    if (!surfaceEl || !canvasEl || surfaceEl.dataset.inkBound === '1') return;
-    surfaceEl.dataset.inkBound = '1';
+    if (!surfaceEl || !canvasEl || canvasEl.dataset.inkBound === '1') return;
+    canvasEl.dataset.inkBound = '1';
+    if (surfaceEl.dataset.inkBound !== '1') {
+      surfaceEl.dataset.inkBound = '1';
 
-    // Apple Pencil palm-rejection in Hand mode on iPadOS Safari
-    surfaceEl.addEventListener('touchstart', (e) => {
-      if (!noteToolbarOpen || !inkVisible) return;
-      if (e.target && e.target.closest && e.target.closest('.quiz-ink-pad-controls, .quiz-ink-inline-add-bar')) return;
-      const t = e.touches && e.touches[0];
-      if (t && t.touchType === 'stylus') {
-        e.preventDefault();
-      }
-    }, { passive: false });
+      // Apple Pencil palm-rejection in Hand mode on iPadOS Safari
+      surfaceEl.addEventListener('touchstart', (e) => {
+        if (!noteToolbarOpen || !inkVisible) return;
+        if (e.target && e.target.closest && e.target.closest('.quiz-ink-pad-controls, .quiz-ink-inline-add-bar')) return;
+        const t = e.touches && e.touches[0];
+        if (t && t.touchType === 'stylus') {
+          e.preventDefault();
+        }
+      }, { passive: false });
 
-    // Surface pointerdown handles Apple Pencil even when inkTool === 'hand'
-    surfaceEl.addEventListener('pointerdown', (e) => {
-      if (!noteToolbarOpen || !inkVisible) return;
-      if (e.target && e.target.closest && e.target.closest('.quiz-ink-pad-controls, .quiz-ink-inline-add-bar')) return;
-      if (e.pointerType === 'pen' && inkTool === 'hand') {
-        e.preventDefault();
-        startPointerStroke(surfaceName, e, inkLastDrawTool || 'pen');
-      }
-    });
+      // Surface pointerdown handles Apple Pencil even when inkTool === 'hand'
+      surfaceEl.addEventListener('pointerdown', (e) => {
+        if (!noteToolbarOpen || !inkVisible) return;
+        if (e.target && e.target.closest && e.target.closest('.quiz-ink-pad-controls, .quiz-ink-inline-add-bar')) return;
+        if (e.pointerType === 'pen' && inkTool === 'hand') {
+          e.preventDefault();
+          startPointerStroke(surfaceName, e, inkLastDrawTool || 'pen');
+        }
+      });
+
+    }
 
     canvasEl.addEventListener('pointerdown', (e) => {
       if (!noteToolbarOpen || inkTool === 'hand') return;
@@ -30008,10 +30098,15 @@ updateDbTimestampUI();
 </dialog>
 <dialog id="examSubmitDialog" class="question-map-dialog" aria-labelledby="examSubmitTitle">
   <h2 id="examSubmitTitle">ส่งข้อสอบ</h2>
-  <p id="examSubmitMessage"></p>
-  <div style="display:flex;justify-content:flex-end;gap:8px">
-    <form method="dialog"><button class="icon-btn">ทำต่อ</button></form>
-    <button type="button" class="icon-btn" onclick="finishSimulatedExam()">ยืนยันส่งข้อสอบ</button>
+  <p id="examSubmitMessage" role="status"></p>
+  <dl>
+    <dt>ตอบแล้ว</dt><dd id="examSubmitAnswered"></dd>
+    <dt>ติดดาวทั้งหมด</dt><dd id="examSubmitStarred"></dd>
+    <dt>ติดดาวและยังไม่ได้ตอบ</dt><dd id="examSubmitStarredUnanswered"></dd>
+  </dl>
+  <div style="display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px">
+    <button type="button" class="result-action" onclick="this.closest('dialog').close(); openExamMap()">กลับไปตรวจ</button>
+    <button type="button" class="result-action result-action-primary" onclick="finishSimulatedExam()">ยืนยันส่งข้อสอบ</button>
   </div>
 </dialog>
 <dialog id="examNavPalette" class="question-map-dialog" aria-labelledby="examMapTitle">
