@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="283">
+  <meta name="quiz-app-version" content="284">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
@@ -2446,62 +2446,6 @@
 
 
 
-    /* ── Subtle 3D Card Flip / Slide Animation ── */
-
-    .quiz-card.anim-flip-next {
-
-      animation: cardFlipNext 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
-
-    }
-
-    .quiz-card.anim-flip-prev {
-
-      animation: cardFlipPrev 0.32s cubic-bezier(0.2, 0.9, 0.3, 1);
-
-    }
-
-    @keyframes cardFlipNext {
-
-      0% {
-
-        opacity: 0.35;
-
-        transform: translateX(22px) rotateY(-10deg) scale(0.98);
-
-      }
-
-      100% {
-
-        opacity: 1;
-
-        transform: translateX(0) rotateY(0deg) scale(1);
-
-      }
-
-    }
-
-    @keyframes cardFlipPrev {
-
-      0% {
-
-        opacity: 0.35;
-
-        transform: translateX(-22px) rotateY(10deg) scale(0.98);
-
-      }
-
-      100% {
-
-        opacity: 1;
-
-        transform: translateX(0) rotateY(0deg) scale(1);
-
-      }
-
-    }
-
-
-
     /* ── Card Background Color Shift on Answer Reveal (Soft Tint) ── */
 
     .quiz-card.answered-correct {
@@ -2538,17 +2482,6 @@
 
 
 
-    /* ── Disable Animation Mode ── */
-
-    body.no-card-anim .quiz-card {
-
-      animation: none !important;
-
-      transition: none !important;
-
-      transform: none !important;
-
-    }
 
 
 
@@ -6726,12 +6659,6 @@
       .topbar-secondary-btn {
         display: none !important;
       }
-      .quiz-controls-group {
-        display: none !important;
-      }
-      #quizModeSwitchInScroll {
-        display: none !important;
-      }
       .subtopic-selector-row {
         flex-wrap: wrap !important;
         gap: 6px !important;
@@ -6768,24 +6695,23 @@
 
     /* ─── POKEMON MODE v4 (MODERN /UNSLOP GBA/DS RPG) ─── */
     .battle-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #1e293b;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
+      border-color: #be123c;
+      background: #be123c;
+      color: #fff;
       white-space: nowrap;
-      flex-shrink: 0;
     }
-    .battle-toggle-btn:hover { border-color: #dc2626; background: #fef2f2; color: #b91c1c; }
-    .battle-toggle-btn.active { background: #dc2626; color: #ffffff; border-color: #991b1b; }
+    .battle-toggle-btn:hover { border-color: #9f1239; background: #9f1239; color: #fff; }
+    .battle-toggle-btn.active {
+      border-color: #881337;
+      background: #881337;
+      box-shadow: inset 0 0 0 1px #fda4af;
+    }
+    @media (max-width: 768px) {
+      #quizMainTopbar { flex-wrap: wrap; }
+      #quizMainTopbar .topbar-right { flex-wrap: wrap; justify-content: flex-end; margin-inline-start: auto; }
+      #quizMainTopbar #btnTogglePracticeViewStyle, #quizMainTopbar #btnToggleExpMode { display: inline-flex !important; }
+      #quizView:has(#submitExamTop:not([hidden])) #btnToggleExpMode { display: none !important; }
+    }
 
     body.pokemon-mode-active #cardPracticeViewport #quizNavTop,
     body.pokemon-mode-active #cardPracticeViewport .card-scene,
@@ -9174,12 +9100,6 @@
 
         </button>
 
-        <button class="icon-btn topbar-secondary-btn" id="btnToggleAnimLobby" onclick="toggleCardAnimation()" title="แอนิเมชันพลิกการ์ด (เปิด/ปิด)">
-
-          <span id="animIconLobby" style="font-size:13px;">🎬</span>
-
-        </button>
-
         <button class="icon-btn topbar-secondary-btn" id="btnToggleFontSizeLobby" onclick="cycleFontSizeScale()" title="ขนาดตัวอักษร: ปกติ (คลิกเพื่อขยายใหญ่)">
 
           <span style="font-size:12px; font-weight:700; font-family:'IBM Plex Mono', monospace;">Aa</span>
@@ -9415,7 +9335,7 @@
 
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
 
-              <span>⏱️ สุ่ม / จำลองสอบจริง (Simulated Exam)</span>
+              <span>Exam</span>
 
             </button>
 
@@ -9713,12 +9633,6 @@
 
         </button>
 
-        <button class="icon-btn topbar-secondary-btn" id="btnToggleAnim" onclick="toggleCardAnimation()" title="แอนิเมชันพลิกการ์ด (เปิด/ปิด)">
-
-          <span id="animIcon" style="font-size:13px;">🎬</span>
-
-        </button>
-
         <button class="icon-btn topbar-secondary-btn" id="btnToggleFontSizeQuiz" onclick="cycleFontSizeScale()" title="ขนาดตัวอักษร: ปกติ (คลิกเพื่อขยายใหญ่)">
 
           <span style="font-size:12px; font-weight:700; font-family:'IBM Plex Mono', monospace;">Aa</span>
@@ -9731,7 +9645,7 @@
 
         </button>
 
-        <button class="battle-toggle-btn" id="btnToggleBattleMode" onclick="toggleBattleMode()" title="เปิด/ปิด Pokémon MODE (ซ่อนอัตโนมัติในโหมดสอบจริง)">
+        <button class="tools-menu-btn battle-toggle-btn" id="btnToggleBattleMode" aria-pressed="false" onclick="toggleBattleMode()" title="เปิด/ปิด Pokémon MODE (ซ่อนอัตโนมัติในโหมดสอบจริง)">
           <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png" alt="" style="width:15px;height:15px;image-rendering:pixelated;">
           <span>Pokémon MODE</span>
         </button>
@@ -10117,41 +10031,6 @@
             <option value="__all__">📂 ทุกหัวข้อย่อย</option>
           </select>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
-        </div>
-
-        <div class="quiz-controls-group" style="display:flex; align-items:center; gap:6px; margin-left:auto; flex-shrink:0;">
-          <!-- Explanation Mode Segmented Switch -->
-          <div class="mode-switch-segmented" id="expModeSwitchInQuiz" title="โหมดการแสดงเฉลย">
-            <button class="mode-seg-btn active" id="btnSegExpPopup" onclick="setExpDisplayMode('popup')" title="🎯 เฉลยเด้งป๊อปอัปกลางหน้าจอ">
-              <span>🎯 ป๊อปอัป</span>
-            </button>
-            <button class="mode-seg-btn" id="btnSegExpInline" onclick="setExpDisplayMode('inline')" title="⏬ เฉลยเลื่อนแสดงต่อท้ายด้านล่าง">
-              <span>⏬ เลื่อนลง</span>
-            </button>
-          </div>
-
-          <!-- View Layout Segmented Switch -->
-          <div class="mode-switch-segmented" id="quizModeSwitchInQuiz" style="flex-shrink:0;">
-
-          <button class="mode-seg-btn" id="btnQuizSegCard" onclick="setPracticeViewLayout('single')" title="โหมดทีละข้อ 1 คอลัมน์">
-
-            📖 1 คอลัมน์
-
-          </button>
-
-          <button class="mode-seg-btn active" id="btnQuizSegSplit" onclick="setPracticeViewLayout('split')" title="โหมดทีละข้อ 2 คอลัมน์ (แยกโจทย์-ตัวเลือก)">
-
-            📑 2 คอลัมน์
-
-          </button>
-
-          <button class="mode-seg-btn" id="btnQuizSegScroll" onclick="setPracticeViewLayout('scroll')" title="โหมดเลื่อนอ่านยาว (Scroll Down)">
-
-            📜 เลื่อนอ่าน
-
-          </button>
-
-        </div>
         </div>
 
       </div>
@@ -10586,27 +10465,6 @@
 
             </button>
 
-            <div class="mode-switch-segmented" id="quizModeSwitchInScroll" style="margin-left:4px; flex-shrink:0;">
-
-              <button class="mode-seg-btn" id="btnScrollSegCard" onclick="setPracticeViewLayout('single')" title="โหมดทีละข้อ 1 คอลัมน์">
-
-                📖 1 คอลัมน์
-
-              </button>
-
-              <button class="mode-seg-btn" id="btnScrollSegSplit" onclick="setPracticeViewLayout('split')" title="โหมดทีละข้อ 2 คอลัมน์">
-
-                📑 2 คอลัมน์
-
-              </button>
-
-              <button class="mode-seg-btn active" id="btnScrollSegScroll" onclick="setPracticeViewLayout('scroll')" title="โหมดเลื่อนอ่านยาว (Scroll Down)">
-
-                📜 เลื่อนอ่าน
-
-              </button>
-
-            </div>
 
           </div>
 
@@ -11721,10 +11579,6 @@
           <button class="tools-action-btn" onclick="cycleFontSizeScale(); syncUnifiedToolsModalUI();">
             <span>🔤 ขนาดตัวอักษร (Aa)</span>
             <span class="tools-action-badge" id="menuFontScaleBadge">ปกติ</span>
-          </button>
-          <button class="tools-action-btn" onclick="toggleCardAnimation(); syncUnifiedToolsModalUI();">
-            <span>🎬 แอนิเมชันพลิกการ์ด</span>
-            <span class="tools-action-badge" id="menuAnimBadge">เปิด</span>
           </button>
           <button class="tools-action-btn" onclick="toggleFullscreen(); setTimeout(syncUnifiedToolsModalUI, 150);">
             <span>⛶ โหมดเต็มจอ</span>
@@ -15367,7 +15221,6 @@ function showApp() {
 
   setPracticeViewLayout(initialLayout);
 
-  updateAnimBtnUI();
 
   updateFullscreenBtnUI();
 
@@ -19980,72 +19833,6 @@ function updateScrollPracticeStats() {
 
 
 
-// ─── CARD ANIMATION TOGGLE ───
-
-let isCardAnimEnabled = (localStorage.getItem('ple_card_anim') !== 'false');
-
-
-
-function updateAnimBtnUI() {
-
-  if (!isCardAnimEnabled) {
-
-    document.body.classList.add('no-card-anim');
-
-  } else {
-
-    document.body.classList.remove('no-card-anim');
-
-  }
-
-  const icons = ['animIcon', 'animIconLobby'];
-
-  const btns = ['btnToggleAnim', 'btnToggleAnimLobby'];
-
-  btns.forEach((id, i) => {
-
-    const el = document.getElementById(id);
-
-    const icon = document.getElementById(icons[i]);
-
-    if (el) {
-
-      el.title = isCardAnimEnabled ? 'แอนิเมชันพลิกการ์ด: เปิดอยู่ (คลิกเพื่อปิด)' : 'แอนิเมชันพลิกการ์ด: ปิดอยู่ (คลิกเพื่อเปิด)';
-
-      el.style.opacity = isCardAnimEnabled ? '1' : '0.45';
-
-    }
-
-    if (icon) {
-
-      icon.textContent = isCardAnimEnabled ? '🎬' : '⏹️';
-
-    }
-
-  });
-
-}
-
-
-
-function toggleCardAnimation() {
-
-  isCardAnimEnabled = !isCardAnimEnabled;
-
-  localStorage.setItem('ple_card_anim', isCardAnimEnabled ? 'true' : 'false');
-
-  updateAnimBtnUI();
-
-  if (typeof showToast === 'function') {
-
-    showToast(isCardAnimEnabled ? '🎬 เปิดแอนิเมชันพลิกการ์ดแล้ว' : '⏹️ ปิดแอนิเมชันพลิกการ์ดแล้ว');
-
-  }
-
-}
-
-
-
 function togglePracticeViewStyle() {
 
   let next = 'split';
@@ -20171,38 +19958,6 @@ function setPracticeViewLayout(layout) {
   if (icon) icon.textContent = iconMap[layout] || '📑';
 
   if (btn) btn.title = titleMap[layout] || 'สลับมุมมอง';
-
-
-
-  // Update segmented buttons in Quiz Viewport
-
-  const segSingle = document.getElementById('btnQuizSegCard');
-
-  const segSplit = document.getElementById('btnQuizSegSplit');
-
-  const segScroll = document.getElementById('btnQuizSegScroll');
-
-  if (segSingle) segSingle.classList.toggle('active', layout === 'single');
-
-  if (segSplit) segSplit.classList.toggle('active', layout === 'split');
-
-  if (segScroll) segScroll.classList.toggle('active', layout === 'scroll');
-
-
-
-  // Update segmented buttons in Scroll Viewport
-
-  const scrollSegSingle = document.getElementById('btnScrollSegCard');
-
-  const scrollSegSplit = document.getElementById('btnScrollSegSplit');
-
-  const scrollSegScroll = document.getElementById('btnScrollSegScroll');
-
-  if (scrollSegSingle) scrollSegSingle.classList.toggle('active', layout === 'single');
-
-  if (scrollSegSplit) scrollSegSplit.classList.toggle('active', layout === 'split');
-
-  if (scrollSegScroll) scrollSegScroll.classList.toggle('active', layout === 'scroll');
 
 
 
@@ -21493,7 +21248,7 @@ function updateSingleScrollCardDOM(qIdx) {
 
 // ─── RENDER QUESTION ───
 
-function renderCurrentQuestion(direction) {
+function renderCurrentQuestion() {
   updateExamStarButton();
   saveSimulatedExam();
   if (currentQuestionIndex < activeQuizQuestions.length &&
@@ -21523,27 +21278,8 @@ function renderQuizQuestion(direction) {
 
 
 
-  // Handle Card Animation & Reset background tint
-
-  const cardEl = document.getElementById('quizCard');
-
-  if (cardEl) {
-
-    cardEl.classList.remove('answered-correct', 'answered-wrong');
-
-    if (isCardAnimEnabled && direction) {
-
-      cardEl.classList.remove('anim-flip-next', 'anim-flip-prev');
-
-      void cardEl.offsetWidth;
-
-      cardEl.classList.add(direction === 'next' ? 'anim-flip-next' : 'anim-flip-prev');
-
-    }
-
-  }
-
-
+  // Reset the previous question's answer tint.
+  document.getElementById('quizCard')?.classList.remove('answered-correct', 'answered-wrong');
 
   const q = activeQuizQuestions[currentQuestionIndex];
 
@@ -21936,7 +21672,7 @@ function submitAnswerPracticeMode() {
 
   // Card background tint on answer reveal
   const cardEl = document.getElementById('quizCard');
-  if (cardEl && isCardAnimEnabled) {
+  if (cardEl) {
     cardEl.classList.remove('answered-correct', 'answered-wrong');
     cardEl.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
   }
@@ -22207,7 +21943,7 @@ function goPrevQuestion() {
 
     if (appQuizMode !== 'exam') saveCurrentPracticeState();
 
-    renderCurrentQuestion('prev');
+    renderCurrentQuestion();
 
   }
 
@@ -22228,7 +21964,7 @@ function goNextQuestion() {
 
     if (appQuizMode !== 'exam') saveCurrentPracticeState();
 
-    renderCurrentQuestion('next');
+    renderCurrentQuestion();
 
     if (typeof flushQueuedBossCutscene === 'function') setTimeout(flushQueuedBossCutscene, 80);
 
@@ -23575,12 +23311,6 @@ function updateExpModeUI() {
       ? 'โหมดแสดงเฉลย: 🎯 ป๊อปอัปกลางจอ (คลิกเพื่อเปลี่ยนเป็นแสดงด้านล่าง)'
       : 'โหมดแสดงเฉลย: ⏬ เลื่อนแสดงด้านล่าง (คลิกเพื่อเปลี่ยนเป็นป๊อปอัป)';
   }
-
-  // Segmented buttons in Quiz view
-  const segPopup = document.getElementById('btnSegExpPopup');
-  const segInline = document.getElementById('btnSegExpInline');
-  if (segPopup) segPopup.classList.toggle('active', mode === 'popup');
-  if (segInline) segInline.classList.toggle('active', mode === 'inline');
 
   // Toggle button in modal
   const btnModalToggle = document.getElementById('btnExpModeInModal');
@@ -28603,12 +28333,6 @@ function syncUnifiedToolsModalUI() {
     fontBadge.textContent = labels[currentFontScale] || 'ปกติ';
   }
 
-  // 4. Animation badge
-  const animBadge = document.getElementById('menuAnimBadge');
-  if (animBadge && typeof isCardAnimEnabled !== 'undefined') {
-    animBadge.textContent = isCardAnimEnabled ? 'เปิด' : 'ปิด';
-  }
-
   // 5. Fullscreen badge
   const fsBadge = document.getElementById('menuFsBadge');
   if (fsBadge && typeof isFullscreenActive === 'function') {
@@ -28671,7 +28395,6 @@ function updateDbTimestampUI() {
 }
 
 // Initial card animation state & database status
-if (typeof updateAnimBtnUI === 'function') updateAnimBtnUI();
 updateDbTimestampUI();
 
 // ═══════════════════════════════════════════════════════════════
@@ -33867,6 +33590,7 @@ function renderBattleModeUI() {
   if (toggleBtn) {
     toggleBtn.style.display = isExam ? 'none' : 'inline-flex';
     toggleBtn.classList.toggle('active', active);
+    toggleBtn.setAttribute('aria-pressed', String(active));
   }
   if (!arena) return;
   if (!active) { arena.classList.remove('show'); stopBattleBgm(); return; }
