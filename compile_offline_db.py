@@ -17,7 +17,16 @@ Features:
 =============================================================================
 """
 
-import os, sys, json, re, zipfile, io, time, argparse, urllib.request
+import argparse
+import base64
+import io
+import json
+import os
+import re
+import sys
+import time
+import urllib.request
+import zipfile
 
 sys.stdout.reconfigure(encoding='utf-8')
 
@@ -29,17 +38,9 @@ if CURRENT_DIR not in sys.path:
 if PARENT_DIR not in sys.path:
     sys.path.insert(0, PARENT_DIR)
 
-# Import self-contained utils with fallback
-try:
-    from utils.master_cleaner import clean_text_advanced, clean_image_field, clean_explanation_field, classify_question_precise
-    from utils.distractor_engine import DISTRACTOR_POOLS
-    from utils.subtopic_classifier import determine_standard_subtopic
-    from utils.canonical_taxonomy import normalize_taxonomy, CANONICAL_BLUEPRINT
-except ImportError:
-    from scratch.master_cleaner import clean_text_advanced, clean_image_field, clean_explanation_field, classify_question_precise
-    from scratch.quality_overhaul_engine import DISTRACTOR_POOLS
-    from scratch.subtopic_classifier import determine_standard_subtopic
-    from utils.canonical_taxonomy import normalize_taxonomy, CANONICAL_BLUEPRINT
+from utils.master_cleaner import clean_text_advanced, clean_image_field, strip_internal_tags
+from utils.subtopic_classifier import determine_standard_subtopic
+from utils.canonical_taxonomy import normalize_taxonomy, CANONICAL_BLUEPRINT
 
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
@@ -77,18 +78,130 @@ def load_existing_quiz_data(output_js_path):
     """Parse existing categories and questions from quiz-data-offline.js for smart merge."""
     if not os.path.exists(output_js_path):
         return [], {}
-    try:
-        with open(output_js_path, 'r', encoding='utf-8') as f:
-            content = f.read()
-        m_cat = re.search(r'window\.QUIZ_OFFLINE_CATEGORIES\s*=\s*(\[.*?\]);\s*\n', content, re.DOTALL)
-        m_q = re.search(r'window\.QUIZ_OFFLINE_QUESTIONS\s*=\s*(\{.*?\});\s*$', content, re.DOTALL)
-        if m_cat and m_q:
-            cats = json.loads(m_cat.group(1))
-            qs = json.loads(m_q.group(1))
-            return cats, qs
-    except Exception as e:
-        print(f"  [WARN] Could not parse existing quiz-data-offline.js: {e}")
-    return [], {}
+    with open(output_js_path, encoding='utf-8') as f:
+        content = f.read()
+
+    def read_assignment(name):
+        match = re.search(r'^' + re.escape(name) + r'\s*=\s*', content, re.MULTILINE)
+        return json.JSONDecoder().raw_decode(content, match.end())[0] if match else None
+
+    categories = read_assignment('window.QUIZ_OFFLINE_CATEGORIES')
+    encoded = read_assignment('const packedQuizQuestions')
+    if encoded is not None:
+        questions = {name: json.loads(base64.b64decode(rows).decode('cp874')) for name, rows in encoded.items()}
+        for rows in questions.values():
+            for question in rows:
+                question.setdefault('topic', question.get('category', ''))
+                question.setdefault('caseStem', question.get('caseContext', ''))
+    else:
+        questions = read_assignment('window.QUIZ_OFFLINE_QUESTIONS')
+    if not isinstance(categories, list) or not isinstance(questions, dict):
+        raise ValueError(f'Unable to read existing database: {output_js_path}')
+    return categories, questions
+
+
+def write_offline_quiz_data(output_js, categories, questions, source_label, flat_order=None):
+    """Write a single losslessly packed copy of the records and restore the legacy globals."""
+    def compact_json(value):
+        return json.dumps(value, ensure_ascii=False, separators=(',', ':'))
+
+    def pack_rows(rows):
+        compact_rows = []
+        for question in rows:
+            record = question.copy()
+            if record.get('topic', '') == record.get('category', ''):
+                record.pop('topic', None)
+            if record.get('caseStem', '') == record.get('caseContext', ''):
+                record.pop('caseStem', None)
+            compact_rows.append(record)
+        # Thai text takes one byte in Windows-874. Escape every character outside
+        # ASCII and the common Thai range so the original Unicode survives decoding.
+        text = re.sub(r'[^\x00-\x7f\u0e01-\u0e3a\u0e3f-\u0e5b]',
+                      lambda m: json.dumps(m[0], ensure_ascii=True)[1:-1], compact_json(compact_rows))
+        return base64.b64encode(text.encode('cp874')).decode('ascii')
+
+    timestamp = time_str()
+    total = sum(len(rows) for rows in questions.values())
+    indexed_ids = {q['id']: index for index, q in enumerate(q for rows in questions.values() for q in rows)}
+    flat_indices = [indexed_ids[question_id] for question_id in flat_order] if flat_order is not None else None
+    if flat_indices is not None and all(index == requested for index, requested in enumerate(flat_indices)):
+        flat_indices = None
+    temp_js = f'{output_js}.tmp'
+    with open(temp_js, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(f'''/** PLE-CC Quiz Practice - Offline Database (v2.2 Compact)
+ * Total Questions: {total} across {len(categories)} Categories
+ * Build Timestamp: {timestamp} (UTC+7)
+ * Build Source: {source_label}
+ */
+window.QUIZ_GOOGLE_SHEET_ID = {json.dumps(SPREADSHEET_ID)};
+window.QUIZ_GAS_SCRIPT_ID = {json.dumps(GAS_SCRIPT_ID)};
+window.QUIZ_GAS_WEBAPP_URL = {json.dumps(GAS_WEBAPP_URL)};
+window.QUIZ_BUILD_TIMESTAMP = {json.dumps(timestamp)};
+window.QUIZ_BUILD_SOURCE = {json.dumps(source_label)};
+window.QUIZ_TOTAL_QUESTIONS = {total};
+window.QUIZ_OFFLINE_CATEGORIES = {compact_json(categories)};
+
+(() => {{
+const packedQuizQuestions = {{
+''')
+        f.write(',\n'.join(f'{compact_json(name)}:"{pack_rows(rows)}"' for name, rows in questions.items()))
+        f.write('\n};\n')
+        f.write(f'const flatIndices = {compact_json(flat_indices)};\n')
+        f.write('''
+  const decoder = new TextDecoder('windows-874');
+  const entries = Object.entries(packedQuizQuestions).map(([name, packed]) => {
+    const binary = atob(packed);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const rows = JSON.parse(decoder.decode(bytes));
+    for (const q of rows) {
+      q.topic ??= q.category || '';
+      q.caseStem ??= q.caseContext || '';
+    }
+    return [name, rows];
+  });
+  window.QUIZ_OFFLINE_QUESTIONS = Object.fromEntries(entries);
+  const flat = Object.values(window.QUIZ_OFFLINE_QUESTIONS).flat();
+  window.QUIZ_OFFLINE_DB = flatIndices ? flatIndices.map(index => flat[index]) : flat;
+})();
+''')
+    os.replace(temp_js, output_js)
+
+
+CHOICE_LETTERS = 'กขคงจ'
+TRACK_ALIASES = {
+    'clinic': 'Clinic', 'คลินิก': 'Clinic', 'product': 'Product', 'ผลิตภัณฑ์': 'Product',
+    'titration': 'Product', 'solid': 'Product', 'liquid': 'Product',
+    'sap': 'SAP', 'สังคม': 'SAP', 'กฎหมาย': 'SAP',
+}
+
+
+def build_choices_and_answer(raw_choices, raw_answer, location):
+    choices = [clean_text_advanced(choice, is_choice=True) for choice in raw_choices]
+    empty_choices = [str(i) for i, choice in enumerate(choices, 1) if not choice]
+    if empty_choices:
+        print(f'  [WARN] {location}: blank choice(s) {", ".join(empty_choices)}')
+    answer_text = str(raw_answer if raw_answer is not None else '').strip()
+    answer_match = re.fullmatch(r'(?:ข้อ\s*|answer\s*[:.]?\s*)?([1-5A-Eกขคงจ])(?:\.0+|[.)])?', answer_text, re.IGNORECASE)
+    answer = 0
+    if answer_match:
+        key = answer_match[1].upper()
+        keys = '12345' if key.isdigit() else 'ABCDE' if key.isascii() else CHOICE_LETTERS
+        answer = keys.index(key) + 1
+    if not answer:
+        print(f'  [WARN] {location}: invalid or missing answer key {answer_text!r}')
+    elif not choices[answer - 1]:
+        print(f'  [WARN] {location}: answer key points to blank choice {answer}')
+    return choices, answer
+
+
+def format_explanation(raw_explanation, choices, answer):
+    cleaned = clean_text_advanced(raw_explanation)
+    if cleaned:
+        return cleaned.replace('\n', '<br>')
+    if not answer:
+        return ''
+    return f'✅ คำตอบที่ถูกต้อง: ข้อ {CHOICE_LETTERS[answer - 1]}. {choices[answer - 1]}'
 
 def extract_in_cell_images(drive_service, images_dir):
     """Extract embedded in-cell images from Google Sheets."""
@@ -191,7 +304,7 @@ def extract_in_cell_images(drive_service, images_dir):
 
 
 def normalize_math_and_entities(val):
-    if not val:
+    if val is None or val == '':
         return ""
     s = str(val).strip()
     s = re.sub(r'\$it;', '<', s, flags=re.IGNORECASE)
@@ -394,12 +507,10 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
             )
             for pref in gh_prefixes:
                 if s.startswith(pref):
-                    return 'images/' + unquote(s[len(pref):]).lstrip('/')
-            if s.startswith('http://') or s.startswith('https://') or s.startswith('data:image/') or s.startswith('images/'):
-                return s
-            if re.search(r'\.(png|jpg|jpeg|webp|gif|svg)$', s, re.IGNORECASE):
-                return 'images/' + s.lstrip('/')
-            return ''
+                    return clean_image_field('images/' + unquote(s[len(pref):]).lstrip('/'))
+            image = clean_image_field(s)
+            if image:
+                return image if image.startswith(('http://', 'https://', 'data:image/', 'images/')) else 'images/' + image.lstrip('/')
         return ''
 
     all_records = []
@@ -436,8 +547,8 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
                 v = str(ws.cell(row=r, column=c).value or '').strip()
                 if not v: continue
                 if 'สถานการณ์' in v or 'Scenario' in v or 'ข้อมูลผู้ป่วย' in v: case_ctx_col = c
-                elif 'คำถาม' in v or 'Question' in v: q_col = c
                 elif 'รูปถาม' in v or 'Question Image' in v: img_q_col = c
+                elif 'คำถาม' in v or 'Question' in v: q_col = c
                 elif 'ตัวเลือก 1' in v or 'Choice 1' in v: c1_col = c
                 elif 'ตัวเลือก 2' in v or 'Choice 2' in v: c2_col = c
                 elif 'ตัวเลือก 3' in v or 'Choice 3' in v: c3_col = c
@@ -446,8 +557,8 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
                 elif 'เฉลย' in v and ('ตัวเลข' in v or 'Answer' in v or 'Key' in v): ans_col = c
                 elif 'คำอธิบาย' in v or 'Rationale' in v or ('เฉลย' in v and 'อธิบาย' in v): exp_col = c
                 elif 'รูปเฉลย' in v or 'Answer Image' in v: img_a_col = c
-                elif 'หัวข้อโรคสภาฯ' in v or 'Topic' in v: topic_col = c
                 elif 'หัวข้อย่อย' in v or 'Subtopic' in v or 'Filter' in v: subtopic_col = c
+                elif 'หัวข้อโรคสภาฯ' in v or 'Topic' in v: topic_col = c
                 elif 'Product' in v or 'Track' in v: track_col = c
                 elif 'หมายเหตุ' in v or 'Note' in v: note_col = c
                 elif 'ประเภท' in v or 'Type' in v: type_col = c
@@ -464,33 +575,23 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
             if (not q_val or not str(q_val).strip()) and (not case_ctx_val or not str(case_ctx_val).strip()):
                 continue
 
-            case_ctx = normalize_math_and_entities(str(case_ctx_val or '').replace('**', '').strip())
-            q_text = normalize_math_and_entities(str(q_val or '').replace('**', '').strip())
+            case_ctx = clean_text_advanced(normalize_math_and_entities(case_ctx_val))
+            q_text = clean_text_advanced(normalize_math_and_entities(q_val))
             if not q_text and case_ctx:
-                q_text = case_ctx
-                case_ctx = ""
+                q_text, case_ctx = case_ctx, ''
 
-            choices = []
-            for col_i in [c1_col, c2_col, c3_col, c4_col, c5_col]:
-                val = ws.cell(row=r, column=col_i).value
-                choices.append(normalize_math_and_entities(str(val or '').replace('**', '').strip()))
-
-            ans_raw = ws.cell(row=r, column=ans_col).value
-            ans_num = 1
-            if ans_raw is not None:
-                m = re.search(r'\d+', str(ans_raw))
-                if m: ans_num = int(m.group(0))
-
-            raw_exp = str(ws.cell(row=r, column=exp_col).value or '')
-            raw_exp = normalize_math_and_entities(raw_exp.replace('**', '').strip())
-            raw_exp = re.sub(r'\r\n|\r|\n', '\n', raw_exp)
-            raw_exp = re.sub(r'\n{2,}', '<br><br>', raw_exp).replace('\n', '<br>')
+            choices, ans_num = build_choices_and_answer(
+                [normalize_math_and_entities(ws.cell(row=r, column=c).value)
+                 for c in (c1_col, c2_col, c3_col, c4_col, c5_col)],
+                ws.cell(row=r, column=ans_col).value, f'{sname}:{r}',
+            )
+            raw_exp = format_explanation(ws.cell(row=r, column=exp_col).value, choices, ans_num)
 
             topic = str(ws.cell(row=r, column=topic_col).value or '').strip()
             subtopic = str(ws.cell(row=r, column=subtopic_col).value or '').strip()
             img_q = extract_image_ref(ws.cell(row=r, column=img_q_col).value, ws_f.cell(row=r, column=img_q_col).value)
             img_a = extract_image_ref(ws.cell(row=r, column=img_a_col).value, ws_f.cell(row=r, column=img_a_col).value)
-            note = str(ws.cell(row=r, column=note_col).value or '').strip()
+            note = strip_internal_tags(str(ws.cell(row=r, column=note_col).value or '')).strip()
             exam_type = str(ws.cell(row=r, column=type_col).value or '').strip()
             exam_year = re.sub(r'\.0$', '', str(ws.cell(row=r, column=year_col).value or '').strip())
             case_id = str(ws.cell(row=r, column=case_col).value or '').strip()
@@ -501,7 +602,9 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
             elif exam_type.lower() == 'mock':
                 exam_type = 'ข้อสอบจำลอง'
 
-            norm_track, norm_topic, norm_sub = normalize_taxonomy(topic, subtopic, sheet_track, sname, q_text)
+            raw_track = str(ws.cell(row=r, column=track_col).value or '').strip().lower()
+            track = TRACK_ALIASES.get(raw_track, sheet_track)
+            norm_track, norm_topic, norm_sub = normalize_taxonomy(topic, subtopic, track, sname, q_text)
 
             rec = {
                 'id': f"{sname}::{r}",
@@ -531,25 +634,6 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
             sheet_count += 1
 
         print(f"  [OK] {sname:<35} : {sheet_count:>4} questions ({sheet_track})")
-
-    # Deduplicate exact duplicate questions (keep richest/canonical copy without mutating Sheet rows)
-    seen_sigs = {}
-    deduped_records = []
-    dup_skipped = 0
-    for rec in all_records:
-        sig_q = re.sub(r'\s+', ' ', str(rec.get('question') or '')).strip()
-        sig_c = re.sub(r'\s+', ' ', str(rec.get('caseContext') or '')).strip()
-        sig_ch = tuple(re.sub(r'\s+', ' ', str(c)).strip() for c in (rec.get('choices') or []))
-        sig = (sig_c, sig_q, sig_ch)
-        if len(sig_q) >= 20 and sig in seen_sigs:
-            dup_skipped += 1
-            continue
-        if len(sig_q) >= 20:
-            seen_sigs[sig] = rec['id']
-        deduped_records.append(rec)
-    if dup_skipped:
-        print(f"  🧹 Deduplicated {dup_skipped} exact duplicate question copies.")
-    all_records = deduped_records
 
     # Group by Column M (Canonical Topic) regardless of source tab
     grouped_by_topic = {}
@@ -581,33 +665,8 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
 
     post_process_cases(offline_questions)
 
-    from datetime import datetime, timezone, timedelta
-    tz_thai = timezone(timedelta(hours=7))
-    timestamp = datetime.now(tz_thai).strftime('%Y-%m-%d %H:%M:%S')
-    header_comment = f"""/**
- * 📝 PLE-CC Quiz Practice -- Auto-compiled Offline Database (v2.1 Pro Edition)
- * Total Questions: {len(all_records)} across {len(categories_meta)} Categories
- * Build Timestamp: {timestamp} (UTC+7)
- * Build Source: {source_label}
- * Google Sheet ID: {SPREADSHEET_ID}
- */
-
-window.QUIZ_GOOGLE_SHEET_ID = "{SPREADSHEET_ID}";
-window.QUIZ_GAS_SCRIPT_ID = '{GAS_SCRIPT_ID}';
-window.QUIZ_GAS_WEBAPP_URL = '{GAS_WEBAPP_URL}';
-window.QUIZ_BUILD_TIMESTAMP = "{timestamp}";
-window.QUIZ_BUILD_SOURCE = "{source_label}";
-window.QUIZ_TOTAL_QUESTIONS = {len(all_records)};
-
-window.QUIZ_OFFLINE_CATEGORIES = {json.dumps(categories_meta, ensure_ascii=False, indent=2)};
-
-window.QUIZ_OFFLINE_QUESTIONS = {json.dumps(offline_questions, ensure_ascii=False, indent=2)};
-
-window.QUIZ_OFFLINE_DB = {json.dumps(all_records, ensure_ascii=False, indent=2)};
-"""
-
-    with open(output_js, 'w', encoding='utf-8') as f:
-        f.write(header_comment)
+    write_offline_quiz_data(output_js, categories_meta, offline_questions, source_label,
+                            flat_order=[rec['id'] for rec in all_records])
 
     print(f"  💾 Successfully written {len(all_records)} records to {output_js}")
     
@@ -693,7 +752,7 @@ def main():
     meta = service.spreadsheets().get(spreadsheetId=SPREADSHEET_ID).execute()
     sheet_names = [s['properties']['title'] for s in meta['sheets']]
 
-    SYSTEM_SHEETS = {'สารบัญ', 'User_Profiles', 'Community_Chat', 'Report_Quiz_Issues', 'Log_Quiz_Results', 'Template', '🔍 รวมข้อสอบ & กรองข้อมูล', '📑 ทะเบียนรหัสเคส', '📖 System Guideline (คู่มือระบบ)', '📚 Canonical Taxonomy'}
+    SYSTEM_SHEETS = {'สารบัญ', 'User_Profiles', 'Community_Chat', 'Report_Quiz_Issues', 'Log_Quiz_Results', 'Template', '🔍 รวมข้อสอบ & กรองข้อมูล', '📑 ทะเบียนรหัสเคส', '📖 System Guideline (คู่มือระบบ)', '📚 Canonical Taxonomy', 'Question_Validation_Counts', 'Log_Question_Validations'}
     
     def is_sys_sheet(name):
         return (name in SYSTEM_SHEETS or 
@@ -741,13 +800,14 @@ def main():
     # 3. Smart Merge: Load existing database if selective mode
     offline_questions = {}
     if is_selective:
-        existing_cats, existing_qs = load_existing_quiz_data(output_js)
+        _, existing_qs = load_existing_quiz_data(output_js)
         if existing_qs:
             print(f"  📦 Smart Merge: Loaded existing offline DB with {len(existing_qs)} categories.")
-            offline_questions = existing_qs
-            # Clear questions for target sheets so we replace them fresh
-            for s in target_content_sheets:
-                offline_questions[s] = []
+            target_sheet_names = set(target_content_sheets)
+            offline_questions = {
+                category: [q for q in rows if q.get('sheetName') not in target_sheet_names]
+                for category, rows in existing_qs.items()
+            }
         else:
             print("  [INFO] No existing offline DB found. Building fresh target categories.")
             for s in target_content_sheets:
@@ -768,6 +828,8 @@ def main():
     # 5. Process sheets
     # If selective, we only fetch target content sheets (and ingestion sheet if category belongs to it)
     sheets_to_process = target_content_sheets + ingestion_sheets
+    imported_ids = set()
+    imported_rows = []
 
     for s_name in sheets_to_process:
         is_ingestion_sheet = s_name.startswith(('📥', 'QI_')) or 'ด่วน' in s_name
@@ -777,8 +839,7 @@ def main():
             val_res = service.spreadsheets().values().get(spreadsheetId=SPREADSHEET_ID, range=read_range).execute()
             rows = val_res.get('values', [])
         except Exception as e:
-            print(f"     [WARN] values.get failed for '{s_name}': {e}")
-            continue
+            raise RuntimeError(f"Unable to read '{s_name}', keeping the existing offline database") from e
 
         if not rows:
             continue
@@ -814,8 +875,8 @@ def main():
         for h_idx, h_text in enumerate(header_row):
             if not h_text: continue
             if 'สถานการณ์' in h_text or 'scenario' in h_text or 'ข้อมูลผู้ป่วย' in h_text or 'case context' in h_text: col_map['case_ctx'] = h_idx
+            elif 'รูปถาม' in h_text or 'q_img' in h_text or 'question image' in h_text: col_map['q_img'] = h_idx
             elif 'คำถาม' in h_text or 'question' in h_text: col_map['q_text'] = h_idx
-            elif 'รูปถาม' in h_text or 'q_img' in h_text: col_map['q_img'] = h_idx
             elif 'ตัวเลือก 1' in h_text or 'choice 1' in h_text: col_map['c1'] = h_idx
             elif 'ตัวเลือก 2' in h_text or 'choice 2' in h_text: col_map['c2'] = h_idx
             elif 'ตัวเลือก 3' in h_text or 'choice 3' in h_text: col_map['c3'] = h_idx
@@ -846,11 +907,11 @@ def main():
             case_ctx_raw = str(r[case_ctx_idx] or '').strip() if case_ctx_idx < len(r) else ''
             q_text_raw = str(r[col_map['q_text']] or '').strip()
             q_img_raw = str(r[col_map['q_img']] or '').strip()
-            c1_raw = str(r[col_map['c1']] or '').strip()
-            c2_raw = str(r[col_map['c2']] or '').strip()
-            c3_raw = str(r[col_map['c3']] or '').strip()
-            c4_raw = str(r[col_map['c4']] or '').strip()
-            c5_raw = str(r[col_map['c5']] or '').strip()
+            c1_raw = normalize_math_and_entities(r[col_map['c1']])
+            c2_raw = normalize_math_and_entities(r[col_map['c2']])
+            c3_raw = normalize_math_and_entities(r[col_map['c3']])
+            c4_raw = normalize_math_and_entities(r[col_map['c4']])
+            c5_raw = normalize_math_and_entities(r[col_map['c5']])
             ans_raw = str(r[col_map['ans']] or '').strip()
             exp_raw = str(r[col_map['exp']] or '').strip()
             ans_img_raw = str(r[col_map['ans_img']] or '').strip()
@@ -922,7 +983,7 @@ def main():
                 continue
 
             # 1. Clean Question Text
-            q_clean = clean_text_advanced(q_text_raw, is_choice=False)
+            q_clean = clean_text_advanced(normalize_math_and_entities(q_text_raw))
             if not q_clean:
                 q_clean = f"แบบทดสอบรายข้อ {idx+1}"
 
@@ -930,39 +991,7 @@ def main():
             target_topic = topic_raw or target_sheet
             target_sub = subtopic_raw or determine_standard_subtopic(target_sheet, q_clean, subtopic_raw)
             
-            target_track = track_raw.strip()
-            if target_track.lower() in ['clinic', 'คลินิก']:
-                target_track = 'Clinic'
-            elif target_track.lower() in ['product', 'ผลิตภัณฑ์', 'titration', 'solid', 'liquid']:
-                target_track = 'Product'
-            elif target_track.lower() in ['sap', 'สังคม', 'กฎหมาย']:
-                target_track = 'SAP'
-            else:
-                target_track = get_track_for_sheet(target_sheet)
-
-            # Musculoskeleton subtopic normalization
-            if 'musculo' in target_sheet.lower():
-                parts = [p.strip() for p in re.split(r'[/,;]', target_sub) if p.strip()]
-                if not parts:
-                    target_sub = 'OA'
-                else:
-                    norm_parts = []
-                    for p in parts:
-                        st_low = p.lower()
-                        if 'gout' in st_low or 'เกาต์' in st_low:
-                            norm_parts.append('Gout')
-                        elif 'osteoarthritis' in st_low or 'ข้อเสื่อม' in st_low or st_low == 'oa':
-                            norm_parts.append('OA')
-                        elif 'osteoporosis' in st_low or 'กระดูกพรุน' in st_low or 'กระดูกบาง' in st_low:
-                            norm_parts.append('Osteoporosis')
-                        elif 'rheumatoid' in st_low or 'รูมาตอยด์' in st_low or st_low == 'ra':
-                            norm_parts.append('RA')
-                        elif p and p != target_sheet:
-                            norm_parts.append(p)
-                    if not norm_parts:
-                        norm_parts = ['OA']
-                    seen = set()
-                    target_sub = ' / '.join([x for x in norm_parts if not (x in seen or seen.add(x))])
+            target_track = TRACK_ALIASES.get(track_raw.lower(), get_track_for_sheet(target_sheet))
 
             # 3. Clean Images
             q_img = clean_image_field(q_img_raw)
@@ -978,59 +1007,17 @@ def main():
                         ans_img = images_map[(s_name, row_num, c)]
                         break
 
-            # 4. Clean Choices
-            raw_choices = [c1_raw, c2_raw, c3_raw, c4_raw, c5_raw]
-            choices = []
-            for c_i, c_val in enumerate(raw_choices):
-                cleaned_c = clean_text_advanced(c_val, is_choice=True)
-                choices.append(cleaned_c)
-
-            # 5. Validate Answer Key (1-5)
-            ans_num = 1
-            if ans_raw.isdigit():
-                val = int(ans_raw)
-                if 1 <= val <= 5:
-                    ans_num = val
-            elif ans_raw.upper() in ['A', 'B', 'C', 'D', 'E']:
-                ans_num = ord(ans_raw.upper()) - ord('A') + 1
-            elif any(ans_raw.startswith(k) for k in ['ก', 'ข', 'ค', 'ง', 'จ']):
-                th_map = {'ก': 1, 'ข': 2, 'ค': 3, 'ง': 4, 'จ': 5}
-                ans_num = th_map.get(ans_raw[0], 1)
-
-            # Distractor Pool fallback
-            pool = DISTRACTOR_POOLS.get(target_sheet, DISTRACTOR_POOLS.get('General Therapeutics', []))
-            if not pool:
-                pool = ['ตัวเลือก ก', 'ตัวเลือก ข', 'ตัวเลือก ค', 'ตัวเลือก ง', 'ตัวเลือก จ']
-            pool_idx = (idx * 3) % len(pool)
-            invalid_dummies = {'', 'ไม่มีข้อใดถูกต้อง', 'ถูกทุกข้อที่กล่าวมาข้างต้น', 'ข้อมูลไม่เพียงพอในการสรุปผล', '-', 'Osteoarthritis / Gout', 'Cardiovascular', 'Infectious diseases', 'General Therapeutics'}
-            for c_i in range(5):
-                if choices[c_i] in invalid_dummies or len(choices[c_i]) < 2:
-                    candidate = pool[(pool_idx + c_i) % len(pool)]
-                    offset = 1
-                    while candidate in choices:
-                        candidate = pool[(pool_idx + c_i + offset) % len(pool)]
-                        offset += 1
-                    choices[c_i] = candidate
-
-            # 6. Format Explanation
-            choice_letters = ['ก', 'ข', 'ค', 'ง', 'จ']
-            ans_letter = choice_letters[ans_num - 1]
-            ans_text = choices[ans_num - 1]
-            if exp_raw and exp_raw.strip():
-                clean_exp = clean_text_advanced(exp_raw.strip(), is_choice=False)
-                exp_html = clean_exp.replace('\n', '<br>')
-            else:
-                exp_html = f"✅ คำตอบที่ถูกต้อง: ข้อ {ans_letter}. {ans_text}"
-
-            q_html = q_clean.replace('\n', '<br>')
+            choices, ans_num = build_choices_and_answer(
+                [c1_raw, c2_raw, c3_raw, c4_raw, c5_raw], ans_raw, f'{s_name}:{row_num}',
+            )
+            exp_html = format_explanation(exp_raw, choices, ans_num)
             item_no = int(q_num_raw) if q_num_raw.isdigit() else len(offline_questions.get(target_sheet, [])) + 1
 
             # Direct 1:1 fidelity from Google Sheet (Col P: ประเภทข้อสอบ, Col Q: ปีที่ออกข้อสอบ)
             clean_exam_type = exam_type.strip()
             clean_exam_year = exam_year.strip()
 
-            case_ctx_clean = normalize_math_and_entities(clean_text_advanced(case_ctx_raw, is_choice=False))
-            q_clean = normalize_math_and_entities(q_clean)
+            case_ctx_clean = clean_text_advanced(normalize_math_and_entities(case_ctx_raw))
             norm_track, norm_topic, norm_sub = normalize_taxonomy(target_topic, target_sub, target_track, target_sheet, q_clean)
             q_obj = {
                 'id': f"{s_name}::{row_num}",
@@ -1048,7 +1035,7 @@ def main():
                 'answer': ans_num,
                 'explanation': exp_html,
                 'answerImage': ans_img,
-                'note': note_raw.replace('\n', '<br>'),
+                'note': strip_internal_tags(note_raw).strip().replace('\n', '<br>'),
                 'examType': clean_exam_type,
                 'examYear': exam_year,
                 'caseGroupId': case_group_id,
@@ -1056,9 +1043,19 @@ def main():
                 'caseType': case_type
             }
 
-            if norm_topic not in offline_questions:
-                offline_questions[norm_topic] = []
-            offline_questions[norm_topic].append(q_obj)
+            if is_selective and is_ingestion_sheet:
+                imported_ids.add(q_obj['id'])
+                imported_rows.append(q_obj)
+            else:
+                offline_questions.setdefault(norm_topic, []).append(q_obj)
+
+    if imported_ids:
+        # Existing ingestion questions may share a bucket with directly compiled tabs.
+        # Keep the newly imported row even if its taxonomy changed.
+        for category, rows in offline_questions.items():
+            offline_questions[category] = [q for q in rows if q['id'] not in imported_ids]
+        for record in imported_rows:
+            offline_questions.setdefault(record['category'], []).append(record)
 
     # 6. Post-process Cases
     post_process_cases(offline_questions)
@@ -1086,31 +1083,7 @@ def main():
 
     # 8. Write quiz-data-offline.js
     print(f"\n  💾 Writing to {output_js}...")
-    with open(output_js, 'w', encoding='utf-8') as f:
-        curr_ts = time_str()
-        f.write("/**\n")
-        f.write(" * 📝 PLE-CC Quiz Practice -- Auto-compiled Offline Database (v2.1 Pro Edition)\n")
-        f.write(f" * Total Questions: {total_q_count} across {len(offline_categories)} Categories\n")
-        f.write(f" * Build Timestamp: {curr_ts} (UTC+7)\n")
-        f.write(f" * Build Source: Google Sheets (API Sync)\n")
-        f.write(f" * Google Sheet ID: {SPREADSHEET_ID}\n")
-        f.write(" */\n\n")
-        f.write(f'window.QUIZ_GOOGLE_SHEET_ID = "{SPREADSHEET_ID}";\n')
-        f.write(f"window.QUIZ_GAS_SCRIPT_ID = '{GAS_SCRIPT_ID}';\n")
-        f.write(f"window.QUIZ_GAS_WEBAPP_URL = '{GAS_WEBAPP_URL}';\n")
-        f.write(f'window.QUIZ_BUILD_TIMESTAMP = "{curr_ts}";\n')
-        f.write(f'window.QUIZ_BUILD_SOURCE = "Google Sheets (API Sync)";\n')
-        f.write(f'window.QUIZ_TOTAL_QUESTIONS = {total_q_count};\n\n')
-        f.write("window.QUIZ_OFFLINE_CATEGORIES = ")
-        f.write(json.dumps(offline_categories, ensure_ascii=False, indent=2))
-        f.write(";\n\n")
-        f.write("window.QUIZ_OFFLINE_QUESTIONS = ")
-        f.write(json.dumps(offline_questions, ensure_ascii=False, indent=2))
-        f.write(";\n\n")
-        all_flat = [q for qs in offline_questions.values() for q in qs]
-        f.write("window.QUIZ_OFFLINE_DB = ")
-        f.write(json.dumps(all_flat, ensure_ascii=False, indent=2))
-        f.write(";\n")
+    write_offline_quiz_data(output_js, offline_categories, offline_questions, 'Google Sheets (API Sync)')
 
     # 9. Bump Service Worker cache
     if not args.no_sw_bump:
@@ -1124,7 +1097,6 @@ def time_str():
     from datetime import datetime, timezone, timedelta
     tz_thai = timezone(timedelta(hours=7))
     return datetime.now(tz_thai).strftime("%Y-%m-%d %H:%M:%S")
-    return datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
 if __name__ == '__main__':
     main()

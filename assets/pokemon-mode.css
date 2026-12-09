@@ -5,8 +5,9 @@
   --pk-border: #b6d3ef;
   --pk-panel: #f7fbff;
   --pk-town: url('../images/battle_bg/menu_town.webp');
-  --pk-font: 'Noto Sans Thai', 'Bai Jamjuree', system-ui, sans-serif;
-  font-family: var(--pk-font);
+  --pk-font-ui: 'Bai Jamjuree', 'Noto Sans Thai', system-ui, sans-serif;
+  --pk-font-reading: 'Noto Sans Thai', system-ui, sans-serif;
+  font-family: var(--pk-font-ui);
   font-size: 15px;
   line-height: 1.5;
 }
@@ -663,7 +664,7 @@ body.pokemon-mode-active #appShell:has(#quizView:not([style*="display: none"]):n
 }
 button.duel-glass { cursor: pointer; }
 .duel-title { justify-self: start; white-space: nowrap; font-size: clamp(14px,2cqw,20px); }
-.duel-place { max-width: 40cqw; font: 650 13px/1.3 'Bai Jamjuree',sans-serif; text-align: center; overflow-wrap: anywhere; }
+.duel-place { max-width: 40cqw; font: 650 13px/1.3 var(--pk-font-ui); text-align: center; overflow-wrap: anywhere; }
 .duel-tools { justify-self: end; display: flex; gap: 4px; }
 .duel-tools button { width: 39px; height: 39px; padding: 0; border-radius: 13px; font-size: 17px; }
 .duel-footer { bottom: 8px; display: flex; align-items: end; justify-content: center; gap: 6px; }
@@ -713,7 +714,7 @@ button.duel-glass { cursor: pointer; }
 }
 .quiz-battle-arena .gba-cmd-bar .gba-cmd-btn {
   min-width: 0; display: inline-flex; flex-flow: row nowrap; align-items: center; justify-content: center;
-  min-height: 38px; padding: 4px 3px; gap: 4px; font: 750 clamp(11px,1.9cqw,14px)/1.1 'Bai Jamjuree',sans-serif;
+  min-height: 38px; padding: 4px 3px; gap: 4px; font: 750 clamp(11px,1.9cqw,14px)/1.1 var(--pk-font-ui);
   border: 1px solid #27394c8c; border-bottom-width: 2px; border-radius: 999px;
   box-shadow: inset 0 2px #ffffff75,inset 0 -2px #0002; color: #fff; text-shadow: 0 1px 2px #1119;
 }
@@ -726,7 +727,10 @@ button.duel-glass { cursor: pointer; }
 .quiz-battle-arena .gba-cmd-bar .gba-cmd-btn:focus-visible, .duel-glass:focus-visible { outline: 3px solid #115dbb; outline-offset: 2px; }
 .quiz-battle-arena .gba-cmd-bar .gba-cmd-btn .pk-ui-icon { width: 18px; height: 18px; padding: 0; background: none; border: 0; color: inherit; box-shadow: none; }
 .quiz-battle-arena .gba-question-box, .quiz-battle-arena[data-pokemon-view="fight"] .gba-action-panel { border: 1px solid #ccdae5; background: #fff; box-shadow: 0 2px 5px #16364d09; border-radius: 14px; }
-.quiz-battle-arena .gba-question-box, .quiz-battle-arena #gbaPanelFight { font-family: 'Bai Jamjuree',sans-serif; }
+.quiz-battle-arena .gba-q-text,
+.quiz-battle-arena #gbaCaseContext,
+.quiz-battle-arena .gba-move-btn,
+.quiz-battle-arena .duel-answer-feedback { font-family: var(--pk-font-reading); }
 .quiz-battle-arena .gba-q-text { font-size: 17px; line-height: 1.6; font-weight: 600; margin: 0; }
 .quiz-battle-arena .pk-move-picker { background: #f4f8fc; border: 1px solid #d6e3ed; }
 .quiz-battle-arena .gba-move-strip { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
@@ -738,7 +742,10 @@ button.duel-glass { cursor: pointer; }
 .quiz-battle-arena .gba-move-btn.selected .gba-move-letter { background: #2868af; color: #fff; }
 .quiz-battle-arena .gba-confirm-btn:disabled { background: #e3e9ee; color: #566777; box-shadow: none; cursor: not-allowed; }
 .quiz-battle-arena .gba-move-pill.active .gba-move-pill-meta { background: #d7e9fc; color: #163f73; }
-.duel-answer-feedback { margin: 8px 0 0; padding: 9px 12px; border-inline-start: 3px solid #4c8fc4; background: #eef6fc; }
+.duel-answer-feedback {
+  display: none; margin: 8px 0 0; padding: 9px 12px;
+  border-inline-start: 3px solid #4c8fc4; background: #eef6fc; color: var(--pk-ink);
+}
 @media (min-width:1050px) {
   .quiz-battle-arena:not([data-pokemon-view="trainer"]):not([data-pokemon-view="onboard"]) .battle-frame.layout-split {
     display: grid; grid-template-columns: minmax(0,1.04fr) minmax(0,1fr); align-items: start;
@@ -757,7 +764,9 @@ button.duel-glass { cursor: pointer; }
     right: max(calc(26% - var(--size)/2),calc(50% - 27cqw - var(--size)/2));
   }
   .layout-split .gba-deck { height: 100%; min-height: 0; box-sizing: border-box; overflow-y: auto; scrollbar-gutter: stable; }
-  .layout-split .duel-answer-feedback { display: none; }
+  .quiz-battle-arena[data-pokemon-view="fight"] .layout-split .duel-answer-feedback:not(:empty) {
+    display: block; max-height: 160px; overflow-y: auto; border-radius: 10px; font-size: 13.5px;
+  }
 }
 @media (max-width:1049px) { #duelSettings #btnBattleLayout { display: none; } }
 @container duel (max-width: 515px) {

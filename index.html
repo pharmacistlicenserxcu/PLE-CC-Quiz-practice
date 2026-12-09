@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="289">
+  <meta name="quiz-app-version" content="290">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
@@ -413,34 +413,6 @@
         font-size: 15px !important;
 
         border-radius: 14px !important;
-
-      }
-
-      .quiz-nav-row.quiz-nav-top {
-
-        margin: 4px auto 8px !important;
-
-        padding-top: 0 !important;
-
-      }
-
-      .quiz-nav-row.quiz-nav-top .nav-arrow-btn {
-
-        padding: 9px 12px !important;
-
-        font-size: 12.5px !important;
-
-        border-radius: 10px !important;
-
-      }
-
-      .quiz-nav-row.quiz-nav-top .btn-submit-answer {
-
-        padding: 9px 14px !important;
-
-        font-size: 13.5px !important;
-
-        border-radius: 10px !important;
 
       }
 
@@ -2282,14 +2254,6 @@
 
     }
 
-    .quiz-split-action-row {
-
-      display: none;
-
-    }
-
-
-
     @media (min-width: 880px) {
 
       body.quiz-split-mode .subtopic-selector-row,
@@ -2401,32 +2365,6 @@
         background: rgba(0, 0, 0, 0.12);
 
         border-radius: 4px;
-
-      }
-
-
-
-      body.quiz-split-mode .quiz-split-action-row {
-
-        display: flex !important;
-
-        align-items: center;
-
-        gap: 8px;
-
-        margin-top: 14px;
-
-        padding-top: 12px;
-
-        border-top: 1px dashed var(--border);
-
-      }
-
-
-
-      body.quiz-split-mode .quiz-nav-row:not(.quiz-nav-top) {
-
-        display: none !important;
 
       }
 
@@ -2652,15 +2590,50 @@
 
 
     .case-scenario-card {
-      background: var(--clinic-soft, #f8fafc);
-      border: 1px solid var(--clinic-border, #cbd5e1);
-      border-left: 5px solid var(--clinic, #3b82f6);
-      border-radius: 10px;
+      background: var(--clinic-soft);
+      border: 1px solid var(--clinic-border);
+      border-inline-start: 4px solid var(--clinic);
+      border-radius: 8px;
       padding: 12px 16px;
       margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-      transition: all 0.2s ease;
+      font-variant-numeric: tabular-nums;
     }
+    .exp-section {
+      --section-accent: #3b82f6;
+      padding: 10px 12px;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+      border-inline-start: 3px solid var(--section-accent);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .exp-section--correct { --section-accent: #15803d; }
+    .exp-section--recall { --section-accent: #b45309; }
+    .exp-section-label {
+      display: inline-block;
+      margin: 0 0 6px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg);
+      background: color-mix(in srgb, var(--section-accent) 12%, var(--card));
+      font-size: .9em;
+    }
+    .loading-skeleton { display: grid; gap: 8px; padding: 16px; }
+    .loading-skeleton span {
+      display: block;
+      height: 12px;
+      border-radius: 4px;
+      background: var(--border);
+      background: linear-gradient(90deg, var(--border) 25%, var(--card) 50%, var(--border) 75%);
+      background-size: 200% 100%;
+      animation: loading-sweep 1.4s linear infinite;
+    }
+    .loading-skeleton span:nth-child(2) { width: 80%; }
+    .loading-skeleton span:nth-child(3) { width: 60%; }
+    @keyframes loading-sweep { to { background-position: -200% 0; } }
+    @media (prefers-reduced-motion: reduce) { .loading-skeleton span { animation: none; } }
     .case-scenario-header {
       display: flex;
       align-items: center;
@@ -2960,28 +2933,6 @@
 
     
 
-    .quiz-nav-row.quiz-nav-top {
-
-      margin: 4px auto 10px;
-
-    }
-
-    .quiz-nav-row.quiz-nav-top .nav-arrow-btn {
-
-      padding: 8px 14px;
-
-      font-size: 12.5px;
-
-    }
-
-    .quiz-nav-row.quiz-nav-top .btn-submit-answer {
-
-      padding: 9px 16px;
-
-      font-size: 13.5px;
-
-    }
-
     .btn-exp-next {
 
       display: inline-flex;
@@ -3269,7 +3220,7 @@
 
       font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 700;
 
-      color: #fff; background: var(--ink); padding: 3px 8px; border-radius: 6px;
+      color: var(--surface); background: var(--ink); padding: 3px 8px; border-radius: 6px;
 
     }
 
@@ -6582,11 +6533,8 @@
     @media (max-width: 768px) {
       #quizMainTopbar { flex-wrap: wrap; }
       #quizMainTopbar .topbar-right { flex-wrap: wrap; justify-content: flex-end; margin-inline-start: auto; }
-      #quizMainTopbar #btnTogglePracticeViewStyle, #quizMainTopbar #btnToggleExpMode { display: inline-flex !important; }
-      #quizView:has(#submitExamTop:not([hidden])) #btnToggleExpMode { display: none !important; }
     }
 
-    body.pokemon-mode-active #cardPracticeViewport #quizNavTop,
     body.pokemon-mode-active #cardPracticeViewport .card-scene,
     body.pokemon-mode-active #cardPracticeViewport .subtopic-selector-row,
     body.pokemon-mode-active #cardPracticeViewport .progress-row,
@@ -8663,7 +8611,8 @@
 
   <link rel="stylesheet" href="assets/pokemon-mode.css">
 <style>
-#submitExamTop[hidden], #examStarButton[hidden], #examMapButton[hidden] { display:none !important; }
+#submitExamTop[hidden], #examStarButton[hidden], #examMapButton[hidden],
+#btnOpenQuizNav[hidden], #btnReportCard[hidden] { display:none !important; }
 .resume-exam-button[hidden], .browse-history-button[hidden] { display: none; }
 
 .resume-exam-button {
@@ -8732,12 +8681,32 @@
 .quiz-ink-quick-actions { margin-left:auto; justify-content:flex-end; }
 #quizInkPadSheet, #quizInkSurfacePad, #quizInkPadSheet .quiz-ink-pad-header { background:#fff; border:0; box-shadow:none; }
 #quizInkPadSheet .quiz-ink-pad-header { justify-content:flex-end; }
-#quizView:has(#submitExamTop:not([hidden])) #btnTogglePracticeViewStyle { display: inline-flex !important; }
 #quizMainTopbar { position: sticky; top: 0; z-index: 65; }
+#quizMainTopbar #submitExamTop { width: auto; padding-inline: 10px; font-weight: 700; white-space: nowrap; }
+#cardPracticeViewport { overflow: visible; }
+#cardPracticeViewport .quiz-sticky-actions {
+  position: sticky; bottom: 0; z-index: 40;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 8px; width: 100%; margin: auto auto 0 !important;
+  padding: 8px 0 max(8px, env(safe-area-inset-bottom)) !important;
+  background: var(--bg); border-top: 1px solid var(--border);
+}
+.quiz-sticky-actions > button {
+  width: 100%; min-width: 0; max-width: none; min-height: 44px;
+  justify-content: center; overflow-wrap: anywhere; line-height: 1.25;
+}
+.quiz-sticky-actions .nav-arrow-btn svg { flex-shrink: 0; }
+@media (max-width: 540px) {
+  #quizMainTopbar { column-gap: 5px; }
+  #quizMainTopbar .topbar-right { gap: 4px; }
+  #quizMainTopbar .timer-chip { padding-inline: 6px; font-size: 11px; }
+  .quiz-sticky-actions > button { padding: 8px 5px !important; font-size: 12.5px !important; }
+  .quiz-sticky-actions .nav-arrow-btn svg { width: 13px; }
+}
 #scrollPracticeViewport { overflow: visible; }
 #scrollPracticeViewport .scroll-practice-controls { top: var(--quiz-topbar-height, 56px); }
-#scrollPracticeViewport .scroll-q-card { scroll-margin-top: calc(var(--quiz-topbar-height, 56px) + var(--quiz-scroll-controls-height, 72px) + 12px); }
-#scrollPracticeViewport:has(#scrollPracticeControls[hidden]) .scroll-q-card { scroll-margin-top: calc(var(--quiz-topbar-height, 56px) + 12px); }
+#scrollPracticeViewport [data-question-index] { scroll-margin-top: calc(var(--quiz-topbar-height, 56px) + var(--quiz-scroll-controls-height, 72px) + 12px); }
+#scrollPracticeViewport:has(#scrollPracticeControls[hidden]) [data-question-index] { scroll-margin-top: calc(var(--quiz-topbar-height, 56px) + 12px); }
 #quizView:has(#submitExamTop:not([hidden])) #quizSubtopicRow { display: none !important; }
 .result-star-summary { font-size: 13px; color: var(--ink-soft); margin: 12px 0 0; }
 .result-row-star { color: #a16207; margin-inline-end: 4px; }
@@ -8745,8 +8714,15 @@
 #examSubmitDialog dd { margin: 0; font-weight: 700; }
 #examSubmitDialog .result-action { width: auto; }
 .scroll-choice-btn.exam-choice-selected { background: var(--clinic-soft); border-color: var(--clinic); }
-.scroll-exam-note-host { margin-top: 12px; }
-.scroll-exam-note-host .quiz-ink-toolbar-wrap { position: static; }
+.reading-card .quiz-ink-toolbar-wrap { position: static; max-width: none; }
+.reading-status { font-size: 12px; color: var(--ink-soft); }
+.reading-question-image { text-align: center; margin: 8px 0 12px; }
+.reading-question-image img { max-width: 100%; max-height: 220px; border-radius: 10px; border: 1px solid var(--border); cursor: zoom-in; }
+button.browse-choice-row { appearance: none; width: 100%; text-align: start; font-family: inherit; }
+.browse-choice-row.exam-choice-selected { border-color: var(--clinic); background: var(--clinic-soft); }
+.browse-choice-row.exam-choice-selected .browse-choice-letter { background: var(--clinic); border-color: var(--clinic); color: white; }
+.reading-star[aria-pressed="true"] { color: #a16207; }
+.reading-card .browse-choice-text { min-width: 0; overflow-wrap: anywhere; }
 [id^="scrollExamStar_"][aria-pressed="true"] { color: #a16207; }
 .reset-note-menu { font-size:13px; }
 .reset-note-menu summary { cursor:pointer; }
@@ -8956,8 +8932,8 @@
       <div style="display:flex; align-items:center; gap:5px;">
 
                 <div class="countdown-nav-pill" title="นับถอยหลัง D-DAY สอบใบประกอบวิชาชีพ (12 ธ.ค. 2569 เวลา 14:00 น.)">
-          <img id="navCountdownIcon" src="images/countdown/countdown_t24.png" alt="ไข่ตุ๋น" style="width:20px; height:24px; object-fit:contain; border-radius:3px;">
-          <span id="navCountdownText" style="font-weight:700; font-size:11.5px; color:#c2410c; font-family:'IBM Plex Mono', monospace;">T-24 (11 ธ.ค.)</span>
+          <img id="navCountdownIcon" src="images/countdown/countdown_t02.png" alt="ไข่ตุ๋น" style="width:20px; height:24px; object-fit:contain; border-radius:3px;">
+          <span id="navCountdownText" style="font-weight:700; font-size:11.5px; color:#c2410c; font-family:'IBM Plex Mono', monospace;">PLE-CC1</span>
         </div>
         <div class="lobby-user-pill" onclick="openWeaknessProfileModal()" style="cursor:pointer;" title="📊 ดูโปรไฟล์จุดอ่อน & ข้อที่ทำผิดบ่อย">
 
@@ -9083,8 +9059,8 @@
           <div id="lobbyCountdownCard" class="lobby-countdown-card">
             <!-- Left Column: Full Mascot Artwork -->
             <div class="countdown-mascot-frame">
-              <img id="countdownMascotImg" src="images/countdown/countdown_t24.png" alt="ไข่ตุ๋นนักเรียนเภสัชฯ" class="countdown-mascot-img">
-              <span id="countdownMascotBadge" class="countdown-mascot-badge">T-24</span>
+              <img id="countdownMascotImg" src="images/countdown/countdown_t02.png" alt="ไข่ตุ๋นนักเรียนเภสัชฯ" class="countdown-mascot-img">
+              <span id="countdownMascotBadge" class="countdown-mascot-badge">PLE-CC1</span>
             </div>
 
             <!-- Right Column: Live Countdown Clock + Kai Toon Quote -->
@@ -9102,22 +9078,22 @@
                 </div>
                 <div class="countdown-big-timer">
                   <div class="countdown-time-unit">
-                    <span class="time-val" id="cdDays">24</span>
+                    <span class="time-val" id="cdDays">--</span>
                     <span class="time-lbl">วัน</span>
                   </div>
                   <span class="time-colon">:</span>
                   <div class="countdown-time-unit">
-                    <span class="time-val" id="cdHours">07</span>
+                    <span class="time-val" id="cdHours">--</span>
                     <span class="time-lbl">ชั่วโมง</span>
                   </div>
                   <span class="time-colon">:</span>
                   <div class="countdown-time-unit">
-                    <span class="time-val" id="cdMinutes">15</span>
+                    <span class="time-val" id="cdMinutes">--</span>
                     <span class="time-lbl">นาที</span>
                   </div>
                   <span class="time-colon">:</span>
                   <div class="countdown-time-unit">
-                    <span class="time-val" id="cdSeconds">30</span>
+                    <span class="time-val" id="cdSeconds">--</span>
                     <span class="time-lbl">วินาที</span>
                   </div>
                 </div>
@@ -9129,9 +9105,9 @@
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                     <span>ไข่ตุ๋นชวนติว</span>
                   </span>
-                  <span id="countdownDailyMission" class="mascot-mission-tag">ภารกิจวันนี้: T-24 (17 พ.ย. 2569)</span>
+                  <span id="countdownDailyMission" class="mascot-mission-tag"></span>
                 </div>
-                <div id="countdownDailyQuote" class="countdown-daily-quote">"ลุยค้นคว้าบนแล็ปท็อป หาข้อมูลสรุปประเด็น สู้ไปด้วยกันนะว่าที่เภสัชกร"</div>
+                <div id="countdownDailyQuote" class="countdown-daily-quote"></div>
                 <div class="countdown-mystery-hint"></div>
               </div>
             </div>
@@ -9176,7 +9152,7 @@
 
         <div class="deck-grid" id="lobbyDeckGrid">
 
-          <div style="grid-column:1/-1; text-align:center; color:var(--ink-faint); padding:20px;">กำลังโหลดข้อสอบ...</div>
+          <div class="loading-skeleton" style="grid-column:1/-1;" role="status" aria-label="กำลังโหลดข้อสอบ"><span></span><span></span><span></span></div>
 
         </div>
 
@@ -9382,7 +9358,7 @@
 
             <div class="sidebar-rank-list" id="sidebarRankList">
 
-              <div style="padding:20px 10px; text-align:center; color:var(--ink-faint); font-size:12px;">กำลังโหลดตารางอันดับ...</div>
+              <div class="loading-skeleton" role="status" aria-label="กำลังโหลดตารางอันดับ"><span></span><span></span><span></span></div>
 
             </div>
 
@@ -9464,51 +9440,8 @@
 
       <div class="topbar-right">
 
-        <button class="icon-btn topbar-secondary-btn" id="btnTogglePracticeViewStyle" onclick="togglePracticeViewStyle()" title="สลับมุมมอง: ทีละข้อ (Card) / เลื่อนยาว (Scroll Down)">
-
-          <span id="practiceViewStyleIcon" style="font-size:13px;">📜</span>
-
-        </button>
-
-        <button class="icon-btn topbar-secondary-btn" id="btnToggleExpMode" onclick="toggleExpDisplayMode()" title="โหมดแสดงเฉลย: 🎯 ป๊อปอัปกลางจอ (คลิกเพื่อเปลี่ยนเป็นแสดงด้านล่าง)">
-
-          <span id="expModeIcon" style="font-size:13px;">🎯</span>
-
-        </button>
-
-        <button class="icon-btn" id="btnOpenQuizNav" onclick="openQuizNavigatorModal()" title="🔍 ค้นหาโจทย์ & เลือกกระโดดไปข้อที่ต้องการ">
-
-          <span style="font-size:13px;">🔍</span>
-
-        </button>
-
-        <button class="icon-btn topbar-secondary-btn" id="btnShufflePractice" onclick="shuffleCurrentQuizDeck()" title="🔀 สลับลำดับข้อสอบ (Shuffle)">
-
-          <span style="font-size:13px;">🔀</span>
-
-        </button>
-
-        <button class="icon-btn topbar-secondary-btn" id="btnResetPracticeState" onclick="confirmResetPracticeState()" title="🔄 รีเซ็ตความคืบหน้ากลับข้อ 1 (เรียงตามลำดับเดิม)">
-
-          <span style="font-size:13px;">🔄</span>
-
-        </button>
-
-        <button class="icon-btn topbar-secondary-btn" onclick="openGuidelineModal()" title="คู่มือการใช้งาน & คีย์ลัด">
-
-          <span style="font-size:13px;">📖</span>
-
-        </button>
-
-        <button class="icon-btn topbar-secondary-btn" id="btnToggleFontSizeQuiz" onclick="cycleFontSizeScale()" title="ขนาดตัวอักษร: ปกติ (คลิกเพื่อขยายใหญ่)">
-
-          <span style="font-size:12px; font-weight:700; font-family:'IBM Plex Mono', monospace;">Aa</span>
-
-        </button>
-
-        <button class="icon-btn topbar-secondary-btn" id="btnFullscreenQuiz" onclick="toggleFullscreen()" title="เต็มจอ">
-
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        <button type="button" class="icon-btn" id="btnOpenQuizNav" onclick="openQuizNavigatorModal()" aria-label="ค้นหาข้อสอบ" title="ค้นหาข้อสอบ">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
 
         </button>
 
@@ -9740,6 +9673,7 @@
             <div id="gbaPanelMart" style="display:none;"></div>
             <div id="gbaPanelTrainer" style="display:none;"></div>
           </div>
+          <p class="duel-answer-feedback" id="duelAnswerFeedback"></p>
         </div>
       </div>
     </div>
@@ -9920,37 +9854,6 @@
 
 
 
-      <!-- Top Navigation & Action Buttons (Quick Access) -->
-
-      <div class="quiz-nav-row quiz-nav-top" id="quizNavTop">
-
-        <button class="nav-arrow-btn" id="btnPrevQTop" onclick="goPrevQuestion()" title="ข้อก่อนหน้า (←)">
-
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-
-          <span>ข้อก่อนหน้า</span>
-
-        </button>
-
-        <button class="btn-submit-answer" id="btnActionTop" onclick="handleActionButton()">
-
-          ตรวจคำตอบ
-
-        </button>
-
-        <button class="nav-arrow-btn" id="btnNextQTop" onclick="goNextQuestion()" title="ข้อถัดไป (→)">
-
-          <span>ข้อถัดไป</span>
-
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-
-        </button>
-
-      </div>
-
-
-
-      <!-- Clinical Paper-and-Ink Scratchpad Toolbar -->
       <span id="quizInkToolbarHome" hidden></span>
       <div class="quiz-ink-toolbar-wrap" id="quizInkToolbar" role="toolbar" aria-label="เครื่องมือกระดาษทด">
         <div class="quiz-ink-toolbar-row">
@@ -10034,7 +9937,7 @@
               <button type="button" id="btnInkClearAll" onclick="clearAllQuizInkForMode()">All questions</button>
             </details>
             <div class="quiz-ink-divider"></div>
-            <button type="button" class="ink-tool-btn" onclick="toggleQuizNoteMode(false)" title="ปิดแถบเครื่องมือ">
+            <button type="button" class="ink-tool-btn" onclick="if (!closeReadingNote()) toggleQuizNoteMode(false)" title="ปิดแถบเครื่องมือ">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             </button>
           </div>
@@ -10064,7 +9967,7 @@
               <span class="note-has-dot" id="quizNoteHasDot" style="display:none;"></span>
             </button>
 
-            <button class="btn-report-card" onclick="openReportIssueModal()" title="ตรวจสอบหรือแจ้งปัญหาข้อนี้">
+            <button class="btn-report-card" id="btnReportCard" onclick="openReportIssueModal()" title="ตรวจสอบหรือแจ้งปัญหาข้อนี้">
 
               <span>🚩</span>
 
@@ -10128,36 +10031,6 @@
         <!-- Explanation & Reveal Box -->
 
         
-
-            <!-- In-Column Split View Navigation & Action Row -->
-
-            <div class="quiz-split-action-row" id="quizSplitActionRow">
-
-              <button class="nav-arrow-btn" id="btnPrevQSplit" onclick="goPrevQuestion()" title="ข้อก่อนหน้า (←)" style="padding:10px 14px;">
-
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-
-                <span>ก่อนหน้า</span>
-
-              </button>
-
-              <button class="btn-submit-answer" id="btnActionSplit" onclick="handleActionButton()" style="flex:1; max-width:none; padding:11px 18px;">
-
-                ตรวจคำตอบ
-
-              </button>
-
-              <button class="nav-arrow-btn" id="btnNextQSplit" onclick="goNextQuestion()" title="ข้อถัดไป (→)" style="padding:10px 14px;">
-
-                <span>ถัดไป</span>
-
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-
-              </button>
-
-            </div>
-
-
 
         <div class="explanation-box" id="explanationBox">
 
@@ -10250,9 +10123,19 @@
 
 
 
+      <div class="kbd-hints-bar">
+
+        <span class="kbd-chip"><kbd>1-5</kbd> หรือ <kbd>Z-B</kbd> เลือกตัวเลือก</span>
+
+        <span class="kbd-chip"><kbd>Enter/Space</kbd> ตรวจคำตอบ/ข้อถัดไป</span>
+
+        <span class="kbd-chip"><kbd>←</kbd> <kbd>→</kbd> เลื่อนข้อ</span>
+
+      </div>
+
       <!-- Navigation & Action Buttons -->
 
-      <div class="quiz-nav-row">
+      <div class="quiz-nav-row quiz-sticky-actions" role="group" aria-label="นำทางข้อสอบ">
 
         <button class="nav-arrow-btn" id="btnPrevQ" onclick="goPrevQuestion()">
 
@@ -10277,19 +10160,6 @@
         </button>
 
       </div>
-
-
-
-      <div class="kbd-hints-bar">
-
-        <span class="kbd-chip"><kbd>1-5</kbd> หรือ <kbd>Z-B</kbd> เลือกตัวเลือก</span>
-
-        <span class="kbd-chip"><kbd>Enter/Space</kbd> ตรวจคำตอบ/ข้อถัดไป</span>
-
-        <span class="kbd-chip"><kbd>←</kbd> <kbd>→</kbd> เลื่อนข้อ</span>
-
-      </div>
-
     </div>
 
 
@@ -10335,7 +10205,7 @@
 
       <!-- Vertical Feed of Question Cards -->
 
-      <div id="scrollQuestionsList" style="display:flex; flex-direction:column; gap:12px;">
+      <div class="browse-cards-container" id="scrollQuestionsList">
 
         <!-- Dynamically rendered scroll cards -->
 
@@ -11386,9 +11256,6 @@
       <div class="tools-modal-section quiz-only-section" id="toolsSectionDeck">
         <div class="tools-section-title">🗂️ จัดการข้อสอบ</div>
         <div class="tools-action-list">
-          <button class="tools-action-btn" onclick="closeUnifiedToolsModal(); openQuizNavigatorModal();">
-            <span>🔍 ค้นหา / กระโดดไปข้อ</span>
-          </button>
           <button class="tools-action-btn" onclick="closeUnifiedToolsModal(); shuffleCurrentQuizDeck();">
             <span>🔀 สลับลำดับข้อสอบ</span>
           </button>
@@ -12767,7 +12634,7 @@
 
 <!-- ══ SCRIPT INCLUSION & RUNTIME LOGIC ══ -->
 
-<script src="quiz-data-offline.js?v=280"></script>
+<script async src="quiz-data-offline.js?v=290"></script>
 
 <script>
 
@@ -13199,11 +13066,11 @@ function sanitizeExamMeta(rawType, rawYear) {
 
 
 function sanitizeExamNote(note) {
-
-  if (!note) return '';
-
-  return note;
-
+  return String(note ?? '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/\[(?:RECONSTRUCTED|NEED_REVIEW|ย้ายไป|ย้ายจาก|SOURCE\s*:|CASE|กรณีศึกษา|สถานการณ์|หมายเหตุ\s*:|VERIFIED|RESOLVED|📷|HAS_IMAGE)[^\]]*\]/gi, '')
+    .replace(/เล่มม่วง|Pharma\s*Plus/gi, '')
+    .trim();
 }
 
 
@@ -14289,17 +14156,17 @@ function formatExplanationHtml(text) {
 
   const SECTION_DEFS = [
 
-    { regex: /✅\s*คำตอบที่ถูกต้อง\s*:?/i, bg: '#F0FDF4', border: '#16A34A', icon: '✅', label: 'คำตอบที่ถูกต้อง', iconColor: '#15803D', textColor: '#14532D' },
+    { regex: /✅\s*คำตอบที่ถูกต้อง\s*:?/i, label: 'คำตอบที่ถูกต้อง', style: 'correct' },
 
-    { regex: /💡\s*Background\s*:?/i, bg: '#FFFBEB', border: '#F59E0B', icon: '💡', label: 'Background', iconColor: '#92400E', textColor: '#451A03' },
+    { regex: /💡\s*Background\s*:?/i, label: 'Background', style: 'general' },
 
-    { regex: /🎯\s*ทำไมข้อนี้ถึงถูก\s*:?/i, bg: '#F0FDF4', border: '#22C55E', icon: '🎯', label: 'ทำไมข้อนี้ถึงถูก', iconColor: '#15803D', textColor: '#14532D' },
+    { regex: /🎯\s*ทำไมข้อนี้ถึงถูก\s*:?/i, label: 'ทำไมข้อนี้ถึงถูก', style: 'correct' },
 
-    { regex: /🔍\s*ข้ออื่นผิดเพราะอะไร\s*:?/i, bg: '#EFF6FF', border: '#60A5FA', icon: '🔍', label: 'ข้ออื่นผิดเพราะอะไร', iconColor: '#1D4ED8', textColor: '#1E3A5F' },
+    { regex: /🔍\s*ข้ออื่นผิดเพราะอะไร\s*:?/i, label: 'ข้ออื่นผิดเพราะอะไร', style: 'general' },
 
-    { regex: /(?:📖|📚)\s*(?:Guideline|แนวทางเวชปฏิบัติ)(?:\s*อ้างอิง)?\s*:?/i, bg: '#EEF2FF', border: '#818CF8', icon: '📖', label: 'Guideline อ้างอิง', iconColor: '#4338CA', textColor: '#312E81' },
+    { regex: /(?:📖|📚)\s*(?:Guideline|แนวทางเวชปฏิบัติ)(?:\s*อ้างอิง)?\s*:?/i, label: 'Guideline อ้างอิง', style: 'general' },
 
-    { regex: /📌\s*(?:จุดจำก่อนสอบ|สรุปจุดจำก่อนสอบ|High-yield summary)\s*:?/i, bg: '#FFF1F2', border: '#FB7185', icon: '📌', label: 'จุดจำก่อนสอบ', iconColor: '#BE123C', textColor: '#4C0519' },
+    { regex: /📌\s*(?:จุดจำก่อนสอบ|สรุปจุดจำก่อนสอบ|High-yield summary)\s*:?/i, label: 'จุดจำก่อนสอบ', style: 'recall' },
 
   ];
 
@@ -14371,13 +14238,9 @@ function formatExplanationHtml(text) {
 
 
 
-    resultHtml += `<div class="exp-section-card" style="background:${def.bg}; border-left:3.5px solid ${def.border}; border-radius:0 10px 10px 0; padding:8px 12px; margin:6px 0; font-size:12.5px; line-height:1.6; color:${def.textColor};">` +
-
-      `<div style="font-weight:700; font-size:12px; color:${def.iconColor}; margin-bottom:4px; display:flex; align-items:center; gap:5px;">${def.icon} ${def.label}</div>` +
-
-      `<div>${content}</div>` +
-
-    `</div>`;
+    resultHtml += `<section class="exp-section exp-section--${def.style}">` +
+      `<strong class="exp-section-label">${def.label}</strong>` +
+      `<div>${content}</div></section>`;
 
   }
 
@@ -15382,7 +15245,7 @@ function switchTrack(track) {
 
   if (track === 'clinic') {
 
-    descEl.innerHTML = '🩺 สายวิชา <b>Clinical Pharmacy (PLE-CC)</b> — ครอบคลุม 16 กลุ่มโรคคลินิก';
+    descEl.innerHTML = '🩺 สายวิชา <b>Clinical Pharmacy (PLE-CC)</b> — ครอบคลุม 19 กลุ่มโรคคลินิก';
 
     titleEl.textContent = 'เลือกหมวดโรคทำข้อสอบ (Clinic)';
 
@@ -15510,7 +15373,7 @@ function updateLobbyAdminUI() {
 
 function showLobby() {
   saveSimulatedExam();
-  restoreScrollExamNote();
+  closeReadingNote();
   stopQuizCountdownTimer();
   const pendingExam = readSimulatedExam();
   document.getElementById('resumeExamButton').hidden = !pendingExam;
@@ -19378,6 +19241,7 @@ function onQuizExamYearFilterChange() {
 }
 
 function startQuizWithQuestions(qs, titleText, options = {}) {
+  closeReadingNote();
   const skipRestore = !!(options && options.skipRestore);
   if (appQuizMode === 'exam' && typeof resetSimExamInkSession === 'function') {
     if (!options.resumeExam) {
@@ -19487,25 +19351,8 @@ function startQuizWithQuestions(qs, titleText, options = {}) {
 
   document.getElementById('examMapButton').hidden = appQuizMode !== 'exam';
 
-  // Shuffle, Search/Navigator & Reset buttons in practice and scroll mode
-  const shuffleBtn = document.getElementById('btnShufflePractice');
-  if (shuffleBtn) {
-    shuffleBtn.style.display = (appQuizMode !== 'exam') ? 'inline-flex' : 'none';
-  }
-  const navSearchBtn = document.getElementById('btnOpenQuizNav');
-  if (navSearchBtn) {
-    navSearchBtn.style.display = (appQuizMode !== 'exam') ? 'inline-flex' : 'none';
-  }
-  const resetStateBtn = document.getElementById('btnResetPracticeState');
-  if (resetStateBtn) {
-    resetStateBtn.style.display = (appQuizMode !== 'exam') ? 'inline-flex' : 'none';
-  }
+  document.getElementById('btnOpenQuizNav').hidden = appQuizMode === 'exam';
 
-  // Toggle button between card and scroll view
-  const viewToggleBtn = document.getElementById('btnTogglePracticeViewStyle');
-  if (viewToggleBtn) {
-    viewToggleBtn.style.display = 'inline-flex';
-  }
   if (typeof loadBattleState === 'function') loadBattleState();
   if (typeof syncBattleModeUI === 'function') syncBattleModeUI();
 
@@ -19669,30 +19516,6 @@ function updateScrollPracticeStats() {
 
 
 
-function togglePracticeViewStyle() {
-
-  let next = 'split';
-
-  if (practiceViewStyle === 'single') next = 'split';
-
-  else if (practiceViewStyle === 'split') next = 'scroll';
-
-  else if (practiceViewStyle === 'scroll') next = 'single';
-
-  else next = (window.innerWidth >= 880 ? 'split' : 'single');
-
-
-
-  setPracticeViewLayout(next);
-
-  const labels = { single: '📖 โหมดทีละข้อ 1 คอลัมน์', split: '📑 โหมดทีละข้อ 2 คอลัมน์ (โจทย์ | ตัวเลือก)', scroll: '📜 โหมดเลื่อนอ่านยาว' };
-
-  if (typeof showToast === 'function') showToast(labels[next]);
-
-}
-
-
-
 function setPracticeViewLayout(layout) {
 
   // Normalize: 'card' maps to 'split' on desktop/tablet (>=880px), or 'single'
@@ -19713,10 +19536,10 @@ function setPracticeViewLayout(layout) {
 
   if (currentAppMode === 'quiz' && appQuizMode === 'exam' && practiceViewStyle === 'scroll' && layout !== 'scroll') {
     const top = document.getElementById('quizMainTopbar').getBoundingClientRect().bottom;
-    const visibleCard = [...document.querySelectorAll('#scrollQuestionsList .scroll-q-card')]
+    const visibleCard = [...document.querySelectorAll('#scrollQuestionsList [data-question-index]')]
       .find(card => card.getBoundingClientRect().bottom > top + 1);
     if (visibleCard) currentQuestionIndex = Number(visibleCard.dataset.questionIndex);
-    restoreScrollExamNote();
+    closeReadingNote();
   }
   practiceViewStyle = layout;
 
@@ -19772,30 +19595,6 @@ function setPracticeViewLayout(layout) {
     }
 
   }
-
-
-
-  // Update topbar icon
-
-  const icon = document.getElementById('practiceViewStyleIcon');
-
-  const btn = document.getElementById('btnTogglePracticeViewStyle');
-
-  const iconMap = { single: '📖', split: '📑', scroll: '📜' };
-
-  const titleMap = {
-
-    single: 'มุมมองปัจจุบัน: 1 คอลัมน์ (คลิกเพื่อสลับ)',
-
-    split: 'มุมมองปัจจุบัน: 2 คอลัมน์ (คลิกเพื่อสลับ)',
-
-    scroll: 'มุมมองปัจจุบัน: เลื่อนอ่าน (คลิกเพื่อสลับ)'
-
-  };
-
-  if (icon) icon.textContent = iconMap[layout] || '📑';
-
-  if (btn) btn.title = titleMap[layout] || 'สลับมุมมอง';
 
 
 
@@ -20445,26 +20244,6 @@ function handleValidateReviewQuestion(idx) {
 
 
 
-function handleValidateBrowseQuestion(sliceIdx) {
-
-  const q = browseFilteredList ? browseFilteredList[sliceIdx] : null;
-
-  if (!q) return;
-
-  handleValidateQuestion(
-
-    q,
-
-    document.getElementById(`btnValBrowse_${sliceIdx}`),
-
-    document.getElementById(`valCountBrowse_${sliceIdx}`)
-
-  );
-
-}
-
-
-
 function openReportIssueModalForBrowseQ(sliceIdx) {
 
   if (browseFilteredList && browseFilteredList[sliceIdx]) {
@@ -20507,15 +20286,81 @@ function updateAllActiveValidationBadges() {
 
 
 
+function getBlindExamQuestionText(text, number) {
+  return text
+    .replace(/\[\s*เรื่อง\s*:[^\]]+\]/gi, '')
+    .replace(/📌\s*ข้อที่\s*\d+\s*(?:\[[^\]]+\])*\s*:/gi, 'ข้อที่ ' + number + ':')
+    .replace(/^ข้อที่\s*\d+\s*:/gi, 'ข้อที่ ' + number + ':');
+}
+
+function renderReadingNoteButton() {
+  return '<button type="button" class="btn-note-card reading-note-button" onclick="toggleReadingNote(this)" aria-expanded="false">Note</button>';
+}
+
+function renderReadingChoice(choice, index, action, className, details = '', selected = null) {
+  const number = index + 1;
+  const examAttrs = selected === null ? '' : `aria-pressed="${selected}"`;
+  return `
+    <button type="button" class="${className}" data-choice="${number}" onclick="${action}" ${examAttrs}>
+      <span class="browse-choice-letter">${THAI_CHOICE_LETTERS[index] || (number + '.')}</span>
+      <span class="browse-choice-text">${formatChoiceText(cleanChoiceString(choice))}</span>
+      ${details}
+    </button>`;
+}
+
+function renderReadingQuestionBody(q, questionText, choices, choicesId) {
+  const context = (q.caseContext || q.caseStem) ? `
+    <div class="case-scenario-card" style="margin-bottom:10px;">
+      <div class="case-scenario-header"><span class="case-scenario-badge">ข้อมูลผู้ป่วย / บริบทสถานการณ์</span></div>
+      <div class="case-scenario-body ${isStructuredCaseSet(q) ? 'case-structured' : ''}">${renderCaseContextForQuestion(q, formatQuestionText)}</div>
+    </div>` : '';
+  return `
+    <div class="quiz-ink-surface" data-reading-ink="left">
+      ${q.questionImage ? `<div class="reading-question-image"><img src="${escapeAttr(q.questionImage)}" onclick="openImgLightbox(this.src)" alt="รูปคำถาม"></div>` : ''}
+      ${context}
+      <div class="browse-card-question">${formatQuestionText(questionText || '')}</div>
+    </div>
+    <div class="quiz-ink-surface" data-reading-ink="right">
+      <div class="browse-choices-list" id="${choicesId}">${choices}</div>
+    </div>
+    <div class="reading-pad"></div>`;
+}
+
+function renderReadingExamCard(q, index) {
+  const answer = userAnswersExamMode[index];
+  const number = index + 1;
+  const choices = (q.choices || []).map((choice, choiceIndex) => {
+    if (!choice && choice !== 0) return '';
+    const selected = answer === choiceIndex + 1;
+    const className = 'browse-choice-row' + (selected ? ' exam-choice-selected' : '');
+    return renderReadingChoice(choice, choiceIndex, 'onScrollChoiceClick(' + index + ', ' + (choiceIndex + 1) + ')', className, '', selected);
+  }).join('');
+  const starred = !!simulatedExamStars[index];
+  return `
+    <article class="browse-card reading-card" id="scrollCard_${index}" data-reading-index="${index}" data-question-index="${index}">
+      <div class="browse-card-head">
+        <span class="browse-item-num-badge">ข้อที่ ${number}</span>
+        <div class="browse-card-tags">
+          <span class="reading-status" id="scrollExamStatus_${index}">${answer == null ? 'ยังไม่ได้ตอบ' : 'ตอบแล้ว'}</span>
+          <button type="button" class="icon-btn reading-star" id="scrollExamStar_${index}" onclick="toggleScrollExamStar(${index})" aria-label="${starred ? 'เอาดาวออก' : 'ติดดาวข้อนี้'}" aria-pressed="${starred}">${starred ? '★' : '☆'}</button>
+          ${renderReadingNoteButton()}
+        </div>
+      </div>
+      ${renderReadingQuestionBody(q, getBlindExamQuestionText(q.question || '', number), choices, 'examChoices_' + index)}
+    </article>`;
+}
+
 function renderScrollPractice() {
 
   const container = document.getElementById('scrollQuestionsList');
 
   if (!container) return;
-  restoreScrollExamNote();
-  const exam = appQuizMode === 'exam';
-
-
+  closeReadingNote();
+  if (appQuizMode === 'exam') {
+    container.innerHTML = activeQuizQuestions.map(renderReadingExamCard).join('');
+    renderMathInContainer(container);
+    return;
+  }
 
   if (!activeQuizQuestions || !activeQuizQuestions.length) {
 
@@ -20543,13 +20388,13 @@ function renderScrollPractice() {
 
     // Subtopic filter
 
-    if (!exam && subtopicFilter !== '__all__' && !questionMatchesSubtopic(q, subtopicFilter)) return;
+    if (subtopicFilter !== '__all__' && !questionMatchesSubtopic(q, subtopicFilter)) return;
 
 
 
     // Search query filter (matches question text, choices, subtopic, or explanation)
 
-    if (!exam && query) {
+    if (query) {
 
       const qText = (q.question || '').toLowerCase();
 
@@ -20573,8 +20418,7 @@ function renderScrollPractice() {
 
     const qNum = idx + 1;
 
-    const examChoice = userAnswersExamMode[idx];
-    const ansState = exam ? (examChoice == null ? null : { choice: examChoice }) : scrollUserAnswers[idx];
+    const ansState = scrollUserAnswers[idx];
 
     const isAnswered = (ansState != null);
 
@@ -20588,7 +20432,7 @@ function renderScrollPractice() {
 
     let cardClass = 'scroll-q-card';
 
-    if (isAnswered && !exam) {
+    if (isAnswered) {
 
       cardClass += isCorrect ? ' answered-correct' : ' answered-wrong';
 
@@ -20602,9 +20446,7 @@ function renderScrollPractice() {
 
     let statusBadge = '<span class="scroll-status-badge">⚪ ยังไม่ได้ตอบ</span>';
 
-    if (exam) {
-      statusBadge = '<span class="scroll-status-badge" id="scrollExamStatus_' + idx + '">' + (isAnswered ? 'ตอบแล้ว' : 'ยังไม่ได้ตอบ') + '</span>';
-    } else if (isAnswered) {
+    if (isAnswered) {
 
       if (isCorrect) {
 
@@ -20660,9 +20502,7 @@ function renderScrollPractice() {
 
 
 
-      if (exam) {
-        if (cNum === selectedChoice) btnClass += ' exam-choice-selected';
-      } else if (isAnswered) {
+      if (isAnswered) {
 
         if (cNum === correctChoice) {
 
@@ -20684,7 +20524,7 @@ function renderScrollPractice() {
 
       choicesHtml += `
 
-        <button class="${btnClass}" onclick="onScrollChoiceClick(${idx}, ${cNum})" id="scrollChoice_${idx}_${cNum}" ${exam ? 'aria-pressed="' + (cNum === selectedChoice) + '"' : ''}>
+        <button class="${btnClass}" onclick="onScrollChoiceClick(${idx}, ${cNum})" id="scrollChoice_${idx}_${cNum}">
 
           <div class="scroll-choice-letter">${letter}</div>
 
@@ -20700,7 +20540,7 @@ function renderScrollPractice() {
 
 
 
-    const showExp = !exam && (scrollShowAllExp || isAnswered);
+    const showExp = scrollShowAllExp || isAnswered;
 
     const isExpWrong = isAnswered && !isCorrect;
 
@@ -20738,7 +20578,7 @@ function renderScrollPractice() {
 
     let caseBannerHtml = '';
 
-    if (!exam && q.caseGroupId && (q.caseTotal > 1 || q.caseType === 'INT')) {
+    if (q.caseGroupId && (q.caseTotal > 1 || q.caseType === 'INT')) {
 
       const isInt = (q.caseType === 'INT' || (q.caseGroupId && q.caseGroupId.includes('_INT_')));
 
@@ -20782,7 +20622,7 @@ function renderScrollPractice() {
 
             <span class="scroll-item-num">ข้อ ${qNum}</span>
 
-            ${exam ? '' : renderSubtopicBadgesHtml(q.subtopic || q.category || 'Clinic', 'clinic-tag') + refBadge + examBadge.html}
+            ${renderSubtopicBadgesHtml(q.subtopic || q.category || 'Clinic', 'clinic-tag') + refBadge + examBadge.html}
 
           </div>
 
@@ -20790,10 +20630,6 @@ function renderScrollPractice() {
 
             ${statusBadge}
 
-            ${exam ? `
-            <button type="button" class="icon-btn" id="scrollExamStar_${idx}" onclick="toggleScrollExamStar(${idx})" aria-label="ติดดาวข้อนี้" aria-pressed="${!!simulatedExamStars[idx]}">${simulatedExamStars[idx] ? '★' : '☆'}</button>
-            <button type="button" class="btn-note-card" id="scrollExamNote_${idx}" onclick="toggleScrollExamNote(${idx})" aria-expanded="false">Note</button>
-            ` : `
             <button class="btn-validate-card ${isValidated ? 'validated' : ''}" id="btnValScroll_${idx}" onclick="handleValidateScrollQuestion(${idx})" title="ยืนยันว่าข้อสอบและเฉลยนี้ถูกต้อง (คลิกเพื่อยืนยัน)">
 
               <span>✅</span>
@@ -20809,7 +20645,6 @@ function renderScrollPractice() {
             </button>
 
             ${(typeof isUserAllowedAdmin === 'function' && currentUser && isUserAllowedAdmin(currentUser.username)) ? `<button class="btn-admin-edit-icon" onclick="openPaperEditorModalByQuestionId('${escapeAttr(q.id)}')" title="✏️ แก้ไขข้อสอบบนแผ่นกระดาษ (Admin)">✏️</button>` : ''}
-            `}
 
           </div>
 
@@ -20817,7 +20652,6 @@ function renderScrollPractice() {
 
 
 
-        <div class="${exam ? 'quiz-ink-surface' : ''}" data-scroll-ink="left">
         ${caseBannerHtml}
 
         ${(q.caseContext || q.caseStem) ? `
@@ -20831,21 +20665,12 @@ function renderScrollPractice() {
         <div class="scroll-q-text">${formatPlainTextToHtml(q.question || '')}</div>
 
         ${imgHtml}
-        </div>
 
-
-
-        <div class="quiz-ink-surface" data-scroll-ink="right">
         <div class="scroll-choices-list">
 
           ${choicesHtml}
-
-        </div>
         </div>
 
-
-
-        ${exam ? `<div id="scrollExamNoteHost_${idx}" class="scroll-exam-note-host" hidden></div>` : `
         <div class="scroll-exp-box ${showExp ? 'show' : ''} ${isExpWrong ? 'is-wrong' : ''}" id="scrollExpBox_${idx}" data-qindex="${idx}">
 
           <div class="scroll-exp-title">💡 คำอธิบายเฉลย (ตอบข้อ ${correctLetter}):</div>
@@ -20869,8 +20694,6 @@ function renderScrollPractice() {
           </button>
 
         </div>
-        `}
-
       </div>
 
     `;
@@ -20906,13 +20729,12 @@ function onScrollChoiceClick(qIdx, choiceNum) {
     userAnswersExamMode[qIdx] = choiceNum;
     currentQuestionIndex = qIdx;
     const card = document.getElementById('scrollCard_' + qIdx);
-    card.querySelectorAll('.scroll-choice-btn').forEach(button => {
-      const selected = button.id === 'scrollChoice_' + qIdx + '_' + choiceNum;
+    card.querySelectorAll('.browse-choice-row').forEach(button => {
+      const selected = Number(button.dataset.choice) === choiceNum;
       button.classList.toggle('exam-choice-selected', selected);
       button.setAttribute('aria-pressed', String(selected));
     });
     document.getElementById('scrollExamStatus_' + qIdx).textContent = 'ตอบแล้ว';
-    document.getElementById('scrollStatAnswered').textContent = Object.keys(userAnswersExamMode).length;
     updateQuizNav();
     renderExamPalette();
     saveSimulatedExam();
@@ -20941,37 +20763,53 @@ function onScrollChoiceClick(qIdx, choiceNum) {
 
 
 
-function restoreScrollExamNote() {
+
+function closeReadingNote() {
   const toolbar = document.getElementById('quizInkToolbar');
-  const host = toolbar.closest('.scroll-exam-note-host');
-  if (!host) return;
-  detachScrollExamInkSurfaces(host.closest('.scroll-q-card'));
+  const card = toolbar.closest('.reading-card');
+  if (!card) return false;
+  const button = card.querySelector('.reading-note-button');
+  button.setAttribute('aria-expanded', 'false');
+  button.classList.remove('active');
+  detachReadingInkSurfaces(card);
   document.getElementById('quizInkToolbarHome').after(toolbar);
   document.getElementById('quizInkPadHome').after(document.getElementById('quizInkPadSheet'));
-  host.hidden = true;
-  document.querySelector('[id^="scrollExamNote_"][aria-expanded="true"]')?.setAttribute('aria-expanded', 'false');
   toggleQuizNoteMode(false);
+  return true;
 }
 
-function toggleScrollExamNote(index) {
-  const host = document.getElementById('scrollExamNoteHost_' + index);
-  const wasOpen = !host.hidden;
-  restoreScrollExamNote();
+function getReadingCardQuestion(card) {
+  const index = Number(card.dataset.readingIndex);
+  return card.dataset.questionIndex === undefined ? browseFilteredList[index] : activeQuizQuestions[index];
+}
+
+function toggleReadingNote(button) {
+  const wasOpen = button.getAttribute('aria-expanded') === 'true';
+  closeReadingNote();
   if (wasOpen) return;
-  currentQuestionIndex = index;
-  host.hidden = false;
-  host.append(document.getElementById('quizInkToolbar'), document.getElementById('quizInkPadSheet'));
-  for (const surface of host.closest('.scroll-q-card').querySelectorAll('[data-scroll-ink]')) {
+
+  const card = button.closest('.reading-card');
+  const q = getReadingCardQuestion(card);
+  if (!q) return;
+
+  card.querySelector('.browse-card-head').after(document.getElementById('quizInkToolbar'));
+  card.querySelector('.reading-pad').append(document.getElementById('quizInkPadSheet'));
+  for (const surface of card.querySelectorAll('[data-reading-ink]')) {
     const canvas = document.createElement('canvas');
     canvas.className = 'quiz-ink-canvas';
     canvas.setAttribute('aria-hidden', 'true');
     surface.append(canvas);
   }
-  document.getElementById('scrollExamNote_' + index).setAttribute('aria-expanded', 'true');
-  syncQuizInkForCurrentQuestion(activeQuizQuestions[index]);
+  button.setAttribute('aria-expanded', 'true');
+  button.classList.add('active');
+  syncQuizInkForCurrentQuestion(q);
   toggleQuizNoteMode(true);
   if (document.getElementById('quizInkPadSheet').style.display === 'none') addQuizInkSpace();
-  saveSimulatedExam();
+
+  if (card.dataset.questionIndex !== undefined) {
+    currentQuestionIndex = Number(card.dataset.questionIndex);
+    saveSimulatedExam();
+  }
 }
 
 function toggleScrollExamStar(index) {
@@ -21120,7 +20958,7 @@ function renderQuizQuestion() {
   document.getElementById('quizCard')?.classList.remove('answered-correct', 'answered-wrong');
 
   const q = activeQuizQuestions[currentQuestionIndex];
-
+  document.getElementById('btnReportCard').hidden = appQuizMode === 'exam';
   isAnswerSubmitted = (appQuizMode === 'practice' ? false : (userAnswersExamMode[currentQuestionIndex] != null));
 
   selectedChoiceIndex = (appQuizMode === 'exam') ? (userAnswersExamMode[currentQuestionIndex] || null) : null;
@@ -21247,15 +21085,10 @@ function renderQuizQuestion() {
 
   if (appQuizMode === 'exam') {
 
-    rawQText = rawQText.replace(/\[\s*เรื่อง\s*:[^\]]+\]/gi, '');
-
-    rawQText = rawQText.replace(/📌\s*ข้อที่\s*\d+\s*(?:\[[^\]]+\])*\s*:/gi, `📌 ข้อที่ ${currentDisplayNumber}:`);
-
-    rawQText = rawQText.replace(/^ข้อที่\s*\d+\s*:/gi, `ข้อที่ ${currentDisplayNumber}:`);
-
+    rawQText = getBlindExamQuestionText(rawQText, currentDisplayNumber);
   }
 
-  document.getElementById('questionText').innerHTML = rawQText;
+  document.getElementById('questionText').innerHTML = formatQuestionText(rawQText);
 
   // Render Case Scenario Card (2-Column Split Architecture)
   const caseCard = document.getElementById('caseScenarioCard');
@@ -21347,7 +21180,7 @@ function renderQuizQuestion() {
 
 
 
-  ['btnAction', 'btnActionTop', 'btnActionSplit'].forEach(id => {
+  ['btnAction'].forEach(id => {
 
     const btn = document.getElementById(id);
 
@@ -21416,7 +21249,7 @@ function selectChoice(choiceNum) {
 
 
 
-  ['btnAction', 'btnActionTop', 'btnActionSplit'].forEach(id => {
+  ['btnAction'].forEach(id => {
 
     const btn = document.getElementById(id);
 
@@ -21561,7 +21394,7 @@ function submitAnswerPracticeMode() {
   const expNote = document.getElementById('expNote');
   if (q.note) {
     if (expNote) {
-      expNote.innerHTML = `📌 หมายเหตุ: ${sanitizeExamNote(q.note)}`;
+      expNote.innerHTML = `📌 หมายเหตุ: ${formatQuestionText(sanitizeExamNote(q.note))}`;
       expNote.style.display = 'block';
     }
   } else {
@@ -21570,7 +21403,7 @@ function submitAnswerPracticeMode() {
 
   // Change action buttons to "Next Question"
   const nextText = (currentQuestionIndex + 1 < activeQuizQuestions.length) ? 'ข้อถัดไป →' : 'ดูผลคะแนน 🏆';
-  ['btnAction', 'btnActionTop', 'btnExpNext', 'btnActionSplit'].forEach(id => {
+  ['btnAction', 'btnExpNext'].forEach(id => {
     const btn = document.getElementById(id);
     if (btn) {
       btn.textContent = nextText;
@@ -21870,7 +21703,7 @@ function updateQuizNav() {
 
   const isFirst = (currentQuestionIndex <= 0);
 
-  ['btnPrevQ', 'btnPrevQTop', 'btnPrevQSplit'].forEach(id => {
+  ['btnPrevQ'].forEach(id => {
 
     const el = document.getElementById(id);
 
@@ -21878,7 +21711,7 @@ function updateQuizNav() {
 
   });
 
-  ['btnNextQ', 'btnNextQTop', 'btnNextQSplit'].forEach(id => {
+  ['btnNextQ'].forEach(id => {
 
     const el = document.getElementById(id);
 
@@ -21897,7 +21730,7 @@ function showQuizResultSummary() {
   switchAppMode('result');
 
   const { total, score, wrongQuestions } = sessionResults;
-  restoreScrollExamNote();
+  closeReadingNote();
   const pct = total ? Math.round((score / total) * 100) : 0;
   const passed = pct >= 60;
   document.getElementById('resultSubtitle').textContent = document.getElementById('quizCategoryTitle')
@@ -21989,6 +21822,7 @@ let currentReviewFilter = 'all'; // 'all' | 'wrong' | 'correct'
 
 
 function openExamReviewView(filter = 'all', questionIndex = null) {
+  closeReadingNote();
 
   currentAppMode = 'examReview';
 
@@ -22392,6 +22226,7 @@ function restartQuizSession() {
 // ─── BROWSE VIEW (REVAMPED ANSWER BOOK) ───
 
 function switchAppMode(mode) {
+  closeReadingNote();
 
   currentAppMode = mode;
 
@@ -22518,8 +22353,8 @@ function selectBrowseChoice(idx, cNum) {
   const choicesWrap = document.getElementById('browseChoices_' + idx);
   if (choicesWrap) {
     const rows = choicesWrap.querySelectorAll('.browse-choice-row');
-    rows.forEach((row, rIdx) => {
-      const rNum = rIdx + 1;
+    rows.forEach((row) => {
+      const rNum = Number(row.dataset.choice);
       row.classList.remove('is-correct', 'user-wrong');
       const oldPill = row.querySelector('.browse-correct-pill, .browse-wrong-pill');
       if (oldPill) oldPill.remove();
@@ -22615,6 +22450,7 @@ async function deleteBrowseQuestionById(qId) {
 }
 
 function renderBrowseList(reset = true) {
+  if (reset) closeReadingNote();
 
   const container = document.getElementById('browseContainer');
 
@@ -22877,10 +22713,6 @@ function renderBrowseList(reset = true) {
 
       const isUserPick = !!(userAns && userAns.choice === cNum);
 
-      const cleanC = cleanChoiceString(c);
-
-      const thaiLetter = THAI_CHOICE_LETTERS[cIdx] || (cNum + '.');
-
       let rowClass = 'browse-choice-row';
       let pillHtml = '';
       if (isRevealed) {
@@ -22895,31 +22727,14 @@ function renderBrowseList(reset = true) {
 
 
 
-      choicesHtml += `
-
-        <div class="${rowClass}" onclick="selectBrowseChoice(${idx}, ${cNum})">
-
-          <div class="browse-choice-letter">${thaiLetter}</div>
-
-          <div class="browse-choice-text">${formatChoiceText(cleanC)}</div>
-
-          ${pillHtml}
-
-        </div>`;
-
+      choicesHtml += renderReadingChoice(c, cIdx, 'selectBrowseChoice(' + idx + ', ' + cNum + ')', rowClass, pillHtml);
     });
-
-
-
-    const valCount = getQuestionValidationCount(q.id);
-
-    const isValidated = isQuestionValidatedByUser(q.id);
 
 
 
     html += `
 
-      <div class="browse-card" id="browseCard_${idx}">
+      <div class="browse-card reading-card" id="browseCard_${idx}" data-reading-index="${idx}">
 
         <div class="browse-card-head">
 
@@ -22937,20 +22752,8 @@ function renderBrowseList(reset = true) {
 
             ${examBadge.html}
 
-            <button class="btn-validate-card ${isValidated ? 'validated' : ''}" id="btnValBrowse_${idx}" onclick="handleValidateBrowseQuestion(${idx})" title="ยืนยันว่าข้อสอบและเฉลยนี้ถูกต้อง (คลิกเพื่อยืนยัน)">
-
-              <span>✅</span>
-
-              <span class="val-count" id="valCountBrowse_${idx}">${valCount}</span>
-
-            </button>
-
-            <button class="btn-report-card" onclick="openReportIssueModalForBrowseQ(${idx})" title="แจ้งปัญหาข้อนี้">
-
-              <span>🚩</span>
-
-            </button>
-
+            ${renderReadingNoteButton()}
+            <button type="button" class="btn-report-card" onclick="openReportIssueModalForBrowseQ(${idx})" title="ตรวจสอบหรือแจ้งปัญหาข้อนี้" aria-label="ตรวจสอบหรือแจ้งปัญหาข้อนี้">⚑</button>
             ${showAdminTools ? `<button class="btn-admin-edit-icon" onclick="openPaperEditorModalByQuestionId('${escapeAttr(q.id)}')" title="✏️ แก้ไขข้อสอบบนแผ่นกระดาษ (Admin)">✏️</button><button class="btn-admin-del-icon" onclick="deleteBrowseQuestionById('${escapeAttr(q.id)}')" title="🗑️ ลบข้อสอบนี้ (Admin)">🗑️</button>` : ''}
 
           </div>
@@ -22959,28 +22762,7 @@ function renderBrowseList(reset = true) {
 
 
 
-        ${q.questionImage ? `<div style="text-align:center; margin:8px 0 12px;"><img src="${q.questionImage}" style="max-height:220px; max-width:100%; border-radius:10px; border:1px solid var(--border); cursor:pointer;" onclick="openImgLightbox(this.src)" alt="รูปคำถาม"></div>` : ''}
-
-
-
-        ${(q.caseContext || q.caseStem) ? `
-        <div class="case-scenario-card" style="margin-bottom:10px;">
-          <div class="case-scenario-header">
-            <span class="case-scenario-badge">📋 ข้อมูลผู้ป่วย / บริบทสถานการณ์</span>
-          </div>
-          <div class="case-scenario-body ${isStructuredCaseSet(q) ? 'case-structured' : ''}">${renderCaseContextForQuestion(q, formatQuestionText)}</div>
-        </div>` : ''}
-        <div class="browse-card-question">${formatQuestionText(q.question || '')}</div>
-
-
-
-        <div class="browse-choices-list" id="browseChoices_${idx}">
-
-          ${choicesHtml}
-
-        </div>
-
-
+        ${renderReadingQuestionBody(q, q.question, choicesHtml, "browseChoices_" + idx)}
 
         <button type="button" class="browse-exp-toggle-btn" onclick="toggleBrowseExp(${idx})">
 
@@ -23062,9 +22844,8 @@ function renderBrowseList(reset = true) {
 
     container.insertAdjacentHTML('beforeend', loadMoreHtml);
 
-    renderMathInContainer(container);
-}
-
+  }
+  renderMathInContainer(container);
 }
 
 
@@ -23138,18 +22919,6 @@ function getExpDisplayMode() {
 }
 
 function updateExpModeUI() {
-  const mode = getExpDisplayMode();
-
-  // Topbar icon
-  const btn = document.getElementById('btnToggleExpMode');
-  const icon = document.getElementById('expModeIcon');
-  if (icon) icon.textContent = (mode === 'popup') ? '🎯' : '⏬';
-  if (btn) {
-    btn.title = (mode === 'popup')
-      ? 'โหมดแสดงเฉลย: 🎯 ป๊อปอัปกลางจอ (คลิกเพื่อเปลี่ยนเป็นแสดงด้านล่าง)'
-      : 'โหมดแสดงเฉลย: ⏬ เลื่อนแสดงด้านล่าง (คลิกเพื่อเปลี่ยนเป็นป๊อปอัป)';
-  }
-
   // Toggle button in modal
   const btnModalToggle = document.getElementById('btnExpModeInModal');
   if (btnModalToggle) {
@@ -23158,7 +22927,7 @@ function updateExpModeUI() {
 }
 
 function setExpDisplayMode(targetMode) {
-  if (targetMode !== 'popup' && targetMode !== 'inline') return;
+  if (appQuizMode === 'exam' || (targetMode !== 'popup' && targetMode !== 'inline')) return;
   try { localStorage.setItem(LS_EXP_DISPLAY_MODE, targetMode); } catch(e) {}
   updateExpModeUI();
 
@@ -23235,7 +23004,7 @@ function openExplanationModal(q, isCorrect, correctLetter) {
 
   if (q.note) {
     if (modalNote) {
-      modalNote.innerHTML = `📌 หมายเหตุ: ${sanitizeExamNote(q.note)}`;
+      modalNote.innerHTML = `📌 หมายเหตุ: ${formatQuestionText(sanitizeExamNote(q.note))}`;
       modalNote.style.display = 'block';
     }
   } else {
@@ -23442,7 +23211,12 @@ window.addEventListener('keydown', (e) => {
 
     if (typeof toggleQuizNoteMode === 'function' && !(typeof battleState !== 'undefined' && battleState.enabled && appQuizMode !== 'exam')) {
       e.preventDefault();
-      toggleQuizNoteMode();
+      if (appQuizMode === 'exam' && practiceViewStyle === 'scroll') {
+        const openButton = document.querySelector('#scrollQuestionsList .reading-note-button[aria-expanded="true"]');
+        (openButton || document.getElementById('scrollCard_' + currentQuestionIndex)?.querySelector('.reading-note-button'))?.click();
+      } else {
+        toggleQuizNoteMode();
+      }
     }
 
   }
@@ -23491,7 +23265,7 @@ function applyFontScale(scale, notify = false) {
 
 
 
-  const btns = ['btnToggleFontSizeQuiz', 'btnToggleFontSizeLobby'];
+  const btns = ['btnToggleFontSizeLobby'];
 
   btns.forEach(id => {
 
@@ -23577,9 +23351,7 @@ function updateFullscreenBtnUI() {
 
   const btns = [
 
-    { el: document.getElementById('btnFullscreenLobby'), titleExp: 'โหมดเต็มจอ', titleComp: 'ย่อหน้าจอปกติ' },
-
-    { el: document.getElementById('btnFullscreenQuiz'), titleExp: 'เต็มจอ', titleComp: 'ย่อหน้าจอปกติ' }
+    { el: document.getElementById('btnFullscreenLobby'), titleExp: 'โหมดเต็มจอ', titleComp: 'ย่อหน้าจอปกติ' }
 
   ];
 
@@ -27980,32 +27752,31 @@ function jumpToPracticeQuestion(targetIdx) {
 
 // ─── DAILY COUNTDOWN MASCOT ENGINE (WITH LIVE BIG CLOCK) ───
 const PLE_COUNTDOWN_ROOSTER = [
-  { tag: "T-25", date: "2026-11-16", thaiDate: "16 พ.ย. 2569", file: "countdown_t25.png", title: "เปิดตำราเริ่มต้น", quote: "จุดเริ่มต้นของการเตรียมตัวสู่ความสำเร็จ เปิดตำราอ่านอย่างมุ่งมั่น 📚" },
-  { tag: "T-24", date: "2026-11-17", thaiDate: "17 พ.ย. 2569", file: "countdown_t24.png", title: "ค้นคว้าข้อมูลบนแล็ปท็อป", quote: "ลุยค้นคว้าบนแล็ปท็อป หาข้อมูลสรุปประเด็น สู้ไปด้วยกันนะว่าที่เภสัชกร! 💻✨" },
-  { tag: "T-23", date: "2026-11-18", thaiDate: "18 พ.ย. 2569", file: "countdown_t23.png", title: "ไฮไลต์ประเด็นสำคัญ", quote: "จับปากกาไฮไลต์เน้นย้ำจุดออกสอบบ่อย จำให้แม่น ย้ำให้ชัวร์ 🖍️" },
-  { tag: "T-22", date: "2026-11-19", thaiDate: "19 พ.ย. 2569", file: "countdown_t22.png", title: "เจาะลึกกองตำรา", quote: "แม้หนังสือจะกองพะเนิน แต่ความพยายามของเราสูงกว่าเสมอ 📖💪" },
-  { tag: "T-21", date: "2026-11-20", thaiDate: "20 พ.ย. 2569", file: "countdown_t21.png", title: "เปิดไฟสู้รอบดึก", quote: "เปิดโคมไฟสู้ยามค่ำคืน ทุกความตั้งใจวันนี้คือคะแนนในวันสอบ 💡🌙" },
-  { tag: "T-20", date: "2026-11-21", thaiDate: "21 พ.ย. 2569", file: "countdown_t20.png", title: "วิเคราะห์และตกผลึก", quote: "นั่งคิดวิเคราะห์ เชื่อมโยงกลไกยาให้เป็นภาพรวม 🧠📝" },
-  { tag: "T-19", date: "2026-11-22", thaiDate: "22 พ.ย. 2569", file: "countdown_t19.png", title: "จับเวลาจดสรุป", quote: "ฝึกความเร็วและสปีดในการทำข้อสอบ แข่งกับเข็มนาฬิกา ⏱️⚡" },
-  { tag: "T-18", date: "2026-11-23", thaiDate: "23 พ.ย. 2569", file: "countdown_t18.png", title: "จิบกาแฟฮึดสู้", quote: "เหนื่อยก็พัก จิบกาแฟอุ่นๆ สักแก้ว แล้วกลับมาลุยต่อ อย่าเพิ่งท้อนะ ☕❤️" },
-  { tag: "T-17", date: "2026-11-24", thaiDate: "24 พ.ย. 2569", file: "countdown_t17.png", title: "ทบทวนเล่มหลัก", quote: "ทบทวนแกนวิชาสำคัญ Clinic Product SAP ให้แม่นยำทุกรายละเอียด 📚🔍" },
-  { tag: "T-16", date: "2026-11-25", thaiDate: "25 พ.ย. 2569", file: "countdown_t16.png", title: "ชูกำปั้นคว้าชัย", quote: "อ่านจบไปอีกหนึ่งวิชา ชูกำปั้นให้กำลังใจตัวเอง เราทำได้แน่นอน! ✊🎉" },
-  { tag: "T-15", date: "2026-11-26", thaiDate: "26 พ.ย. 2569", file: "countdown_t15.png", title: "แปะบอร์ดความจำ", quote: "แปะ Post-it สรุปประเด็นช่วยจำ มองเห็นทุกวัน จำได้ติดตา 📌📋" },
-  { tag: "T-14", date: "2026-11-27", thaiDate: "27 พ.ย. 2569", file: "countdown_t14.png", title: "พักสายตาชาร์จพลัง", quote: "การพักผ่อนคือส่วนหนึ่งของการเตรียมตัว นอนหลับให้สมองได้จัดระเบียบ 😴💤" },
-  { tag: "T-13", date: "2026-11-28", thaiDate: "28 พ.ย. 2569", file: "countdown_t13.png", title: "รวบรวมสมาธิ", quote: "ตั้งจิตและสมาธิให้แน่วแน่ ทุกข้อสอบมีคำตอบซ่อนอยู่เสมอ 🧘‍♂️📖" },
-  { tag: "T-12", date: "2026-11-29", thaiDate: "29 พ.ย. 2569", file: "countdown_t12.png", title: "ติวสรุปให้เพื่อน", quote: "การสอนและอธิบายให้เพื่อนฟัง คือวิธีทบทวนที่ทำให้เราจำได้ดีที่สุด 🧑‍🏫💡" },
-  { tag: "T-11", date: "2026-11-30", thaiDate: "30 พ.ย. 2569", file: "countdown_t11.png", title: "ทวน Flashcards สรุปเร็ว", quote: "พลิกการ์ด Flashcards ทวนสูตรคำนวณและข้อห้ามใช้ยาให้ขึ้นใจ 🃏🔄" },
-  { tag: "T-10", date: "2026-12-01", thaiDate: "1 ธ.ค. 2569", file: "countdown_t10.png", title: "รวมพลังติวกลุ่ม", quote: "เข้าสู่เดือนธันวาคม! ติวเข้มร่วมกับเพื่อนๆ พากันก้าวข้ามทุกความท้าทาย 🤝🔥" },
-  { tag: "T-9",  date: "2026-12-02", thaiDate: "2 ธ.ค. 2569", file: "countdown_t09.png", title: "ประคบเย็นสู้ต่อ", quote: "แม้จะปวดหัวหรือล้าแค่ไหน ประคบเย็นแล้วฮึดสู้ต่อ อีกแค่อึดใจเดียว! 🧊🩹" },
-  { tag: "T-8",  date: "2026-12-03", thaiDate: "3 ธ.ค. 2569", file: "countdown_t08.png", title: "ไฟลุกปลุกใจ", quote: "ไฟแห่งความหวังลุกโชน เราอ่านมาเยอะแล้ว มั่นใจในตัวเองได้เลย! 💥🙌" },
-  { tag: "T-7",  date: "2026-12-04", thaiDate: "4 ธ.ค. 2569", file: "countdown_t07.png", title: "ตะลุยโจทย์ข้อสอบเก่า", quote: "สัปดาห์สุดท้าย! ตะลุยโจทย์เสมือนจริง จับทางข้อสอบให้ทะลุปรุโปร่ง 📑🎯" },
-  { tag: "T-6",  date: "2026-12-05", thaiDate: "5 ธ.ค. 2569", file: "countdown_t06.png", title: "Fighting ชูป้ายสู้", quote: "ชูป้าย Fighting ส่งพลังใจให้ทุกคน วันสอบใกล้เข้ามาแล้ว สู้สุดใจ! 🎌✨" },
-  { tag: "T-5",  date: "2026-12-06", thaiDate: "6 ธ.ค. 2569", file: "countdown_t05.png", title: "เช็กใบสั่งยาและเคสคลินิก", quote: "ทบทวนการจ่ายยา ตรวจสอบ DRP และเคสผู้ป่วยให้เฉียบคม 💊🩺" },
-  { tag: "T-4",  date: "2026-12-07", thaiDate: "7 ธ.ค. 2569", file: "countdown_t04.png", title: "ตรวจความพร้อมรอบด้าน", quote: "เช็ก Checklist ทุกวิชาว่าเก็บตกครบถ้วนแล้วหรือยัง 📋✔️" },
-  { tag: "T-4",  date: "2026-12-08", thaiDate: "8 ธ.ค. 2569", file: "countdown_t04.png", title: "ตรวจความพร้อมรอบด้าน", quote: "โค้งสุดท้ายแล้ว เช็ก Checklist ทุกวิชาว่าเก็บตกครบถ้วนหรือยัง 📋✔️" },
-  { tag: "T-3",  date: "2026-12-09", thaiDate: "9 ธ.ค. 2569", file: "countdown_t03.png", title: "จำลองสอบรอบสุดท้าย", quote: "3 วันสุดท้าย ทบทวนประเด็นไฮไลต์ รักษาสุขภาพกายและใจให้พร้อมที่สุด 🧘‍♂️✨" },
-  { tag: "T-2",  date: "2026-12-10", thaiDate: "10 ธ.ค. 2569", file: "countdown_t02.png", title: "เก็บตกจุดสำคัญ", quote: "อีก 2 วัน! ทบทวนสูตรคำนวณ กฎหมาย และจุดจำที่ออกบ่อยให้แม่นยำ 👓👍" },
-  { tag: "T-1",  date: "2026-12-11", thaiDate: "11 ธ.ค. 2569", file: "countdown_t02.png", title: "เตรียมพร้อมก่อนวันสอบ", quote: "พรุ่งนี้ 14:00 น. แล้ว! เตรียมบัตรประชาชน อุปกรณ์ และพักผ่อนให้เต็มที่ 👓👍" },
+  { tag: "T-25", date: "2026-11-17", thaiDate: "17 พ.ย. 2569", file: "countdown_t25.png", title: "เปิดตำราเริ่มต้น", quote: "จุดเริ่มต้นของการเตรียมตัวสู่ความสำเร็จ เปิดตำราอ่านอย่างมุ่งมั่น 📚" },
+  { tag: "T-24", date: "2026-11-18", thaiDate: "18 พ.ย. 2569", file: "countdown_t24.png", title: "ค้นคว้าข้อมูลบนแล็ปท็อป", quote: "ลุยค้นคว้าบนแล็ปท็อป หาข้อมูลสรุปประเด็น สู้ไปด้วยกันนะว่าที่เภสัชกร! 💻✨" },
+  { tag: "T-23", date: "2026-11-19", thaiDate: "19 พ.ย. 2569", file: "countdown_t23.png", title: "ไฮไลต์ประเด็นสำคัญ", quote: "จับปากกาไฮไลต์เน้นย้ำจุดออกสอบบ่อย จำให้แม่น ย้ำให้ชัวร์ 🖍️" },
+  { tag: "T-22", date: "2026-11-20", thaiDate: "20 พ.ย. 2569", file: "countdown_t22.png", title: "เจาะลึกกองตำรา", quote: "แม้หนังสือจะกองพะเนิน แต่ความพยายามของเราสูงกว่าเสมอ 📖💪" },
+  { tag: "T-21", date: "2026-11-21", thaiDate: "21 พ.ย. 2569", file: "countdown_t21.png", title: "เปิดไฟสู้รอบดึก", quote: "เปิดโคมไฟสู้ยามค่ำคืน ทุกความตั้งใจวันนี้คือคะแนนในวันสอบ 💡🌙" },
+  { tag: "T-20", date: "2026-11-22", thaiDate: "22 พ.ย. 2569", file: "countdown_t20.png", title: "วิเคราะห์และตกผลึก", quote: "นั่งคิดวิเคราะห์ เชื่อมโยงกลไกยาให้เป็นภาพรวม 🧠📝" },
+  { tag: "T-19", date: "2026-11-23", thaiDate: "23 พ.ย. 2569", file: "countdown_t19.png", title: "จับเวลาจดสรุป", quote: "ฝึกความเร็วและสปีดในการทำข้อสอบ แข่งกับเข็มนาฬิกา ⏱️⚡" },
+  { tag: "T-18", date: "2026-11-24", thaiDate: "24 พ.ย. 2569", file: "countdown_t18.png", title: "จิบกาแฟฮึดสู้", quote: "เหนื่อยก็พัก จิบกาแฟอุ่นๆ สักแก้ว แล้วกลับมาลุยต่อ อย่าเพิ่งท้อนะ ☕❤️" },
+  { tag: "T-17", date: "2026-11-25", thaiDate: "25 พ.ย. 2569", file: "countdown_t17.png", title: "ทบทวนเล่มหลัก", quote: "ทบทวนแกนวิชาสำคัญ Clinic Product SAP ให้แม่นยำทุกรายละเอียด 📚🔍" },
+  { tag: "T-16", date: "2026-11-26", thaiDate: "26 พ.ย. 2569", file: "countdown_t16.png", title: "ชูกำปั้นคว้าชัย", quote: "อ่านจบไปอีกหนึ่งวิชา ชูกำปั้นให้กำลังใจตัวเอง เราทำได้แน่นอน! ✊🎉" },
+  { tag: "T-15", date: "2026-11-27", thaiDate: "27 พ.ย. 2569", file: "countdown_t15.png", title: "แปะบอร์ดความจำ", quote: "แปะ Post-it สรุปประเด็นช่วยจำ มองเห็นทุกวัน จำได้ติดตา 📌📋" },
+  { tag: "T-14", date: "2026-11-28", thaiDate: "28 พ.ย. 2569", file: "countdown_t14.png", title: "พักสายตาชาร์จพลัง", quote: "การพักผ่อนคือส่วนหนึ่งของการเตรียมตัว นอนหลับให้สมองได้จัดระเบียบ 😴💤" },
+  { tag: "T-13", date: "2026-11-29", thaiDate: "29 พ.ย. 2569", file: "countdown_t13.png", title: "รวบรวมสมาธิ", quote: "ตั้งจิตและสมาธิให้แน่วแน่ ทุกข้อสอบมีคำตอบซ่อนอยู่เสมอ 🧘‍♂️📖" },
+  { tag: "T-12", date: "2026-11-30", thaiDate: "30 พ.ย. 2569", file: "countdown_t12.png", title: "ติวสรุปให้เพื่อน", quote: "การสอนและอธิบายให้เพื่อนฟัง คือวิธีทบทวนที่ทำให้เราจำได้ดีที่สุด 🧑‍🏫💡" },
+  { tag: "T-11", date: "2026-12-01", thaiDate: "1 ธ.ค. 2569", file: "countdown_t11.png", title: "ทวน Flashcards สรุปเร็ว", quote: "พลิกการ์ด Flashcards ทวนสูตรคำนวณและข้อห้ามใช้ยาให้ขึ้นใจ 🃏🔄" },
+  { tag: "T-10", date: "2026-12-02", thaiDate: "2 ธ.ค. 2569", file: "countdown_t10.png", title: "รวมพลังติวกลุ่ม", quote: "เข้าสู่เดือนธันวาคม! ติวเข้มร่วมกับเพื่อนๆ พากันก้าวข้ามทุกความท้าทาย 🤝🔥" },
+  { tag: "T-9", date: "2026-12-03", thaiDate: "3 ธ.ค. 2569", file: "countdown_t09.png", title: "ประคบเย็นสู้ต่อ", quote: "แม้จะปวดหัวหรือล้าแค่ไหน ประคบเย็นแล้วฮึดสู้ต่อ อีกแค่อึดใจเดียว! 🧊🩹" },
+  { tag: "T-8", date: "2026-12-04", thaiDate: "4 ธ.ค. 2569", file: "countdown_t08.png", title: "ไฟลุกปลุกใจ", quote: "ไฟแห่งความหวังลุกโชน เราอ่านมาเยอะแล้ว มั่นใจในตัวเองได้เลย! 💥🙌" },
+  { tag: "T-7", date: "2026-12-05", thaiDate: "5 ธ.ค. 2569", file: "countdown_t07.png", title: "ตะลุยโจทย์ข้อสอบเก่า", quote: "สัปดาห์สุดท้าย! ตะลุยโจทย์เสมือนจริง จับทางข้อสอบให้ทะลุปรุโปร่ง 📑🎯" },
+  { tag: "T-6", date: "2026-12-06", thaiDate: "6 ธ.ค. 2569", file: "countdown_t06.png", title: "Fighting ชูป้ายสู้", quote: "ชูป้าย Fighting ส่งพลังใจให้ทุกคน วันสอบใกล้เข้ามาแล้ว สู้สุดใจ! 🎌✨" },
+  { tag: "T-5", date: "2026-12-07", thaiDate: "7 ธ.ค. 2569", file: "countdown_t05.png", title: "เช็กใบสั่งยาและเคสคลินิก", quote: "ทบทวนการจ่ายยา ตรวจสอบ DRP และเคสผู้ป่วยให้เฉียบคม 💊🩺" },
+  { tag: "T-4", date: "2026-12-08", thaiDate: "8 ธ.ค. 2569", file: "countdown_t04.png", title: "ตรวจความพร้อมรอบด้าน", quote: "โค้งสุดท้ายแล้ว เช็ก Checklist ทุกวิชาว่าเก็บตกครบถ้วนหรือยัง 📋✔️" },
+  { tag: "T-3", date: "2026-12-09", thaiDate: "9 ธ.ค. 2569", file: "countdown_t03.png", title: "จำลองสอบรอบสุดท้าย", quote: "3 วันสุดท้าย ทบทวนประเด็นไฮไลต์ รักษาสุขภาพกายและใจให้พร้อมที่สุด 🧘‍♂️✨" },
+  { tag: "T-2", date: "2026-12-10", thaiDate: "10 ธ.ค. 2569", file: "countdown_t02.png", title: "เก็บตกจุดสำคัญ", quote: "อีก 2 วัน! ทบทวนสูตรคำนวณ กฎหมาย และจุดจำที่ออกบ่อยให้แม่นยำ 👓👍" },
+  { tag: "T-1", date: "2026-12-11", thaiDate: "11 ธ.ค. 2569", file: "countdown_t02.png", title: "เตรียมพร้อมก่อนวันสอบ", quote: "พรุ่งนี้ 14:00 น. แล้ว! เตรียมบัตรประชาชน อุปกรณ์ และพักผ่อนให้เต็มที่ 👓👍" },
   { tag: "D-DAY", date: "2026-12-12", thaiDate: "12 ธ.ค. 2569", file: "countdown_dday.png", title: "วันสอบใบประกอบวิชาชีพ (14:00 - 17:00 น.)", quote: "D-DAY! 13:30 น. พร้อมในห้องสอบ ก้าวเข้าสู่สนามสอบด้วยความมั่นใจ คว้าใบประกอบฯ มาให้ได้! 🎓🎉" }
 ];
 
@@ -28093,7 +27864,7 @@ function startLiveExamCountdown() {
       if (elHours) elHours.textContent = '00';
       if (elMinutes) elMinutes.textContent = '00';
       if (elSeconds) elSeconds.textContent = '00';
-      if (navText) navText.textContent = '🎉 D-DAY วันนี้!';
+      if (navText) navText.textContent = getBangkokDateString() === '2026-12-12' ? 'D-DAY' : 'PLE-CC1';
       return;
     }
 
@@ -28110,7 +27881,9 @@ function startLiveExamCountdown() {
     if (elSeconds) elSeconds.textContent = pad(s);
 
     if (navText) {
-      navText.textContent = `T-${d} (${d}วัน ${pad(h)}:${pad(m)}:${pad(s)})`;
+      const calendarDays = Math.round((Date.parse('2026-12-12') - Date.parse(getBangkokDateString())) / 86400000);
+      const label = calendarDays > 0 ? 'T-' + calendarDays : 'D-DAY';
+      navText.textContent = `${label} · ${d ? d + ' วัน ' : ''}${pad(h)}:${pad(m)}:${pad(s)}`;
     }
   }
 
@@ -28118,8 +27891,7 @@ function startLiveExamCountdown() {
   pleLiveCountdownTimer = setInterval(tick, 1000);
 }
 
-// Auto-init countdown on load
-try { initDailyCountdown(); } catch(e) { console.error('Countdown init err:', e); }
+document.addEventListener('DOMContentLoaded', initDailyCountdown);
 
 
 // ─── UNIFIED TOOLS & SETTINGS MODAL ───
@@ -28131,7 +27903,8 @@ function openUnifiedToolsModal(context) {
   if (!modal) return;
   const isQuiz = (currentToolsModalContext === 'quiz');
   modal.querySelectorAll('.quiz-only-section').forEach(el => {
-    el.style.display = isQuiz ? '' : 'none';
+    const practiceOnly = el.id === 'toolsSectionExpMode' || el.id === 'toolsSectionDeck';
+    el.style.display = isQuiz && !(practiceOnly && appQuizMode === 'exam') ? '' : 'none';
   });
   modal.querySelectorAll('.lobby-only-item').forEach(el => {
     el.style.display = isQuiz ? 'none' : '';
@@ -28302,7 +28075,7 @@ updateDbTimestampUI();
   }
 
   function getActiveInkScope() {
-    return (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam') ? 'exam' : 'practice';
+    return (currentAppMode !== 'browse' && appQuizMode === 'exam') ? 'exam' : 'practice';
   }
 
   function getQuestionInkId(q) {
@@ -28637,9 +28410,9 @@ updateDbTimestampUI();
         triggerEl: document.getElementById('quizInkSheetTrigger')
       };
     }
-    const scrollCard = document.getElementById('quizInkToolbar')?.closest('.scroll-q-card');
-    if (scrollCard) {
-      const surfaceEl = scrollCard.querySelector('[data-scroll-ink="' + surfaceName + '"]');
+    const readingCard = document.getElementById('quizInkToolbar')?.closest('.reading-card');
+    if (readingCard) {
+      const surfaceEl = readingCard.querySelector('[data-reading-ink="' + surfaceName + '"]');
       return { surfaceEl, canvasEl: surfaceEl?.querySelector('canvas') };
     }
     const isLeft = (surfaceName === 'left');
@@ -29019,8 +28792,8 @@ updateDbTimestampUI();
     updateUndoRedoButtons();
   }
 
-  window.detachScrollExamInkSurfaces = function(card) {
-    for (const surface of card.querySelectorAll('[data-scroll-ink]')) {
+  window.detachReadingInkSurfaces = function(card) {
+    for (const surface of card.querySelectorAll('[data-reading-ink]')) {
       resizeObserver?.unobserve(surface);
       surface.classList.remove('ink-draw-active', 'ink-eraser-active');
       surface.querySelector('canvas')?.remove();
@@ -29354,7 +29127,8 @@ updateDbTimestampUI();
   window.syncQuizInkForCurrentQuestion = function(qObj) {
     INK_SURFACES.forEach((name) => bindSurfaceListeners(name));
 
-    const q = qObj || (typeof activeQuizQuestions !== 'undefined' ? activeQuizQuestions[currentQuestionIndex] : null);
+    const readingCard = document.getElementById('quizInkToolbar').closest('.reading-card');
+    const q = qObj || (readingCard ? getReadingCardQuestion(readingCard) : activeQuizQuestions[currentQuestionIndex]);
     currentInkQId = getQuestionInkId(q);
     activeDrawState = null;
 
@@ -29595,6 +29369,7 @@ updateDbTimestampUI();
   if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+        navigator.serviceWorker.ready.then(({ active }) => active?.postMessage('cache-question-bank'));
         reg.addEventListener('updatefound', () => {
           const nw = reg.installing;
           if (!nw) return;

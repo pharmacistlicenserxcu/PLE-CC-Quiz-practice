@@ -29,6 +29,7 @@ CANONICAL_BLUEPRINT = {
             "3.6 Wound",
             "3.7 Seborrheic dermatitis",
             "3.8 Psoriasis",
+            "3.9 Viral warts",
         ],
         "4. Endocrine": [
             "4.1 Diabetes mellitus",
@@ -62,6 +63,7 @@ CANONICAL_BLUEPRINT = {
             "8.5 URTI",
             "8.6 Cystitis",
             "8.7 Pneumonia",
+            "8.8 Skin & soft tissue infections",
         ],
         "9. Neurologic": [
             "9.1 Headache (migraine, tension)",
@@ -96,11 +98,17 @@ CANONICAL_BLUEPRINT = {
         ],
         "14. Oncologic": [
             "14.1 CINV & Supportive Care",
+            "14.2 Lung Cancer",
+            "14.3 Chemotherapy Regimens & Cytotoxic Therapy",
+            "14.4 Targeted & Immunotherapy",
+            "14.5 Breast & Hormone-Dependent Cancers",
+            "14.6 Cancer Biology, Risk & Screening",
         ],
         "15. Renal": [
             "15.1 Acute kidney injury",
             "15.2 Chronic kidney diseases",
             "15.3 Fluid & Electrolyte",
+            "15.4 Drug-induced Kidney Disease",
         ],
         "17. Medicinal Chemistry": [
             "17.1 Physicochemical properties",
@@ -175,6 +183,7 @@ CANONICAL_BLUEPRINT = {
             "8.3 Dissolution testing",
             "8.4 Modified-Release DDS",
             "8.5 Transdermal Delivery (TDS)",
+            "8.6 Bioavailability & Bioequivalence",
         ],
         "9. Sterile & Special Forms": [
             "9.1 Sterile Cleanroom specs",
@@ -213,6 +222,7 @@ CANONICAL_BLUEPRINT = {
             "1.4 พ.ร.บ. วิชาชีพเภสัชกรรม 2537",
             "1.5 ข้อบังคับสภาเภสัชกรรม",
             "1.6 คำประกาศสิทธิผู้ป่วย & Informed Consent",
+            "1.7 Research Ethics & Human Subjects",
         ],
         "2. Health Systems & Policy": [
             "2.1 ระบบประกันสุขภาพ",
@@ -281,8 +291,6 @@ def _match_topic_hint(topic_raw, category_raw, track_raw):
     return ("Clinic", "1. Musculoskeletal")
 
 
-import re
-
 def _normalize_single(topic_raw="", subtopic_raw="", track_raw="", category_raw="", question_text=""):
     """Map a single legacy (topic, subtopic, track, category) to exact canonical (track, topic, subtopic)."""
     top = str(topic_raw or "").strip()
@@ -299,16 +307,21 @@ def _normalize_single(topic_raw="", subtopic_raw="", track_raw="", category_raw=
         return trk, grp, sub
 
     # --- SAP ---
+    for area in (s_low, t_low, cat.lower()):
+        if re.search(r'\b(?:cma|cea|cua|cba)\b', area) or any(term in area for term in (
+            "cost-effectiveness", "cost-minimization", "cost-utility", "cost-benefit", "วิธีประเมิน", "ต้นทุน"
+        )):
+            return "SAP", "3. Pharmacoeconomics", "3.1 วิธีประเมินต้นทุนและประสิทธิผล"
+        if re.search(r'\b(?:icer|qaly|nlem)\b', area) or any(term in area for term in ("คำนวณคุ", "เศรษฐศาสตร์")):
+            return "SAP", "3. Pharmacoeconomics", "3.2 การคำนวณคุณค่า"
+        if "pharmacoecon" in area:
+            return "SAP", "3. Pharmacoeconomics", "3.1 วิธีประเมินต้นทุนและประสิทธิผล"
+    if any(term in combo for term in ("research ethics", "human subjects", "จริยธรรมการวิจัย")):
+        return "SAP", "1. Law & Regulations Ethics", "1.7 Research Ethics & Human Subjects"
     if any(k in combo for k in ["สถิติ", "biostat", "rr,", "or,", "hr,", "nnt", "p-value", "chi-square", "anova", "t-test"]):
         return "SAP", "4. Research & Biostats", "4.2 สถิติวิเคราะห์"
     if any(k in combo for k in ["รูปแบบการวิจัย", "rct", "cohort", "case-control", "cross-sectional", "meta-analysis", "evidence-based", "ebm", "research"]):
         return "SAP", "4. Research & Biostats", "4.1 รูปแบบการวิจัยทางคลินิก"
-    if any(k in combo for k in ["icer", "qaly", "nlem", "คำนวณคุ", "เศรษฐศาสตร์"]):
-        if "วิธีประเมิน" in s_low or "cma" in s_low or "cea" in s_low or "cua" in s_low or "cba" in s_low:
-            return "SAP", "3. Pharmacoeconomics", "3.1 วิธีประเมินต้นทุนและประสิทธิผล"
-        return "SAP", "3. Pharmacoeconomics", "3.2 การคำนวณคุณค่า"
-    if any(k in combo for k in ["cma", "cea", "cua", "cba", "pharmacoecon", "ต้นทุน"]):
-        return "SAP", "3. Pharmacoeconomics", "3.1 วิธีประเมินต้นทุนและประสิทธิผล"
     if any(k in combo for k in ["rdu", "asu", "สมเหตุผล"]):
         return "SAP", "2. Health Systems & Policy", "2.2 นโยบายการใช้ยาอย่างสมเหตุผล"
     if any(k in combo for k in ["ประกันสุขภาพ", "สิทธิการรักษา", "บัตรทอง", "สปสช", "health system", "พฤติกรรมสุขภาพ", "health behavior", "pharmacy administration"]):
@@ -327,14 +340,16 @@ def _normalize_single(topic_raw="", subtopic_raw="", track_raw="", category_raw=
         return "SAP", "1. Law & Regulations Ethics", "1.1 พ.ร.บ. ยา พ.ศ. 2510"
 
     # --- Clinic 17: Medicinal Chemistry ---
-    if any(k in s_low for k in ["physicochemical", "pka", "logp", "solubility", "partition"]):
-        return "Clinic", "17. Medicinal Chemistry", "17.1 Physicochemical properties"
-    if any(k in s_low for k in ["stereochem", "isomer", "enantiomer", "chiral"]):
-        return "Clinic", "17. Medicinal Chemistry", "17.2 Stereochemistry"
-    if any(k in s_low for k in ["prodrug", "metabolism", "biotransformation", "phase i", "phase ii"]):
-        return "Clinic", "17. Medicinal Chemistry", "17.3 Prodrug & Drug Metabolism"
-    if any(k in combo for k in ["sar", "drug design", "medicinal chem", "medchem", "โครงสร้าง"]):
-        return "Clinic", "17. Medicinal Chemistry", "17.4 SAR & Drug Design"
+    chemistry_topic = any(term in f"{t_low} {cat.lower()}" for term in ("medicinal chem", "medchem"))
+    if str(track_raw).strip().lower() != "product" or chemistry_topic:
+        if any(k in s_low for k in ["physicochemical", "pka", "logp", "solubility", "partition"]):
+            return "Clinic", "17. Medicinal Chemistry", "17.1 Physicochemical properties"
+        if any(k in s_low for k in ["stereochem", "isomer", "enantiomer", "chiral"]):
+            return "Clinic", "17. Medicinal Chemistry", "17.2 Stereochemistry"
+        if any(k in s_low for k in ["prodrug", "metabolism", "biotransformation", "phase i", "phase ii"]):
+            return "Clinic", "17. Medicinal Chemistry", "17.3 Prodrug & Drug Metabolism"
+        if chemistry_topic or any(k in s_low for k in ["sar", "drug design", "โครงสร้าง"]):
+            return "Clinic", "17. Medicinal Chemistry", "17.4 SAR & Drug Design"
 
     # --- Clinic 18-20 ---
     if "nutrition" in combo or "enteral" in s_low or "parenteral nutrition" in s_low or "tpn" in s_low:
@@ -436,9 +451,9 @@ def _normalize_single(topic_raw="", subtopic_raw="", track_raw="", category_raw=
         return "Product", "12. Food Products & QA", "12.1 Food classification & Law"
 
     # --- Clinic Groups 1-15 ---
-    if "osteoarthritis" in s_low or "ข้อเสื่อม" in s_low: return "Clinic", "1. Musculoskeletal", "1.1 Osteoarthritis"
+    if "osteoarthritis" in s_low or "ข้อเสื่อม" in s_low or re.search(r'\boa\b', s_low): return "Clinic", "1. Musculoskeletal", "1.1 Osteoarthritis"
     if "osteoporosis" in s_low or "กระดูกพรุน" in s_low: return "Clinic", "1. Musculoskeletal", "1.2 Osteoporosis"
-    if "rheumatoid" in s_low: return "Clinic", "1. Musculoskeletal", "1.3 Rheumatoid arthritis"
+    if "rheumatoid" in s_low or re.search(r'\bra\b', s_low): return "Clinic", "1. Musculoskeletal", "1.3 Rheumatoid arthritis"
     if "gout" in s_low or "hyperuricemia" in s_low: return "Clinic", "1. Musculoskeletal", "1.4 Gout"
 
     if "hypertension" in s_low or "htn" in s_low: return "Clinic", "2. Cardiovascular", "2.1 Hypertension"
@@ -452,11 +467,12 @@ def _normalize_single(topic_raw="", subtopic_raw="", track_raw="", category_raw=
     if "urticaria" in s_low or "angioedema" in s_low: return "Clinic", "3. Dermatologic", "3.1 Urticaria & Angioedema"
     if "fungal" in s_low or "tinea" in s_low or "onychomycosis" in s_low: return "Clinic", "3. Dermatologic", "3.2 Superficial fungal"
     if "acne" in s_low: return "Clinic", "3. Dermatologic", "3.3 Acne"
-    if "eczema" in s_low or "dermatitis" in s_low and "seborrheic" not in s_low: return "Clinic", "3. Dermatologic", "3.4 Eczema & Dermatitis"
+    if ("eczema" in s_low or "dermatitis" in s_low) and "seborrheic" not in s_low: return "Clinic", "3. Dermatologic", "3.4 Eczema & Dermatitis"
     if "herpes" in s_low or "zoster" in s_low: return "Clinic", "3. Dermatologic", "3.5 Herpes & Zoster"
-    if "wound" in s_low or "scabies" in s_low and "dermat" in t_low: return "Clinic", "3. Dermatologic", "3.6 Wound"
+    if "wound" in s_low or ("scabies" in s_low and "dermat" in t_low): return "Clinic", "3. Dermatologic", "3.6 Wound"
     if "seborrheic" in s_low: return "Clinic", "3. Dermatologic", "3.7 Seborrheic dermatitis"
     if "psoriasis" in s_low: return "Clinic", "3. Dermatologic", "3.8 Psoriasis"
+    if "warts" in s_low: return "Clinic", "3. Dermatologic", "3.9 Viral warts"
 
     if "diabetes" in s_low or "dm" in s_low.split(): return "Clinic", "4. Endocrine", "4.1 Diabetes mellitus"
     if "thyroid" in s_low or "cushing" in s_low: return "Clinic", "4. Endocrine", "4.2 Hypo/Hyperthyroidism"
@@ -487,7 +503,9 @@ def _normalize_single(topic_raw="", subtopic_raw="", track_raw="", category_raw=
     if "urti" in s_low or "upper respiratory" in s_low or "respiratory tract" in s_low or "pharyngitis" in s_low or "sinusitis" in s_low:
         return "Clinic", "8. Infectious diseases", "8.5 URTI"
     if "cystitis" in s_low or "urinary tract" in s_low or "uti" in s_low: return "Clinic", "8. Infectious diseases", "8.6 Cystitis"
-    if "pneumonia" in s_low or "sepsis" in s_low or "skin & soft tissue" in s_low or "antimicrobial" in s_low or "infectious" in t_low:
+    if "skin & soft tissue" in s_low or "skin and soft tissue" in s_low or re.search(r'\bssti\b', s_low):
+        return "Clinic", "8. Infectious diseases", "8.8 Skin & soft tissue infections"
+    if "pneumonia" in s_low or "sepsis" in s_low or "antimicrobial" in s_low or "infectious" in t_low:
         return "Clinic", "8. Infectious diseases", "8.7 Pneumonia"
 
     if "headache" in s_low or "migraine" in s_low: return "Clinic", "9. Neurologic", "9.1 Headache (migraine, tension)"
@@ -519,6 +537,8 @@ def _normalize_single(topic_raw="", subtopic_raw="", track_raw="", category_raw=
     if "cinv" in s_low or "oncolog" in combo or "cancer" in s_low or "chemotherapy" in s_low:
         return "Clinic", "14. Oncologic", "14.1 CINV & Supportive Care"
 
+    if any(term in s_low for term in ("drug-induced kidney", "drug induced kidney", "drug-induced nephrotoxicity")):
+        return "Clinic", "15. Renal", "15.4 Drug-induced Kidney Disease"
     if "aki" in s_low or "acute kidney" in s_low: return "Clinic", "15. Renal", "15.1 Acute kidney injury"
     if "ckd" in s_low or "chronic kidney" in s_low: return "Clinic", "15. Renal", "15.2 Chronic kidney diseases"
     if "fluid" in s_low or "electrolyte" in s_low or "acid-base disorder" in s_low:
@@ -532,10 +552,11 @@ def _normalize_single(topic_raw="", subtopic_raw="", track_raw="", category_raw=
 def normalize_taxonomy(topic_raw="", subtopic_raw="", track_raw="", category_raw="", question_text=""):
     """Map single or multi-subtopic (separated by ';' or ', X.Y ') to canonical (track, topic, subtopic_str)."""
     sub = str(subtopic_raw or "").strip()
-    if sub and sub not in SUBTOPIC_TO_TRACK_TOPIC and (
-        ";" in sub or re.search(r",\s*(?=\d+\.\d+\s)", sub)
-    ):
-        parts = [p.strip() for p in re.split(r"\s*;\s*|\s*,\s*(?=\d+\.\d+\s)", sub) if p.strip()]
+    if sub and sub not in SUBTOPIC_TO_TRACK_TOPIC:
+        delimiter = r"\s*;\s*|\s*,\s*(?=\d+\.\d+\s)"
+        if "musculo" in f"{topic_raw} {category_raw}".lower():
+            delimiter += r"|\s*[/,]\s*(?=(?:OA|RA|Gout|Osteoporosis)\b)"
+        parts = [p.strip() for p in re.split(delimiter, sub, flags=re.IGNORECASE) if p.strip()]
         if len(parts) > 1:
             primary_trk, primary_grp = None, None
             norm_subs = []

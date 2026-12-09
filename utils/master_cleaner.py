@@ -2,7 +2,19 @@
 """
 utils/master_cleaner.py - Production-Grade Text Sanitizer, Image Filter & Topic Classifier for PLE-CC
 """
-import sys, re
+import re
+
+
+INTERNAL_TAGS = re.compile(
+    r'\[(?:RECONSTRUCTED|NEED_REVIEW|ย้ายไป|ย้ายจาก|RESOLVED|SOURCE\s*:|CASE|กรณีศึกษา|สถานการณ์|หมายเหตุ\s*:|VERIFIED|📷|HAS_IMAGE)[^\]]*\]',
+    re.IGNORECASE,
+)
+MATH_DELIMITERS = re.compile(r'(?<!\\)(\$\$(?:\\.|[^$])*?\$\$|\$(?:\\.|[^$\n])+\$)')
+MATH_ESCAPE_DAMAGE = re.compile(r'\t(?=ext\s*\{|(?:imes|heta|o)(?![a-zA-Z]))')
+
+
+def strip_internal_tags(text):
+    return INTERNAL_TAGS.sub('', text)
 
 def normalize_thai_sara_am(text):
     if not text:
@@ -14,9 +26,21 @@ def normalize_thai_sara_am(text):
     return t
 
 def clean_text_advanced(text, is_choice=False):
-    if not text:
+    if text is None or text == '':
         return ''
     t = str(text).strip()
+
+    # Keep TeX outside the legacy text, HTML and whitespace cleanup.
+    math = []
+    placeholder = '\ue000MATH'
+    while placeholder in t:
+        placeholder += '_'
+
+    def protect_formula(match):
+        math.append(MATH_ESCAPE_DAMAGE.sub(lambda _: r'\t', match.group()))
+        return f'{placeholder}{len(math) - 1}\ue001'
+
+    t = MATH_DELIMITERS.sub(protect_formula, t)
     
     # 0. Thai OCR syllable normalization
     t = normalize_thai_sara_am(t)
@@ -66,7 +90,7 @@ def clean_text_advanced(text, is_choice=False):
     t = re.sub(r'\(จำคำตอบไม่ได้[^\)]*\)', '', t)
     t = re.sub(r'\(จำตัวเลือกไม่ได้[^\)]*\)', '', t)
     t = re.sub(r'\(ข้อ\s*\d+\s*[-–]\s*\d+\)', '', t)
-    t = re.sub(r'\[(?:RECONSTRUCTED|NEED_REVIEW|ย้ายไป|ย้ายจาก|RESOLVED)[^\]]*\]\s*', '', t, flags=re.IGNORECASE)
+    t = strip_internal_tags(t)
     t = re.sub(r'\[ปี\s*\d{4}\]', '', t)
     t = re.sub(r'\[กลุ่มวิชา:\s*[^\]]+\]', '', t)
     t = re.sub(r'\[หมวดหมู่:\s*[^\]]+\]', '', t)
@@ -85,10 +109,8 @@ def clean_text_advanced(text, is_choice=False):
         t = re.sub(pat, '', t, flags=re.IGNORECASE)
 
     # 6.5 Remove Pharma Plus / เล่มม่วง / Book watermark leakage (Strictly prohibited on Web)
-    if 'PHARMA PLUS' in t.upper() or 'PHARMAPLUS' in t.upper():
-        t = re.split(r'PHARMA\s*PLUS(?:\s*INSTITUTE)?', t, flags=re.IGNORECASE)[0].strip()
     t = re.sub(r'เล่มม่วง\s*(?:\(Pharma\s*Plus\))?', '', t, flags=re.IGNORECASE)
-    t = re.sub(r'Pharma\s*Plus(?:\s*Fight\s*for\s*Pharmacy\s*License)?', '', t, flags=re.IGNORECASE)
+    t = re.sub(r'Pharma\s*Plus(?:\s*Institute|\s*Fight\s*for\s*Pharmacy\s*License)?', '', t, flags=re.IGNORECASE)
     t = re.sub(r'Fight\s*for\s*Pharmacy\s*License', '', t, flags=re.IGNORECASE)
     t = re.sub(r'[\s,;:·\.\-\|]+(?:aas|contest|mounter|consumer|ÉÉ?|v\s*X)+\b.*$', '', t, flags=re.IGNORECASE)
 
@@ -103,7 +125,7 @@ def clean_text_advanced(text, is_choice=False):
                 clean_lines.append(l)
         t = '\n'.join(clean_lines).strip()
         
-    return t
+    return re.sub(placeholder + r'(\d+)\ue001', lambda m: math[int(m[1])], t) if math else t
 
 def clean_image_field(val):
     if not val:
@@ -113,7 +135,7 @@ def clean_image_field(val):
         return ''
     if any(k in v for k in ['[รูปภาพ', 'รูปเฉลย', 'จำไม่ได้', 'ไม่มีรูป', 'ข้อสอบจริง']):
         return ''
-    if v.startswith(('http://', 'https://', 'images/', 'drive.google')):
+    if v.startswith(('http://', 'https://', 'images/', 'drive.google', 'data:image/')):
         return v
     if any(v.lower().endswith(ext) for ext in ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg']):
         return v
