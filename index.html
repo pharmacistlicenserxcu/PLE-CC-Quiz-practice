@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="294">
+  <meta name="quiz-app-version" content="295">
   <script>
     try { document.documentElement.dataset.fontScale = localStorage.getItem('ple_font_scale') || 'md'; }
     catch (_) {}
@@ -16102,15 +16102,22 @@ function onSetupTimerSelectChange() {
 
 
 
-function getStratifiedBalancedPool(categoriesList, targetTotal, examTypeFilter) {
+function getStratifiedBalancedPool(categoriesList, targetTotal, examTypeFilter, eligibleQuestions) {
   if (!categoriesList || !categoriesList.length) return [];
+  const eligible = eligibleQuestions && new Map(eligibleQuestions.map(q => [q.id, q]));
   const catClusters = {};
   let totalAvailable = 0;
 
   categoriesList.forEach(c => {
     let list = (allQuestionsMap[c.name] || []).slice();
     list = filterQuestionsByExamType(list, examTypeFilter);
-    const clusters = groupQuestionsIntoClusters(list);
+    if (eligible) list = list.flatMap(q => {
+      const match = eligible.get(q.id);
+      if (!match) return [];
+      eligible.delete(q.id);
+      return [match];
+    });
+    const clusters = groupQuestionsIntoClusters(list, { updateQuestions: false });
     for (let i = clusters.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [clusters[i], clusters[j]] = [clusters[j], clusters[i]];
@@ -16193,55 +16200,146 @@ function getStratifiedBalancedPool(categoriesList, targetTotal, examTypeFilter) 
 
   return selectedClusters.flatMap(cl => cl.questions);
 }
-function startConfiguredQuiz() {
+let examLaunchPending = false;
+const examRotationFallback = new Map();
 
-  const pool = getSetupFilteredPool();
+function examRotationStorageKey() {
+  const username = (currentUser?.username || 'anonymous').trim().toLowerCase();
+  return 'ple_exam_rotation_v1:' + username;
+}
 
-  if (!pool.length) {
-
-    alert('ไม่พบข้อสอบตามตัวกรองที่เลือก กรุณาเลือกหมวดหรือตัวกรองอื่น');
-
-    return;
-
+function examQuestionIdentity(q) {
+  const normal = value => String(value ?? '').normalize('NFC')
+    .replace(/<br\s*\/?>|<\/?(?:p|div)\b[^>]*>|&nbsp;/gi, ' ')
+    .replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+  // Match the same content even when the Sheet reorders rows or choices.
+  const content = JSON.stringify([
+    normal(q.caseContext || q.caseStem), normal(q.question), normal(q.questionImage),
+    (q.choices || []).map(normal).sort()
+  ]);
+  let low = 0x811c9dc5, high = 0x94d049bb;
+  for (let i = 0; i < content.length; i++) {
+    const value = content.charCodeAt(i);
+    low = Math.imul(low ^ value, 0x01000193);
+    high = Math.imul(high ^ value, 0x9e3779b1);
   }
+  const fingerprint = (low >>> 0).toString(36) + ':' + (high >>> 0).toString(36);
+  return { fingerprint, key: q.questionKey ? String(q.questionKey) : '' };
+}
 
+function readExamRotationRounds(key) {
+  if (examRotationFallback.has(key)) return examRotationFallback.get(key);
+  try {
+    const rounds = JSON.parse(localStorage.getItem(key) || '[]');
+    return Array.isArray(rounds) ? rounds.filter(Array.isArray).slice(-2) : [];
+  } catch (_) {
+    return [];
+  }
+}
 
+function saveExamRotationRound(key, rounds, questions) {
+  const next = [...rounds.slice(-1), questions.map(examQuestionIdentity)];
+  try {
+    localStorage.setItem(key, JSON.stringify(next));
+    examRotationFallback.delete(key);
+  } catch (_) {
+    examRotationFallback.set(key, next);
+    showToast('เบราว์เซอร์บันทึกประวัติการสุ่มไม่ได้ ระบบจะจำสองรอบล่าสุดในแท็บนี้');
+  }
+}
 
-  closeQuizSetupModal();
+function chooseExamRotationShortage(requested, fresh, available) {
+  const dialog = document.getElementById('examRotationDialog');
+  document.getElementById('examRotationMessage').textContent =
+    `เลือก ${requested.toLocaleString()} ข้อ จากตัวกรองนี้เหลือข้อที่ไม่เคยออกในสองรอบล่าสุด ${fresh.toLocaleString()} ข้อ`;
+  const fewer = document.getElementById('examRotationFewer');
+  fewer.hidden = fresh === 0;
+  fewer.textContent = `ทำ ${fresh.toLocaleString()} ข้อ`;
+  const repeat = document.getElementById('examRotationRepeat');
+  repeat.hidden = available === fresh;
+  repeat.textContent = `ยอมให้ซ้ำ แล้วทำ ${Math.min(requested, available).toLocaleString()} ข้อ`;
+  dialog.returnValue = 'filters';
+  dialog.showModal();
+  return new Promise(resolve => dialog.addEventListener('close', () => resolve(dialog.returnValue), { once: true }));
+}
 
+async function startExamWithRotation(pool, targetCount, pick, launch) {
+  if (examLaunchPending) return;
+  examLaunchPending = true;
+  const key = examRotationStorageKey();
+  try {
+    const seenContent = new Set(), seenKeys = new Set(), seenRows = new Set();
+    const entries = [];
+    for (const q of pool) {
+      const id = examQuestionIdentity(q);
+      if (seenContent.has(id.fingerprint) || (id.key && seenKeys.has(id.key)) || (q.id && seenRows.has(q.id))) continue;
+      seenContent.add(id.fingerprint);
+      if (id.key) seenKeys.add(id.key);
+      if (q.id) seenRows.add(q.id);
+      entries.push({ q: { ...q }, ...id });
+    }
+    if (!entries.length) return;
 
+    const requested = targetCount === Infinity ? entries.length : targetCount;
+    const begin = approval => {
+      const rounds = readExamRotationRounds(key);
+      const recent = rounds.flat().filter(Boolean);
+      const recentContent = new Set(recent.map(id => id.fingerprint));
+      const recentKeys = new Set(recent.map(id => id.key).filter(Boolean));
+      const fresh = [], repeats = [];
+      for (const item of entries) {
+        const seen = recentContent.has(item.fingerprint) || (item.key && recentKeys.has(item.key));
+        (seen ? repeats : fresh).push(item.q);
+      }
 
-  // Mode
+      if (fresh.length < requested) {
+        const shortage = { fresh: fresh.length, available: entries.length };
+        if (!approval || approval.fresh !== shortage.fresh || approval.available !== shortage.available) return shortage;
+      }
 
-  const chosenMode = document.getElementById('setupModeSelect').value;
+      const questions = fresh.length ? pick(fresh, Math.min(requested, fresh.length)) : [];
+      if (approval?.choice === 'repeat' && repeats.length && questions.length < requested) {
+        questions.push(...pick(repeats, Math.min(requested - questions.length, repeats.length), questions));
+      }
+      if (!questions.length) return { fresh: 0, available: entries.length };
+      launch(questions);
+      saveExamRotationRound(key, rounds, questions);
+      return null;
+    };
 
-  setAppQuizMode(chosenMode);
+    let approval = null;
+    do {
+      const shortage = navigator.locks?.request
+        ? await navigator.locks.request(key, () => begin(approval)) : begin(approval);
+      if (!shortage) return;
+      const choice = await chooseExamRotationShortage(requested, shortage.fresh, shortage.available);
+      approval = choice === 'fresh' || choice === 'repeat' ? { ...shortage, choice } : null;
+    } while (approval);
+  } catch (error) {
+    console.error('Could not start exam rotation', error);
+    showToast('เริ่มสอบไม่สำเร็จ กรุณาลองใหม่');
+  } finally {
+    examLaunchPending = false;
+  }
+}
 
-
-
-  // Question count & Stratified Sampling
-
-  const targetCount = (setupQuestionCount === 'all') ? pool.length : (parseInt(document.getElementById('setupCustomCountInput').value, 10) || pool.length);
-
-
-
+function pickConfiguredQuestions(pool, targetCount, { category, random, visCats, examType }) {
   let finalQuestions = [];
 
-  if (setupCategory === '__all__') {
+  if (category === '__all__') {
 
-    const visCats = getVisibleCategories();
 
-    finalQuestions = getStratifiedBalancedPool(visCats, targetCount, setupExamType);
+    finalQuestions = getStratifiedBalancedPool(visCats, targetCount, examType, pool);
 
   } else {
 
-    const poolClusters = groupQuestionsIntoClusters(pool);
+    const poolClusters = groupQuestionsIntoClusters(pool, { updateQuestions: false });
 
-    if (!setupIsRandom) {
+    if (!random) {
       poolClusters.sort((a, b) => compareQuestionsByNoteOrder(a.questions[0], b.questions[0]));
     }
 
-    if (setupIsRandom || setupQuestionCount !== 'all') {
+    if (random || targetCount < pool.length) {
 
       for (let i = poolClusters.length - 1; i > 0; i--) {
 
@@ -16294,76 +16392,48 @@ function startConfiguredQuiz() {
     }
 
     finalQuestions = pickedClusters.flatMap(c => c.questions);
-
   }
-
-  if (!setupIsRandom) {
-    finalQuestions = sortQuestionsClusterAwareByNote(finalQuestions);
-  }
-
-
-
-  // Timer Calculation
-
-  const timerOption = document.getElementById('setupTimerSelect').value;
-
-  let totalSeconds = 0;
-
-  if (chosenMode === 'exam') {
-
-    if (timerOption === 'auto') {
-
-      totalSeconds = Math.round(finalQuestions.length * 1.5 * 60);
-
-    } else if (timerOption !== '0') {
-
-      totalSeconds = parseInt(timerOption, 10) * 60;
-
-    }
-
-  } else {
-
-    // In practice mode, only set timer if user explicitly selected a duration > 0
-
-    if (timerOption !== 'auto' && timerOption !== '0') {
-
-      totalSeconds = parseInt(timerOption, 10) * 60;
-
-    }
-
-  }
-
-
-
-  // Title
-
-  let title = (setupCategory === '__all__') ? `รวมข้อสอบ (${finalQuestions.length} ข้อ)` : setupCategory;
-
-  if (setupSubtopic !== '__all__') title += ` · ${setupSubtopic}`;
-
-
-
-  // Hide subtopic dropdown row if custom setup was used
-
-  document.getElementById('quizSubtopicRow').style.display = 'none';
-
-
-
-  startQuizWithQuestions(finalQuestions, title);
-
-  if (totalSeconds > 0) {
-
-    startQuizCountdownTimer(totalSeconds);
-
-  } else {
-
-    stopQuizCountdownTimer();
-
-  }
-
+  return finalQuestions;
 }
 
+async function startConfiguredQuiz() {
+  const pool = getSetupFilteredPool();
+  if (!pool.length) {
+    alert('ไม่พบข้อสอบตามตัวกรองที่เลือก กรุณาเลือกหมวดหรือตัวกรองอื่น');
+    return;
+  }
 
+  const chosenMode = document.getElementById('setupModeSelect').value;
+  const timerOption = document.getElementById('setupTimerSelect').value;
+  const targetCount = setupQuestionCount === 'all' ? Infinity :
+    Math.max(1, parseInt(document.getElementById('setupCustomCountInput').value, 10) || pool.length);
+  const category = setupCategory;
+  const subtopic = setupSubtopic;
+  const settings = { category, random: setupIsRandom, visCats: getVisibleCategories(), examType: setupExamType };
+  const pick = (eligible, count) => pickConfiguredQuestions(eligible, count, settings);
+  const launch = questions => {
+    questions = groupQuestionsIntoClusters(questions).flatMap(cluster => cluster.questions);
+    if (!settings.random) questions = sortQuestionsClusterAwareByNote(questions);
+    closeQuizSetupModal();
+    setAppQuizMode(chosenMode);
+    const heading = category === '__all__' ? `รวมข้อสอบ (${questions.length} ข้อ)` : category;
+    const title = subtopic === '__all__' ? heading : `${heading} · ${subtopic}`;
+    document.getElementById('quizSubtopicRow').style.display = 'none';
+    startQuizWithQuestions(questions, title);
+    startConfiguredQuizTimer(timerOption, chosenMode, questions.length);
+  };
+
+  if (chosenMode === 'exam') await startExamWithRotation(pool, targetCount, pick, launch);
+  else launch(pick(pool, Math.min(targetCount, pool.length)));
+}
+
+function startConfiguredQuizTimer(timerOption, mode, count) {
+  const seconds = timerOption === 'auto'
+    ? (mode === 'exam' ? Math.round(count * 90) : 0)
+    : (parseInt(timerOption, 10) || 0) * 60;
+  if (seconds > 0) startQuizCountdownTimer(seconds);
+  else stopQuizCountdownTimer();
+}
 
 // ─── PLE-CC1 EXAM SIMULATION ENGINE (120 QUESTIONS / STRATIFIED) ───
 
@@ -18308,7 +18378,7 @@ function getEffectiveCaseGroupId(q) {
 
 
 
-function groupQuestionsIntoClusters(questions) {
+function groupQuestionsIntoClusters(questions, { updateQuestions = true } = {}) {
 
   if (!questions || !questions.length) return [];
 
@@ -18339,7 +18409,7 @@ function groupQuestionsIntoClusters(questions) {
 
     if (gid) {
 
-      if (!q.caseGroupId) q.caseGroupId = effCaseId;
+      if (updateQuestions && !q.caseGroupId) q.caseGroupId = effCaseId;
 
       // Auto-Split Safeguard: If a second Q1 arrives under the same gid, start an independent split cluster
 
@@ -18441,14 +18511,9 @@ function groupQuestionsIntoClusters(questions) {
 
       }
 
-      const total = c.questions.length;
-
-      c.questions.forEach((q, idx) => {
-
+      if (updateQuestions) c.questions.forEach((q, idx) => {
         q.caseOrder = idx + 1;
-
-        q.caseTotal = total;
-
+        q.caseTotal = c.questions.length;
       });
 
     }
@@ -18625,32 +18690,14 @@ function truncateClusterProportionally(clusterQuestions, maxAllowed, targetCount
 
 
 
-function sampleStratifiedFromTrack(targetTrack, targetCount, examTypeFilter, allowedSubtopics = null, excludedQuestionIds = null) {
+function sampleStratifiedFromTrack(pool, targetTrack, targetCount, usedQuestions) {
   if (targetCount <= 0) return [];
-  const trackCats = categories.filter(c => !isSystemCategory(c.name) && getCategoryTrack(c) === targetTrack);
-  if (!trackCats.length) return [];
-
-  let trackQs = [];
-  trackCats.forEach(c => {
-    let qs = (allQuestionsMap[c.name] || []).slice();
-    qs = filterQuestionsByExamSets(qs);
-    if (excludedQuestionIds && excludedQuestionIds.size > 0) {
-      qs = qs.filter(q => !excludedQuestionIds.has(q.id));
-    }
-    if (allowedSubtopics && allowedSubtopics.size > 0) {
-      qs = qs.filter(q => {
-        const subs = getQuestionSubtopics(q);
-        const subList = subs.length ? subs : [c.name];
-        return subList.some(s => allowedSubtopics.has(`${c.name}::${s}`) || allowedSubtopics.has(s) || allowedSubtopics.has(c.name));
-      });
-    }
-    trackQs.push(...qs);
-  });
+  const trackQs = pool.filter(q => getSimulationQuestionTrack(q) === targetTrack && !usedQuestions.has(q));
 
   if (!trackQs.length) return [];
 
   // Group into clusters FIRST across the entire track so cases stay intact!
-  const allClusters = groupQuestionsIntoClusters(trackQs);
+  const allClusters = groupQuestionsIntoClusters(trackQs, { updateQuestions: false });
 
   for (let i = allClusters.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -18735,208 +18782,190 @@ function sampleStratifiedFromTrack(targetTrack, targetCount, examTypeFilter, all
 
   return selectedClusters;
 }
-function executeSimulatedExam() {
-  try {
-  const totalCount = parseInt(document.getElementById('simTotalCount').value, 10) || 120;
-  const chosenMode = document.getElementById('simModeSelect').value;
-  const orderOption = document.getElementById('simOrderSelect')?.value || 'shuffle';
-  const timerOption = document.getElementById('simTimerSelect').value;
+function getSimulationQuestionTrack(q) {
+  const track = (q.track || '').toLowerCase();
+  if (track.includes('prod')) return 'product';
+  if (track.includes('sap')) return 'sap';
+  return 'clinic';
+}
 
-  const allowed = (selectedSimSubtopics && selectedSimSubtopics.size > 0) ? selectedSimSubtopics : null;
-  const isAllPreset = document.getElementById('simPresetAll') && document.getElementById('simPresetAll').classList.contains('active');
+function pickSimulationQuestions(pool, totalCount, proportions, alreadyPicked = []) {
+  if (totalCount >= pool.length) return pool.slice();
+  if (totalCount <= 0) return [];
 
-  const allMatching = [];
-  categories.filter(c => !isSystemCategory(c.name)).forEach(c => {
-    let qs = (allQuestionsMap[c.name] || []).slice();
-    qs = filterQuestionsByExamSets(qs);
-    if (allowed) {
-      qs = qs.filter(q => {
-        const subs = getQuestionSubtopics(q);
-        const subList = subs.length ? subs : [c.name];
-        return subList.some(s => allowed.has(`${c.name}::${s}`) || allowed.has(s) || allowed.has(c.name));
-      });
-    }
-    allMatching.push(...qs);
-  });
+  const goal = totalCount + alreadyPicked.length;
+  const clinicGoal = Math.round(proportions.clinic * goal / 100);
+  const productGoal = Math.min(goal - clinicGoal, Math.round(proportions.product * goal / 100));
+  const usedByTrack = { clinic: 0, product: 0, sap: 0 };
+  for (const q of alreadyPicked) usedByTrack[getSimulationQuestionTrack(q)]++;
+  const clinicNeeded = Math.max(0, clinicGoal - usedByTrack.clinic);
+  const productNeeded = Math.max(0, productGoal - usedByTrack.product);
+  const sapNeeded = Math.max(0, goal - clinicGoal - productGoal - usedByTrack.sap);
+  // If fresh questions already exceeded one quota, divide the remaining
+  // places across the other tracks without asking for extra repeats.
+  const scale = totalCount / (clinicNeeded + productNeeded + sapNeeded);
+  const cTarget = Math.round(clinicNeeded * scale);
+  const pTarget = Math.min(totalCount - cTarget, Math.round(productNeeded * scale));
+  const sTarget = totalCount - cTarget - pTarget;
 
-  if (!allMatching.length) {
-    alert('ไม่พบข้อสอบที่ตรงกับชุดที่เลือก กรุณาเลือกชุดข้อสอบอื่น หรือใช้ "ทั้งหมดในระบบ"');
-    return;
+  const allClusters = groupQuestionsIntoClusters(pool, { updateQuestions: false });
+  // Find multi-track INT clusters
+  const intClusters = allClusters.filter(c => c.caseType === 'INT' || (c.caseGroupId && c.caseGroupId.includes('_INT_')));
+
+  // Shuffle INT clusters
+  for (let i = intClusters.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [intClusters[i], intClusters[j]] = [intClusters[j], intClusters[i]];
   }
 
-  let finalClusters = [];
+  const selectedIntClusters = [];
+  const usedQuestions = new Set();
+  let currentCounts = { clinic: 0, product: 0, sap: 0 };
 
-  if (isAllPreset || totalCount >= allMatching.length) {
-    // Mode "ทุกข้อ": group into clusters, shuffle clusters, take all
-    const allClusters = groupQuestionsIntoClusters(allMatching);
-    for (let i = allClusters.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [allClusters[i], allClusters[j]] = [allClusters[j], allClusters[i]];
+  for (const ic of intClusters) {
+    if ((currentCounts.clinic + currentCounts.product + currentCounts.sap) >= totalCount) break;
+
+    const cC = ic.questions.filter(q => getSimulationQuestionTrack(q) === 'clinic').length;
+    const pC = ic.questions.filter(q => getSimulationQuestionTrack(q) === 'product').length;
+    const sC = ic.questions.filter(q => getSimulationQuestionTrack(q) === 'sap').length;
+
+    const remC = cTarget - currentCounts.clinic;
+    const remP = pTarget - currentCounts.product;
+    const remS = sTarget - currentCounts.sap;
+    const remTotal = totalCount - (currentCounts.clinic + currentCounts.product + currentCounts.sap);
+
+    if (remTotal <= 0) break;
+
+    // If whole INT cluster fits into remaining quotas
+    if (cC <= remC && pC <= remP && sC <= remS) {
+      selectedIntClusters.push(ic);
+      ic.questions.forEach(q => usedQuestions.add(q));
+      currentCounts.clinic += cC;
+      currentCounts.product += pC;
+      currentCounts.sap += sC;
+    } else if (remTotal < ic.questions.length && selectedIntClusters.length === 0 && totalCount <= 10) {
+      // User requested small target (e.g. 5 questions from a 6-question case)
+      return ic.questions.slice(0, remTotal);
     }
-    finalClusters = allClusters;
-  } else {
-    let cTarget = Math.round((simClinicPct / 100) * totalCount);
-    let pTarget = Math.round((simProductPct / 100) * totalCount);
-    let sTarget = Math.max(0, totalCount - cTarget - pTarget);
+  }
 
-    const allClusters = groupQuestionsIntoClusters(allMatching);
-    // Find multi-track INT clusters
-    const intClusters = allClusters.filter(c => c.caseType === 'INT' || (c.caseGroupId && c.caseGroupId.includes('_INT_')));
-    
-    // Shuffle INT clusters
-    for (let i = intClusters.length - 1; i > 0; i--) {
+  // Now sample remaining quotas for Clinic, Product, SAP from track categories
+  const remClinicTarget  = Math.max(0, cTarget - currentCounts.clinic);
+  const remProductTarget = Math.max(0, pTarget - currentCounts.product);
+  const remSapTarget     = Math.max(0, sTarget - currentCounts.sap);
+
+  const clinicClusters  = sampleStratifiedFromTrack(pool, 'clinic',  remClinicTarget,  usedQuestions);
+  const productClusters = sampleStratifiedFromTrack(pool, 'product', remProductTarget, usedQuestions);
+  const sapClusters     = sampleStratifiedFromTrack(pool, 'sap',     remSapTarget,     usedQuestions);
+
+  const finalClusters = [
+    ...selectedIntClusters,
+    ...clinicClusters,
+    ...productClusters,
+    ...sapClusters
+  ];
+
+  // Backfill deficit if any
+  let currentTotalSelected = finalClusters.reduce((sum, c) => sum + c.questions.length, 0);
+  if (currentTotalSelected < totalCount && currentTotalSelected < pool.length) {
+    finalClusters.forEach(c => c.questions.forEach(q => usedQuestions.add(q)));
+    const leftoverQs = pool.filter(q => !usedQuestions.has(q));
+    const leftoverClusters = groupQuestionsIntoClusters(leftoverQs, { updateQuestions: false });
+    for (let i = leftoverClusters.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [intClusters[i], intClusters[j]] = [intClusters[j], intClusters[i]];
+      [leftoverClusters[i], leftoverClusters[j]] = [leftoverClusters[j], leftoverClusters[i]];
     }
 
-    const selectedIntClusters = [];
-    const usedQuestionIds = new Set();
-    let currentCounts = { clinic: 0, product: 0, sap: 0 };
+    // Pass A: prefer whole clusters that fit remaining
+    const unpicked = [];
+    for (const lc of leftoverClusters) {
+      if (currentTotalSelected >= totalCount) break;
+      const rem = totalCount - currentTotalSelected;
+      if (lc.questions.length <= rem) {
+        finalClusters.push(lc);
+        currentTotalSelected += lc.questions.length;
+      } else {
+        unpicked.push(lc);
+      }
+    }
 
-    for (const ic of intClusters) {
-      if ((currentCounts.clinic + currentCounts.product + currentCounts.sap) >= totalCount) break;
-
-      const cC = ic.questions.filter(q => (q.track || '').toLowerCase().includes('clin')).length;
-      const pC = ic.questions.filter(q => (q.track || '').toLowerCase().includes('prod')).length;
-      const sC = ic.questions.filter(q => (q.track || '').toLowerCase().includes('sap')).length;
-
-      const remC = cTarget - currentCounts.clinic;
-      const remP = pTarget - currentCounts.product;
-      const remS = sTarget - currentCounts.sap;
-      const remTotal = totalCount - (currentCounts.clinic + currentCounts.product + currentCounts.sap);
-
-      if (remTotal <= 0) break;
-
-      // If whole INT cluster fits into remaining quotas
-      if (cC <= remC && pC <= remP && sC <= remS) {
-        selectedIntClusters.push(ic);
-        ic.questions.forEach(q => usedQuestionIds.add(q.id));
-        currentCounts.clinic += cC;
-        currentCounts.product += pC;
-        currentCounts.sap += sC;
-      } else if (remTotal < ic.questions.length && selectedIntClusters.length === 0 && totalCount <= 10) {
-        // User requested small target (e.g. 5 questions from a 6-question case)
-        const maxToTake = Math.min(remTotal, ic.questions.length);
-        const truncated = ic.questions.slice(0, maxToTake);
-        selectedIntClusters.push({
-          ...ic,
-          questions: truncated
+    // Pass B: if still deficit, cut sequentially to exact totalCount
+    if (currentTotalSelected < totalCount && unpicked.length > 0) {
+      for (const lc of unpicked) {
+        if (currentTotalSelected >= totalCount) break;
+        const rem = totalCount - currentTotalSelected;
+        const slicedQs = lc.questions.slice(0, rem);
+        finalClusters.push({
+          ...lc,
+          questions: slicedQs
         });
-        truncated.forEach(q => {
-          usedQuestionIds.add(q.id);
-          const trk = (q.track || '').toLowerCase();
-          if (trk.includes('clin')) currentCounts.clinic++;
-          else if (trk.includes('prod')) currentCounts.product++;
-          else if (trk.includes('sap')) currentCounts.sap++;
-        });
+        currentTotalSelected += slicedQs.length;
         break;
       }
     }
-
-    // Now sample remaining quotas for Clinic, Product, SAP from track categories
-    const remClinicTarget  = Math.max(0, cTarget - currentCounts.clinic);
-    const remProductTarget = Math.max(0, pTarget - currentCounts.product);
-    const remSapTarget     = Math.max(0, sTarget - currentCounts.sap);
-
-    const clinicClusters  = sampleStratifiedFromTrack('clinic',  remClinicTarget,  'all', allowed, usedQuestionIds);
-    const productClusters = sampleStratifiedFromTrack('product', remProductTarget, 'all', allowed, usedQuestionIds);
-    const sapClusters     = sampleStratifiedFromTrack('sap',     remSapTarget,     'all', allowed, usedQuestionIds);
-
-    finalClusters = [
-      ...selectedIntClusters,
-      ...clinicClusters,
-      ...productClusters,
-      ...sapClusters
-    ];
-
-    // Backfill deficit if any
-    let currentTotalSelected = finalClusters.reduce((sum, c) => sum + c.questions.length, 0);
-    if (currentTotalSelected < totalCount && currentTotalSelected < allMatching.length) {
-      finalClusters.forEach(c => c.questions.forEach(q => usedQuestionIds.add(q.id)));
-      const leftoverQs = allMatching.filter(q => !usedQuestionIds.has(q.id));
-      const leftoverClusters = groupQuestionsIntoClusters(leftoverQs);
-      for (let i = leftoverClusters.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [leftoverClusters[i], leftoverClusters[j]] = [leftoverClusters[j], leftoverClusters[i]];
-      }
-
-      // Pass A: prefer whole clusters that fit remaining
-      const unpicked = [];
-      for (const lc of leftoverClusters) {
-        if (currentTotalSelected >= totalCount) break;
-        const rem = totalCount - currentTotalSelected;
-        if (lc.questions.length <= rem) {
-          finalClusters.push(lc);
-          currentTotalSelected += lc.questions.length;
-        } else {
-          unpicked.push(lc);
-        }
-      }
-
-      // Pass B: if still deficit, cut sequentially to exact totalCount
-      if (currentTotalSelected < totalCount && unpicked.length > 0) {
-        for (const lc of unpicked) {
-          if (currentTotalSelected >= totalCount) break;
-          const rem = totalCount - currentTotalSelected;
-          const slicedQs = lc.questions.slice(0, rem);
-          finalClusters.push({
-            ...lc,
-            questions: slicedQs
-          });
-          currentTotalSelected += slicedQs.length;
-          break;
-        }
-      }
-    }
   }
 
-  let combined = [];
-  if (orderOption === 'original') {
-    combined = finalClusters.flatMap(c => c.questions).sort((a, b) => {
-      const ordA = getOriginalQuestionOrder(a);
-      const ordB = getOriginalQuestionOrder(b);
-      if (ordA !== ordB) return ordA - ordB;
-      const cgA = String(a.caseGroupId || '');
-      const cgB = String(b.caseGroupId || '');
-      if (cgA !== cgB) return cgA.localeCompare(cgB);
-      if ((a.caseOrder || 0) !== (b.caseOrder || 0)) return (a.caseOrder || 0) - (b.caseOrder || 0);
-      return (a.itemNo || 0) - (b.itemNo || 0);
-    });
+  return finalClusters.flatMap(c => c.questions);
+}
+
+function orderSimulationQuestions(questions, order) {
+  const clusters = groupQuestionsIntoClusters(questions);
+  if (order === 'original') {
+    clusters.sort((a, b) => getOriginalQuestionOrder(a.questions[0]) - getOriginalQuestionOrder(b.questions[0])
+      || compareQuestionsByNoteOrder(a.questions[0], b.questions[0]));
   } else {
-    // Shuffle clusters (keeping subquestions inside each cluster strictly consecutive!)
-    for (let i = finalClusters.length - 1; i > 0; i--) {
+    for (let i = clusters.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
-      [finalClusters[i], finalClusters[j]] = [finalClusters[j], finalClusters[i]];
+      [clusters[i], clusters[j]] = [clusters[j], clusters[i]];
     }
-    combined = finalClusters.flatMap(c => c.questions);
   }
-  if (combined.length > totalCount) {
-    combined = combined.slice(0, totalCount);
-  }
+  return clusters.flatMap(c => c.questions);
+}
 
-  closeSimExamPanel();
-  setAppQuizMode(chosenMode);
+async function executeSimulatedExam() {
+  try {
+    const all = document.getElementById('simPresetAll')?.classList.contains('active');
+    const target = all ? Infinity : Math.max(1, parseInt(document.getElementById('simTotalCount').value, 10) || 120);
+    const chosenMode = document.getElementById('simModeSelect').value;
+    const order = document.getElementById('simOrderSelect')?.value || 'shuffle';
+    const timer = document.getElementById('simTimerSelect').value;
+    const proportions = { clinic: simClinicPct, product: simProductPct, sap: simSapPct };
+    const allowed = (selectedSimSubtopics && selectedSimSubtopics.size > 0) ? selectedSimSubtopics : null;
 
-  let totalSeconds = 0;
-  if (timerOption === 'auto') {
-    totalSeconds = Math.round(combined.length * 1.5 * 60);
-  } else if (timerOption !== '0') {
-    totalSeconds = parseInt(timerOption, 10) * 60;
-  }
+    const allMatching = [];
+    categories.filter(c => !isSystemCategory(c.name)).forEach(c => {
+      let qs = (allQuestionsMap[c.name] || []).slice();
+      qs = filterQuestionsByExamSets(qs);
+      if (allowed) {
+        qs = qs.filter(q => {
+          const subs = getQuestionSubtopics(q);
+          const subList = subs.length ? subs : [c.name];
+          return subList.some(s => allowed.has(`${c.name}::${s}`) || allowed.has(s) || allowed.has(c.name));
+        });
+      }
+      allMatching.push(...qs);
+    });
 
-  const title = `⏱️ จำลองสอบจริง PLE-CC1 (${combined.length} ข้อ)`;
-  const subRow = document.getElementById('quizSubtopicRow');
-  if (subRow) subRow.style.display = 'none';
+    if (!allMatching.length) {
+      alert('ไม่พบข้อสอบที่ตรงกับชุดที่เลือก กรุณาเลือกชุดข้อสอบอื่น หรือใช้ "ทั้งหมดในระบบ"');
+      return;
+    }
 
-  startQuizWithQuestions(combined, title);
-  if (totalSeconds > 0) {
-    startQuizCountdownTimer(totalSeconds);
-  } else {
-    stopQuizCountdownTimer();
-  }
+    const pick = (pool, count, alreadyPicked) => pickSimulationQuestions(pool, count, proportions, alreadyPicked);
+    const launch = questions => {
+      const combined = orderSimulationQuestions(questions, order);
+      closeSimExamPanel();
+      setAppQuizMode(chosenMode);
+      document.getElementById('quizSubtopicRow').style.display = 'none';
+      startQuizWithQuestions(combined, `⏱️ จำลองสอบจริง PLE-CC1 (${combined.length} ข้อ)`);
+      startConfiguredQuizTimer(timer, 'exam', combined.length);
+    };
+
+    if (chosenMode === 'exam') await startExamWithRotation(allMatching, target, pick, launch);
+    else launch(pick(allMatching, Math.min(target, allMatching.length)));
   } catch (err) {
     console.error('executeSimulatedExam error:', err);
-    if (typeof showToast === 'function') showToast('⚠️ เกิดข้อผิดพลาดในการสร้างชุดข้อสอบ กรุณาลองใหม่');
+    showToast('⚠️ เกิดข้อผิดพลาดในการสร้างชุดข้อสอบ กรุณาลองใหม่');
   }
 }
 function enterQuizCategory(catName) {
@@ -23090,7 +23119,7 @@ const CODE_TO_CHOICE = {
 
 
 window.addEventListener('keydown', (e) => {
-  if (document.getElementById('imgLightboxModal')?.open || document.getElementById('battlePokedexModal')?.open) return;
+  if (document.querySelector('#imgLightboxModal[open], #battlePokedexModal[open], #examRotationDialog[open]')) return;
   if ((e.key === 'Enter' || e.code === 'Space') && e.target.closest?.('#quizBattleArena button')) return;
 
   const tag = (e.target.tagName || '').toLowerCase();
@@ -29560,6 +29589,15 @@ updateDbTimestampUI();
     <button type="button" class="result-action" onclick="this.closest('dialog').close(); openExamMap()">กลับไปตรวจ</button>
     <button type="button" class="result-action result-action-primary" onclick="finishSimulatedExam()">ยืนยันส่งข้อสอบ</button>
   </div>
+</dialog>
+<dialog id="examRotationDialog" class="question-map-dialog" aria-labelledby="examRotationTitle" aria-describedby="examRotationMessage">
+  <h2 id="examRotationTitle">ข้อใหม่ไม่พอตามจำนวนที่เลือก</h2>
+  <p id="examRotationMessage"></p>
+  <form method="dialog" class="result-actions">
+    <button type="submit" class="result-action result-action-primary" value="fresh" id="examRotationFewer"></button>
+    <button type="submit" class="result-action" value="filters" autofocus>กลับไปปรับตัวกรอง</button>
+    <button type="submit" class="result-action" value="repeat" id="examRotationRepeat"></button>
+  </form>
 </dialog>
 <dialog id="examNavPalette" class="question-map-dialog" aria-labelledby="examMapTitle">
   <header>
