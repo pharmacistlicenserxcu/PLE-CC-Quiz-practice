@@ -1,4 +1,4 @@
-async function sendQuestionAdminRequest(payload) {
+async function sendQuestionAdminRequest(payload, { signal } = {}) {
   const login = pokemonCloudLogin();
   if (!login || !isUserAllowedAdmin(login.username)) throw Error('กรุณาเข้าสู่ระบบ Cloud ด้วยบัญชี Admin');
   const id = String(payload.questionId || payload.sourceQuestionId || '');
@@ -6,7 +6,7 @@ async function sendQuestionAdminRequest(payload) {
   const original = (allQuestionsMap[category] || []).find(q=>String(q.id) === id)
     || (id && Object.values(allQuestionsMap).flat().find(q=>String(q.id) === id));
   const response = await fetch(window.QUIZ_GAS_WEBAPP_URL, {
-    method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'}, cache:'no-store',
+    method:'POST', headers:{'Content-Type':'text/plain;charset=UTF-8'}, cache:'no-store', signal,
     body:JSON.stringify({expectedQuestion:original?.question, expectedStem:original?.caseStem,
       expectedItem:original?.itemNo, expectedChoices:original?.choices, ...payload,
       username:login.username, token:login.token})

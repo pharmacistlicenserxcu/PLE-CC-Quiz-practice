@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v292';
+const CACHE_NAME = 'ple-cc-quiz-practice-v293';
 const CACHE_PREFIX = 'ple-cc-quiz-practice-v';
 const APP_VERSION = CACHE_NAME.slice(CACHE_PREFIX.length);
 const MEDIA_CACHE = 'ple-cc-quiz-media-v1';
@@ -13,7 +13,7 @@ const CORE_ASSETS = [
   './assets/pokemon-mode.css',
   './assets/pokemon-mode.js',
   './assets/pokemon-evolution.js',
-  './assets/question-history.js',
+  './assets/question-history.js?v=293',
   './assets/pokemon-cloud.js',
   './images/countdown/countdown_data.json',
   './images/countdown/countdown_t02.png',

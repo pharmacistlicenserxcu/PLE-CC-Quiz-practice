@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="291">
+  <meta name="quiz-app-version" content="293">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 
@@ -4135,6 +4135,18 @@
     }
 
 
+
+    .paper-edit-sync {
+      margin: 10px 0;
+      padding: 8px 12px;
+      background: #f1f5f9;
+      color: #334155;
+      border-radius: 6px;
+    }
+    .paper-edit-sync[hidden], .paper-edit-sync button[hidden] { display: none; }
+    .paper-edit-sync p { margin: 0; }
+    .paper-edit-sync button { margin-top: 6px; }
+    #btnDeletePaperQuestion:disabled { opacity: .5; cursor: not-allowed !important; }
 
     .paper-footer {
 
@@ -12061,6 +12073,10 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 
 
 
+      <div class="paper-edit-sync" id="paperEditorSync" hidden>
+        <p id="paperEditorSyncMessage" role="status"></p>
+        <button type="button" class="back-home-btn" id="paperEditorSyncAction" hidden></button>
+      </div>
       <!-- Hidden ID Field -->
 
       <input type="hidden" id="peQuestionIdHidden" value="">
@@ -24022,6 +24038,7 @@ function processUploadedImage(file, type) {
 
 
 
+  const request = paperEditorLoadId;
   const reader = new FileReader();
 
   reader.onload = function(e) {
@@ -24033,6 +24050,7 @@ function processUploadedImage(file, type) {
     const img = new Image();
 
     img.onload = function() {
+      if (request !== paperEditorLoadId) return;
 
       const canvas = document.createElement('canvas');
 
@@ -24118,9 +24136,8 @@ function setupPaperPasteZones() {
 
     const input = document.getElementById(type === 'question' ? 'peQuestionImgInput' : 'peAnswerImgInput');
 
-    if (!zone) return;
-
-
+    if (!zone || zone.dataset.paperPasteBound) return;
+    zone.dataset.paperPasteBound = 'true';
 
     // Paste handler on zone
 
@@ -24444,7 +24461,7 @@ function resetPaperEditorSaveButtonUI() {
 
   if (saveBtn) {
 
-    saveBtn.disabled = false;
+    saveBtn.disabled = paperEditorSyncBlocked;
 
     saveBtn.innerHTML = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><span id="btnSavePaperEditorText">💾 บันทึก & ซิงค์ลง Google Sheet</span>`;
 
@@ -24491,9 +24508,6 @@ function refreshAppViewsAfterQuestionEdit() {
 
 
 function openPaperEditorForNewQuestion(defaultCat, insertCtx = null) {
-  ++paperEditorLoadId;
-  document.getElementById("paperEditorConflict").hidden = true;
-
   if (!isUserAllowedAdmin(currentUser?.username)) {
 
     showToast('⚠️ สิทธิ์ Admin เท่านั้นที่สามารถเพิ่มข้อสอบได้');
@@ -24502,6 +24516,10 @@ function openPaperEditorForNewQuestion(defaultCat, insertCtx = null) {
 
   }
 
+  ++paperEditorLoadId;
+  paperEditorFetch?.abort();
+  setPaperEditorSync();
+  document.getElementById('paperEditorConflict').hidden = true;
   window._paperEditorInsertContext = insertCtx || null;
 
   currentEditingQuestion = null;
@@ -24713,22 +24731,103 @@ function openPaperEditorForNewQuestion(defaultCat, insertCtx = null) {
 
 
 let paperEditorLoadId = 0;
+let paperEditorFetch = null;
+let paperEditorSyncBlocked = false;
 
-async function loadPaperEditorQuestion(q) {
-  const request = ++paperEditorLoadId;
+function setPaperEditorSync(message = '', actionLabel = '', action = null) {
+  paperEditorSyncBlocked = !!message;
+  const panel = document.getElementById('paperEditorSync');
+  document.getElementById('paperEditorSyncMessage').textContent = message;
+  panel.hidden = !message;
+  const button = document.getElementById('paperEditorSyncAction');
+  button.hidden = !action;
+  button.textContent = actionLabel;
+  button.onclick = action;
+  document.getElementById('btnSavePaperEditor').disabled = paperEditorSyncBlocked;
+  document.getElementById('btnDeletePaperQuestion').disabled = paperEditorSyncBlocked;
+}
+
+function paperEditorFieldValues() {
+  const modal = document.getElementById('adminPaperEditorModal');
+  const fields = modal.querySelectorAll('input:not([type=file]):not(#peQuestionIdHidden), textarea, select');
+  return new Map(Array.from(fields, field => [field, field.type === 'checkbox' ? field.checked : field.value]));
+}
+
+function loadPaperEditorQuestion(q) {
+  ++paperEditorLoadId;
+  window._paperEditorInsertContext = null;
+  document.getElementById('paperEditorConflict').hidden = true;
+  setPaperEditorSync('กำลังตรวจข้อมูลล่าสุดจาก Google Sheets เริ่มแก้ไขได้ระหว่างรอ');
+  openPaperEditorModal(q);
+  refreshPaperEditorQuestion(q, paperEditorFieldValues());
+}
+
+async function refreshPaperEditorQuestion(q, baseline) {
+  paperEditorFetch?.abort();
+  const controller = new AbortController();
+  paperEditorFetch = controller;
+  const request = paperEditorLoadId;
+  const modal = document.getElementById('adminPaperEditorModal');
+  const isCurrent = () => request === paperEditorLoadId && controller === paperEditorFetch && modal.classList.contains('show');
+  const timeout = setTimeout(() => controller.abort(), 40000);
+  setPaperEditorSync('กำลังตรวจข้อมูลล่าสุดจาก Google Sheets เริ่มแก้ไขได้ระหว่างรอ');
   try {
-    showToast('กำลังโหลดข้อสอบล่าสุดจาก Google Sheet…');
     const { question } = await sendQuestionAdminRequest({
       action: 'readQuestionForEdit', questionId: q.id, questionKey: q.questionKey,
       expectedQuestion: q.question, expectedStem: q.caseStem, expectedItem: q.itemNo,
       expectedChoices: q.choices
-    });
-    if (request !== paperEditorLoadId) return;
+    }, { signal: controller.signal });
+    if (!isCurrent()) return;
+    if (!question?.questionKey || !question.revision) throw new Error('ชีตยังส่งข้อมูลยืนยันของข้อนี้มาไม่ครบ');
+
+    const draft = paperEditorFieldValues();
+    const focused = document.activeElement;
+    const caret = draft.has(focused) && focused.selectionStart != null
+      ? [focused.selectionStart, focused.selectionEnd] : null;
+    const scroll = modal.scrollTop;
     q.questionKey = question.questionKey;
-    document.getElementById('paperEditorConflict').hidden = true;
-    openPaperEditorModal(question);
+    openPaperEditorModal(question, true);
+    const latest = paperEditorFieldValues();
+    let overlaps = false;
+    for (const [field, value] of draft) {
+      if (value === baseline.get(field)) continue;
+      const remote = latest.get(field);
+      overlaps ||= remote !== baseline.get(field) && remote !== value;
+      if (field.type === 'checkbox') field.checked = value;
+      else if (field.id === 'peExamTypeSelect') populatePaperExamTypeSelect(value);
+      else field.value = value;
+    }
+    // Check related fields together when the correct answer or the order of choices changes.
+    const answerFields = Array.from(draft.keys()).filter(field => /^pe(?:ChoiceInput_|CorrectAnswerInput)/.test(field.id));
+    overlaps ||= answerFields.some(field => draft.get(field) !== baseline.get(field))
+      && answerFields.some(field => latest.get(field) !== baseline.get(field) && latest.get(field) !== draft.get(field));
+
+    togglePaperCaseFields(document.getElementById('peIsCaseClusterCheckbox').checked);
+    selectPaperAnswer(document.getElementById('peCorrectAnswerInput').value);
+    onPeCategoryChanged(document.getElementById('peCategorySelect').value);
+    updatePaperImagePreview('question');
+    updatePaperImagePreview('answer');
+    if (caret && focused === document.activeElement) focused.setSelectionRange(...caret);
+
+    if (overlaps) {
+      setPaperEditorSync('ข้อมูลในชีตต่างจากร่างที่กำลังแก้ กรุณาตรวจเทียบก่อนบันทึก', 'ใช้ร่างที่แก้ไว้', () => {
+        if (confirm('ใช้ค่าที่แก้ไว้ในฟอร์มนี้สำหรับช่องที่คุณแก้หรือไม่?')) {
+          document.getElementById('paperEditorConflict').hidden = true;
+          setPaperEditorSync();
+        }
+      });
+      document.getElementById('paperEditorConflict').hidden = false;
+    } else {
+      setPaperEditorSync();
+    }
+    modal.scrollTop = scroll;
   } catch (error) {
-    if (request === paperEditorLoadId) showToast(error.message);
+    if (!isCurrent()) return;
+    const message = controller.signal.aborted ? 'Google Sheets ใช้เวลาตอบกลับนาน' : error.message;
+    setPaperEditorSync(message || 'ตรวจข้อมูลล่าสุดไม่สำเร็จ', 'ลองใหม่', () => refreshPaperEditorQuestion(q, baseline));
+  } finally {
+    clearTimeout(timeout);
+    if (paperEditorFetch === controller) paperEditorFetch = null;
   }
 }
 
@@ -24753,7 +24852,9 @@ async function previewLatestPaperQuestion() {
     preview.hidden = false;
     document.getElementById('paperEditorUseLatest').onclick = () => {
       if (!confirm('เปิดเวอร์ชันล่าสุดแทนข้อความที่พิมพ์ไว้ในฟอร์มนี้หรือไม่?')) return;
+      if (!question.questionKey || !question.revision) return;
       document.getElementById('paperEditorConflict').hidden = true;
+      setPaperEditorSync();
       openPaperEditorModal(question);
     };
     document.getElementById('paperEditorUseLatest').hidden = false;
@@ -24762,7 +24863,7 @@ async function previewLatestPaperQuestion() {
   }
 }
 
-function openPaperEditorModal(q) {
+function openPaperEditorModal(q, preservePosition = false) {
 
   if (!q) return;
 
@@ -24888,7 +24989,7 @@ function openPaperEditorModal(q) {
 
     for (let i = 1; i <= 5; i++) {
 
-      const val = choices[i - 1] || '';
+      const val = choices[i - 1] ?? '';
 
       const choiceInput = document.getElementById('peChoiceInput_' + i);
 
@@ -25004,20 +25105,11 @@ function openPaperEditorModal(q) {
 
 
 
-    // Show modal
-
     const modal = document.getElementById('adminPaperEditorModal');
-
     if (modal) {
-
       modal.classList.add('show');
-
-      const paperSheet = modal.querySelector('.exam-paper-sheet');
-
-      if (paperSheet) paperSheet.scrollTop = 0;
-
+      if (!preservePosition) modal.scrollTop = 0;
     }
-
   } catch (err) {
 
     console.error('Error opening paper editor modal:', err);
@@ -25032,6 +25124,8 @@ function openPaperEditorModal(q) {
 
 function closePaperEditorModal() {
   ++paperEditorLoadId;
+  paperEditorFetch?.abort();
+  setPaperEditorSync();
 
   const modal = document.getElementById('adminPaperEditorModal');
 
@@ -25046,6 +25140,7 @@ function closePaperEditorModal() {
 
 
 async function deleteCurrentPaperQuestion() {
+  if (paperEditorSyncBlocked) return;
 
   if (!isUserAllowedAdmin(currentUser?.username)) {
 
@@ -25205,6 +25300,7 @@ async function deleteCurrentPaperQuestion() {
 
 
 async function savePaperEditorData() {
+  if (paperEditorSyncBlocked) return;
 
   if (!isUserAllowedAdmin(currentUser?.username)) {
 
@@ -29555,7 +29651,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') saveSimulatedExam();
 });
 </script>
-<script src="assets/question-history.js"></script>
+<script src="assets/question-history.js?v=293"></script>
 <script src="assets/pokemon-cloud.js"></script>
 <script src="assets/pokemon-mode.js"></script>
 <script src="assets/pokemon-evolution.js"></script>
