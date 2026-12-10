@@ -683,13 +683,12 @@ function doPost(e) {
   }
 }
 
-function writeQuestion_(data) {
+function writeQuestion_(data, editRow = null) {
   const action = data.action;
     // ════════════════════════════════════════════════════════════════════════
     // ✏️ อัปเดตและแก้ไขข้อสอบแบบ Real-time (Admin Only) พร้อม Audit Trail
     // ════════════════════════════════════════════════════════════════════════
     if (action === 'updateQuestion') {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
       const qId = String(data.questionId || '').trim();
       if (!qId || !qId.includes('::')) {
         return jsonResponse_({ success: false, error: 'Question ID รูปแบบไม่ถูกต้อง (ต้องมี SheetName::Row)' });
@@ -703,12 +702,12 @@ function writeQuestion_(data) {
         return jsonResponse_({ success: false, error: 'เลขแถวไม่ถูกต้อง (ต้องเป็นแถวที่ 3 ขึ้นไป): ' + rowNum });
       }
 
-      const targetSheet = findSheetSafely_(ss, sheetName);
+      const targetSheet = editRow?.sheet || findSheetSafely_(SpreadsheetApp.getActiveSpreadsheet(), sheetName);
       if (!targetSheet) {
         return jsonResponse_({ success: false, error: 'ไม่พบชีตเป้าหมาย: ' + sheetName });
       }
 
-      const colMap = resolveSheetColumnMap_(targetSheet);
+      const colMap = editRow?.map || resolveSheetColumnMap_(targetSheet);
       const newCaseContext = String(data.caseContext || data.caseStem || '').replace(/\*\*/g, '').trim();
       const newQuestion = String(data.question || '').replace(/\*\*/g, '').trim();
       const newAns = parseInt(data.correctAnswer != null ? data.correctAnswer : data.answer, 10) || 1;
@@ -764,7 +763,7 @@ function writeQuestion_(data) {
         caseId: caseId
       };
 
-      applyUpdatesToRowValues_(targetSheet, rowNum, colMap, updates);
+      applyUpdatesToRowValues_(targetSheet, rowNum, colMap, updates, editRow);
 
       if (!data.keepQuestionImage && colMap.imgQ) {
         try { targetSheet.getRange(rowNum, colMap.imgQ).setNote(qImg); } catch(e) {}
@@ -1439,11 +1438,11 @@ function buildRowArrayForSheet_(colMap, data) {
   return row;
 }
 
-function applyUpdatesToRowValues_(targetSheet, rowNum, colMap, updates) {
-  const lastCol = Math.max(19, targetSheet.getLastColumn());
-  const range = targetSheet.getRange(rowNum, 1, 1, lastCol);
-  const formulas = range.getFormulas()[0];
-  const existingRow = range.getValues()[0].map((value, index) => formulas[index] || value);
+function applyUpdatesToRowValues_(targetSheet, rowNum, colMap, updates, editRow = null) {
+  const range = editRow?.range || targetSheet.getRange(rowNum, 1, 1, Math.max(19, targetSheet.getLastColumn()));
+  const formulas = editRow?.cells.formulas || range.getFormulas()[0];
+  const values = editRow?.cells.values || range.getValues()[0];
+  const existingRow = values.map((value, index) => formulas[index] || value);
 
   if (updates.itemNo != null && updates.itemNo !== '') existingRow[0] = updates.itemNo;
   if (colMap.caseContext && colMap.caseContext > 0 && updates.caseContext !== undefined) {
@@ -1473,7 +1472,7 @@ function applyUpdatesToRowValues_(targetSheet, rowNum, colMap, updates) {
   if (colMap.examYear && colMap.examYear > 0 && updates.examYear !== undefined) existingRow[colMap.examYear - 1] = updates.examYear;
   if (colMap.caseId && colMap.caseId > 0 && updates.caseId !== undefined) existingRow[colMap.caseId - 1] = updates.caseId;
 
-  targetSheet.getRange(rowNum, 1, 1, existingRow.length).setValues([existingRow]);
+  range.setValues([existingRow]);
 }
 
 function findSheetSafely_(ss, sheetName) {

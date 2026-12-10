@@ -13,10 +13,13 @@ function questionAdmin_(data) {
     let log = book.getSheetByName('Question History');
     if (!log) {
       log = book.insertSheet('Question History');
-      log.appendRow(['Event','Time','Editor','Action','UUID','Category','Before','After','Revision','Status','Undo of']);
+      log.appendRow(['Event','Time','Editor','Action','UUID','Category','Before','After','Revision','Status','Undo of','Before snapshot','After snapshot']);
       log.setFrozenRows(1);
     }
-    const events = log.getDataRange().getValues().slice(1);
+    // Saving a question does not need to load the existing history.
+    const needsHistory = ['questionHistory', 'questionHistoryDetail', 'undoQuestion'].includes(data.action);
+    const last = needsHistory ? log.getLastRow() : 0;
+    const events = last > 1 ? log.getRange(2, 1, last - 1, 11).getValues() : [];
     if (data.action === 'questionHistory') {
       const latest = new Map(events.map(e=>[e[4],e[0]]));
       const matching = events.reverse().filter(e => e.slice(0,8).join(' ').toLowerCase().includes(String(data.search || '').toLowerCase()));
@@ -24,32 +27,56 @@ function questionAdmin_(data) {
       return {success:true,total:matching.length,rows:matching.slice(offset,offset+25).map(e=>[...e.slice(0,11),latest.get(e[4])===e[0] && e[9]==="done" && ["deleteQuestion","updateQuestion"].includes(e[3])])};
     }
     if (data.action === 'questionHistoryDetail') {
-      const event = events.find(row=>row[0]===data.event);
-      if (!event) throw Error('ไม่พบรายการ');
-      return {success:true,before:readQuestionSnapshot_(book,'Snapshot '+event[0]),after:readQuestionSnapshot_(book,'After '+event[0])};
+      const index = events.findIndex(row => row[0] === data.event);
+      if (index < 0) throw Error('ไม่พบรายการ');
+      const [before, after] = readPackedQuestionEvent_(log, index + 2);
+      return {
+        success: true,
+        before: before ? questionSnapshotDetails_(before) : readQuestionSnapshot_(book, 'Snapshot ' + data.event),
+        after: after ? questionSnapshotDetails_(after) : readQuestionSnapshot_(book, 'After ' + data.event)
+      };
     }
     if (data.action === 'undoQuestion') {
-      const e = events.find(r => r[0] === data.event);
-      if (!e || !['updateQuestion','deleteQuestion'].includes(e[3]) || e[9] !== 'done' ||
-          events.filter(r=>r[4]===e[4]).pop()[0] !== e[0]) throw Error('รายการนี้ถูกเปลี่ยนต่อแล้ว');
-      const current = locateQuestion_(db,e[4]);
-      if (!current || current.getSheet().getName() !== e[5] || digestQuestion_(current) !== e[8]) throw Error('ข้อมูลเปลี่ยนแล้ว กรุณาตรวจสอบอีกครั้ง');
-      const saved = book.getSheetByName('Snapshot '+e[0]);
-      if (!saved) throw Error('ไม่พบสำเนาสำหรับกู้คืน');
-      const event = beginQuestionEvent_(log,book,current,user,data.action,e[4],e[0]);
-      const tmp = saved.copyTo(db);
-      try {
-        const width = saved.getLastColumn();
-        tmp.getRange(2,1,1,width).copyTo(current.getCell(1,1));
-        const formulas = saved.getRange(3,1,1,width).getNotes()[0];
-        formulas.forEach((f,i)=>{ if (f) current.getCell(1,i+1).setFormula(f); });
+      const index = events.findIndex(row => row[0] === data.event);
+      const e = events[index];
+      if (!e || !['updateQuestion','deleteQuestion'].includes(e[3]) || e[9] !== 'done') {
+        throw Error('รายการนี้ถูกเปลี่ยนต่อแล้ว');
       }
-      finally { db.deleteSheet(tmp); }
-      finishQuestionEvent_(log,event,current);
-      return {success:true,sheet:e[5],questionId:e[5]+'::'+current.getRow()};
+      const latest = events.slice(index + 1).reverse().find(row => row[4] === e[4]) || e;
+      const retry = latest !== e && latest[3] === 'undoQuestion' && latest[10] === e[0] && latest[9] === 'done';
+      if (latest !== e && !retry) throw Error('รายการนี้ถูกเปลี่ยนต่อแล้ว');
+      const current = locateQuestion_(db, e[4]);
+      const currentCells = current && readQuestionCells_(current);
+      const revision = currentCells && digestQuestion_(currentCells);
+      if (!current || current.getSheet().getName() !== e[5] || revision !== latest[8]) {
+        throw Error('ข้อมูลเปลี่ยนแล้ว กรุณาตรวจสอบอีกครั้ง');
+      }
+      const [before] = readPackedQuestionEvent_(log, index + 2);
+      if (retry && !before) throw Error('รายการนี้ถูกเปลี่ยนต่อแล้ว');
+      const saved = before ? null : book.getSheetByName('Snapshot ' + e[0]);
+      if (!before && !saved) throw Error('ไม่พบสำเนาสำหรับกู้คืน');
+      const original = before ? unpackQuestionCells_(before) : null;
+      const originalRevision = original && digestQuestion_(original);
+      const result = {success:true,sheet:e[5],questionId:e[5]+'::'+current.getRow()};
+      if (retry && revision === originalRevision) return result;
+      const event = beginQuestionEvent_(log, book, current, user, data.action, e[4], e[0], e[5], currentCells, !!before);
+      if (before) {
+        restorePackedQuestion_(current, original);
+      } else {
+        const tmp = saved.copyTo(db);
+        try {
+          const width = saved.getLastColumn();
+          tmp.getRange(2,1,1,width).copyTo(current.getCell(1,1));
+          const formulas = saved.getRange(3,1,1,width).getNotes()[0];
+          formulas.forEach((f,i)=>{ if (f) current.getCell(1,i+1).setFormula(f); });
+        } finally { db.deleteSheet(tmp); }
+      }
+      finishQuestionEvent_(log, event, current, originalRevision);
+      return result;
     }
     const located = data.questionKey ? locateQuestion_(db, data.questionKey) : null;
-    if (data.questionKey && (!located || !data.revision || digestQuestion_(located) !== data.revision)) {
+    const locatedCells = located && readQuestionCells_(located);
+    if (data.questionKey && (!located || !data.revision || digestQuestion_(locatedCells) !== data.revision)) {
       return { success: false, code: 'EDIT_CONFLICT', error: 'ข้อสอบเปลี่ยนหลังเปิดฟอร์ม กรุณาเปิดข้อมูลล่าสุดเพื่อตรวจเทียบ' };
     }
     if (located) {
@@ -59,22 +86,25 @@ function questionAdmin_(data) {
     }
     const source = String(data.questionId || data.sourceQuestionId || '').split('::');
     const name = data.action === 'addQuestion' ? data.sheetName : source[0];
-    const sheet = findSheetSafely_(db,name);
+    const sheet = located ? located.getSheet() : findSheetSafely_(db,name);
     const destination = data.targetSheetName || data.destSheetName;
     if (!sheet || isSystemSheet_(sheet.getName()) || (data.action === 'moveQuestion' && (!db.getSheetByName(destination) || isSystemSheet_(destination)))) throw Error('หมวดข้อสอบไม่ถูกต้อง');
     let range = null;
+    let map = null;
     let uuid = Utilities.getUuid();
     if (data.action !== 'addQuestion') {
       const row = Number(source[1]);
       if (!Number.isInteger(row) || row < 3 || row > sheet.getLastRow()) throw Error('ไม่พบข้อสอบ');
-      range = questionRange_(sheet,row);
-      const map = resolveSheetColumnMap_(sheet);
+      range = located || questionRange_(sheet,row);
+      map = resolveSheetColumnMap_(sheet);
       if (!located && !matchesEditorQuestion_(range.getDisplayValues()[0], map, data)) {
         throw Error('ระบุข้อสอบจากข้อมูลเดิมไม่ได้ กรุณาโหลดหมวดนี้ใหม่');
       }
-      uuid = questionKey_(sheet,row);
+      uuid = located ? data.questionKey : questionKey_(sheet,row);
     }
-    const event = beginQuestionEvent_(log,book,range,user,data.action,uuid,'',sheet.getName());
+    const isUpdate = data.action === 'updateQuestion';
+    const cells = locatedCells || (range && readQuestionCells_(range));
+    const event = beginQuestionEvent_(log, book, range, user, data.action, uuid, '', sheet.getName(), cells, isUpdate);
     let result;
     if (data.action === 'deleteQuestion') {
       range.clearContent();
@@ -84,11 +114,14 @@ function questionAdmin_(data) {
     } else {
       data.editorUsername = user.username;
       data.editorName = user.username;
-      result = JSON.parse(writeQuestion_(data).getContent());
+      const editRow = isUpdate ? { sheet, range, map, cells } : null;
+      result = JSON.parse(writeQuestion_(data, editRow).getContent());
       if (!result.success) throw Error(result.error || 'บันทึกไม่สำเร็จ');
-      const target = db.getSheetByName(result.targetSheet || result.sheet);
-      range = questionRange_(target,result.newRow || result.row);
-      if (data.action !== 'updateQuestion') questionKey_(target,range.getRow(),uuid);
+      if (!isUpdate) {
+        const target = db.getSheetByName(result.targetSheet || result.sheet);
+        range = questionRange_(target,result.newRow || result.row);
+        questionKey_(target,range.getRow(),uuid);
+      }
     }
     finishQuestionEvent_(log,event,range);
     return result;
@@ -141,10 +174,9 @@ function readQuestionForEdit_(db, data) {
   const target = range.getSheet();
   const row = range.getRow();
   const map = resolveSheetColumnMap_(target);
-  const values = range.getValues()[0];
+  const cells = readQuestionCells_(range);
+  const { values, formulas, notes } = cells;
   const display = range.getDisplayValues()[0];
-  const formulas = range.getFormulas()[0];
-  const notes = range.getNotes()[0];
   const read = key => display[map[key] - 1] || '';
   const nameNow = target.getName();
   if (!read('question') && !read('c1')) throw Error('ข้อสอบนี้ถูกลบแล้ว');
@@ -158,7 +190,7 @@ function readQuestionForEdit_(db, data) {
     success: true,
     question: {
       id: nameNow + '::' + row, rowIndex: row, itemNo: display[0], sheetName: nameNow, category: nameNow,
-      questionKey: questionKey_(target, row), revision: digestQuestion_(range),
+      questionKey: questionKey_(target, row), revision: digestQuestion_(cells),
       question: read('question'), caseContext: read('caseContext'),
       caseGroupId, caseOrder: Number(caseMatch?.[2] || 0),
       caseType: caseGroupId.match(/^CASE[_-]([A-Z]+)[_-]/i)?.[1] || '',
@@ -184,14 +216,16 @@ function locateQuestion_(db,id) {
   const row = found[0].getLocation().getRow();
   return questionRange_(row.getSheet(),row.getRow());
 }
-function questionPreview_(r) {
-  if (!r) return '';
-  const values = r.getDisplayValues()[0], notes = r.getNotes()[0], formulas = r.getFormulas()[0];
-  const headers = r.getSheet().getRange(2,1,1,r.getNumColumns()).getDisplayValues()[0];
-  return values.map((v,i)=>[headers[i] || String(i+1),v,notes[i],formulas[i]]).filter(a=>a.slice(1).some(Boolean)).map(a=>a.filter(Boolean).join(' · ')).join('\n');
+function readQuestionCells_(range) {
+  return { values: range.getValues()[0], formulas: range.getFormulas()[0], notes: range.getNotes()[0] };
 }
-function digestQuestion_(r) {
-  const values = r.getValues()[0], formulas = r.getFormulas()[0];
+
+function questionPreview_(headers, display, { notes, formulas }) {
+  return display.map((v,i)=>[headers[i] || String(i+1),v,notes[i],formulas[i]])
+    .filter(a=>a.slice(1).some(Boolean)).map(a=>a.filter(Boolean).join(' · ')).join('\n');
+}
+
+function digestQuestion_({ values, formulas, notes }) {
   const cells = values.map((v,i)=>{
     if (formulas[i]) return formulas[i];
     if (v && v.valueType === SpreadsheetApp.ValueType.IMAGE) {
@@ -199,13 +233,70 @@ function digestQuestion_(r) {
     }
     return v;
   });
-  return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,JSON.stringify([cells,r.getNotes()])));
+  return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,JSON.stringify([cells,[notes]])));
 }
-function beginQuestionEvent_(log,book,r,user,action,uuid,parent,category) {
+
+// Ordinary rows can be recorded in the Cloud history log itself. Rich text and
+// embedded cell images still use the sheet copy format to preserve those objects.
+const PACKED_QUESTION_SNAPSHOT_PREFIX = 'row1:';
+function packQuestionSnapshot_(range, cells, headers, display) {
+  const {values, formulas, notes} = cells;
+  const typed = [];
+  for (let i = 0; i < values.length; i++) {
+    const value = values[i];
+    if (formulas[i]) typed.push(['formula', formulas[i]]);
+    else if (value instanceof Date) typed.push(['date', value.getTime()]);
+    else if (typeof value === 'string' && /^[=']/.test(value)) return '';
+    else if (['string', 'number', 'boolean'].includes(typeof value)) typed.push(['value', value]);
+    else return '';
+  }
+  const rich = range.getRichTextValues()[0];
+  if (rich.some((cell, i) => !formulas[i] && cell && (cell.getLinkUrl() || cell.getRuns().length > 1))) return '';
+  const data = JSON.stringify({ typed, headers, display, notes });
+  const packed = PACKED_QUESTION_SNAPSHOT_PREFIX + Utilities.base64Encode(Utilities.gzip(Utilities.newBlob(data, 'application/json', 'row.json')).getBytes());
+  // A Google Sheets cell can hold at most 50,000 characters.
+  return packed.length <= 48000 ? packed : '';
+}
+
+function readPackedQuestionEvent_(log, row) {
+  if (log.getMaxColumns() < 13) return [];
+  return log.getRange(row, 12, 1, 2).getValues()[0].map(value => {
+    if (typeof value !== 'string' || !value.startsWith(PACKED_QUESTION_SNAPSHOT_PREFIX)) return null;
+    const bytes = Utilities.base64Decode(value.slice(PACKED_QUESTION_SNAPSHOT_PREFIX.length));
+    return JSON.parse(Utilities.ungzip(Utilities.newBlob(bytes, 'application/gzip')).getDataAsString());
+  });
+}
+
+function unpackQuestionCells_({typed, notes}) {
+  return {
+    values: typed.map(([kind, value]) => kind === 'date' ? new Date(value) : kind === 'formula' ? '' : value),
+    formulas: typed.map(([kind, value]) => kind === 'formula' ? value : ''),
+    notes
+  };
+}
+
+function restorePackedQuestion_(range, {values, formulas, notes}) {
+  // A batch write otherwise reparses number-like and date-like text.
+  const input = values.map((value, i) => formulas[i] || (typeof value === 'string' && value ? "'" + value : value));
+  const target = range.getSheet().getRange(range.getRow(), 1, 1, values.length);
+  target.setValues([input]);
+  target.setNotes([notes]);
+}
+
+function beginQuestionEvent_(log, book, range, user, action, uuid, parent, category, cells, allowPacked) {
   const id = Utilities.getUuid();
-  if (r) saveQuestionSnapshot_(book,r,'Snapshot '+id);
-  log.appendRow([id,new Date(),user.username,action,uuid,category || r.getSheet().getName(),questionPreview_(r).slice(0,48000),'','','pending',parent]);
-  return log.getLastRow();
+  const headers = range ? range.getSheet().getRange(2, 1, 1, range.getNumColumns()).getDisplayValues()[0] : [];
+  const display = range ? range.getDisplayValues()[0] : [];
+  const before = range && allowPacked ? packQuestionSnapshot_(range, cells, headers, display) : '';
+  if (range && !before) saveQuestionSnapshot_(book, range, 'Snapshot ' + id);
+  if (before && log.getMaxColumns() < 13) log.insertColumnsAfter(log.getMaxColumns(), 13 - log.getMaxColumns());
+  const entry = [id, new Date(), user.username, action, uuid, category,
+    cells ? questionPreview_(headers, display, cells).slice(0,48000) : '', '', '', 'pending', parent];
+  if (before) entry.push(before);
+  log.appendRow(entry);
+  // Keep the before snapshot durable even if a subsequent write does not finish.
+  if (before) SpreadsheetApp.flush();
+  return { id, row: log.getLastRow(), before, headers, parent };
 }
 function saveQuestionSnapshot_(book,r,title) {
     const id = Utilities.getUuid();
@@ -220,10 +311,24 @@ function saveQuestionSnapshot_(book,r,title) {
       tmp.copyTo(book).setName(title).hideSheet();
     } finally { db.deleteSheet(tmp); }
 }
-function finishQuestionEvent_(log,event,r) {
+function finishQuestionEvent_(log, event, range, expectedRevision = null) {
   SpreadsheetApp.flush();
-  saveQuestionSnapshot_(log.getParent(),r,'After '+log.getRange(event,1).getValue());
-  log.getRange(event,8,1,3).setValues([[questionPreview_(r).slice(0,48000),digestQuestion_(r),'done']]);
+  const cells = readQuestionCells_(range);
+  const revision = digestQuestion_(cells);
+  if (expectedRevision && revision !== expectedRevision) throw Error('ตรวจสอบค่าหลังย้อนแล้วไม่ตรงกับสำเนาเดิม');
+  const display = range.getDisplayValues()[0];
+  // A move can place the row on a sheet with a different header layout.
+  const headers = event.before ? event.headers : range.getSheet().getRange(2, 1, 1, range.getNumColumns()).getDisplayValues()[0];
+  const after = event.before ? packQuestionSnapshot_(range, cells, headers, display) : '';
+  if (!after) saveQuestionSnapshot_(log.getParent(), range, 'After ' + event.id);
+  const fields = [questionPreview_(headers, display, cells).slice(0,48000), revision, 'done'];
+  if (after) fields.push(event.parent, event.before, after);
+  log.getRange(event.row, 8, 1, fields.length).setValues([fields]);
+}
+
+function questionSnapshotDetails_({typed, headers, display, notes}) {
+  const formulas = typed.map(([kind, value]) => kind === 'formula' ? value : '');
+  return questionSnapshotFields_(headers, display, notes, formulas, []);
 }
 
 function readQuestionSnapshot_(book,title) {
@@ -234,7 +339,12 @@ function readQuestionSnapshot_(book,title) {
   const range = sheet.getRange(2,1,1,width);
   const values = range.getValues()[0], display = range.getDisplayValues()[0], notes = range.getNotes()[0];
   const formulas = sheet.getRange(3,1,1,width).getNotes()[0];
-  return values.map((value,i)=>{
+  return questionSnapshotFields_(headers, display, notes, formulas, values);
+}
+
+function questionSnapshotFields_(headers, display, notes, formulas, values) {
+  return display.map((_,i)=>{
+    const value = values[i];
     let image = '';
     if (value && value.valueType === SpreadsheetApp.ValueType.IMAGE) image = value.getContentUrl();
     if (!image && /รูป|image/i.test(headers[i])) {
