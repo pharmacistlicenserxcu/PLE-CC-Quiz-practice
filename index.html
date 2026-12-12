@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="309">
+  <meta name="quiz-app-version" content="310">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
@@ -8846,10 +8846,38 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 #practiceProgress > * + * { margin-top: 12px; }
 #practiceProgressScore { font-weight: 700; color: var(--action); }
 #quizCard { border-radius: 12px !important; padding: 16px !important; }
-.reset-note-menu { position: relative; margin-left: auto; }
-.reset-note-menu summary { min-height: 36px; list-style: none; }
-.reset-note-menu summary::-webkit-details-marker { display: none; }
-.reset-note-menu summary::after { content: ''; margin: 0 0 4px 12px; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+#quizInkToolbar {container-type:inline-size; padding:5px 8px}
+#quizInkToolbar .quiz-ink-toolbar-row {gap:5px}
+#quizInkToolbar .ink-tool-btn, .reset-note-menu summary {
+  width:34px; height:32px; min-height:32px; padding:0; justify-content:center;
+}
+.reset-note-menu {position:relative}
+.reset-note-menu summary {list-style:none}
+.reset-note-menu summary::-webkit-details-marker {display:none}
+.reset-note-menu summary:hover, .reset-note-menu[open] summary {color:#b91c1c; background:#fff1f2}
+@container (max-width:680px) {
+  #quizInkToolbar .quiz-ink-group:first-child {display:contents}
+  #quizInkToolbar .ink-size-control {gap:3px; padding:0 4px}
+  #quizInkToolbar .ink-size-slider {width:52px}
+  #quizInkToolbar .ink-size-preset {padding:3px 4px}
+  #quizInkToolbar .quiz-ink-quick-actions {flex-wrap:nowrap}
+}
+@container (max-width:640px) {
+  #quizInkToolbar .quiz-ink-toolbar-row {display:grid; grid-template-columns:1fr auto}
+  #quizInkToolbar .ink-size-control {grid-area:2/1; justify-self:start}
+  #quizInkToolbar .quiz-ink-quick-actions {grid-area:2/2}
+  #quizInkToolbar .quiz-ink-color-group {grid-area:1/2; justify-self:end}
+}
+@container (max-width:375px) {
+  #quizInkToolbar .quiz-ink-toolbar-row {grid-template-columns:1fr auto; column-gap:2px}
+  #quizInkToolbar .quiz-ink-segmented {grid-area:1/1/2/3; justify-self:start}
+  #quizInkToolbar .quiz-ink-color-group {grid-area:1/1/2/3; justify-self:end}
+  #quizInkToolbar .ink-size-preview-wrap, #quizInkToolbar .ink-size-val {display:none}
+  #quizInkToolbar .ink-size-control {gap:1px; padding:0 2px}
+  #quizInkToolbar .ink-size-slider {width:clamp(35px,15cqw,52px)}
+  #quizInkToolbar .ink-tool-btn, .reset-note-menu summary {width:clamp(27px,9.5cqw,34px)}
+  #quizInkToolbar .quiz-ink-quick-actions {gap:2px}
+}
 .reset-options {
   position: absolute; z-index: 5; top: calc(100% + 4px); right: 0; width: max-content;
   max-width: 76vw; padding: 4px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
@@ -8896,7 +8924,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 #examPaletteGrid .palette-btn.starred { border:2px solid #eab308; }
 #examStarButton[aria-pressed="true"] { color:#a16207; }
 </style>
-  <link rel="stylesheet" href="assets/lobby-art/lobby.css">
+  <link rel="stylesheet" href="assets/lobby-art/lobby.css?v=310">
   <script src="assets/lobby-art/subjects.js"></script>
 </head>
 
@@ -10269,15 +10297,17 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
             <button type="button" class="ink-tool-btn outlined" id="btnInkAddSpace" onclick="addQuizInkSpace()" title="เพิ่มพื้นที่ทด" aria-label="เพิ่มพื้นที่ทด">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
             </button>
-          </div>
-          <span id="inkPersistBadge" class="ink-status-meta" hidden></span>
-          <details class="reset-note-menu">
-            <summary>ล้างรอยทด</summary>
+            <details class="reset-note-menu">
+            <summary aria-label="ล้างรอยทด" title="ล้างรอยทด">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 14q0 1 1 1h10q1 0 1-1l1-14M10 10v7m4-7v7"/></svg>
+              </summary>
             <div class="reset-options">
               <button type="button" id="btnInkClearOne" onclick="if (confirm('ต้องการล้างรอยทดเฉพาะข้อนี้ใช่ไหม?')) clearCurrentQuestionInk()">เฉพาะข้อนี้</button>
               <button type="button" id="btnInkClearAll" onclick="clearAllQuizInkForMode()">ทุกข้อในโหมดนี้</button>
             </div>
           </details>
+          </div>
+          <span id="inkPersistBadge" class="ink-status-meta" hidden></span>
         </div>
 
       </div>

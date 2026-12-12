@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v309';
+const CACHE_NAME = 'ple-cc-quiz-practice-v310';
 const CACHE_PREFIX = 'ple-cc-quiz-practice-v';
 const APP_VERSION = CACHE_NAME.slice(CACHE_PREFIX.length);
 const MEDIA_CACHE = 'ple-cc-quiz-media-v1';
@@ -7,7 +7,7 @@ const QUESTION_BANK_URL = new URL(QUESTION_BANK + '?v=' + APP_VERSION, self.regi
 const QUESTION_BANK_FALLBACK = new URL(QUESTION_BANK, self.registration.scope);
 
 const CORE_ASSETS = [
-  './assets/lobby-art/lobby.css',
+  './assets/lobby-art/lobby.css?v=310',
   './assets/lobby-art/subjects.js',
   './assets/lobby-art/kaitun-lab.webp',
   './',
