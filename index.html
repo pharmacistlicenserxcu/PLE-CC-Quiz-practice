@@ -7,13 +7,25 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="295">
-  <script>
-    try { document.documentElement.dataset.fontScale = localStorage.getItem('ple_font_scale') || 'md'; }
-    catch (_) {}
-  </script>
+  <meta name="quiz-app-version" content="298">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    const FONT_PERCENT_MIN = 85;
+    const FONT_PERCENT_MAX = 160;
+    const FONT_PERCENT_KEY = 'ple_font_scale';
+    const mobileFontMedia = window.matchMedia('(max-width: 600px)');
+    let preferredFontPercent = null;
+    try {
+      const saved = localStorage.getItem(FONT_PERCENT_KEY);
+      const legacy = { sm: 88, lg: 115, xl: 130 };
+      const percent = /^\d{2,3}$/.test(saved) ? Number(saved) : legacy[saved];
+      if (percent >= FONT_PERCENT_MIN && percent <= FONT_PERCENT_MAX) {
+        preferredFontPercent = percent;
+        document.documentElement.style.setProperty('--preferred-font-scale', percent / 100);
+      }
+    } catch (_) {}
+  </script>
 
   <title>PLE-CC Quiz Practice — คลังข้อสอบปรนัยเตรียมสอบใบประกอบวิชาชีพเภสัชกรรม</title>
 
@@ -318,7 +330,7 @@
 
         border-radius: 20px !important;
 
-        flex: 1 0 auto !important;
+        flex: 0 0 auto !important;
 
         display: flex !important;
 
@@ -434,10 +446,13 @@
 
 
 
-    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-    html[data-font-scale="sm"] { font-size: 87.5%; --ui-font-scale: .875; }
-    html[data-font-scale="lg"] { font-size: 115%; --ui-font-scale: 1.15; }
-    html[data-font-scale="xl"] { font-size: 130%; --ui-font-scale: 1.3; }
+    html {
+      --default-font-scale: 1;
+      --ui-font-scale: var(--preferred-font-scale, var(--default-font-scale));
+      font-size: calc(100% * var(--ui-font-scale));
+      -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+    }
+    @media (max-width: 600px) { html { --default-font-scale: 1.15; } }
     :where(button, input, select, textarea) { font-family: inherit; font-size: inherit; }
     @media print { html { font-size: 100% !important; --ui-font-scale: 1; } }
 
@@ -704,6 +719,8 @@
 
       border-bottom: 1px solid var(--border); flex-shrink: 0;
 
+      position: sticky; top: 0; z-index: 65;
+
     }
 
     .topbar-left { display: flex; align-items: center; gap: 6px; }
@@ -865,8 +882,6 @@
       padding: 20px 22px 24px;
 
       flex: 1;
-
-      overflow-y: auto;
 
       display: flex;
 
@@ -3040,7 +3055,8 @@
 
     /* ══ BROWSE VIEW (REVAMPED ANSWER BOOK STYLE) ══ */
 
-    #browseView { padding: 14px 16px 24px; flex: 1; overflow-y: auto; }
+    #browseView { padding: 0 0 24px; flex: 1; }
+    #browseView .browse-card { scroll-margin-top: calc(var(--browse-topbar-height, 60px) + 12px); }
 
     .browse-controls-bar {
 
@@ -3109,6 +3125,7 @@
       margin-bottom: 10px; flex-wrap: wrap;
 
     }
+    .browse-card-head > div { min-width: 0; max-width: 100%; }
 
     .browse-item-num-badge {
 
@@ -3205,16 +3222,6 @@
       font-size: 0.6875rem; font-weight: 700; background: #FEE2E2; color: #B91C1C;
 
       border: 1px solid #FCA5A5; padding: 2px 7px; border-radius: 6px; white-space: nowrap;
-
-    }
-
-    .browse-sheet-ref-badge {
-
-      font-size: 0.65625rem; font-weight: 600; color: var(--ink-faint);
-
-      background: rgba(100, 116, 139, 0.09); border: 1px solid var(--border);
-
-      padding: 2px 7px; border-radius: 6px; white-space: nowrap;
 
     }
 
@@ -8620,7 +8627,7 @@
 .quiz-ink-quick-actions { margin-left:auto; justify-content:flex-end; }
 #quizInkPadSheet, #quizInkSurfacePad, #quizInkPadSheet .quiz-ink-pad-header { background:#fff; border:0; box-shadow:none; }
 #quizInkPadSheet .quiz-ink-pad-header { justify-content:flex-end; }
-#quizMainTopbar { position: sticky; top: 0; z-index: 65; }
+#lobbyView > .lobby-header { position: sticky; top: 0; z-index: 65; background: var(--bg); }
 #quizMainTopbar #submitExamTop { width: auto; padding-inline: 10px; font-weight: 700; white-space: nowrap; }
 #cardPracticeViewport { overflow: visible; }
 #cardPracticeViewport .quiz-sticky-actions {
@@ -8645,10 +8652,24 @@
 /* Use the same reading sizes across layouts and devices. */
 html :is(.question-text, .scroll-q-text, .browse-card-question, .quiz-battle-arena .gba-q-text) {
   font-size: 1rem !important;
+  overflow-wrap: anywhere;
 }
 html :is(.choice-text, .scroll-choice-btn, .browse-choice-text, .quiz-battle-arena .gba-move-btn) {
   font-size: .9375rem !important;
+  min-width: 0; overflow-wrap: anywhere;
 }
+.font-size-dialog {
+  position: fixed; inset: auto 0 max(12px, env(safe-area-inset-bottom)); margin: 0 auto;
+  width: min(400px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+  padding: 16px; border: 1px solid var(--border); border-radius: var(--r-md);
+  background: var(--card); color: var(--ink); box-shadow: var(--shadow-md);
+}
+.font-size-dialog::backdrop { background: rgba(15, 23, 42, .24); }
+.font-size-dialog label, .font-size-dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.font-size-dialog label { flex-wrap: wrap; font-weight: 700; }
+.font-size-dialog input { display: block; width: 100%; min-height: 44px; margin: 8px 0; accent-color: var(--accent); }
+.font-size-dialog output { font-variant-numeric: tabular-nums; }
+.font-size-dialog-actions button { min-height: 44px; white-space: normal; }
 html :is(.exp-text, .exp-modal-text, .scroll-exp-content, .browse-exp-box, .case-scenario-body,
     .quiz-battle-arena #gbaCaseContext, .quiz-battle-arena .duel-answer-feedback) {
   font-size: .875rem !important;
@@ -8899,7 +8920,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 
         </button>
 
-        <button class="icon-btn topbar-secondary-btn" id="btnToggleFontSizeLobby" onclick="cycleFontSizeScale()" title="ขนาดตัวอักษร: ปกติ (คลิกเพื่อขยายใหญ่)">
+        <button type="button" class="icon-btn topbar-secondary-btn" onclick="openFontSizeDialog()" aria-haspopup="dialog" aria-controls="fontSizeDialog" aria-label="ขนาดตัวอักษร" title="ขนาดตัวอักษร">
 
           <span style="font-size:0.75rem; font-weight:700; font-family:'IBM Plex Mono', monospace;">Aa</span>
 
@@ -10219,7 +10240,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 
     <!-- Sticky Review Topbar -->
 
-    <div class="topbar" style="position:sticky; top:0; z-index:40; background:var(--surface); border-bottom:1px solid var(--border);">
+    <div class="topbar">
 
       <div class="topbar-left">
 
@@ -10243,6 +10264,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 
       <div class="topbar-right">
 
+        <button type="button" class="icon-btn" onclick="openFontSizeDialog()" aria-haspopup="dialog" aria-controls="fontSizeDialog" aria-label="ขนาดตัวอักษร" title="ขนาดตัวอักษร">Aa</button>
         <button class="icon-btn" onclick="restartQuizSession()" title="ทำชุดนี้ใหม่อีกครั้ง">🔄</button>
 
         <button class="icon-btn" onclick="showLobby()" title="หน้าหลัก Lobby">🏠</button>
@@ -10283,7 +10305,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 
   <div id="browseView" style="display:none; flex-direction:column; flex:1;">
 
-    <div class="topbar">
+    <div class="topbar" id="browseTopbar">
 
       <div class="topbar-left">
 
@@ -10307,6 +10329,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 
       <div class="topbar-right browse-topbar-actions">
 
+        <button type="button" class="icon-btn" onclick="openFontSizeDialog()" aria-haspopup="dialog" aria-controls="fontSizeDialog" aria-label="ขนาดตัวอักษร" title="ขนาดตัวอักษร">Aa</button>
         <button type="button" class="icon-btn" onclick="openBrowseMap()" aria-label="ผังข้อสอบ" title="ผังข้อสอบ"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button>
         <button type="button" class="browse-history-button" id="historyOpen" hidden onclick="openQuestionHistory()" aria-label="ประวัติการแก้ไข" title="ประวัติการแก้ไข" aria-haspopup="dialog" aria-controls="questionHistoryDialog">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2.6 6.4M3 6v6h6m3-4v4l3 2"/></svg>
@@ -11217,7 +11240,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
       <div class="tools-modal-section">
         <div class="tools-section-title">🎨 การแสดงผล & ระบบ</div>
         <div class="tools-action-list">
-          <button class="tools-action-btn" onclick="cycleFontSizeScale(); syncUnifiedToolsModalUI();">
+          <button type="button" class="tools-action-btn" onclick="closeUnifiedToolsModal(); openFontSizeDialog();" aria-haspopup="dialog" aria-controls="fontSizeDialog">
             <span>🔤 ขนาดตัวอักษร (Aa)</span>
             <span class="tools-action-badge" id="menuFontScaleBadge">ปกติ</span>
           </button>
@@ -14799,7 +14822,7 @@ window.addEventListener('load', () => {
 
   updateFullscreenBtnUI();
 
-  applyFontScale(currentFontScale, false);
+  syncFontSizeControls();
 
   updateExpModeUI();
 
@@ -14881,7 +14904,7 @@ function showApp() {
 
   updateFullscreenBtnUI();
 
-  applyFontScale(currentFontScale, false);
+  syncFontSizeControls();
 
   loadInitialData();
 
@@ -20456,14 +20479,6 @@ function renderScrollPractice() {
 
 
 
-    const noteNum = getNoteQuestionNumber(q);
-    const refParts = [];
-    if (noteNum !== null) refParts.push(`ข้อเดิม ${noteNum}`);
-    if (q.itemNo) refParts.push(`Sheet #${q.itemNo}`);
-    const refBadge = refParts.length ? `<span style="font-size:0.65625rem; opacity:0.68; margin-left:4px;">(${refParts.join(' · ')})</span>` : '';
-
-
-
     let imgHtml = '';
 
     if (q.questionImage) {
@@ -20614,7 +20629,7 @@ function renderScrollPractice() {
 
             <span class="scroll-item-num">ข้อ ${qNum}</span>
 
-            ${renderSubtopicBadgesHtml(q.subtopic || q.category || 'Clinic', 'clinic-tag') + refBadge + examBadge.html}
+            ${renderSubtopicBadgesHtml(q.subtopic || q.category || 'Clinic', 'clinic-tag') + examBadge.html}
 
           </div>
 
@@ -20979,23 +20994,11 @@ function renderQuizQuestion() {
 
   } else {
 
-    // PRACTICE MODE: Show full details, clean session number, and internal Ref ID
-
-    const noteNum = getNoteQuestionNumber(q);
-
-    const refParts = [];
-
-    if (noteNum !== null) refParts.push(`ข้อเดิม ${noteNum}`);
-
-    if (q.itemNo) refParts.push(`Sheet #${q.itemNo}`);
-
-    const refBadge = refParts.length ? `<span style="font-size:0.65625rem; opacity:0.68; margin-left:4px;">(${refParts.join(' · ')})</span>` : '';
-
     const subs = getQuestionSubtopics(q);
 
     const subStr = subs.length ? subs.join(' / ') : (q.subtopic || q.category);
 
-    tagEl.innerHTML = `<span>${q.track || 'Clinic'} · ${subStr} · ข้อที่ ${currentDisplayNumber}</span>${refBadge} ${examBadge.html}`;
+    tagEl.innerHTML = `<span>${q.track || 'Clinic'} · ${subStr} · ข้อที่ ${currentDisplayNumber}</span> ${examBadge.html}`;
 
   }
 
@@ -22732,8 +22735,6 @@ function renderBrowseList(reset = true) {
 
             <span class="browse-item-num-badge">ข้อที่ ${displayNum}</span>
 
-            ${q.itemNo ? `<span class="browse-sheet-ref-badge" title="ลำดับแถวใน Google Sheet (${escapeAttr(q.id || '')})">Sheet #${q.itemNo}</span>` : ''}
-
             <span class="tag ${trackBadgeClass}">${q.track || 'Clinic'} · ${getQuestionSubtopics(q).length ? getQuestionSubtopics(q).join(' / ') : (q.subtopic || q.category)}</span>
 
           </div>
@@ -23119,7 +23120,7 @@ const CODE_TO_CHOICE = {
 
 
 window.addEventListener('keydown', (e) => {
-  if (document.querySelector('#imgLightboxModal[open], #battlePokedexModal[open], #examRotationDialog[open]')) return;
+  if (document.querySelector('#imgLightboxModal[open], #battlePokedexModal[open], #examRotationDialog[open], #fontSizeDialog[open]')) return;
   if ((e.key === 'Enter' || e.code === 'Space') && e.target.closest?.('#quizBattleArena button')) return;
 
   const tag = (e.target.tagName || '').toLowerCase();
@@ -23217,90 +23218,37 @@ window.addEventListener('keydown', (e) => {
 
 // ─── DYNAMIC FONT SIZE SCALING ───
 
-const FONT_SCALES = ['sm', 'md', 'lg', 'xl'];
-
-const FONT_SCALE_LABELS = {
-
-  sm: 'กะทัดรัด (88%)',
-
-  md: 'ปกติ (100%)',
-
-  lg: 'ใหญ่ (115%)',
-
-  xl: 'ใหญ่พิเศษ (130%)'
-
-};
-
-let currentFontScale = document.documentElement.dataset.fontScale || 'md';
-
-
-
-function applyFontScale(scale, notify = false) {
-
-  if (!FONT_SCALES.includes(scale)) scale = 'md';
-
-  currentFontScale = scale;
-
-  try { localStorage.setItem('ple_font_scale', scale); } catch (_) {}
-
-
-
-  document.documentElement.dataset.fontScale = scale;
-  if (typeof scheduleQuizInkResize === 'function') scheduleQuizInkResize();
-
-
-
-  const btns = ['btnToggleFontSizeLobby'];
-
-  btns.forEach(id => {
-
-    const el = document.getElementById(id);
-
-    if (!el) return;
-
-    el.title = 'ขนาดตัวอักษร: ' + FONT_SCALE_LABELS[scale] + ' (คลิกเพื่อเปลี่ยน)';
-
-    if (scale !== 'md') {
-
-      el.style.background = 'var(--accent-soft)';
-
-      el.style.borderColor = 'var(--accent)';
-
-      el.style.color = 'var(--accent)';
-
-    } else {
-
-      el.style.background = '';
-
-      el.style.borderColor = '';
-
-      el.style.color = '';
-
-    }
-
-  });
-
-
-
-  if (notify && typeof showToast === 'function') {
-
-    showToast('🔤 ขนาดตัวอักษร: ' + FONT_SCALE_LABELS[scale]);
-
+function syncFontSizeControls() {
+  const percent = preferredFontPercent ?? (mobileFontMedia.matches ? 115 : 100);
+  const range = document.getElementById('fontSizeRange');
+  const label = `${percent}%`;
+  if (range) {
+    range.value = percent;
+    range.setAttribute('aria-valuetext', label);
+    document.getElementById('fontSizeValue').value = label;
   }
-
+  document.getElementById('menuFontScaleBadge').textContent = label;
 }
 
-
-
-function cycleFontSizeScale() {
-
-  const currentIdx = FONT_SCALES.indexOf(currentFontScale);
-
-  const nextIdx = (currentIdx + 1) % FONT_SCALES.length;
-
-  applyFontScale(FONT_SCALES[nextIdx], true);
-
+function setPreferredFontPercent(percent) {
+  preferredFontPercent = percent;
+  const style = document.documentElement.style;
+  if (percent === null) style.removeProperty('--preferred-font-scale');
+  else style.setProperty('--preferred-font-scale', percent / 100);
+  try {
+    if (percent === null) localStorage.removeItem(FONT_PERCENT_KEY);
+    else localStorage.setItem(FONT_PERCENT_KEY, String(percent));
+  } catch (_) {}
+  syncFontSizeControls();
+  if (typeof scheduleQuizInkResize === 'function') scheduleQuizInkResize();
 }
+
+function openFontSizeDialog() {
+  syncFontSizeControls();
+  document.getElementById('fontSizeDialog').showModal();
+}
+
+mobileFontMedia.addEventListener('change', syncFontSizeControls);
 
 
 
@@ -28064,11 +28012,7 @@ function syncUnifiedToolsModalUI() {
   if (btnInl) btnInl.classList.toggle('active', expMode === 'inline');
 
   // 3. Font scale badge
-  const fontBadge = document.getElementById('menuFontScaleBadge');
-  if (fontBadge && typeof currentFontScale !== 'undefined') {
-    const labels = { normal: 'ปกติ', large: 'ใหญ่', xlarge: 'ใหญ่มาก' };
-    fontBadge.textContent = labels[currentFontScale] || 'ปกติ';
-  }
+  syncFontSizeControls();
 
   // 5. Fullscreen badge
   const fsBadge = document.getElementById('menuFsBadge');
@@ -29570,6 +29514,14 @@ updateDbTimestampUI();
   </div>
 </div>
 
+<dialog id="fontSizeDialog" class="font-size-dialog" aria-labelledby="fontSizeLabel">
+  <label for="fontSizeRange"><span id="fontSizeLabel">ขนาดตัวอักษร</span><output id="fontSizeValue" for="fontSizeRange"></output></label>
+  <input type="range" id="fontSizeRange" min="85" max="160" step="1" oninput="setPreferredFontPercent(this.valueAsNumber)">
+  <form method="dialog" class="font-size-dialog-actions">
+    <button type="button" class="back-home-btn" onclick="setPreferredFontPercent(null)">คืนค่าเริ่มต้น</button>
+    <button class="back-home-btn" autofocus>เสร็จ</button>
+  </form>
+</dialog>
 <dialog id="questionHistoryDialog" style="width:min(850px,92vw);max-height:85vh;border-radius:12px;padding:18px">
   <form method="dialog"><button style="float:right">ปิด</button></form>
   <h2>ประวัติการแก้ไขข้อสอบ</h2>
@@ -29673,6 +29625,13 @@ function toggleExamStar() {
   updateExamStarButton();
   renderExamPalette();
   saveSimulatedExam();
+}
+
+if (typeof ResizeObserver === 'function') {
+  const topbar = document.getElementById('browseTopbar');
+  new ResizeObserver(() => {
+    topbar.parentElement.style.setProperty('--browse-topbar-height', `${topbar.offsetHeight}px`);
+  }).observe(topbar);
 }
 
 function openBrowseMap() {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v297';
+const CACHE_NAME = 'ple-cc-quiz-practice-v298';
 const CACHE_PREFIX = 'ple-cc-quiz-practice-v';
 const APP_VERSION = CACHE_NAME.slice(CACHE_PREFIX.length);
 const MEDIA_CACHE = 'ple-cc-quiz-media-v1';
