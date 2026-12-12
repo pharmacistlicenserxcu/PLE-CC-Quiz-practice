@@ -66,16 +66,37 @@ async function derivePokemonCloudVerifier(username, password) {
 }
 
 function setPokemonCloudLogin(username, result) {
+  const entry = JSON.stringify({
+    username,
+    token: result.token,
+    owner: result.owner,
+    expires: result.expires,
+    isAdmin: !!result.isAdmin
+  });
   try {
-    sessionStorage.setItem(POKEMON_CLOUD_SESSION, JSON.stringify({
-      username, token: result.token, owner: result.owner, expires: result.expires
-    }));
-  } catch (_) {}
+    localStorage.setItem(POKEMON_CLOUD_SESSION, entry);
+    sessionStorage.removeItem(POKEMON_CLOUD_SESSION);
+  } catch (_) {
+    try { sessionStorage.setItem(POKEMON_CLOUD_SESSION, entry); } catch (_) {}
+  }
+}
+
+async function syncCloudSessionAdminStatus() {
+  const login = pokemonCloudLogin();
+  if (!login || !currentUser || currentUser.username === 'anonymous' || !navigator.onLine) return login;
+  const res = await pokemonCloudRequest('SessionCheck', { username: login.username, token: login.token });
+  if (res && res.ok) {
+    setPokemonCloudLogin(login.username, { ...login, isAdmin: !!res.isAdmin });
+    if (typeof updateLobbyAdminUI === 'function') updateLobbyAdminUI();
+    return pokemonCloudLogin();
+  }
+  return login;
 }
 
 function stopPokemonCloudSync() {
   clearTimeout(pokemonCloud?.timer);
   pokemonCloud = null;
+  try { localStorage.removeItem(POKEMON_CLOUD_SESSION); } catch (_) {}
   try { sessionStorage.removeItem(POKEMON_CLOUD_SESSION); } catch (_) {}
 }
 
@@ -85,10 +106,22 @@ function stopQuizCloudSync() {
 }
 
 function pokemonCloudLogin() {
-  try {
-    const login = JSON.parse(sessionStorage.getItem(POKEMON_CLOUD_SESSION));
-    if (login?.username === currentUser?.username && login?.expires > Date.now()) return login;
-  } catch (_) {}
+  if (!currentUser || currentUser.username === 'anonymous') return null;
+  for (const key of ['localStorage', 'sessionStorage']) {
+    try {
+      const storage = window[key];
+      const raw = storage.getItem(POKEMON_CLOUD_SESSION);
+      if (!raw) continue;
+      const login = JSON.parse(raw);
+      if (!login?.token || !login.owner || !(login.expires > Date.now())) {
+        storage.removeItem(POKEMON_CLOUD_SESSION);
+        continue;
+      }
+      if (login.username !== currentUser.username) continue;
+      if (key === 'sessionStorage') setPokemonCloudLogin(login.username, login);
+      return login;
+    } catch (_) {}
+  }
   return null;
 }
 
@@ -373,12 +406,31 @@ function quizCloudCurrent(state) {
     pokemonCloudLogin()?.token === state.token;
 }
 
+function readDismissedAnnouncementsMap() {
+  try {
+    const raw = JSON.parse(localStorage.getItem('PLE_DISMISSED_ANNOUNCEMENTS') || '{}');
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) return raw;
+  } catch (_) {}
+  return {};
+}
+
+function writeDismissedAnnouncementsMap(map) {
+  try {
+    localStorage.setItem('PLE_DISMISSED_ANNOUNCEMENTS', JSON.stringify(map || {}));
+  } catch (_) {}
+}
+
 function quizCloudLocalSnapshot() {
   const progress = getQuizProgress();
   const exams = getExamHistory();
   let deletedExams = [];
   try { deletedExams = JSON.parse(localStorage.getItem(EXAM_HISTORY_KEY + '__deleted__' + currentUser.username.toLowerCase()) || '[]'); } catch (_) {}
-  return JSON.stringify({ progress: progress && typeof progress === 'object' ? progress : {}, exams: Array.isArray(exams) ? exams.slice(0, 3000) : [], deletedExams: Array.isArray(deletedExams) ? deletedExams : [] });
+  return JSON.stringify({
+    progress: progress && typeof progress === 'object' ? progress : {},
+    exams: Array.isArray(exams) ? exams.slice(0, 3000) : [],
+    deletedExams: Array.isArray(deletedExams) ? deletedExams : [],
+    dismissedAnnouncements: readDismissedAnnouncementsMap()
+  });
 }
 
 function quizCloudMergeSnapshots(first, second) {
@@ -386,8 +438,15 @@ function quizCloudMergeSnapshots(first, second) {
     progress: { ...(first?.progress || {}) },
     exams: [...(Array.isArray(first?.exams) ? first.exams : [])],
     deletedExams: [...new Set([...(first?.deletedExams || []), ...(second?.deletedExams || [])].map(String))].slice(-5000),
-    profileBaseline: first?.profileBaseline || second?.profileBaseline || null
+    profileBaseline: first?.profileBaseline || second?.profileBaseline || null,
+    dismissedAnnouncements: { ...(first?.dismissedAnnouncements || {}) }
   };
+  for (const [annId, ver] of Object.entries(second?.dismissedAnnouncements || {})) {
+    const cleanVer = Number(ver) || 0;
+    if (cleanVer > (Number(merged.dismissedAnnouncements[annId]) || 0)) {
+      merged.dismissedAnnouncements[annId] = cleanVer;
+    }
+  }
   for (const [id, next] of Object.entries(second?.progress || {})) {
     const old = merged.progress[id];
     if (!old || String(next?.timestamp || '') > String(old?.timestamp || '')) merged.progress[id] = next;
@@ -414,6 +473,14 @@ function applyQuizCloudSnapshot(snapshot) {
     localStorage.setItem(getProgressStorageKey(), JSON.stringify(snapshot.progress || {}));
     localStorage.setItem(getExamHistoryStorageKey(), JSON.stringify(snapshot.exams || []));
     localStorage.setItem(EXAM_HISTORY_KEY + '__deleted__' + currentUser.username.toLowerCase(), JSON.stringify(snapshot.deletedExams || []));
+    if (snapshot.dismissedAnnouncements && typeof snapshot.dismissedAnnouncements === 'object') {
+      const mergedDismissed = { ...readDismissedAnnouncementsMap() };
+      for (const [annId, ver] of Object.entries(snapshot.dismissedAnnouncements)) {
+        const cleanVer = Number(ver) || 0;
+        if (cleanVer > (Number(mergedDismissed[annId]) || 0)) mergedDismissed[annId] = cleanVer;
+      }
+      writeDismissedAnnouncementsMap(mergedDismissed);
+    }
     return true;
   } catch (_) { return false; }
 }

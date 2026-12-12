@@ -46,7 +46,10 @@ from utils.canonical_taxonomy import normalize_taxonomy, CANONICAL_BLUEPRINT
 from google.oauth2 import service_account
 from googleapiclient.discovery import build
 
-CREDS_FILE = 'C:/Users/thana/Desktop/PLE-CC/gemini-sheets-editor-497118-060a7f15daf9.json'
+CREDS_FILE = os.environ.get(
+    'PLE_CC_GCP_SA_FILE',
+    os.path.join(os.path.expanduser('~'), '.secrets', 'gcp', 'gemini-sheets-editor-497118-060a7f15daf9.json'),
+)
 SPREADSHEET_ID = '1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w'
 GAS_SCRIPT_ID = '1LB8brFu49jQwb5xR3WeeyW2Su_M8e1X2XX3mxD6sxlO7yVwWpDPwG-tS'
 GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycby14F6sdMW67mOv2D6EzRW3NMP6rVnzUHKWjwr_8i10y3NWTOrQPvqmmy6p9LIITNrM/exec'
@@ -754,7 +757,7 @@ def main():
     meta = service.spreadsheets().get(spreadsheetId=SPREADSHEET_ID).execute()
     sheet_names = [s['properties']['title'] for s in meta['sheets']]
 
-    SYSTEM_SHEETS = {'สารบัญ', 'User_Profiles', 'Community_Chat', 'Report_Quiz_Issues', 'Log_Quiz_Results', 'Template', '🔍 รวมข้อสอบ & กรองข้อมูล', '📑 ทะเบียนรหัสเคส', '📖 System Guideline (คู่มือระบบ)', '📚 Canonical Taxonomy', 'Question_Validation_Counts', 'Log_Question_Validations'}
+    SYSTEM_SHEETS = {'สารบัญ', 'Announcements', 'User_Profiles', 'Community_Chat', 'Report_Quiz_Issues', 'Log_Quiz_Results', 'Template', '🔍 รวมข้อสอบ & กรองข้อมูล', '📑 ทะเบียนรหัสเคส', '📖 System Guideline (คู่มือระบบ)', '📚 Canonical Taxonomy', 'Question_Validation_Counts', 'Log_Question_Validations'}
     
     def is_sys_sheet(name):
         return (name in SYSTEM_SHEETS or 

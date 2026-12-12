@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v298';
+const CACHE_NAME = 'ple-cc-quiz-practice-v309';
 const CACHE_PREFIX = 'ple-cc-quiz-practice-v';
 const APP_VERSION = CACHE_NAME.slice(CACHE_PREFIX.length);
 const MEDIA_CACHE = 'ple-cc-quiz-media-v1';
@@ -7,14 +7,28 @@ const QUESTION_BANK_URL = new URL(QUESTION_BANK + '?v=' + APP_VERSION, self.regi
 const QUESTION_BANK_FALLBACK = new URL(QUESTION_BANK, self.registration.scope);
 
 const CORE_ASSETS = [
+  './assets/lobby-art/lobby.css',
+  './assets/lobby-art/subjects.js',
+  './assets/lobby-art/kaitun-lab.webp',
   './',
   './index.html',
   './manifest.json',
-  './assets/pokemon-mode.css?v=294',
-  './assets/pokemon-mode.js',
+  './assets/pokemon-mode.css?v=301',
+  './assets/pokemon-mode.js?v=302',
+  './assets/pokemon-feedback.js?v=302',
+  './assets/pokemon-menus.css?v=303',
+  './assets/travel-atlas.css?v=303',
+  './assets/travel-atlas.js?v=303',
+  './assets/vfx/manifest.json',
+  './assets/vfx/showdown-anims.json',
+  './assets/vfx/move-motion.js?v=306',
+  './assets/pokedex-stats.json',
+  './assets/pokemon-evolution-data.json',
   './assets/pokemon-evolution.js',
   './assets/question-history.js?v=293',
-  './assets/pokemon-cloud.js',
+  './assets/quiz-paper-editor.js?v=308',
+  './assets/pokemon-cloud.js?v=304',
+  './images/announcements/ple_cc_passed_100.webp',
   './images/countdown/countdown_data.json',
   './images/countdown/countdown_t02.png',
   './images/countdown/countdown_dday.png',

@@ -15,6 +15,7 @@ in Google Sheet '1. Musculoskeleton' in PLE CC Quiz:
    - Focused, question-specific high-yield pearls
 5. Updates Google Sheet in batch.
 """
+import os
 import sys
 import json
 import gspread
@@ -22,7 +23,10 @@ from google.oauth2.service_account import Credentials
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-CREDS_FILE = 'c:/Users/thana/Desktop/PLE-CC/gemini-sheets-editor-497118-060a7f15daf9.json'
+CREDS_FILE = os.environ.get(
+    'PLE_CC_GCP_SA_FILE',
+    os.path.join(os.path.expanduser('~'), '.secrets', 'gcp', 'gemini-sheets-editor-497118-060a7f15daf9.json'),
+)
 SPREADSHEET_ID = '1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w'
 
 print("Connecting to Google Sheets...")

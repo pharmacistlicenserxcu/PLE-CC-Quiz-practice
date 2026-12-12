@@ -2,10 +2,17 @@
 var POKEMON_CLOUD_TTL_MS = 12 * 60 * 60 * 1000;
 var POKEMON_CLOUD_CHUNK = 40000;
 var POKEMON_CLOUD_CHUNKS = 23;
+var POKEMON_CLOUD_DEFAULT_ADMIN_VERIFIER = 'd29f4058c7b7ef160e01ee3a314374e5363072cd87c0ac3241110261c1aaeb70';
 
 function handlePokemonCloud_(data) {
   try {
     if (data.action === 'pokemonCloudStatus') return { ok: true, version: 1 };
+    if (data.action === 'pokemonCloudSessionCheck') {
+      const idCheck = typeof quizCloudIdentity_ === 'function' ? quizCloudIdentity_(data) : null;
+      if (!idCheck) return { ok: false, code: 'sign_in' };
+      const adminFlag = typeof isCloudAdminUsername_ === 'function' ? isCloudAdminUsername_(idCheck.username) : false;
+      return { ok: true, username: idCheck.username, isAdmin: adminFlag };
+    }
     if (data.action === 'pokemonCloudLeaderboardGet') return pokemonCloudLeaderboardGet_(data);
     if (data.action === 'pokemonCloudQuizRead' || data.action === 'pokemonCloudQuizWrite') return handleQuizCloud_(data);
     if (data.action === 'pokemonCloudSignIn' || data.action === 'pokemonCloudCreate') {
@@ -130,10 +137,11 @@ function pokemonCloudAuth_(data, create) {
     const signupKey = 'pk_signup_rate';
     const signups = Number(cache.get(signupKey)) || 0;
     if (create && signups >= 30) return { ok: false, code: 'retry_later' };
-    const linkedProfiles = typeof quizProfilesSheet_ === 'function' ? quizProfilesSheet_(create) : null;
+    const isAdminSeed = username === 'admin';
+    const linkedProfiles = typeof quizProfilesSheet_ === 'function' ? quizProfilesSheet_(create || isAdminSeed) : null;
     if (create && !linkedProfiles) return { ok: false, code: 'quiz_link_unavailable' };
     const profileRow = linkedProfiles ? quizProfileRow_(linkedProfiles, username) : 0;
-    const book = pokemonCloudBook_(create);
+    const book = pokemonCloudBook_(create || isAdminSeed);
     if (!book) return { ok: false, code: 'account_missing' };
     const secret = PropertiesService.getScriptProperties().getProperty('POKEMON_CLOUD_SECRET');
     if (!secret) return { ok: false, code: 'unavailable' };
@@ -141,7 +149,34 @@ function pokemonCloudAuth_(data, create) {
     const usernameKey = 'u:' + pokemonCloudMac_(secret, 'user:' + username);
     const row = pokemonCloudRow_(accounts, usernameKey);
     if (!row) {
-      if (username === 'admin') return { ok: false, code: 'account_missing' };
+      if (isAdminSeed) {
+        if (create) return { ok: false, code: 'already_registered' };
+        const expectedAdminVerifier = String(
+          PropertiesService.getScriptProperties().getProperty('ADMIN_VERIFIER_OVERRIDE') || POKEMON_CLOUD_DEFAULT_ADMIN_VERIFIER
+        ).trim();
+        if (!pokemonCloudSame_(expectedAdminVerifier, verifier)) {
+          return { ok: false, code: 'credentials' };
+        }
+        const owner = Utilities.getUuid();
+        const salt = Utilities.getUuid();
+        const hash = 'h:' + pokemonCloudMac_(secret, 'password:' + salt + ':' + verifier);
+        accounts.appendRow([usernameKey, owner, salt, hash]);
+        if (profileRow) {
+          const binding = quizCloudBindProfile_(linkedProfiles, username, owner);
+          if (!binding.ok) {
+            accounts.deleteRow(accounts.getLastRow());
+            return binding;
+          }
+        }
+        cache.remove(attemptKey);
+        return {
+          ok: true,
+          created: true,
+          linkedQuizProfile: !!profileRow,
+          isAdmin: typeof isCloudAdminUsername_ === 'function' ? isCloudAdminUsername_(username) : true,
+          ...pokemonCloudToken_(secret, owner)
+        };
+      }
       if (!create) return { ok: false, code: 'account_missing' };
       if (profileRow && String(linkedProfiles.getRange(profileRow, 8).getValue() || '').trim()) {
         return { ok: false, code: 'quiz_link_conflict' };
@@ -159,7 +194,13 @@ function pokemonCloudAuth_(data, create) {
       }
       cache.put(signupKey, String(signups + 1), 3600);
       cache.remove(attemptKey);
-      return { ok: true, created: true, linkedQuizProfile: !!profileRow, ...pokemonCloudToken_(secret, owner) };
+      return {
+        ok: true,
+        created: true,
+        linkedQuizProfile: !!profileRow,
+        isAdmin: typeof isCloudAdminUsername_ === 'function' ? isCloudAdminUsername_(username) : false,
+        ...pokemonCloudToken_(secret, owner)
+      };
     }
     const [owner, salt, expected] = accounts.getRange(row, 2, 1, 3).getValues()[0];
     const actual = 'h:' + pokemonCloudMac_(secret, 'password:' + salt + ':' + verifier);
@@ -172,7 +213,11 @@ function pokemonCloudAuth_(data, create) {
     }
     cache.remove(attemptKey);
     if (create) return { ok: false, code: 'already_registered' };
-    return { ok: true, ...pokemonCloudToken_(secret, owner) };
+    return {
+      ok: true,
+      isAdmin: typeof isCloudAdminUsername_ === 'function' ? isCloudAdminUsername_(username) : false,
+      ...pokemonCloudToken_(secret, owner)
+    };
   });
 }
 

@@ -7,13 +7,17 @@ Refines and repairs rows 108 to 120 in '1. Musculoskeleton' in PLE CC Quiz:
 - Generates specific, focused 'จุดจำก่อนสอบ' (High-yield pearls) tailored directly to each question
 - References authentic official guidelines (ACR Gout 2020, ACR OA 2019, ACR RA 2021, สมาคมรูมาติสซั่มแห่งประเทศไทย)
 """
+import os
 import sys
 import gspread
 from google.oauth2.service_account import Credentials
 
 sys.stdout.reconfigure(encoding='utf-8')
 
-CREDS_FILE = 'c:/Users/thana/Desktop/PLE-CC/gemini-sheets-editor-497118-060a7f15daf9.json'
+CREDS_FILE = os.environ.get(
+    'PLE_CC_GCP_SA_FILE',
+    os.path.join(os.path.expanduser('~'), '.secrets', 'gcp', 'gemini-sheets-editor-497118-060a7f15daf9.json'),
+)
 SPREADSHEET_ID = '1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w'
 
 gc = gspread.authorize(Credentials.from_service_account_file(CREDS_FILE, scopes=['https://www.googleapis.com/auth/spreadsheets']))

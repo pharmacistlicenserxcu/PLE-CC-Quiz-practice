@@ -41,6 +41,7 @@ function isIngestionSheet_(name) {
 function isSystemSheet_(name) {
   return name.startsWith('Log_') || name.startsWith('Report_') ||
          name.startsWith('Eval_') || name === 'สารบัญ' ||
+         name === 'Announcements' ||
          name.startsWith('Config_') || name.startsWith('User_') ||
          name.startsWith('Community_') || name.startsWith('Question_');
 }
@@ -652,6 +653,11 @@ function doGet(e) {
       return jsonResponse_({ success: true, counts: counts });
     }
 
+    // 7. ดึงประกาศแจ้งเตือนระบบที่กำลังเปิดใช้งาน (Announcements)
+    if (action === 'announcements_list') {
+      return jsonResponse_(handleAnnouncementsGet_());
+    }
+
     return jsonResponse_({ success: true, message: 'PLE-CC Quiz API ready.' });
   } catch (err) {
     return jsonResponse_({ success: false, error: err.toString() });
@@ -674,6 +680,10 @@ function doPost(e) {
     const action = data.action || '';
     if (typeof action === 'string' && action.startsWith('pokemonCloud')) {
       return jsonResponse_(handlePokemonCloud_(data));
+    }
+
+    if (typeof action === 'string' && action.startsWith('announcement_') && typeof handleAnnouncementsPost_ === 'function') {
+      return jsonResponse_(handleAnnouncementsPost_(data));
     }
 
     if (QUESTION_ADMIN_ACTIONS.includes(action)) return jsonResponse_(questionAdmin_(data));
@@ -708,10 +718,13 @@ function writeQuestion_(data, editRow = null) {
       }
 
       const colMap = editRow?.map || resolveSheetColumnMap_(targetSheet);
-      const newCaseContext = String(data.caseContext || data.caseStem || '').replace(/\*\*/g, '').trim();
-      const newQuestion = String(data.question || '').replace(/\*\*/g, '').trim();
+      const rawCaseCtx = String(data.caseContext || data.caseStem || '');
+      const newCaseContext = /^\s*\[RICH\]/i.test(rawCaseCtx) ? rawCaseCtx.trim() : rawCaseCtx.replace(/\*\*/g, '').trim();
+      const rawQTxt = String(data.question || '');
+      const newQuestion = /^\s*\[RICH\]/i.test(rawQTxt) ? rawQTxt.trim() : rawQTxt.replace(/\*\*/g, '').trim();
       const newAns = parseInt(data.correctAnswer != null ? data.correctAnswer : data.answer, 10) || 1;
-      const newExplanation = String(data.explanation || '').replace(/\*\*/g, '').replace(/<br\s*\/?>/gi, '\n').trim();
+      const rawExpTxt = String(data.explanation || '');
+      const newExplanation = /^\s*\[RICH\]/i.test(rawExpTxt) ? rawExpTxt.trim() : rawExpTxt.replace(/\*\*/g, '').replace(/<br\s*\/?>/gi, '\n').trim();
 
       const choices = Array.isArray(data.choices) ? data.choices : [];
       const cleanChoices = choices.map(c => String(c || '').replace(/\*\*/g, '').trim());
@@ -818,7 +831,8 @@ function writeQuestion_(data, editRow = null) {
       const c4 = String(choices[3] || '').replace(/\*\*/g, '').trim();
       const c5 = String(choices[4] || '').replace(/\*\*/g, '').trim();
 
-      const newQuestion = String(data.question || '').replace(/\*\*/g, '').trim();
+      const rawAddQ = String(data.question || '');
+      const newQuestion = /^\s*\[RICH\]/i.test(rawAddQ) ? rawAddQ.trim() : rawAddQ.replace(/\*\*/g, '').trim();
       let qImg = String(data.questionImage || '').trim();
       let aImg = String(data.answerImage || '').trim();
 
@@ -834,7 +848,8 @@ function writeQuestion_(data, editRow = null) {
       const aImgCellValue = (aImg && aImg.startsWith('http')) ? `=IMAGE("${aImg}")` : aImg;
 
       const newAns = parseInt(data.correctAnswer || data.answer, 10) || 1;
-      const newExplanation = String(data.explanation || '').replace(/\*\*/g, '').replace(/<br\s*\/?>/gi, '\n').trim();
+      const rawAddExp = String(data.explanation || '');
+      const newExplanation = /^\s*\[RICH\]/i.test(rawAddExp) ? rawAddExp.trim() : rawAddExp.replace(/\*\*/g, '').replace(/<br\s*\/?>/gi, '\n').trim();
 
       const subtopic = String(data.subtopic || '').replace(/\*\*/g, '').trim();
       const track = String(data.track || '').trim();

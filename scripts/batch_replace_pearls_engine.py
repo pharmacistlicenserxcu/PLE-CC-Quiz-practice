@@ -17,7 +17,10 @@ sys.stdout.reconfigure(encoding='utf-8')
 sys.path.append('c:/Users/thana/Desktop/PLE-CC/scratch')
 from exam_pearls_kb import get_high_yield_exam_pearls
 
-CREDS_FILE = 'c:/Users/thana/Desktop/PLE-CC/gemini-sheets-editor-497118-060a7f15daf9.json'
+CREDS_FILE = os.environ.get(
+    'PLE_CC_GCP_SA_FILE',
+    os.path.join(os.path.expanduser('~'), '.secrets', 'gcp', 'gemini-sheets-editor-497118-060a7f15daf9.json'),
+)
 SPREADSHEET_ID = '1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w'
 TARGET_SNIPPET = 'First-line Therapy: จำ first-line drug of choice'
 

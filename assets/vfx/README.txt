@@ -19,4 +19,8 @@ Examples:
 - `dragon_breath.gif`
 - `swords_dance.gif`
 
-If a move's `.gif` file is not present in this folder, the battle engine automatically falls back to its built-in CSS VFX burst animation.
+List each available GIF filename in manifest.json as a JSON array, for example ["hydro_pump.gif"].
+
+The battle renderer checks the GIF manifest first. When there is no registered GIF or the image fails to load, it draws the Canvas timeline from showdown-anims.json. Timeline keys use lower-case letters and digits without separators. move-motion.js adds move-specific timing, trajectories and overlays. Unknown moves use a related family, status, type or style when available. CSS bursts are the last fallback.
+
+When updating the effect library, update the service worker cache version. Keep the move-motion.js URL in index.html and sw.js in sync.

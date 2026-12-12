@@ -220,7 +220,19 @@ function quizCloudSnapshot_(raw, username) {
     knownIds: [...new Set((Array.isArray(baseline.knownIds) ? baseline.knownIds : [])
       .filter(id => typeof id === 'string' && id.length > 0 && id.length <= 500))].slice(0, 10000)
   } : null;
-  return { progress, exams, deletedExams, profileBaseline };
+  const dismissedAnnouncements = Object.create(null);
+  if (data.dismissedAnnouncements && typeof data.dismissedAnnouncements === 'object' && !Array.isArray(data.dismissedAnnouncements)) {
+    let count = 0;
+    for (const [annId, ver] of Object.entries(data.dismissedAnnouncements)) {
+      if (count >= 500) break;
+      const cleanId = String(annId || '').trim().slice(0, 120);
+      const cleanVer = Number.isInteger(Number(ver)) && Number(ver) > 0 ? Math.min(999999, Number(ver)) : 0;
+      if (!cleanId || !cleanVer) continue;
+      dismissedAnnouncements[cleanId] = cleanVer;
+      count++;
+    }
+  }
+  return { progress, exams, deletedExams, profileBaseline, dismissedAnnouncements };
 }
 
 function mergeQuizCloudSnapshot_(previous, incoming) {
@@ -242,6 +254,14 @@ function mergeQuizCloudSnapshot_(previous, incoming) {
   incoming.exams.forEach(exam => { if (!exams.has(exam.id)) exams.set(exam.id, exam); });
   previous.deletedExams = [...new Set([...(previous.deletedExams || []), ...(incoming.deletedExams || [])])].slice(-5000);
   if (!previous.profileBaseline) previous.profileBaseline = incoming.profileBaseline || null;
+  const mergedDismissed = { ...(previous.dismissedAnnouncements || {}) };
+  for (const [annId, ver] of Object.entries(incoming.dismissedAnnouncements || {})) {
+    const cleanVer = Number(ver) || 0;
+    if (cleanVer > (Number(mergedDismissed[annId]) || 0)) {
+      mergedDismissed[annId] = cleanVer;
+    }
+  }
+  previous.dismissedAnnouncements = mergedDismissed;
   const deleted = new Set(previous.deletedExams);
   previous.exams = [...exams.values()].filter(exam => !deleted.has(exam.id))
     .sort((a, b) => b.timestamp.localeCompare(a.timestamp)).slice(0, 3000);
