@@ -559,77 +559,94 @@ button.pk-dex-card:hover { border-color: #447fd0; }
 .pk-relearn-move small { color:#62748a; }
 .pk-relearn-move:hover { border-color:#638fbc; background:#edf6ff; }
 .pokemon-center-animation {
-  position: fixed; z-index: 10060; inset: 0; display: none;
-  place-content: center; justify-items: center; gap: 14px; padding: 16px; overflow: hidden;
-  color: #f8fafc;
-  background: radial-gradient(circle at 50% 42%, rgba(244, 114, 182, 0.24) 0%, rgba(30, 58, 138, 0.84) 48%, rgba(15, 23, 42, 0.92) 100%);
-  backdrop-filter: blur(6px);
+  display:none; position:fixed; inset:0; z-index:10060; place-items:center;
+  background:radial-gradient(ellipse,#164255ee,#071125fa 80%);
+  color:#14213a; font-family:"Noto Sans Thai",Tahoma,sans-serif;
 }
-.pokemon-center-animation.is-healing { display: grid; }
-.pokemon-center-machine { position: relative; width: min(90vw, 440px); filter: drop-shadow(0 16px 26px rgba(10, 22, 46, 0.55)); }
-.center-machine-aura {
-  position: absolute; inset: 12% 8%; border-radius: 50%; z-index: 0; pointer-events: none;
-  background: radial-gradient(circle, rgba(253, 224, 71, 0.35) 0%, rgba(244, 114, 182, 0.25) 50%, transparent 72%);
-  opacity: 0.45; transition: opacity 0.14s ease, transform 0.14s ease;
+.pokemon-center-animation.is-healing {display:grid; animation:clinic-in .22s ease-out}
+.pokemon-center-animation[data-stage="exit"] {opacity:0; transition:opacity .15s}
+.clinic-frame {
+  position:relative; width:min(96vw, 136vh, 840px); width:min(96vw,136dvh,840px);
+  aspect-ratio:3/2; container-type:inline-size; isolation:isolate;
+  background:#122839 url(clinic-room.webp) center / cover;
+  border-radius:1.6%; box-shadow:0 0 0 3px #152441,0 0 0 5px #69869d,0 22px 80px #0009;
 }
-.pokemon-center-animation.is-beat .center-machine-aura { opacity: 1; transform: scale(1.14); }
-.pokemon-center-machine > img { position: relative; z-index: 1; display: block; width: 100%; transition: filter 0.14s ease; }
-.pokemon-center-animation.is-beat .pokemon-center-machine > img { filter: brightness(1.38) drop-shadow(0 0 28px #fde047); }
-.pokemon-center-balls { position: absolute; z-index: 2; inset: 56% 23% 23%; display: flex; align-items: center; justify-content: space-evenly; gap: clamp(2px, .5vw, 8px); }
-.center-heal-sparkles { position: absolute; z-index: 4; inset: -10% 10% 25%; pointer-events: none; }
-.center-sparkle {
-  position: absolute; width: 10px; height: 10px; border-radius: 2px;
-  background: #fde047; box-shadow: 0 0 10px #fde047, 0 0 18px #f472b6;
-  animation: centerSparkleFloat 0.82s ease-out forwards;
+.clinic-skip {
+  position:absolute; right:2%; top:3%; z-index:4; display:flex; align-items:center; gap:6px;
+  background:#0c213cee; color:white; border:1px solid #ffffff96; border-radius:8px;
+  padding:6px 12px; min-height:34px; font-family:inherit; font-size:clamp(12px,2cqw,16px); font-weight:600;
+  cursor:pointer; box-shadow:0 2px 0 #101f34;
 }
-.center-heal-unit { position: relative; display: flex; flex: 1 1 0; align-items: center; justify-content: center; align-self: stretch; min-width: 0; }
-.center-heal-ball {
-  position: absolute; bottom: 0; width: clamp(22px, 4vw, 36px); aspect-ratio: 1; flex: 0 0 auto;
-  border: 2px solid #263b4e; border-radius: 50%;
-  background: linear-gradient(#ec4e55 0 47%, #24384b 47% 55%, #f8fbff 55%);
-  box-shadow: inset -2px -2px 3px #17364b70, 0 2px 4px #15283e66;
-  transform: translateY(76px) scale(.45); opacity: 0;
-  transition: filter 0.12s ease, box-shadow 0.12s ease;
+.clinic-skip:focus-visible {outline:3px solid #ffe280}
+.clinic-skip::after {content:''; width:12px; height:10px; background:currentColor; clip-path:polygon(0 0,50% 50%,50% 0,100% 50%,50% 100%,50% 50%,0 100%)}
+.clinic-monitor {
+  position:absolute; inset:22.6% 29.7% 42.7%; overflow:hidden; border-radius:8%;
+  background:repeating-linear-gradient(0deg,#11465860 0 1px,transparent 1px 4px),radial-gradient(ellipse,#155364,#052c42);
 }
-.center-heal-ball::after { content: ''; position: absolute; inset: 37%; border: 2px solid #263b4e; border-radius: 50%; background: #fff; }
-.pokemon-center-animation.is-healing .center-heal-ball { animation: centerBallDock .42s cubic-bezier(.18, .72, .25, 1.1) calc(var(--ball-order) * var(--dock-step, .14s)) forwards; }
-.pokemon-center-animation.is-beat .center-heal-ball {
-  filter: brightness(1.68);
-  box-shadow: 0 0 18px #fde047, 0 0 32px #f472b6, inset 0 0 8px #ffffff;
+.clinic-tray {position:absolute; inset:5% 5% 13%; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:1fr 1fr; place-items:center}
+.clinic-socket {
+  position:relative; width:65%; aspect-ratio:1; border-radius:50%;
+  background:#092335; box-shadow:inset 0 .5cqw #031420,0 0 0 .35cqw #256077,0 .5cqw #54a6b5;
 }
-.center-heal-pokemon {
-  position: absolute; z-index: 3; left: 50%; bottom: 48%;
-  width: clamp(28px, 4.5vw, 44px); height: clamp(28px, 4.5vw, 44px);
-  object-fit: contain; image-rendering: pixelated; opacity: 0;
-  transform: translate(-50%, 14px) scale(.55);
-  filter: drop-shadow(0 4px 4px rgba(11, 41, 72, 0.55));
-  transition: opacity 0.34s ease, transform 0.42s cubic-bezier(.22, 1.35, .36, 1);
+.clinic-socket.arrived {box-shadow:0 0 0 .35cqw #51f9fc,0 0 1.4cqw #0df9ff}
+.clinic-orb {
+  position:absolute; inset:8%; opacity:0; border-radius:50%; background:
+    radial-gradient(circle at 32% 22%,white 0 6%,transparent 7%),
+    radial-gradient(circle at 50% 55%,#fff 0 12%,#17334a 13% 21%,transparent 22%),
+    linear-gradient(#ff8661 0 13%,#f35350 14% 43%,#ce3445 44% 49%,#172640 50% 60%,#fff 61% 78%,#abc9df 79%);
+  box-shadow:inset -.7cqw -.3cqw #16245436,0 0 0 .35cqw #142038;
 }
-.pokemon-center-animation.is-revealed .center-heal-pokemon { opacity: 1; transform: translate(-50%, -8px) scale(1.06); }
-.center-heal-dialog {
-  width: min(90vw, 440px); padding: 10px 16px; text-align: center;
-  border: 2px solid #f9a8d4; border-radius: 14px;
-  color: #fff; background: rgba(15, 23, 42, 0.88);
-  font-size: 0.90625rem; font-weight: 700; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.45);
+.arrived .clinic-orb {opacity:1; animation:clinic-dock var(--land) ease-out}
+.clinic-meter {position:absolute; bottom:5%; left:9%; width:82%; height:4%; background:#163146; overflow:hidden}
+.clinic-meter i {display:block; width:100%; height:100%; transform-origin:left; transform:scaleX(var(--charge,0)); background:#62f9d2; transition:transform .11s linear}
+.clinic-monitor::after {content:''; position:absolute; inset:0; background:linear-gradient(transparent 30%,#56ffe53d 48%,#8afff5 50%,transparent 52%); transform:translateY(-100%)}
+[data-stage="scan"] .clinic-monitor::after {animation:clinic-scan var(--scan) linear infinite}
+.clinic-pulse .arrived {animation:clinic-beat var(--beat) ease-out}
+[data-stage="ready"] .clinic-monitor {background:radial-gradient(#128c78,#054352)}
+[data-stage="ready"] .arrived {box-shadow:0 0 0 .4cqw #8affb6,0 0 1.8cqw #57ff8c}
+[data-stage="ready"] .clinic-orb {background:#4be4a9; box-shadow:inset 0 -.7cqw #1fb994}
+[data-stage="ready"] .clinic-orb::after {content:''; position:absolute; width:54%; height:28%; left:21%; top:23%; border:solid #103353; border-width:0 0 .65cqw .65cqw; transform:rotate(-45deg)}
+.clinic-kaitun {
+  position:absolute; width:32%; aspect-ratio:1; bottom:22%; right:0;
+  background:url(clinic-kaitun.webp) 0 0 / 300% 100% no-repeat;
+  image-rendering:pixelated; filter:drop-shadow(0 .5cqw .35cqw #15244855);
 }
-@keyframes centerBallDock { 30% { opacity: 1; transform: translateY(-64px) scale(1.1); } 100% { opacity: 1; transform: translateY(0) scale(.88); } }
-@keyframes centerSparkleFloat {
-  0% { opacity: 1; transform: translate(0, 0) scale(0.55) rotate(0deg); }
-  100% { opacity: 0; transform: translate(var(--sx, 0px), -48px) scale(1.25) rotate(90deg); }
+[data-stage="load"] .clinic-kaitun,[data-stage="scan"] .clinic-kaitun {background-position:50% 0;animation:clinic-write .64s steps(4) infinite}
+[data-stage="ready"] .clinic-kaitun,[data-stage="exit"] .clinic-kaitun {background-position:100% 0;animation:clinic-cheer .42s steps(8) both}
+.clinic-message {
+  position:absolute; inset:75% 3% 3%; display:flex; align-items:center;
+  background:#fff9e8; border:.6cqw solid #162640; border-radius:1.5cqw;
+  box-shadow:inset 0 0 0 .42cqw #dfad68,0 .7cqw #18203f8c;
+  padding:1.8cqw 3.2cqw 0; font-size:clamp(13px,3.6cqw,25px); line-height:1.25; font-weight:700;
+}
+.clinic-message b {
+  position:absolute; left:2%; top:0; transform:translateY(-65%); color:white;
+  background:#164860; border:.38cqw solid #102843; border-radius:1cqw;
+  padding:.45cqw 2.2cqw; font-size:clamp(11px,2.7cqw,20px);
+}
+.clinic-stars i {
+  position:absolute; width:2.4%; aspect-ratio:1; opacity:0; background:#fff7a3;
+  clip-path:polygon(50% 0,65% 34%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 34%);
+}
+[data-stage="ready"] .clinic-stars i {animation:clinic-star .72s ease-out both; animation-delay:var(--delay)}
+@keyframes clinic-in {from{opacity:0}}
+@keyframes clinic-dock {0%{transform:translateY(-65%);opacity:0} 55%{transform:translateY(6%)} 76%{transform:translateY(-12%)} 100%{transform:none}}
+@keyframes clinic-write {50%{transform:translateY(1.6%)}}
+@keyframes clinic-cheer {40%{transform:translateY(-9%)} 80%{transform:translateY(1%)}}
+@keyframes clinic-scan {from{transform:translateY(-65%)}to{transform:translateY(65%)}}
+@keyframes clinic-beat {from{filter:brightness(1.45);box-shadow:0 0 2cqw #5cffe7}}
+@keyframes clinic-star {0%{opacity:0;transform:scale(.2)} 35%{opacity:1} 100%{opacity:0;transform:translateY(-6cqw) rotate(90deg)}}
+@media (prefers-reduced-motion:reduce) {
+  #pokemonCenterAnimation,#pokemonCenterAnimation *,#pokemonCenterAnimation *::after {animation:none;transition:none}
 }
 @media (max-width:1049px) {
   .quiz-battle-arena .battle-frame.layout-split { display:flex; }
-  .quiz-battle-arena .pokemon-center-machine { width:min(90vw,410px); }
+
 }
 @media (max-width:460px) {
   .quiz-battle-arena .pokemon-type-icon { min-height:19px; padding:1px 5px; }
   .quiz-battle-arena .pokemon-type-icon img { width:42px; height:16px; }
 }
-@media (prefers-reduced-motion:reduce) {
-  .pokemon-center-animation.is-healing .center-heal-ball,.pokemon-center-animation.is-revealed .center-heal-pokemon,.pokemon-center-animation.is-beat .pokemon-center-machine>img { animation-duration:.01ms; animation-delay:0ms; transition-duration:.01ms; }
-}
-
-
 /* Arena and study desk */
 html:has(body.pokemon-mode-active), body.pokemon-mode-active, .quiz-battle-arena .gba-deck {
   overflow-anchor: none;

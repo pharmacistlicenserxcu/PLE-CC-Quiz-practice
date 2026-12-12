@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v310';
+const CACHE_NAME = 'ple-cc-quiz-practice-v312';
 const CACHE_PREFIX = 'ple-cc-quiz-practice-v';
 const APP_VERSION = CACHE_NAME.slice(CACHE_PREFIX.length);
 const MEDIA_CACHE = 'ple-cc-quiz-media-v1';
@@ -7,13 +7,21 @@ const QUESTION_BANK_URL = new URL(QUESTION_BANK + '?v=' + APP_VERSION, self.regi
 const QUESTION_BANK_FALLBACK = new URL(QUESTION_BANK, self.registration.scope);
 
 const CORE_ASSETS = [
+  './assets/kaitun/buddy.css?v=312',
+  './assets/kaitun/buddy.js?v=312',
+  './assets/kaitun/rain.gif',
+  './assets/kaitun/fire.gif',
+  './assets/kaitun/sun.gif',
+  ...Array.from({length:16}, (_,i) => './assets/kaitun/' + String(i).padStart(2,'0') + '.gif'),
   './assets/lobby-art/lobby.css?v=310',
   './assets/lobby-art/subjects.js',
   './assets/lobby-art/kaitun-lab.webp',
   './',
   './index.html',
   './manifest.json',
-  './assets/pokemon-mode.css?v=301',
+  './assets/pokemon-mode.css?v=311',
+  './assets/clinic-room.webp',
+  './assets/clinic-kaitun.webp',
   './assets/pokemon-mode.js?v=302',
   './assets/pokemon-feedback.js?v=302',
   './assets/pokemon-menus.css?v=303',

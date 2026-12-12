@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="310">
+  <meta name="quiz-app-version" content="312">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
@@ -8626,7 +8626,7 @@
     }
   </style>
 
-  <link rel="stylesheet" href="assets/pokemon-mode.css?v=301">
+  <link rel="stylesheet" href="assets/pokemon-mode.css?v=311">
   <link rel="stylesheet" href="assets/pokemon-menus.css?v=303">
   <link rel="stylesheet" href="assets/travel-atlas.css?v=303">
 <style>
@@ -8698,8 +8698,9 @@
   .browse-history-short-label { display: inline; }
 }
 .quiz-ink-quick-actions { margin-left:auto; justify-content:flex-end; }
-#quizInkPadSheet, #quizInkSurfacePad, #quizInkPadSheet .quiz-ink-pad-header { background:#fff; border:0; box-shadow:none; }
-#quizInkPadSheet .quiz-ink-pad-header { justify-content:flex-end; }
+#quizInkPadSheet, #quizInkSurfacePad, #quizInkPadSheet .quiz-ink-pad-header { background:transparent; border:0; box-shadow:none; }
+/* Keep saved stroke coordinates stable. The toolbar + already extends the sheet. */
+#quizInkPadSheet .quiz-ink-pad-header { justify-content:flex-end; visibility:hidden; }
 #lobbyView > .lobby-header { position: sticky; top: 0; z-index: 65; background: var(--bg); }
 #quizMainTopbar #submitExamTop { width: auto; padding-inline: 10px; font-weight: 700; white-space: nowrap; }
 #cardPracticeViewport { overflow: visible; background: var(--bg); }
@@ -8926,6 +8927,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 </style>
   <link rel="stylesheet" href="assets/lobby-art/lobby.css?v=310">
   <script src="assets/lobby-art/subjects.js"></script>
+  <link rel="stylesheet" href="assets/kaitun/buddy.css?v=312">
 </head>
 
 <body>
@@ -9857,15 +9859,17 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
             </div>
           </div>
 
-          <div class="pokemon-center-animation" id="pokemonCenterAnimation" aria-hidden="true">
-            <button type="button" class="fly-anim-skip" style="top:16px; right:16px;" onclick="finishPokemonCenterHeal()">ข้าม ⏭</button>
-            <div class="pokemon-center-machine">
-              <div class="center-machine-aura" aria-hidden="true"></div>
-              <img src="./assets/pokemon-center-machine.svg" alt="">
-              <div class="pokemon-center-balls" id="pokemonCenterBalls"></div>
-              <div class="center-heal-sparkles" id="pokemonCenterSparkles" aria-hidden="true"></div>
+          <div class="pokemon-center-animation" id="pokemonCenterAnimation" role="dialog" aria-label="ศูนย์รักษาไข่ตุ๋น" aria-hidden="true">
+            <div class="clinic-frame">
+              <button type="button" class="clinic-skip" onclick="finishPokemonCenterHeal()">ข้าม</button>
+              <div class="clinic-monitor" aria-hidden="true">
+                <div class="clinic-tray" id="pokemonCenterBalls"></div>
+                <div class="clinic-meter"><i></i></div>
+              </div>
+              <div class="clinic-stars" aria-hidden="true"></div>
+              <div class="clinic-kaitun" aria-hidden="true"></div>
+              <div class="clinic-message"><b>ไข่ตุ๋น</b><span id="pokemonCenterTitle" role="status"></span></div>
             </div>
-            <strong class="center-heal-dialog" id="pokemonCenterTitle">ยินดีต้อนรับสู่ Pokémon Center! กำลังนำ Pokéball เข้าเครื่องรักษา…</strong>
           </div>
 
           <!-- First-Time Trainer + Regional Starter Onboarding -->
@@ -11637,6 +11641,21 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
       <!-- Display & System (Both Lobby & Quiz) -->
       <div class="tools-modal-section">
         <div class="tools-section-title">การแสดงผล & ระบบ</div>
+        <details id="buddySettings" hidden>
+          <summary>ผู้ช่วยไข่ตุ๋น <span class="tools-action-badge" id="buddyBadge"></span></summary>
+          <label>เปิดในโหมดฝึก <input type="checkbox" data-pref="enabled"></label>
+          <label>ความถี่ <select data-pref="frequency">
+            <option value="low">น้อย</option><option value="normal">ปกติ</option><option value="fun">สนุกเต็มที่</option>
+          </select></label>
+          <label>เสียงเอฟเฟกต์ <input type="checkbox" data-pref="sound"></label>
+          <label>ให้กำลังใจเมื่อตอบผิด <input type="checkbox" data-pref="comfort"></label>
+          <label>เอฟเฟกต์พิเศษ <input type="checkbox" data-pref="special"></label>
+          <label>บรรยากาศตามคำตอบ <input type="checkbox" data-pref="weather"></label>
+          <div class="buddy-preview">
+            <select aria-label="เลือกท่าไข่ตุ๋น" data-example></select>
+            <button type="button" data-play>ลองเล่น</button>
+          </div>
+        </details>
         <div class="tools-action-list">
           <button type="button" class="tools-action-btn" id="btnAdminAnnouncementMenu" style="display:none; background:#0f172a; color:#ffffff; border-color:#0f172a; font-weight:700;" onclick="closeUnifiedToolsModal(); openAdminAnnouncementStudio();">
             <span>📢 เพิ่ม / จัดการประกาศ (Admin)</span>
@@ -13593,6 +13612,10 @@ function saveQuestionProgress(qId, selectedChoice, isCorrect, category, pendingP
     };
 
     if (pendingProgress) return;
+    // Notify only on immediate practice saves. Batch exam grading returns above.
+    try {
+      window.studyBuddy?.answer(qId, isCorrect, prev.isCorrect === false, category, p);
+    } catch (error) { console.warn('Study Buddy',error); }
 
     localStorage.setItem(getProgressStorageKey(), JSON.stringify(p));
 
@@ -13627,6 +13650,7 @@ let userAnswersExamMode = {}; // { qIndex: choiceNum }
 
 
 function setAppQuizMode(mode) {
+  window.studyBuddy?.hide();
 
   appQuizMode = mode;
 
@@ -16074,6 +16098,7 @@ function updateLobbyAdminUI() {
 
 
 function showLobby() {
+  window.studyBuddy?.hide();
   saveSimulatedExam();
   closeReadingNote();
   stopQuizCountdownTimer();
@@ -20060,6 +20085,7 @@ function startQuizWithQuestions(qs, titleText, options = {}) {
     }
   }
 
+  window.studyBuddy?.clearRound(practiceSessionAnswers);
   const restoredCorrect = Object.values(practiceSessionAnswers).filter(a => a && a.isCorrect).length;
   sessionResults = {
     total: activeQuizQuestions.length,
@@ -20120,6 +20146,7 @@ function shuffleCurrentQuizDeck() {
     showToast('มีข้อสอบเพียง 1 ข้อ ไม่จำเป็นต้องสลับ');
     return;
   }
+  window.studyBuddy?.clearRound();
   activeQuizQuestions = shuffleClusterAwareQuestions(activeQuizQuestions);
   isCurrentDeckShuffled = true;
   currentQuestionIndex = 0;
@@ -20452,6 +20479,7 @@ function resetScrollAnswers() {
 
   renderScrollPractice();
 
+  window.studyBuddy?.clearRound();
   showToast('🔄 ล้างคำตอบเพื่อฝึกทำใหม่เรียบร้อยแล้ว');
 
 }
@@ -22450,6 +22478,7 @@ function updateQuizNav() {
 // ─── RESULT SUMMARY ───
 
 function showQuizResultSummary() {
+  window.studyBuddy?.hide();
   stopQuizCountdownTimer();
   switchAppMode('result');
 
@@ -28718,6 +28747,7 @@ function showPracticeProgress() {
 }
 
 function openUnifiedToolsModal(context) {
+  window.studyBuddy?.sync();
   currentToolsModalContext = context || 'quiz';
   const modal = document.getElementById('unifiedToolsModal');
   if (!modal) return;
@@ -36119,126 +36149,85 @@ function playPokemonCenterDockTone(idx) {
   if (typeof evoPlayTone === 'function') evoPlayTone(ctx, 520 + idx * 35, 0.055, 'triangle', 0.045);
 }
 
-function spawnCenterHealSparkles(count = 8) {
-  const host = document.getElementById('pokemonCenterSparkles');
-  if (!host) return;
-  for (let i = 0; i < count; i++) {
-    const sp = document.createElement('div');
-    sp.className = 'center-sparkle';
-    sp.style.left = `${14 + Math.random() * 72}%`;
-    sp.style.bottom = `${18 + Math.random() * 34}%`;
-    sp.style.background = i % 2 === 0 ? '#fde047' : '#f9a8d4';
-    sp.style.setProperty('--sx', `${Math.round((Math.random() - 0.5) * 44)}px`);
-    host.appendChild(sp);
-    setTimeout(() => sp.remove(), 860);
-  }
-}
-
-function playPokemonCenterJingle(onBeat, scale = 1) {
-  const ms = t => Math.max(40, Math.round(t * scale));
-  // Iconic 5-note Pokemon Center healing jingle: B4 - B4 - B4 - G#4 - E5
-  const notes = [
-    { offset: 0, lead: 493.88, harm: 329.63, dur: 0.19, final: false },
-    { offset: 260, lead: 493.88, harm: 329.63, dur: 0.19, final: false },
-    { offset: 520, lead: 493.88, harm: 329.63, dur: 0.19, final: false },
-    { offset: 780, lead: 415.30, harm: 246.94, dur: 0.21, final: false },
-    { offset: 1060, lead: 659.25, harm: 329.63, dur: 0.68, final: true }
-  ];
-  let ctx = null;
-  if (!battleState.muted) {
-    try { ctx = getBattleAudioContext(); } catch (_) {}
-    if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
-  }
-  notes.forEach((n, beatIdx) => {
-    _centerHealTimers.push(setTimeout(() => {
-      if (!centerHealInProgress) return;
-      if (ctx && !battleState.muted && typeof evoPlayTone === 'function') {
-        const d = n.dur * Math.max(0.65, scale);
-        evoPlayTone(ctx, n.lead, d, 'triangle', 0.07);
-        evoPlayTone(ctx, n.harm, d, 'sine', 0.04);
-        if (n.final) {
-          evoPlayTone(ctx, 415.30, d, 'sine', 0.035);
-          evoPlayTone(ctx, 493.88, d, 'sine', 0.035);
-        }
-      }
-      if (onBeat) onBeat(beatIdx);
-    }, ms(n.offset)));
-  });
-  return ms(1060 + 1020);
-}
-
 function healPlayerAtPokemonCenter() {
   if (centerHealInProgress || battleState.centerHealsLeft <= 0 || !battleState.party.length) return;
   centerHealInProgress = true;
   clearCenterHealTimers();
-
   const overlay = document.getElementById('pokemonCenterAnimation');
-  const ballTray = document.getElementById('pokemonCenterBalls');
-  const sparkles = document.getElementById('pokemonCenterSparkles');
-  const healTitle = document.getElementById('pokemonCenterTitle') || overlay?.querySelector('strong');
-  const healButtons = [...document.querySelectorAll('.pk-center .pk-button, #btnFaintCenterHeal')];
-  healButtons.forEach(button => { button.disabled = true; });
-
-  if (overlay && overlay.parentElement !== document.body) document.body.append(overlay);
-  if (sparkles) sparkles.replaceChildren();
-
-  const scale = battleState.fastMode ? 0.55 : 1;
-  const ms = t => Math.max(40, Math.round(t * scale));
-  const healingParty = battleState.party.slice(0, 6);
-
-  ballTray.innerHTML = healingParty.map((mon, index) => {
-    const id = Math.max(1, Math.min(10152, Number(mon.evolutionFormData?.pokemonId || mon.id) || 1));
-    const name = escapeHtml(mon.name || _pokedexStatsDb?.[String(id)]?.n || `#${id}`);
-    return `<span class="center-heal-unit" style="--ball-order:${index}">
-      <img class="center-heal-pokemon" data-heal-pokemon-id="${id}" data-heal-shiny="${mon.isShiny ? 'true' : 'false'}" alt="${name}" title="${name}" draggable="false">
-      <span class="center-heal-ball"><i></i></span>
-    </span>`;
-  }).join('');
-  ballTray.querySelectorAll('[data-heal-pokemon-id]').forEach(img => {
-    setPokemonSpriteWithFallback(img, Number(img.dataset.healPokemonId), false, img.dataset.healShiny === 'true');
-  });
-
-  if (overlay) {
-    overlay.style.setProperty('--dock-step', `${(ms(140) / 1000).toFixed(3)}s`);
-    overlay.classList.remove('is-beat', 'is-revealed');
-    overlay.classList.add('is-healing');
+  const tray = document.getElementById('pokemonCenterBalls');
+  const title = document.getElementById('pokemonCenterTitle');
+  const count = Math.min(battleState.party.length, 6);
+  const scale = battleState.fastMode ? .45 : 1;
+  const ms = time => Math.round(time * scale);
+  function at(time, action) {
+    _centerHealTimers.push(setTimeout(() => {
+      if (centerHealInProgress) action();
+    }, ms(time)));
   }
-  if (healTitle) healTitle.textContent = `กำลังนำ Pokéball ${healingParty.length} ลูกวางบนเครื่องรักษา…`;
-
+  function stage(name, message) {
+    overlay.dataset.stage = name;
+    if (message) title.textContent = message;
+  }
+  document.querySelectorAll('.pk-center .pk-button, #btnFaintCenterHeal').forEach(b => b.disabled = true);
+  document.body.append(overlay);
+  overlay.setAttribute('aria-hidden', 'false');
+  overlay.style.setProperty('--charge', 0);
+  overlay.style.setProperty('--scan', ms(680) + 'ms');
+  overlay.style.setProperty('--land', ms(280) + 'ms');
+  overlay.style.setProperty('--beat', ms(230) + 'ms');
+  tray.replaceChildren();
+  for (let i = 0; i < 6; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'clinic-socket';
+    if (i < count) slot.innerHTML = '<div class="clinic-orb"></div>';
+    tray.append(slot);
+  }
+  const stars = overlay.querySelector('.clinic-stars');
+  stars.replaceChildren();
+  for (let i = 0; i < 16; i++) {
+    const star = document.createElement('i');
+    const angle = i * Math.PI / 8;
+    star.style.left = (49 + 23 * Math.cos(angle)) + '%';
+    star.style.top = (40 + 22 * Math.sin(angle)) + '%';
+    star.style.setProperty('--delay', ms((i % 4) * 70) + 'ms');
+    stars.append(star);
+  }
+  stage('welcome', 'ฝากทีมไว้กับไข่ตุ๋นได้เลย!');
+  overlay.classList.add('is-healing');
+  overlay.querySelector('button').focus({preventScroll:true});
   _centerHealResumeBgm = !!battleState.bgmEnabled;
   if (_centerHealResumeBgm && typeof stopBattleBgm === 'function') stopBattleBgm();
+  for (let i = 0; i < count; i++) {
+    at(900 + i * 190, () => {
+      stage('load', 'กำลังรับเข้ารักษา ' + (i + 1) + ' / ' + count);
+      tray.children[i].classList.add('arrived');
+    });
+    at(1050 + i * 190, () => playPokemonCenterDockTone(i));
+  }
 
-  // Phase 1: Dock each Pokéball one-by-one onto the machine tray
-  healingParty.forEach((_, idx) => {
-    _centerHealTimers.push(setTimeout(() => {
-      if (!centerHealInProgress) return;
-      playPokemonCenterDockTone(idx);
-    }, ms(idx * 140 + 80)));
+  // Use one clock for the scan, meter and chord accents, including muted playback.
+  const scanStart = 1300 + count * 190;
+  const notes = [392, 523.25, 659.25, 587.33, 783.99];
+  notes.forEach((freq, i) => {
+    const time = scanStart + i * 345;
+    at(time, () => {
+      if (!i) stage('scan', 'กำลังฟื้นฟู HP และ PP ให้ทั้งทีม');
+      overlay.style.setProperty('--charge', (i + 1) / notes.length);
+      overlay.classList.add('clinic-pulse');
+      const last = i === notes.length - 1;
+      if (last) stage('ready', 'หายดีทุกตัวแล้ว พร้อมลุยต่อ!');
+      if (battleState.muted) return;
+      try {
+        const ctx = getBattleAudioContext();
+        evoPlayTone(ctx, freq, (last ? .64 : .25) * scale, 'triangle', .075);
+        evoPlayTone(ctx, last ? 261.63 : freq / 2, .31 * scale, 'sine', .045);
+        if (last) evoPlayTone(ctx, 659.25, .57 * scale, 'sine', .04);
+      } catch (_) { /* Playback is optional. */ }
+    });
+    at(time + 265, () => overlay.classList.remove('clinic-pulse'));
   });
-
-  // Phase 2 & 3: Start 5-beat healing jingle synchronized with machine light pulse
-  const jingleDelay = ms(healingParty.length * 140 + 260);
-  _centerHealTimers.push(setTimeout(() => {
-    if (!centerHealInProgress) return;
-    if (healTitle) healTitle.textContent = 'กำลังฟื้นฟู HP, PP และล้างสถานะผิดปกติ…';
-    const jingleDuration = playPokemonCenterJingle(beatIdx => {
-      if (!overlay) return;
-      overlay.classList.add('is-beat');
-      spawnCenterHealSparkles(beatIdx === 4 ? 16 : 6);
-      _centerHealTimers.push(setTimeout(() => {
-        overlay?.classList.remove('is-beat');
-      }, ms(170)));
-      if (beatIdx === 4) {
-        overlay.classList.add('is-revealed');
-        if (healTitle) healTitle.textContent = 'ขอบคุณที่รอค่ะ! Pokémon ทั้งทีมแข็งแรงสมบูรณ์แล้ว!';
-        const activeId = getActiveMon()?.id;
-        if (activeId && typeof playPokemonCry === 'function') playPokemonCry(activeId);
-      }
-    }, scale);
-
-    // Phase 4: Finish cleanly after final chime
-    _centerHealTimers.push(setTimeout(finishPokemonCenterHeal, jingleDuration));
-  }, jingleDelay));
+  at(scanStart + 2700, () => stage('exit'));
+  at(scanStart + 2900, finishPokemonCenterHeal);
 }
 
 function finishPokemonCenterHeal() {
@@ -36257,7 +36246,9 @@ function finishPokemonCenterHeal() {
   spawnBattleVfx('player', 'beam', 'FULL HEAL', false, true);
   setBattleDialog(`รักษา HP, PP และล้างสถานะทั้งทีมที่ Pokémon Center แล้ว (เหลือ ${battleState.centerHealsLeft}/2)`);
   const overlay = document.getElementById('pokemonCenterAnimation');
-  overlay?.classList.remove('is-healing', 'is-beat', 'is-revealed');
+  overlay.classList.remove('is-healing', 'clinic-pulse');
+  overlay.setAttribute('aria-hidden', 'true');
+  delete overlay.dataset.stage;
   const shouldResume = _centerHealResumeBgm;
   _centerHealResumeBgm = false;
   centerHealInProgress = false;
@@ -38169,6 +38160,7 @@ try {
 } catch (e) {}
 </script>
 
+<script src="assets/kaitun/buddy.js?v=312"></script>
 </body>
 
 </html>
