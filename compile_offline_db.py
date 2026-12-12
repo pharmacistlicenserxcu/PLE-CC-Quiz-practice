@@ -19,7 +19,6 @@ Features:
 
 import argparse
 import base64
-import io
 import json
 import os
 import re
@@ -28,6 +27,8 @@ import tempfile
 import time
 import urllib.request
 import zipfile
+import posixpath
+import hashlib
 
 sys.stdout.reconfigure(encoding='utf-8')
 
@@ -208,19 +209,33 @@ def format_explanation(raw_explanation, choices, answer):
         return ''
     return f'✅ คำตอบที่ถูกต้อง: ข้อ {CHOICE_LETTERS[answer - 1]}. {choices[answer - 1]}'
 
-def extract_in_cell_images(drive_service, images_dir):
-    """Extract embedded in-cell images from Google Sheets."""
+def build_image_choices(values, images, answer, location):
+    """Keep answer numbers stable even if a cell contains only a picture."""
+    labels, refs = [], []
+    for value, embedded in zip(values, images):
+        label = normalize_math_and_entities(value)
+        formula = re.match(r'^=(?:_xlfn\.)?IMAGE\(\s*"([^"]+)"', label, re.I)
+        if formula:
+            embedded = embedded or clean_image_field(formula.group(1))
+            label = ''
+        elif re.match(r'^(?:https?://\S+\.(?:png|jpe?g|webp|gif)(?:[?#]\S*)?|images/\S+|data:image/\S+)$', label, re.I):
+            embedded = embedded or label
+            label = ''
+        if embedded and label.lower() in ('', 'cellimage', '#value!', '#n/a', '#name?'):
+            label = 'รูปภาพ'
+        labels.append(label)
+        refs.append(embedded or '')
+    choices, key = build_choices_and_answer(labels, answer, location)
+    return choices, key, refs
+
+
+def extract_in_cell_images(excel_path, images_dir):
+    """Read the same downloaded XLSX snapshot for full and selective builds."""
     os.makedirs(images_dir, exist_ok=True)
     extracted_map = {}
     try:
-        print("  🖼️ Checking for in-cell images in Google Sheets...")
-        req = drive_service.files().export_media(
-            fileId=SPREADSHEET_ID,
-            mimeType='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-        )
-        xlsx_bytes = req.execute()
         import xml.etree.ElementTree as ET
-        with zipfile.ZipFile(io.BytesIO(xlsx_bytes)) as z:
+        with zipfile.ZipFile(excel_path) as z:
             if 'xl/workbook.xml' not in z.namelist() or 'xl/_rels/workbook.xml.rels' not in z.namelist():
                 return extracted_map
 
@@ -239,12 +254,26 @@ def extract_in_cell_images(drive_service, images_dir):
                 r_id = elem.attrib['Id']
                 target = elem.attrib['Target']
                 if r_id in sheets_map:
-                    sheet_files_map[target] = sheets_map[r_id]
+                    sheet_files_map[posixpath.normpath(posixpath.join('xl', target)).lstrip('/')] = sheets_map[r_id]
+
+            def save_image(sheet_name, row_idx, col_idx, img_zip_path):
+                if img_zip_path not in z.namelist() or not img_zip_path.startswith('xl/media/'):
+                    return
+                img_data = z.read(img_zip_path)
+                ext = os.path.splitext(img_zip_path)[1].lower()
+                if ext not in ('.png', '.jpeg', '.jpg', '.webp', '.gif'):
+                    return
+                digest = hashlib.sha256(img_data).hexdigest()[:24]
+                out_fname = f"qimg_{digest}{ext}"
+                out_fpath = os.path.join(images_dir, out_fname)
+                with open(out_fpath, 'wb') as img_out:
+                    img_out.write(img_data)
+                extracted_map[(sheet_name, row_idx, col_idx)] = f"images/{out_fname}"
 
             drawing_to_sheet = {}
             for name in z.namelist():
                 if name.startswith('xl/worksheets/_rels/'):
-                    sheet_xml = 'worksheets/' + name.replace('xl/worksheets/_rels/', '').replace('.rels', '')
+                    sheet_xml = 'xl/worksheets/' + name.replace('xl/worksheets/_rels/', '').replace('.rels', '')
                     sheet_name = sheet_files_map.get(sheet_xml)
                     if not sheet_name: continue
                     rels_content = z.read(name).decode('utf-8')
@@ -267,7 +296,7 @@ def extract_in_cell_images(drive_service, images_dir):
                 for rel in d_rels_root.findall('{http://schemas.openxmlformats.org/package/2006/relationships}Relationship'):
                     r_id = rel.attrib['Id']
                     target = rel.attrib['Target']
-                    media_map[r_id] = 'xl/' + target.replace('../', '')
+                    media_map[r_id] = posixpath.normpath(posixpath.join('xl/drawings', target)).lstrip('/')
 
                 drawing_xml = z.read(d_path).decode('utf-8')
                 draw_root = ET.fromstring(drawing_xml)
@@ -287,21 +316,42 @@ def extract_in_cell_images(drive_service, images_dir):
                     if not embed_id or embed_id not in media_map: continue
 
                     img_zip_path = media_map[embed_id]
-                    if img_zip_path in z.namelist():
-                        img_data = z.read(img_zip_path)
-                        ext = os.path.splitext(img_zip_path)[1].lower()
-                        if not ext: ext = '.png'
-                        if 'รวม' in sheet_name or 'ด่วน' in sheet_name or 'QI_' in sheet_name:
-                            safe_sheet = 'quick_ingest'
-                        elif 'Medicinal' in sheet_name:
-                            safe_sheet = 'medchem'
-                        else:
-                            safe_sheet = re.sub(r'[^a-zA-Z0-9_]', '_', sheet_name).strip('_') or 'sheet'
-                        out_fname = f"qimg_{safe_sheet}_r{row_idx}_c{col_idx}{ext}"
-                        out_fpath = os.path.join(images_dir, out_fname)
-                        with open(out_fpath, 'wb') as img_out:
-                            img_out.write(img_data)
-                        extracted_map[(sheet_name, row_idx, col_idx)] = f"images/{out_fname}"
+                    save_image(sheet_name, row_idx, col_idx, img_zip_path)
+
+            # Excel "Place in Cell" uses value metadata rather than drawing anchors.
+            rich = 'xl/richData/'
+            parts = ['richValueRel.xml', '_rels/richValueRel.xml.rels',
+                     'rdrichvalue.xml', 'rdrichvaluestructure.xml']
+            if 'xl/metadata.xml' in z.namelist() and all(rich + f in z.namelist() for f in parts):
+                from openpyxl.utils.cell import coordinate_to_tuple
+                refs, rels, values, structures = [ET.fromstring(z.read(rich + f)) for f in parts]
+                targets = {rel.get('Id'): posixpath.normpath(posixpath.join(rich, rel.get('Target'))).lstrip('/')
+                           for rel in rels if rel.get('Type', '').endswith('/image')}
+                paths = [targets.get(ref.get('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id')) for ref in refs]
+                images = {}
+                for index, value in enumerate(values):
+                    structure = structures[int(value.get('s', 0))]
+                    if structure.get('t') == '_localImage':
+                        image_idx = int(value[0].text)
+                        if 0 <= image_idx < len(paths):
+                            images[index] = paths[image_idx]
+                metadata = ET.fromstring(z.read('xl/metadata.xml'))
+                rich_values = metadata.findall('./{*}futureMetadata[@name="XLRICHVALUE"]/{*}bk')
+                by_vm = {}
+                for vm, block in enumerate(metadata.findall('./{*}valueMetadata/{*}bk'), 1):
+                    rc = block.find('{*}rc')
+                    if rc is None or int(rc.get('v')) >= len(rich_values):
+                        continue
+                    binding = rich_values[int(rc.get('v'))].find('.//{*}rvb')
+                    if binding is not None:
+                        by_vm[str(vm)] = images.get(int(binding.get('i')))
+                for filename, sheet_name in sheet_files_map.items():
+                    sheet = ET.fromstring(z.read(filename))
+                    for cell in sheet.findall('.//{*}c[@vm]'):
+                        path = by_vm.get(cell.get('vm'))
+                        if path:
+                            row, col = coordinate_to_tuple(cell.get('r'))
+                            save_image(sheet_name, row, col - 1, path)
         print(f"     [OK] Extracted {len(extracted_map)} embedded images.")
     except Exception as e:
         print(f"     [WARN] In-cell image extraction skipped: {e}")
@@ -477,7 +527,7 @@ def download_live_spreadsheet_if_needed(excel_path):
         print(f"  [WARN] Could not download live spreadsheet: {e}")
     return False
 
-def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is_live_sheets=False):
+def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is_live_sheets=False, skip_images=False):
     import openpyxl
     source_label = "Google Sheets (Live Sync)" if is_live_sheets else "Local Excel (Offline Cache)"
     print("=" * 65)
@@ -487,6 +537,8 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
     print("=" * 65)
     
     start_time = time.time()
+    images_map = {} if skip_images else extract_in_cell_images(
+        excel_path, os.path.join(os.path.dirname(output_js), 'images'))
     wb = openpyxl.load_workbook(excel_path, data_only=True)
     wb_formulas = openpyxl.load_workbook(excel_path, data_only=False)
     from urllib.parse import unquote
@@ -585,9 +637,16 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
             if not q_text and case_ctx:
                 q_text, case_ctx = case_ctx, ''
 
-            choices, ans_num = build_choices_and_answer(
-                [normalize_math_and_entities(ws.cell(row=r, column=c).value)
-                 for c in (c1_col, c2_col, c3_col, c4_col, c5_col)],
+            choice_cols = (c1_col, c2_col, c3_col, c4_col, c5_col)
+            raw_choices = []
+            for c in choice_cols:
+                value = ws.cell(row=r, column=c).value
+                formula = ws_f.cell(row=r, column=c).value
+                if re.match(r'^=(?:_xlfn\.)?IMAGE\(', str(formula), re.I):
+                    value = formula
+                raw_choices.append(value)
+            choices, ans_num, choice_images = build_image_choices(
+                raw_choices, [images_map.get((sname, r, c - 1)) for c in choice_cols],
                 ws.cell(row=r, column=ans_col).value, f'{sname}:{r}',
             )
             raw_exp = format_explanation(ws.cell(row=r, column=exp_col).value, choices, ans_num)
@@ -595,7 +654,9 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
             topic = str(ws.cell(row=r, column=topic_col).value or '').strip()
             subtopic = str(ws.cell(row=r, column=subtopic_col).value or '').strip()
             img_q = extract_image_ref(ws.cell(row=r, column=img_q_col).value, ws_f.cell(row=r, column=img_q_col).value)
+            img_q = img_q or images_map.get((sname, r, img_q_col - 1), "")
             img_a = extract_image_ref(ws.cell(row=r, column=img_a_col).value, ws_f.cell(row=r, column=img_a_col).value)
+            img_a = img_a or images_map.get((sname, r, img_a_col - 1), "")
             note = strip_internal_tags(str(ws.cell(row=r, column=note_col).value or '')).strip()
             exam_type = str(ws.cell(row=r, column=type_col).value or '').strip()
             exam_year = re.sub(r'\.0$', '', str(ws.cell(row=r, column=year_col).value or '').strip())
@@ -624,6 +685,7 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
                 'question': q_text,
                 'questionImage': img_q,
                 'choices': choices,
+                **({'choiceImages': choice_images} if any(choice_images) else {}),
                 'answer': ans_num,
                 'explanation': raw_exp,
                 'answerImage': img_a,
@@ -743,14 +805,13 @@ def main():
     if (args.source == 'excel') or (mode == 'all' and not query and os.path.exists(excel_path)):
         try:
             is_live = (args.source != 'excel' and download_success)
-            compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=args.no_sw_bump, is_live_sheets=is_live)
+            compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=args.no_sw_bump, is_live_sheets=is_live, skip_images=args.skip_images)
             return
         except Exception as ex_err:
             print(f"  [WARN] Fast Excel compile failed: {ex_err}. Falling back to Google Sheets API...")
 
     creds = get_google_credentials()
     service = build('sheets', 'v4', credentials=creds)
-    drive_service = build('drive', 'v3', credentials=creds)
 
     # 1. Fetch metadata & all sheet names
     print("\n  📊 Fetching spreadsheet metadata...")
@@ -822,13 +883,7 @@ def main():
         for s in content_sheets:
             offline_questions[s] = []
 
-    # 4. In-cell images extraction (Skip in selective unless explicitly asked)
-    images_map = {}
-    should_extract_images = not args.skip_images if mode == 'all' else (not args.skip_images and False)
-    if should_extract_images:
-        images_map = extract_in_cell_images(drive_service, images_dir)
-    else:
-        print("  ⚡ In-cell image extraction skipped for maximum compile speed.")
+    images_map = {} if args.skip_images else extract_in_cell_images(excel_path, images_dir)
 
     # 5. Process sheets
     # If selective, we only fetch target content sheets (and ingestion sheet if category belongs to it)
@@ -1001,19 +1056,16 @@ def main():
             # 3. Clean Images
             q_img = clean_image_field(q_img_raw)
             ans_img = clean_image_field(ans_img_raw)
-            if not q_img and images_map:
-                for c in [2, 1, 0, 3]:
-                    if (s_name, row_num, c) in images_map:
-                        q_img = images_map[(s_name, row_num, c)]
-                        break
-            if not ans_img and images_map:
-                for c in [10, 9, 8, 11]:
-                    if (s_name, row_num, c) in images_map:
-                        ans_img = images_map[(s_name, row_num, c)]
-                        break
-
-            choices, ans_num = build_choices_and_answer(
-                [c1_raw, c2_raw, c3_raw, c4_raw, c5_raw], ans_raw, f'{s_name}:{row_num}',
+            choice_cols = [col_map[f'c{i}'] for i in range(1, 6)]
+            def embedded_at(*fields):
+                return next((images_map[(s_name, row_num, col_map[field])] for field in fields
+                             if col_map[field] not in choice_cols and (s_name, row_num, col_map[field]) in images_map), '')
+            q_img = q_img or embedded_at('q_img', 'q_text', 'case_ctx', 'q_num')
+            ans_img = ans_img or embedded_at('ans_img', 'exp', 'ans')
+            choices, ans_num, choice_images = build_image_choices(
+                [c1_raw, c2_raw, c3_raw, c4_raw, c5_raw],
+                [images_map.get((s_name, row_num, c)) for c in choice_cols],
+                ans_raw, f'{s_name}:{row_num}',
             )
             exp_html = format_explanation(exp_raw, choices, ans_num)
             item_no = int(q_num_raw) if q_num_raw.isdigit() else len(offline_questions.get(target_sheet, [])) + 1
@@ -1037,6 +1089,7 @@ def main():
                 'question': q_clean,
                 'questionImage': q_img,
                 'choices': choices,
+                **({'choiceImages': choice_images} if any(choice_images) else {}),
                 'answer': ans_num,
                 'explanation': exp_html,
                 'answerImage': ans_img,

@@ -58,6 +58,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add quiz-data-offline.js sw.js "PLE CC QUIZ.xlsx"
+          if compgen -G 'images/qimg_*' > /dev/null; then git add images/qimg_*; fi
           if git diff --staged --quiet; then
             echo "No quiz data changes detected to commit."
           else

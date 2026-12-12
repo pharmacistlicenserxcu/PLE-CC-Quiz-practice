@@ -407,8 +407,7 @@ function doGet(e) {
         const lastCol = Math.max(sheet.getLastColumn(), 19);
         const rangeAll = sheet.getRange(3, 1, lastRow - 2, lastCol);
         const values = rangeAll.getValues();
-        const qImgFormulas = colMap.imgQ ? sheet.getRange(3, colMap.imgQ, lastRow - 2, 1).getFormulas() : null;
-        const aImgFormulas = colMap.imgA ? sheet.getRange(3, colMap.imgA, lastRow - 2, 1).getFormulas() : null;
+        const formulas = rangeAll.getFormulas();
 
         values.forEach((row, idx) => {
           const rowNum = idx + 3;
@@ -421,16 +420,23 @@ function doGet(e) {
             questionText = caseContext;
           }
 
-          const rawQImgFormula = (qImgFormulas && qImgFormulas[idx] && qImgFormulas[idx][0]) ? String(qImgFormulas[idx][0]).trim() : '';
+          const rawQImgFormula = formulas[idx][colMap.imgQ - 1] || '';
           const rawQImg = rawQImgFormula || (colMap.imgQ ? row[colMap.imgQ - 1] : '');
-          const c1 = colMap.c1 ? String(row[colMap.c1 - 1] || '').trim() : '';
-          const c2 = colMap.c2 ? String(row[colMap.c2 - 1] || '').trim() : '';
-          const c3 = colMap.c3 ? String(row[colMap.c3 - 1] || '').trim() : '';
-          const c4 = colMap.c4 ? String(row[colMap.c4 - 1] || '').trim() : '';
-          const c5 = colMap.c5 ? String(row[colMap.c5 - 1] || '').trim() : '';
+          const choiceImages = [];
+          const choices = [colMap.c1, colMap.c2, colMap.c3, colMap.c4, colMap.c5].map(col => {
+            const value = row[col - 1];
+            const text = String(value == null ? '' : value).trim();
+            const formula = formulas[idx][col - 1] || '';
+            const isImageFormula = /^=IMAGE\(/i.test(formula);
+            const isImageValue = typeof value === 'object' || /^(?:images\/|data:image\/|https?:\/\/\S+\.(?:png|jpe?g|gif|webp)(?:[?#]\S*)?$)/i.test(text);
+            const src = col ? resolveImageUrl_(isImageFormula ? formula : isImageValue ? value : '', sName, rowNum, col, inCellImages) : '';
+            choiceImages.push(src);
+            return src && (!text || text === 'CellImage' || isImageFormula || isImageValue) ? 'รูปภาพ' : text;
+          });
+          if (!choices[4]) choices.pop();
           const answerKey = colMap.answer ? (parseInt(row[colMap.answer - 1], 10) || 1) : 1;
           const explanation = colMap.explanation ? String(row[colMap.explanation - 1] || '').trim() : '';
-          const rawAImgFormula = (aImgFormulas && aImgFormulas[idx] && aImgFormulas[idx][0]) ? String(aImgFormulas[idx][0]).trim() : '';
+          const rawAImgFormula = formulas[idx][colMap.imgA - 1] || '';
           const rawAImg = rawAImgFormula || (colMap.imgA ? row[colMap.imgA - 1] : '');
           const topic = colMap.topic ? String(row[colMap.topic - 1] || '').trim() : '';
           const subtopic = colMap.subtopic ? String(row[colMap.subtopic - 1] || '').trim() : '';
@@ -446,13 +452,11 @@ function doGet(e) {
             category = categoryTag || topic || sName;
           }
 
-          if (!questionText && !c1) return;
+          if (!questionText && !choices[0]) return;
 
           const questionImg = resolveImageUrl_(rawQImg, sName, rowNum, colMap.imgQ, inCellImages);
           const answerImg = resolveImageUrl_(rawAImg, sName, rowNum, colMap.imgA, inCellImages);
 
-          const choices = [c1, c2, c3, c4];
-          if (c5) choices.push(c5);
 
           let caseGroupId = '';
           let caseOrder = 0;
@@ -495,6 +499,7 @@ function doGet(e) {
             question: questionText,
             questionImage: questionImg,
             choices: choices,
+            choiceImages: choiceImages,
             answer: answerKey,
             explanation: explanation,
             answerImage: answerImg,

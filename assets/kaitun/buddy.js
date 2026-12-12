@@ -20,7 +20,7 @@
     'วันนี้ดาวทองเป็นของคุณ!|ไข่ตุ๋นทองมาเยี่ยมแล้ว|ขอมอบดาวทองให้เลย|วันพิเศษของคนขยัน'
   ].map(s => s.split('|'));
   const settingsKey = 'ple-mcq.buddy.v1';
-  const defaults = {enabled:true, frequency:'normal', sound:false, comfort:true, special:true, weather:true};
+  const defaults = {enabled:true, gif:'auto', frequency:'normal', sound:false, comfort:true, special:true, weather:true};
   const read = key => {try {return JSON.parse(localStorage.getItem(key)) || {}} catch {return {}}};
   const write = (key,value) => {try {localStorage.setItem(key,JSON.stringify(value))} catch {}};
   const prefs = {...defaults,...read(settingsKey)};
@@ -97,6 +97,15 @@
       });
     } catch { /* Sound is optional on mobile browsers. */ }
   }
+  function placeBuddy() {
+    if(toast.hidden) return;
+    const popup=document.querySelector('#explanationModal.show');
+    const nav=popup ? document.querySelector('#explanationModal .exp-modal-footer') : document.querySelector('.quiz-sticky-actions');
+    const bounds=nav?.getBoundingClientRect();
+    const gap=bounds?.height && bounds.top>innerHeight*.5 && bounds.top<innerHeight ? innerHeight-bounds.top+10 : 14;
+    toast.style.bottom='max('+gap+'px,calc(12px + env(safe-area-inset-bottom)))';
+  }
+  window.addEventListener('resize',placeBuddy);
   function show(pose,label,level,preview=false) {
     hide();
     if (appQuizMode==='exam' || (!preview && (!prefs.enabled || !practice()))) return;
@@ -108,41 +117,42 @@
     title.textContent=label;
     bubble.append(title,document.createTextNode(text));
     toast.dataset.level=level;
-    const popup = !preview && document.querySelector('#explanationModal.show .exp-modal-box');
-    toast.className = preview ? 'buddy-demo' : popup ? 'buddy-inline' : '';
-    (popup || document.body).append(toast);
-    if (!reduced.matches) {
+    toast.className = preview ? 'buddy-demo' : '';
+    const mascot=document.createElement('span');
+    mascot.className='buddy-mascot';
+    mascot.setAttribute('aria-hidden','true');
+    mascot.style.backgroundPosition=(pose%4 * 100/3)+'% '+(Math.floor(pose/4)*100/3)+'%';
+    toast.append(bubble,mascot);
+    const lifetime=[0,3000,3600,4200][level];
+    const animated=prefs.gif==='on' || (prefs.gif!=='off' && !reduced.matches);
+    if(animated) {
       const img=new Image();
-      img.alt=''; img.src=art(pose);
-      toast.append(img);
-      if (level===3) {
-        for(let i=0;i<12;i++){
-          const confetti=document.createElement('i');
-          confetti.style.setProperty('--x',((i%2?1:-1)*(40+i*8))+'px');
-          confetti.style.setProperty('--y',(-66-(i%4)*21)+'px');
-          confetti.style.animationDelay=(i%3)*.08+'s';
-          toast.append(confetti);
-        }
+      img.alt='';
+      img.onload=()=>{
+        if(!mascot.isConnected || !img.naturalWidth) return;
+        mascot.style.backgroundImage='none';
+        img.hidden=false;
+        clearTimeout(hideTimer);
+        hideTimer=setTimeout(hide,lifetime);
+      };
+      img.onerror=()=>img.remove();
+      img.hidden=true;
+      mascot.append(img);
+      img.src=art(pose);
+    }
+    if(level===3 && !reduced.matches) {
+      for(let i=0;i<12;i++){
+        const confetti=document.createElement('i');
+        confetti.style.setProperty('--x',((i%2?1:-1)*(26+i*5))+'px');
+        confetti.style.setProperty('--y',(-46-(i%4)*18)+'px');
+        confetti.style.animationDelay=(i%3)*.08+'s';
+        toast.append(confetti);
       }
     }
-    toast.append(bubble);
-    const nav=document.querySelector('.quiz-sticky-actions')?.getBoundingClientRect();
-    const offset=nav?.height && nav.top>innerHeight*.58 && nav.top<innerHeight ? innerHeight-nav.top+10:18;
-    toast.style.bottom=preview?'12vh':'max('+offset+'px,env(safe-area-inset-bottom))';
     toast.hidden=false;
-    if (!preview && !popup) {
-      const height=toast.offsetHeight, bottom=innerHeight-offset;
-      const overlaps=(top,end)=>[...document.querySelectorAll('#explanationBox,.scroll-exp-box.show')]
-        .some(el=>{const r=el.getBoundingClientRect();return r.height && r.top<end && r.bottom>top});
-      if (overlaps(bottom-height,bottom)) {
-        // Move away from an open explanation, or yield the available space to reading.
-        const top= Math.max(12,document.getElementById('quizMainTopbar')?.getBoundingClientRect().bottom||0)+8;
-        if (top+height>bottom || overlaps(top,top+height)) {hide();return}
-        toast.style.bottom=(innerHeight-top-height)+'px';
-      }
-    }
+    placeBuddy();
     chime(level);
-    hideTimer=setTimeout(hide,[0,1850,2350,3200][level]);
+    hideTimer=setTimeout(hide,lifetime);
   }
   function sync(){
     for (const input of panel.querySelectorAll('[data-pref]')) {
@@ -254,13 +264,7 @@
       show(...reaction);
     },240);
   }
-  document.addEventListener('pointerdown',e=>{
-    if(e.pointerType==='pen') stop();
-    else if(!toast.classList.contains('buddy-inline')) hide();
-  },true);
-  document.addEventListener('click',()=>{
-    if(!toast.hidden && toast.classList.contains('buddy-inline')) hide();
-  });
+  document.addEventListener('pointerdown',e=>e.pointerType==='pen' ? stop() : hide(),true);
   document.addEventListener('touchmove',hide,{passive:true});
   document.addEventListener('wheel',hide,{passive:true});
   document.addEventListener('keydown',hide,true);

@@ -13,41 +13,41 @@
 #buddySettings .buddy-preview {flex-wrap:wrap;padding-block:10px}
 #buddySettings .buddy-preview select {flex:1;min-width:90px}
 #buddyReaction {
-  --size:clamp(104px,18vh,166px);
-  position:fixed; z-index:9900; pointer-events:none; user-select:none;
-  left:50%; transform:translateX(-50%); width:max-content;max-width:94vw;
-  display:flex; align-items:center; justify-content:center;
-  filter:drop-shadow(0 5px 7px #12213d30);
-  animation:buddy-pop .34s cubic-bezier(.2,.96,.28,1.25) both;
+  --size:clamp(118px,17vmin,178px);
+  position:fixed; right:max(12px,env(safe-area-inset-right)); bottom:16px;
+  z-index:2147483600; pointer-events:none; user-select:none;
+  display:flex; align-items:center; justify-content:flex-end;
+  max-width:calc(100vw - 24px); isolation:isolate;
+  animation:buddy-pop .3s cubic-bezier(.2,.96,.28,1.14) both;
 }
-#buddyReaction.buddy-demo {z-index:2147483600}
-#buddyReaction img {display:block;width:var(--size);height:var(--size);object-fit:contain;z-index:1}
+#buddyReaction .buddy-mascot {
+  flex:0 0 var(--size); width:var(--size); height:var(--size);
+  background:url(poses.webp) no-repeat; background-size:400% 400%;
+  filter:drop-shadow(0 2px 1px white) drop-shadow(0 5px 6px #09163150);
+}
+#buddyReaction img:not([hidden]) {display:block; width:100%;height:100%;object-fit:contain}
 #buddyReaction div {
-  background:#fffaf0;color:#162746;font:600 clamp(13px,1.7vw,16px)/1.45 "Noto Sans Thai",Tahoma,sans-serif;
-  padding:10px 15px; border:2px solid #182b49; border-radius:16px 16px 16px 4px;
-  box-shadow:inset 0 0 0 3px #ffe0a5;max-width:min(265px,58vw);position:relative;text-wrap:pretty;
+  background:#102e49; color:white; font:600 clamp(15px,1.4vw,18px)/1.45 "Noto Sans Thai",Tahoma,sans-serif;
+  padding:12px 17px; border:2px solid #fff; border-radius:17px;
+  box-shadow:0 5px 22px #071a3745,0 0 0 1px #14385342;
+  max-width:265px; position:relative; text-wrap:pretty; overflow-wrap:anywhere;
 }
-#buddyReaction strong {display:block;font-size:1.08em;color:#006c65;margin-bottom:2px}
-#buddyReaction[data-level="1"]:not(.buddy-demo) {--size:84px;left:auto;right:2vw;transform:none}
-#buddyReaction[data-level="3"] {flex-direction:column;--size:clamp(136px,23vh,205px)}
-#buddyReaction[data-level="3"] div {max-width:90vw;text-align:center;border-radius:14px}
-#buddyReaction[data-level="3"] strong {color:#9b5009}
-#buddyReaction i {position:absolute;top:49%;left:50%;width:7px;height:11px;background:#f9c24e;animation:buddy-spark 1.25s ease-out both}
+#buddyReaction div::after {
+  content:"";position:absolute; top:50%;right:-8px;width:12px;height:12px;
+  border:solid white; border-width:2px 2px 0 0; transform:translateY(-50%) rotate(45deg);background:#102e49;
+}
+#buddyReaction strong {display:block;font-size:1.08em;color:#89f7d9;margin-bottom:3px}
+#buddyReaction[data-level="3"] strong {color:#ffe08d}
+#buddyReaction i {position:absolute;top:49%;right:18%;width:7px;height:11px;background:#f9c24e;animation:buddy-spark 1.25s ease-out both}
 #buddyReaction i:nth-child(3n) {background:#20cdb0}
 #buddyReaction i:nth-child(3n+1) {background:#f27678}
 @keyframes buddy-spark {0%{opacity:0} 8%{opacity:1} 55%{transform:translate(var(--x),var(--y)) rotate(200deg)} 100%{opacity:0;transform:translate(var(--x),55px) rotate(460deg)}}
-@keyframes buddy-pop {from{opacity:0;translate:0 48px;scale:.86}to{opacity:1;translate:0 0;scale:1}}
-@media(max-height:510px) {
- #buddyReaction[data-level] {flex-direction:row;--size:88px}
- #buddyReaction[data-level] div {max-width:58vw}
+@keyframes buddy-pop {from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:520px),(max-height:510px) {
+  #buddyReaction {--size:clamp(100px,29vw,128px);right:max(6px,env(safe-area-inset-right))}
+  #buddyReaction div {max-width:202px;padding:10px 12px;font-size:14px}
 }
 @media(prefers-reduced-motion:reduce) {#buddyReaction {animation:none}}
-#buddyReaction.buddy-inline[data-level] {
-  position:static; flex:none; align-self:center; flex-direction:row; transform:none;
-  --size:clamp(54px,10vh,86px); max-width:100%; padding:4px 8px;
-}
-#buddyReaction.buddy-inline div {font-size:13px; padding:7px 12px; max-width:70vw}
-#buddyReaction.buddy-inline i {display:none}
 #buddyWeather {display:none;pointer-events:none;user-select:none}
 #buddyWeather[data-sky] {
   --edge:clamp(54px,10vw,152px);

@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="312">
+  <meta name="quiz-app-version" content="315">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
@@ -8927,7 +8927,10 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 </style>
   <link rel="stylesheet" href="assets/lobby-art/lobby.css?v=310">
   <script src="assets/lobby-art/subjects.js"></script>
-  <link rel="stylesheet" href="assets/kaitun/buddy.css?v=312">
+  <link rel="stylesheet" href="assets/kaitun/buddy.css?v=313">
+  <link rel="preload" as="image" href="assets/kaitun/poses.webp">
+  <link rel="stylesheet" href="assets/evolution-stage.css?v=314">
+  <link rel="stylesheet" href="assets/practice-ui.css?v=315">
 </head>
 
 <body>
@@ -9821,7 +9824,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
           </div>
 
           <!-- Evolution Animation Overlay -->
-          <dialog class="battle-evo-overlay" id="battleEvoOverlay" aria-labelledby="battleEvoTitle" aria-describedby="battleEvoDesc" oncancel="event.preventDefault(); confirmPendingEvolution(false)">
+          <dialog class="battle-evo-overlay" id="battleEvoOverlay" aria-labelledby="battleEvoTitle" aria-describedby="battleEvoDesc" oncancel="event.preventDefault(); this.classList.contains('is-evolving') ? skipEvolutionAnimation() : confirmPendingEvolution(false)">
             <div class="evo-stage">
               <canvas id="battleEvoCanvas" width="380" height="220"></canvas>
               <div class="evo-aura-capsule" id="battleEvoCapsule"></div>
@@ -9830,11 +9833,15 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
                 <img class="battle-evo-sprite evo-hidden" id="battleEvoSpriteNext" src="" alt="Evolved form">
               </div>
               <div class="evo-flash-layer" id="battleEvoFlash"></div>
-              <button type="button" class="evo-skip-btn" id="battleEvoSkipBtn" onclick="skipEvolutionAnimation()">ข้าม ⏭</button>
+              <button type="button" class="evo-skip-btn" id="battleEvoSkipBtn" onclick="skipEvolutionAnimation()">ข้าม</button>
             </div>
             <div class="evo-dialog-box">
               <div style="font-size:0.9375rem; font-weight:700; color:#fde047;" id="battleEvoTitle">กำลังจะวิวัฒนาการ!</div>
               <div style="font-size:0.8125rem; color:#e2e8f0;" id="battleEvoDesc">ต้องการให้วิวัฒนาการเป็นร่างใหม่หรือไม่?</div>
+              <div class="evo-result">
+                <div class="evo-stats" id="battleEvoStats"></div>
+                <button type="button" id="battleEvoContinue" onclick="finishEvolutionStage()">ไปต่อ →</button>
+              </div>
             </div>
             <div id="battleEvoActions" style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
               <button type="button" class="battle-heal-btn" style="background:#16a34a; border-color:#86efac;" onclick="confirmPendingEvolution(true)">วิวัฒนาการ</button>
@@ -9879,6 +9886,21 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
           </div>
 
           <!-- Catch Reveal Center Card (~1.5s) -->
+          <dialog id="dexRegistration" aria-labelledby="registrationName" aria-describedby="registrationDest" oncancel="event.preventDefault();advanceRewardQueueStep('catchReveal')">
+            <canvas aria-hidden="true"></canvas>
+            <div class="registration-heading">
+              <span>POKÉDEX</span>
+              <strong>บันทึกสมาชิกใหม่</strong>
+              <div id="registrationNumber"></div>
+            </div>
+            <div class="evo-sprite-layer" id="registrationArt"></div>
+            <div class="registration-info">
+              <h2 id="registrationName"></h2>
+              <div id="registrationTypes"></div>
+              <p id="registrationDest"></p>
+              <button type="button" autofocus onclick="advanceRewardQueueStep('catchReveal')">ไปต่อ →</button>
+            </div>
+          </dialog>
           <div class="battle-catch-reveal" id="battleCatchReveal" onclick="advanceRewardQueueStep('catchReveal')"></div>
 
           <!-- Unified Level-Up Summary Overlay (Active Stats Right + Exp. Share Left) -->
@@ -10249,31 +10271,9 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
               </button>
             </div>
 
-            <div class="quiz-ink-color-group" id="inkPenColorsGroup" role="group" aria-label="สีปากกา">
-              <button type="button" class="ink-color-dot-btn active" id="inkColorBlack" data-ink-color="black" onclick="setQuizInkColor('black')" title="หมึกดำ">
-                <span style="background:#1C2320;"></span>
-              </button>
-              <button type="button" class="ink-color-dot-btn" id="inkColorRed" data-ink-color="red" onclick="setQuizInkColor('red')" title="หมึกแดง">
-                <span style="background:#DC2626;"></span>
-              </button>
-              <button type="button" class="ink-color-dot-btn" id="inkColorBlue" data-ink-color="blue" onclick="setQuizInkColor('blue')" title="หมึกน้ำเงิน">
-                <span style="background:#2563EB;"></span>
-              </button>
-            </div>
-
-            <div class="quiz-ink-color-group" id="inkHighlightColorsGroup" role="group" aria-label="สีไฮไลต์" style="display:none;">
-              <button type="button" class="ink-hl-swatch-btn" id="inkHlGreen" data-hl-color="green" onclick="setQuizInkHighlightColor('green')" title="ไฮไลต์สีเขียว">
-                <span style="background:#4ADE80;"></span>
-              </button>
-              <button type="button" class="ink-hl-swatch-btn" id="inkHlCyan" data-hl-color="cyan" onclick="setQuizInkHighlightColor('cyan')" title="ไฮไลต์สีฟ้า">
-                <span style="background:#38BDF8;"></span>
-              </button>
-              <button type="button" class="ink-hl-swatch-btn" id="inkHlRed" data-hl-color="red" onclick="setQuizInkHighlightColor('red')" title="ไฮไลต์สีแดง">
-                <span style="background:#F87171;"></span>
-              </button>
-              <button type="button" class="ink-hl-swatch-btn active" id="inkHlYellow" data-hl-color="yellow" onclick="setQuizInkHighlightColor('yellow')" title="ไฮไลต์สีเหลือง">
-                <span style="background:#FACC15;"></span>
-              </button>
+            <div class="quiz-ink-color-group">
+              <button type="button" id="inkPaletteButton" class="ink-color-dot-btn active" aria-label="เลือกสีหมึก" popovertarget="inkPalette"><span></span></button>
+              <div id="inkPalette" popover aria-label="สีหมึก"></div>
             </div>
 
             <div class="ink-size-control" title="ปรับขนาดปากกาและยางลบ">
@@ -10333,11 +10333,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
           <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
 
             <button class="icon-btn" id="examStarButton" hidden onclick="toggleExamStar()" aria-label="ติดดาวข้อนี้" aria-pressed="false">☆</button>
-            <button class="btn-note-card" id="btnToggleQuizNote" onclick="toggleQuizNoteMode()" title="เปิดกระดาษทดและปากกา (คีย์ลัด N)">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              <span class="note-btn-label">กระดาษทด</span>
-              <span class="note-has-dot" id="quizNoteHasDot" style="display:none;"></span>
-            </button>
+
 
             <button class="btn-report-card" id="btnReportCard" onclick="openReportIssueModal()" title="ตรวจสอบหรือแจ้งปัญหาข้อนี้">
 
@@ -10482,7 +10478,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
         <div class="quiz-ink-sheet-trigger visible" id="quizInkSheetTrigger">
           <button type="button" class="quiz-ink-add-sheet-btn" onclick="addQuizInkSpace()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-            <span>เพิ่มพื้นที่ทด</span>
+            <span>Add space</span>
           </button>
         </div>
 
@@ -11646,6 +11642,9 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
           <label>เปิดในโหมดฝึก <input type="checkbox" data-pref="enabled"></label>
           <label>ความถี่ <select data-pref="frequency">
             <option value="low">น้อย</option><option value="normal">ปกติ</option><option value="fun">สนุกเต็มที่</option>
+          </select></label>
+          <label>ภาพไข่ตุ๋น <select data-pref="gif">
+            <option value="auto">ตามระบบ</option><option value="on">เล่น GIF</option><option value="off">ภาพนิ่ง</option>
           </select></label>
           <label>เสียงเอฟเฟกต์ <input type="checkbox" data-pref="sound"></label>
           <label>ให้กำลังใจเมื่อตอบผิด <input type="checkbox" data-pref="comfort"></label>
@@ -15447,8 +15446,16 @@ async function fetchLiveSheetQuestions(sheetName) {
             }
 
             const cleanC = (s) => (s || '').replace(/<\s*br\s*\/?>/gi, ' ').replace(/---/g, '').replace(/\s+/g, ' ').trim();
-            const choices = [cleanC(c1), cleanC(c2), cleanC(c3), cleanC(c4)];
-            if (c5) choices.push(cleanC(c5));
+            const cached = offlineCategory?.[idx];
+            const choiceImages = [];
+            const choices = [c1,c2,c3,c4,c5].map((text,i) => {
+              const imageUrl = /^(?:images\/|data:image\/|https?:\/\/\S+\.(?:png|jpe?g|gif|webp)(?:[?#]\S*)?$)/i.test(text);
+              const missing = !text || text === 'CellImage';
+              const ref = imageUrl ? text : missing && cached?.question === qStem ? cached.choiceImages?.[i] : '';
+              choiceImages.push(ref || '');
+              return ref ? 'รูปภาพ' : cleanC(text);
+            });
+            if (!choices[4]) choices.pop();
 
             let fullQuestion = qStem;
             if (caseContext && qStem && !qStem.includes(caseContext)) {
@@ -15474,6 +15481,7 @@ async function fetchLiveSheetQuestions(sheetName) {
               caseStem: formatPlainTextToHtml(qStem || caseContext),
               questionImage: finalQImg,
               choices: choices,
+              choiceImages,
               answer: ansKey,
               explanation: formatPlainTextToHtml(explanation),
               answerImage: finalAnsImg,
@@ -17007,7 +17015,8 @@ function examQuestionIdentity(q) {
   // Match the same content even when the Sheet reorders rows or choices.
   const content = JSON.stringify([
     normal(q.caseContext || q.caseStem), normal(q.question), normal(q.questionImage),
-    (q.choices || []).map(normal).sort()
+    (q.choices || []).map((text,i) => q.choiceImages?.[i]
+      ? normal(text) + '|' + q.choiceImages[i] : normal(text)).sort()
   ]);
   let low = 0x811c9dc5, high = 0x94d049bb;
   for (let i = 0; i < content.length; i++) {
@@ -19809,8 +19818,7 @@ function populatePracticeExamTypeDropdowns(poolQs) {
     if (t) typeSet.add(t);
   });
 
-  let html = '<option value="all">ทุกประเภทข้อสอบ</option>';
-
+  let html = '<option value="all">ทุกประเภทข้อสอบ (' + list.length + ' ข้อ)</option>';
   const sortedTypes = Array.from(typeSet).sort((a, b) => {
     const order = { 'ข้อสอบจริง': 1, 'ข้อสอบเก่า': 1, 'ข้อสอบจำลอง': 2, 'แบบฝึกหัด': 3 };
     const orderA = order[a] || 4;
@@ -19851,8 +19859,7 @@ function populatePracticeExamYearDropdowns(poolQs) {
     if (y) yearSet.add(y);
   });
 
-  let html = '<option value="all">ทุกปีข้อสอบ</option>';
-
+  let html = '<option value="all">ทุกปีข้อสอบ (' + list.length + ' ข้อ)</option>';
   const sortedYears = Array.from(yearSet).sort((a, b) => {
     const numA = parseInt((a.match(/\d+/) || [0])[0], 10);
     const numB = parseInt((b.match(/\d+/) || [0])[0], 10);
@@ -20304,12 +20311,10 @@ function setPracticeViewLayout(layout) {
 
 
   if (currentAppMode === 'quiz' && appQuizMode === 'exam' && practiceViewStyle === 'scroll' && layout !== 'scroll') {
-    const top = document.getElementById('quizMainTopbar').getBoundingClientRect().bottom;
-    const visibleCard = [...document.querySelectorAll('#scrollQuestionsList [data-question-index]')]
-      .find(card => card.getBoundingClientRect().bottom > top + 1);
+    const visibleCard = visibleReadingCard();
     if (visibleCard) currentQuestionIndex = Number(visibleCard.dataset.questionIndex);
-    closeReadingNote();
   }
+  if (layout !== 'scroll') closeReadingNote();
   practiceViewStyle = layout;
 
   try { localStorage.setItem(LS_PRACTICE_VIEW_STYLE, layout); } catch(e) {}
@@ -20367,9 +20372,7 @@ function setPracticeViewLayout(layout) {
 
 
 
-  populatePracticeSubtopicDropdowns();
-
-  populatePracticeExamTypeDropdowns();
+  syncCascadingPracticeFilters();
   if (currentAppMode !== 'quiz') return;
 
 
@@ -21065,17 +21068,22 @@ function getBlindExamQuestionText(text, number) {
     .replace(/^ข้อที่\s*\d+\s*:/gi, 'ข้อที่ ' + number + ':');
 }
 
-function renderReadingNoteButton() {
-  return '<button type="button" class="btn-note-card reading-note-button" onclick="toggleReadingNote(this)" aria-expanded="false">กระดาษทด</button>';
+function readingSpaceButton() {
+  return '<div class="quiz-ink-sheet-trigger visible"><button type="button" class="quiz-ink-add-sheet-btn" onclick="addQuizInkSpace(this.closest(\'.reading-card\'))">＋ Add space</button></div>';
 }
 
-function renderReadingChoice(choice, index, action, className, details = '', selected = null) {
+function choiceImageHtml(q, index) {
+  const src = q.choiceImages?.[index];
+  if (!src || !/^(?:images\/|https?:\/\/|data:image\/(?:png|jpeg|gif|webp);base64,)/i.test(src)) return '';
+  return `<img class="choice-image" src="${escapeAttr(src)}" alt="รูปตัวเลือก ${THAI_CHOICE_LETTERS[index] || index+1}" onclick="event.stopPropagation();openImgLightbox(this.src)">`;
+}
+function renderReadingChoice(q, choice, index, action, className, details = '', selected = null) {
   const number = index + 1;
   const examAttrs = selected === null ? '' : `aria-pressed="${selected}"`;
   return `
     <button type="button" class="${className}" data-choice="${number}" onclick="${action}" ${examAttrs}>
       <span class="browse-choice-letter">${THAI_CHOICE_LETTERS[index] || (number + '.')}</span>
-      <span class="browse-choice-text">${formatChoiceText(cleanChoiceString(choice))}</span>
+      <span class="browse-choice-text">${formatChoiceText(cleanChoiceString(choice))}${choiceImageHtml(q, index)}</span>
       ${details}
     </button>`;
 }
@@ -21097,7 +21105,7 @@ function renderReadingQuestionBody(q, questionText, choices, choicesId) {
       <div class="browse-choices-list" id="${choicesId}">${choices}</div>
     </div>
     <div class="reading-pad"></div>
-  </div>`;
+  </div>${readingSpaceButton()}`;
 }
 
 function renderReadingExamCard(q, index) {
@@ -21107,7 +21115,7 @@ function renderReadingExamCard(q, index) {
     if (!choice && choice !== 0) return '';
     const selected = answer === choiceIndex + 1;
     const className = 'browse-choice-row' + (selected ? ' exam-choice-selected' : '');
-    return renderReadingChoice(choice, choiceIndex, 'onScrollChoiceClick(' + index + ', ' + (choiceIndex + 1) + ')', className, '', selected);
+    return renderReadingChoice(q, choice, choiceIndex, 'onScrollChoiceClick(' + index + ', ' + (choiceIndex + 1) + ')', className, '', selected);
   }).join('');
   const starred = !!simulatedExamStars[index];
   return `
@@ -21117,7 +21125,7 @@ function renderReadingExamCard(q, index) {
         <div class="browse-card-tags">
           <span class="reading-status" id="scrollExamStatus_${index}">${answer == null ? 'ยังไม่ได้ตอบ' : 'ตอบแล้ว'}</span>
           <button type="button" class="icon-btn reading-star" id="scrollExamStar_${index}" onclick="toggleScrollExamStar(${index})" aria-label="${starred ? 'เอาดาวออก' : 'ติดดาวข้อนี้'}" aria-pressed="${starred}">${starred ? '★' : '☆'}</button>
-          ${renderReadingNoteButton()}
+
         </div>
       </div>
       ${renderReadingQuestionBody(q, getBlindExamQuestionText(q.question || '', number), choices, 'examChoices_' + index)}
@@ -21132,6 +21140,7 @@ function renderScrollPractice() {
   closeReadingNote();
   if (appQuizMode === 'exam') {
     container.innerHTML = activeQuizQuestions.map(renderReadingExamCard).join('');
+    mountReadingTools(container);
     renderMathInContainer(container);
     return;
   }
@@ -21294,7 +21303,7 @@ function renderScrollPractice() {
 
           <div class="scroll-choice-letter">${letter}</div>
 
-          <div style="flex:1;">${formatChoiceText(cleanText)}</div>
+          <div style="flex:1;">${formatChoiceText(cleanText)}${choiceImageHtml(q, cIdx)}</div>
 
           ${badgeHtml}
 
@@ -21380,7 +21389,7 @@ function renderScrollPractice() {
 
     html += `
 
-      <div class="${cardClass}" id="scrollCard_${idx}" data-question-index="${idx}">
+      <div class="${cardClass} reading-card" data-reading-index="${idx}" id="scrollCard_${idx}" data-question-index="${idx}">
 
         <div class="scroll-q-head">
 
@@ -21418,8 +21427,8 @@ function renderScrollPractice() {
 
 
 
+        <div class="reading-ink-body">
         ${caseBannerHtml}
-
         ${(q.caseContext || q.caseStem) ? `
         <div class="case-scenario-card" style="margin-bottom:12px;">
           <div class="case-scenario-header">
@@ -21437,6 +21446,7 @@ function renderScrollPractice() {
           ${choicesHtml}
         </div>
 
+        <div class="reading-pad"></div></div>${readingSpaceButton()}
         <div class="scroll-exp-box ${showExp ? 'show' : ''} ${isExpWrong ? 'is-wrong' : ''}" id="scrollExpBox_${idx}" data-qindex="${idx}">
 
           <div class="scroll-exp-title">💡 คำอธิบายเฉลย (ตอบข้อ ${correctLetter}):</div>
@@ -21475,13 +21485,10 @@ function renderScrollPractice() {
   } else {
 
     container.innerHTML = html;
+    mountReadingTools(container);
     renderMathInContainer(container);
-
   }
-
 }
-
-
 
 function onScrollChoiceClick(qIdx, choiceNum) {
 
@@ -21530,50 +21537,57 @@ function onScrollChoiceClick(qIdx, choiceNum) {
 
 
 
-function closeReadingNote() {
-  const toolbar = document.getElementById('quizInkToolbar');
-  const card = toolbar.closest('.reading-card');
-  if (!card) return false;
-  const button = card.querySelector('.reading-note-button');
-  button.setAttribute('aria-expanded', 'false');
-  button.classList.remove('active');
-  detachReadingInkSurfaces(card);
-  document.getElementById('quizInkToolbarHome').after(toolbar);
-  document.getElementById('quizInkPadHome').after(document.getElementById('quizInkPadSheet'));
-  toggleQuizNoteMode(false);
-  return true;
-}
-
+let readingList = null;
+let activeReadingCard = null;
 function getReadingCardQuestion(card) {
   const index = Number(card.dataset.readingIndex);
   return card.dataset.questionIndex === undefined ? browseFilteredList[index] : activeQuizQuestions[index];
 }
-
-function toggleReadingNote(button) {
-  const wasOpen = button.getAttribute('aria-expanded') === 'true';
-  closeReadingNote();
-  if (wasOpen) return;
-
-  const card = button.closest('.reading-card');
-  const q = getReadingCardQuestion(card);
-  if (!q) return;
-
-  card.querySelector('.browse-card-head').after(document.getElementById('quizInkToolbar'));
-  card.querySelector('.reading-pad').append(document.getElementById('quizInkPadSheet'));
-  const canvas = document.createElement('canvas');
-  canvas.className = 'quiz-ink-canvas';
-  canvas.setAttribute('aria-hidden', 'true');
-  card.querySelector('.reading-ink-body').append(canvas);
-  button.setAttribute('aria-expanded', 'true');
-  button.classList.add('active');
-  syncQuizInkForCurrentQuestion(q);
-  toggleQuizNoteMode(true);
-  if (document.getElementById('quizInkPadSheet').style.display === 'none') addQuizInkSpace();
-
-  if (card.dataset.questionIndex !== undefined) {
-    currentQuestionIndex = Number(card.dataset.questionIndex);
-    saveSimulatedExam();
+function visibleReadingCard() {
+  if (!readingList) return null;
+  const top = Math.max(0, document.getElementById('quizInkToolbar').getBoundingClientRect().bottom);
+  const middle = (top + innerHeight) / 2;
+  let best = null, distance = Infinity;
+  for (const card of readingList.querySelectorAll('.reading-card')) {
+    const rect = card.getBoundingClientRect();
+    if (rect.top >= innerHeight) break;
+    if (rect.bottom <= top) continue;
+    const gap = Math.max(0, rect.top - middle, middle - rect.bottom);
+    if (gap < distance) { best = card; distance = gap; }
+    if (!gap) break;
   }
+  return best;
+}
+function activateReadingCard(card) {
+  if (!card || activeReadingCard === card || !readingList?.contains(card)) return;
+  activeReadingCard = card;
+  syncQuizInkForCurrentQuestion(getReadingCardQuestion(card));
+}
+function focusReadingSurface(event) {
+  const card = event.target.closest('.reading-card');
+  if (card && event.isPrimary) activateReadingCard(card);
+}
+function mountReadingTools(container) {
+  const first = container.querySelector('.reading-card');
+  if (!first || !container.getClientRects().length) return;
+  if (container === readingList) {
+    prepareReadingSurfaces(container);
+    return;
+  }
+  readingList = container;
+  container.before(document.getElementById('quizInkToolbar'));
+  container.addEventListener('pointerdown', focusReadingSurface, true);
+  prepareReadingSurfaces(container);
+  activateReadingCard(visibleReadingCard() || first);
+}
+function closeReadingNote() {
+  if (!readingList) return false;
+  readingList.removeEventListener('pointerdown', focusReadingSurface, true);
+  releaseReadingSurfaces();
+  readingList = activeReadingCard = null;
+  document.getElementById('quizInkToolbarHome').after(document.getElementById('quizInkToolbar'));
+  toggleQuizNoteMode(false);
+  return true;
 }
 
 function toggleScrollExamStar(index) {
@@ -21883,7 +21897,7 @@ function renderQuizQuestion() {
 
         <div class="choice-num">${thaiLetter}</div>
 
-        <div class="choice-text">${formatChoiceText(cleanChoice)}</div>
+        <div class="choice-text">${formatChoiceText(cleanChoice)}${choiceImageHtml(q, idx)}</div>
 
       </div>`;
 
@@ -22826,7 +22840,7 @@ function renderExamReview() {
 
           <div style="font-weight:700; width:26px; flex-shrink:0;">${thaiLetter}</div>
 
-          <div style="flex:1;">${formatChoiceText(cleanC)}</div>
+          <div style="flex:1;">${formatChoiceText(cleanC)}${choiceImageHtml(q, cIdx)}</div>
 
           ${badgeHtml}
 
@@ -23481,7 +23495,7 @@ function renderBrowseList(reset = true) {
 
 
 
-      choicesHtml += renderReadingChoice(c, cIdx, 'selectBrowseChoice(' + idx + ', ' + cNum + ')', rowClass, pillHtml);
+      choicesHtml += renderReadingChoice(q, c, cIdx, 'selectBrowseChoice(' + idx + ', ' + cNum + ')', rowClass, pillHtml);
     });
 
 
@@ -23504,7 +23518,7 @@ function renderBrowseList(reset = true) {
 
             ${examBadge.html}
 
-            ${renderReadingNoteButton()}
+
             <button type="button" class="btn-report-card" onclick="openReportIssueModalForBrowseQ(${idx})" title="ตรวจสอบหรือแจ้งปัญหาข้อนี้" aria-label="ตรวจสอบหรือแจ้งปัญหาข้อนี้">⚑</button>
             ${showAdminTools ? `<button class="btn-admin-edit-icon" onclick="openPaperEditorModalByQuestionId('${escapeAttr(q.id)}')" title="✏️ แก้ไขข้อสอบบนแผ่นกระดาษ (Admin)">✏️</button><button class="btn-admin-del-icon" onclick="deleteBrowseQuestionById('${escapeAttr(q.id)}')" title="🗑️ ลบข้อสอบนี้ (Admin)">🗑️</button>` : ''}
 
@@ -23569,6 +23583,7 @@ function renderBrowseList(reset = true) {
   browseRenderedCount += nextSlice.length;
 
   container.insertAdjacentHTML('beforeend', html);
+  mountReadingTools(container);
 
 
 
@@ -23996,12 +24011,7 @@ window.addEventListener('keydown', (e) => {
 
     if (typeof toggleQuizNoteMode === 'function' && !(typeof battleState !== 'undefined' && battleState.enabled && appQuizMode !== 'exam')) {
       e.preventDefault();
-      if (appQuizMode === 'exam' && practiceViewStyle === 'scroll') {
-        const openButton = document.querySelector('#scrollQuestionsList .reading-note-button[aria-expanded="true"]');
-        (openButton || document.getElementById('scrollCard_' + currentQuestionIndex)?.querySelector('.reading-note-button'))?.click();
-      } else {
-        toggleQuizNoteMode();
-      }
+      toggleQuizNoteMode();
     }
 
   }
@@ -27087,7 +27097,7 @@ function executePrintExam() {
 
           <span style="display:inline-block; width:22pt;">${letter}</span>
 
-          <span>${formatChoiceText(cleanC)}</span>
+          <span>${formatChoiceText(cleanC)}${choiceImageHtml(q, cIdx)}</span>
 
           ${highlight ? ' <span style="font-size:8.5pt; color:#15803D;">[✓ คำตอบที่ถูกต้อง]</span>' : ''}
 
@@ -28875,22 +28885,26 @@ updateDbTimestampUI();
   const LEGACY_INK_REGIONS = ['left', 'right', 'pad'];
 
   const INK_COLOR_LIGHT = {
+    green:'#008052', violet:'#8038d4', orange:'#c34f05', pink:'#c02069', teal:'#007786',
     black: '#1C2320',
     red: '#DC2626',
     blue: '#2563EB'
   };
   const INK_COLOR_DARK = {
+    green:'#50de91', violet:'#c7a2ff', orange:'#ffad60', pink:'#ff96ca', teal:'#5eead4',
     black: '#F1F5F9',
     red: '#F87171',
     blue: '#60A5FA'
   };
   const HIGHLIGHT_COLOR_LIGHT = {
+    violet:'#a78bfa', orange:'#fb923c', pink:'#f472b6', teal:'#2dd4bf',
     green: '#4ADE80',
     cyan: '#38BDF8',
     red: '#F87171',
     yellow: '#FACC15'
   };
   const HIGHLIGHT_COLOR_DARK = {
+    violet:'#a78bfa', orange:'#fb923c', pink:'#f472b6', teal:'#2dd4bf',
     green: '#22C55E',
     cyan: '#0EA5E9',
     red: '#EF4444',
@@ -28900,8 +28914,8 @@ updateDbTimestampUI();
   let noteToolbarOpen = false;
   let inkTool = 'hand';
   let inkLastDrawTool = 'pen';
-  let inkColor = 'black'; // 'black' | 'red' | 'blue'
-  let inkHighlightColor = 'yellow'; // 'green' | 'cyan' | 'red' | 'yellow'
+  let inkColor = 'black';
+  let inkHighlightColor = 'yellow';
   let inkPenSize = 3;
   let inkHighlightSize = 18;
   let inkEraserSize = 18;
@@ -29059,6 +29073,7 @@ updateDbTimestampUI();
       });
     }
 
+    if (readingList) prepareReadingSurfaces(readingList, true);
     if (typeof currentAppMode !== 'undefined' && currentAppMode === 'quiz' && currentInkQId) {
       syncQuizInkForCurrentQuestion();
     }
@@ -29191,7 +29206,6 @@ updateDbTimestampUI();
     } else {
       persistPracticeNoteToDb(qId, doc);
     }
-    updateNoteIndicatorDot(doc);
   }
 
   window.hasQuizInkForQuestionId = function(qId) {
@@ -29256,15 +29270,18 @@ updateDbTimestampUI();
   };
 
   // ── Surface & Canvas Geometry + Rendering ──
-  function getSurfaceEls(surfaceName) {
+  function getSurfaceEls(surfaceName, readingCard = activeReadingCard) {
+    if (readingCard && surfaceName === 'pad') {
+      const pad = readingCard.querySelector('.reading-pad');
+      return {surfaceEl:pad, sheetEl:pad};
+    }
     if (surfaceName === 'pad') {
       return {
         surfaceEl: document.getElementById('quizInkSurfacePad'),
-        sheetEl: document.getElementById('quizInkPadSheet'),
-        triggerEl: document.getElementById('quizInkSheetTrigger')
+        sheetEl: document.getElementById('quizInkPadSheet')
       };
     }
-    const readingCard = document.getElementById('quizInkToolbar')?.closest('.reading-card');
+
     if (surfaceName === 'sheet') {
       const surfaceEl = readingCard?.querySelector('.reading-ink-body') || document.getElementById('quizCard');
       return { surfaceEl, canvasEl: surfaceEl?.querySelector(':scope > .quiz-ink-canvas') };
@@ -29275,9 +29292,9 @@ updateDbTimestampUI();
     return { surfaceEl };
   }
 
-  function legacyInkRegions(rect) {
+  function legacyInkRegions(rect, card = activeReadingCard) {
     return LEGACY_INK_REGIONS.flatMap(name => {
-      const bounds = getSurfaceEls(name).surfaceEl?.getBoundingClientRect();
+      const bounds = getSurfaceEls(name, card).surfaceEl?.getBoundingClientRect();
       return bounds?.width && bounds.height ? [{
         name, x: bounds.left - rect.left, y: bounds.top - rect.top, width: bounds.width, height: bounds.height
       }] : [];
@@ -29285,24 +29302,22 @@ updateDbTimestampUI();
   }
 
   function applyPadHeightsFromDoc(doc) {
-    const { surfaceEl, sheetEl, triggerEl } = getSurfaceEls('pad');
+    const { surfaceEl, sheetEl } = getSurfaceEls('pad');
     if (sheetEl && surfaceEl) {
       const extraPx = (doc && doc.pad && Number(doc.pad.extraPx)) || 0;
       if (extraPx > 0) {
         sheetEl.style.display = 'block';
         surfaceEl.style.height = extraPx + 'px';
-        if (triggerEl) triggerEl.classList.remove('visible');
       } else {
         sheetEl.style.display = 'none';
         surfaceEl.style.height = '0px';
-        if (triggerEl) triggerEl.classList.add('visible');
       }
     }
     scheduleQuizInkResize();
   }
 
-  function redrawAllInkSurfaces(docOverride) {
-    const { canvasEl } = getSurfaceEls('sheet');
+  function redrawAllInkSurfaces(docOverride, card = activeReadingCard) {
+    const { canvasEl } = getSurfaceEls('sheet', card);
     if (!canvasEl) return;
     const rect = canvasEl.getBoundingClientRect();
     const w = rect.width;
@@ -29322,10 +29337,10 @@ updateDbTimestampUI();
     ctx.setTransform(width / w, 0, 0, height / h, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
-    if (!inkVisible) return;
+    if (!inkVisible && !card) return;
     const doc = docOverride || (currentInkQId ? getActiveNoteMap().get(currentInkQId) : null);
     if (!doc) return;
-    for (const region of legacyInkRegions(rect)) {
+    for (const region of legacyInkRegions(rect, card)) {
       if (!doc[region.name]?.strokes?.length) continue;
       ctx.save();
       ctx.translate(region.x, region.y);
@@ -29645,12 +29660,37 @@ updateDbTimestampUI();
     updateUndoRedoButtons();
   }
 
-  window.detachReadingInkSurfaces = function(card) {
-    const surface = card.querySelector('.reading-ink-body');
-    if (!surface) return;
-    resizeObserver?.unobserve(surface);
-    surface.classList.remove('ink-draw-active', 'ink-eraser-active');
-    surface.querySelector('canvas')?.remove();
+  const readingResize = new ResizeObserver(entries => {
+    for (const {target} of entries) {
+      const card = target.closest('.reading-card');
+      if (!readingList?.contains(card)) continue;
+      const doc = getActiveNoteMap().get(getQuestionInkId(getReadingCardQuestion(card)));
+      if (doc) redrawAllInkSurfaces(doc, card);
+    }
+  });
+  window.releaseReadingSurfaces = () => {
+    readingResize.disconnect();
+    readingList.classList.remove('ink-draw-active','ink-eraser-active','ink-hidden');
+    activeDrawState = null;
+    for (const canvas of readingList.querySelectorAll('.quiz-ink-canvas')) canvas.remove();
+  };
+  window.prepareReadingSurfaces = (container, refresh = false) => {
+    for (const body of container.querySelectorAll('.reading-ink-body')) {
+      const card = body.closest('.reading-card');
+      if (!body.querySelector('canvas.quiz-ink-canvas')) {
+        const canvas = document.createElement('canvas');
+        canvas.className = 'quiz-ink-canvas';
+        canvas.setAttribute('aria-hidden','true');
+        body.append(canvas);
+      } else if (!refresh) continue;
+      const doc = getActiveNoteMap().get(getQuestionInkId(getReadingCardQuestion(card)));
+      const pad = body.querySelector('.reading-pad');
+      pad.style.display = doc?.pad?.extraPx ? 'block' : 'none';
+      pad.style.height = (doc?.pad?.extraPx || 0) + 'px';
+      readingResize.observe(body);
+      if (refresh && doc) redrawAllInkSurfaces(doc,card);
+      if (refresh && !doc) body.querySelector('.quiz-ink-canvas').width = 0;
+    }
   };
 
   function bindSurfaceListeners() {
@@ -29705,7 +29745,7 @@ updateDbTimestampUI();
       if (!activeDrawState) updateEraserCursor(0, 0, false);
     });
 
-    if (typeof ResizeObserver !== 'undefined') {
+    if (!activeReadingCard && typeof ResizeObserver !== 'undefined') {
       if (!resizeObserver) {
         resizeObserver = new ResizeObserver(() => {
           scheduleQuizInkResize();
@@ -29716,24 +29756,16 @@ updateDbTimestampUI();
   }
 
   // ── Toolbar UI State & Public Controls ──
-  function updateNoteIndicatorDot(docOverride) {
-    const dot = document.getElementById('quizNoteHasDot');
-    if (!dot) return;
-    const doc = docOverride || (currentInkQId ? getActiveNoteMap().get(currentInkQId) : null);
-    dot.style.display = (doc && !isNoteDocEmpty(doc)) ? 'inline-block' : 'none';
-  }
-
   function updateInkToolbarUI() {
     const toolbar = document.getElementById('quizInkToolbar');
-    const toggleBtn = document.getElementById('btnToggleQuizNote');
     document.body.classList.toggle('quiz-note-open', noteToolbarOpen);
     if (toolbar) toolbar.classList.toggle('show', noteToolbarOpen);
-    if (toggleBtn) toggleBtn.classList.toggle('active', noteToolbarOpen && inkTool !== 'hand');
 
     const isDrawMode = noteToolbarOpen && (inkTool === 'pen' || inkTool === 'highlighter' || inkTool === 'eraser') && inkVisible;
     const { surfaceEl } = getSurfaceEls('sheet');
-    surfaceEl?.classList.toggle('ink-draw-active', isDrawMode);
-    surfaceEl?.classList.toggle('ink-eraser-active', isDrawMode && inkTool === 'eraser');
+    (readingList || surfaceEl)?.classList.toggle('ink-draw-active', isDrawMode);
+    if (readingList) readingList.classList.toggle('ink-hidden', !inkVisible);
+    (readingList || surfaceEl)?.classList.toggle('ink-eraser-active', isDrawMode && inkTool === 'eraser');
 
     const handBtn = document.getElementById('inkToolHand');
     const penBtn = document.getElementById('inkToolPen');
@@ -29744,18 +29776,32 @@ updateDbTimestampUI();
     if (hlBtn) hlBtn.classList.toggle('active', inkTool === 'highlighter');
     if (eraserBtn) eraserBtn.classList.toggle('active', inkTool === 'eraser');
 
-    const penColorsGroup = document.getElementById('inkPenColorsGroup');
-    const hlColorsGroup = document.getElementById('inkHighlightColorsGroup');
-    const showHlColors = (inkTool === 'highlighter') || (inkTool === 'hand' && inkLastDrawTool === 'highlighter');
-    if (penColorsGroup) penColorsGroup.style.display = showHlColors ? 'none' : 'inline-flex';
-    if (hlColorsGroup) hlColorsGroup.style.display = showHlColors ? 'inline-flex' : 'none';
-
-    document.querySelectorAll('.ink-color-dot-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.inkColor === inkColor);
-    });
-    document.querySelectorAll('.ink-hl-swatch-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.hlColor === inkHighlightColor);
-    });
+    const highlighting = inkTool === 'highlighter' || (inkTool === 'hand' && inkLastDrawTool === 'highlighter');
+    const key = highlighting ? inkHighlightColor : inkColor;
+    const tool = highlighting ? 'highlighter' : 'pen';
+    const trigger = document.getElementById('inkPaletteButton');
+    trigger.firstElementChild.style.background = resolveStrokeColor(key, tool);
+    const palette = document.getElementById('inkPalette');
+    palette.ontoggle = () => {
+      if (!palette.matches(':popover-open')) return;
+      const rect = trigger.getBoundingClientRect();
+      palette.style.left = Math.max(6, Math.min(rect.left - 60, innerWidth - palette.offsetWidth - 6)) + 'px';
+      palette.style.top = (rect.bottom + palette.offsetHeight + 8 > innerHeight ? Math.max(4,rect.top - palette.offsetHeight - 6) : rect.bottom + 6) + 'px';
+    };
+    palette.replaceChildren(...Object.keys(highlighting ? HIGHLIGHT_COLOR_LIGHT : INK_COLOR_LIGHT).map(color => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.title = color;
+      btn.setAttribute('aria-label', color);
+      btn.setAttribute('aria-pressed', String(key === color));
+      btn.style.background = resolveStrokeColor(color, tool);
+      btn.onclick = () => {
+        palette.hidePopover();
+        (highlighting ? setQuizInkHighlightColor : setQuizInkColor)(color);
+        trigger.focus({preventScroll:true});
+      };
+      return btn;
+    }));
 
     const visBtn = document.getElementById('btnInkVisibility');
     if (visBtn) {
@@ -29822,6 +29868,7 @@ updateDbTimestampUI();
     noteToolbarOpen = (typeof forceVal === 'boolean') ? forceVal : inkTool === 'hand';
     if (!noteToolbarOpen) inkTool = 'hand';
     else if (inkTool === 'hand') inkTool = 'pen';
+    if (readingList) noteToolbarOpen = true;
     if (noteToolbarOpen && !inkVisible) inkVisible = true;
     updateInkToolbarUI();
     scheduleQuizInkResize();
@@ -29843,7 +29890,7 @@ updateDbTimestampUI();
   };
 
   window.setQuizInkColor = function(colorKey) {
-    if (!['black', 'red', 'blue'].includes(colorKey)) return;
+    if (!Object.hasOwn(INK_COLOR_LIGHT, colorKey)) return;
     inkColor = colorKey;
     noteToolbarOpen = true;
     inkTool = 'pen';
@@ -29856,7 +29903,7 @@ updateDbTimestampUI();
   };
 
   window.setQuizInkHighlightColor = function(colorKey) {
-    if (!['green', 'cyan', 'red', 'yellow'].includes(colorKey)) return;
+    if (!Object.hasOwn(HIGHLIGHT_COLOR_LIGHT, colorKey)) return;
     inkHighlightColor = colorKey;
     noteToolbarOpen = true;
     inkTool = 'highlighter';
@@ -29894,7 +29941,12 @@ updateDbTimestampUI();
     redrawAllInkSurfaces();
   };
 
-  window.addQuizInkSpace = function() {
+  window.addQuizInkSpace = function(card) {
+    if (readingList) {
+      const target = card || visibleReadingCard();
+      if (!target) return;
+      activateReadingCard(target);
+    }
     if (!currentInkQId) return;
     const doc = getOrCreateNoteDoc(currentInkQId);
     const cur = Number(doc.pad.extraPx) || 0;
@@ -29968,7 +30020,7 @@ updateDbTimestampUI();
     const freshDoc = createEmptyNoteDoc(currentInkQId);
     applyPadHeightsFromDoc(freshDoc);
     redrawAllInkSurfaces(freshDoc);
-    updateNoteIndicatorDot(freshDoc);
+    if (readingList) prepareReadingSurfaces(readingList, true);
     updateUndoRedoButtons();
     if (typeof showToast === 'function') showToast(`ลบโน้ตทั้งหมด (${nonEmptyCount} ข้อ) เรียบร้อย`);
   };
@@ -29976,19 +30028,18 @@ updateDbTimestampUI();
   window.syncQuizInkForCurrentQuestion = function(qObj) {
     bindSurfaceListeners();
 
-    const readingCard = document.getElementById('quizInkToolbar').closest('.reading-card');
+    const readingCard = activeReadingCard;
     const q = qObj || (readingCard ? getReadingCardQuestion(readingCard) : activeQuizQuestions[currentQuestionIndex]);
     currentInkQId = getQuestionInkId(q);
-    if (!readingCard) noteToolbarOpen = true;
+    noteToolbarOpen = true;
     activeDrawState = null;
 
     const rawDoc = currentInkQId ? getActiveNoteMap().get(currentInkQId) : null;
     const doc = rawDoc ? ensureNoteDocShape(rawDoc) : createEmptyNoteDoc(currentInkQId);
     applyPadHeightsFromDoc(doc);
-    updateNoteIndicatorDot(doc);
     updateInkToolbarUI();
     redrawAllInkSurfaces(doc);
-    setTimeout(() => redrawAllInkSurfaces(), 360);
+    if (!readingCard) setTimeout(() => redrawAllInkSurfaces(), 360);
   };
 
   // ── Read-Only Preview in Exam Review ──
@@ -30397,6 +30448,12 @@ function toggleExamStar() {
 }
 
 if (typeof ResizeObserver === 'function') {
+  const filters = document.querySelector('#browseView .browse-controls-bar');
+  const tools = document.getElementById('quizInkToolbar');
+  new ResizeObserver(() => {
+    filters.parentElement.style.setProperty('--browse-filter-height', filters.offsetHeight + 'px');
+  }).observe(filters);
+  new ResizeObserver(() => document.documentElement.style.setProperty('--reading-tools-height', tools.offsetHeight + 'px')).observe(tools);
   const topbar = document.getElementById('browseTopbar');
   new ResizeObserver(() => {
     topbar.parentElement.style.setProperty('--browse-topbar-height', `${topbar.offsetHeight}px`);
@@ -31261,8 +31318,8 @@ function renderWeaknessProfileModal() {
         const choices = Array.isArray(q.choices) ? q.choices : [];
         const selIdx = (typeof m.selected === 'number' && m.selected >= 1) ? m.selected - 1 : -1;
         const ansIdx = (typeof q.answer === 'number' && q.answer >= 1) ? q.answer - 1 : -1;
-        const selTxt = selIdx >= 0 && choices[selIdx] ? `ข้อ ${thaiLetters[selIdx]}. ${esc(choices[selIdx])}` : '-';
-        const ansTxt = ansIdx >= 0 && choices[ansIdx] ? `ข้อ ${thaiLetters[ansIdx]}. ${esc(choices[ansIdx])}` : '-';
+        const selTxt = selIdx >= 0 && choices[selIdx] ? `ข้อ ${thaiLetters[selIdx]}. ${esc(choices[selIdx])}${choiceImageHtml(q, selIdx)}` : '-';
+        const ansTxt = ansIdx >= 0 && choices[ansIdx] ? `ข้อ ${thaiLetters[ansIdx]}. ${esc(choices[ansIdx])}${choiceImageHtml(q, ansIdx)}` : '-';
         return `<div style="padding:10px 12px; border:1px solid #f1f5f9; background:var(--bg); border-radius:10px; margin-bottom:8px;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-bottom:4px;">
             <span style="font-size:0.6875rem; font-weight:700; color:var(--ink-soft);">${esc(q.category)} · ${esc(q.subtopic || '')}</span>
@@ -34467,7 +34524,8 @@ function setPokemonSpriteWithFallback(imgEl, id, isBack, isShiny, isAlive) {
 
   const sameSprite = imgEl.dataset.loadedId === String(id) &&
     imgEl.dataset.isBack === String(!!isBack) && imgEl.dataset.isShiny === String(!!isShiny);
-  if (sameSprite) {
+  if (sameSprite && !(imgEl.complete && !imgEl.naturalWidth)) {
+    if (imgEl.classList.contains('battle-evo-sprite')) imgEl.classList.toggle('evo-loading',!imgEl.naturalWidth);
     applyBattleSpriteScale(imgEl, id);
     if (isAlive) imgEl.classList.remove('anim-faint-drop');
     return;
@@ -34487,11 +34545,17 @@ function setPokemonSpriteWithFallback(imgEl, id, isBack, isShiny, isAlive) {
   imgEl.dataset.loadedId = String(id);
   imgEl.dataset.isBack = String(!!isBack);
   imgEl.dataset.isShiny = String(!!isShiny);
-  const sources = [...new Set([animUrl, staticUrl, finalFallback])];
+  const evolutionArt = imgEl.classList.contains('battle-evo-sprite');
+  // Prefer the Showdown front view for reveals, including earlier generations.
+  const showcase = evolutionArt || imgEl.classList.contains('registration-art');
+  const showdown = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/showdown/${shSeg}${id}.gif`;
+  const sources = [...new Set([...(showcase ? [showdown] : []), animUrl, staticUrl, finalFallback])];
+  if (evolutionArt) imgEl.classList.add('evo-loading');
   const loadSource = index => {
     const src = sources[index];
     imgEl.onload = () => {
       if (imgEl.src !== src || imgEl.currentSrc !== src || !imgEl.naturalWidth) return;
+      if (evolutionArt) imgEl.classList.remove('evo-loading');
       if (isBattleSprite) {
         applyBattleSpriteScale(imgEl, id);
         imgEl.style.visibility = '';
@@ -34563,29 +34627,42 @@ function renderOnboardCarousel(items, selectedIndex, onSelect) {
   }
   return `<div class="onboard-carousel-stage" onkeydown="handleOnboardCarouselKey(event)">
     <button type="button" class="onboard-carousel-nav" data-direction="-1" aria-label="ก่อนหน้า" onclick="shiftOnboardCarousel(-1)">‹</button>
-    <div class="onboard-carousel" aria-label="เลื่อนเลือกตัวละคร" ontouchstart="beginOnboardCarouselTouch(event)" ontouchend="endOnboardCarouselTouch(event)" ontouchcancel="clearOnboardCarouselTouch()">${cards.join('')}</div>
+    <div class="onboard-carousel" aria-label="เลื่อนเลือกตัวละคร">${cards.join('')}</div>
     <button type="button" class="onboard-carousel-nav" data-direction="1" aria-label="ถัดไป" onclick="shiftOnboardCarousel(1)">›</button>
   </div>`;
 }
 
-let _onboardCarouselTouch = null;
-function beginOnboardCarouselTouch(event) {
-  const touch = event.changedTouches[0];
-  _onboardCarouselTouch = touch ? { x: touch.clientX, y: touch.clientY } : null;
-}
-function clearOnboardCarouselTouch() { _onboardCarouselTouch = null; }
-function endOnboardCarouselTouch(event) {
-  const touch = event.changedTouches[0];
-  const start = _onboardCarouselTouch;
-  clearOnboardCarouselTouch();
-  if (!touch || !start) return;
-  const deltaX = touch.clientX - start.x;
-  if (Math.abs(deltaX) >= 32 && Math.abs(deltaX) > Math.abs(touch.clientY - start.y)) {
-    event.preventDefault();
-    shiftOnboardCarousel(deltaX < 0 ? 1 : -1);
+let carouselDrag = null;
+document.addEventListener('pointerdown', e => {
+  const rail = e.target.closest('.onboard-carousel');
+  if (!rail || e.button !== 0 || !e.isPrimary) return;
+  carouselDrag = {rail, id:e.pointerId, x:e.clientX, y:e.clientY, dx:0};
+});
+document.addEventListener('dragstart', e => {
+  if (e.target.closest('.onboard-carousel')) e.preventDefault();
+});
+document.addEventListener('pointermove', e => {
+  const d = carouselDrag;
+  if (!d || d.id !== e.pointerId) return;
+  const dx = e.clientX - d.x;
+  if (!d.dragging) {
+    if (Math.abs(dx) < 7 || Math.abs(dx) <= Math.abs(e.clientY - d.y)) return;
+    d.dragging = true;
+    d.rail.setPointerCapture(e.pointerId);
   }
+  d.dx = dx;
+  d.rail.style.setProperty('--drag-x', Math.max(-130,Math.min(130,dx)) + 'px');
+});
+function finishCarouselDrag(e) {
+  const d = carouselDrag;
+  if (!d || d.id !== e.pointerId) return;
+  carouselDrag = null;
+  if (!d.dragging) return;
+  d.rail.style.removeProperty('--drag-x');
+  if (e.type === 'pointerup' && Math.abs(d.dx) >= 30) shiftOnboardCarousel(d.dx < 0 ? 1 : -1);
 }
-
+document.addEventListener('pointerup', finishCarouselDrag);
+document.addEventListener('pointercancel', finishCarouselDrag);
 function handleOnboardCarouselKey(event) {
   if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
   event.preventDefault();
@@ -35187,7 +35264,7 @@ function renderGbaTabContent() {
         if (!c && c !== 0) return;
         const num = i + 1;
         const clean = (typeof cleanChoiceString === 'function') ? cleanChoiceString(c) : c;
-        const formatted = (typeof formatChoiceText === 'function') ? formatChoiceText(clean) : clean;
+        const formatted = formatChoiceText(clean) + choiceImageHtml(q, i);
         let cls = 'gba-move-btn';
         if (submitted) {
           if (num === q.answer) cls += ' correct';
@@ -36327,7 +36404,7 @@ let _evoAnimTimers = [];
 let _evoRafId = null;
 let _evoBgmTimer = null;
 let _evoCanvasMode = null;
-let _evoParticles = [];
+
 let _evoShouldResumeBgm = false;
 
 function clearEvolutionAnimTimers() {
@@ -36417,7 +36494,7 @@ function playEvolutionSfx(cue, stepIdx = 0) {
 
 function stopEvoCanvasLoop() {
   _evoCanvasMode = null;
-  _evoParticles = [];
+
   if (_evoRafId !== null) {
     cancelAnimationFrame(_evoRafId);
     _evoRafId = null;
@@ -36429,131 +36506,137 @@ function stopEvoCanvasLoop() {
   }
 }
 
+// Stage coordinates are CSS pixels. Recalculate after rotation and changes to Safari's viewport.
 function startEvoCanvasLoop(mode) {
-  const canvas = document.getElementById('battleEvoCanvas');
-  if (!canvas) return;
-  const cctx = canvas.getContext('2d');
-  if (!cctx) return;
-  _evoCanvasMode = mode;
-  const w = canvas.width;
-  const h = canvas.height;
-  const cx = w / 2;
-  const cy = h / 2;
-
-  if (mode === 'gather') {
-    _evoParticles = Array.from({ length: 28 }, (_, i) => {
-      const ang = (Math.PI * 2 * i) / 28 + Math.random() * 0.2;
-      return { ang, dist: 90 + Math.random() * 110, speed: 1.4 + Math.random() * 1.4, size: 2 + Math.random() * 2.5 };
-    });
-  } else if (mode === 'morph') {
-    _evoParticles = Array.from({ length: 24 }, () => ({
-      x: cx + (Math.random() - 0.5) * 160,
-      y: h - Math.random() * 30,
-      vy: -(2.2 + Math.random() * 2.5),
-      size: 1.5 + Math.random() * 2.5,
-      alpha: 0.4 + Math.random() * 0.6
-    }));
-  } else if (mode === 'burst') {
-    _evoParticles = Array.from({ length: 48 }, (_, i) => {
-      const ang = (Math.PI * 2 * i) / 48 + Math.random() * 0.12;
-      const spd = 2.4 + Math.random() * 4.4;
-      return {
-        x: cx,
-        y: cy,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd,
-        size: 2 + Math.random() * 3.5,
-        life: 1,
-        gold: i % 3 !== 0
-      };
-    });
-  }
-
-  let tick = 0;
+  const stage = document.getElementById(mode === 'register' ? 'dexRegistration' : 'battleEvoOverlay');
+  const canvas = stage.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
   if (_evoRafId !== null) cancelAnimationFrame(_evoRafId);
-  const draw = () => {
-    if (!_evoCanvasMode) return;
-    tick++;
-    cctx.clearRect(0, 0, w, h);
-
-    // Subtle cosmic twinkle backdrop
-    for (let i = 0; i < 14; i++) {
-      const sx = ((i * 73 + 29) % w);
-      const sy = ((i * 47 + 19) % h);
-      const alpha = 0.25 + 0.35 * Math.sin(tick * 0.08 + i);
-      cctx.fillStyle = `rgba(191, 219, 254, ${Math.max(0.08, alpha)})`;
-      cctx.fillRect(sx, sy, 2, 2);
+  _evoCanvasMode = mode;
+  const reduced = pkReduced();
+  const burst = mode === 'burst' || mode === 'register', morph = mode === 'morph';
+  const hue = stage.style.getPropertyValue('--evo-color');
+  const start = performance.now();
+  let last = -100, width, height, cx, cy, radius;
+  const stars = Array.from({length:160},()=>[Math.random(),Math.random(),Math.random()]);
+  const tau = 2*Math.PI;
+  function draw(now) {
+    if (_evoCanvasMode !== mode) return;
+    const t = (now-start)/1000;
+    if(!reduced && (!burst || t<5)) _evoRafId=requestAnimationFrame(draw);
+    if(now-last<1000/45) return;
+    last=now;
+    const w=canvas.clientWidth, h=canvas.clientHeight;
+    if (!w || !h) return;
+    if(width!==w || height!==h) {
+      width=w; height=h;
+      const ratio=Math.min(2, window.devicePixelRatio || 1, 2000/Math.max(w,h));
+      canvas.width=Math.round(w*ratio); canvas.height=Math.round(h*ratio);
+      ctx.setTransform(ratio,0,0,ratio,0,0);
+      const layer=stage.querySelector('.evo-sprite-layer');
+      cx=layer.offsetLeft;
+      cy=layer.offsetTop;
+      radius=Math.min(w,h)*.32;
     }
-
-    if (_evoCanvasMode === 'gather') {
-      cctx.save();
-      cctx.translate(cx, cy);
-      cctx.rotate(tick * 0.015);
-      for (let r = 0; r < 6; r++) {
-        cctx.rotate(Math.PI / 3);
-        const grad = cctx.createLinearGradient(0, 0, 180, 0);
-        grad.addColorStop(0, 'rgba(147, 197, 253, 0.22)');
-        grad.addColorStop(1, 'rgba(147, 197, 253, 0)');
-        cctx.fillStyle = grad;
-        cctx.beginPath();
-        cctx.moveTo(0, -6);
-        cctx.lineTo(180, -24);
-        cctx.lineTo(180, 24);
-        cctx.lineTo(0, 6);
-        cctx.closePath();
-        cctx.fill();
+    ctx.clearRect(0,0,w,h);
+    ctx.save();
+    ctx.fillStyle='#fff';
+    for(const [x,y,z] of stars) {
+      const size=.6+z*1.8;
+      ctx.globalAlpha=.48+.31*Math.sin(2*t+x*95);
+      ctx.fillRect(x*w,(y*h+h-t*7*z)%h,size,size);
+    }
+    ctx.translate(cx,cy);
+    ctx.globalCompositeOperation='lighter';
+    const span=Math.hypot(w,h)*.75;
+    const color=burst?'#ffdc85':hue;
+    const gradient=ctx.createLinearGradient(0,0,span,0);
+    gradient.addColorStop(0,color); gradient.addColorStop(1,'transparent');
+    ctx.save();
+    ctx.rotate(t*(morph ? .25 : .08));
+    for(let i=0;i<24;i++){
+      ctx.rotate(tau/24);
+      ctx.globalAlpha=.04+.085*(i%3===0?1:.25);
+      ctx.fillStyle=gradient;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(span,-span*.09);ctx.lineTo(span,span*.025);ctx.fill();
+    }
+    ctx.restore();
+    // Broken orbital arcs, with a bright tip on each separate track.
+    for(let i=0;i<3;i++){
+      const r=radius*(.87+.135*i);
+      const a=t*(i===1?-1:1)*(morph?2.5:.52)+i*1.9;
+      ctx.globalAlpha=burst ? .36 : .65; ctx.strokeStyle=color;ctx.lineWidth=i===1?2:1;
+      ctx.beginPath();ctx.arc(0,0,r,a,a+4.3);ctx.stroke();
+      ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(Math.cos(a)*r,Math.sin(a)*r,2.6,0,tau);ctx.fill();
+    }
+    if(burst && t<.85 && !reduced) {
+      ctx.globalAlpha=.8*(1-t/.85);ctx.lineWidth=6*(1-t/.85);
+      ctx.beginPath();ctx.arc(0,0,radius*(.3+3*t),0,tau);ctx.stroke();
+    }
+    for(let i=0;i<96;i++) {
+      const [x,y,z]=stars[i];
+      const p=(z+t*(morph ? .97 : .39))%1;
+      const distance=burst? radius*(.3+(1-Math.exp(-3*t))*(.5+y*1.6)) : (.08+p*p*2.5)*radius;
+      const angle=x*tau+(burst?0:p*1.95);
+      const px=Math.cos(angle)*distance, py=Math.sin(angle)*distance+(burst?t*12:0);
+      ctx.fillStyle=stage.dataset.shiny==='true' ? 'hsl('+(i*47%360)+' 98% 74%)' : i%3 ? color : '#fff';
+      ctx.globalAlpha=.24+.7*Math.sin(Math.PI*p);
+      const size=1+y*2;
+      ctx.fillRect(px-size,py-1,size*2,2);
+      ctx.fillRect(px-1,py-size,2,size*2);
+      if(morph){
+        ctx.strokeStyle=ctx.fillStyle;
+        ctx.globalAlpha*=.5;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px*1.23,py*1.23);ctx.stroke();
       }
-      cctx.restore();
-
-      _evoParticles.forEach(p => {
-        p.dist -= p.speed;
-        p.ang += 0.035;
-        if (p.dist < 10) p.dist = 140 + Math.random() * 70;
-        const px = cx + Math.cos(p.ang) * p.dist;
-        const py = cy + Math.sin(p.ang) * p.dist * 0.72;
-        cctx.beginPath();
-        cctx.arc(px, py, p.size, 0, Math.PI * 2);
-        cctx.fillStyle = 'rgba(224, 242, 254, 0.88)';
-        cctx.fill();
-      });
-    } else if (_evoCanvasMode === 'morph') {
-      const ringR = 32 + ((tick * 3.2) % 92);
-      const ringAlpha = Math.max(0, 0.55 - ringR / 175);
-      cctx.strokeStyle = `rgba(191, 219, 254, ${ringAlpha})`;
-      cctx.lineWidth = 2;
-      cctx.beginPath();
-      cctx.ellipse(cx, cy, ringR, ringR * 0.82, 0, 0, Math.PI * 2);
-      cctx.stroke();
-
-      _evoParticles.forEach(p => {
-        p.y += p.vy;
-        if (p.y < -10) {
-          p.y = h + 8;
-          p.x = cx + (Math.random() - 0.5) * 170;
-        }
-        cctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
-        cctx.fillRect(p.x, p.y, 2, p.size * 3.5);
-      });
-    } else if (_evoCanvasMode === 'burst') {
-      _evoParticles.forEach(p => {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vx *= 0.97;
-        p.vy *= 0.97;
-        p.life = Math.max(0, p.life - 0.016);
-        if (p.life <= 0) return;
-        cctx.beginPath();
-        cctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-        cctx.fillStyle = p.gold
-          ? `rgba(253, 224, 71, ${p.life})`
-          : `rgba(255, 255, 255, ${p.life})`;
-        cctx.fill();
-      });
     }
-    _evoRafId = requestAnimationFrame(draw);
-  };
-  _evoRafId = requestAnimationFrame(draw);
+    ctx.restore();
+  }
+  draw(start);
 }
+
+window.addEventListener('resize', () => {
+  if (_evoCanvasMode) startEvoCanvasLoop(_evoCanvasMode);
+});
+
+function applyRevealPalette(overlay,type,shiny) {
+  const colors={fire:'#ff8351',water:'#55c5ff',grass:'#61e49b',electric:'#ffdc54',ice:'#91f5ff',
+    psychic:'#f18aff',ghost:'#ae90ff',dragon:'#ffca69',fairy:'#ffaeda',fighting:'#ff9167',
+    ground:'#e4b573',rock:'#dbbb91',steel:'#a1c8ec',bug:'#b0ed72',poison:'#d586ff',dark:'#ad96ec'};
+  const color=shiny?'#ffd978':colors[String(type).toLowerCase()] || '#85c9ff';
+  overlay.dataset.shiny=String(!!shiny);
+  overlay.classList.toggle('reduce-stage',pkReduced());
+  overlay.style.setProperty('--evo-color',color);
+  overlay.style.setProperty('--evo-glow',color+'73');
+}
+function prepareEvolutionStage(pending,overlay,scale) {
+  const {mon,target}=pending;
+  const type=target.formData?.types?.[0] || _pokedexStatsDb?.[target.id]?.t?.[0] || target.type || mon.type;
+  applyRevealPalette(overlay,type,mon.isShiny);
+  overlay.style.setProperty('--intro',Math.round(1650*scale)+'ms');
+  pending.before=computeMonStats(mon.id,mon.level,mon.isStarter,mon);
+  overlay.classList.add('is-evolving');
+  document.getElementById('battleEvoSkipBtn').focus({preventScroll:true});
+}
+
+function showEvolutionStats(pending) {
+  const stats=document.getElementById('battleEvoStats');
+  stats.replaceChildren();
+  for(const [key,label] of [['maxHp','HP'],['atk','ATK'],['def','DEF']]){
+    const before=pending.before[key], after=pending.mon[key], delta=after-before;
+    const cell=document.createElement('div');
+    const heading=document.createElement('b');
+    heading.textContent=label+' '+(delta>0?'+':'')+delta;
+    const bar=document.createElement('i');
+    const limit=Math.max(before,after,1)*1.1;
+    bar.style.setProperty('--before',100*before/limit+'%');
+    bar.style.setProperty('--after',100*after/limit+'%');
+    cell.append(heading,before+' → '+after,bar);
+    stats.append(cell);
+  }
+  document.getElementById('battleEvoContinue').focus({preventScroll:true});
+}
+
 
 function showEvolutionPrompt(partyIdx, mon, target) {
   if (_pendingEvolution || battleState.party[partyIdx] !== mon) return false;
@@ -36577,7 +36660,7 @@ function showEvolutionPrompt(partyIdx, mon, target) {
     : `ต้องการให้เปลี่ยนร่างเป็น ${target.name} หรือไม่?`;
   sprite.className = 'battle-evo-sprite';
   sprite.style.transform = '';
-  setPokemonSpriteWithFallback(sprite, mon.id, false, mon.isShiny);
+  setPokemonSpriteWithFallback(sprite, mon.evolutionFormData?.pokemonId || mon.id, false, mon.isShiny);
   if (nextSprite) {
     nextSprite.className = 'battle-evo-sprite evo-hidden';
     nextSprite.style.transform = '';
@@ -36614,7 +36697,7 @@ function dismissEvolutionPrompt() {
   }
   capsule?.classList.remove('active');
   flash?.classList.remove('flash-on');
-  overlay?.classList.remove('show', 'is-evolving');
+  overlay?.classList.remove('show', 'is-evolving', 'is-complete');
   if (overlay?.open) overlay.close();
   if (shouldResume && typeof updateBattleBgmTheme === 'function') updateBattleBgmTheme();
 }
@@ -36645,7 +36728,15 @@ function isPendingEvolutionValid(pending) {
   return !target.rule || getEvolutionRuleStatus(mon, target.rule).eligible;
 }
 
-function commitPendingEvolution(pending) {
+function finishEvolutionStage() {
+  if (!_pendingEvolution?.committed) return;
+  dismissEvolutionPrompt();
+  syncBattleModeUI();
+  if (_rewardActiveStep?.type === 'evolution') advanceRewardQueueStep('evolution');
+  else showNextEvolutionPrompt();
+}
+function commitPendingEvolution(pending, holdResult=false) {
+  if (pending?.committed) return;
   if (!pending || _pendingEvolution !== pending) return;
   if (!isPendingEvolutionValid(pending)) {
     dismissEvolutionPrompt();
@@ -36680,14 +36771,15 @@ function commitPendingEvolution(pending) {
   prefetchEvoChainForId(mon.id);
   prefetchPokeApiMovesForId(mon.id, mon.type);
   setBattleDialog(`ยินดีด้วย! ${pending.fromName} วิวัฒนาการเป็น ${mon.name} แล้ว!`);
-  dismissEvolutionPrompt();
+  pending.committed=true;
   saveBattleState();
-  syncBattleModeUI();
-  if (_rewardActiveStep && _rewardActiveStep.type === 'evolution') advanceRewardQueueStep('evolution');
-  else showNextEvolutionPrompt();
+  if (!holdResult) finishEvolutionStage();
+  return true;
 }
 
 function skipEvolutionAnimation() {
+  if (_pendingEvolution?.committed) return finishEvolutionStage();
+  if (!document.getElementById('battleEvoOverlay').classList.contains('is-evolving')) return;
   if (!_pendingEvolution) return;
   const pending = _pendingEvolution;
   clearEvolutionAnimTimers();
@@ -36716,14 +36808,15 @@ function confirmPendingEvolution(accept) {
     const title = document.getElementById('battleEvoTitle');
     const desc = document.getElementById('battleEvoDesc');
     const toId = target.formData?.pokemonId || target.id;
-    const scale = battleState.fastMode ? 0.45 : 1;
+    const reduced = pkReduced();
+    const scale = reduced ? .18 : battleState.fastMode ? .45 : 1;
     const ms = t => Math.max(40, Math.round(t * scale));
 
     clearEvolutionAnimTimers();
     _evoShouldResumeBgm = !!battleState.bgmEnabled;
     stopBattleBgm();
     startEvolutionBgm();
-    overlay.classList.add('is-evolving');
+    prepareEvolutionStage(pending, overlay, scale);
     if (title) title.textContent = `อะไรกัน!? ${pending.fromName} กำลังเปลี่ยนร่าง!`;
     if (desc) desc.textContent = 'แสงแห่งวิวัฒนาการกำลังรวมตัว…';
 
@@ -36731,7 +36824,9 @@ function confirmPendingEvolution(accept) {
     playEvolutionSfx('evo_start');
     playPokemonCry(pending.fromId);
     startEvoCanvasLoop('gather');
-    sprite?.classList.add('evo-silhouette');
+    _evoAnimTimers.push(setTimeout(() => {
+      if (_pendingEvolution === pending && !reduced) sprite?.classList.add('evo-silhouette');
+    }, ms(1050)));
     capsule?.classList.add('active');
     if (nextSprite) {
       nextSprite.className = 'battle-evo-sprite evo-silhouette evo-hidden';
@@ -36739,8 +36834,8 @@ function confirmPendingEvolution(accept) {
     }
 
     // Phase 2 (~1100ms): Accelerating Dual-Sprite Silhouette Morph
-    const swapDurations = [360, 300, 240, 190, 150, 120, 95, 75, 65, 60];
-    let elapsed = ms(1100);
+    const swapDurations = reduced ? [] : [540,460,390,330,280,240,210,180];
+    let elapsed = ms(2450);
     _evoAnimTimers.push(setTimeout(() => {
       if (_pendingEvolution !== pending) return;
       startEvoCanvasLoop('morph');
@@ -36765,35 +36860,36 @@ function confirmPendingEvolution(accept) {
       elapsed += ms(stepDur);
     });
 
-    // Phase 3 (~4000ms): Climax Whiteout Flash + Burst
+    // Brief pause before the radial burst.
+    elapsed += ms(300);
     _evoAnimTimers.push(setTimeout(() => {
       if (_pendingEvolution !== pending) return;
       flash?.classList.add('flash-on');
       playEvolutionSfx('evo_burst');
-      startEvoCanvasLoop('burst');
+      if (!reduced) startEvoCanvasLoop('burst');
     }, elapsed));
 
-    // Phase 4 (~4420ms): Full-Color Reveal + Fanfare + Cry
+    // Save the result once before showing its stat changes.
     _evoAnimTimers.push(setTimeout(() => {
       if (_pendingEvolution !== pending) return;
       stopEvolutionBgm();
+      if (!commitPendingEvolution(pending, true)) return;
+      overlay.classList.add('is-complete');
+      startEvoCanvasLoop('burst');
       sprite?.classList.add('evo-hidden');
       if (nextSprite) {
-        nextSprite.className = 'battle-evo-sprite evo-revealed';
+        nextSprite.classList.remove('evo-hidden','evo-silhouette');
+        nextSprite.classList.add('evo-revealed');
         nextSprite.style.transform = '';
       }
       capsule?.classList.remove('active');
       flash?.classList.remove('flash-on');
       playEvolutionSfx('evo_fanfare');
       playPokemonCry(toId);
-      if (title) title.textContent = `ยินดีด้วย! ${pending.fromName} วิวัฒนาการเป็น ${target.name} แล้ว!`;
-      if (desc) desc.textContent = 'รูปร่างใหม่พร้อมออกผจญภัยแล้ว';
+      title.textContent = target.name;
+      desc.textContent = pending.fromName + '  →  ' + target.name + '  ·  Lv. ' + mon.level;
+      showEvolutionStats(pending);
     }, elapsed + ms(420)));
-
-    // Phase 5 (~5820ms): Commit State & Close
-    _evoAnimTimers.push(setTimeout(() => {
-      commitPendingEvolution(pending);
-    }, elapsed + ms(1820)));
     return;
   }
   dismissEvolutionPrompt();
@@ -36858,6 +36954,12 @@ function clearRewardTimers() {
 }
 
 function hideRewardVisualOverlays() {
+  const registration = document.getElementById('dexRegistration');
+  if (registration?.open) {
+    if (_evoCanvasMode === 'register') stopEvoCanvasLoop();
+    registration.close();
+    registration.querySelector('#registrationArt').replaceChildren();
+  }
   const catchEl = document.getElementById('battleCatchReveal');
   if (catchEl) {
     catchEl.classList.remove('show');
@@ -36943,6 +37045,31 @@ function enqueueRewardStep(step) {
   _rewardQueue.push(nextStep);
 }
 
+function showDexRegistration(payload,types) {
+  const dialog = document.getElementById('dexRegistration');
+  document.body.append(dialog);
+  applyRevealPalette(dialog, types[0], payload.isShiny);
+  dialog.style.setProperty('--arrival', battleDelay(850)+'ms');
+  document.getElementById('registrationNumber').textContent =
+    '#' + String(payload.id).padStart(4,'0') + (payload.isShiny ? '  ✦  SHINY' : '');
+  document.getElementById('registrationName').textContent = payload.name;
+  document.getElementById('registrationDest').textContent = payload.destLabel;
+  const tags = document.getElementById('registrationTypes');
+  tags.replaceChildren();
+  for (const text of ['Lv. '+payload.level,...types]) {
+    const tag = document.createElement('span');
+    tag.textContent = text;
+    tags.append(tag);
+  }
+  const art = new Image();
+  art.alt = '';
+  art.className = 'registration-art';
+  document.getElementById('registrationArt').replaceChildren(art);
+  setPokemonSpriteWithFallback(art,payload.id,false,!!payload.isShiny,true);
+  dialog.showModal();
+  startEvoCanvasLoop('register');
+}
+
 function showCatchRevealCard(payload) {
   const host = document.getElementById('battleCatchReveal');
   if (!host || !payload) {
@@ -36950,6 +37077,10 @@ function showCatchRevealCard(payload) {
     return;
   }
   const types = Array.isArray(payload.types) && payload.types.length ? payload.types : ['Normal'];
+  if (payload.isNewPokedex) {
+    showDexRegistration(payload,types);
+    return;
+  }
   const destClass = payload.destLabel === 'เข้าทีมแล้ว' ? 'party' : 'pc';
   const shinyClass = payload.isShiny ? ' is-shiny' : '';
   const starsHtml = payload.isShiny
@@ -36959,7 +37090,6 @@ function showCatchRevealCard(payload) {
     : '';
   host.innerHTML = `
     <div class="catch-reveal-card${shinyClass}">
-      ${payload.isNewPokedex ? `<div class="catch-reveal-new-badge"><img src="${ITEM_ICON('poke-ball')}" alt="" style="width:13px;height:13px;image-rendering:pixelated;"> บันทึกใหม่ใน Pokédex</div>` : ''}
       <div class="catch-reveal-sprite-wrap">
         <img class="catch-reveal-sprite" id="catchRevealSpriteImg" src="" alt="${escapeHtml(payload.name)}">
         ${starsHtml}
@@ -38160,7 +38290,7 @@ try {
 } catch (e) {}
 </script>
 
-<script src="assets/kaitun/buddy.js?v=312"></script>
+<script src="assets/kaitun/buddy.js?v=313"></script>
 </body>
 
 </html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v312';
+const CACHE_NAME = 'ple-cc-quiz-practice-v315';
 const CACHE_PREFIX = 'ple-cc-quiz-practice-v';
 const APP_VERSION = CACHE_NAME.slice(CACHE_PREFIX.length);
 const MEDIA_CACHE = 'ple-cc-quiz-media-v1';
@@ -7,8 +7,11 @@ const QUESTION_BANK_URL = new URL(QUESTION_BANK + '?v=' + APP_VERSION, self.regi
 const QUESTION_BANK_FALLBACK = new URL(QUESTION_BANK, self.registration.scope);
 
 const CORE_ASSETS = [
-  './assets/kaitun/buddy.css?v=312',
-  './assets/kaitun/buddy.js?v=312',
+  './assets/practice-ui.css?v=315',
+  './assets/evolution-stage.css?v=314',
+  './assets/kaitun/poses.webp',
+  './assets/kaitun/buddy.css?v=313',
+  './assets/kaitun/buddy.js?v=313',
   './assets/kaitun/rain.gif',
   './assets/kaitun/fire.gif',
   './assets/kaitun/sun.gif',
