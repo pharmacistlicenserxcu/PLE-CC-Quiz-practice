@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v316';
+const CACHE_NAME = 'ple-cc-quiz-practice-v317';
 const CACHE_PREFIX = 'ple-cc-quiz-practice-v';
 const APP_VERSION = CACHE_NAME.slice(CACHE_PREFIX.length);
 const MEDIA_CACHE = 'ple-cc-quiz-media-v1';
@@ -7,6 +7,10 @@ const QUESTION_BANK_URL = new URL(QUESTION_BANK + '?v=' + APP_VERSION, self.regi
 const QUESTION_BANK_FALLBACK = new URL(QUESTION_BANK, self.registration.scope);
 
 const CORE_ASSETS = [
+  './assets/flight.css?v=317',
+  './assets/move-learn.css?v=317',
+  './images/battle_bg/ref_sky.jpg',
+  './assets/chaos_purple/party_icons/poke_018.png',
   './assets/practice-ui.css?v=315',
   './assets/evolution-stage.css?v=314',
   './assets/kaitun/poses.webp',
