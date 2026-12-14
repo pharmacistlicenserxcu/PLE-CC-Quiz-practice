@@ -12,7 +12,7 @@ async function liveCall(action,data={}){
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ple-live:'+owner));
   const ownerId='live_'+Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
   const r=await fetch(edge,{method:'POST',headers:{apikey:publicKey,Authorization:'Bearer '+publicKey,'Content-Type':'application/json'},
-    body:JSON.stringify({action,ownerId,trainerName:battleState.trainerName||'Trainer',trainerAvatar:battleState.trainerAvatar,...data}),
+    body:JSON.stringify({action,ownerId,build:window.QUIZ_BUILD_TIMESTAMP||'',trainerName:battleState.trainerName||'Trainer',trainerAvatar:battleState.trainerAvatar,...data}),
     signal:AbortSignal.timeout(12000)});
   return r.json();
 }

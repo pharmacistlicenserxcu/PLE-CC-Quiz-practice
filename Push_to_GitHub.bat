@@ -46,7 +46,7 @@ if errorlevel 1 (
 echo.
 
 echo [2/3] ตรวจสอบเฉพาะไฟล์ฐานข้อมูลข้อสอบและเตรียม Commit...
-git add quiz-data-offline.js sw.js "PLE CC QUIZ.xlsx"
+git add quiz-data-offline.js battle-bank.json sw.js "PLE CC QUIZ.xlsx"
 if exist images git add images
 
 git diff --staged --quiet

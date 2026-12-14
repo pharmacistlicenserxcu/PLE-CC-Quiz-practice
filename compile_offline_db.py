@@ -105,6 +105,47 @@ def load_existing_quiz_data(output_js_path):
     return categories, questions
 
 
+def write_battle_bank_manifest(output_dir, timestamp, flat_questions):
+    """Write compact battle-bank.json from the exact QUIZ_OFFLINE_DB order for Battle Tower & PvP."""
+    tracks = {'Clinic': 0, 'Product': 1, 'SAP': 2}
+    counts = {'Clinic': 0, 'Product': 0, 'SAP': 0}
+    chars = []
+    for q in flat_questions:
+        choices = q.get('choices')
+        ans = q.get('answer')
+        track = q.get('track')
+        ok = (
+            bool(q.get('question')) and
+            not q.get('questionImage') and
+            not q.get('caseGroupId') and
+            not q.get('caseContext') and
+            isinstance(choices, list) and
+            2 <= len(choices) <= 5 and
+            all(isinstance(c, str) and c.strip() for c in choices) and
+            isinstance(ans, int) and
+            1 <= ans <= len(choices) and
+            track in tracks
+        )
+        if ok:
+            counts[track] += 1
+            chars.append(chr(65 + tracks[track] * 5 + (ans - 1)))
+        else:
+            chars.append('.')
+    payload = {
+        'build': timestamp,
+        'total': len(flat_questions),
+        'eligible': sum(counts.values()),
+        'counts': counts,
+        'bank': ''.join(chars),
+    }
+    bank_path = os.path.join(output_dir, 'battle-bank.json')
+    with tempfile.TemporaryDirectory(dir=output_dir, prefix='battle-bank-') as temp_dir:
+        temp_bank = os.path.join(temp_dir, 'battle-bank.json')
+        with open(temp_bank, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
+        os.replace(temp_bank, bank_path)
+
+
 def write_offline_quiz_data(output_js, categories, questions, source_label, flat_order=None):
     """Write a single losslessly packed copy of the records and restore the legacy globals."""
     def compact_json(value):
@@ -126,12 +167,15 @@ def write_offline_quiz_data(output_js, categories, questions, source_label, flat
         return base64.b64encode(text.encode('cp874')).decode('ascii')
 
     timestamp = time_str()
-    total = sum(len(rows) for rows in questions.values())
-    indexed_ids = {q['id']: index for index, q in enumerate(q for rows in questions.values() for q in rows)}
+    flat_all = [q for rows in questions.values() for q in rows]
+    total = len(flat_all)
+    indexed_ids = {q['id']: index for index, q in enumerate(flat_all)}
     flat_indices = [indexed_ids[question_id] for question_id in flat_order] if flat_order is not None else None
     if flat_indices is not None and all(index == requested for index, requested in enumerate(flat_indices)):
         flat_indices = None
-    with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(output_js)), prefix='quiz-data-') as temp_dir:
+    ordered_db = [flat_all[index] for index in flat_indices] if flat_indices is not None else flat_all
+    output_dir = os.path.dirname(os.path.abspath(output_js))
+    with tempfile.TemporaryDirectory(dir=output_dir, prefix='quiz-data-') as temp_dir:
         temp_js = os.path.join(temp_dir, 'quiz-data-offline.js')
         with open(temp_js, 'w', encoding='utf-8', newline='\n') as f:
             f.write(f'''/** PLE-CC Quiz Practice - Offline Database (v2.2 Compact)
@@ -172,6 +216,7 @@ const packedQuizQuestions = {{
 })();
 ''')
         os.replace(temp_js, output_js)
+    write_battle_bank_manifest(output_dir, timestamp, ordered_db)
 
 
 CHOICE_LETTERS = 'กขคงจ'
