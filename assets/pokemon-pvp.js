@@ -6,7 +6,7 @@ let dlg,room,profile,shop,epoch=0,busy=false,poll,tick,offset=0,answer=0,move=0,
 // Live games use Supabase. The legacy Ghost league keeps its own wallet and receipts.
 const edge='https://vaeobhcaqhzjedlqcidy.supabase.co/functions/v1/pvp-phases';
 const publicKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZhZW9iaGNhcWh6amVkbHFjaWR5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNjY4NDgsImV4cCI6MjExMjc0Mjg0OH0.tweZLaczqFS-ATc99xcMDJlEHyy7gdv3PZwwtuta39s';
-let live=true,listing,watch=0,playing=false,leaving=false;
+let live=true,listing,watch=0,playing=false,leaving=false,sentOutCode='',finishedSoundCode='';
 async function liveCall(action,data={}){
   if(!owner||owner!==pokemonCloudLogin()?.owner)throw Error(msg.sign_in);
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ple-live:'+owner));
@@ -84,7 +84,7 @@ const msg={not_your_turn:'เปลี่ยนตาเลือกแล้ว
 function stop(){watch++;clearTimeout(poll);clearInterval(tick)}
 function notice(t){if($('.tw-message'))$('.tw-message').textContent=t}
 function isActiveMatch(){return !!(dlg?.open&&room&&room.status!=='finished')}
-function close(){playing=false;leaving=false;stop();epoch++;room=null;busy=false;dlg?.close();dlg?.remove();dlg=null}
+function close(){playing=false;leaving=false;sentOutCode='';finishedSoundCode='';stop();epoch++;room=null;busy=false;dlg?.close();dlg?.remove();dlg=null}
 function rank(n){return n<1100?'Bronze':n<1300?'Silver':n<1500?'Gold':n<1700?'Platinum':'Master'}
 function icon(m){return `<img src="${MINI_FALLBACK(m.id).replace('/pokemon/',m.shiny?'/pokemon/shiny/':'/pokemon/')}" alt="">`}
 function species(m){return esc(_pokedexStatsDb?.[m.id]?.n||'#'+m.id)}
@@ -164,6 +164,7 @@ function openHub(rival){
     }
     if(e.key==='Enter'&&e.target.id==='twCode')$('#twCode')?.nextElementSibling.click()};
   dlg.onclick=action;dlg.showModal();
+  unlockAudio();
   if(!owner||!navigator.onLine){frame(`<article><h3>${owner?'กำลังออฟไลน์':'เข้าสู่ระบบเพื่อดวล'}</h3><p>${owner?'เชื่อมต่ออินเทอร์เน็ตก่อนสร้างห้อง':'โหมดบุคคลทั่วไปไม่มีทีมออนไลน์ กรุณากลับ Lobby แล้วเข้าสู่ระบบด้วยบัญชีผู้เล่น'}</p></article>`);return}
   frame('<p>กำลังเปิดสนาม…</p>');
   live=!rival;if(rival)start('match',rival);else refresh();
@@ -216,8 +217,10 @@ function exit(){
   stop();notice('กำลังออกจากห้อง…');run(()=>live?liveCall('leave_room',{code}):api.leave(code));
 }
 function action(e){
+  unlockAudio();
   const b=e.target.closest('[data-act]');if(!b)return;
   const {act,val}=b.dataset;
+  if(act==='mute'){if(typeof toggleBattleMute==='function')toggleBattleMute();syncMuteBtn();return}
   if(act==='exit'){leaving=false;return exit()}
   if(playing)return;
   if(act==='quit')return exit();
@@ -336,8 +339,141 @@ function paint(side,k,hp){
   bar.style.background=pct>50?'#53dc9c':pct>=20?'#ffd050':'#fb526d';
   hud.querySelector('.tw-dots').innerHTML=side.team.map((v,j)=>'<i class="'+((k===j?hp:v.hp)?'up':'out')+'"></i>').join('');
 }
+function unlockAudio(){
+  try{if(typeof getBattleAudioContext==='function'){const c=getBattleAudioContext();if(c?.state==='suspended')c.resume().catch(()=>{})}}catch{}
+  try{if(typeof preloadBattleSfx==='function')preloadBattleSfx()}catch{}
+  try{if(typeof loadMoveAnimations==='function')loadMoveAnimations()}catch{}
+}
+function sfx(type){try{if(typeof playBattleSfx==='function')playBattleSfx(type)}catch{}}
+function cry(id){try{if(id&&typeof playPokemonCry==='function')playPokemonCry(id)}catch{}}
+function preloadTeamCries(r){
+  if(!r?.sides)return;
+  const ids=new Set();
+  for(const s of r.sides){
+    for(const m of (s.team||[]))if(m?.id)ids.add(m.id);
+    for(const m of (s.roster||[]))if(m?.id)ids.add(m.id);
+  }
+  for(const id of ids){try{if(typeof preloadPokemonCry==='function')preloadPokemonCry(id)}catch{}}
+}
+function syncMuteBtn(){
+  const b=$('#pvpMuteBtn');
+  if(!b)return;
+  const m=!!battleState?.muted;
+  b.textContent=m?'🔇':'🔊';
+  b.setAttribute('aria-pressed',String(!m));
+  b.title=m?'เปิดเสียงต่อสู้':'ปิดเสียงต่อสู้';
+}
+function moveStyleFor(type,moveName){
+  const dex=typeof MOVE_DEX!=='undefined'?MOVE_DEX[moveName]:null;
+  if(dex?.style)return dex.style;
+  const t=String(type||'Normal').toLowerCase();
+  if(t==='fire')return 'fire';
+  if(t==='electric')return 'bolt';
+  if(['water','ice','psychic','dragon','fairy'].includes(t))return 'beam';
+  if(['ghost','dark','poison'].includes(t))return 'shadow';
+  return 'slash';
+}
+function actorCoords(sideIdx){
+  const stage=$('.battle-stage'),actor=$('#actor'+sideIdx),img=actor?.querySelector('img');
+  const isHome=sideIdx===room?.me;
+  const fallback=isHome?{x:28,y:26}:{x:73,y:56};
+  if(!stage)return fallback;
+  const sr=stage.getBoundingClientRect();
+  if(!sr.width||!sr.height)return fallback;
+  const tr=(img&&img.getBoundingClientRect().width>4?img:actor)?.getBoundingClientRect();
+  if(!tr||!tr.width||!tr.height)return fallback;
+  const x=Math.max(8,Math.min(92,((tr.left+tr.width/2-sr.left)/sr.width)*100));
+  const y=Math.max(8,Math.min(88,((sr.bottom-(tr.top+tr.height*0.55))/sr.height)*100));
+  return {x:+x.toFixed(1),y:+y.toFixed(1)};
+}
+function spawnSwitchRingAt(sideIdx,kind){
+  const layer=$('#pvpVfxLayer');if(!layer)return;
+  const {x,y}=actorCoords(sideIdx);
+  const ring=document.createElement('div');
+  ring.className='switch-vfx-ring '+kind;
+  ring.style.left=x+'%';
+  ring.style.bottom=y+'%';
+  layer.appendChild(ring);
+  setTimeout(()=>ring.remove(),560);
+  if(kind==='sendout'){
+    [0,60,120,180,240,300].forEach(deg=>{
+      const rad=deg*Math.PI/180;
+      const sp=document.createElement('div');
+      sp.className='catch-sparkle';
+      sp.style.left=x+'%';
+      sp.style.bottom=y+'%';
+      sp.style.setProperty('--spark-glow',sideIdx===room?.me?'#7dd3fc':'#fda4af');
+      sp.style.setProperty('--tx',Math.round(Math.cos(rad)*32)+'px');
+      sp.style.setProperty('--ty',Math.round(Math.sin(rad)*32)+'px');
+      sp.style.setProperty('--tx2',Math.round(Math.cos(rad)*54)+'px');
+      sp.style.setProperty('--ty2',Math.round(Math.sin(rad)*54)+'px');
+      layer.appendChild(sp);
+      setTimeout(()=>sp.remove(),760);
+    });
+  }
+}
+function spawnSwitchBallAt(sideIdx){
+  const layer=$('#pvpVfxLayer');if(!layer)return;
+  const {x,y}=actorCoords(sideIdx);
+  const ball=document.createElement('img');
+  ball.className='switch-ball-fx'+(sideIdx===room?.me?'':' enemy');
+  ball.src=typeof ITEM_ICON==='function'?ITEM_ICON('poke-ball'):'./assets/chaos_purple/items/poke-ball.png';
+  ball.alt='';
+  ball.style.setProperty('--ball-x',x+'%');
+  ball.style.setProperty('--ball-y',y+'%');
+  layer.appendChild(ball);
+  setTimeout(()=>ball.remove(),400);
+}
+function popSendOut(sideIdx,monId,reduced){
+  const img=$('#actor'+sideIdx+' img');
+  if(img&&!reduced){
+    img.classList.remove('recalling','anim-faint-drop','sendout-pop');
+    void img.offsetWidth;
+    img.classList.add('sendout-pop');
+    setTimeout(()=>img.classList.remove('sendout-pop'),480);
+  }
+  if(!reduced)spawnSwitchRingAt(sideIdx,'sendout');
+  sfx('heal');
+  cry(monId);
+}
+function playSendOutEntry(r){
+  const meIdx=r.me,foeIdx=1-r.me;
+  const myMon=r.sides[meIdx]?.team[r.sides[meIdx].slot];
+  const foeMon=r.sides[foeIdx]?.team[r.sides[foeIdx].slot];
+  const reduced=pkReduced();
+  const myImg=$('#actor'+meIdx+' img'),foeImg=$('#actor'+foeIdx+' img');
+  if(!reduced){
+    if(myImg)myImg.style.opacity='0';
+    if(foeImg)foeImg.style.opacity='0';
+    spawnSwitchBallAt(meIdx);
+    sfx('launch');
+    setTimeout(()=>{
+      if(!dlg?.open||room?.code!==r.code)return;
+      if(myImg)myImg.style.opacity='';
+      popSendOut(meIdx,myMon?.id,false);
+    },340);
+    setTimeout(()=>{
+      if(!dlg?.open||room?.code!==r.code)return;
+      spawnSwitchBallAt(foeIdx);
+      sfx('launch');
+    },260);
+    setTimeout(()=>{
+      if(!dlg?.open||room?.code!==r.code)return;
+      if(foeImg)foeImg.style.opacity='';
+      popSendOut(foeIdx,foeMon?.id,false);
+    },600);
+  }else{
+    sfx('launch');
+    cry(myMon?.id);
+    setTimeout(()=>{if(dlg?.open&&room?.code===r.code)cry(foeMon?.id)},420);
+  }
+}
 function mount(i,k){
-  const s=room.sides[i],m=s.team[k],img=$('#actor'+i+' img');
+  const s=room.sides[i],m=s.team[k],actor=$('#actor'+i),img=actor?.querySelector('img');
+  if(!actor||!img||!m)return;
+  actor.getAnimations?.().forEach(an=>an.cancel());
+  img.getAnimations?.().forEach(an=>an.cancel());
+  img.classList.remove('anim-faint-drop','anim-hit-shake','anim-lunge-right','anim-lunge-left','recalling','sendout-pop');
   paint(s,k,m.hp);
   img.alt=m.name||species(m);
   setPokemonSpriteWithFallback(img,m.id,i===room.me,!!m.shiny,m.hp>0);
@@ -366,80 +502,163 @@ function rankedEvents(prev,next){
       if(!mv)continue;
       const amount=label.slice(mv[0].length).match(/[−-](\d+) HP/);
       const targetSide=!amount&&mv[3]!=='status'?side:1-side;
+      const targetHp=next.sides[targetSide].team[slots[targetSide]].hp;
       events.push({kind:amount?'attack':'support',side,targetSide,actorName:mon.name,moveName:mv[0],moveType:mv[1],
-        damage:Number(amount?.[1]||0),targetHp:next.sides[targetSide].team[slots[targetSide]].hp});
+        damage:Number(amount?.[1]||0),targetHp});
+      if(amount&&targetHp<=0){
+        events.push({kind:'faint',side:targetSide,actorName:prev.sides[targetSide].team[slots[targetSide]].name});
+        const nextSlot=next.sides[targetSide].slot;
+        if(nextSlot!==slots[targetSide]&&next.sides[targetSide].team[nextSlot]?.hp>0){
+          slots[targetSide]=nextSlot;
+          events.push({kind:'swap',side:targetSide,slot:nextSlot,actorName:next.sides[targetSide].team[nextSlot].name});
+        }
+      }
       used.add(side);break;
     }
   }
   return events;
 }
-function castMove(e,duration){
-  const stage=$('.battle-stage'),canvas=document.createElement('canvas');
-  canvas.className='duel-fx';stage.append(canvas);
+function pvpSprites(){
+  return {battlePlayerSprite:$('.tw-actor.home img'),battleEnemySprite:$('.tw-actor.away img')};
+}
+function castMove(e,mon,duration){
+  const layer=$('#pvpVfxLayer')||$('.battle-stage');
+  if(!layer)return;
+  const canvas=document.createElement('canvas');
+  canvas.className='duel-fx';layer.append(canvas);
   const side=j=>j===room.me?'player':'enemy';
-  const sprites={battlePlayerSprite:$('.tw-actor.home img'),battleEnemySprite:$('.tw-actor.away img')};
-  const active=room.sides[e.side],mv=active.team[active.slot].moves.find(m=>m[0]===e.moveName);
+  const sprites=pvpSprites();
+  const mv=mon?.moves?.find(m=>m[0]===e.moveName);
   const type=e.moveType||mv?.[1]||'Normal';
-  const ok=playShowdownCanvasAnim(e.moveName,side(e.targetSide),'slash',{canvas,sprites,type,sourceSide:side(e.side),duration});
-  if(!ok)canvas.remove();
-  setTimeout(()=>canvas.remove(),duration+160);
+  const style=moveStyleFor(type,e.moveName);
+  if(typeof spawnBattleVfx==='function'){
+    spawnBattleVfx(side(e.targetSide),style,'',false,e.kind==='support',e.moveName,{layer,canvas,sprites,type,sourceSide:side(e.side),duration});
+  }else if(typeof playShowdownCanvasAnim==='function'){
+    const ok=playShowdownCanvasAnim(e.moveName,side(e.targetSide),style,{canvas,sprites,type,sourceSide:side(e.side),duration});
+    if(!ok)canvas.remove();
+  }
+  setTimeout(()=>{if(canvas.isConnected)canvas.remove()},duration+220);
+}
+function spawnDamageFloat(targetSideIdx,text,isCrit,isHeal){
+  const layer=$('#pvpVfxLayer');
+  if(!layer||!text)return;
+  const side=j=>j===room.me?'player':'enemy';
+  if(typeof spawnBattleVfx==='function'){
+    spawnBattleVfx(side(targetSideIdx),'slash',text,isCrit,isHeal,'',{layer,sprites:pvpSprites(),noVisual:true});
+  }
 }
 async function replay(next,received){
   const prev=room,id=epoch,valid=()=>epoch===id&&room===prev;
   playing=true;
+  preloadTeamCries(next);
   const slots=prev.sides.map(s=>s.slot);
+  const fainted=[false,false];
   $('.tw-duel').inert=true;
   $('.tw-timer').classList.add('spent');
   const events=next.last.events?.length?next.last.events:rankedEvents(prev,next);
   verdict(next);
   const reduced=pkReduced();
-  await wait(live?1750:1250);
+  await wait(live?1650:1200);
   if(!valid())return;
   $('.phase-reveal').replaceChildren();
   const log=$('.tw-dialogue');
+  const stage=$('.battle-stage');
   for(const e of events){
     if(!valid())return;
-    const a=$('#actor'+e.side),mon=prev.sides[e.side]?.team[slots[e.side]];
+    const a=$('#actor'+e.side),aImg=a?.querySelector('img'),mon=prev.sides[e.side]?.team[slots[e.side]];
     if(!a||!mon)continue;
     const who=e.actorName||mon.name;
     if(e.kind==='swap'){
-      mount(e.side,slots[e.side]=e.slot);
-      log.textContent=prev.sides[e.side].team[e.slot].name+' ลงสนาม';
-      if(!reduced)a.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,transform:'none'}],300);
-      await wait(310);continue;
+      const nextMon=prev.sides[e.side].team[e.slot]||next.sides[e.side].team[e.slot];
+      if(!nextMon)continue;
+      const wasAlive=!fainted[e.side]&&mon.hp>0&&slots[e.side]!==e.slot;
+      if(wasAlive){
+        log.textContent=e.side===prev.me?'กลับมาพักก่อนนะ '+mon.name+'!':prev.sides[e.side].name+' เรียก '+mon.name+' กลับ!';
+        sfx('ball_absorb');
+        if(!reduced){
+          aImg?.classList.add('recalling');
+          spawnSwitchRingAt(e.side,'recall');
+        }
+        await wait(reduced?140:320);if(!valid())return;
+      }
+      log.textContent=e.side===prev.me?'ไปเลย '+nextMon.name+'!':prev.sides[e.side].name+' ส่ง '+nextMon.name+' ลงสนาม!';
+      sfx('launch');
+      if(!reduced){
+        if(aImg)aImg.style.opacity='0';
+        spawnSwitchBallAt(e.side);
+      }
+      await wait(reduced?140:350);if(!valid())return;
+      fainted[e.side]=false;
+      slots[e.side]=e.slot;
+      mount(e.side,e.slot);
+      const freshImg=$('#actor'+e.side+' img');
+      if(freshImg)freshImg.style.opacity='';
+      popSendOut(e.side,nextMon.id,reduced);
+      await wait(reduced?200:480);continue;
     }
-    if(e.kind==='faint'||e.kind==='miss'){
-      log.textContent=who+(e.kind==='faint'?' หมดสติ':' พลาดการโจมตี');
-      if(!reduced&&e.kind==='faint')a.animate([{opacity:1},{transform:'translateY(48%)',opacity:0}],{duration:330,fill:'forwards'});
-      await wait(350);continue;
+    if(e.kind==='faint'){
+      fainted[e.side]=true;
+      log.textContent=who+' หมดสติ!';
+      sfx('faint');
+      if(!reduced&&aImg&&typeof triggerBattleAnim==='function')triggerBattleAnim(aImg,'anim-faint-drop',480);
+      else if(aImg)aImg.hidden=true;
+      await wait(reduced?220:520);continue;
+    }
+    if(e.kind==='miss'){
+      const targetSide=e.targetSide??1-e.side;
+      log.textContent=who+' ใช้ '+(e.moveName||'ท่าโจมตี')+' แต่โจมตีพลาด!';
+      sfx('launch');
+      cry(mon.id);
+      if(!reduced&&aImg&&typeof triggerBattleAnim==='function')triggerBattleAnim(aImg,e.side===prev.me?'anim-lunge-right':'anim-lunge-left',380);
+      await wait(200);if(!valid())return;
+      spawnDamageFloat(targetSide,'MISSED!',false,false);
+      await wait(340);continue;
     }
     if(!['attack','support'].includes(e.kind))continue;
-    const hit={...e,targetSide:e.targetSide??1-e.side,moveName:e.moveName||mon.moves[e.move??0]?.[0]};
-    const t=$('#actor'+hit.targetSide);
+    const hit={...e,targetSide:e.targetSide??(e.kind==='support'?e.side:1-e.side),moveName:e.moveName||mon.moves[e.move??0]?.[0]};
+    const t=$('#actor'+hit.targetSide),tImg=t?.querySelector('img');
     if(!t)continue;
-    const duration=live?780:620,dir=e.side===prev.me?1:-1;
-    log.textContent=who+' ใช้ '+hit.moveName;
+    const duration=live?860:720;
+    log.textContent=who+' ใช้ '+hit.moveName+'!';
     const banner=document.createElement('span');banner.className='duel-cast';banner.textContent=hit.moveName;
-    banner.style.setProperty('--element',hues[e.moveType]||'#ffdc72');
-    $('.battle-stage').append(banner);
+    banner.style.setProperty('--element',hues[hit.moveType]||'#ffdc72');
+    stage?.append(banner);
+    // 0ms: Lunge + Launch/Heal SFX + Pokémon Cry + Normal-mode Move VFX
+    sfx(e.kind==='support'?'heal':'launch');
+    cry(mon.id);
     if(!reduced){
-      try{castMove(hit,duration)}catch(error){console.warn('Move effect',error)}
-      a.animate([{transform:'none'},{transform:`translate(${-dir*6}%,0) scale(.95)`,offset:.22},{transform:`translate(${dir*22}%,${-dir*13}%) scale(1.06)`,offset:.54},{transform:'none'}],duration*.78);
+      if(aImg&&typeof triggerBattleAnim==='function')triggerBattleAnim(aImg,e.side===prev.me?'anim-lunge-right':'anim-lunge-left',420);
+      try{castMove(hit,mon,duration)}catch(error){console.warn('Move effect',error)}
     }
-    await wait(duration*.52);if(!valid())return;
+    await wait(reduced?180:Math.round(duration*0.42));if(!valid())return;
     if(e.kind==='attack'){
-      const f=document.createElement('strong');
+      const strong=(e.effectiveness||1)>1;
+      const isCrit=!!e.crit;
+      const dmgLabel='-'+e.damage+(strong?' (2×)':e.effectiveness>0&&e.effectiveness<1?' (0.5×)':'')+(isCrit?' CRIT!':'');
+      const logTail=' −'+e.damage+' HP'+(strong?' · แพ้ทาง!':'')+(isCrit?' · CRITICAL!':'')+(e.quick?' · QUICK!':'');
+      log.textContent+=logTail;
+      sfx(isCrit?'crit':'hit');
       if(!reduced){
-        const flash=document.createElement('i');flash.className='phase-hit';flash.style.setProperty('--hit',hues[e.moveType]||'#ffe498');t.append(flash);setTimeout(()=>flash.remove(),490);
-        if(e.damage>0)t.animate([{transform:'translateX(-8px)',filter:'brightness(2)'},{transform:'translateX(8px)'},{transform:'none'}],{duration:130,iterations:3});
+        if(tImg&&typeof triggerBattleAnim==='function')triggerBattleAnim(tImg,'anim-hit-shake',440);
+        if(e.damage>0&&typeof pkImpact==='function')pkImpact(isCrit,strong,stage,stage);
+        const flash=document.createElement('i');flash.className='phase-hit';flash.style.setProperty('--hit',hues[hit.moveType]||'#ffe498');t.append(flash);setTimeout(()=>flash.remove(),490);
       }
-      f.textContent='−'+e.damage+' HP'+(e.effectiveness>1?' · แพ้ทาง':'')+(e.crit?' · CRITICAL!':'')+(e.quick?' · QUICK!':'');
-      log.textContent+='  '+f.textContent;t.append(f);
+      spawnDamageFloat(hit.targetSide,dmgLabel,isCrit||strong,false);
       const k=slots[hit.targetSide];
-      paint(prev.sides[hit.targetSide],k,e.targetHp??next.sides[hit.targetSide].team[k].hp);
-      setTimeout(()=>f.remove(),650);
+      const nextHp=e.targetHp??next.sides[hit.targetSide].team[k].hp;
+      prev.sides[hit.targetSide].team[k].hp=nextHp;
+      paint(prev.sides[hit.targetSide],k,nextHp);
+    }else{
+      const k=slots[hit.targetSide];
+      const prevHp=prev.sides[hit.targetSide].team[k].hp;
+      const nextHp=e.targetHp??next.sides[hit.targetSide].team[k].hp;
+      const diff=nextHp-prevHp;
+      sfx('heal');
+      spawnDamageFloat(hit.targetSide,diff>0?'+'+diff+' HP':'BUFF!',false,true);
+      prev.sides[hit.targetSide].team[k].hp=nextHp;
+      paint(prev.sides[hit.targetSide],k,nextHp);
     }
-    await wait(duration*.48+180);banner.remove();
+    await wait(reduced?200:Math.round(duration*0.58)+180);banner.remove();
   }
   if(!valid())return;
   if(!events.length||!live){
@@ -460,15 +679,13 @@ function planPanel(mon,me,foe){
       <span class="pk-move-type">${esc(type)}</span>${eff===1?'':`<span class="pk-effect">${+eff}×</span>`}</span>
       <span class="gba-move-pill-meta">พลัง<b>${+power}</b></span></button>`;
   });
-  while(buttons.length<4)buttons.push('<span class="pk-free-slot">—</span>');
-  return `<div class="plan-dock"><div class="pk-stage-subbar">
-    <div class="pk-party-strip">${me.team.map((m,k)=>`<button aria-label="สลับเป็น ${esc(m.name)} HP ${+m.hp}" title="${esc(m.name)} · HP ${+m.hp}" class="pk-party-pip ${k===me.slot?'active':!m.hp?'fainted':''}" data-act="swap" data-val="${k}" ${k===me.slot||!m.hp?'disabled':''}><span class="pk-party-pip-dot"></span></button>`).join('')}</div>
-    <button class="pk-auto-move-btn" data-act="best" title="เลือกท่าที่ได้เปรียบ (A)" aria-label="เลือกท่าที่ได้เปรียบ (A)">🤖</button></div>
-    <section class="pk-battle-move-deck"><div class="gba-move-strip pk-move-grid">${buttons.join('')}</div></section>
-    <button class="gba-confirm-btn" data-act="lock">ล็อกท่า</button></div>`;
+  while(buttons.length<4)buttons.push('<span class="pk-free-slot" aria-hidden="true"></span>');
+  const team=me.team.map((m,k)=>`<button class="pk-party-pip ${k===me.slot?'active':''} ${!m.hp?'fainted':''}" data-act="swap" data-val="${k}" ${k===me.slot||!m.hp?'disabled':''} aria-label="${esc(m.name)} HP ${+m.hp}/${+m.max}">${icon(m)}</button>`).join('');
+  return `<div class="plan-dock"><div class="pk-battle-move-deck"><div class="pk-move-grid">${buttons.join('')}</div><button class="pk-auto-btn" data-act="best">เลือกท่าแรงสุด (A)</button></div>
+    <div class="pk-stage-subbar">${team}</div><button class="gba-confirm-btn" data-act="lock"></button></div>`;
 }
 function paper(q){
-  if(!q)return '<div class="phase-info">อัปเดตคลังข้อสอบเพื่อเล่นต่อ</div>';
+  if(!q)return '<div class="phase-info">กำลังโหลดโจทย์…</div>';
   return `<div class="phase-shade"><section class="pk-question-deck">
     <header class="gba-q-meta"><div class="pk-question-title"><span class="pk-orb"></span>${esc(q.track)} · ${esc(q.category)}</div><strong class="quiz-seconds"></strong></header>
     <div class="gba-deck"><div class="gba-question-box"><div class="gba-q-text">${formatQuestionText(q.question)}</div></div>
@@ -482,7 +699,7 @@ function phaseView(r,me,q,result){
   const panels=done?`<div class="phase-end">${result}</div>`:locked?`<div class="phase-info">✓ ${plan?'ล็อกท่า':'ส่งคำตอบ'}แล้ว · รอคู่แข่ง…</div>`:plan?planPanel(mon,me,foe.team[foe.slot]):paper(q);
   dlg.className='phase-arena';
   dlg.innerHTML=`<div class="pk-game-shell tw-duel">
-    <header class="pk-top-hud"><b>${done?'ผลการดวล':plan?'01 · เลือกท่า':'02 · ตอบโจทย์'} · เทิร์น ${+r.turn}</b><span class="tw-signal"></span><strong id="twTime"></strong><button class="pk-hud-btn" data-act="exit">${done?'ปิด':'ยอมแพ้'}</button></header>
+    <header class="pk-top-hud"><b>${done?'ผลการดวล':plan?'01 · เลือกท่า':'02 · ตอบโจทย์'} · เทิร์น ${+r.turn}</b><span class="tw-signal"></span><strong id="twTime"></strong><button class="pk-hud-btn pk-pvp-mute" id="pvpMuteBtn" data-act="mute" type="button"></button><button class="pk-hud-btn" data-act="exit">${done?'ปิด':'ยอมแพ้'}</button></header>
     <div class="tw-timer ${done?'spent':''}" aria-hidden="true"><i></i></div>
     <div class="pk-battle-column"><div class="battle-stage">
       ${r.sides.map((s,j)=>`<div class="battle-hud ${j===r.me?'player':'enemy'}" id="hud${j}">
@@ -491,11 +708,24 @@ function phaseView(r,me,q,result){
        <div class="pk-hud-data"><div class="pk-hud-tags"></div><span class="battle-hp-nums"></span></div>
        <div class="side-name">${esc(s.name)}<div class="tw-dots"></div></div></div>
        <div id="actor${j}" class="tw-actor ${j===r.me?'home':'away'}"><img alt=""></div>`).join('')}
+      <div class="battle-vfx-layer" id="pvpVfxLayer"></div>
       <div class="phase-reveal" aria-live="polite"></div></div>
       <footer class="duel-footer"><div class="duel-log tw-dialogue">${esc(done?r.last?.notes?.join(' · '):plan?'เลือกท่าแล้วกดล็อก · หมดเวลาใช้ท่าแรก':'ตอบก่อนหมดเวลาเพื่อออกท่า')}</div></footer></div>
     <div class="phase-controls">${panels}</div></div><div class="tw-message" role="status"></div>`;
+  syncMuteBtn();
+  preloadTeamCries(r);
   mount(0,r.sides[0].slot);mount(1,r.sides[1].slot);
-  if(done)resultSparks($('.tw-result:not(.draw)'));
+  if(!done&&r.turn===1&&sentOutCode!==r.code){
+    sentOutCode=r.code;
+    playSendOutEntry(r);
+  }
+  if(done){
+    resultSparks($('.tw-result:not(.draw)'));
+    if(finishedSoundCode!==r.code){
+      finishedSoundCode=r.code;
+      sfx(r.winner===r.me?'victory':'faint');
+    }
+  }
   else{clock();tick=setInterval(clock,160)}
 }
 function lockPlan(){
@@ -527,6 +757,8 @@ function verdict(next){
   $('.pk-top-hud b').textContent='03 · เปิดผลการดวล';
   $('.tw-signal').textContent='';$('#twTime').textContent='';
   $('.tw-dialogue').textContent=last.answer?'เฉลย '+('กขคงจ'[last.answer-1]||'')+'  '+(window.QUIZ_OFFLINE_DB[room.question]?.choices?.[last.answer-1]||''):'ผลการดวล';
+  const myV=last.verdicts?.[room.me],myOk=myV?.correct??last.correct?.[room.me];
+  sfx(myOk?'heal':'wrong');
   box.innerHTML=[room.me,1-room.me].map(j=>{
     const x=last.verdicts?.[j],ok=x?.correct??last.correct?.[j],timeout=x&&!x.choice;
     const label=timeout?'หมดเวลา':ok?'ตอบถูก':ok===false?'ตอบผิด':'จบเทิร์น';
@@ -570,6 +802,8 @@ function versusScene(){
   const row=i=>`<div class="vs-row"><strong>${esc(room.sides[i].name)}<small>${+room.sides[i].elo} ELO</small></strong>
     ${room.sides[i].team.map(m=>`<div class="vs-card">${icon(m)}<b>${draftName(m)}</b></div>`).join('')}</div>`;
   $('.draft-board').outerHTML=`<div class="vs-scene">${row(room.me)}<em>VS</em>${row(1-room.me)}</div>`;
+  sfx('victory');
+  cry(room.sides[room.me]?.team?.[0]?.id);
 }
 function draftView(previous){
   const {me,sides,draft:d}=room, mine=d.activeSide===me;
@@ -596,6 +830,21 @@ function draftView(previous){
     <div class="draft-stage">${side(me)}<em>VS</em>${side(1-me)}</div>
     <footer>เลือกทีละตัว · ตัวแรกลงก่อน · หมดเวลาเลือกให้อัตโนมัติ<div class="draft-deck">${choices}</div></footer>
     </div><div class="tw-message" role="status"></div>`;
+  preloadTeamCries(room);
+  const landed=[];
+  for(const i of [0,1]){
+    const prevLen=previous?.sides?.[i]?.team?.length??Math.max(0,sides[i].team.length-1);
+    for(let k=prevLen;k<sides[i].team.length;k++)if(sides[i].team[k])landed.push(sides[i].team[k]);
+  }
+  if(landed.length){
+    const code=room.code,step=d.step;
+    sfx('launch');
+    setTimeout(()=>{
+      if(!dlg?.open||room?.code!==code||room?.draft?.step!==step)return;
+      sfx('heal');
+      cry(landed[landed.length-1].id);
+    },490);
+  }
   draftClock();tick=setInterval(clock,120);
 }
 function accept(next,replayed=false){
@@ -617,7 +866,7 @@ function accept(next,replayed=false){
     room=next;offset=next.now-Date.now();clock();schedule();return;
   }
   stop();
-  if(!replayed&&room?.status==='battling'&&room.code===next.code&&next.last?.turn===room.turn&&((!live&&next.last.correct)||next.last.verdicts||next.last.events?.length&&!pkReduced())){
+  if(!replayed&&room?.status==='battling'&&room.code===next.code&&next.last?.turn===room.turn&&((!live&&next.last.correct)||next.last.verdicts||next.last.events?.length)){
     const received=Date.now();replay(next,received).catch(err=>{console.warn("Battle replay",err);if(dlg?.open&&room?.code===next.code){playing=false;next.now+=Date.now()-received;accept(next,true)}});return;
   }
   leaving=false;room=next;offset=next.now-Date.now();answer=0;move=0;swap=-1;

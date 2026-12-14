@@ -8454,7 +8454,7 @@
 
   <link rel="stylesheet" href="assets/pokemon-mode.css?v=311">
   <link rel="stylesheet" href="assets/pokemon-menus.css?v=333">
-  <link rel="stylesheet" href="assets/pokemon-pvp.css?v=333">
+  <link rel="stylesheet" href="assets/pokemon-pvp.css?v=334">
   <link rel="stylesheet" href="assets/travel-atlas.css?v=303">
 <style>
 #submitExamTop[hidden], #examStarButton[hidden], #examMapButton[hidden],
@@ -8751,13 +8751,47 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 .question-map-grid .palette-btn { width:100%; min-height:40px; }
 #examPaletteGrid .palette-btn.starred { border:2px solid #eab308; }
 #examStarButton[aria-pressed="true"] { color:#a16207; }
+#inkPalette {
+  position: fixed !important;
+  inset: auto;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: calc(100vw - 16px) !important;
+  height: auto !important;
+  max-height: calc(100dvh - 16px) !important;
+  padding: 10px 12px !important;
+  border: 1px solid var(--border-dark);
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(18, 41, 65, 0.22);
+  z-index: 9999;
+  box-sizing: border-box;
+  display: none !important;
+  grid-template-columns: repeat(4, 36px);
+  gap: 10px;
+}
+[data-theme="dark"] #inkPalette {
+  background: #1e293b !important;
+  border-color: var(--border, #334155);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5);
+}
+#inkPalette.is-open { display: grid !important; }
+#inkPalette button {
+  width: 36px; height: 36px; min-width: 36px; min-height: 36px;
+  padding: 0; margin: 0; border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.16); cursor: pointer;
+}
+#inkPalette button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
 </style>
   <link rel="stylesheet" href="assets/lobby-art/lobby.css?v=310">
   <script src="assets/lobby-art/subjects.js"></script>
   <link rel="stylesheet" href="assets/kaitun/buddy.css?v=313">
   <link rel="preload" as="image" href="assets/kaitun/poses.webp">
   <link rel="stylesheet" href="assets/evolution-stage.css?v=314">
-  <link rel="stylesheet" href="assets/practice-ui.css?v=315">
+  <link rel="stylesheet" href="assets/practice-ui.css?v=334">
   <link rel="stylesheet" href="assets/flight.css?v=317">
   <link rel="stylesheet" href="assets/move-learn.css?v=317">
 </head>
@@ -10123,8 +10157,8 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
             </div>
 
             <div class="quiz-ink-color-group">
-              <button type="button" id="inkPaletteButton" class="ink-color-dot-btn active" aria-label="เลือกสีหมึก" popovertarget="inkPalette"><span></span></button>
-              <div id="inkPalette" popover aria-label="สีหมึก"></div>
+              <button type="button" id="inkPaletteButton" class="ink-color-dot-btn active" aria-label="เลือกสีหมึก" aria-haspopup="true" aria-expanded="false" aria-controls="inkPalette"><span></span></button>
+              <div id="inkPalette" role="dialog" aria-label="สีหมึก"></div>
             </div>
 
             <div class="ink-size-control" title="ปรับขนาดปากกาและยางลบ">
@@ -29634,28 +29668,70 @@ updateDbTimestampUI();
     const key = highlighting ? inkHighlightColor : inkColor;
     const tool = highlighting ? 'highlighter' : 'pen';
     const trigger = document.getElementById('inkPaletteButton');
-    trigger.firstElementChild.style.background = resolveStrokeColor(key, tool);
     const palette = document.getElementById('inkPalette');
-    palette.ontoggle = () => {
-      if (!palette.matches(':popover-open')) return;
-      const rect = trigger.getBoundingClientRect();
-      palette.style.left = Math.max(6, Math.min(rect.left - 60, innerWidth - palette.offsetWidth - 6)) + 'px';
-      palette.style.top = (rect.bottom + palette.offsetHeight + 8 > innerHeight ? Math.max(4,rect.top - palette.offsetHeight - 6) : rect.bottom + 6) + 'px';
-    };
-    palette.replaceChildren(...Object.keys(highlighting ? HIGHLIGHT_COLOR_LIGHT : INK_COLOR_LIGHT).map(color => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.title = color;
-      btn.setAttribute('aria-label', color);
-      btn.setAttribute('aria-pressed', String(key === color));
-      btn.style.background = resolveStrokeColor(color, tool);
-      btn.onclick = () => {
-        palette.hidePopover();
-        (highlighting ? setQuizInkHighlightColor : setQuizInkColor)(color);
-        trigger.focus({preventScroll:true});
+    if (trigger && palette) {
+      trigger.firstElementChild.style.background = resolveStrokeColor(key, tool);
+      if (palette.parentElement !== document.body) document.body.appendChild(palette);
+      const closeInkPalette = () => {
+        palette.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
       };
-      return btn;
-    }));
+      const positionInkPalette = () => {
+        if (!palette.classList.contains('is-open')) return;
+        const rect = trigger.getBoundingClientRect();
+        const pw = palette.offsetWidth || 200;
+        const ph = palette.offsetHeight || 108;
+        const left = Math.max(8, Math.min(rect.left + rect.width / 2 - pw / 2, window.innerWidth - pw - 8));
+        const top = rect.bottom + ph + 10 > window.innerHeight
+          ? Math.max(8, rect.top - ph - 8)
+          : rect.bottom + 8;
+        palette.style.left = Math.round(left) + 'px';
+        palette.style.top = Math.round(top) + 'px';
+      };
+      if (!palette.dataset.boundFloat) {
+        palette.dataset.boundFloat = '1';
+        trigger.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          const willOpen = !palette.classList.contains('is-open');
+          if (willOpen) {
+            palette.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+            positionInkPalette();
+          } else {
+            closeInkPalette();
+          }
+        });
+        document.addEventListener('pointerdown', (ev) => {
+          if (!palette.classList.contains('is-open')) return;
+          if (palette.contains(ev.target) || trigger.contains(ev.target)) return;
+          closeInkPalette();
+        });
+        document.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Escape' && palette.classList.contains('is-open')) {
+            closeInkPalette();
+            trigger.focus({ preventScroll: true });
+          }
+        });
+        window.addEventListener('resize', positionInkPalette, { passive: true });
+        window.addEventListener('scroll', () => { if (palette.classList.contains('is-open')) positionInkPalette(); }, { passive: true, capture: true });
+      }
+      palette.replaceChildren(...Object.keys(highlighting ? HIGHLIGHT_COLOR_LIGHT : INK_COLOR_LIGHT).map(color => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.title = color;
+        btn.setAttribute('aria-label', color);
+        btn.setAttribute('aria-pressed', String(key === color));
+        btn.style.background = resolveStrokeColor(color, tool);
+        btn.onclick = (ev) => {
+          ev.stopPropagation();
+          closeInkPalette();
+          (highlighting ? setQuizInkHighlightColor : setQuizInkColor)(color);
+          trigger.focus({ preventScroll: true });
+        };
+        return btn;
+      }));
+    }
 
     const visBtn = document.getElementById('btnInkVisibility');
     if (visBtn) {
@@ -30959,11 +31035,11 @@ async function deleteAnnouncementFromList(id) {
 <script src="assets/question-history.js?v=293"></script>
 <script src="assets/pokemon-cloud.js?v=333"></script>
 <script src="assets/pokemon-mode.js?v=333"></script>
-<script src="assets/pokemon-feedback.js?v=302"></script>
+<script src="assets/pokemon-feedback.js?v=334"></script>
 <script src="assets/travel-atlas.js?v=303"></script>
 <script src="assets/vfx/move-motion.js?v=306"></script>
 <script src="assets/pokemon-evolution.js?v=333"></script>
-<script defer src="assets/pokemon-pvp.js?v=333"></script>
+<script defer src="assets/pokemon-pvp.js?v=334"></script>
 <script>
 let _wpTrackFilter = 'all';
 let _wpMistakeFilter = 'current'; // 'current' | 'ever'
@@ -35963,42 +36039,65 @@ function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle, options = {
   return true;
 }
 
-function spawnBattleVfx(targetSide, style, dmgText, isCrit, isHeal, moveName, options) {
-  const layer = document.getElementById('battleVfxLayer');
+function spawnBattleVfx(targetSide, style, dmgText, isCrit, isHeal, moveName, options = {}) {
+  const layer = options?.layer || document.getElementById('battleVfxLayer');
   if (!layer) return;
 
-  const triggerCssBurst = () => {
-    const burst = document.createElement('div');
-    burst.className = `vfx-burst ${style || 'slash'}`;
-    if (targetSide === 'enemy') { burst.style.right = '18%'; burst.style.top = '22%'; }
-    else { burst.style.left = '16%'; burst.style.bottom = '16%'; }
-    layer.appendChild(burst);
-    setTimeout(() => burst.remove(), 620);
+  const spritePt = (() => {
+    if (!options?.sprites) return null;
+    const sp = options.sprites[targetSide === 'enemy' ? 'battleEnemySprite' : 'battlePlayerSprite'];
+    const lr = layer.getBoundingClientRect();
+    const sr = sp?.getBoundingClientRect();
+    if (!lr.width || !lr.height || !sr?.width || !sr?.height) return null;
+    return {
+      x: Math.max(10, Math.min(90, ((sr.left + sr.width / 2 - lr.left) / lr.width) * 100)),
+      y: Math.max(12, Math.min(86, ((sr.top + sr.height * 0.45 - lr.top) / lr.height) * 100))
+    };
+  })();
+
+  const placeAt = (el, fallbackEnemy, fallbackPlayer, yOffset = 0) => {
+    if (spritePt) {
+      el.style.left = spritePt.x + '%';
+      el.style.top = Math.max(6, spritePt.y + yOffset) + '%';
+    } else if (targetSide === 'enemy') {
+      Object.assign(el.style, fallbackEnemy);
+    } else {
+      Object.assign(el.style, fallbackPlayer);
+    }
   };
 
-  const slug = moveName ? moveName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') : '';
-  if (slug && _availableVfxGifs.has(slug)) {
-    const gif = document.createElement('img');
-    gif.className = 'vfx-gif';
-    if (targetSide === 'enemy') { gif.style.right = '16%'; gif.style.top = '18%'; }
-    else { gif.style.left = '14%'; gif.style.bottom = '12%'; }
-    gif.onerror = function () {
-      this.remove();
-      if (!playShowdownCanvasAnim(moveName, targetSide, style, options)) triggerCssBurst();
+  if (!options?.noVisual) {
+    const triggerCssBurst = () => {
+      const burst = document.createElement('div');
+      burst.className = `vfx-burst ${style || 'slash'}`;
+      placeAt(burst, { right: '18%', top: '22%' }, { left: '16%', bottom: '16%' });
+      if (spritePt) { burst.style.marginLeft = '-55px'; burst.style.marginTop = '-55px'; }
+      layer.appendChild(burst);
+      setTimeout(() => burst.remove(), 620);
     };
-    gif.src = `./assets/vfx/${slug}.gif`;
-    layer.appendChild(gif);
-    setTimeout(() => { if (gif.parentNode) gif.remove(); }, 850);
-  } else if (!playShowdownCanvasAnim(moveName, targetSide, style, options)) {
-    triggerCssBurst();
+
+    const slug = moveName ? moveName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') : '';
+    if (slug && _availableVfxGifs.has(slug)) {
+      const gif = document.createElement('img');
+      gif.className = 'vfx-gif';
+      placeAt(gif, { right: '16%', top: '18%' }, { left: '14%', bottom: '12%' });
+      gif.onerror = function () {
+        this.remove();
+        if (!playShowdownCanvasAnim(moveName, targetSide, style, options)) triggerCssBurst();
+      };
+      gif.src = `./assets/vfx/${slug}.gif`;
+      layer.appendChild(gif);
+      setTimeout(() => { if (gif.parentNode) gif.remove(); }, 850);
+    } else if (!playShowdownCanvasAnim(moveName, targetSide, style, options)) {
+      triggerCssBurst();
+    }
   }
 
   if (dmgText) {
     const dmg = document.createElement('div');
     dmg.className = `vfx-dmg-float${isCrit ? ' crit' : ''}${isHeal ? ' heal' : ''}`;
     dmg.textContent = dmgText;
-    if (targetSide === 'enemy') { dmg.style.right = '22%'; dmg.style.top = '20%'; }
-    else { dmg.style.left = '20%'; dmg.style.bottom = '36%'; }
+    placeAt(dmg, { right: '22%', top: '20%' }, { left: '20%', bottom: '36%' }, -8);
     layer.appendChild(dmg);
     setTimeout(() => dmg.remove(), 950);
   }

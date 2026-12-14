@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v333';
+const CACHE_NAME = 'ple-cc-quiz-practice-v334';
 const CACHE_PREFIX = 'ple-cc-quiz-practice-v';
 const APP_VERSION = CACHE_NAME.slice(CACHE_PREFIX.length);
 const MEDIA_CACHE = 'ple-cc-quiz-media-v1';
@@ -11,7 +11,7 @@ const CORE_ASSETS = [
   './assets/move-learn.css?v=317',
   './images/battle_bg/ref_sky.jpg',
   './assets/chaos_purple/party_icons/poke_018.png',
-  './assets/practice-ui.css?v=315',
+  './assets/practice-ui.css?v=334',
   './assets/evolution-stage.css?v=314',
   './assets/kaitun/poses.webp',
   './assets/kaitun/buddy.css?v=313',
@@ -30,7 +30,7 @@ const CORE_ASSETS = [
   './assets/clinic-room.webp',
   './assets/clinic-kaitun.webp',
   './assets/pokemon-mode.js?v=333',
-  './assets/pokemon-feedback.js?v=302',
+  './assets/pokemon-feedback.js?v=334',
   './assets/pokemon-menus.css?v=333',
   './assets/travel-atlas.css?v=303',
   './assets/travel-atlas.js?v=303',
@@ -40,10 +40,10 @@ const CORE_ASSETS = [
   './assets/pokedex-stats.json',
   './assets/pokemon-evolution-data.json',
   './assets/pokemon-evolution.js?v=333',
-  './assets/pokemon-pvp.css?v=333',
+  './assets/pokemon-pvp.css?v=334',
   './assets/sky-terrace.webp',
   './images/battle_bg/cities/kanto_pewter_city.webp',
-  './assets/pokemon-pvp.js?v=333',
+  './assets/pokemon-pvp.js?v=334',
   './assets/question-history.js?v=293',
   './assets/quiz-paper-editor.js?v=308',
   './assets/pokemon-cloud.js?v=333',

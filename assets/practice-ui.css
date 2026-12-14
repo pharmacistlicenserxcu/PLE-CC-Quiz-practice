@@ -33,9 +33,10 @@
 .onboard-carousel .onboard-carousel-card {translate:var(--drag-x,0) 0;cursor:grab}
 .onboard-carousel .onboard-carousel-card:active {cursor:grabbing}
 .onboard-carousel img {-webkit-user-drag:none}
-#inkPalette {position:fixed;inset:auto;margin:0;padding:12px;border:1px solid var(--border-dark);background:var(--surface);border-radius:16px;box-shadow:0 8px 30px #12294130}
-#inkPalette:popover-open {display:grid;grid-template-columns:repeat(4,36px);gap:10px}
-#inkPalette button {width:36px;height:36px;border-radius:50%;border:1px solid #0002;cursor:pointer}
+#inkPalette {position:fixed;inset:auto;right:auto;bottom:auto;margin:0;width:max-content;min-width:0;max-width:calc(100vw - 16px);height:auto;max-height:calc(100dvh - 16px);padding:10px 12px;border:1px solid var(--border-dark);background:var(--surface);border-radius:16px;box-shadow:0 8px 30px #12294130;z-index:9999;display:none;grid-template-columns:repeat(4,36px);gap:10px}
+[data-theme="dark"] #inkPalette {background:var(--card,#1e293b);border-color:var(--border)}
+#inkPalette.is-open {display:grid}
+#inkPalette button {width:36px;height:36px;min-width:36px;min-height:36px;padding:0;margin:0;border-radius:50%;border:1px solid #0002;cursor:pointer}
 #inkPalette button[aria-pressed=true] {outline:2px solid var(--ink);outline-offset:2px}
 #browseView {--tools-top:calc(var(--browse-topbar-height,60px) + var(--browse-filter-height,94px))}
 #browseView .browse-controls-bar {position:sticky;top:var(--browse-topbar-height,60px);z-index:48;background:var(--surface)}
