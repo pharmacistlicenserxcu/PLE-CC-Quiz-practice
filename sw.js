@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v317';
+const CACHE_NAME = 'ple-cc-quiz-practice-v333';
 const CACHE_PREFIX = 'ple-cc-quiz-practice-v';
 const APP_VERSION = CACHE_NAME.slice(CACHE_PREFIX.length);
 const MEDIA_CACHE = 'ple-cc-quiz-media-v1';
@@ -29,9 +29,9 @@ const CORE_ASSETS = [
   './assets/pokemon-mode.css?v=311',
   './assets/clinic-room.webp',
   './assets/clinic-kaitun.webp',
-  './assets/pokemon-mode.js?v=302',
+  './assets/pokemon-mode.js?v=333',
   './assets/pokemon-feedback.js?v=302',
-  './assets/pokemon-menus.css?v=303',
+  './assets/pokemon-menus.css?v=333',
   './assets/travel-atlas.css?v=303',
   './assets/travel-atlas.js?v=303',
   './assets/vfx/manifest.json',
@@ -39,10 +39,14 @@ const CORE_ASSETS = [
   './assets/vfx/move-motion.js?v=306',
   './assets/pokedex-stats.json',
   './assets/pokemon-evolution-data.json',
-  './assets/pokemon-evolution.js',
+  './assets/pokemon-evolution.js?v=333',
+  './assets/pokemon-pvp.css?v=333',
+  './assets/sky-terrace.webp',
+  './images/battle_bg/cities/kanto_pewter_city.webp',
+  './assets/pokemon-pvp.js?v=333',
   './assets/question-history.js?v=293',
   './assets/quiz-paper-editor.js?v=308',
-  './assets/pokemon-cloud.js?v=304',
+  './assets/pokemon-cloud.js?v=333',
   './images/announcements/ple_cc_passed_100.webp',
   './images/countdown/countdown_data.json',
   './images/countdown/countdown_t02.png',
@@ -70,6 +74,11 @@ self.addEventListener('install', event => {
       const url = new URL(path, self.registration.scope);
       return cache.add(new Request(url, { cache: 'reload' }));
     }));
+    // Keep the previous worker active if a deployment is incomplete.
+    const essential = ['./', './index.html', ...CORE_ASSETS.filter(u=>u.includes('assets/pokemon-'))];
+    for (const path of essential) {
+      if (!(await cache.match(new URL(path,self.registration.scope).href))) throw Error('Missing game asset: '+path);
+    }
     await self.skipWaiting();
   })());
 });
@@ -158,7 +167,8 @@ self.addEventListener('fetch', event => {
     const cache = caches.open(CACHE_NAME);
     url.search = '';
     const network = networkUpdate(event, cache, url.href, 'no-cache');
-    event.respondWith(network.catch(async () => (await (await cache).match(url.href)) || Response.error()));
+    const fallback = async response => (await (await cache).match(url.href)) || response || Response.error();
+    event.respondWith(network.then(response => response.status >= 500 ? fallback(response) : response, () => fallback()));
     return;
   }
 
@@ -167,11 +177,12 @@ self.addEventListener('fetch', event => {
     // Data builds can bump the worker version without changing the HTML script URL.
     const key = isQuestionBank ? QUESTION_BANK_URL : request;
     const cached = cache.then(store => store.match(key));
-    const network = networkUpdate(event, cache, key, isQuestionBank ? 'no-cache' : request.cache, cached.then(() => null));
+    const gameAsset = path.includes('/assets/pokemon-') && url.searchParams.get('v') === APP_VERSION;
+    const network = networkUpdate(event, cache, key, isQuestionBank ? 'no-cache' : request.cache, gameAsset ? cached : Promise.resolve(null));
     const forcedAppUpdate = isQuestionBank && request.referrer && new URL(request.referrer, request.url).searchParams.has('_v');
     // An app update waits for the fresh bank to avoid redisplaying the same update prompt.
     const preferNetwork = request.cache === 'reload' || forcedAppUpdate;
-    const available = network.catch(() => null);
+    const available = network.then(response => response.status >= 500 ? null : response).catch(() => null);
     event.respondWith((async () => {
       const store = await cache;
       const response = preferNetwork

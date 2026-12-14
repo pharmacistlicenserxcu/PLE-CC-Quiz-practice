@@ -368,8 +368,8 @@ function useEvolutionItemForParty(partyIdx, itemId) {
     return;
   }
   const stone = EVOLUTION_STONE_CATALOG.find(item => item.id === itemId);
-  showEvolutionPrompt(partyIdx, match.mon, {
+  if(showEvolutionPrompt(partyIdx, match.mon, {
     id: match.rule.toId, name: match.rule.toName, type: match.rule.toType,
     rule: match.rule, itemId, itemName: stone.name
-  });
+  })) returnToBattleAfterBagAction();
 }

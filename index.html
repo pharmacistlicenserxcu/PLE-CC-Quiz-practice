@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="317">
+  <meta name="quiz-app-version" content="333">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
@@ -8453,7 +8453,8 @@
   </style>
 
   <link rel="stylesheet" href="assets/pokemon-mode.css?v=311">
-  <link rel="stylesheet" href="assets/pokemon-menus.css?v=303">
+  <link rel="stylesheet" href="assets/pokemon-menus.css?v=333">
+  <link rel="stylesheet" href="assets/pokemon-pvp.css?v=333">
   <link rel="stylesheet" href="assets/travel-atlas.css?v=303">
 <style>
 #submitExamTop[hidden], #examStarButton[hidden], #examMapButton[hidden],
@@ -9541,6 +9542,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
             <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5" y="2" width="18" height="24" rx="3" fill="#ff5c65"/><path d="M6 11h9l3-3h5"/><circle cx="10" cy="6.5" r="2.6" fill="#6ce9ff"/><path fill="#eefaff" d="M9 14h10v7H9z"/><path d="M15 23.5h4"/></svg>
             <span class="pk-hud-btn-lbl">Pokédex</span>
           </button>
+          <button id="towerHub" class="pk-hud-btn" type="button" onclick="PokemonPvP.openHub()" title="PvP ดวลออนไลน์" aria-label="PvP ดวลออนไลน์"><span aria-hidden="true">⚔️</span><span class="pk-hud-btn-lbl">PvP</span></button>
           <button type="button" class="pk-hud-btn pk-hud-btn-league" id="gbaTabTrainer" onclick="switchGbaTab('trainer')" title="Trainer League, เข็มกลัด และทีม 6 ตัว (L)">
             <svg viewBox="0 0 28 28" aria-hidden="true"><path fill="#ffb336" d="M8 5H1q0 11 11 11h4Q27 16 27 5H8Zm0 3v4Q5 12 5 8zm12 0h3q0 4-3 4zM12 16h4v5l5 2v3H7v-3l5-2z"/><path fill="#ffdc55" d="M6 2h16q0 16-8 16T6 2Z"/><path fill="#fff7cc" stroke="none" d="m14 4 1.4 3 3.4.4-2.5 2.4.7 3.5-3-1.7-3 1.7.7-3.5-2.5-2.4 3.4-.4z"/></svg>
             <span class="pk-hud-btn-lbl">League</span>
@@ -9737,17 +9739,17 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
           </footer>
 
           <div class="pk-stage-subbar">
+          <div class="tower-tools" hidden>
+            <div><button id="btnQuickItem" type="button" onclick="triggerQuickItem()">Quick Item</button></div>
+          </div>
             <button type="button" class="pk-party-strip" id="pkPartyStrip" aria-label="จัดทีม Pokémon" onclick="PkScreenStack?.push('LEAGUE_HUB', 'team')" title="จัดทีม Pokémon 6 ตัว"></button>
             <button type="button" class="pk-move-toggle" aria-expanded="false" aria-controls="pkBattleMoveDeck" onclick="this.setAttribute('aria-expanded', String(this.getAttribute('aria-expanded') !== 'true'))">
               <span id="pkActiveMove"></span>
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m3 5 5 5 5-5"/></svg>
             </button>
-            <button type="button" class="pk-auto-move-btn active" id="pkAutoMoveToggle" aria-pressed="true" onclick="toggleAutoBestMove()" title="เลือกท่าที่ได้เปรียบอัตโนมัติ (A)">
-              <span class="pk-switch" aria-hidden="true"></span> ท่าอัตโนมัติ
-              <kbd class="pk-kbd">A</kbd>
-            </button>
+            <button type="button" class="pk-auto-move-btn active" id="pkAutoMoveToggle" aria-pressed="true" onclick="toggleAutoBestMove()" aria-label="เลือกท่าอัตโนมัติ (A)" title="เลือกท่าอัตโนมัติ (A)"><span aria-hidden="true">🤖</span></button>
           </div>
-          <section class="pk-battle-move-deck" id="pkBattleMoveDeck" aria-label="เลือกท่าโจมตี (Q/W/E/R)"></section>
+          <section class="pk-battle-move-deck" id="pkBattleMoveDeck" aria-label="เลือกท่าโจมตี (T/W/E/R)"></section>
         </section>
 
         <section class="pk-question-deck" aria-label="คำถามการต่อสู้">
@@ -9845,9 +9847,11 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
                 <h2 id="pkOverlayLeagueTitle">Trainer League Hub</h2>
                 <nav class="pk-league-tabs" aria-label="หมวดหมู่ลีก">
                   <button type="button" class="pk-league-tab active" id="pkLeagueTabLeaderboard" onclick="setLeagueHubTab('leaderboard')" data-pk-autofocus>🏆 อันดับลีก</button>
-                  <button type="button" class="pk-league-tab" id="pkLeagueTabBadges" onclick="setLeagueHubTab('badges')">🏅 เข็มกลัด</button>
-                  <button type="button" class="pk-league-tab" id="pkLeagueTabTeam" onclick="setLeagueHubTab('team')">🔴 จัดทีม</button>
+                  <button type="button" class="pk-league-tab" id="pkLeagueTabBadges" onclick="setLeagueHubTab('badges')">บัตรและเข็มกลัด</button>
+                  <button type="button" class="pk-league-tab" id="pkLeagueTabTasks" onclick="setLeagueHubTab('tasks')">ภารกิจ</button>
+                  <button type="button" class="pk-league-tab" id="pkLeagueTabSettings" onclick="setLeagueHubTab('settings')">ตั้งค่าและเซฟ</button>
                 </nav>
+                <button type="button" class="pk-button" id="pkLeagueTabTeam" onclick="setLeagueHubTab('team')">จัดทีม</button>
               </div>
               <button type="button" class="pk-overlay-close" onclick="PkScreenStack?.pop()" title="ปิดหน้าต่าง (Esc)">กลับสนาม <kbd class="pk-kbd">Esc</kbd></button>
             </header>
@@ -16041,11 +16045,12 @@ function buildLobby() {
 
   const progress = getQuizProgress();
 
+  const now = new Date();
   const todayCount = Object.values(progress).filter(p => {
 
     if (!p.timestamp) return false;
 
-    const d = new Date(p.timestamp), now = new Date();
+    const d = new Date(p.timestamp);
 
     return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() && d.getDate() === now.getDate();
 
@@ -16411,7 +16416,7 @@ function confirmExitQuiz() {
 
 function openExamMap() {
   if (appQuizMode !== 'exam') return;
-  renderExamPalette();
+  renderExamPalette(true);
   document.getElementById('examNavPalette').showModal();
 }
 
@@ -22153,7 +22158,8 @@ function finishSimulatedExam() {
 
 
 
-function renderExamPalette() {
+function renderExamPalette(opening = false) {
+  if (!opening && !document.getElementById('examNavPalette')?.open) return;
 
   if (appQuizMode !== 'exam') return;
 
@@ -23743,7 +23749,7 @@ const CODE_TO_CHOICE = {
 
 
 window.addEventListener('keydown', (e) => {
-  if (document.querySelector('#imgLightboxModal[open], #battleFlyModal[open], #battleFlyAnimOverlay[open], #battleMoveLearnOverlay[open], #battleFlyPokemonModal[open], #battlePokedexModal[open], #examRotationDialog[open], #fontSizeDialog[open], #practiceProgress[open], #duelSettings[open], #duelHistory[open], #pokemonSaveNotice[open], #battleEvoOverlay[open]')) return;
+  if (document.querySelector('dialog[open], #imgLightboxModal[open], #battleFlyModal[open], #battleFlyAnimOverlay[open], #battleMoveLearnOverlay[open], #battleFlyPokemonModal[open], #battlePokedexModal[open], #examRotationDialog[open], #fontSizeDialog[open], #practiceProgress[open], #duelSettings[open], #duelHistory[open], #pokemonSaveNotice[open], #battleEvoOverlay[open]')) return;
   if ((e.key === 'Enter' || e.code === 'Space') && e.target.closest?.('#quizBattleArena button')) return;
 
   const tag = (e.target.tagName || '').toLowerCase();
@@ -23796,7 +23802,8 @@ window.addEventListener('keydown', (e) => {
 
   if (!e.ctrlKey && !e.metaKey && !e.altKey && inBattleMode && battleState.starterChosen && !document.querySelector('.modal-overlay.show, .modal-backdrop.show')) {
     const code = e.code || '';
-    const moveKeyMap = { KeyQ: 0, KeyW: 1, KeyE: 2, KeyR: 3 };
+    if(code==='KeyQ'){e.preventDefault();if(!e.repeat)triggerQuickItem();return}
+    const moveKeyMap = { KeyT: 0, KeyW: 1, KeyE: 2, KeyR: 3 };
     if (Object.hasOwn(moveKeyMap, code)) {
       e.preventDefault();
       if (typeof selectPartnerMove === 'function') selectPartnerMove(moveKeyMap[code], false, true);
@@ -30950,12 +30957,13 @@ async function deleteAnnouncementFromList(id) {
 }
 </script>
 <script src="assets/question-history.js?v=293"></script>
-<script src="assets/pokemon-cloud.js?v=304"></script>
-<script src="assets/pokemon-mode.js?v=302"></script>
+<script src="assets/pokemon-cloud.js?v=333"></script>
+<script src="assets/pokemon-mode.js?v=333"></script>
 <script src="assets/pokemon-feedback.js?v=302"></script>
 <script src="assets/travel-atlas.js?v=303"></script>
 <script src="assets/vfx/move-motion.js?v=306"></script>
-<script src="assets/pokemon-evolution.js"></script>
+<script src="assets/pokemon-evolution.js?v=333"></script>
+<script defer src="assets/pokemon-pvp.js?v=333"></script>
 <script>
 let _wpTrackFilter = 'all';
 let _wpMistakeFilter = 'current'; // 'current' | 'ever'
@@ -31915,6 +31923,8 @@ let _pokedexStatsDb = null;
 fetch('./assets/pokedex-stats.json').then(r => r.ok ? r.json() : null).then(d => {
   if (d) {
     _pokedexStatsDb = d;
+    document.querySelectorAll('.tw-actor img[data-loaded-id],#battlePlayerSprite[data-loaded-id],#battleEnemySprite[data-loaded-id]')
+      .forEach(img => applyBattleSpriteScale(img,img.dataset.loadedId));
     if (battleState.party && battleState.party.length) battleState.party.forEach(ensureMonStats);
     if (typeof syncBattleModeUI === 'function' && battleState.enabled) syncBattleModeUI();
   }
@@ -32614,6 +32624,7 @@ function toggleBattleFastMode() {
 }
 
 function resetBattleStateDefaults() {
+  battleState.dailyBounty=dailyState(null);
   resetPokemonMenuSession();
   clearRewardQueue();
   _pendingEnemyReplacement = null;
@@ -32657,6 +32668,8 @@ function resetBattleStateDefaults() {
   battleState.winsTowardHeal = 0;
   battleState.activeTab = 'fight';
   battleState.inspectedPartyIdx = 0;
+  battleState.quickItemId='pokeball';
+  battleState.towerReceipt='';
   battleState.bag = {
     potion: 3, superPotion: 1, hyperPotion: 0,
     antidote: 1, fullHeal: 0, revive: 0, xAttack: 0, xDefense: 0, ether: 0, elixir: 0, rareCandy: 0,
@@ -32810,6 +32823,7 @@ function loadBattleState() {
     const raw = localStorage.getItem(getBattleStorageKey());
     if (raw) {
       const p = JSON.parse(raw);
+      battleState.dailyBounty=dailyState(p.dailyBounty);
       battleState.enabled = !!p.enabled;
       battleState.layoutMode = p.layoutMode === 'split' ? 'split' : 'stacked';
       battleState.muted = !!p.muted;
@@ -32836,6 +32850,8 @@ function loadBattleState() {
       battleState.streak = Math.max(0, Number(p.streak) || 0);
       battleState.centerHealsLeft = (typeof p.centerHealsLeft === 'number') ? Math.max(0, Math.min(2, p.centerHealsLeft)) : 2;
       battleState.winsTowardHeal = Math.max(0, Number(p.winsTowardHeal) || 0);
+      battleState.quickItemId=MART_CATALOG.some(it=>it.id===p.quickItemId)?p.quickItemId:'pokeball';
+      battleState.towerReceipt=typeof p.towerReceipt==='string'?p.towerReceipt:'';
       battleState.bag = Object.assign({
         potion: 3, superPotion: 1, hyperPotion: 0,
         antidote: 1, fullHeal: 0, revive: 0, xAttack: 0, xDefense: 0, ether: 0, elixir: 0, rareCandy: 0,
@@ -32871,7 +32887,7 @@ function loadBattleState() {
   refreshPokemonAchievements(true);
 }
 
-function saveBattleState() {
+function saveBattleState(snapshotOnly=false) {
   const key = getBattleStorageKey();
   if (battleStateLoadedKey !== key) return;
   refreshPokemonAchievements();
@@ -32898,6 +32914,7 @@ function saveBattleState() {
       leagueWins: battleState.leagueWins,
       regionProgress: battleState.regionProgress,
       worldLeague: battleState.worldLeague,
+      dailyBounty: dailyState(),
       totalCorrect: battleState.totalCorrect,
       achievements: battleState.achievements,
       money: battleState.money,
@@ -32905,6 +32922,7 @@ function saveBattleState() {
       streak: battleState.streak,
       centerHealsLeft: battleState.centerHealsLeft,
       winsTowardHeal: battleState.winsTowardHeal,
+      quickItemId:battleState.quickItemId, towerReceipt:battleState.towerReceipt,
       bag: battleState.bag,
       party: battleState.party,
       pcBox: battleState.pcBox,
@@ -32915,6 +32933,7 @@ function saveBattleState() {
       flyZoneId: battleState.flyZoneId,
       encounter
     });
+    if(snapshotOnly===true) return snapshot;
     if (localStorage.getItem(key) === snapshot) return;
     localStorage.setItem(key, snapshot);
     notePokemonCloudSave(snapshot);
@@ -33488,8 +33507,7 @@ function getCurrentStageMeta() {
     return { mode: 'wild', isRegionCleared: true, biome: city.biome, chip: `${reg.name} · ${city.name} · สำรวจ`, city, regionIdx: regIdx, cityIdx };
   }
   const sPrefix = battleState.season > 1 ? `S${battleState.season} · ` : '';
-  const isBossStep = (battleState.badges.length >= reg.cities.length) || (battleState.stageStep >= 3);
-  if (battleState.farmingWild && isBossStep) {
+  if (battleState.farmingWild) {
     const cIdx = Math.min(battleState.cityIdx, reg.cities.length - 1);
     const city = reg.cities[cIdx];
     return { mode: 'wild', isRetreated: true, biome: city.biome || 'bg_meadow.jpg', chip: `${sPrefix}${reg.name} · ${city.name} (ฟาร์มป่า)`, city, regionIdx: regIdx, cityIdx: cIdx };
@@ -33591,7 +33609,9 @@ function buildEnemyTeam(stage) {
 }
 
 function toggleRetreatOrChallenge() {
-  if (battleState.flyZoneId || battleState.worldLeague.playing || getPokemonRegionProgress().cleared) return;
+  if (!canChangePokemonLocation() || battleState.worldLeague.playing) return;
+  if (battleState.flyZoneId) return flyToLatestZone();
+  if (getPokemonRegionProgress().cleared) return;
   battleState.farmingWild = !battleState.farmingWild;
   spawnCurrentStageEnemy(true);
   syncBattleModeUI();
@@ -33602,6 +33622,7 @@ function preloadBattleBiomes() {
   _biomesPreloaded = true;
   ['bg_meadow.jpg', 'bg_forest.jpg', 'bg_lake.jpg', 'bg_cave.jpg', 'bg_gym.jpg', 'bg_league.jpg', 'ref_town.jpg', 'ref_route.jpg', 'ref_coast.jpg', 'ref_forest.jpg', 'ref_mountain.jpg', 'ref_city.jpg', 'ref_cave.jpg', 'ref_night.jpg', 'ref_sky.jpg', 'ref_ruins.jpg', 'ref_sakura.jpg', 'ref_arena.jpg'].forEach(f => {
     const img = new Image();
+    img.fetchPriority = "low";
     img.src = `./images/battle_bg/${f}`;
   });
 }
@@ -33831,8 +33852,9 @@ function toggleBattleCutscenes() {
 function resetBattleAccountSave() {
   if (!confirm('ต้องการรีเซ็ตเซฟเกม Pokémon กลับเป็น Lv.1 และ ₽300 หรือไม่? (ประวัติการทำข้อสอบทั้งหมดจะยังคงอยู่เหมือนเดิม)')) return;
   try { localStorage.removeItem(getBattleStorageKey()); } catch (e) {}
-  const keepEnabled = battleState.enabled;
+  const keepEnabled = battleState.enabled, keepDaily=dailyState();
   resetBattleStateDefaults();
+  battleState.dailyBounty=keepDaily;
   battleState.enabled = keepEnabled;
   saveBattleState();
   syncBattleModeUI();
@@ -34308,26 +34330,21 @@ function toggleBattleBgm() {
   syncBattleModeUI();
 }
 
+// Pok?dex heights are in decimetres. 1.8 m fills the available battle slot.
 function getPokemonHeightScale(id) {
-  const db = _pokedexStatsDb && _pokedexStatsDb[String(id)];
-  const dm = Number(db?.h) || 10; // Pokédex height in decimeters (10 = 1.0m)
-  const meters = Math.max(0.1, dm / 10);
-  const raw = 0.88 + 0.28 * Math.log(meters);
-  return Math.max(0.52, Math.min(1.42, Number(raw.toFixed(3))));
+  const dm = Number(_pokedexStatsDb?.[id]?.h) || 10;
+  return Math.min(1, Math.max(.30, dm / 18));
 }
 
 function applyBattleSpriteScale(imgEl, id) {
-  if (!imgEl || !imgEl.classList || (!imgEl.classList.contains('battle-sprite-player') && !imgEl.classList.contains('battle-sprite-enemy'))) return;
-  const hScale = getPokemonHeightScale(id);
-  let wScale = hScale;
-  if (imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0) {
-    const aspect = imgEl.naturalWidth / imgEl.naturalHeight;
-    if (aspect > 1.05) {
-      wScale = Math.min(1.65, Number((hScale * Math.min(1.42, aspect)).toFixed(3)));
-    }
-  }
-  imgEl.style.setProperty('--mon-h-scale', String(hScale));
-  imgEl.style.setProperty('--mon-w-scale', String(wScale));
+  if (!imgEl) return;
+  const actor = imgEl.closest('.tw-actor');
+  if (!actor && !imgEl.matches('.battle-sprite-player,.battle-sprite-enemy')) return;
+  const scale = String(getPokemonHeightScale(id));
+  // Keep the pivot at ground level and leave transform free for attack animations.
+  (actor || imgEl).style.setProperty('--battle-height',scale);
+  imgEl.style.setProperty('--mon-h-scale',scale);
+  imgEl.style.setProperty('--mon-w-scale',scale);
 }
 
 function setPokemonSpriteWithFallback(imgEl, id, isBack, isShiny, isAlive) {
@@ -34599,9 +34616,12 @@ function renderBattleModeUI() {
     setTimeout(() => refreshPokemonLeaderboard(false), 300);
   }
   syncPokemonMenuNavigation(arena);
-  preloadBattleBiomes();
-  if (!_assetsAutoCached) {
-    const runCache = () => cacheBattleAssetsOffline();
+  if (!_biomesPreloaded && !preloadBattleBiomes.queued) {
+    preloadBattleBiomes.queued = true;
+    const runCache = () => {
+      preloadBattleBiomes();
+      cacheBattleAssetsOffline();
+    };
     if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(runCache, { timeout: 2500 });
     else setTimeout(runCache, 1500);
   }
@@ -34686,15 +34706,12 @@ function renderBattleModeUI() {
   // Retreat / Challenge toggle button
   const retreatBtn = document.getElementById('btnBattleRetreatOrChallenge');
   if (retreatBtn) {
-    const reg = BATTLE_REGIONS[battleState.regionIdx % BATTLE_REGIONS.length];
-    const isBossStep = !battleState.flyZoneId && !battleState.worldLeague.playing && !getPokemonRegionProgress().cleared &&
-      (battleState.badges.length >= reg.cities.length || battleState.stageStep >= 3);
-    if (isBossStep) {
-      retreatBtn.hidden = false;
-      retreatBtn.textContent = battleState.farmingWild ? '🏆 ท้าชิงต่อ' : '🌿 ฟาร์มป่า';
-    } else {
-      retreatBtn.hidden = true;
-    }
+    const flying = !!battleState.flyZoneId;
+    const farming = battleState.farmingWild;
+    retreatBtn.hidden = battleState.worldLeague.playing || (!flying && getPokemonRegionProgress().cleared);
+    const boss = battleState.stageStep >= 3 || battleState.badges.length >= BATTLE_REGIONS[battleState.regionIdx % BATTLE_REGIONS.length].cities.length;
+    retreatBtn.textContent = flying ? '🌿 กลับเส้นทาง' : !farming ? '🌿 ฟาร์มป่า' : boss ? '🏆 ท้าชิงต่อ' : '↩ กลับเส้นทาง';
+    retreatBtn.title = flying ? 'กำลังฟาร์มในโซน FLY · กลับเส้นทางหลัก' : farming ? 'กลับไปเล่นต่อจากด่านเดิม' : 'สู้กับ Pokémon ป่าโดยไม่เลื่อนด่าน';
   }
 
   // Multi-Pokémon Gym/League Team Pokéballs
@@ -34865,7 +34882,7 @@ function openDuelHistory() {
 
 function switchGbaTab(tab) {
   if (!battleState.starterChosen || !['fight', 'bag', 'pokemon', 'mart', 'trainer'].includes(tab)) return;
-  preservePokemonScroll(() => {
+  {
     if (tab === 'trainer' && battleState.activeTab !== 'trainer') pokemonLeaderboardExpanded = false;
     battleState.activeTab = tab;
     if (window.PkScreenStack) {
@@ -34874,11 +34891,13 @@ function switchGbaTab(tab) {
       else if (tab === 'mart') window.PkScreenStack.push('MART');
       else if (tab === 'pokemon') window.PkScreenStack.push('LEAGUE_HUB', 'team');
       else if (tab === 'trainer') window.PkScreenStack.push('LEAGUE_HUB', 'leaderboard');
+    } else {
+      syncPokemonMenuNavigation(document.getElementById('quizBattleArena'));
+      renderGbaTabContent();
     }
-    syncPokemonMenuNavigation(document.getElementById('quizBattleArena'));
+    // ScreenStack renders the requested overlay. The question underneath stays mounted.
     updateBattleBgmTheme();
-    renderGbaTabContent();
-  });
+  }
 }
 
 function syncPokemonMenuNavigation(arena) {
@@ -34905,6 +34924,13 @@ function syncPokemonMenuNavigation(arena) {
   }
 }
 
+// Keep focus, decoded images and typeset math when only the HUD changes.
+function setBattleMarkup(el, markup, math = false) {
+  if (el._battleMarkup === markup && el.firstChild) return;
+  el.innerHTML = markup;
+  el._battleMarkup = markup;
+  if (math && typeof renderMathInContainer === 'function') renderMathInContainer(el);
+}
 function renderGbaQuizPanel() {
   if (!battleState.enabled || (typeof appQuizMode !== 'undefined' && appQuizMode === 'exam')) return;
   if (typeof activeQuizQuestions === 'undefined' || !activeQuizQuestions.length) return;
@@ -34924,16 +34950,14 @@ function renderGbaQuizPanel() {
 
   const qTextEl = document.getElementById('gbaQuestionText');
   if (qTextEl) {
-    qTextEl.innerHTML = q.question || 'ไม่มีข้อความโจทย์';
-    if (typeof renderMathInContainer === 'function') renderMathInContainer(qTextEl);
+    setBattleMarkup(qTextEl, q.question || 'ไม่มีข้อความโจทย์', true);
   }
   const caseEl = document.getElementById('gbaCaseContext');
   const caseCtx = q.caseContext || q.caseStem || '';
   if (caseEl) {
     if (caseCtx.trim()) {
-      caseEl.innerHTML = (typeof formatQuestionText === 'function') ? formatQuestionText(caseCtx) : caseCtx;
+      setBattleMarkup(caseEl, typeof formatQuestionText === 'function' ? formatQuestionText(caseCtx) : caseCtx, true);
       caseEl.style.display = 'block';
-      if (typeof renderMathInContainer === 'function') renderMathInContainer(caseEl);
     } else {
       caseEl.style.display = 'none';
     }
@@ -34991,7 +35015,8 @@ function selectGbaChoice(choiceNum) {
   if (typeof isAnswerSubmitted !== 'undefined' && isAnswerSubmitted) return;
   const panel = document.getElementById('gbaPanelFight');
   if (!panel?.querySelector(`[data-choice-num="${choiceNum}"]`)) return;
-  if (typeof selectChoice === 'function') preservePokemonScroll(() => selectChoice(choiceNum));
+  if (typeof selectChoice === 'function') selectChoice(choiceNum);
+  panel._battleMarkup = null;
   // Keep the tapped button mounted so Safari preserves the surrounding scroll position.
   panel.querySelectorAll('[data-choice-num]').forEach(button => {
     const selected = Number(button.dataset.choiceNum) === choiceNum;
@@ -35017,6 +35042,7 @@ function renderBattleMoveDeck() {
   const autoOn = isAutoBestMoveEnabled();
   if (autoBtn) {
     autoBtn.classList.toggle('active', autoOn);
+    autoBtn.title = 'ท่าอัตโนมัติ (A) · ' + (autoOn ? 'เปิดอยู่' : 'ปิดอยู่');
     autoBtn.setAttribute('aria-pressed', String(autoOn));
   }
   if (deckEl && battleState.starterChosen) {
@@ -35024,7 +35050,7 @@ function renderBattleMoveDeck() {
     const monMoves = activeMon ? getMonMoves(activeMon) : [];
     const selMoveIdx = activeMon ? (activeMon.selectedMoveIdx || 0) : 0;
     document.getElementById('pkActiveMove').textContent = monMoves[selMoveIdx]?.name || 'เลือกท่า';
-    const keycaps = ['Q', 'W', 'E', 'R'];
+    const keycaps = ['T', 'W', 'E', 'R'];
     let moveStripHtml = '<div class="gba-move-strip pk-move-grid">';
     monMoves.forEach((m, idx) => {
       const isAct = idx === selMoveIdx;
@@ -35047,7 +35073,7 @@ function renderBattleMoveDeck() {
       moveStripHtml += '<span class="pk-free-slot" aria-hidden="true">—</span>';
     }
     moveStripHtml += '</div>';
-    deckEl.innerHTML = monMoves.length ? moveStripHtml : '';
+    setBattleMarkup(deckEl, monMoves.length ? moveStripHtml : '');
   }
 }
 
@@ -35107,8 +35133,7 @@ function renderGbaTabContent() {
       });
       html += '</div>';
       updateBattleQuizControls(submitted, sel, q.answer);
-      el.innerHTML = html;
-      if (typeof renderMathInContainer === 'function') renderMathInContainer(el);
+      setBattleMarkup(el, html, true);
     }
   }
   const stackTop = window.PkScreenStack ? window.PkScreenStack.top() : 'BATTLE_QUIZ';
@@ -35529,7 +35554,7 @@ function drawBattleCanvasEffects(now) {
 }
 
 function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle, options = {}) {
-  const canvas = document.getElementById('battleVfxCanvas');
+  const canvas = options.canvas || document.getElementById('battleVfxCanvas');
   if (!canvas || !moveName) return false;
   const key = String(moveName).toLowerCase().replace(/[^a-z0-9]/g, '');
   const moveSlug = String(moveName).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
@@ -35584,7 +35609,7 @@ function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle, options = {
   if (!ctx) return false;
 
   const getSpritePoint = (id, x, y) => {
-    const sprite = document.getElementById(id)?.getBoundingClientRect();
+    const sprite = (options.sprites ? options.sprites[id] : document.getElementById(id))?.getBoundingClientRect();
     if (!sprite?.width || !sprite.height) return { x: width * x, y: height * y };
     return {
       x: (sprite.left + sprite.width / 2 - rect.left) * width / rect.width,
@@ -35622,7 +35647,7 @@ function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle, options = {
   const unit = Math.max(12, Math.min(23, height / 24));
   const timelineDuration = Math.max(420, ...renderSteps.map(([, , , start, end]) => Math.max(start, end)));
   // Fit the entire effect into a turn. Cutting off the end skips late impact effects.
-  const playbackRate = Math.max(1, timelineDuration / 1000);
+  const playbackRate = Math.max(1, timelineDuration / (options.duration || 1000));
   const tailDuration = 90;
   let startMs;
   const drawFrame = (now) => {
@@ -35919,6 +35944,20 @@ function playShowdownCanvasAnim(moveName, targetSide, fallbackStyle, options = {
 
     return true;
   };
+  // A duel is in the dialog top layer. Give its canvas an independent lifetime.
+  if (options.canvas) {
+    const render = now => {
+      if (!canvas.isConnected) return;
+      ctx.clearRect(0,0,width,height);
+      if (drawFrame(now)) requestAnimationFrame(render);
+      else canvas.remove();
+    };
+    // Paint a visible first frame even if the browser delays the next repaint.
+    const now = performance.now();
+    startMs = now - Math.min(80, timelineDuration / playbackRate * .12);
+    render(now);
+    return true;
+  }
   battleCanvasEffects.push(drawFrame);
   if (battleCanvasFrame === null) battleCanvasFrame = requestAnimationFrame(drawBattleCanvasEffects);
   return true;
@@ -36737,14 +36776,14 @@ function openMonZoomModal(source, idx) {
   playPokemonCry(mon.id);
   body.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-        <b style="font-size:1rem;color:#0f172a;">#${String(mon.id).padStart(4, '0')} ${mon.name}</b>
+        <b style="font-size:1rem;color:#0f172a;">#${String(mon.id).padStart(4, '0')} ${escapeHtml(mon.name)}</b>
         <span style="font-size:0.75rem;font-weight:700;color:#475569;">Lv.${mon.level}</span>
         ${mon.isShiny ? '<span class="battle-shiny-badge">SHINY</span>' : ''}
       </div>
       <button type="button" class="gba-item-btn" style="margin:0;" onclick="closeMonZoomModal()">✕ ปิด</button>
     </div>
     <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;background:radial-gradient(circle,#eff6ff 0%,#e2e8f0 100%);border-radius:12px;border:1px solid #cbd5e1;">
-      <img id="monZoomAnimSprite" src="${MINI_FALLBACK(mon.id)}" alt="${mon.name}" style="width:136px;height:136px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 8px 12px rgba(15,23,42,0.25));">
+      <img id="monZoomAnimSprite" src="${MINI_FALLBACK(mon.id)}" alt="${escapeHtml(mon.name)}" style="width:136px;height:136px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 8px 12px rgba(15,23,42,0.25));">
       <div style="margin-top:6px;display:flex;align-items:center;gap:8px;font-size:0.75rem;color:#334155;flex-wrap:wrap;justify-content:center;">
         <span>ธาตุ: ${typesStr.split('/').map(t => typeIconMarkup(t)).join(' ')} <b>${typesStr}</b>${bst ? ` · BST ${bst}` : ''} · ${(POKEMON_NATURES.find(n => n.name === mon.nature) || {}).label || mon.nature || 'Hardy'}</span>
         <button type="button" class="gba-item-btn" style="margin:0;padding:2px 8px;font-size:0.6875rem;min-height:24px;" onclick="playPokemonCry(${mon.id})">ฟังเสียงร้อง</button>
@@ -36763,8 +36802,8 @@ function openMonZoomModal(source, idx) {
       <b style="color:#0f172a;">ท่าที่จำได้ (${getMonMoves(mon).length}/4)</b>
       ${getMonMoves(mon).map(mv => { const info = formatDetailedMoveDesc(mv, battleState.enemy); return `<div>• ${typeIconMarkup(mv.type)} <b>${mv.name}</b> — ${info.baseLine}<br><span style="color:#64748b;padding-left:10px;">${info.detail}</span></div>`; }).join('')}
     </div>
-    ${source === 'box' ? `<button type="button" class="gba-item-btn primary" onclick="closeMonZoomModal();swapBoxWithParty(${idx});">ย้าย ${mon.name} เข้าทีมปัจจุบัน</button>` : ''}`;
-  modal.style.display = 'flex';
+    ${source === 'box' ? `<button type="button" class="gba-item-btn primary" onclick="closeMonZoomModal();swapBoxWithParty(${idx});">ย้าย ${escapeHtml(mon.name)} เข้าทีมปัจจุบัน</button>` : ''}`;
+  modal.style.display = 'flex'; body.scrollTop=0;
   setPokemonSpriteWithFallback(document.getElementById('monZoomAnimSprite'), mon.evolutionFormData?.pokemonId || mon.id, false, !!mon.isShiny);
 }
 
@@ -37346,6 +37385,7 @@ function advanceStoryStageAfterWin() {
   const reg = BATTLE_REGIONS[battleState.regionIdx % BATTLE_REGIONS.length];
   let rewardMsg = '';
   battleState.wins++;
+  dailyProgress('win');
   battleState.winsTowardHeal++;
   if (battleState.winsTowardHeal >= 5) {
     battleState.winsTowardHeal = 0;
@@ -37423,13 +37463,18 @@ function advanceStoryStageAfterWin() {
   return rewardMsg;
 }
 
-function equipHeldItem(itemId) {
-  const mon = getActiveMon();
+function equipHeldItem(itemId, targetPartyIdx=battleState.activePartyIdx) {
+  if(window.PokemonPvP?.isActiveMatch())return;
+  const mon=battleState.party[targetPartyIdx];
+  const meta=MART_CATALOG.find(x=>x.id===itemId);
+  if(!meta || (targetedItem(meta) && targetReason(meta,targetPartyIdx))) return;
+  if(!meta.held) return;
   if (!mon || !battleState.bag[itemId] || battleState.bag[itemId] <= 0) return;
   if (mon.heldItem) {
     battleState.bag[mon.heldItem] = (battleState.bag[mon.heldItem] || 0) + 1;
   }
   battleState.bag[itemId]--;
+  returnToBattleAfterBagAction();
   mon.heldItem = itemId;
   const itemMeta = MART_CATALOG.find(x => x.id === itemId);
   playBattleSfx('heal');
@@ -37449,8 +37494,11 @@ function unequipHeldItem(partyIdx) {
   syncBattleModeUI();
 }
 
-function useBagItem(itemId) {
-  const mon = getActiveMon();
+function useBagItem(itemId, targetPartyIdx=battleState.activePartyIdx) {
+  if(window.PokemonPvP?.isActiveMatch())return;
+  const mon=battleState.party[targetPartyIdx];
+  const meta=MART_CATALOG.find(x=>x.id===itemId);
+  if(!meta || (targetedItem(meta) && targetReason(meta,targetPartyIdx))) return;
   if (!mon || !battleState.bag[itemId] || battleState.bag[itemId] <= 0) return;
   const HP_HEALS = { potion: 30, freshWater: 50, sodaPop: 60, superPotion: 70, lemonade: 90, moomooMilk: 120, hyperPotion: 200, maxPotion: 9999, fullRestore: 9999 };
   const STATUS_CURES = { antidote: ['PSN', 'ติดพิษ'], burnHeal: ['BRN', 'ไฟไหม้'], paralyzeHeal: ['PAR', 'อัมพาต'], awakening: ['SLP', 'หลับ'], iceHeal: ['FRZ', 'แช่แข็ง'] };
@@ -37459,6 +37507,7 @@ function useBagItem(itemId) {
   if (HP_HEALS[itemId]) {
     const healAmt = HP_HEALS[itemId] >= 9999 ? mon.maxHp : HP_HEALS[itemId];
     battleState.bag[itemId]--;
+    returnToBattleAfterBagAction();
     mon.hp = Math.min(mon.maxHp, mon.hp + healAmt);
     if (itemId === 'fullRestore') {
       mon.status = null; mon.slpTurns = 0; mon.confused = false; mon.confuseTurns = 0;
@@ -37472,6 +37521,7 @@ function useBagItem(itemId) {
     const [code, thLabel] = STATUS_CURES[itemId];
     if (mon.status !== code) return;
     battleState.bag[itemId]--;
+    returnToBattleAfterBagAction();
     mon.status = null;
     if (code === 'SLP') mon.slpTurns = 0;
     playBattleSfx('heal');
@@ -37482,6 +37532,7 @@ function useBagItem(itemId) {
   } else if (itemId === 'fullHeal') {
     if (!mon.status && !mon.confused) return;
     battleState.bag[itemId]--;
+    returnToBattleAfterBagAction();
     mon.status = null;
     mon.slpTurns = 0;
     mon.confused = false;
@@ -37492,9 +37543,10 @@ function useBagItem(itemId) {
     saveBattleState();
     syncBattleModeUI();
   } else if (itemId === 'revive' || itemId === 'maxRevive') {
-    const fainted = battleState.party.find(m => m.hp <= 0);
+    const fainted = mon.hp<=0 ? mon : null;
     if (!fainted) return;
     battleState.bag[itemId]--;
+    returnToBattleAfterBagAction();
     ensureMonStats(fainted);
     fainted.hp = itemId === 'maxRevive' ? fainted.maxHp : Math.max(1, Math.round(fainted.maxHp * 0.5));
     fainted.status = null;
@@ -37505,6 +37557,7 @@ function useBagItem(itemId) {
     syncBattleModeUI();
   } else if (itemId === 'xAttack') {
     battleState.bag[itemId]--;
+    returnToBattleAfterBagAction();
     const r = changeStatStage(mon, 'atk', 1);
     changeStatStage(mon, 'spAtk', 1);
     playBattleSfx('heal');
@@ -37514,6 +37567,7 @@ function useBagItem(itemId) {
     syncBattleModeUI();
   } else if (itemId === 'xDefense') {
     battleState.bag[itemId]--;
+    returnToBattleAfterBagAction();
     const r = changeStatStage(mon, 'def', 1);
     changeStatStage(mon, 'spDef', 1);
     playBattleSfx('heal');
@@ -37523,6 +37577,7 @@ function useBagItem(itemId) {
     syncBattleModeUI();
   } else if (itemId === 'xSpeed') {
     battleState.bag[itemId]--;
+    returnToBattleAfterBagAction();
     const r = changeStatStage(mon, 'spd', 2);
     playBattleSfx('heal');
     spawnBattleVfx('player', 'bolt', `SPD +${r.level}`, false, true);
@@ -37531,6 +37586,7 @@ function useBagItem(itemId) {
     syncBattleModeUI();
   } else if (itemId === 'xAccuracy') {
     battleState.bag[itemId]--;
+    returnToBattleAfterBagAction();
     mon.accBoost = Math.min(40, (mon.accBoost || 0) + 20);
     playBattleSfx('heal');
     spawnBattleVfx('player', 'beam', `ACC +${mon.accBoost}%`, false, true);
@@ -37539,6 +37595,7 @@ function useBagItem(itemId) {
     syncBattleModeUI();
   } else if (itemId === 'direHit') {
     battleState.bag[itemId]--;
+    returnToBattleAfterBagAction();
     mon.nextCritGuaranteed = true;
     playBattleSfx('heal');
     spawnBattleVfx('player', 'bolt', 'CRIT READY!', false, true);
@@ -37550,6 +37607,7 @@ function useBagItem(itemId) {
     const mv = moves[mon.selectedMoveIdx || 0] || moves[0];
     if (!mv || mv.pp >= mv.maxPp) { setBattleDialog(`${mv ? mv.name : 'ท่านี้'} PP เต็มอยู่แล้ว`); return; }
     battleState.bag[itemId]--;
+    returnToBattleAfterBagAction();
     mv.pp = itemId === 'maxEther' ? mv.maxPp : Math.min(mv.maxPp, (mv.pp || 0) + 10);
     playBattleSfx('heal');
     spawnBattleVfx('player', 'beam', itemId === 'maxEther' ? 'MAX PP' : '+10 PP', false, true);
@@ -37560,6 +37618,7 @@ function useBagItem(itemId) {
     const moves = getMonMoves(mon);
     if (!moves.some(m => m.pp < m.maxPp)) { setBattleDialog(`${mon.name} PP เต็มทุกท่าอยู่แล้ว`); return; }
     battleState.bag[itemId]--;
+    returnToBattleAfterBagAction();
     moves.forEach(m => { m.pp = itemId === 'maxElixir' ? m.maxPp : Math.min(m.maxPp, (m.pp || 0) + 10); });
     playBattleSfx('heal');
     spawnBattleVfx('player', 'beam', 'PP RESTORED', false, true);
@@ -37572,6 +37631,7 @@ function useBagItem(itemId) {
     if (!mv) return;
     if ((mv.ppUpBonus || 0) >= 6) { setBattleDialog(`${mv.name} ใช้ PP Up เต็มขีดจำกัดแล้ว (+6)`); return; }
     battleState.bag[itemId]--;
+    returnToBattleAfterBagAction();
     mv.ppUpBonus = (mv.ppUpBonus || 0) + 2;
     mv.maxPp = (mv.maxPp || 15) + 2;
     mv.pp = Math.min(mv.maxPp, (mv.pp || 0) + 2);
@@ -37587,8 +37647,9 @@ function useBagItem(itemId) {
       return;
     }
     battleState.bag[itemId]--;
+    returnToBattleAfterBagAction();
     const need = Math.max(1, getBattleExpNeeded(mon.level) - (mon.exp || 0));
-    awardBattleExp(mon, need, battleState.activePartyIdx);
+    awardBattleExp(mon, need, targetPartyIdx);
     playBattleSfx('victory');
     playPokemonCry(mon.id);
     spawnBattleVfx('player', 'beam', `LV.${mon.level}!`, false, true);
@@ -37601,6 +37662,7 @@ function useBagItem(itemId) {
     if (!e || e.kind !== 'wild' || e.hp <= 0 || e.captured || _battleCatchInProgress) return;
     _battleCatchInProgress = e;
     battleState.bag[itemId]--;
+    returnToBattleAfterBagAction();
     const prob = getCatchProbability(itemId);
     const caught = itemId === 'masterball' ? true : (Math.random() < prob);
     const totalShakes = caught ? 3 : (1 + Math.floor(Math.random() * 3));
@@ -37796,6 +37858,7 @@ function useBagItem(itemId) {
           pokeballFx.after(stars);
           setTimeout(() => stars.remove(), 850);
         }
+        dailyProgress('catch');
         const wasNewPokedex = !battleState.caughtMap[e.id];
         battleState.caughtMap[e.id] = { id: e.id, name: e.name, type: e.type };
         markPokemonSeen(e.id, e.name, e.type);
@@ -37882,6 +37945,7 @@ function onBattleModeAnswer(isCorrect, question) {
   }
   if (!battleState.enemy || battleState.enemy.hp <= 0) spawnCurrentStageEnemy(false);
   recordPokemonQuizAnswer(isCorrect, question);
+  dailyProgress('study',isCorrect);
 
   const pSprite = document.getElementById('battlePlayerSprite');
   const eSprite = document.getElementById('battleEnemySprite');

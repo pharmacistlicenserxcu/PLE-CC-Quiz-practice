@@ -8,13 +8,14 @@ function canUsePokemonCloud(username) {
 }
 
 async function pokemonCloudRequest(action, fields) {
-  const endpoint = window.QUIZ_GAS_WEBAPP_URL;
+  const tower=action.startsWith('pvp_');
+  const endpoint=tower||action==='LeaderboardGet'?'https://script.google.com/macros/s/AKfycbwh3fMN9uktod1fgSlVXgposCMk5-baEwsXwg40q6Tlvf_D-Z7fkzvKA7h-eRacOgCv/exec':window.QUIZ_GAS_WEBAPP_URL;
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint || '')) {
     return { ok: false, code: 'unavailable' };
   }
-  const body = JSON.stringify({ action: 'pokemonCloud' + action, ...fields });
+  const body = JSON.stringify({ action: tower?action:'pokemonCloud' + action, ...fields });
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 9000);
+  const timeout = setTimeout(() => controller.abort(), tower?18000:9000);
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
@@ -332,7 +333,17 @@ async function writePokemonCloud(state) {
   state.working = true;
   state.status = 'saving';
   refreshPokemonCloudPanel();
+  // Send a compact public preview. The arena reconstructs stats from the persisted save.
+  let partySnapshot=[];
+  try {
+    const party=JSON.parse(save)?.party;
+    if(Array.isArray(party))partySnapshot=party.filter(Boolean).slice(0,6).map(m=>({
+      id:m.id,lv:m.level,shiny:!!m.isShiny,item:String(m.heldItem||'').slice(0,24),
+      moves:(Array.isArray(m.moves)?m.moves:[]).slice(0,4).map(v=>String(v?.name||v).slice(0,28))
+    }));
+  } catch (_) { /* The original save still goes through server validation. */ }
   const result = await pokemonCloudRequest('Write', {
+    partySnapshot,
     token: state.token, expectedRevision: state.revision, save
   });
   if (!pokemonCloudIsCurrent(state)) return;
@@ -528,8 +539,7 @@ async function writeQuizCloud(state = quizCloudSync, snapshot = null) {
   if (state.working) { state.pending = true; return { ok: false, code: 'saving' }; }
   state.working = true;
   state.pending = false;
-  const local = snapshot || JSON.parse(quizCloudLocalSnapshot());
-  const submitted = JSON.stringify(local);
+  const submitted = snapshot ? JSON.stringify(snapshot) : quizCloudLocalSnapshot();
   const result = await pokemonCloudRequest('QuizWrite', {
     username: state.username, token: state.token, displayName: state.displayName || currentUser.displayName,
     save: submitted
@@ -545,7 +555,7 @@ async function writeQuizCloud(state = quizCloudSync, snapshot = null) {
         applyQuizCloudSnapshot(combined);
       } catch (_) {}
     }
-    if (state.pending || JSON.stringify(JSON.parse(quizCloudLocalSnapshot())) !== submitted) scheduleQuizCloudWrite(state, 300);
+    if (state.pending || quizCloudLocalSnapshot() !== submitted) scheduleQuizCloudWrite(state, 300);
     return { ok: true, revision: state.revision };
   }
   state.error = result.code || 'unavailable';
@@ -569,3 +579,16 @@ document.addEventListener('visibilitychange', () => {
     if (quizCloudSync) startQuizCloudSync();
   } else { flushPokemonCloudSave(); flushQuizCloudSync(); }
 });
+
+const TowerCloud=(()=>{
+  function call(op,fields={}){
+    const login=pokemonCloudLogin();
+    if(!login)return Promise.resolve({ok:false,code:'sign_in'});
+    return pokemonCloudRequest('pvp_'+op,{...fields,build:window.QUIZ_BUILD_TIMESTAMP,token:login.token});
+  }
+  return {profile:()=>call('profile'),shop:item=>call('shop',{item}),
+    pvpCreateRoom:options=>call('room_create',options),pvpJoinRoom:code=>call('room_join',{code}),
+    pvpGetRoomState:code=>call('room_state',{code}),pvpSubmitTurn:turn=>call('room_submit_turn',turn),
+    pvpReportRanked:turn=>call('report_ranked',turn),ranked:(rival,track)=>call('ranked',{rival,track}),leave:code=>call('leave',{code})};
+})();
+
