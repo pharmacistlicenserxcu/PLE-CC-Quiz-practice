@@ -1,0 +1,98 @@
+{
+  "IP1": {
+    "file": "1XjvbFDi9A8EsA7bikQs0Bho8e75J0vEIXaCQ6zzJPLI",
+    "tabs": {
+      "IP-FORM": "IP-FORM Preform & Solid",
+      "IP-ENG": "IP-ENG HVAC · Water · Plant",
+      "IP-QC": "IP-QC QC & Validation",
+      "IP-GMP": "IP-GMP GMP & ACTD"
+    }
+  },
+  "PC1": {
+    "file": "1NbiMI9ugpxoLgZyAsrPRZMsd6nMG35mUrieOeT_94sY",
+    "tabs": {
+      "PC-IM": "PC-IM Internal Med",
+      "PC-AMB": "PC-AMB Ambulatory Care",
+      "PC-TDM": "PC-TDM TDM & EN-PN",
+      "PC-SRV": "PC-SRV ADR · DIS · HA"
+    }
+  },
+  "Y1": {
+    "file": "1Sku2KpJbmybFVAtmKFBQb_VNjFhYcxDQ81nDdVjpB2Q",
+    "tabs": {
+      "2301103": "2301103 Calculus I",
+      "2302161": "2302161 Gen Chem",
+      "2302162": "2302162 Chem Lab",
+      "2302236": "2302236 Phys Chem",
+      "2302263": "2302263 Org Chem I",
+      "2304116": "2304116 Physics",
+      "2603282": "2603282 Biostat",
+      "3300112": "3300112 IDG I",
+      "3315101": "3315101 Pharmacog I"
+    }
+  },
+  "Y2": {
+    "file": "1K6SpgCkdp79HUrZkIbtGqioSBfPcS9-2nOqGMOB7tSw",
+    "tabs": {
+      "2302264": "2302264 Org Chem II",
+      "3300113": "3300113 Microbio",
+      "3300230": "3300230 CellBio & Biochem",
+      "3300231": "3300231 Physio I",
+      "3300232": "3300232 Physio II",
+      "3300233": "3300233 Physio Lab I",
+      "3300234": "3300234 Physio Lab II",
+      "3300235": "3300235 Immunology",
+      "3300236": "3300236 Pharm Nutr",
+      "3300237": "3300237 DDD & Tox",
+      "3300242": "3300242 IDQ III",
+      "3300244": "3300244 IDG II",
+      "3300331": "3300331 IDT I",
+      "3300332": "3300332 IDT II",
+      "0295107": "0295107 Patient Safety"
+    }
+  },
+  "Y3": {
+    "file": "1TWXfgjRz4T5YtiE1Ix-kp6phxdjASEvaUhr9bT3mcoA",
+    "tabs": {
+      "3300238": "3300238 IDQ I",
+      "3300239": "3300239 IDQ II",
+      "3300240": "3300240 IDQ LAB I",
+      "3300241": "3300241 IDQ LAB II",
+      "3300243": "3300243 IDQ IV",
+      "3300333": "3300333 IDT III",
+      "3300334": "3300334 IDT IV",
+      "3300335": "3300335 IDT V",
+      "3300336": "3300336 IDG III",
+      "3300338": "3300338 IDQ V",
+      "3300340": "3300340 IDG IV"
+    }
+  },
+  "Y4": {
+    "file": "1_qinzWTM9DNkSsO-eCySxIC0mYQ1x_to2UnPKErVc-Q",
+    "tabs": {
+      "3300431": "3300431 IDQ VI",
+      "3300432": "3300432 IDQ VII",
+      "3300433": "3300433 IDT VI",
+      "3300434": "3300434 IDT VII",
+      "3300435": "3300435 IDG V",
+      "3300436": "3300436 IDG VI",
+      "3311501": "3311501 Ind Processing",
+      "3311502": "3311502 Ind Engineering",
+      "3312501": "3312501 Clin Skills",
+      "3312502": "3312502 Adv Pharm Serv",
+      "3312503": "3312503 PT I",
+      "3314553": "3314553 Med Nutr Ther",
+      "3315501": "3315501 Pharmacog II"
+    }
+  },
+  "Y5": {
+    "file": "1Z4qIUb9A7US8iR9wHglhBxPG-m9nt7EsPapbNgXLAJM",
+    "tabs": {
+      "3311401": "3311401 INT GMP",
+      "3311503": "3311503 Reg Tech Req",
+      "3312504": "3312504 PT II",
+      "3312505": "3312505 PT III",
+      "3314501": "3314501 Drug QC I"
+    }
+  }
+}

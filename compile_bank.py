@@ -1,0 +1,116 @@
+"""Compile one workbook. Never stage workbooks, reports or credentials."""
+import argparse
+import contextlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+import compile_offline_db as cc
+
+ROOT = Path(__file__).resolve().parent
+BANKS = json.loads((ROOT / 'quiz-banks.json').read_text('utf8'))
+HEADER = 'ลำดับ|สถานการณ์เคส / ข้อมูลผู้ป่วย|คำถาม|รูปถาม|ตัวเลือก 1|ตัวเลือก 2|ตัวเลือก 3|ตัวเลือก 4|ตัวเลือก 5|เฉลย (ตัวเลข 1-5)|คำอธิบายเฉลย|รูปเฉลย|หัวข้อโรคสภาฯ|หัวข้อย่อย|Product / Clinic|หมายเหตุ|ประเภทข้อสอบ|ปี / เลขชุด|Case ID (รหัสเคส)'.split('|')
+
+
+def parse(title, values):
+    if not values or values[0] != HEADER:
+        raise ValueError(f'{title}: invalid header in A2:S2')
+    rows = []
+    for i, row in enumerate(values[1:], 3):
+        v = [str(x).strip() for x in row] + [''] * (19 - len(row))
+        if not any(v[1:]) or v[2].startswith('[ย้ายไป'):
+            continue
+        loc = f'{title}::{i}'
+        if not v[2] or any(re.search(r'<[a-zA-Z!/]|^(?:javascript:|#REF!|#VALUE!)', x, re.I) for x in v):
+            raise ValueError(f'{loc}: check text or image URL')
+        for x in (v[3], v[11]):
+            if x and not re.fullmatch(r'https://[^\s"<>]+|images/[\w./-]+', x):
+                raise ValueError(f'{loc}: use an HTTPS image link')
+        with open(os.devnull, 'w') as sink, contextlib.redirect_stdout(sink):
+            choices, answer, refs = cc.build_image_choices(v[4:9], ['']*5, v[9], loc)
+        if not answer or not all(choices):
+            raise ValueError(f'{loc}: check choices and answer')
+        q = dict(id=loc, question=v[2], choices=choices, answer=answer,
+                 caseStem=v[1], questionImage=v[3], explanation=v[10],
+                 answerImage=v[11], topic=v[12], subtopic=v[13],
+                 examType=v[16], examYear=v[17], caseGroupId=v[18])
+        if any(refs):
+            q['choiceImages'] = refs
+        rows.append(q)
+    cc.post_process_cases({title: rows})
+    return [{k:v for k,v in q.items() if v} for q in rows]
+
+
+def compile_sheet(bank, course, check, root=ROOT):
+    config = BANKS[bank]
+    tabs = {k:v for k,v in config['tabs'].items()
+            if not course or course.casefold() in (k.casefold(), v.casefold())}
+    if not tabs:
+        raise ValueError('Unknown course. Use a course code or full tab title.')
+    api = cc.build('sheets', 'v4', credentials=cc.get_google_credentials())
+    ranges = ["'" + t.replace("'", "''") + "'!A2:S" for t in tabs.values()]
+    parts = api.spreadsheets().values().batchGet(
+        spreadsheetId=config['file'], ranges=ranges).execute(num_retries=3)['valueRanges']
+    path = root / 'data' / 'banks' / (bank + '.json')
+    data = json.loads(path.read_text('utf8')) if path.exists() else {}
+    if not data.keys() <= config['tabs'].keys():
+        raise ValueError('Unexpected course in output')
+    count = 0
+    for (code, title), part in zip(tabs.items(), parts, strict=True):
+        rows = parse(title, part.get('values', []))
+        if not rows and data.get(code):
+            raise ValueError(f'{code}: refusing to erase a non-empty course')
+        if rows:
+            data[code] = rows
+            count += len(rows)
+    print(f'{bank}: {len(tabs)} tabs checked, {count} questions in selection')
+    if not check and count:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix('.json.tmp')
+        tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), 'utf8')
+        tmp.replace(path)
+
+
+def compile_cc(course, check):
+    mode = 'all' if not course else ('track' if course.lower() in ('clinic','product','sap') else 'category')
+    with tempfile.TemporaryDirectory() as folder:
+        out = Path(folder)
+        db = 'quiz-data-offline.js'
+        if mode != 'all':
+            if not cc.load_existing_quiz_data(str(ROOT/db))[1]:
+                raise ValueError('No baseline for partial CC1 build')
+            shutil.copy2(ROOT/db, out/db)
+        shutil.copy2(ROOT/'sw.js', out/'sw.js')
+        result = subprocess.run([sys.executable, str(ROOT/'compile_offline_db.py'),
+                                 '--web-dir', folder, '--mode', mode, '--query='+course],
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if result.returncode or not (out/'battle-bank.json').exists():
+            raise RuntimeError('CC1 build failed. Check source, access or filter.')
+        rows = cc.load_existing_quiz_data(str(out/db))[1]
+        count = sum(map(len, rows.values()))
+        if not count:
+            raise ValueError('Empty CC1')
+        print(f'CC1: {count} questions after merge')
+        if not check:
+            for image in (out/'images').glob('qimg_*'):
+                (ROOT/'images').mkdir(exist_ok=True)
+                shutil.copy2(image, ROOT/'images'/image.name)
+            for name in (db, 'battle-bank.json', 'sw.js'):
+                shutil.copy2(out/name, ROOT/name)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--bank', choices=['CC1', *BANKS], required=True)
+    parser.add_argument('--course', default='', help='Code or tab name. CC1 accepts track or tab keyword.')
+    parser.add_argument('--check', action='store_true', help='Validate without saving')
+    args = parser.parse_args()
+    if args.bank == 'CC1':
+        compile_cc(args.course.strip(), args.check)
+    else:
+        compile_sheet(args.bank, args.course.strip(), args.check)
