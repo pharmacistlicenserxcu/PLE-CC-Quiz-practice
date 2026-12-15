@@ -18,11 +18,25 @@ HEADER = 'ลำดับ|สถานการณ์เคส / ข้อมู
 
 
 def parse(title, values):
-    if not values or values[0] != HEADER:
-        raise ValueError(f'{title}: invalid header in A2:S2')
+    new = HEADER.copy()
+    new[1], new[3] = 'รูปแบบ', 'คำตอบสั้น / ถูกผิด'
+    new.extend([HEADER[1], HEADER[3]])
+    hdr = [str(x).strip() for x in (values[0] if values else [])]
+    while hdr and not hdr[-1]:
+        hdr.pop()
+    mixed = bool(hdr and hdr == new)
+    if not mixed and hdr != HEADER:
+        raise ValueError(f'{title}: invalid header in row 2')
     rows = []
     for i, row in enumerate(values[1:], 3):
         v = [str(x).strip() for x in row] + [''] * (19 - len(row))
+        kind = key = ''
+        if mixed:
+            v += [''] * (21 - len(v))
+            kind, key = v[1], v[3]
+            v[1], v[3] = v[19:21]
+            if not any(v[1:]) and (key or kind.lower() not in ('', 'mcq')):
+                raise ValueError(f'{title}:{i}: missing question')
         if not any(v[1:]) or v[2].startswith('[ย้ายไป'):
             continue
         loc = f'{title}::{i}'
@@ -32,10 +46,10 @@ def parse(title, values):
             if x and not re.fullmatch(r'https://[^\s"<>]+|images/[\w./-]+', x):
                 raise ValueError(f'{loc}: use an HTTPS image link')
         with open(os.devnull, 'w') as sink, contextlib.redirect_stdout(sink):
-            choices, answer, refs = cc.build_image_choices(v[4:9], ['']*5, v[9], loc)
-        if not answer or not all(choices):
+            choices, answer, refs, fields = cc.parse_response(kind, key, v[4:9], ['']*5, v[9], loc)
+        if not fields and (not answer or not all(choices)):
             raise ValueError(f'{loc}: check choices and answer')
-        q = dict(id=loc, question=v[2], choices=choices, answer=answer,
+        q = dict(**fields, id=loc, question=v[2], choices=choices, answer=answer,
                  caseStem=v[1], questionImage=v[3], explanation=v[10],
                  answerImage=v[11], topic=v[12], subtopic=v[13],
                  examType=v[16], examYear=v[17], caseGroupId=v[18])
@@ -43,7 +57,7 @@ def parse(title, values):
             q['choiceImages'] = refs
         rows.append(q)
     cc.post_process_cases({title: rows})
-    return [{k:v for k,v in q.items() if v} for q in rows]
+    return [{k:v for k,v in q.items() if v or k in ('choices', 'answer')} for q in rows]
 
 
 def compile_sheet(bank, course, check, root=ROOT):
@@ -53,7 +67,7 @@ def compile_sheet(bank, course, check, root=ROOT):
     if not tabs:
         raise ValueError('Unknown course. Use a course code or full tab title.')
     api = cc.build('sheets', 'v4', credentials=cc.get_google_credentials())
-    ranges = ["'" + t.replace("'", "''") + "'!A2:S" for t in tabs.values()]
+    ranges = ["'" + t.replace("'", "''") + "'!A2:U" for t in tabs.values()]
     parts = api.spreadsheets().values().batchGet(
         spreadsheetId=config['file'], ranges=ranges).execute(num_retries=3)['valueRanges']
     path = root / 'data' / 'banks' / (bank + '.json')

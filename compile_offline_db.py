@@ -246,10 +246,43 @@ def build_choices_and_answer(raw_choices, raw_answer, location):
     return choices, answer
 
 
-def format_explanation(raw_explanation, choices, answer):
+def parse_response(kind, key, options, images, mc_key, location):
+    """B and D are only interpreted on sheets with the new headers."""
+    form = re.sub(r'[ _/-]', '', str(kind or '').casefold())
+    key = '' if key is None else str(key).strip()
+    if form in ('', 'mcq'):
+        if key:
+            raise ValueError(f'{location}: MCQ uses J, clear D or choose B')
+        return (*build_image_choices(options, images, mc_key, location), {})
+    if any(('' if x is None else str(x)).strip() for x in [*options, *images, mc_key]):
+        raise ValueError(f'{location}: non-MCQ uses D only, clear E:J')
+    if form in ('truefalse', 'trueorfalse', 'tf', 'ถูกผิด'):
+        normalized = key.casefold()
+        if normalized in ('true', 't', 'ถูก', 'จริง', '1', 'yes', 'ใช่'):
+            answer = 1
+        elif normalized in ('false', 'f', 'ผิด', 'เท็จ', '0', 'no', 'ไม่ใช่'):
+            answer = 2
+        else:
+            raise ValueError(f'{location}: D must be TRUE or FALSE')
+        return ['ถูก', 'ผิด'], answer, [], {'questionType': 'tf'}
+    if form in ('shortanswer', 'short', 'sa', 'ตอบสั้น', 'คำตอบสั้น'):
+        accepted = list(dict.fromkeys(x.strip() for x in key.split('|') if x.strip()))
+        if not accepted or any(len(x) > 500 or re.search(r'<[a-zA-Z!/]|^#(?:REF!|VALUE!)', x) for x in accepted):
+            raise ValueError(f'{location}: invalid short answer in D')
+        return [], 0, [], {'questionType': 'short', 'acceptedAnswers': accepted}
+    raise ValueError(f'{location}: unknown format in B')
+
+
+def format_explanation(raw_explanation, choices, answer, fields=None):
     cleaned = clean_text_advanced(raw_explanation)
     if cleaned:
         return cleaned.replace('\n', '<br>')
+    q_type = (fields or {}).get('questionType')
+    if q_type == 'short':
+        accepted = (fields or {}).get('acceptedAnswers') or []
+        return ('✅ คำตอบที่ถูกต้อง: ' + ' / '.join(accepted)) if accepted else ''
+    if q_type == 'tf' and answer in (1, 2):
+        return f'✅ คำตอบที่ถูกต้อง: {choices[answer - 1]}'
     if not answer:
         return ''
     return f'✅ คำตอบที่ถูกต้อง: ข้อ {CHOICE_LETTERS[answer - 1]}. {choices[answer - 1]}'
@@ -644,6 +677,10 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
         topic_col, subtopic_col, track_col = 13, 14, 15
         note_col, type_col, year_col, case_col = 16, 17, 18, 19
 
+        mixed = (
+            str(ws.cell(2, 2).value or '').strip() == 'รูปแบบ'
+            and str(ws.cell(2, 4).value or '').strip() == 'คำตอบสั้น / ถูกผิด'
+        )
         for r in (1, 2):
             for c in range(1, max(20, ws.max_column + 1)):
                 v = str(ws.cell(row=r, column=c).value or '').strip()
@@ -690,11 +727,12 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
                 if re.match(r'^=(?:_xlfn\.)?IMAGE\(', str(formula), re.I):
                     value = formula
                 raw_choices.append(value)
-            choices, ans_num, choice_images = build_image_choices(
+            choices, ans_num, choice_images, fields = parse_response(
+                ws.cell(r, 2).value if mixed else '', ws.cell(r, 4).value if mixed else '',
                 raw_choices, [images_map.get((sname, r, c - 1)) for c in choice_cols],
                 ws.cell(row=r, column=ans_col).value, f'{sname}:{r}',
             )
-            raw_exp = format_explanation(ws.cell(row=r, column=exp_col).value, choices, ans_num)
+            raw_exp = format_explanation(ws.cell(row=r, column=exp_col).value, choices, ans_num, fields)
 
             topic = str(ws.cell(row=r, column=topic_col).value or '').strip()
             subtopic = str(ws.cell(row=r, column=subtopic_col).value or '').strip()
@@ -732,6 +770,7 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
                 'choices': choices,
                 **({'choiceImages': choice_images} if any(choice_images) else {}),
                 'answer': ans_num,
+                **fields,
                 'explanation': raw_exp,
                 'answerImage': img_a,
                 'note': note,
@@ -999,11 +1038,12 @@ def main():
             elif 'case' in h_text or 'รหัสเคส' in h_text or 'เคส' in h_text: col_map['case_id'] = h_idx
             elif 'ปลายทาง' in h_text or 'หมวดวิชา/ชีต' in h_text or 'หมวดวิชา' in h_text: col_map['category_tag'] = h_idx
 
+        mixed = len(header_row) >= 4 and header_row[1] == 'รูปแบบ' and header_row[3] == 'คำตอบสั้น / ถูกผิด'
         data_rows = rows[1:]
 
         for idx, r in enumerate(data_rows):
             row_num = idx + 3
-            needed_cols = max(19, max(col_map.values()) + 1)
+            needed_cols = max(21 if mixed else 19, max(col_map.values()) + 1)
             while len(r) < needed_cols:
                 r.append('')
 
@@ -1107,12 +1147,13 @@ def main():
                              if col_map[field] not in choice_cols and (s_name, row_num, col_map[field]) in images_map), '')
             q_img = q_img or embedded_at('q_img', 'q_text', 'case_ctx', 'q_num')
             ans_img = ans_img or embedded_at('ans_img', 'exp', 'ans')
-            choices, ans_num, choice_images = build_image_choices(
+            choices, ans_num, choice_images, fields = parse_response(
+                r[1] if mixed else '', r[3] if mixed else '',
                 [c1_raw, c2_raw, c3_raw, c4_raw, c5_raw],
                 [images_map.get((s_name, row_num, c)) for c in choice_cols],
                 ans_raw, f'{s_name}:{row_num}',
             )
-            exp_html = format_explanation(exp_raw, choices, ans_num)
+            exp_html = format_explanation(exp_raw, choices, ans_num, fields)
             item_no = int(q_num_raw) if q_num_raw.isdigit() else len(offline_questions.get(target_sheet, [])) + 1
 
             # Direct 1:1 fidelity from Google Sheet (Col P: ประเภทข้อสอบ, Col Q: ปีที่ออกข้อสอบ)
@@ -1136,6 +1177,7 @@ def main():
                 'choices': choices,
                 **({'choiceImages': choice_images} if any(choice_images) else {}),
                 'answer': ans_num,
+                **fields,
                 'explanation': exp_html,
                 'answerImage': ans_img,
                 'note': strip_internal_tags(note_raw).strip().replace('\n', '<br>'),
