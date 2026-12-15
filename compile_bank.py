@@ -113,4 +113,12 @@ if __name__ == '__main__':
     if args.bank == 'CC1':
         compile_cc(args.course.strip(), args.check)
     else:
-        compile_sheet(args.bank, args.course.strip(), args.check)
+        try:
+            compile_sheet(args.bank, args.course.strip(), args.check)
+        except Exception as exc:
+            if os.getenv('GITHUB_ACTIONS'):
+                status = getattr(exc, 'status_code', '')
+                print(f'::error::{args.bank} {type(exc).__name__} {status} ' +
+                      (str(exc) if type(exc) is ValueError else 'Check Sheets access and credentials'))
+                sys.exit(1)
+            raise

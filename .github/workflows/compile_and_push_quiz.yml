@@ -53,9 +53,23 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python -c "import compile_bank" || { echo "::error::Python imports failed"; exit 1; }
+          if [[ "$BANK" != CC1 || -n "$COURSE" ]]; then
+            if [[ -z "$GCP_SA_KEY" ]]; then
+              echo "::error::Missing GCP_SA_KEY for private workbooks"
+              exit 1
+            fi
+            if ! python -c 'import os,json;json.loads(os.environ["GCP_SA_KEY"])' 2>/dev/null; then
+              if ! python -c 'import os,json,base64;json.loads(base64.b64decode(os.environ["GCP_SA_KEY"]))' 2>/dev/null; then
+                echo "::error::GCP_SA_KEY must be service account JSON or base64 JSON"
+                exit 1
+              fi
+              export GCP_SA_KEY="$(printf %s "$GCP_SA_KEY" | base64 -d)"
+            fi
+          fi
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             for b in IP1 PC1 Y1 Y2 Y3 Y4 Y5 CC1; do
-              python compile_bank.py --bank "$b" --check | tee -a "$GITHUB_STEP_SUMMARY"
+              python compile_bank.py --bank "$b" --check | tee -a "$GITHUB_STEP_SUMMARY" || { echo "::error::Check failed for $b"; exit 1; }
             done
           else
             flags=(--check)
