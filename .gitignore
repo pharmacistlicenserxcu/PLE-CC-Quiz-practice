@@ -1,5 +1,6 @@
 # Scratch and archive
 _archive_scratch/
+dist/
 __pycache__/
 *.pyc
 
@@ -9,3 +10,5 @@ Thumbs.db
 ~$*
 .vscode/
 .idea/
+desktop.ini
+Desktop.ini

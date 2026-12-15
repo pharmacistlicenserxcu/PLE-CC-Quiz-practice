@@ -32,10 +32,10 @@ def parse(title, values):
         v = [str(x).strip() for x in row] + [''] * (19 - len(row))
         kind = key = ''
         if mixed:
-            v += [''] * (21 - len(v))
-            kind, key = v[1], v[3]
-            v[1], v[3] = v[19:21]
-            if not any(v[1:]) and (key or kind.lower() not in ('', 'mcq')):
+            v += [''] * (21-len(v))
+            kind,key = v[1],v[3]
+            v[1],v[3] = v[19:21]
+            if not any(v[1:]) and (key or kind.lower() not in ('','mcq')):
                 raise ValueError(f'{title}:{i}: missing question')
         if not any(v[1:]) or v[2].startswith('[ย้ายไป'):
             continue
@@ -57,7 +57,13 @@ def parse(title, values):
             q['choiceImages'] = refs
         rows.append(q)
     cc.post_process_cases({title: rows})
-    return [{k:v for k,v in q.items() if v or k in ('choices', 'answer')} for q in rows]
+    return [{k:v for k,v in q.items() if v or k in ('choices','answer')} for q in rows]
+
+
+def assert_cloudflare_size(path):
+    size = path.stat().st_size
+    if size >= cc.CLOUDFLARE_SAFE_FILE_BYTES:
+        raise ValueError(f'{path.name} exceeds Cloudflare 24 MiB limit ({size / (1024 * 1024):.2f} MiB)')
 
 
 def compile_sheet(bank, course, check, root=ROOT):
@@ -82,11 +88,15 @@ def compile_sheet(bank, course, check, root=ROOT):
         if rows:
             data[code] = rows
             count += len(rows)
+    payload = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
+    payload_bytes = len(payload.encode('utf-8'))
+    if payload_bytes >= cc.CLOUDFLARE_SAFE_FILE_BYTES:
+        raise ValueError(f'{bank}.json exceeds Cloudflare 24 MiB limit ({payload_bytes / (1024 * 1024):.2f} MiB)')
     print(f'{bank}: {len(tabs)} tabs checked, {count} questions in selection')
     if not check and count:
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix('.json.tmp')
-        tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), 'utf8')
+        tmp.write_text(payload, 'utf8')
         tmp.replace(path)
 
 
@@ -99,6 +109,9 @@ def compile_cc(course, check):
             if not cc.load_existing_quiz_data(str(ROOT/db))[1]:
                 raise ValueError('No baseline for partial CC1 build')
             shutil.copy2(ROOT/db, out/db)
+            src_cc1 = ROOT / 'data' / 'cc1'
+            if src_cc1.is_dir():
+                shutil.copytree(src_cc1, out / 'data' / 'cc1', dirs_exist_ok=True)
         shutil.copy2(ROOT/'sw.js', out/'sw.js')
         result = subprocess.run([sys.executable, str(ROOT/'compile_offline_db.py'),
                                  '--web-dir', folder, '--mode', mode, '--query='+course],
@@ -109,11 +122,26 @@ def compile_cc(course, check):
         count = sum(map(len, rows.values()))
         if not count:
             raise ValueError('Empty CC1')
-        print(f'CC1: {count} questions after merge')
+        assert_cloudflare_size(out / db)
+        assert_cloudflare_size(out / 'battle-bank.json')
+        out_cc1 = out / 'data' / 'cc1'
+        chunk_files = sorted(out_cc1.glob('*.js')) if out_cc1.is_dir() else []
+        for chunk_file in chunk_files:
+            assert_cloudflare_size(chunk_file)
+        max_mb = max((f.stat().st_size for f in chunk_files), default=0) / (1024 * 1024)
+        print(f'CC1: {count} questions after merge ({len(chunk_files)} chunks, max {max_mb:.2f} MiB)')
         if not check:
             for image in (out/'images').glob('qimg_*'):
                 (ROOT/'images').mkdir(exist_ok=True)
                 shutil.copy2(image, ROOT/'images'/image.name)
+            dst_cc1 = ROOT / 'data' / 'cc1'
+            dst_cc1.mkdir(parents=True, exist_ok=True)
+            keep_names = {f.name for f in chunk_files}
+            for old in dst_cc1.glob('*.js'):
+                if old.name not in keep_names:
+                    old.unlink()
+            for chunk_file in chunk_files:
+                shutil.copy2(chunk_file, dst_cc1 / chunk_file.name)
             for name in (db, 'battle-bank.json', 'sw.js'):
                 shutil.copy2(out/name, ROOT/name)
 

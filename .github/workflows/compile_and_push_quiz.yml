@@ -24,7 +24,7 @@ permissions:
   contents: read
 jobs:
   compile:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/v2-cloudflare'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           persist-credentials: ${{ inputs.publish || false }}
       - uses: actions/setup-python@v5
         with:
@@ -76,6 +76,14 @@ jobs:
             if [[ "$PUBLISH" == true ]]; then flags=(); fi
             python compile_bank.py --bank "$BANK" --course="$COURSE" "${flags[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Validate Cloudflare dist bundle
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f scripts/build_cloudflare_dist.py ]]; then
+            python scripts/build_cloudflare_dist.py | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Publish selected output only
         if: github.event_name == 'workflow_dispatch' && inputs.publish
         shell: bash
@@ -83,6 +91,7 @@ jobs:
           set -euo pipefail
           if [[ "$BANK" == CC1 ]]; then
             git add -- quiz-data-offline.js battle-bank.json sw.js
+            if [[ -d data/cc1 ]]; then git add -A -- data/cc1; fi
             if compgen -G 'images/qimg_*' > /dev/null; then git add -- images/qimg_*; fi
           elif [[ -f "data/banks/$BANK.json" ]]; then
             git add -f -- "data/banks/$BANK.json"
@@ -91,4 +100,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "Compile $BANK for $GITHUB_ACTOR" -m 'Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>'
-          git push origin HEAD:main
+          git push origin HEAD:${{ github.ref_name }}

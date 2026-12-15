@@ -5,7 +5,8 @@
  */
 
 const ANNOUNCEMENTS_SHEET_NAME = 'Announcements';
-const ANNOUNCEMENTS_CACHE_KEY = 'ple_announcements_public_v2';
+const ANNOUNCEMENTS_CACHE_KEY = 'ple_announcements_public_v3_';
+const ANN_BANKS = ['CC1', 'IP1', 'PC1', 'RxCU POI'];
 const ANNOUNCEMENTS_DRIVE_FOLDER = 'PLE_Announcement_Images';
 const ANNOUNCEMENTS_HEADERS = [
   'id',
@@ -21,7 +22,8 @@ const ANNOUNCEMENTS_HEADERS = [
   'start_at',
   'end_at',
   'updated_by',
-  'updated_at'
+  'updated_at',
+  'bank'
 ];
 
 function isCloudAdminUsername_(username) {
@@ -52,7 +54,7 @@ function verifyAnnouncementAdmin_(data) {
 
 function clearAnnouncementsCache_() {
   try {
-    CacheService.getScriptCache().remove(ANNOUNCEMENTS_CACHE_KEY);
+    CacheService.getScriptCache().removeAll(ANN_BANKS.map(bank => ANNOUNCEMENTS_CACHE_KEY + bank));
   } catch (_) {}
 }
 
@@ -64,6 +66,7 @@ function isSafeAnnouncementImageUrl_(url) {
 
 function seedDefaultBlessingAnnouncement_(sheet) {
   if (!sheet || sheet.getLastRow() > 1) return;
+  installAnnouncementBank_(sheet);
   const nowIso = '2026-12-12T16:35:00.000Z';
   const bodyHtml = '[RICH]\n<p>ทุกชั่วโมงที่คุณนั่งทบทวน ทุกข้อสอบที่คุณลองผิดลองถูก และทุกครั้งที่คุณไม่ยอมแพ้แม้จะเหนื่อยแค่ไหน สิ่งเหล่านั้นไม่เคยสูญเปล่าเลย คลังข้อสอบนี้ถูกสร้างขึ้นมาเพื่อให้เดินไปเคียงข้างคุณ ไม่ว่าวันนี้คุณจะรู้สึกพร้อมแล้ว หรือยังรู้สึกว่าเหลืออะไรต้องเก็บอีกมาก ขอให้ค่อยๆ เดินไปทีละข้อ ทีละเรื่อง และใจดีกับตัวเองให้มากๆ นะ</p><p>ขอให้ทุกความทุ่มเทตอบแทนคุณด้วยความสำเร็จและขอให้พวกเราทุกคนได้ยิ้มกว้างๆ กับการที่จะได้บอกว่า <strong style="color:#0f766e;">"สอบใบประกอบผ่านแล้ว :D"</strong></p><p style="color:#475569; margin-bottom:0;">ด้วยรักและเป็นกำลังใจให้เสมอ<br><strong>จาก โครงการเตรียมความพร้อมสอบใบประกอบวิชาชีพ</strong></p>';
   sheet.appendRow([
@@ -80,13 +83,23 @@ function seedDefaultBlessingAnnouncement_(sheet) {
     '',
     '',
     'โครงการเตรียมความพร้อมสอบใบประกอบวิชาชีพ',
-    nowIso
+    nowIso,
+    'CC1'
   ]);
+}
+
+function installAnnouncementBank_(sheet) {
+  const header = sheet.getRange(1, 15);
+  if (header.getValue() && header.getValue() !== 'bank') throw new Error('Announcements column O already in use');
+  header.setValue('bank');
+  sheet.getRange(2, 15, sheet.getMaxRows()-1, 1).setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(ANN_BANKS, true).setAllowInvalid(false).build());
 }
 
 function ensureAnnouncementsSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(ANNOUNCEMENTS_SHEET_NAME);
+  if (sheet && sheet.getLastRow() > 0 && sheet.getRange(1,15).getValue() !== 'bank') installAnnouncementBank_(sheet);
   if (!sheet) {
     sheet = ss.insertSheet(ANNOUNCEMENTS_SHEET_NAME);
     sheet.getRange(1, 1, 1, ANNOUNCEMENTS_HEADERS.length).setValues([ANNOUNCEMENTS_HEADERS]);
@@ -167,6 +180,7 @@ function readAllAnnouncementRows_() {
       end_at: normalizeAnnouncementIso_(r[11]),
       updated_by: String(r[12] || '').trim(),
       updated_at: normalizeAnnouncementIso_(r[13]),
+      bank: String(r[14] || '').trim() || 'CC1',
       _row: i + 2
     });
   }
@@ -187,10 +201,13 @@ function isAnnouncementVisibleNow_(item, nowMs) {
   return true;
 }
 
-function handleAnnouncementsGet_() {
+function handleAnnouncementsGet_(requestedBank) {
+  const bank = String(requestedBank || 'CC1').trim();
+  if (!ANN_BANKS.includes(bank)) return {success:false, error:'Invalid bank'};
+  const key = ANNOUNCEMENTS_CACHE_KEY + bank;
   const cache = CacheService.getScriptCache();
   try {
-    const hit = cache.get(ANNOUNCEMENTS_CACHE_KEY);
+    const hit = cache.get(key);
     if (hit) {
       const parsed = JSON.parse(hit);
       if (parsed && Array.isArray(parsed.announcements)) {
@@ -208,13 +225,15 @@ function handleAnnouncementsGet_() {
   } catch (_) {}
 
   const nowMs = Date.now();
-  const allRows = readAllAnnouncementRows_();
+  ensureAnnouncementsSheet_();
+  const allRows = readAllAnnouncementRows_().filter(item => item.bank === bank);
   const knownIds = allRows.map(item => String(item.id || '').trim()).filter(Boolean);
   const visible = allRows
     .filter(item => isAnnouncementVisibleNow_(item, nowMs))
     .map(item => ({
       id: item.id,
       version: item.version,
+      bank: item.bank,
       category: item.category,
       title: item.title,
       image_url: item.image_url,
@@ -230,7 +249,7 @@ function handleAnnouncementsGet_() {
     }));
 
   try {
-    cache.put(ANNOUNCEMENTS_CACHE_KEY, JSON.stringify({ announcements: visible, knownIds: knownIds }), 60);
+    cache.put(key, JSON.stringify({ announcements: visible, knownIds: knownIds }), 60);
   } catch (_) {}
 
   return { success: true, cached: false, announcements: visible, knownIds: knownIds };
@@ -339,13 +358,16 @@ function handleAnnouncementsPost_(data) {
 
       const rawId = String(data.id || '').trim();
       const existingRow = rawId ? findAnnouncementRowById_(sheet, rawId) : 0;
+      const previousBank = existingRow >= 2 ? String(sheet.getRange(existingRow, 15).getValue() || 'CC1').trim() : 'CC1';
+      const bank = data.bank == null ? previousBank : String(data.bank).trim();
+      if (!ANN_BANKS.includes(bank)) return {success:false, error:'กรุณาเลือกคลังประกาศ'};
       let oldVersion = 1;
       if (existingRow >= 2) {
         oldVersion = Math.max(1, parseInt(sheet.getRange(existingRow, 2).getValue(), 10) || 1);
       }
 
       const id = existingRow >= 2 ? rawId : (rawId || ('ann_' + Date.now() + '_' + Utilities.getUuid().slice(0, 6)));
-      const bump = data.bumpVersion === true || data.bumpVersion === 'true';
+      const bump = previousBank !== bank || data.bumpVersion === true || data.bumpVersion === 'true';
       const version = existingRow >= 2
         ? (bump ? oldVersion + 1 : Math.max(1, parseInt(data.version, 10) || oldVersion))
         : Math.max(1, parseInt(data.version, 10) || 1);
@@ -372,7 +394,8 @@ function handleAnnouncementsPost_(data) {
         startAt,
         endAt,
         auth.username,
-        nowIso
+        nowIso,
+        bank
       ];
 
       const targetRow = existingRow >= 2 ? existingRow : sheet.getLastRow() + 1;
@@ -385,6 +408,7 @@ function handleAnnouncementsPost_(data) {
         announcement: {
           id: id,
           version: version,
+          bank: bank,
           category: category,
           title: title,
           image_url: imageUrl,

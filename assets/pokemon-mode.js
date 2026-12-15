@@ -1301,7 +1301,7 @@ async function claimDaily(id,day){
   if(!task||task.claimed||task.count!==task.goal) return;
   if(!navigator.onLine||!s||!pokemonCloudIsCurrent(s)||pokemonCloudLogin()?.owner!==s.owner) return info('กรุณาเข้าสู่ระบบและเชื่อมต่ออินเทอร์เน็ต');
   const meta=pokemonCloudMeta(s.key);
-  if(s.working||s.status!=='ready'||!Number.isInteger(s.revision)||meta?.owner!==s.owner||meta.revision!==s.revision) return info('รอซิงก์ Cloud แล้วลองใหม่');
+  if(s.working||s.status!=='ready'||!Number.isInteger(s.revision)||meta?.owner!==s.owner||meta.revision!==s.revision) return info('กรุณาลองอีกครั้ง');
   // The reward and claimed flag share one revision-checked Apps Script write.
   // Do not credit the local wallet before the server accepts that revision.
   const raw=saveBattleState(true);

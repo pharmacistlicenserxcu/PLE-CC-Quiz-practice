@@ -399,7 +399,7 @@ function pokemonCloudPanelContent() {
   const saved = state.savedAt ? new Date(state.savedAt).toLocaleString('th-TH', {
     timeZone: 'Asia/Bangkok', dateStyle: 'medium', timeStyle: 'medium'
   }) : '';
-  if (state.status === 'offline') return '<p>' + (saved ? 'บันทึกออนไลน์ล่าสุด ' + saved + ' · ' : '') + 'รอซิงก์</p>';
+  if (state.status === 'offline') return saved ? '<p>บันทึกออนไลน์ล่าสุด ' + saved + '</p>' : '';
   if (state.status === 'loading') return '<p>กำลังโหลดเซฟออนไลน์…</p>';
   if (state.status === 'invalid') return '<p>ซิงก์เซฟไม่ได้ · เก็บเซฟในเครื่องไว้แล้ว</p>';
   if (state.status === 'local_storage') return '<p>โหลดเซฟออนไลน์ลงเครื่องไม่สำเร็จ</p>';
@@ -584,11 +584,11 @@ const TowerCloud=(()=>{
   function call(op,fields={}){
     const login=pokemonCloudLogin();
     if(!login)return Promise.resolve({ok:false,code:'sign_in'});
-    return pokemonCloudRequest('pvp_'+op,{...fields,build:window.QUIZ_BUILD_TIMESTAMP,token:login.token});
+    return pokemonCloudRequest('pvp_'+op,{build:window.QUIZ_BUILD_TIMESTAMP,...fields,token:login.token});
   }
   return {profile:()=>call('profile'),shop:item=>call('shop',{item}),
     pvpCreateRoom:options=>call('room_create',options),pvpJoinRoom:code=>call('room_join',{code}),
     pvpGetRoomState:code=>call('room_state',{code}),pvpSubmitTurn:turn=>call('room_submit_turn',turn),
-    pvpReportRanked:turn=>call('report_ranked',turn),ranked:(rival,track)=>call('ranked',{rival,track}),leave:code=>call('leave',{code})};
+    pvpReportRanked:turn=>call('report_ranked',turn),ranked:(rival,track,scope)=>call('ranked',{rival,track,...scope}),leave:code=>call('leave',{code})};
 })();
 

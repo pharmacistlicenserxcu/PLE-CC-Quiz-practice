@@ -29,6 +29,7 @@ import urllib.request
 import zipfile
 import posixpath
 import hashlib
+import shutil
 
 sys.stdout.reconfigure(encoding='utf-8')
 
@@ -79,29 +80,81 @@ def get_google_credentials():
         
     raise FileNotFoundError(f"Could not find credentials in GCP_SA_KEY/COMPILE_AND_PUSH or at {CREDS_FILE}")
 
-def load_existing_quiz_data(output_js_path):
-    """Parse existing categories and questions from quiz-data-offline.js for smart merge."""
+CLOUDFLARE_MAX_FILE_BYTES = 25 * 1024 * 1024
+CLOUDFLARE_SAFE_FILE_BYTES = 24 * 1024 * 1024
+CC1_CHUNK_TARGET_BYTES = 3_500_000
+CC1_CHUNK_REL_DIR = 'data/cc1'
+
+
+def load_existing_quiz_snapshot(output_js_path):
+    """Parse existing categories, questions, order, and metadata from quiz-data-offline.js (monolithic or chunked)."""
     if not os.path.exists(output_js_path):
-        return [], {}
+        return [], {}, None, None, None
     with open(output_js_path, encoding='utf-8') as f:
         content = f.read()
 
     def read_assignment(name):
-        match = re.search(r'^' + re.escape(name) + r'\s*=\s*', content, re.MULTILINE)
+        match = re.search(r'^\s*(?:const|let|var|window\.)?' + re.escape(name) + r'\s*=\s*', content, re.MULTILINE)
         return json.JSONDecoder().raw_decode(content, match.end())[0] if match else None
 
+    def hydrate_rows(rows):
+        for question in rows:
+            question.setdefault('topic', question.get('category', ''))
+            question.setdefault('caseStem', question.get('caseContext', ''))
+        return rows
+
     categories = read_assignment('window.QUIZ_OFFLINE_CATEGORIES')
-    encoded = read_assignment('const packedQuizQuestions')
-    if encoded is not None:
-        questions = {name: json.loads(base64.b64decode(rows).decode('cp874')) for name, rows in encoded.items()}
-        for rows in questions.values():
-            for question in rows:
-                question.setdefault('topic', question.get('category', ''))
-                question.setdefault('caseStem', question.get('caseContext', ''))
+    timestamp = read_assignment('window.QUIZ_BUILD_TIMESTAMP')
+    source_label = read_assignment('window.QUIZ_BUILD_SOURCE')
+    flat_indices = read_assignment('const flatIndices')
+    chunk_urls = read_assignment('window.QUIZ_OFFLINE_CHUNKS')
+
+    if isinstance(chunk_urls, list):
+        base_dir = os.path.dirname(os.path.abspath(output_js_path))
+        category_order = read_assignment('const categoryOrder')
+        questions = {}
+        for chunk_url in chunk_urls:
+            rel_path = str(chunk_url).split('?', 1)[0].lstrip('./')
+            chunk_path = os.path.join(base_dir, rel_path.replace('/', os.sep))
+            if not os.path.exists(chunk_path):
+                raise FileNotFoundError(f'Missing CC1 chunk file: {chunk_path}')
+            with open(chunk_path, encoding='utf-8') as cf:
+                chunk_text = cf.read()
+            m = re.match(r'^window\.__QUIZ_CC1_CHUNK__\(\s*\d+\s*,\s*(.*)\);\s*$', chunk_text, re.DOTALL)
+            if not m:
+                raise ValueError(f'Invalid chunk format in {chunk_path}')
+            for cat_name, packed_b64 in json.loads(m.group(1)):
+                rows = hydrate_rows(json.loads(base64.b64decode(packed_b64).decode('cp874')))
+                questions.setdefault(cat_name, []).extend(rows)
+        if isinstance(category_order, list):
+            ordered = {}
+            for cat_name in category_order:
+                ordered[cat_name] = questions.pop(cat_name, [])
+            ordered.update(questions)
+            questions = ordered
     else:
-        questions = read_assignment('window.QUIZ_OFFLINE_QUESTIONS')
+        encoded = read_assignment('const packedQuizQuestions')
+        if encoded is not None:
+            questions = {
+                name: hydrate_rows(json.loads(base64.b64decode(rows).decode('cp874')))
+                for name, rows in encoded.items()
+            }
+        else:
+            questions = read_assignment('window.QUIZ_OFFLINE_QUESTIONS')
+
     if not isinstance(categories, list) or not isinstance(questions, dict):
         raise ValueError(f'Unable to read existing database: {output_js_path}')
+
+    flat_all = [q for rows in questions.values() for q in rows]
+    flat_order = None
+    if isinstance(flat_indices, list):
+        flat_order = [flat_all[idx]['id'] for idx in flat_indices]
+    return categories, questions, flat_order, timestamp, source_label
+
+
+def load_existing_quiz_data(output_js_path):
+    """Parse existing categories and questions from quiz-data-offline.js for smart merge."""
+    categories, questions, _, _, _ = load_existing_quiz_snapshot(output_js_path)
     return categories, questions
 
 
@@ -146,8 +199,8 @@ def write_battle_bank_manifest(output_dir, timestamp, flat_questions):
         os.replace(temp_bank, bank_path)
 
 
-def write_offline_quiz_data(output_js, categories, questions, source_label, flat_order=None):
-    """Write a single losslessly packed copy of the records and restore the legacy globals."""
+def write_offline_quiz_data(output_js, categories, questions, source_label, flat_order=None, timestamp_override=None):
+    """Write Cloudflare-safe chunked CC1 data files and a compact async loader in quiz-data-offline.js."""
     def compact_json(value):
         return json.dumps(value, ensure_ascii=False, separators=(',', ':'))
 
@@ -166,7 +219,15 @@ def write_offline_quiz_data(output_js, categories, questions, source_label, flat
                       lambda m: json.dumps(m[0], ensure_ascii=True)[1:-1], compact_json(compact_rows))
         return base64.b64encode(text.encode('cp874')).decode('ascii')
 
-    timestamp = time_str()
+    def pack_category_segments(name, rows):
+        packed = pack_rows(rows)
+        if len(packed) <= CC1_CHUNK_TARGET_BYTES or len(rows) <= 1:
+            return [(name, packed)]
+        mid = len(rows) // 2
+        return pack_category_segments(name, rows[:mid]) + pack_category_segments(name, rows[mid:])
+
+    timestamp = timestamp_override or time_str()
+    category_order = list(questions.keys())
     flat_all = [q for rows in questions.values() for q in rows]
     total = len(flat_all)
     indexed_ids = {q['id']: index for index, q in enumerate(flat_all)}
@@ -174,12 +235,71 @@ def write_offline_quiz_data(output_js, categories, questions, source_label, flat
     if flat_indices is not None and all(index == requested for index, requested in enumerate(flat_indices)):
         flat_indices = None
     ordered_db = [flat_all[index] for index in flat_indices] if flat_indices is not None else flat_all
+
+    cat_track_map = {
+        c['name']: c.get('track', '')
+        for c in categories
+        if isinstance(c, dict) and c.get('name')
+    }
+    track_buckets = {'clinic': [], 'product': [], 'sap': [], 'other': []}
+    for cat_name, rows in questions.items():
+        track_name = cat_track_map.get(cat_name) or get_track_for_sheet(cat_name)
+        slug = {'Clinic': 'clinic', 'Product': 'product', 'SAP': 'sap'}.get(track_name, 'other')
+        track_buckets[slug].extend(pack_category_segments(cat_name, rows))
+
+    chunk_specs = []
+    for slug in ('clinic', 'product', 'sap', 'other'):
+        segments = track_buckets[slug]
+        if not segments:
+            continue
+        part_num = 1
+        current = []
+        current_bytes = 64
+        for seg_name, seg_b64 in segments:
+            seg_bytes = len(compact_json([seg_name, seg_b64]).encode('utf-8')) + 1
+            if current and current_bytes + seg_bytes > CC1_CHUNK_TARGET_BYTES:
+                chunk_specs.append((f'{slug}-{part_num:02d}.js', current))
+                part_num += 1
+                current = [[seg_name, seg_b64]]
+                current_bytes = 64 + seg_bytes
+            else:
+                current.append([seg_name, seg_b64])
+                current_bytes += seg_bytes
+        if current:
+            chunk_specs.append((f'{slug}-{part_num:02d}.js', current))
+
     output_dir = os.path.dirname(os.path.abspath(output_js))
-    with tempfile.TemporaryDirectory(dir=output_dir, prefix='quiz-data-') as temp_dir:
-        temp_js = os.path.join(temp_dir, 'quiz-data-offline.js')
-        with open(temp_js, 'w', encoding='utf-8', newline='\n') as f:
-            f.write(f'''/** PLE-CC Quiz Practice - Offline Database (v2.2 Compact)
- * Total Questions: {total} across {len(categories)} Categories
+    data_dir = os.path.join(output_dir, 'data')
+    os.makedirs(data_dir, exist_ok=True)
+    cc1_dir = os.path.join(output_dir, 'data', 'cc1')
+
+    chunk_urls = []
+    with tempfile.TemporaryDirectory(dir=data_dir, prefix='cc1-chunks-') as temp_chunks_dir:
+        written_files = []
+        for idx, (filename, entries) in enumerate(chunk_specs):
+            chunk_text = f'window.__QUIZ_CC1_CHUNK__({idx},{compact_json(entries)});\n'
+            chunk_bytes = chunk_text.encode('utf-8')
+            if len(chunk_bytes) >= CLOUDFLARE_SAFE_FILE_BYTES:
+                raise ValueError(
+                    f'Chunk {filename} exceeds Cloudflare safe limit: {len(chunk_bytes) / (1024 * 1024):.2f} MiB'
+                )
+            chunk_hash = hashlib.sha256(chunk_bytes).hexdigest()[:8]
+            temp_chunk = os.path.join(temp_chunks_dir, filename)
+            with open(temp_chunk, 'wb') as cf:
+                cf.write(chunk_bytes)
+            written_files.append((filename, temp_chunk))
+            chunk_urls.append(f'{CC1_CHUNK_REL_DIR}/{filename}?h={chunk_hash}')
+
+        os.makedirs(cc1_dir, exist_ok=True)
+        keep_names = {fname for fname, _ in written_files}
+        for existing in os.listdir(cc1_dir):
+            if existing.endswith('.js') and existing not in keep_names:
+                os.remove(os.path.join(cc1_dir, existing))
+        for filename, temp_chunk in written_files:
+            os.replace(temp_chunk, os.path.join(cc1_dir, filename))
+
+    loader_body = f'''/** PLE-CC Quiz Practice - Offline Database (v2.3 Cloudflare Chunked)
+ * Total Questions: {total} across {len(categories)} Categories ({len(chunk_urls)} chunks)
  * Build Timestamp: {timestamp} (UTC+7)
  * Build Source: {source_label}
  */
@@ -190,31 +310,105 @@ window.QUIZ_BUILD_TIMESTAMP = {json.dumps(timestamp)};
 window.QUIZ_BUILD_SOURCE = {json.dumps(source_label)};
 window.QUIZ_TOTAL_QUESTIONS = {total};
 window.QUIZ_OFFLINE_CATEGORIES = {compact_json(categories)};
+window.QUIZ_OFFLINE_CHUNKS = {compact_json(chunk_urls)};
+window.QUIZ_OFFLINE_LOADED = false;
+window.QUIZ_OFFLINE_ERROR = null;
+window.QUIZ_OFFLINE_QUESTIONS = {{}};
+window.QUIZ_OFFLINE_DB = [];
 
 (() => {{
-const packedQuizQuestions = {{
-''')
-            f.write(',\n'.join(f'{compact_json(name)}:"{pack_rows(rows)}"' for name, rows in questions.items()))
-            f.write('\n};\n')
-            f.write(f'const flatIndices = {compact_json(flat_indices)};\n')
-            f.write('''
-  const decoder = new TextDecoder('windows-874');
-  const entries = Object.entries(packedQuizQuestions).map(([name, packed]) => {
-    const binary = atob(packed);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-    const rows = JSON.parse(decoder.decode(bytes));
-    for (const q of rows) {
-      q.topic ??= q.category || '';
-      q.caseStem ??= q.caseContext || '';
-    }
-    return [name, rows];
-  });
-  window.QUIZ_OFFLINE_QUESTIONS = Object.fromEntries(entries);
-  const flat = Object.values(window.QUIZ_OFFLINE_QUESTIONS).flat();
-  window.QUIZ_OFFLINE_DB = flatIndices ? flatIndices.map(index => flat[index]) : flat;
-})();
-''')
+  const categoryOrder = {compact_json(category_order)};
+  const flatIndices = {compact_json(flat_indices)};
+  const chunks = window.QUIZ_OFFLINE_CHUNKS || [];
+  const received = new Array(chunks.length);
+  let loaded = 0;
+  let settled = false;
+  let resolveReady, rejectReady;
+  window.QUIZ_OFFLINE_READY = new Promise((resolve, reject) => {{
+    resolveReady = resolve;
+    rejectReady = reject;
+  }});
+
+  function finalize() {{
+    const decoder = new TextDecoder('windows-874');
+    const byCat = Object.create(null);
+    for (let idx = 0; idx < received.length; idx++) {{
+      const entries = received[idx] || [];
+      for (const [name, packed] of entries) {{
+        const binary = atob(packed);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        const rows = JSON.parse(decoder.decode(bytes));
+        for (const q of rows) {{
+          q.topic ??= q.category || '';
+          q.caseStem ??= q.caseContext || '';
+        }}
+        if (byCat[name]) {{
+          for (const q of rows) byCat[name].push(q);
+        }} else {{
+          byCat[name] = rows;
+        }}
+      }}
+    }}
+    window.QUIZ_OFFLINE_QUESTIONS = Object.fromEntries(
+      categoryOrder.map(name => [name, byCat[name] || []])
+    );
+    const flat = Object.values(window.QUIZ_OFFLINE_QUESTIONS).flat();
+    window.QUIZ_OFFLINE_DB = flatIndices ? flatIndices.map(index => flat[index]) : flat;
+    window.QUIZ_OFFLINE_LOADED = true;
+    settled = true;
+    resolveReady(window.QUIZ_OFFLINE_DB);
+    window.dispatchEvent(new CustomEvent('quiz-offline-ready', {{
+      detail: {{ total: window.QUIZ_OFFLINE_DB.length }}
+    }}));
+  }}
+
+  if (!chunks.length) {{
+    finalize();
+    return;
+  }}
+
+  window.__QUIZ_CC1_CHUNK__ = (idx, entries) => {{
+    if (settled || idx < 0 || idx >= chunks.length) return;
+    if (received[idx] === undefined) loaded += 1;
+    received[idx] = entries;
+    if (loaded === chunks.length) finalize();
+  }};
+
+  const parent = document.head || document.documentElement;
+  const isFileProto = typeof location !== 'undefined' && location.protocol === 'file:';
+  const scriptBase = (document.currentScript && document.currentScript.src) || (typeof location !== 'undefined' ? location.href : '');
+  const loadChunk = (url, attempt) => {{
+    const s = document.createElement('script');
+    s.async = true;
+    const rawRel = isFileProto ? url.split('?')[0] : url;
+    const resolved = scriptBase ? new URL(rawRel, scriptBase).href : rawRel;
+    s.src = attempt > 0 && !isFileProto ? `${{resolved}}${{resolved.includes('?') ? '&' : '?'}}_r=${{attempt}}` : resolved;
+    s.onerror = () => {{
+      s.remove();
+      if (attempt < 1 && !isFileProto) {{
+        loadChunk(url, attempt + 1);
+      }} else if (!settled) {{
+        settled = true;
+        const err = new Error(`Failed to load offline quiz chunk: ${{rawRel}}`);
+        window.QUIZ_OFFLINE_ERROR = err.message;
+        rejectReady(err);
+      }}
+    }};
+    parent.appendChild(s);
+  }};
+  for (const url of chunks) loadChunk(url, 0);
+}})();
+'''
+    loader_bytes = loader_body.encode('utf-8')
+    if len(loader_bytes) >= CLOUDFLARE_SAFE_FILE_BYTES:
+        raise ValueError(
+            f'Loader quiz-data-offline.js exceeds Cloudflare safe limit: {len(loader_bytes) / (1024 * 1024):.2f} MiB'
+        )
+    with tempfile.TemporaryDirectory(dir=output_dir, prefix='quiz-data-') as temp_dir:
+        temp_js = os.path.join(temp_dir, 'quiz-data-offline.js')
+        with open(temp_js, 'wb') as f:
+            f.write(loader_bytes)
         os.replace(temp_js, output_js)
     write_battle_bank_manifest(output_dir, timestamp, ordered_db)
 
@@ -456,11 +650,13 @@ def bump_service_worker_cache(sw_path):
     try:
         with open(sw_path, 'r', encoding='utf-8') as f:
             content = f.read()
-        m = re.search(r"const\s+CACHE_NAME\s*=\s*['\"]ple-cc-quiz-practice-v(\d+)['\"];", content)
+        m = re.search(r"const\s+CACHE_NAME\s*=\s*['\"]ple-cc-quiz-practice-v(\d+(?:\.\d+)*)['\"];", content)
         if m:
-            curr_v = int(m.group(1))
-            new_v = curr_v + 1
-            new_content = content[:m.start(1)] + str(new_v) + content[m.end(1):]
+            curr_v = m.group(1)
+            parts = curr_v.split('.')
+            parts[-1] = str(int(parts[-1]) + 1)
+            new_v = '.'.join(parts)
+            new_content = content[:m.start(1)] + new_v + content[m.end(1):]
             with open(sw_path, 'w', encoding='utf-8') as f:
                 f.write(new_content)
             print(f"  ⚡ Service Worker cache bumped: v{curr_v} -> v{new_v}")
@@ -843,6 +1039,8 @@ def main():
                         help='Explicitly allow compiling from local excel without downloading from Google Sheets')
     parser.add_argument('--no-sw-bump', action='store_true',
                         help='Do not bump Service Worker cache version')
+    parser.add_argument('--repack', action='store_true',
+                        help='Repack existing quiz-data-offline.js into Cloudflare-safe chunks without downloading Google Sheets')
     args = parser.parse_args()
 
     mode = args.mode
@@ -851,6 +1049,25 @@ def main():
     output_js = os.path.join(web_dir, 'quiz-data-offline.js')
     sw_js = os.path.join(web_dir, 'sw.js')
     images_dir = os.path.join(web_dir, 'images')
+
+    if args.repack:
+        cats, qs, flat_order, orig_ts, orig_source = load_existing_quiz_snapshot(output_js)
+        write_offline_quiz_data(
+            output_js,
+            cats,
+            qs,
+            orig_source or 'Repacked Offline DB',
+            flat_order=flat_order,
+            timestamp_override=orig_ts,
+        )
+        if not args.no_sw_bump:
+            bump_service_worker_cache(sw_js)
+        cc1_dir = os.path.join(web_dir, CC1_CHUNK_REL_DIR)
+        chunk_files = sorted(f for f in os.listdir(cc1_dir) if f.endswith('.js')) if os.path.isdir(cc1_dir) else []
+        max_mb = max((os.path.getsize(os.path.join(cc1_dir, f)) for f in chunk_files), default=0) / (1024 * 1024)
+        total_qs = sum(len(v) for v in qs.values())
+        print(f"Repacked {total_qs} questions across {len(cats)} categories into {len(chunk_files)} chunks (max {max_mb:.2f} MiB)")
+        return
 
     print("=" * 65)
     print("  📝 PLE-CC Quiz Practice -- Offline Database Compiler (v2.1 Pro)")

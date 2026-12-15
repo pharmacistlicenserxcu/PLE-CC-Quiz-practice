@@ -12,7 +12,7 @@ async function liveCall(action,data={}){
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ple-live:'+owner));
   const ownerId='live_'+Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
   const r=await fetch(edge,{method:'POST',headers:{apikey:publicKey,Authorization:'Bearer '+publicKey,'Content-Type':'application/json'},
-    body:JSON.stringify({action,ownerId,build:window.QUIZ_BUILD_TIMESTAMP||'',trainerName:battleState.trainerName||'Trainer',trainerAvatar:battleState.trainerAvatar,...data}),
+    body:JSON.stringify({action,ownerId,build:catalog?.base||window.QUIZ_BUILD_TIMESTAMP||'',trainerName:battleState.trainerName||'Trainer',trainerAvatar:battleState.trainerAvatar,...data}),
     signal:AbortSignal.timeout(12000)});
   return r.json();
 }
@@ -23,20 +23,74 @@ function roster(){
       moves:getMonMoves(structuredClone(m)).slice(0,4).map(v=>[v.name,v.type,v.power])};
   });
 }
-function pool(track){
-  const ids=[];
-  (window.QUIZ_OFFLINE_DB||[]).forEach((q,i)=>{
-    if(q?.question&&!q.questionImage&&!q.caseGroupId&&!q.caseContext&&(track==='ALL'||track===q.track)&&
-      Array.isArray(q.choices)&&q.choices.length>=2&&q.choices.length<=5&&q.choices.every(c=>typeof c==='string'&&c.trim())&&
-      Number.isInteger(+q.answer)&&+q.answer>0&&+q.answer<=q.choices.length)ids.push(String(i));
-  });
-  for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
-  return ids.slice(0,60);
+let selection=['CC','ALL','ALL','ALL'], catalog, catalogPromise, pendingRival;
+function loadCatalog(){
+  if(!catalogPromise)catalogPromise=Promise.all([
+    window.StudyHub?.ensureManifest?.(),
+    fetch('data/pvp.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('bank');return r.json()})
+  ]).then(([,data])=>{
+    catalog=data;
+    catalog.questions=Object.entries(data.rows).map(([id,row])=>({id,row}));
+  }).catch(err=>{catalogPromise=null;throw err});
+  return catalogPromise;
+}
+function battleQuestion(id){
+  const r=catalog?.rows[id];
+  return r && {question:r[0],choices:r[1],track:r[2]==='CC'?r[3]:r[2]==='CLASSROOM'?'ปี '+r[3].slice(1):r[2]+'1',category:r[6]};
+}
+function matching(level=4){
+  return catalog.questions.filter(({row})=>selection.slice(0,level).every((x,i)=>x==='ALL'||x===row[i+2]));
+}
+const scopeIds=['twTopTag','twTrack','twCourse','twTopic'];
+function pvpScopeMarkup(){
+  return '<div class="tw-pvp-scope-bar">'+scopeIds.map((id,i)=>
+    '<label id="'+id+'Wrap"><span></span><select id="'+id+'"></select></label>').join('')+
+    '<div class="tw-pvp-scope-hint" id="twScopeHint" role="status"></div></div>';
+}
+function bindPvpScope(){
+  const tags=window.StudyHub.getTopTags();
+  function render(){
+    const tag=tags.find(t=>t.id===selection[0])||tags[0];
+    selection[0]=tag.id;
+    const cc=tag.id==='CC', years=tag.id==='CLASSROOM';
+    const cats=years?[1,2,3,4,5].map(n=>({id:'Y'+n,name:'ปี '+n,courses:tag.categories.flatMap(c=>c.courses).filter(c=>c.year==='Y'+n)})):tag.categories;
+    const put=(i,title,list,all,show=true)=>{
+      const el=$('#'+scopeIds[i]);
+      el.parentElement.hidden=!show;
+      el.previousElementSibling.textContent=(i+1)+'. '+title;
+      if(all)list=[['ALL',all],...list];
+      el.replaceChildren(...list.map(([value,name])=>new Option(name,value)));
+      if(!list.some(([v])=>v===selection[i]))selection[i]=list[0][0];
+      el.value=selection[i];
+      el.onchange=()=>{selection[i]=el.value;selection.fill('ALL',i+1);render()};
+    };
+    put(0,'คลังข้อสอบ (Top Tag)',tags.map(t=>[t.id,t.label]));
+    put(1,years?'ชั้นปี':'หมวดย่อย',cats.map(c=>[c.id,cc?c.id:c.name]),years?'ทุกปี':'ทุกหมวด');
+    const cat=cats.find(c=>c.id===selection[1]);
+    const unique=(n,col)=>[...new Set(matching(n).map(x=>x.row[col]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'th',{numeric:true})).map(x=>[x,x]);
+    const courses=cc?unique(2,4):(cat?.courses||[]).map(c=>[c.code,c.short+' · '+c.code]);
+    put(2,cc?'เรื่อง (เลือกได้)':'วิชา (เลือกได้)',courses,cc?'ทุกเรื่อง':'ทุกวิชา',!!cat&&courses.length>0);
+    const topics=unique(3,5);
+    put(3,'หัวข้อย่อย (เลือกได้)',topics,'ทุกหัวข้อ',selection[2]!=='ALL'&&topics.length>0);
+    const count=matching().length;
+    const hint=$('#twScopeHint');
+    hint.textContent=count?'สุ่มจาก '+count.toLocaleString('th-TH')+' ข้อ · เลือกทั้งหมดได้ทุกขั้นหลังเลือกคลัง':'ยังไม่มีข้อที่ใช้ดวลได้ในกลุ่มนี้';
+    hint.classList.toggle('warn',!count);
+  }
+  render();
+}
+function scopeRequest(){
+  const [topTag,track,course,topic]=selection;
+  return {topTag,track,course,topic,build:topTag==='CC'&&course==='ALL'?catalog.base:catalog.build};
+}
+function scopeText(scope,track){
+  if(!scope)return track;
+  return scope.map((v,i)=>i===0?({CC:'CC1',IP:'IP1',PC:'PC1',CLASSROOM:'RxCU POI'}[v]||v):v).filter(x=>x!=='ALL').join(' · ');
 }
 function listRows(data){
   listing=data;
   const rooms=data.openRooms.filter(x=>x.mode==='lobby'&&!x.isMine);
-  const html=rooms.map(x=>`<div class="live-row"><img src="${esc(TRAINER_SPRITE(x.hostAvatar))}" alt=""><div><b>${esc(x.hostName)} · ${Number(x.hostElo)} ELO</b><small>${esc(x.track)} · ${+x.teamSize}v${+x.teamSize} · ${x.flatLv50?'Lv.50':'เลเวลจริง'}</small></div><button data-act="join" data-val="${esc(x.code)}">เข้าร่วมดวล</button></div>`).join('')||'<small>ยังไม่มีห้องเปิด สร้างห้องแล้วรอเพื่อนเข้าร่วมได้เลย</small>';
+  const html=rooms.map(x=>`<div class="live-row"><img src="${esc(TRAINER_SPRITE(x.hostAvatar))}" alt=""><div><b>${esc(x.hostName)} · ${Number(x.hostElo)} ELO</b><small>${esc(scopeText(x.scope,x.track))} · ${+x.teamSize}v${+x.teamSize} · ${x.flatLv50?'Lv.50':'เลเวลจริง'}</small></div><button data-act="join" data-val="${esc(x.code)}">เข้าร่วมดวล</button></div>`).join('')||'<small>ยังไม่มีห้องเปิด สร้างห้องแล้วรอเพื่อนเข้าร่วมได้เลย</small>';
   if($('#openRooms').innerHTML!==html)$('#openRooms').innerHTML=html;
   $('#resumeLive').hidden=!data.activeRoomCode;
 }
@@ -58,29 +112,31 @@ function lobby(data){
   const p=data.rating;
   frame(`<div class="tw-score"><div><small>LIVE</small><strong>${rank(p.elo)}</strong></div><div><small>ELO</small><strong>${+p.elo}</strong></div><div><small>ชนะ / แพ้</small><strong>${+p.wins} / ${+p.losses}</strong></div><div><small>คะแนนสด</small><strong>${+p.bp} BP</strong></div></div>
   <button id="resumeLive" data-act="resumeLive" class="tw-primary" hidden>กลับเข้าห้องที่เล่นอยู่</button>
-  <div class="live-options"><select id="twTrack" aria-label="ชุดข้อสอบ"><option value="ALL">ทุกสาย</option><option>Clinic</option><option>Product</option><option>SAP</option></select><select id="twSize" aria-label="ขนาดทีม"><option value="3">3 vs 3 · Draft</option><option value="6">6 vs 6</option></select><label><input id="twFlat" type="checkbox" checked> Lv.50</label></div>
+  ${pvpScopeMarkup()}<div class="live-options"><select id="twSize" aria-label="ขนาดทีม"><option value="3">3 vs 3 · Draft</option><option value="6">6 vs 6</option></select><label><input id="twFlat" type="checkbox" checked> Lv.50</label></div>
   <div class="tw-pair"><article class="tw-ranked"><small>ทีมลงสนาม</small><div class="tower-party">${battleState.party.filter(Boolean).slice(0,6).map(m=>icon({id:m.id,shiny:m.isShiny})).join('')}</div><p><span id="draftHint"></span></p><button class="tw-primary" data-act="auto">ค้นหาคู่แข่งอัตโนมัติ</button></article>
   <article><h3>ดวลกับเพื่อน</h3><div class="tw-line"><input id="twCode" aria-label="รหัสห้อง" maxlength="6" placeholder="รหัส 6 ตัว"><button data-act="join">เข้าร่วม</button></div><button data-act="private">＋ สร้างห้องส่วนตัว</button></article></div>
   <article><div class="tw-line"><h3>ห้องเปิด</h3><button data-act="lobby">＋ สร้างห้องเปิด</button></div><div id="openRooms"></div></article>
 <button data-act="legacy">Ghost AI · ประวัติและร้าน BP แยกจากดวลสด</button>`,'LIVE ARENA');
   const size=$('#twSize');
   size.onchange=()=>$('#draftHint').textContent=+size.value===3?'จัดทีมที่ PC Box ได้ถึง 6 ตัว · จับคู่แล้วผลัดกันเลือก 3 ตัว ตาละ 15 วิ':'ใช้ทีมปัจจุบันสูงสุด 6 ตัว · เข้าสู้ทันที';
-  size.onchange();listRows(data);monitor();
+  bindPvpScope();size.onchange();listRows(data);monitor();
 }
 function refresh(){live=true;stop();run(()=>liveCall('lobby_list'))}
 function enter(mode,val){
   if(listing?.activeRoomCode)return notice('กลับเข้าห้องเดิมแล้วออกก่อนเริ่มเกมใหม่');
   const code=val||$('#twCode').value.trim().toUpperCase();
   if(mode==='join'&&!/^[A-Z0-9]{6}$/.test(code))return notice('กรอกรหัสห้อง 6 ตัว');
-  const track=$('#twTrack').value,team=roster(),questionPool=pool(track);
+  const scope=scopeRequest();
+  if(mode!=='join'&&!matching().length)return notice('ยังไม่มีข้อสอบสำหรับการดวลในกลุ่มนี้');
+  const team=roster();
   if(mode!=='join'&&+$('#twSize').value===3&&team.length<3)return notice('จัดทีมอย่างน้อย 3 ตัวใน PC Box ก่อนดราฟต์');
-  if(!team.length||!questionPool.length)return notice('ทีมผู้เล่นหรือคลังข้อสอบยังไม่พร้อม');
+  if(!team.length)return notice('ทีมผู้เล่นหรือคลังข้อสอบยังไม่พร้อม');
   stop();notice('กำลังเชื่อมต่อสนาม…');
   run(()=>liveCall(mode==='auto'?'matchmaking_join':mode==='join'?'room_join':'room_create',
-    {mode,code,team,questionPool,track,draft:mode==='join'||+$('#twSize').value===3,teamSize:+$('#twSize').value,flatLv50:$('#twFlat').checked}));
+    {mode,code,team,...(mode==='join'?{scopeBuild:catalog.build}:scope),draft:mode==='join'||+$('#twSize').value===3,teamSize:+$('#twSize').value,flatLv50:$('#twFlat').checked}));
 }
 
-const msg={not_your_turn:'เปลี่ยนตาเลือกแล้ว กำลังอัปเดต…',invalid:'เลือกตัวนี้ไม่ได้',sign_in:'กรุณาเข้าสู่ระบบด้วยบัญชีผู้เล่น',busy:'กำลังซิงก์ ลองใหม่อีกครั้ง',room:'ไม่พบห้องหรือห้องหมดอายุ',full:'ห้องหรือกระเป๋าเต็มแล้ว',active:'มีห้องค้างอยู่ กดเล่นต่อก่อน',team:'บันทึกทีมขึ้น Cloud ก่อนดวล',bank:'คลังข้อสอบต่างรุ่น กรุณาอัปเดตเกม',points:'BP ไม่พอ',opponent:'ยังไม่พบคู่แข่ง',invalid:'คำสั่งไม่ถูกต้อง',early:'รอเริ่มเทิร์นก่อน'};
+const msg={not_your_turn:'เปลี่ยนตาเลือกแล้ว กำลังอัปเดต…',invalid:'เลือกตัวนี้ไม่ได้',sign_in:'กรุณาเข้าสู่ระบบด้วยบัญชีผู้เล่น',busy:'กรุณาลองอีกครั้ง',room:'ไม่พบห้องหรือห้องหมดอายุ',full:'ห้องหรือกระเป๋าเต็มแล้ว',active:'มีห้องค้างอยู่ กดเล่นต่อก่อน',team:'บันทึกทีมขึ้น Cloud ก่อนดวล',bank:'คลังข้อสอบต่างรุ่น กรุณาอัปเดตเกม',points:'BP ไม่พอ',opponent:'ยังไม่พบคู่แข่ง',invalid:'คำสั่งไม่ถูกต้อง',early:'รอเริ่มเทิร์นก่อน'};
 function stop(){watch++;clearTimeout(poll);clearInterval(tick)}
 function notice(t){if($('.tw-message'))$('.tw-message').textContent=t}
 function isActiveMatch(){return !!(dlg?.open&&room&&room.status!=='finished')}
@@ -114,7 +170,7 @@ function hub(){
   frame(`<div class="tw-score">${[['ระดับ',rank(p.elo)],['ELO',p.elo],['ชนะ / แพ้',p.wins+' / '+p.losses],['เหรียญ',p.bp+' BP']].map(([a,b])=>`<div><small>${a}</small><strong>${b}</strong></div>`).join('')}</div>
   <button data-act="refresh">← กลับดวลสด · Live Lobby</button><nav>${[['play','สนามประลอง'],['logs','ป้องกันทีม'],['shop','ร้าน BP']].map(([k,t])=>`<button data-act="${k}" aria-pressed="${tab===k}">${t}${k==='logs'&&p.logs.length?' · '+p.logs.length:''}</button>`).join('')}</nav>
   ${p.resume?`<button class="tw-primary" data-act="resume">กลับเข้าห้อง ${esc(p.resume)}</button>`:''}
-  ${tab==='play'?`<label>ชุดข้อสอบ <select id="twTrack"><option value="ALL">ทุกสาย</option><option>Clinic</option><option>Product</option><option>SAP</option></select></label>
+  ${tab==='play'?`${pvpScopeMarkup()}
   <div class="tw-pair"><article class="tw-ranked"><small>Ghost AI</small><h3>สู้กับทีมเพื่อน</h3><p>AI คุมทีมเพื่อนที่มี ELO ใกล้กัน ท้าดวลได้ตลอดวัน</p><b>สูงสุด 6 ตัว · Lv.50</b><button class="tw-primary" data-act="match">เริ่มดวล Ghost AI</button></article>
   <article><h3>ดวลสดกับผู้เล่น</h3><button data-act="refresh">เข้าล็อบบี้</button></article></div>
   <p>ใช้ตัวแรกตามลำดับทีม · เลือกท่า 15 วิ · ตอบโจทย์ไม่เกิน 30 วิ · ชนะ +25 BP แพ้เมื่อเล่นจนจบ +8 BP · ไม่เสีย HP ในด่านปกติ</p>`:
@@ -124,6 +180,7 @@ function hub(){
     return `<article>${pokemonMenuIcon(item.slug)}<b>${esc(item.name)}</b><small>มี ${battleState.bag[id]||0} ชิ้น</small><button data-act="buy" data-val="${id}" ${p.bp<price||battleState.bag[id]>=99||p.pending?'disabled':''}>แลก ${price} BP</button></article>`;
   }).join('')}</div>`}
   ${p.pending?'<button data-act="deliver">รับของที่ค้างส่งเข้ากระเป๋า</button>':''}`);
+  if(tab==='play')bindPvpScope();
   if(tab==='logs')dot(p,true);
 }
 async function run(fn){
@@ -150,7 +207,7 @@ async function run(fn){
     notice(e.message||'เชื่อมต่อไม่สำเร็จ');
   }finally{if(session===epoch){busy=false;dlg?.removeAttribute('aria-busy')}}
 }
-function openHub(rival){
+async function openHub(rival){
   if(dlg?.open||_battleCatchInProgress||_pendingEvolution)return;
   owner=pokemonCloudLogin()?.owner;tab='play';shown='';
   dlg=document.createElement('dialog');dlg.className='pk-pvp-hub';dlg.setAttribute('aria-label','Battle Tower');
@@ -165,10 +222,25 @@ function openHub(rival){
     if(e.key==='Enter'&&e.target.id==='twCode')$('#twCode')?.nextElementSibling.click()};
   dlg.onclick=action;dlg.showModal();
   unlockAudio();
-  if(!owner||!navigator.onLine){frame(`<article><h3>${owner?'กำลังออฟไลน์':'เข้าสู่ระบบเพื่อดวล'}</h3><p>${owner?'เชื่อมต่ออินเทอร์เน็ตก่อนสร้างห้อง':'โหมดบุคคลทั่วไปไม่มีทีมออนไลน์ กรุณากลับ Lobby แล้วเข้าสู่ระบบด้วยบัญชีผู้เล่น'}</p></article>`);return}
-  frame('<p>กำลังเปิดสนาม…</p>');
-  live=!rival;if(rival)start('match',rival);else refresh();
+  const opened=dlg;
+  frame('<p>กำลังโหลดหมวดข้อสอบ…</p>');
+  try{await loadCatalog()}catch(_){if(dlg===opened)frame('<p>โหลดคลัง PvP ไม่สำเร็จ กรุณาเปิดใหม่</p>');return}
+  if(dlg!==opened||!dlg.open)return;
+  selection=[window.StudyHub.getActiveTopTag()||'CC','ALL','ALL','ALL'];
+  if(!owner||!navigator.onLine){
+    frame(pvpScopeMarkup()+'<p>ดูหมวดได้ก่อนเข้าสู่ระบบ · เข้าสู่ระบบและเชื่อมต่ออินเทอร์เน็ตเพื่อดวล</p>');
+    bindPvpScope();return;
+  }
+  live=!rival;
+  if(rival)return chooseRival(rival);
+  refresh();
 }
+function chooseRival(rival){
+  pendingRival=rival;
+  frame(pvpScopeMarkup()+'<button class="tw-primary" data-act="confirmRival">เริ่มดวลกับทีมเพื่อน</button>');
+  bindPvpScope();
+}
+
 async function ready(){
   const s=pokemonCloud;
   if(s?.working){
@@ -176,7 +248,7 @@ async function ready(){
     const until=Date.now()+9500;
     while(s.working&&dlg?.open&&Date.now()<until)await new Promise(resolve=>setTimeout(resolve,160));
   }
-  if(!dlg?.open||!s||!pokemonCloudIsCurrent(s)||s.working||s.status!=='ready')throw Error('รอ Cloud ซิงก์เสร็จแล้วลองอีกครั้ง');
+  if(!dlg?.open||!s||!pokemonCloudIsCurrent(s)||s.working||s.status!=='ready')throw Error('กรุณาลองอีกครั้ง');
   saveBattleState();
   if(!s.revision||pokemonCloudMeta(s.key)?.dirty){
     notice('กำลังบันทึกทีมล่าสุด…');
@@ -187,8 +259,9 @@ async function ready(){
 function start(op,rival){
   live=false;stop();
   notice('กำลังตรวจทีมก่อนดวล…');
-  const track=$('#twTrack')?.value||'ALL',session=epoch;
-  run(async()=>{await ready();if(epoch===session){notice('กำลังโหลดทีมคู่แข่ง…');return api.ranked(rival,track)}});
+  const scope=scopeRequest(),session=epoch;
+  if(!matching().length)return notice('ยังไม่มีข้อสอบสำหรับการดวลในกลุ่มนี้');
+  run(async()=>{await ready();if(epoch===session){notice('กำลังโหลดทีมคู่แข่ง…');return api.ranked(rival,scope.track,scope)}});
 }
 async function purchase(item){
   await ready();
@@ -238,7 +311,8 @@ function action(e){
     if(act==='buy'&&!confirm('แลก '+MART_CATALOG.find(x=>x.id===val).name+' ด้วย '+shop[val]+' BP?'))return;
     return run(()=>purchase(val));
   }
-  if(act==='match')return start(act,val);
+  if(act==='confirmRival')return start('match',pendingRival);
+  if(act==='match')return $('#twTopTag')?start(act,val):chooseRival(val);
   if(!isActiveMatch()||room.locked[room.me])return;
   if(act==='lock')return lockPlan();
   if(act==='best')return best();
@@ -756,7 +830,7 @@ function verdict(next){
   $('.phase-controls').replaceChildren();
   $('.pk-top-hud b').textContent='03 · เปิดผลการดวล';
   $('.tw-signal').textContent='';$('#twTime').textContent='';
-  $('.tw-dialogue').textContent=last.answer?'เฉลย '+('กขคงจ'[last.answer-1]||'')+'  '+(window.QUIZ_OFFLINE_DB[room.question]?.choices?.[last.answer-1]||''):'ผลการดวล';
+  $('.tw-dialogue').textContent=last.answer?'เฉลย '+('กขคงจ'[last.answer-1]||'')+'  '+(battleQuestion(room.question)?.choices?.[last.answer-1]||''):'ผลการดวล';
   const myV=last.verdicts?.[room.me],myOk=myV?.correct??last.correct?.[room.me];
   sfx(myOk?'heal':'wrong');
   box.innerHTML=[room.me,1-room.me].map(j=>{
@@ -769,7 +843,7 @@ function verdict(next){
 }
 
 function duel(){
-  const r=room,i=r.me,me=r.sides[i],locked=r.locked[i],q=window.QUIZ_OFFLINE_DB?.[r.question],done=r.status==='finished';
+  const r=room,i=r.me,me=r.sides[i],locked=r.locked[i],q=battleQuestion(r.question),done=r.status==='finished';
   const score=r.last?.scoreSummary;
   const points=score?{delta:score.deltas[i],reward:score.rewards[i],elo:score.elos?.[i],bp:score.bps?.[i]}:r.score;
   const result=done?`<article class="tw-result ${r.winner<0?'draw':r.winner===i?'won':'lost'}" ><small>${r.forfeit?'ยุติการแข่งขัน':'จบการแข่งขัน'}</small><h3>${r.winner<0?'เสมอ':r.winner===i?'ชนะการดวล':'พ่ายแพ้'}</h3>${points?`<div><strong>${points.delta>0?'+':''}${+points.delta}</strong> ELO · <strong>+${+points.reward}</strong> BP</div><p>${+points.elo} ELO · ${+points.bp} BP</p>`:''}<button data-act="${live?'refresh':'legacy'}" class="tw-primary">กลับสนาม</button></article>`:'';
@@ -872,7 +946,7 @@ function accept(next,replayed=false){
   leaving=false;room=next;offset=next.now-Date.now();answer=0;move=0;swap=-1;
   if(room.status==='waiting'){
     const auto=room.mode==='matchmaking';
-    frame(`<article class="tw-wait" id="twWaiting"><small>${auto?'AUTO MATCH':room.mode==='lobby'?'ห้องเปิดใน Lobby':'ส่งรหัสนี้ให้เพื่อน'}</small>${auto?'':`<h3>${esc(room.code)}</h3><button data-act="copy">คัดลอกรหัส</button>`}<p>${+room.size} vs ${+room.size} · ${room.flat?'Lv.50':'เลเวลจริง'} · ${esc(room.track)}</p>${auto?'กำลังหาคู่แข่ง…':'รอผู้เล่นเข้าห้อง…'}</article>`);
+    frame(`<article class="tw-wait" id="twWaiting"><small>${auto?'AUTO MATCH':room.mode==='lobby'?'ห้องเปิดใน Lobby':'ส่งรหัสนี้ให้เพื่อน'}</small>${auto?'':`<h3>${esc(room.code)}</h3><button data-act="copy">คัดลอกรหัส</button>`}<p>${+room.size} vs ${+room.size} · ${room.flat?'Lv.50':'เลเวลจริง'} · ${esc(scopeText(room.scope,room.track))}</p>${auto?'กำลังหาคู่แข่ง…':'รอผู้เล่นเข้าห้อง…'}</article>`);
   }else{
     duel();
     if(live&&room.status==='finished'&&!room.last?.scoreSummary){

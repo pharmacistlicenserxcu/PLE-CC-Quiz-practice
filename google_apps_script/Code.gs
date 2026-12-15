@@ -86,7 +86,7 @@ function onEdit(e) {
     for (let r = 0; r < numRows; r++) {
       const currentRow = startRow + r;
       const statusVal = String(sheet.getRange(currentRow, 17).getValue() || '').trim();
-      if (statusVal.includes('อนุมัติ') || statusVal.includes('Approved')) {
+      if (statusVal === '✅ อนุมัติ (Approved)' || statusVal === 'Approved' || statusVal === 'อนุมัติ') {
         applyReportIssueApproved(currentRow);
       }
     }
@@ -501,6 +501,7 @@ function doGet(e) {
             choices: choices,
             choiceImages: choiceImages,
             answer: answerKey,
+        ...(colMap.mixed ? mixedSheetFields(row[1], row[3]) : {}),
             explanation: explanation,
             answerImage: answerImg,
             note: note,
@@ -628,7 +629,14 @@ function doGet(e) {
       });
 
       // นำข้อความ 50 ข้อความล่าสุด
-      const recent = messages.slice(-50);
+      const room = String(e.parameter.room || '');
+      const recent = (['CC','IP','PC','CLASSROOM'].includes(room) ? messages.filter(m=>{
+        const tag=m.topicTag;
+        if(tag==='__val_vote__') return false;
+        const key=tag.indexOf('rxcu:')===0 ? tag.slice(5) :
+          ({IP:'IP',IP1:'IP',PC:'PC',PC1:'PC',CLASSROOM:'CLASSROOM','RxCU POI':'CLASSROOM'})[tag] || 'CC';
+        return key===room;
+      }) : messages).slice(-50);
       return jsonResponse_({
         success: true,
         count: recent.length,
@@ -660,7 +668,7 @@ function doGet(e) {
 
     // 7. ดึงประกาศแจ้งเตือนระบบที่กำลังเปิดใช้งาน (Announcements)
     if (action === 'announcements_list') {
-      return jsonResponse_(handleAnnouncementsGet_());
+      return jsonResponse_(handleAnnouncementsGet_(params.bank));
     }
 
     return jsonResponse_({ success: true, message: 'PLE-CC Quiz API ready.' });
@@ -683,6 +691,10 @@ function doPost(e) {
     }
 
     const action = data.action || '';
+    if (typeof action === 'string' && action.startsWith('pvp_')) {
+      try { return jsonResponse_(towerRequest_(data)); }
+      catch (_) { return jsonResponse_({ok:false,code:'unavailable'}); }
+    }
     if (typeof action === 'string' && action.startsWith('pokemonCloud')) {
       return jsonResponse_(handlePokemonCloud_(data));
     }
@@ -1016,16 +1028,18 @@ function handleQuizActivity_(data) {
   const action = data.action;
   try {
     if (action === 'reportIssue') {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const subject = reportSubject_(data);
+      const ss = subject ? SpreadsheetApp.openById(subject.file) : SpreadsheetApp.getActiveSpreadsheet();
       let sheet = ss.getSheetByName('Report_Quiz_Issues');
       if (!sheet) {
+        if (subject) throw Error('Missing Report_Quiz_Issues tab');
         sheet = setupReportIssuesSheet();
       }
 
       const thaiTimestamp = data.timestamp || Utilities.formatDate(new Date(), "Asia/Bangkok", "dd/MM/yyyy HH:mm:ss");
       const user = String(data.user || 'Anonymous');
-      const cat = String(data.category || '').trim();
-      const qId = String(data.questionId || '').trim();
+      const cat = subject ? subject.title : String(data.category || '').trim();
+      const qId = subject ? resolveReportId_(ss, subject, data) : String(data.questionId || '').trim();
       const issueType = String(data.issueType || 'ทั่วไป').trim();
       const detail = String(data.detail || '').trim();
 
@@ -1132,7 +1146,7 @@ function handleQuizActivity_(data) {
         JSON.stringify(aiResult || {}) // Col 19 -> Full AI JSON
       ];
 
-      sheet.appendRow(newRow);
+      sheet.appendRow(newRow.map(v => typeof v === 'string' && /^\s*=/.test(v) ? "'" + v : v));
       const lastRow = sheet.getLastRow();
 
       applyStatusValidationToRow_(sheet, lastRow);
@@ -1140,7 +1154,7 @@ function handleQuizActivity_(data) {
       return jsonResponse_({
         success: true,
         message: 'บันทึกรายงานปัญหาและ AI วิเคราะห์ครบทุกฟิลด์เรียบร้อย',
-        aiResult: aiResult
+        aiResult: subject ? null : aiResult
       });
     }
 
@@ -1344,6 +1358,22 @@ function handleQuizActivity_(data) {
  * 🧭 Dynamic Sheet Column Resolver (รองรับทั้ง 19-Column Schema และ Legacy 12/16-Column)
  * ════════════════════════════════════════════════════════════════════════
  */
+function mixedSheetFields(kind, raw) {
+  const type = String(kind || '').toLowerCase().replace(/[ _/-]/g,'');
+  const key = String(raw == null ? '' : raw).trim();
+  if (!type || type === 'mcq') return {};
+  if (['shortanswer','short','sa','ตอบสั้น','คำตอบสั้น'].includes(type)) {
+    const acceptedAnswers = key.split('|').map(s=>s.trim()).filter(Boolean);
+    if (acceptedAnswers.length && acceptedAnswers.every(s=>s.length<=500 && !/<[a-zA-Z!\/]/.test(s)))
+      return { questionType:'short', acceptedAnswers, choices:[], choiceImages:[], answer:0 };
+  }
+  if (['tf','truefalse','trueorfalse','ถูกผิด'].includes(type)) {
+    const answer = /^(true|t|ถูก|จริง|1|yes|ใช่)$/i.test(key) ? 1 : /^(false|f|ผิด|เท็จ|0|no|ไม่ใช่)$/i.test(key) ? 2 : 0;
+    if (answer) return { questionType:'tf', choices:['ถูก','ผิด'], choiceImages:[], answer };
+  }
+  throw new Error('ตรวจรูปแบบข้อสอบใน B และคำตอบใน D');
+}
+
 function resolveSheetColumnMap_(sheet) {
   const map = {
     caseContext: 2,
@@ -1363,8 +1393,9 @@ function resolveSheetColumnMap_(sheet) {
     hasSeparateCase: true
   };
   if (!sheet) return map;
-  const lastCol = Math.max(20, sheet.getLastColumn());
+  const lastCol = Math.max(19, sheet.getLastColumn());
   const headerVals = sheet.getRange(2, 1, 1, lastCol).getValues()[0];
+  map.mixed = headerVals[1] === 'รูปแบบ' && headerVals[3] === 'คำตอบสั้น / ถูกผิด';
 
   let hasSeparateCase = false;
   for (let c = 0; c < headerVals.length; c++) {
@@ -2791,4 +2822,137 @@ function testGeminiConnectionManual() {
     SpreadsheetApp.getUi().alert((anyOk ? 'ผลการทดสอบ Gemini AI:\n' : '⚠️ การเชื่อมต่อมีปัญหา:\n') + msg);
   } catch (e) {}
   return msg;
+}
+
+// Resolve only registered StudyHub subjects. Never accept a spreadsheet ID from a request.
+const REPORT_BANKS = {
+  "IP": {
+    "file": "1XjvbFDi9A8EsA7bikQs0Bho8e75J0vEIXaCQ6zzJPLI",
+    "tabs": {
+      "IP-FORM": "IP-FORM Preform & Solid",
+      "IP-ENG": "IP-ENG HVAC · Water · Plant",
+      "IP-QC": "IP-QC QC & Validation",
+      "IP-GMP": "IP-GMP GMP & ACTD"
+    }
+  },
+  "PC": {
+    "file": "1NbiMI9ugpxoLgZyAsrPRZMsd6nMG35mUrieOeT_94sY",
+    "tabs": {
+      "PC-IM": "PC-IM Internal Med",
+      "PC-AMB": "PC-AMB Ambulatory Care",
+      "PC-TDM": "PC-TDM TDM & EN-PN",
+      "PC-SRV": "PC-SRV ADR · DIS · HA"
+    }
+  },
+  "Y1": {
+    "file": "1Sku2KpJbmybFVAtmKFBQb_VNjFhYcxDQ81nDdVjpB2Q",
+    "tabs": {
+      "2301103": "2301103 Calculus I",
+      "2302161": "2302161 Gen Chem",
+      "2302162": "2302162 Chem Lab",
+      "2302236": "2302236 Phys Chem",
+      "2302263": "2302263 Org Chem I",
+      "2304116": "2304116 Physics",
+      "2603282": "2603282 Biostat",
+      "3300112": "3300112 IDG I",
+      "3315101": "3315101 Pharmacog I"
+    }
+  },
+  "Y2": {
+    "file": "1K6SpgCkdp79HUrZkIbtGqioSBfPcS9-2nOqGMOB7tSw",
+    "tabs": {
+      "2302264": "2302264 Org Chem II",
+      "3300113": "3300113 Microbio",
+      "3300230": "3300230 CellBio & Biochem",
+      "3300231": "3300231 Physio I",
+      "3300232": "3300232 Physio II",
+      "3300233": "3300233 Physio Lab I",
+      "3300234": "3300234 Physio Lab II",
+      "3300235": "3300235 Immunology",
+      "3300236": "3300236 Pharm Nutr",
+      "3300237": "3300237 DDD & Tox",
+      "3300242": "3300242 IDQ III",
+      "3300244": "3300244 IDG II",
+      "3300331": "3300331 IDT I",
+      "3300332": "3300332 IDT II",
+      "0295107": "0295107 Patient Safety"
+    }
+  },
+  "Y3": {
+    "file": "1TWXfgjRz4T5YtiE1Ix-kp6phxdjASEvaUhr9bT3mcoA",
+    "tabs": {
+      "3300238": "3300238 IDQ I",
+      "3300239": "3300239 IDQ II",
+      "3300240": "3300240 IDQ LAB I",
+      "3300241": "3300241 IDQ LAB II",
+      "3300243": "3300243 IDQ IV",
+      "3300333": "3300333 IDT III",
+      "3300334": "3300334 IDT IV",
+      "3300335": "3300335 IDT V",
+      "3300336": "3300336 IDG III",
+      "3300338": "3300338 IDQ V",
+      "3300340": "3300340 IDG IV"
+    }
+  },
+  "Y4": {
+    "file": "1_qinzWTM9DNkSsO-eCySxIC0mYQ1x_to2UnPKErVc-Q",
+    "tabs": {
+      "3300431": "3300431 IDQ VI",
+      "3300432": "3300432 IDQ VII",
+      "3300433": "3300433 IDT VI",
+      "3300434": "3300434 IDT VII",
+      "3300435": "3300435 IDG V",
+      "3300436": "3300436 IDG VI",
+      "3311501": "3311501 Ind Processing",
+      "3311502": "3311502 Ind Engineering",
+      "3312501": "3312501 Clin Skills",
+      "3312502": "3312502 Adv Pharm Serv",
+      "3312503": "3312503 PT I",
+      "3314553": "3314553 Med Nutr Ther",
+      "3315501": "3315501 Pharmacog II"
+    }
+  },
+  "Y5": {
+    "file": "1Z4qIUb9A7US8iR9wHglhBxPG-m9nt7EsPapbNgXLAJM",
+    "tabs": {
+      "3311401": "3311401 INT GMP",
+      "3311503": "3311503 Reg Tech Req",
+      "3312504": "3312504 PT II",
+      "3312505": "3312505 PT III",
+      "3314501": "3314501 Drug QC I"
+    }
+  }
+};
+function reportSubject_(data) {
+  const cat = String(data.category || '').trim();
+  const qid = String(data.questionId || '').trim();
+  const label = /^(RxCU POI|IP1|PC1)\s*·\s*(\S+)/i.exec(cat);
+  const tab = qid.split('::')[0];
+  const code = String(data.courseCode || label?.[2] || '').trim();
+  for (const [bank, entry] of Object.entries(REPORT_BANKS)) {
+    const course = Object.keys(entry.tabs).find(c => code ? c === code : entry.tabs[c] === tab || entry.tabs[c] === cat);
+    if (!course) continue;
+    if (label && (label[2] !== course || label[1].toUpperCase() !== (bank.startsWith('Y') ? 'RXCU POI' : bank+'1'))) throw Error('Report bank mismatch');
+    return {file:entry.file, title:entry.tabs[course], course, bank};
+  }
+  if (code || /^(RxCU POI|IP1|PC1)\s*·/i.test(cat)) throw Error('Unknown report course');
+  return null;
+}
+
+function resolveReportId_(ss, subject, data) {
+  const sheet = ss.getSheetByName(subject.title);
+  if (!sheet) throw Error('Missing course tab');
+  const normalize = value => String(value || '').replace(/<[^>]*>/g, '').slice(0,150).trim();
+  const prompt = normalize(data.question);
+  const last = sheet.getLastRow();
+  const qid = String(data.questionId || '');
+  let row = Number(data.sourceRow || (qid.includes('::') ? qid.split('::')[1] : 0));
+  if (Number.isInteger(row) && row >= 3 && row <= last && prompt && normalize(sheet.getRange(row,3).getValue()) === prompt)
+    return subject.title + '::' + row;
+  if (last >= 3 && prompt) {
+    const matches = [];
+    sheet.getRange(3,3,last-2,1).getValues().forEach(([q],i) => { if(normalize(q)===prompt) matches.push(i+3); });
+    if (matches.length===1) return subject.title + '::' + matches[0];
+  }
+  return 'review-' + subject.course + '-' + qid.replace(/::/g,'-').slice(0,100);
 }

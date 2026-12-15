@@ -5,6 +5,10 @@ var POKEMON_CLOUD_CHUNKS = 23;
 var POKEMON_CLOUD_DEFAULT_ADMIN_VERIFIER = 'd29f4058c7b7ef160e01ee3a314374e5363072cd87c0ac3241110261c1aaeb70';
 
 function handlePokemonCloud_(data) {
+  return mirrorAfter_(data, handlePokemonLocal_(data));
+}
+
+function handlePokemonLocal_(data) {
   try {
     if (data.action === 'pokemonCloudStatus') return { ok: true, version: 1 };
     if (data.action === 'pokemonCloudSessionCheck') {
@@ -381,7 +385,7 @@ function pokemonCloudLeaderboardGet_(data) {
     const publicEntry = profile => {
       if (!profile) return null;
       return {
-        rank: profile.rank,
+        rank: profile.rank, duelId: arenaId_(profile.owner),
         trainerName: profile.trainerName,
         trainerAvatar: profile.trainerAvatar,
         season: profile.season,
