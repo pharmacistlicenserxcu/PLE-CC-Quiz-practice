@@ -111,3 +111,66 @@ async function openQuestionHistory() {
   more.onclick = () => load(false);
   await load(true);
 }
+
+function bankAddress(q) {
+  return {questionId:q.id, courseCode:q.courseCode || '', bank:q.sourceBank || 'CC'};
+}
+async function openBankEditor(q) {
+  const address = bankAddress(q);
+  const dialog = document.createElement('dialog');
+  dialog.style.cssText='width:min(600px,94vw);max-height:88dvh;overflow:auto;border:1px solid #cbd5e1;border-radius:18px;padding:22px;color:#163735;font:inherit';
+  dialog.innerHTML='<form><button type="button" style="float:right" aria-label="ปิด">ปิด</button><strong></strong><section></section><p role="status">กำลังอ่านข้อมูลจาก Google Sheets…</p><button class="submit-btn" disabled>บันทึกลง Google Sheets</button></form>';
+  const form=dialog.firstElementChild, status=form.querySelector('p'), save=form.lastElementChild;
+  form.querySelector('strong').textContent='แก้ไขข้อสอบ · '+q.id;
+  form.firstElementChild.onclick=()=>dialog.close();
+  dialog.onclose=()=>dialog.remove();
+  document.body.append(dialog);
+  dialog.showModal();
+  try {
+    const record=await sendQuestionAdminRequest({...address,action:'bankRead',expectedQuestion:q.question});
+    if (!record.fields || record.bank!==address.bank || record.questionId!==q.id) throw Error('ระบบหลังบ้านยังไม่รองรับคลังนี้');
+    const labels={3:'คำถาม',4:record.kind==='tf'?'เฉลย (ถูก หรือ ผิด)':'คำตอบที่ยอมรับได้ คั่นด้วย |',10:'เฉลย (1–5)',11:'คำอธิบายเฉลย',13:'หัวข้อหลัก (M)',14:'หัวข้อย่อย (N)',17:'ประเภทแหล่งข้อสอบ',18:'ปี / รหัสชุด',20:'สถานการณ์หรือข้อมูลผู้ป่วย'};
+    const inputs={};
+    for(const [key,value] of Object.entries(record.fields)) {
+      const label=document.createElement('label');
+      label.textContent=labels[key] || 'ตัวเลือก '+(key-4);
+      label.style.cssText='display:block;margin-top:12px';
+      const field=document.createElement(['3','11','20'].includes(key)?'textarea':'input');
+      field.className='form-input';
+      field.style.cssText='display:block;width:100%;box-sizing:border-box';
+      field.rows=4;
+      field.value=value;
+      inputs[key]=field;
+      label.append(field);
+      form.querySelector('section').append(label);
+    }
+    status.textContent='รูปแบบ '+record.kind.toUpperCase()+' · ระบบจะบันทึกเฉพาะช่องที่แก้ไข';
+    save.disabled=false;
+    form.onsubmit=async e=>{
+      e.preventDefault();
+      if(save.disabled)return;
+      const changes={};
+      for(const [k,input] of Object.entries(inputs))if(input.value!==record.fields[k]) changes[k]=input.value.trim();
+      if(!Object.keys(changes).length){status.textContent='ยังไม่มีการเปลี่ยนแปลง';return;}
+      save.disabled=true;
+      status.textContent='กำลังบันทึก…';
+      try {
+        const result=await sendQuestionAdminRequest({...address,action:'bankEdit',changes,revision:record.revision});
+        if(result.questionId!==q.id || result.bank!==address.bank || !result.revision)throw Error('ไม่พบคำยืนยันจากชีต');
+        const v=result.fields;
+        const patch={question:v[3],explanation:v[11],topic:v[13],subtopic:v[14],examType:v[17],examYear:v[18],caseStem:v[20],caseContext:v[20]};
+        if(record.kind==='short')patch.acceptedAnswers=v[4].split('|').map(t=>t.trim()).filter(Boolean);
+        else if(record.kind==='tf')patch.answer=/^(true|t|ถูก|จริง|1|yes|ใช่)$/i.test(v[4])?1:2;
+        else {patch.choices=[5,6,7,8,9].map((c,i)=>v[c]??q.choices?.[i]??'').filter((x,i)=>i<4||x);patch.answer=Number(v[10]);}
+        const pool=[q,...(activeQuizQuestions||[]),...Object.values(allQuestionsMap).flat(),...Object.values(browseScope?.rows||{}).flat()];
+        for(const x of pool) if(x?.id===q.id)Object.assign(x,patch);
+        window.StudyHub.updateLoaded(q.id,patch);
+        delete browseUserAnswers[q.id];
+        dialog.close();
+        if(currentAppMode==='browse')await prepareBrowse();
+        else if(typeof refreshAppViewsAfterQuestionEdit==='function')refreshAppViewsAfterQuestionEdit();
+        showToast('บันทึกลงชีตแล้ว · Compile เพื่อเผยแพร่ให้ผู้ใช้อื่น');
+      } catch(err){status.textContent=err.message+' · กรุณาปิดแล้วเปิดใหม่เพื่อตรวจข้อมูล';}
+    };
+  } catch(err){status.textContent=err.message;}
+}

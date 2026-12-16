@@ -1,7 +1,7 @@
 const QUESTION_ADMIN_ACTIONS = ['addQuestion','updateQuestion','moveQuestion','deleteQuestion','readQuestionForEdit','questionHistory','questionHistoryDetail','undoQuestion'];
 
 function questionAdmin_(data) {
-  if (!['admin','maxnum'].includes(data.username)) throw Error('เฉพาะ Admin เท่านั้น');
+  if (!['admin','maxnum'].includes(String(data.username || '').trim().toLowerCase())) throw Error('เฉพาะ Admin เท่านั้น');
   const user = quizCloudIdentity_(data);
   if (!user) throw Error('กรุณาเข้าสู่ระบบ Cloud อีกครั้ง');
   const lock = LockService.getScriptLock();
@@ -354,4 +354,62 @@ function questionSnapshotFields_(headers, display, notes, formulas, values) {
     }
     return {label:headers[i] || String(i+1),text:formulas[i] || display[i],note:notes[i],image};
   }).filter(cell=>cell.text || cell.note || cell.image);
+}
+
+// Resolve from the server's own course registry, never from a client file ID.
+function bankEdit_(data) {
+  if (!['admin','maxnum'].includes(String(data.username || '').trim().toLowerCase()) || !quizCloudIdentity_(data))
+    throw Error('ต้องเข้าสู่ระบบด้วยบัญชีผู้ดูแล');
+  const match = /^(.+)::([1-9]\d*)$/.exec(String(data.questionId || ''));
+  if (!match || +match[2] < 3) throw Error('รหัสข้อสอบไม่ถูกต้อง');
+  const [,title,number] = match;
+  const subject = reportSubject_({questionId:data.questionId,courseCode:data.courseCode});
+  if (subject ? subject.title !== title : !/^\d+\. /.test(title)) throw Error('วิชาไม่ตรงกับแหล่งข้อมูล');
+  const bank = subject ? subject.bank : 'CC';
+  if (bank !== data.bank) throw Error('คลังไม่ตรงกัน');
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const book = subject ? SpreadsheetApp.openById(subject.file) : SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = book.getSheetByName(title);
+    if (!sheet || +number > sheet.getLastRow() || !resolveSheetColumnMap_(sheet).mixed)
+      throw Error('ไม่พบแถวหรือรูปแบบตารางไม่ตรง');
+    const range = sheet.getRange(+number,1,1,21);
+    const snap = () => {
+      const row = range.getValues()[0], formulas = range.getFormulas()[0];
+      const revision = Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,
+        JSON.stringify([bank,title,number,row,formulas]), Utilities.Charset.UTF_8));
+      const kind = mixedSheetFields(row[1],row[3]).questionType || 'mcq';
+      const columns = [3, ...(kind === 'mcq' ? [5,6,7,8,9,10] : [4]),11,13,14,17,18,20];
+      const fields = {};
+      for (const c of columns) if (!formulas[c-1]) fields[c] = String(row[c-1] ?? '');
+      if (!fields[3] || fields[3].startsWith('[ย้ายไป')) throw Error('ข้อสอบนี้ถูกย้ายหรือไม่มีข้อมูลแล้ว');
+      return {success:true,revision,kind,fields,bank,questionId:data.questionId};
+    };
+    const original = snap();
+    if (data.action === 'bankRead') {
+      if (normalizeQuestion_(original.fields[3]) !== normalizeQuestion_(data.expectedQuestion))
+        throw Error('โจทย์ในชีตเปลี่ยนหรือย้ายแถวแล้ว กรุณา Compile ใหม่');
+      return original;
+    }
+    if (data.revision !== original.revision) throw Error('ข้อมูลถูกแก้ไขแล้ว กรุณาเปิดข้อสอบอีกครั้ง');
+    const changes = Object.entries(data.changes || {});
+    for (const [key,value] of changes) {
+      if (!Object.prototype.hasOwnProperty.call(original.fields,key) || typeof value !== 'string' ||
+          value.length > 30000 || /^\s*=|<[a-zA-Z!\/]|^\[ย้ายไป/.test(value)) throw Error('ข้อมูลไม่ถูกต้อง');
+      if ([3,4,5,6,7,8,10,13].includes(+key) && !value.trim()) throw Error('กรุณากรอกข้อมูลให้ครบ');
+      if (key === '10' && !/^[1-5]$/.test(value)) throw Error('เฉลยต้องเป็นเลข 1 ถึง 5');
+      if (key === '4') mixedSheetFields(original.kind,value);
+    }
+    if (original.kind === 'mcq') {
+      const finalAns = Number(Object.prototype.hasOwnProperty.call(data.changes || {}, '10') ? data.changes['10'] : original.fields[10]);
+      const finalC5 = String(Object.prototype.hasOwnProperty.call(data.changes || {}, '9') ? data.changes['9'] : (original.fields[9] || '')).trim();
+      if (finalAns === 5 && !finalC5) throw Error('เฉลยข้อ 5 ต้องมีตัวเลือกที่ 5');
+    }
+    for (const [key,value] of changes) range.getCell(1,+key).setValue(key === '10' ? Number(value) : (value ? "'" + value : ''));
+    SpreadsheetApp.flush();
+    const saved = snap();
+    if (changes.some(([key,value]) => saved.fields[key] !== value)) throw Error('อ่านกลับไม่ตรง กรุณาตรวจสอบชีต');
+    return saved;
+  } finally { lock.releaseLock(); }
 }

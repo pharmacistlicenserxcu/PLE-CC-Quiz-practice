@@ -452,7 +452,7 @@ function doGet(e) {
             category = categoryTag || topic || sName;
           }
 
-          if (!questionText && !choices[0]) return;
+          if ((!questionText && !choices[0]) || questionText.startsWith('[ย้ายไป')) return;
 
           const questionImg = resolveImageUrl_(rawQImg, sName, rowNum, colMap.imgQ, inCellImages);
           const answerImg = resolveImageUrl_(rawAImg, sName, rowNum, colMap.imgA, inCellImages);
@@ -703,6 +703,7 @@ function doPost(e) {
       return jsonResponse_(handleAnnouncementsPost_(data));
     }
 
+    if (action === 'bankRead' || action === 'bankEdit') return jsonResponse_(bankEdit_(data));
     if (QUESTION_ADMIN_ACTIONS.includes(action)) return jsonResponse_(questionAdmin_(data));
     return handleQuizActivity_(data);
   } catch (err) {
@@ -1029,6 +1030,8 @@ function handleQuizActivity_(data) {
   try {
     if (action === 'reportIssue') {
       const subject = reportSubject_(data);
+      if (data.bank && (subject?.bank || 'CC') !== data.bank) throw Error('คลังรายงานไม่ตรงกัน');
+      if (subject && data.courseCode && String(data.questionId).split('::')[0] !== subject.title) throw Error('วิชารายงานไม่ตรงกัน');
       const ss = subject ? SpreadsheetApp.openById(subject.file) : SpreadsheetApp.getActiveSpreadsheet();
       let sheet = ss.getSheetByName('Report_Quiz_Issues');
       if (!sheet) {
@@ -1082,7 +1085,7 @@ function handleQuizActivity_(data) {
               String(rowVals[colMap.c5 - 1] || '')
             ].filter(Boolean);
           }
-          if (!originalQ.answer) originalQ.answer = rowVals[colMap.answer - 1];
+          if (!originalQ.answer) originalQ.answer = (colMap.mixed && rowVals[3]) || rowVals[colMap.answer - 1];
           if (!originalQ.explanation) originalQ.explanation = String(rowVals[colMap.explanation - 1] || '');
           if (!originalQ.topic && colMap.topic) originalQ.topic = String(rowVals[colMap.topic - 1] || '');
           if (!originalQ.subtopic && colMap.subtopic) originalQ.subtopic = String(rowVals[colMap.subtopic - 1] || '');
@@ -1101,7 +1104,7 @@ function handleQuizActivity_(data) {
       // เรียก Gemini AI วินิจฉัยข้อสอบครบทุกฟิลด์
       let aiResult = null;
       try {
-        aiResult = callGeminiQuizResolver(targetSheetName, qId, originalQ, {
+        if (!subject && !data.questionType && qId !== 'General') aiResult = callGeminiQuizResolver(targetSheetName, qId, originalQ, {
           issueType: issueType,
           detail: detail
         });
@@ -1146,15 +1149,21 @@ function handleQuizActivity_(data) {
         JSON.stringify(aiResult || {}) // Col 19 -> Full AI JSON
       ];
 
-      sheet.appendRow(newRow.map(v => typeof v === 'string' && /^\s*=/.test(v) ? "'" + v : v));
-      const lastRow = sheet.getLastRow();
-
-      applyStatusValidationToRow_(sheet, lastRow);
+      const reportLock = LockService.getScriptLock();
+      reportLock.waitLock(20000);
+      let lastRow;
+      try {
+        sheet.appendRow(newRow.map(v => typeof v === 'string' && /^\s*=/.test(v) ? "'" + v : v));
+        SpreadsheetApp.flush();
+        lastRow = sheet.getLastRow();
+        if (String(sheet.getRange(lastRow,4).getValue()) !== qId) throw Error('ไม่พบรายการที่บันทึก');
+        try { applyStatusValidationToRow_(sheet, lastRow); } catch (_) {}
+      } finally { reportLock.releaseLock(); }
 
       return jsonResponse_({
         success: true,
         message: 'บันทึกรายงานปัญหาและ AI วิเคราะห์ครบทุกฟิลด์เรียบร้อย',
-        aiResult: subject ? null : aiResult
+        bank: subject?.bank || "CC", reportRow:lastRow, questionId:qId, aiResult: subject ? null : aiResult
       });
     }
 
@@ -1395,7 +1404,7 @@ function resolveSheetColumnMap_(sheet) {
   if (!sheet) return map;
   const lastCol = Math.max(19, sheet.getLastColumn());
   const headerVals = sheet.getRange(2, 1, 1, lastCol).getValues()[0];
-  map.mixed = headerVals[1] === 'รูปแบบ' && headerVals[3] === 'คำตอบสั้น / ถูกผิด';
+  map.mixed = ['รูปแบบ','รูปแบบข้อสอบ'].includes(headerVals[1]) && ['คำตอบสั้น / ถูกผิด','คำตอบสำหรับข้อเขียนสั้นหรือถูก–ผิด'].includes(headerVals[3]);
 
   let hasSeparateCase = false;
   for (let c = 0; c < headerVals.length; c++) {
@@ -1405,7 +1414,7 @@ function resolveSheetColumnMap_(sheet) {
     if (v.includes('สถานการณ์') || v.includes('Scenario') || v.includes('ข้อมูลผู้ป่วย')) {
       map.caseContext = colNum;
       hasSeparateCase = true;
-    } else if (v.includes('คำถาม') || v.includes('Question')) {
+    } else if (v.includes('คำถาม') || (v.includes('Question') && !v.includes('Question Image'))) {
       map.question = colNum;
     } else if (v.includes('รูปถาม') || v.includes('Question Image')) {
       map.imgQ = colNum;
@@ -1419,7 +1428,7 @@ function resolveSheetColumnMap_(sheet) {
       map.c4 = colNum;
     } else if (v.includes('ตัวเลือก 5') || v.includes('Choice 5')) {
       map.c5 = colNum;
-    } else if (v.includes('เฉลย') && (v.includes('ตัวเลข') || v.includes('Answer') || v.includes('Key'))) {
+    } else if (v.includes('เฉลย') && !v.includes('Answer Image') && (v.includes('ตัวเลข') || v.includes('Answer') || v.includes('Key'))) {
       map.answer = colNum;
     } else if (v.includes('คำอธิบาย') || v.includes('Rationale')) {
       map.explanation = colNum;
@@ -1456,8 +1465,9 @@ function resolveSheetColumnMap_(sheet) {
 }
 
 function buildRowArrayForSheet_(colMap, data) {
-  const maxCol = Math.max(19, colMap.caseId || 19);
+  const maxCol = Math.max(colMap.mixed ? 21 : 19, colMap.caseId || 19);
   const row = new Array(maxCol).fill('');
+  if (colMap.mixed) row[1] = 'MCQ';
 
   if (data.itemNo != null) row[0] = data.itemNo;
   if (colMap.caseContext && colMap.caseContext > 0) {

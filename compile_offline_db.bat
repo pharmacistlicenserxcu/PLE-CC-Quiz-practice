@@ -24,11 +24,16 @@ echo เลือกโหมดการทำงาน:
 echo   [1] Cloud Sync Compile (ดึงสดจาก Google Sheets) และ Push ขึ้น GitHub [แนะนำ]
 echo   [2] Rebuild เฉพาะหมวดวิชา (Selective Category)
 echo   [3] Git Push ข้อมูลข้อสอบที่ Compile ไว้แล้ว
+echo   [4] Top Tag - Category - Course (check or save locally)
 echo   [9] Fast Local Compile (ใช้ไฟล์ Excel ในเครื่อง)
 echo.
 set "CHOICE=1"
-set /p "CHOICE=กรุณาเลือก [1-3, 9] (กด Enter เลือก [1]): "
+set /p "CHOICE=กรุณาเลือก [1-4, 9] (กด Enter เลือก [1]): "
 
+if "%CHOICE%"=="4" (
+    call Compile_Bank.bat
+    exit /b
+)
 if "%CHOICE%"=="1" goto :MODE_CLOUD
 if "%CHOICE%"=="2" goto :MODE_CATEGORY
 if "%CHOICE%"=="3" goto :MODE_PUSH_ONLY

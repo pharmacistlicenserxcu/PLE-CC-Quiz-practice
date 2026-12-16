@@ -261,17 +261,22 @@ window.StudyHub = (() => {
             for (const course of courses) {
               if (course.year && tag.id === 'CLASSROOM' && course.year !== bank) continue;
               const rows = data[course.code];
-              if (!Array.isArray(rows) || !rows.length) continue;
+              if (rows == null) {
+                loadedChunks.set(course.chunk, []);
+                continue;
+              }
+              if (!Array.isArray(rows)) throw new Error('invalid_bank');
               rows.forEach((q,i) => {
                 q.itemNo=i+1;
                 q.sheetName=q.id.split('::')[0];
                 q.caseContext=q.caseStem || '';
                 q.topTag=tag.id;
                 q.courseCode=course.code;
+                q.sourceBank=bank === 'IP1' || bank === 'PC1' ? tag.id : bank;
               });
               loadedChunks.set(course.chunk, rows);
             }
-          }).catch(() => bankLoads.delete(bank)));
+          }).catch(() => { bankLoads.delete(bank); return false; }));
       }
       return bankLoads.get(bank);
     }));
@@ -578,6 +583,7 @@ window.StudyHub = (() => {
 
   function getEffectiveQuestionSubtopics(q) {
     const subs = extractCourseSubtopics(q);
+    if(q.sourceBank && q.topic) return subs.length ? subs.map(sub=>q.topic+' · '+sub) : [q.topic];
     return subs.length ? subs : [DEFAULT_SUBTOPIC_LABEL];
   }
 
@@ -1518,6 +1524,28 @@ window.StudyHub = (() => {
     closeSimExam,
     onAfterLogin,
     onLogout,
+    updateLoaded(id,patch) {
+      for (const rows of loadedChunks.values()) for (const row of rows) if (row.id===id) Object.assign(row,patch);
+    },
+    async browseScope(id) {
+      const tag = (await ensureManifest()).topTags.find(t => t.id === id);
+      if (id === 'CC') {
+        await window.QUIZ_OFFLINE_READY;
+        if (window.QUIZ_OFFLINE_ERROR) throw new Error('CC1');
+        return { label: tag.label };
+      }
+      const status = await loadCompiledBanks(tag);
+      if (status.includes(false)) throw new Error(tag.label);
+      const subjects = [], rows = Object.create(null);
+      for (const group of tag.categories) {
+        for (const course of group.courses) {
+          const name = [course.year, course.code, course.name].filter(Boolean).join(' · ');
+          rows[name] = loadedChunks.get(course.chunk).map(q => ({...q, track:group.name, category:name}));
+          subjects.push({name, track:group.name, count:rows[name].length});
+        }
+      }
+      return {label:tag.label, subjects, rows};
+    },
     getActiveTopTag: () => activeTopTag,
     getTopTags,
     getPvpSubOptions,

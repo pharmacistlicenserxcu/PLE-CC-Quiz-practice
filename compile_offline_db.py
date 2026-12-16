@@ -874,8 +874,8 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
         note_col, type_col, year_col, case_col = 16, 17, 18, 19
 
         mixed = (
-            str(ws.cell(2, 2).value or '').strip() == 'รูปแบบ'
-            and str(ws.cell(2, 4).value or '').strip() == 'คำตอบสั้น / ถูกผิด'
+            str(ws.cell(2, 2).value or '').strip() in ('รูปแบบ','รูปแบบข้อสอบ')
+            and str(ws.cell(2, 4).value or '').strip() in ('คำตอบสั้น / ถูกผิด','คำตอบสำหรับข้อเขียนสั้นหรือถูก–ผิด')
         )
         for r in (1, 2):
             for c in range(1, max(20, ws.max_column + 1)):
@@ -889,7 +889,7 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
                 elif 'ตัวเลือก 3' in v or 'Choice 3' in v: c3_col = c
                 elif 'ตัวเลือก 4' in v or 'Choice 4' in v: c4_col = c
                 elif 'ตัวเลือก 5' in v or 'Choice 5' in v: c5_col = c
-                elif 'เฉลย' in v and ('ตัวเลข' in v or 'Answer' in v or 'Key' in v): ans_col = c
+                elif 'เฉลย' in v and 'Answer Image' not in v and ('ตัวเลข' in v or 'Answer' in v or 'Key' in v): ans_col = c
                 elif 'คำอธิบาย' in v or 'Rationale' in v or ('เฉลย' in v and 'อธิบาย' in v): exp_col = c
                 elif 'รูปเฉลย' in v or 'Answer Image' in v: img_a_col = c
                 elif 'หัวข้อย่อย' in v or 'Subtopic' in v or 'Filter' in v: subtopic_col = c
@@ -906,12 +906,16 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
 
         for r in range(3, ws.max_row + 1):
             q_val = ws.cell(row=r, column=q_col).value
+            if str(q_val or '').strip().startswith('[ย้ายไป'):
+                continue
             case_ctx_val = ws.cell(row=r, column=case_ctx_col).value
             if (not q_val or not str(q_val).strip()) and (not case_ctx_val or not str(case_ctx_val).strip()):
                 continue
 
             case_ctx = clean_text_advanced(normalize_math_and_entities(case_ctx_val))
             q_text = clean_text_advanced(normalize_math_and_entities(q_val))
+            if q_text.startswith('[ย้ายไป'):
+                continue
             if not q_text and case_ctx:
                 q_text, case_ctx = case_ctx, ''
 
@@ -950,6 +954,7 @@ def compile_from_excel_direct(excel_path, output_js, sw_js, no_sw_bump=False, is
             raw_track = str(ws.cell(row=r, column=track_col).value or '').strip().lower()
             track = TRACK_ALIASES.get(raw_track, sheet_track)
             norm_track, norm_topic, norm_sub = normalize_taxonomy(topic, subtopic, track, sname, q_text)
+            norm_topic = str(ws.cell(r, topic_col).value or 'ไม่ระบุหัวข้อหลัก').strip()
 
             rec = {
                 'id': f"{sname}::{r}",
@@ -1143,7 +1148,18 @@ def main():
             print("  [ERROR] Mode 'category' requires --query (e.g. 'Musculo' or 'Cardio')")
             sys.exit(1)
         q_low = query.lower()
-        target_content_sheets = [s for s in content_sheets if q_low in s.lower()]
+        target_content_sheets = [query] if query in content_sheets else [s for s in content_sheets if q_low in s.lower()]
+        if query.startswith('topics:'):
+            wanted = set(json.loads(query[7:]))
+            _, old = load_existing_quiz_data(output_js)
+            sources = {q['sheetName'] for topic in wanted for q in old.get(topic, [])}
+            ranges = ["'" + name.replace("'", "''") + "'!M3:M" for name in content_sheets]
+            result = service.spreadsheets().values().batchGet(spreadsheetId=SPREADSHEET_ID, ranges=ranges).execute(num_retries=3)
+            for name, part in zip(content_sheets, result['valueRanges'], strict=True):
+                if any(row and str(row[0]).strip() in wanted for row in part.get('values', [])):
+                    sources.add(name)
+            target_content_sheets = [name for name in content_sheets if name in sources]
+            print('ดึงทุกแท็บที่เกี่ยวข้องกับหัวข้อ M เพื่อรักษาเลขแถว')
         if not target_content_sheets:
             print(f"  [ERROR] No category matched query: '{query}'")
             print("  Available categories:")
@@ -1243,9 +1259,9 @@ def main():
             elif 'ตัวเลือก 3' in h_text or 'choice 3' in h_text: col_map['c3'] = h_idx
             elif 'ตัวเลือก 4' in h_text or 'choice 4' in h_text: col_map['c4'] = h_idx
             elif 'ตัวเลือก 5' in h_text or 'choice 5' in h_text: col_map['c5'] = h_idx
-            elif 'เฉลย' in h_text and ('ตัวเลข' in h_text or '1-5' in h_text or 'answer' in h_text or 'key' in h_text): col_map['ans'] = h_idx
+            elif 'เฉลย' in h_text and 'answer image' not in h_text and ('ตัวเลข' in h_text or '1-5' in h_text or 'answer' in h_text or 'key' in h_text): col_map['ans'] = h_idx
             elif 'คำอธิบาย' in h_text or 'explanation' in h_text: col_map['exp'] = h_idx
-            elif 'รูปเฉลย' in h_text or 'ans_img' in h_text: col_map['ans_img'] = h_idx
+            elif 'รูปเฉลย' in h_text or 'ans_img' in h_text or 'answer image' in h_text: col_map['ans_img'] = h_idx
             elif 'หัวข้อย่อย' in h_text or 'subtopic' in h_text: col_map['subtopic'] = h_idx
             elif 'หัวข้อโรค' in h_text or 'topic' in h_text: col_map['topic'] = h_idx
             elif 'product / clinic' in h_text or 'clinic' in h_text or 'track' in h_text: col_map['track'] = h_idx
@@ -1255,7 +1271,7 @@ def main():
             elif 'case' in h_text or 'รหัสเคส' in h_text or 'เคส' in h_text: col_map['case_id'] = h_idx
             elif 'ปลายทาง' in h_text or 'หมวดวิชา/ชีต' in h_text or 'หมวดวิชา' in h_text: col_map['category_tag'] = h_idx
 
-        mixed = len(header_row) >= 4 and header_row[1] == 'รูปแบบ' and header_row[3] == 'คำตอบสั้น / ถูกผิด'
+        mixed = len(header_row) >= 4 and header_row[1] in ('รูปแบบ','รูปแบบข้อสอบ') and header_row[3] in ('คำตอบสั้น / ถูกผิด','คำตอบสำหรับข้อเขียนสั้นหรือถูก–ผิด')
         data_rows = rows[1:]
 
         for idx, r in enumerate(data_rows):
@@ -1341,7 +1357,7 @@ def main():
 
             if not q_text_raw and not c1_raw:
                 continue
-            if q_text_raw in ['คำถาม', 'Question'] or 'กลับสู่หน้าแรก' in q_text_raw:
+            if q_text_raw.startswith('[ย้ายไป') or q_text_raw in ['คำถาม', 'Question'] or 'กลับสู่หน้าแรก' in q_text_raw:
                 continue
 
             # 1. Clean Question Text
@@ -1350,7 +1366,7 @@ def main():
                 q_clean = f"แบบทดสอบรายข้อ {idx+1}"
 
             # 2. Subtopic, Topic & Track
-            target_topic = topic_raw or target_sheet
+            target_topic = topic_raw or 'ไม่ระบุหัวข้อหลัก'
             target_sub = subtopic_raw or determine_standard_subtopic(target_sheet, q_clean, subtopic_raw)
             
             target_track = TRACK_ALIASES.get(track_raw.lower(), get_track_for_sheet(target_sheet))
@@ -1379,6 +1395,7 @@ def main():
 
             case_ctx_clean = clean_text_advanced(normalize_math_and_entities(case_ctx_raw))
             norm_track, norm_topic, norm_sub = normalize_taxonomy(target_topic, target_sub, target_track, target_sheet, q_clean)
+            norm_topic = target_topic.strip()
             q_obj = {
                 'id': f"{s_name}::{row_num}",
                 'sheetName': s_name,

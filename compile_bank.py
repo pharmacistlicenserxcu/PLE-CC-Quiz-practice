@@ -24,7 +24,7 @@ def parse(title, values):
     hdr = [str(x).strip() for x in (values[0] if values else [])]
     while hdr and not hdr[-1]:
         hdr.pop()
-    mixed = bool(hdr and hdr == new)
+    mixed = hdr in (new, 'ลำดับข้อ|รูปแบบข้อสอบ|คำถาม|คำตอบสำหรับข้อเขียนสั้นหรือถูก–ผิด|ตัวเลือก 1|ตัวเลือก 2|ตัวเลือก 3|ตัวเลือก 4|ตัวเลือก 5|เฉลยข้อปรนัย (ตัวเลข 1-5)|คำอธิบายเฉลย|ภาพประกอบเฉลย (Answer Image)|หัวข้อหลักตามกรอบเนื้อหา (Topic)|หัวข้อย่อย (Subtopic)|กลุ่มวิชา (Track)|หมายเหตุเพิ่มเติม|ประเภทแหล่งข้อสอบ|ปีการศึกษา / รหัสชุดข้อสอบ|รหัสกลุ่มกรณีศึกษา (Case ID)|สถานการณ์หรือข้อมูลผู้ป่วย|ภาพประกอบโจทย์ (Question Image)'.split('|'))
     if not mixed and hdr != HEADER:
         raise ValueError(f'{title}: invalid header in row 2')
     rows = []
@@ -51,7 +51,7 @@ def parse(title, values):
             raise ValueError(f'{loc}: check choices and answer')
         q = dict(**fields, id=loc, question=v[2], choices=choices, answer=answer,
                  caseStem=v[1], questionImage=v[3], explanation=v[10],
-                 answerImage=v[11], topic=v[12], subtopic=v[13],
+                 answerImage=v[11], topic=v[12] or 'ไม่ระบุหัวข้อหลัก', track=v[14], subtopic=v[13],
                  examType=v[16], examYear=v[17], caseGroupId=v[18])
         if any(refs):
             q['choiceImages'] = refs
@@ -66,10 +66,11 @@ def assert_cloudflare_size(path):
         raise ValueError(f'{path.name} exceeds Cloudflare 24 MiB limit ({size / (1024 * 1024):.2f} MiB)')
 
 
-def compile_sheet(bank, course, check, root=ROOT):
+def compile_sheet(bank, course, check, root=ROOT, *, selected=None, topic=None):
     config = BANKS[bank]
     tabs = {k:v for k,v in config['tabs'].items()
-            if not course or course.casefold() in (k.casefold(), v.casefold())}
+            if (selected is None or k in selected)
+            and (not course or course.casefold() in (k.casefold(), v.casefold()) )}
     if not tabs:
         raise ValueError('Unknown course. Use a course code or full tab title.')
     api = cc.build('sheets', 'v4', credentials=cc.get_google_credentials())
@@ -83,6 +84,11 @@ def compile_sheet(bank, course, check, root=ROOT):
     count = 0
     for (code, title), part in zip(tabs.items(), parts, strict=True):
         rows = parse(title, part.get('values', []))
+        if topic:
+            hits = [q for q in rows if q.get('topic') == topic]
+            if not hits:
+                raise ValueError('ไม่พบหัวข้อในชีต กรุณาดึงข้อมูลทั้งวิชา')
+            print(f'{topic}: {len(hits)} ข้อ')
         if not rows and data.get(code):
             raise ValueError(f'{code}: refusing to erase a non-empty course')
         if rows:
@@ -146,7 +152,78 @@ def compile_cc(course, check):
                 shutil.copy2(out/name, ROOT/name)
 
 
+
+def menu_groups(tag):
+    """Group source tabs by the same scope the compiler actually refreshes."""
+    if tag['id'] == 'CC':
+        categories, rows = cc.load_existing_quiz_data(str(ROOT / 'quiz-data-offline.js'))
+        groups = {name: [] for name in ('Clinic', 'Product', 'SAP')}
+        for c in categories:
+            groups.setdefault(c['track'], []).append((c['name'], 'CC1', c['name']))
+        return groups
+    groups = {}
+    for category in tag['categories']:
+        targets = groups.setdefault(category['name'], [])
+        for subject in category['courses']:
+            bank = subject['year'] if tag['id'] == 'CLASSROOM' else tag['id'] + '1'
+            code = subject['code']
+            title = BANKS[bank]['tabs'][code]
+            targets.append((f"{bank} · {title} · {subject['name']}", bank, code))
+    return groups
+
+
+def choose(prompt, labels):
+    print('\n' + prompt)
+    for number, label in enumerate(labels, 1):
+        print(f'  {number}. {label}')
+    while True:
+        value = input('เลือกเลข (0 ยกเลิก) > ').strip()
+        if value == '0':
+            raise SystemExit(0)
+        if value.isdecimal() and 1 <= int(value) <= len(labels):
+            return int(value) - 1
+        print('กรุณาเลือกเลขในรายการ')
+
+
+def interactive():
+    tags = json.loads((ROOT / 'assets/study-hub-manifest.json').read_text('utf8'))['topTags']
+    tag = tags[choose('1 · Top Tag', [t['label'] for t in tags])]
+    groups = menu_groups(tag)
+    group = choose('2 · หมวด', ['ทุกหมวด', *groups])
+    targets = list(groups.values())[group-1] if group else sum(groups.values(), [])
+    if tag['id'] == 'CLASSROOM' and not group:
+        year = choose('ชั้นปี', ['ทุกชั้นปี', *[f'ปี {n}' for n in range(1,6)]])
+        if year:
+            targets = [t for t in targets if t[1] == f'Y{year}']
+    item = choose('3 · วิชา / หัวข้อหลัก (คอลัมน์ M)', ['ทั้งหมดในรายการ', *[t[0] for t in targets]])
+    if item:
+        targets = [targets[item-1]]
+    print('เลือกแล้ว', tag['label'], '·', len(targets), 'รายการ')
+    for title, _, _ in targets:
+        print('  ', title)
+    if tag['id'] != 'CC' and item:
+        _, bank, code = targets[0]
+        path = ROOT/'data'/'banks'/(bank+'.json')
+        if path.exists():
+            topics = sorted({q['topic'] for q in json.loads(path.read_text('utf8')).get(code, []) if q.get('topic')})
+            if topics:
+                chosen = choose('หัวข้อหลัก (M) · จะดึงวิชาทั้งแท็บเพื่อรักษาเลขแถว', ['ทุกหัวข้อ', *topics])
+                if chosen:
+                    print('หัวข้อที่ตรวจ', topics[chosen-1])
+                    return compile_sheet(bank, code, choose('4 · Compile', ['ตรวจเท่านั้น', 'บันทึกในเครื่อง']) == 0, topic=topics[chosen-1])
+    check = choose('4 · Compile', ['ตรวจเท่านั้น', 'บันทึกในเครื่อง']) == 0
+    if tag['id'] == 'CC':
+        compile_cc('topics:'+json.dumps([t[2] for t in targets],ensure_ascii=False) if group or item else '', check)
+    else:
+        for bank in dict.fromkeys(t[1] for t in targets):
+            codes = {code for _, key, code in targets if key == bank}
+            compile_sheet(bank, '', check, selected=codes)
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--menu']:
+        interactive()
+        sys.exit(0)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--bank', choices=['CC1', *BANKS], required=True)
     parser.add_argument('--course', default='', help='Code or tab name. CC1 accepts track or tab keyword.')

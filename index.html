@@ -3092,7 +3092,7 @@
 
     }
 
-    .browse-select {
+    .browse-select { max-width: 100%; min-width: 0; text-overflow: ellipsis;
 
       flex: 1; min-width: 140px; padding: 7px 10px; border: 1px solid var(--border);
 
@@ -9405,7 +9405,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 
     <div class="app-copyright-footer">
 
-      <div>© 2026 คณะทำงานโครงการเตรียมสอบใบประกอบวิชาชีพเภสัชกรรม ปีการศึกษา 2569 | ฝ่ายวิชาการ · พัฒนาโดย แม็กนั่ม นิสิตเภสัชศาสตร์ จุฬาลงกรณ์มหาวิทยาลัย ชั้นปีที่ 5</div>
+      <div>© 2026 คณะทำงานโครงการเตรียมสอบใบประกอบวิชาชีพเภสัชกรรม ปีการศึกษา 2569 | ฝ่ายวิชาการ · พัฒนาโดย ไข่ตุ่น RxCU84</div>
 
       <div style="margin-top:4px;"><a onclick="openGuidelineModal()">📖 คู่มือการใช้งาน & คีย์ลัด</a> · <a onclick="openReportIssueModal()">🚩 แจ้งปัญหาข้อสอบ</a></div>
 
@@ -10602,7 +10602,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 
         </button>
 
-                <select class="browse-select" id="browseTrackFilter" onchange="onBrowseTrackChange()" title="กรองสายวิชา (Column O)">
+                <select class="browse-select" id="browseTrackFilter" onchange="onBrowseTrackChange()" title="เลือกหมวดในคลังปัจจุบัน">
           <option value="all">🏥 ทุกสายวิชา</option>
           <option value="Clinic">💊 Clinic</option>
           <option value="Product">🔬 Product</option>
@@ -10614,7 +10614,8 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 
         </select>
 
-        <select class="browse-select" id="browseSubtopicFilter" onchange="renderBrowseList()">
+        <select class="browse-select" id="browseTopicFilter" aria-label="หัวข้อหลักจากคอลัมน์ M" onchange="onBrowseTopicChange()"></select>
+        <select class="browse-select" id="browseSubtopicFilter"  onchange="renderBrowseList()">
 
           <option value="all">ทุกหัวข้อย่อย</option>
 
@@ -13128,7 +13129,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 
 <!-- ══ SCRIPT INCLUSION & RUNTIME LOGIC ══ -->
 
-<script src="quiz-data-offline.js?v=341.11"></script>
+<script src="quiz-data-offline.js?v=341.13"></script>
 <script src="assets/quiz-paper-editor.js?v=308"></script>
 
 <script>
@@ -13654,7 +13655,7 @@ function getExamBadgeInfo(q) {
 
 
 
-function getAllUniqueExamTypes() {
+function getAllUniqueExamTypes(source) {
 
   const map = (typeof allQuestionsMap !== 'undefined' && Object.keys(allQuestionsMap).length) ? allQuestionsMap : (window.QUIZ_OFFLINE_QUESTIONS || {});
 
@@ -13662,7 +13663,7 @@ function getAllUniqueExamTypes() {
 
 
 
-  Object.values(map).forEach(qs => {
+  Object.values(source || map).forEach(qs => {
 
     qs.forEach(q => {
 
@@ -13704,7 +13705,7 @@ function populateExamTypeFilterDropdown(selectId, includeAllOption = true) {
 
   const currentVal = sel.value;
 
-  const typeMap = getAllUniqueExamTypes();
+  const typeMap = getAllUniqueExamTypes(selectId === 'browseExamTypeFilter' ? browseScope?.rows : null);
 
   
 
@@ -14987,6 +14988,7 @@ function getQuestionSubtopics(qOrSub) {
 
 
 function questionMatchesSubtopic(q, targetSubtopic) {
+  if (q.sourceBank && targetSubtopic?.startsWith('m:')) return q.topic === targetSubtopic.slice(2);
 
   if (!targetSubtopic || targetSubtopic === '__all__' || targetSubtopic === 'all') return true;
 
@@ -19711,6 +19713,7 @@ function enterQuizAll(track) {
 
 function populatePracticeSubtopicDropdowns(poolQs) {
   const list = poolQs || (allQuestionsMap[currentCategory] || []);
+  const topics = [...new Set(list.filter(q=>q.sourceBank && q.topic).map(q=>q.topic))];
   const subs = Array.from(new Set(list.flatMap(q => getQuestionSubtopics(q)))).sort();
 
   // 1. Card View Subtopic
@@ -19723,9 +19726,10 @@ function populatePracticeSubtopicDropdowns(poolQs) {
       html += `<option value="${s}">📌 ${s} (${c} ข้อ)</option>`;
     });
     cardSubSel.innerHTML = html;
+    for (const t of topics) cardSubSel.add(new Option('หัวข้อหลัก · '+t,'m:'+t),1);
     cardSubSel.value = currentSubtopic || '__all__';
     if (cardSubWrap) {
-      cardSubWrap.style.display = (subs.length > 0) ? 'block' : 'none';
+      cardSubWrap.style.display = (subs.length + topics.length > 0) ? 'block' : 'none';
     }
   }
 
@@ -19739,9 +19743,10 @@ function populatePracticeSubtopicDropdowns(poolQs) {
       sHtml += `<option value="${s}">📌 ${s} (${c} ข้อ)</option>`;
     });
     scrollSubSel.innerHTML = sHtml;
+    for (const t of topics) scrollSubSel.add(new Option('หัวข้อหลัก · '+t,'m:'+t),1);
     scrollSubSel.value = scrollFilterSubtopic || '__all__';
     if (scrollSubWrap) {
-      scrollSubWrap.style.display = (subs.length > 0) ? 'block' : 'none';
+      scrollSubWrap.style.display = (subs.length + topics.length > 0) ? 'block' : 'none';
     }
   }
 }
@@ -20790,6 +20795,10 @@ function commitValidateQuestion(q, btnEls, countEls) {
   // Records directly to Report_Quiz_Issues sheet as "ข้อสอบถูกต้อง (Verified)"
 
   sendGasPostRequest({
+
+    ...(typeof bankAddress === 'function' ? bankAddress(q) : {}),
+
+    questionType: q.questionType || '',
 
     action: 'reportIssue',
 
@@ -22862,7 +22871,7 @@ function renderExamReview() {
 
             <span class="browse-item-num-badge">ข้อที่ ${itemNo}</span>
 
-            <span class="tag ${trackBadgeClass}">${q.track || 'Clinic'} · ${getQuestionSubtopics(q).length ? getQuestionSubtopics(q).join(' / ') : (q.subtopic || q.category)}</span>
+            <span class="tag ${trackBadgeClass}">${escapeAttr(q.track || 'Clinic')} · ${escapeAttr(q.topic || 'ไม่ระบุหัวข้อหลัก')} · ${getQuestionSubtopics(q).length ? getQuestionSubtopics(q).join(' / ') : (q.subtopic || q.category)}</span>
 
             ${isCorrect 
 
@@ -23010,77 +23019,78 @@ function switchAppMode(mode) {
 
   if (mode === 'browse') {
 
-    renderBrowseList();
-
+    prepareBrowse();
+  } else {
+    browseRequest++;
   }
-
 }
 
-
+let browseRequest = 0, browseScope = null;
+const browseField = key => document.getElementById('browse' + key + 'Filter');
+async function prepareBrowse() {
+  const request = ++browseRequest;
+  const id = StudyHub.getActiveTopTag();
+  const container = document.getElementById('browseContainer');
+  browseScope = null;
+  browseFilteredList = [];
+  container.textContent = 'กำลังโหลดคลังข้อสอบ…';
+  const controls = document.querySelector('#browseView .browse-controls-bar');
+  controls.style.display = 'none';
+  try {
+    const result = await StudyHub.browseScope(id);
+    if (request !== browseRequest) return;
+    browseScope = result;
+    browseAllAnswersRevealed = false;
+    document.getElementById('browseSearchInput').value = '';
+    document.getElementById('browseSearchClear').style.display = 'none';
+    const tracks = new Set((result.subjects || categories).map(c => c.track).filter(Boolean));
+    browseField('Track').replaceChildren(new Option(result.label + ' · ทุกหมวด','all'),
+      ...Array.from(tracks,t => new Option(t,t)));
+    browseField('ExamType').replaceChildren(new Option('ทุกประเภทข้อสอบ','all'));
+    controls.style.display = '';
+    onBrowseTrackChange();
+  } catch (err) {
+    if (request !== browseRequest) return;
+    console.error(err);
+    const retry = document.createElement('button');
+    retry.textContent = 'ลองอีกครั้ง';
+    retry.onclick = prepareBrowse;
+    container.replaceChildren('โหลดคลังข้อสอบไม่สำเร็จ ',retry);
+  }
+}
 
 function onBrowseTrackChange() {
-  const selectedTrack = (document.getElementById('browseTrackFilter')?.value || 'all').trim();
-  const catSel = document.getElementById('browseCategoryFilter');
-  if (catSel) {
-    let catHtml = '<option value="all">🌟 ทุกหมวดวิชา</option>';
-    const filteredCats = (selectedTrack === 'all')
-      ? categories
-      : categories.filter(c => (c.track || '').toLowerCase() === selectedTrack.toLowerCase());
-    
-    filteredCats.forEach(c => {
-      catHtml += `<option value="${c.name}">${c.name} (${c.count} ข้อ)</option>`;
-    });
-    catSel.innerHTML = catHtml;
-    catSel.value = 'all';
-  }
+  const track = browseField('Track').value;
+  const subjects = (browseScope.subjects || categories).filter(c => track === 'all' || c.track === track);
+  browseField('Category').replaceChildren(new Option(browseScope.rows?'ทุกวิชา':'ทุกหัวข้อหลัก','all'),
+    ...subjects.map(c => new Option(c.name + ' (' + c.count + ' ข้อ)', c.name)));
+  onBrowseCategoryChange();
+}
 
-  const subSel = document.getElementById('browseSubtopicFilter');
-  if (subSel) {
-    subSel.innerHTML = '<option value="all">ทุกหัวข้อย่อย</option>';
-  }
-
-  renderBrowseList(true);
+function browseSubjectRows() {
+  const name = browseField('Category').value, track = browseField('Track').value;
+  const bank = browseScope.rows || allQuestionsMap;
+  return (browseScope.subjects || categories)
+    .filter(c => (name==='all'||c.name===name) && (track==='all'||track===c.track))
+    .flatMap(c=>bank[c.name]||[]);
 }
 
 function onBrowseCategoryChange() {
-
-  const cat = document.getElementById('browseCategoryFilter').value;
-
-  const subSel = document.getElementById('browseSubtopicFilter');
-
-
-
-  if (cat === 'all') {
-
-    subSel.innerHTML = '<option value="all">ทุกหัวข้อย่อย</option>';
-
-  } else {
-
-    const qs = allQuestionsMap[cat] || [];
-
-    const subs = Array.from(new Set(qs.flatMap(q => getQuestionSubtopics(q))));
-
-    let subHtml = '<option value="all">ทุกหัวข้อย่อย (' + qs.length + ' ข้อ)</option>';
-
-    subs.sort().forEach(s => {
-
-      const count = qs.filter(q => questionMatchesSubtopic(q, s)).length;
-
-      subHtml += `<option value="${s}">📌 ${s} (${count} ข้อ)</option>`;
-
-    });
-
-    subSel.innerHTML = subHtml;
-
-  }
-
-  renderBrowseList();
-
+  const topics = new Map();
+  for (const q of browseSubjectRows()) if(q.topic) topics.set(q.topic,(topics.get(q.topic)||0)+1);
+  const field=browseField('Topic');
+  field.hidden=!browseScope.rows;
+  field.replaceChildren(new Option('ทุกหัวข้อหลัก','all'), ...Array.from(topics,([t,n])=>new Option(t+' ('+n+' ข้อ)',t)));
+  onBrowseTopicChange();
 }
-
-
-
-// ─── BROWSE VIEW (CHUNKED LAZY LOAD & OPTIMIZED) ───
+function onBrowseTopicChange() {
+  const topic=browseField('Topic').value;
+  const rows=topic==='all' && browseField('Category').value==='all' ? [] : browseSubjectRows().filter(q=>topic==='all'||q.topic===topic);
+  const topics = [...new Set(rows.flatMap(q => getQuestionSubtopics(q)))].sort();
+  browseField('Subtopic').replaceChildren(new Option('ทุกหัวข้อย่อย','all'),
+    ...topics.map(t => new Option(t + ' (' + rows.filter(q => questionMatchesSubtopic(q,t)).length + ' ข้อ)',t)));
+  renderBrowseList();
+}
 
 let browseFilteredList = [];
 
@@ -23196,14 +23206,15 @@ async function deleteBrowseQuestionById(qId) {
       editorName: currentUser?.name || 'Administrator'
     });
   deleteAdminLocalOverride(qId);
-  if (sheetName && allQuestionsMap[sheetName]) {
-    allQuestionsMap[sheetName] = allQuestionsMap[sheetName].filter(item => item && String(item.id) !== String(qId));
+  const mapKey = (targetQ && targetQ.category && allQuestionsMap[targetQ.category]) ? targetQ.category : (allQuestionsMap[sheetName] ? sheetName : (Object.keys(allQuestionsMap || {}).find(k => (allQuestionsMap[k] || []).some(item => item && String(item.id) === String(qId))) || sheetName));
+  if (mapKey && allQuestionsMap[mapKey]) {
+    allQuestionsMap[mapKey] = allQuestionsMap[mapKey].filter(item => item && String(item.id) !== String(qId));
   }
   if (Array.isArray(activeQuizQuestions)) {
     activeQuizQuestions = activeQuizQuestions.filter(item => item && String(item.id) !== String(qId));
   }
   if (typeof categories !== 'undefined' && Array.isArray(categories)) {
-    const catObj = categories.find(c => c.name === sheetName);
+    const catObj = categories.find(c => c.name === mapKey);
     if (catObj && catObj.count > 0) catObj.count--;
   }
   renderBrowseList(true);
@@ -23214,6 +23225,9 @@ async function deleteBrowseQuestionById(qId) {
 }
 
 function renderBrowseList(reset = true) {
+  if (!browseScope) return;
+  const subjects = browseScope.subjects || categories;
+  const bankRows = browseScope.rows || allQuestionsMap;
   if (reset) closeReadingNote();
 
   const container = document.getElementById('browseContainer');
@@ -23224,11 +23238,11 @@ function renderBrowseList(reset = true) {
 
   if (btnAddBrowse) {
 
-    btnAddBrowse.style.display = isAdmin ? 'inline-flex' : 'none';
+    btnAddBrowse.style.display = isAdmin && !browseScope.rows ? 'inline-flex' : 'none';
 
   }
 
-  document.getElementById('historyOpen').hidden = !(isAdmin && browseAdminMode);
+  document.getElementById('historyOpen').hidden = !!browseScope.rows || !(isAdmin && browseAdminMode);
   const btnToggleAdmin = document.getElementById('btnToggleBrowseAdmin');
 
   if (btnToggleAdmin) {
@@ -23248,21 +23262,7 @@ function renderBrowseList(reset = true) {
     const trackSel = document.getElementById('browseTrackFilter');
     const selectedTrack = (trackSel ? trackSel.value : 'all').trim();
 
-    // Populate category filter if empty
-    const catSel = document.getElementById('browseCategoryFilter');
-    if (catSel && catSel.options.length <= 1) {
-      let catHtml = '<option value="all">🌟 ทุกหมวดวิชา</option>';
-      const filteredCats = (selectedTrack === 'all')
-        ? categories
-        : categories.filter(c => (c.track || '').toLowerCase() === selectedTrack.toLowerCase());
-      filteredCats.forEach(c => {
-        catHtml += `<option value="${c.name}">${c.name} (${c.count} ข้อ)</option>`;
-      });
-      catSel.innerHTML = catHtml;
-    }
-
-
-
+    const catSel = browseField('Category');
     const examSel = document.getElementById('browseExamTypeFilter');
 
     if (examSel && examSel.options.length <= 1) {
@@ -23282,16 +23282,16 @@ function renderBrowseList(reset = true) {
     let list = [];
     if (selectedCat === 'all') {
       const activeCats = (selectedTrack === 'all')
-        ? categories
-        : categories.filter(c => (c.track || '').toLowerCase() === selectedTrack.toLowerCase());
+        ? subjects
+        : subjects.filter(c => (c.track || '').toLowerCase() === selectedTrack.toLowerCase());
       activeCats.forEach(c => {
-        list = list.concat(allQuestionsMap[c.name] || []);
+        list = list.concat(bankRows[c.name] || []);
       });
     } else {
-      list = (allQuestionsMap[selectedCat] || []).slice();
+      list = (bankRows[selectedCat] || []).slice();
     }
 
-    if (selectedTrack !== 'all') {
+    if (!browseScope.rows && selectedTrack !== 'all') {
       list = list.filter(q => (q.track || '').toLowerCase() === selectedTrack.toLowerCase());
     }
 
@@ -23303,6 +23303,8 @@ function renderBrowseList(reset = true) {
 
 
 
+    const selectedTopic=browseField('Topic').value;
+    if (selectedTopic!=='all') list=list.filter(q=>q.topic===selectedTopic);
     // Filter Subtopic
 
     if (selectedSub !== 'all') {
@@ -23444,7 +23446,7 @@ function renderBrowseList(reset = true) {
 
 
   const sortValNow = document.getElementById('browseSortFilter')?.value || 'item_asc';
-  const showAdminTools = !!(isAdmin && browseAdminMode);
+  const showAdminTools = !!(isAdmin && browseAdminMode && !browseScope.rows);
 
   nextSlice.forEach((q, sliceIdx) => {
 
@@ -23506,7 +23508,7 @@ function renderBrowseList(reset = true) {
 
             <span class="browse-item-num-badge">ข้อที่ ${displayNum}</span>
 
-            <span class="tag ${trackBadgeClass}">${q.track || 'Clinic'} · ${getQuestionSubtopics(q).length ? getQuestionSubtopics(q).join(' / ') : (q.subtopic || q.category)}</span>
+            <span class="tag ${trackBadgeClass}">${escapeAttr(q.track || 'Clinic')} · ${escapeAttr(q.topic || 'ไม่ระบุหัวข้อหลัก')} · ${getQuestionSubtopics(q).length ? getQuestionSubtopics(q).join(' / ') : (q.subtopic || q.category)}</span>
 
           </div>
 
@@ -23516,7 +23518,8 @@ function renderBrowseList(reset = true) {
 
 
             <button type="button" class="btn-report-card" onclick="openReportIssueModalForBrowseQ(${idx})" title="ตรวจสอบหรือแจ้งปัญหาข้อนี้" aria-label="ตรวจสอบหรือแจ้งปัญหาข้อนี้">⚑</button>
-            ${showAdminTools ? `<button class="btn-admin-edit-icon" onclick="openPaperEditorModalByQuestionId('${escapeAttr(q.id)}')" title="✏️ แก้ไขข้อสอบบนแผ่นกระดาษ (Admin)">✏️</button><button class="btn-admin-del-icon" onclick="deleteBrowseQuestionById('${escapeAttr(q.id)}')" title="🗑️ ลบข้อสอบนี้ (Admin)">🗑️</button>` : ''}
+            ${browseScope.rows && isAdmin && browseAdminMode ? `<button class="btn-admin-edit-icon" onclick="openBankEditor(browseFilteredList[${idx}])" title="แก้ไขใน Google Sheets">✏️</button>` : ''}
+            ${showAdminTools ? `<button class="btn-admin-edit-icon"  onclick="openPaperEditorModalByQuestionId('${escapeAttr(q.id)}')" title="✏️ แก้ไขข้อสอบบนแผ่นกระดาษ (Admin)">✏️</button><button class="btn-admin-del-icon" onclick="deleteBrowseQuestionById('${escapeAttr(q.id)}')" title="🗑️ ลบข้อสอบนี้ (Admin)">🗑️</button>` : ''}
 
           </div>
 
@@ -24386,7 +24389,7 @@ function closeReportIssueModal() {
 
 
 
-function submitReportIssue() {
+async function submitReportIssue() {
 
   const type = document.getElementById('reportIssueType').value;
 
@@ -24408,7 +24411,7 @@ function submitReportIssue() {
 
   const qText = currentQ ? (currentQ.question || '').replace(/<[^>]*>/g, '').substring(0, 150) : '';
 
-  const cat = currentQ ? currentQ.category : (currentCategory || 'All');
+  const cat = currentQ ? currentQ.category : 'General';
 
 
 
@@ -24422,11 +24425,18 @@ function submitReportIssue() {
 
 
 
-    const cleanChoices = currentQ && Array.isArray(currentQ.choices) ? currentQ.choices.map(c => String(c).replace(/<[^>]*>/g, '').trim()) : [];
-  const cleanAns = isShort(currentQ) ? currentQ.acceptedAnswers.join(' | ') : currentQ ? (currentQ.answer || 1) : 1;
+  const cleanChoices = currentQ && Array.isArray(currentQ.choices) ? currentQ.choices.map(c => String(c).replace(/<[^>]*>/g, '').trim()) : [];
+  const cleanAns = isShort(currentQ) ? (currentQ.acceptedAnswers || []).join(' | ') : currentQ ? (currentQ.answer || 1) : '';
   const cleanExp = currentQ ? (currentQ.explanation || '').replace(/<[^>]*>/g, '').trim() : '';
-
-  sendGasPostRequest({
+  const addr = currentQ ? bankAddress(currentQ) : { questionId: 'General', courseCode: '', bank: 'CC' };
+  const button=document.querySelector('#reportIssueModal .submit-btn');
+  if(button.disabled)return;
+  button.disabled=true;
+  try {
+    const response=await fetch(window.QUIZ_GAS_WEBAPP_URL,{
+      method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},cache:'no-store',
+      signal:AbortSignal.timeout(90000),body:JSON.stringify({
+    ...addr,questionType:currentQ?.questionType || '',
     action: 'reportIssue',
     timestamp: thaiTimestamp,
     user: currentUser ? currentUser.displayName : 'Anonymous',
@@ -24443,17 +24453,16 @@ function submitReportIssue() {
     caseId: currentQ ? (currentQ.caseGroupId || currentQ.caseId || '') : '',
     issueType: type,
     detail: detail
-  });
-
-
-
-  closeReportIssueModal();
-
-  showToast('🚩 ส่งรายงานปัญหาข้อสอบเรียบร้อยแล้ว ขอบคุณมากครับ!');
-
+    })});
+    const receipt=await response.json();
+    if(!response.ok || !receipt.success || receipt.bank!==addr.bank || !receipt.reportRow)
+      throw Error(receipt.error || 'ยังยืนยันการบันทึกไม่ได้ โปรดตรวจรายงานก่อนส่งซ้ำ');
+    if(activeReportQuestion===currentQ || !activeReportQuestion) closeReportIssueModal();
+    showToast('บันทึกรายงานแล้ว · '+receipt.bank+' แถว '+receipt.reportRow);
+  } catch(err) {
+    showToast(err.message+' · กรุณาตรวจสอบก่อนส่งซ้ำ');
+  } finally {button.disabled=false;}
 }
-
-
 
 function openStatsModal() {
 
@@ -25163,6 +25172,10 @@ function openPaperEditorModalByQuestionId(qId) {
 
   }
 
+  if (currentAppMode === 'browse') {
+    const selected = browseFilteredList.find(item => item.id === qId);
+    if (selected) return loadPaperEditorQuestion(selected);
+  }
   let q = null;
 
   if (typeof activeQuizQuestions !== 'undefined' && Array.isArray(activeQuizQuestions)) {
@@ -25503,6 +25516,7 @@ function paperEditorFieldValues() {
 }
 
 function loadPaperEditorQuestion(q) {
+  if (q.sourceBank || q.questionType) return openBankEditor(q);
   ++paperEditorLoadId;
   window._paperEditorInsertContext = null;
   document.getElementById('paperEditorConflict').hidden = true;
@@ -25613,7 +25627,7 @@ async function previewLatestPaperQuestion() {
 }
 
 function openPaperEditorModal(q, preservePosition = false) {
-    if (q?.questionType) return showToast('แก้ข้อแบบนี้ใน Google Sheets ช่อง B–D แล้ว Compile ใหม่');
+    if (q?.sourceBank || q?.questionType) return openBankEditor(q);
 
   if (!q) return;
 
@@ -25966,9 +25980,11 @@ async function deleteCurrentPaperQuestion() {
 
   deleteAdminLocalOverride(qId);
 
-  if (typeof allQuestionsMap !== 'undefined' && allQuestionsMap[sheetName]) {
+  const mapKey = (currentEditingQuestion && currentEditingQuestion.category && allQuestionsMap?.[currentEditingQuestion.category]) ? currentEditingQuestion.category : (allQuestionsMap?.[sheetName] ? sheetName : (Object.keys(allQuestionsMap || {}).find(k => (allQuestionsMap[k] || []).some(item => item && (item.id === qId || String(item.id) === String(qId)))) || sheetName));
 
-    allQuestionsMap[sheetName] = allQuestionsMap[sheetName].filter(item => item && item.id !== qId && String(item.id) !== String(qId));
+  if (typeof allQuestionsMap !== 'undefined' && mapKey && allQuestionsMap[mapKey]) {
+
+    allQuestionsMap[mapKey] = allQuestionsMap[mapKey].filter(item => item && item.id !== qId && String(item.id) !== String(qId));
 
   }
 
@@ -25980,7 +25996,7 @@ async function deleteCurrentPaperQuestion() {
 
   if (typeof categories !== 'undefined' && Array.isArray(categories)) {
 
-    const catObj = categories.find(c => c.name === sheetName);
+    const catObj = categories.find(c => c.name === mapKey);
 
     if (catObj && catObj.count > 0) catObj.count--;
 
@@ -26694,9 +26710,37 @@ async function savePaperEditorData() {
 
     let foundInMap = null;
 
-    if (typeof allQuestionsMap !== 'undefined' && allQuestionsMap[originalSheet]) {
+    if (typeof allQuestionsMap !== 'undefined') {
 
-      foundInMap = allQuestionsMap[originalSheet].find(matchesEditedQuestion);
+      const candidatePools = [];
+
+      if (currentEditingQuestion?.category && allQuestionsMap[currentEditingQuestion.category]) candidatePools.push(allQuestionsMap[currentEditingQuestion.category]);
+
+      if (allQuestionsMap[originalSheet] && originalSheet !== currentEditingQuestion?.category) candidatePools.push(allQuestionsMap[originalSheet]);
+
+      for (const pool of candidatePools) {
+
+        foundInMap = pool.find(matchesEditedQuestion);
+
+        if (foundInMap) break;
+
+      }
+
+      if (!foundInMap) {
+
+        for (const pool of Object.values(allQuestionsMap)) {
+
+          if (Array.isArray(pool)) {
+
+            foundInMap = pool.find(matchesEditedQuestion);
+
+            if (foundInMap) break;
+
+          }
+
+        }
+
+      }
 
       if (foundInMap) patchQuestionObject(foundInMap);
 
@@ -31217,14 +31261,14 @@ async function deleteAnnouncementFromList(id) {
   }
 }
 </script>
-<script src="assets/question-history.js?v=293"></script>
+<script src="assets/question-history.js?v=341.13"></script>
 <script src="assets/pokemon-cloud.js?v=341.7"></script>
 <script src="assets/pokemon-mode.js?v=340"></script>
 <script src="assets/pokemon-feedback.js?v=334"></script>
 <script src="assets/travel-atlas.js?v=303"></script>
 <script src="assets/vfx/move-motion.js?v=306"></script>
 <script src="assets/pokemon-evolution.js?v=333"></script>
-<script defer src="assets/study-hub.js?v=341.11"></script>
+<script defer src="assets/study-hub.js?v=341.13"></script>
 <script defer src="assets/pokemon-pvp.js?v=341.7"></script>
 <script>
 let _wpTrackFilter = 'all';
