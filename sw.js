@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v341.13';
+const CACHE_NAME = 'ple-cc-quiz-practice-v341.14';
 const CACHE_PREFIX = 'ple-cc-quiz-practice-v';
 const APP_VERSION = CACHE_NAME.slice(CACHE_PREFIX.length);
 const MEDIA_CACHE = 'ple-cc-quiz-media-v1';
@@ -45,10 +45,12 @@ const CORE_ASSETS = [
   './images/battle_bg/cities/kanto_pewter_city.webp',
   './assets/lobby-art/kaitun-scenes.webp',
   './assets/study-hub.css?v=341.6.2',
-  './assets/study-hub.js?v=341.13',
+  './assets/study-hub.js?v=341.14',
+  './assets/report-history.css?v=341.14',
+  './assets/report-history.js?v=341.14',
   './assets/study-hub-manifest.json?v=340',
   './assets/pokemon-pvp.js?v=341.7',
-  './assets/question-history.js?v=341.13',
+  './assets/question-history.js?v=341.14',
   './assets/quiz-paper-editor.js?v=308',
   './assets/pokemon-cloud.js?v=341.7',
   './images/announcements/ple_cc_passed_100.webp',

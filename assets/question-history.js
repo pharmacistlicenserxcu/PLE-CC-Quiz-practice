@@ -115,7 +115,7 @@ async function openQuestionHistory() {
 function bankAddress(q) {
   return {questionId:q.id, courseCode:q.courseCode || '', bank:q.sourceBank || 'CC'};
 }
-async function openBankEditor(q) {
+async function openBankEditor(q, options = {}) {
   const address = bankAddress(q);
   const dialog = document.createElement('dialog');
   dialog.style.cssText='width:min(600px,94vw);max-height:88dvh;overflow:auto;border:1px solid #cbd5e1;border-radius:18px;padding:22px;color:#163735;font:inherit';
@@ -167,6 +167,7 @@ async function openBankEditor(q) {
         window.StudyHub.updateLoaded(q.id,patch);
         delete browseUserAnswers[q.id];
         dialog.close();
+        if (typeof options?.onSaved === 'function') await options.onSaved(result);
         if(currentAppMode==='browse')await prepareBrowse();
         else if(typeof refreshAppViewsAfterQuestionEdit==='function')refreshAppViewsAfterQuestionEdit();
         showToast('บันทึกลงชีตแล้ว · Compile เพื่อเผยแพร่ให้ผู้ใช้อื่น');

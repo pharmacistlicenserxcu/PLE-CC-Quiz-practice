@@ -329,16 +329,7 @@ function doGet(e) {
 
     if (['approveAllPending','applyAllApproved','processReports','installAutoTrigger'].includes(action)) return jsonResponse_({success:false,error:'ใช้เมนูในชีตสำหรับเจ้าของไฟล์'});
     if (action === 'getReports') {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
-      const sheet = ss.getSheetByName('Report_Quiz_Issues');
-      if (!sheet) return jsonResponse_({ success: false, error: 'No Report_Quiz_Issues sheet' });
-      const lastRow = sheet.getLastRow();
-      if (lastRow < 2) return jsonResponse_({ success: true, rows: [] });
-      const lastCol = Math.max(19, sheet.getLastColumn());
-      const startR = Math.max(2, lastRow - 9);
-      const numR = lastRow - startR + 1;
-      const data = sheet.getRange(startR, 1, numR, lastCol).getValues();
-      return jsonResponse_({ success: true, lastRow: lastRow, startRow: startR, rows: data });
+      return jsonResponse_({ success: false, code: 'FORBIDDEN', error: 'เฉพาะผู้ดูแลระบบ (Admin) เท่านั้น' });
     }
 
     // 2. ดึงรายชื่อหมวดหมู่ / Tabs ทั้งหมด (ข้าม Log, Report, Eval, สารบัญ, Config และ 📥 Ingestion Tabs)
@@ -704,6 +695,7 @@ function doPost(e) {
     }
 
     if (action === 'bankRead' || action === 'bankEdit') return jsonResponse_(bankEdit_(data));
+    if (typeof REPORT_ADMIN_ACTIONS !== 'undefined' && REPORT_ADMIN_ACTIONS.includes(action)) return jsonResponse_(reportAdmin_(data));
     if (QUESTION_ADMIN_ACTIONS.includes(action)) return jsonResponse_(questionAdmin_(data));
     return handleQuizActivity_(data);
   } catch (err) {
@@ -1061,6 +1053,7 @@ function handleQuizActivity_(data) {
 
       let targetSheetName = cat;
       let targetRowNum = 0;
+      let baselineRevision = '';
 
       if (qId.includes('::')) {
         const parts = qId.split('::');
@@ -1072,8 +1065,14 @@ function handleQuizActivity_(data) {
         const targetSheet = findSheetSafely_(ss, targetSheetName);
         if (targetSheet && targetRowNum <= targetSheet.getLastRow()) {
           const colMap = resolveSheetColumnMap_(targetSheet);
-          const rowVals = targetSheet.getRange(targetRowNum, 1, 1, Math.max(19, targetSheet.getLastColumn())).getValues()[0];
-          
+          const revWidth = Math.min(Math.max(21, targetSheet.getLastColumn()), targetSheet.getMaxColumns());
+          const qRange = targetSheet.getRange(targetRowNum, 1, 1, revWidth);
+          const rowVals = qRange.getValues()[0];
+          const rowFormulas = qRange.getFormulas()[0];
+          if (typeof computeQuestionRevision_ === 'function') {
+            baselineRevision = computeQuestionRevision_(subject?.bank || 'CC', targetSheet.getName(), targetRowNum, rowVals, rowFormulas);
+          }
+
           if (!originalQ.caseContext && colMap.caseContext) originalQ.caseContext = String(rowVals[colMap.caseContext - 1] || '');
           if (!originalQ.question) originalQ.question = String(rowVals[colMap.question - 1] || '');
           if (!originalQ.choices.length) {
@@ -1127,6 +1126,10 @@ function handleQuizActivity_(data) {
             : '✅ AI วิเคราะห์สำเร็จ (' + (aiResult._modelUsed || 'gemini') + (aiResult._searchGrounded ? ' + Search' : '') + ') พร้อมให้ประธานตรวจสอบ')
         : '⏳ รอประมวลผล AI (ยังไม่สำเร็จในรอบแรก กดเมนู ⚡ ประมวลผล AI ย้อนหลัง)';
 
+      const payloadJsonObj = { ...(aiResult || {}) };
+      if (baselineRevision) payloadJsonObj._baselineRevision = baselineRevision;
+      const reportBankCode = subject?.bank || 'CC';
+      const reportId = 'RPT-' + reportBankCode + '-' + Utilities.getUuid().replace(/-/g, '').slice(0, 10).toUpperCase();
       const newRow = [
         thaiTimestamp,           // Col 1
         user,                    // Col 2
@@ -1146,24 +1149,30 @@ function handleQuizActivity_(data) {
         aiProposedTrack,         // Col 16 -> AI Proposed Track
         '⏳ รอประธานอนุมัติ (Pending)', // Col 17 -> Status
         aiLogMsg,                // Col 18 -> Log
-        JSON.stringify(aiResult || {}) // Col 19 -> Full AI JSON
+        JSON.stringify(payloadJsonObj), // Col 19 -> Full AI JSON + baseline revision
+        reportId,                // Col 20 -> Permanent Report ID
+        '',                      // Col 21 -> Reviewed By
+        '',                      // Col 22 -> Reviewed At
+        ''                       // Col 23 -> Review Note / Reason
       ];
 
       const reportLock = LockService.getScriptLock();
       reportLock.waitLock(20000);
       let lastRow;
       try {
-        sheet.appendRow(newRow.map(v => typeof v === 'string' && /^\s*=/.test(v) ? "'" + v : v));
+        if (typeof ensureReportIssuesHeaders_ === 'function') ensureReportIssuesHeaders_(sheet);
+        sheet.appendRow(newRow.map(v => typeof v === 'string' && /^\s*[=+\-@]/.test(v) ? "'" + v : v));
         SpreadsheetApp.flush();
         lastRow = sheet.getLastRow();
         if (String(sheet.getRange(lastRow,4).getValue()) !== qId) throw Error('ไม่พบรายการที่บันทึก');
         try { applyStatusValidationToRow_(sheet, lastRow); } catch (_) {}
+        if (typeof clearReportAdminSummaryCache_ === 'function') clearReportAdminSummaryCache_();
       } finally { reportLock.releaseLock(); }
 
       return jsonResponse_({
         success: true,
         message: 'บันทึกรายงานปัญหาและ AI วิเคราะห์ครบทุกฟิลด์เรียบร้อย',
-        bank: subject?.bank || "CC", reportRow:lastRow, questionId:qId, aiResult: subject ? null : aiResult
+        bank: reportBankCode, reportRow:lastRow, reportId: reportId, questionId:qId, aiResult: subject ? null : aiResult
       });
     }
 
@@ -1414,10 +1423,10 @@ function resolveSheetColumnMap_(sheet) {
     if (v.includes('สถานการณ์') || v.includes('Scenario') || v.includes('ข้อมูลผู้ป่วย')) {
       map.caseContext = colNum;
       hasSeparateCase = true;
-    } else if (v.includes('คำถาม') || (v.includes('Question') && !v.includes('Question Image'))) {
-      map.question = colNum;
-    } else if (v.includes('รูปถาม') || v.includes('Question Image')) {
+    } else if (v.includes('รูปถาม') || v.includes('Question Image') || v.includes('ภาพประกอบโจทย์')) {
       map.imgQ = colNum;
+    } else if ((v.includes('คำถาม') && !v.includes('รูป')) || (v.includes('Question') && !v.includes('Question Image'))) {
+      map.question = colNum;
     } else if (v.includes('ตัวเลือก 1') || v.includes('Choice 1')) {
       map.c1 = colNum;
     } else if (v.includes('ตัวเลือก 2') || v.includes('Choice 2')) {
@@ -2470,7 +2479,11 @@ function setupReportIssuesSheet() {
     "AI Proposed Track (สายวิชา)",
     "Status (สถานะการอนุมัติ)",
     "Applied Log (บันทึกการนำไปใช้)",
-    "AI Full Payload JSON (JSON ก้อนเต็ม)"
+    "AI Full Payload JSON (JSON ก้อนเต็ม)",
+    "Report ID (รหัสรายงาน)",
+    "Reviewed By (ผู้ตรวจ)",
+    "Reviewed At (เวลาตรวจ)",
+    "Review Note / Reason (เหตุผล/หมายเหตุผู้ตรวจ)"
   ];
 
   sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
@@ -2501,6 +2514,10 @@ function setupReportIssuesSheet() {
   sheet.setColumnWidth(17, 200); // Status Dropdown
   sheet.setColumnWidth(18, 250); // Applied Log
   sheet.setColumnWidth(19, 150); // AI Full Payload JSON
+  sheet.setColumnWidth(20, 160); // Report ID
+  sheet.setColumnWidth(21, 110); // Reviewed By
+  sheet.setColumnWidth(22, 145); // Reviewed At
+  sheet.setColumnWidth(23, 240); // Review Note / Reason
 
   const rule = SpreadsheetApp.newDataValidation()
     .requireValueInList([
@@ -2626,6 +2643,12 @@ function processPendingReportsInternal_() {
 
     const ai = callGeminiQuizResolver(targetSheetName, qId, originalQ, { issueType, detail });
     if (ai) {
+      let existingBaseRev = '';
+      try {
+        const prevJson = JSON.parse(String(data[rowNum - 2]?.[18] || '{}'));
+        if (prevJson && prevJson._baselineRevision) existingBaseRev = prevJson._baselineRevision;
+      } catch (_) {}
+      const aiWithMeta = existingBaseRev ? { ...ai, _baselineRevision: existingBaseRev } : ai;
       const choicesStr = Array.isArray(ai.proposedChoices) ? ai.proposedChoices.map((c, cIdx) => `${cIdx + 1}. ${c}`).join('\n') : '';
       const topicSubStr = (ai.proposedTopic || '') + (ai.proposedSubtopic ? ' | ' + ai.proposedSubtopic : '');
       const aiLogMsg = ai.verdict === 'NEED_REVIEW'
@@ -2643,7 +2666,7 @@ function processPendingReportsInternal_() {
         ai.proposedTrack || '',
         '⏳ รอประธานอนุมัติ (Pending)',
         aiLogMsg,
-        JSON.stringify(ai)
+        JSON.stringify(aiWithMeta)
       ]];
       sheet.getRange(rowNum, 8, 1, 12).setValues(rowUpdate);
       applyStatusValidationToRow_(sheet, rowNum);
@@ -2744,7 +2767,7 @@ function applyAllApprovedReportsInternal_() {
   for (let i = 0; i < data.length; i++) {
     const rowNum = i + 2;
     const status = String(data[i][16] || '').trim(); // Column 17 is Index 16
-    if (status.includes('อนุมัติ') || status.includes('Approved')) {
+    if ((status.includes('อนุมัติ') && !status.includes('รอ')) || status.includes('Approved')) {
       const res = applyReportIssueApproved(rowNum);
       if (res && res.success) {
         count++;
