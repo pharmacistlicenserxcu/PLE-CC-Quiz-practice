@@ -1,6 +1,9 @@
 name = "rxcumcq"
 compatibility_date = "2026-12-08"
 
+[build]
+command = "python3 scripts/build_cloudflare_dist.py"
+
 [observability]
 enabled = true
 

@@ -761,6 +761,8 @@ window.StudyHub = (() => {
     await ensureManifest();
     const view = document.getElementById('studyHubSimExamView');
     if (!view || !manifest) return;
+    const modeTag = getTopTagObj(mode);
+    if (modeTag && modeTag.id !== 'CC') await loadCompiledBanks(modeTag);
 
     currentSimMode = mode;
     simStatusMsg = '';
