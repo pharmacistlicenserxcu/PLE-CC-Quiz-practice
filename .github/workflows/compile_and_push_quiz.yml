@@ -7,23 +7,27 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'โหมดการทำงาน (check = ตรวจเท่านั้น | publish = เผยแพร่ขึ้นเว็บจริง)'
+        description: '[1] โหมดการทำงาน (check = ตรวจเท่านั้น | publish = เผยแพร่ขึ้นเว็บจริง)'
         required: true
         type: choice
         options: [check, publish]
         default: check
       bank:
-        description: 'เลือกคลังข้อสอบ (หรือ ALL เพื่อรันทุกคลัง)'
+        description: '[2] Bank = ไฟล์ Google Sheet (CC1, IP1, PC1, Y1-Y5 หรือ ALL)'
         required: true
         type: choice
         options: [CC1, IP1, PC1, Y1, Y2, Y3, Y4, Y5, ALL]
         default: CC1
       course:
-        description: 'เว้นว่างทั้งคลัง หรือระบุรหัสวิชา (หลายวิชาคั่นด้วยจุลภาค เช่น 3300231,3300232; CC1 ใช้ Clinic, Product, SAP หรือคำในชื่อแท็บ)'
+        description: '[3] Course = แท็บด้านล่างของ Sheet (หรือรหัสวิชา คั่นด้วย , เช่น 3300231,3300232; CC1 ใช้ Clinic, Product, SAP)'
         type: string
         required: false
       topic:
-        description: 'กรองตรวจเฉพาะหัวข้อหลัก คอลัมน์ M (เว้นว่าง = ทุกหัวข้อ)'
+        description: '[4] Topic = คอลัมน์ M หัวข้อหลัก (เว้นว่าง = ทุกหัวข้อ)'
+        type: string
+        required: false
+      subtopic:
+        description: '[5] Subtopic = คอลัมน์ N หัวข้อย่อย (เว้นว่าง = ทุกหัวข้อย่อย)'
         type: string
         required: false
       commit_message:
@@ -46,6 +50,7 @@ jobs:
       BANK: ${{ inputs.bank }}
       COURSE: ${{ inputs.course }}
       TOPIC: ${{ inputs.topic }}
+      SUBTOPIC: ${{ inputs.subtopic }}
       COMMIT_MSG: ${{ inputs.commit_message }}
       PYTHONUTF8: '1'
     steps:
@@ -88,7 +93,10 @@ jobs:
             if [[ "$PUBLISH" == true ]]; then flags=(); fi
             topic_args=()
             if [[ -n "$TOPIC" && "$BANK" != CC1 && "$BANK" != ALL ]]; then
-              topic_args=(--topic "$TOPIC")
+              topic_args+=(--topic "$TOPIC")
+            fi
+            if [[ -n "$SUBTOPIC" && "$BANK" != CC1 && "$BANK" != ALL ]]; then
+              topic_args+=(--subtopic "$SUBTOPIC")
             fi
             python compile_bank.py --bank "$BANK" --course="$COURSE" "${topic_args[@]}" "${flags[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           fi

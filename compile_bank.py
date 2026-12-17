@@ -66,7 +66,7 @@ def assert_cloudflare_size(path):
         raise ValueError(f'{path.name} exceeds Cloudflare 24 MiB limit ({size / (1024 * 1024):.2f} MiB)')
 
 
-def compile_sheet(bank, course, check, root=ROOT, *, selected=None, topic=None):
+def compile_sheet(bank, course, check, root=ROOT, *, selected=None, topic=None, subtopic=None):
     config = BANKS[bank]
     course_tokens = {c.strip().casefold() for c in str(course or '').split(',') if c.strip()}
     tabs = {k:v for k,v in config['tabs'].items()
@@ -85,11 +85,17 @@ def compile_sheet(bank, course, check, root=ROOT, *, selected=None, topic=None):
     count = 0
     for (code, title), part in zip(tabs.items(), parts, strict=True):
         rows = parse(title, part.get('values', []))
+        hits = rows
         if topic:
-            hits = [q for q in rows if q.get('topic') == topic]
+            hits = [q for q in hits if q.get('topic') == topic]
             if not hits:
                 raise ValueError('ไม่พบหัวข้อในชีต กรุณาดึงข้อมูลทั้งวิชา')
             print(f'{topic}: {len(hits)} ข้อ')
+        if subtopic:
+            hits = [q for q in hits if q.get('subtopic') == subtopic]
+            if not hits:
+                raise ValueError('ไม่พบหัวข้อย่อยในชีต กรุณาดึงข้อมูลทั้งวิชา')
+            print(f'{subtopic}: {len(hits)} ข้อ')
         if not rows and data.get(code):
             raise ValueError(f'{code}: refusing to erase a non-empty course')
         if rows:
@@ -229,9 +235,11 @@ if __name__ == '__main__':
     parser.add_argument('--bank', choices=['ALL', 'CC1', *BANKS], required=True)
     parser.add_argument('--course', default='', help='Code or tab name (comma-separated for IP/PC/Y1-Y5). CC1 accepts track or tab keyword.')
     parser.add_argument('--topic', default='', help='Optional Topic (Column M) filter for verification')
+    parser.add_argument('--subtopic', default='', help='Optional Subtopic (Column N) filter for verification')
     parser.add_argument('--check', action='store_true', help='Validate without saving')
     args = parser.parse_args()
     topic_arg = args.topic.strip() or None
+    subtopic_arg = args.subtopic.strip() or None
     if args.bank == 'ALL':
         try:
             for bank_key in BANKS:
@@ -248,7 +256,7 @@ if __name__ == '__main__':
         compile_cc(args.course.strip(), args.check)
     else:
         try:
-            compile_sheet(args.bank, args.course.strip(), args.check, topic=topic_arg)
+            compile_sheet(args.bank, args.course.strip(), args.check, topic=topic_arg, subtopic=subtopic_arg)
         except Exception as exc:
             if os.getenv('GITHUB_ACTIONS'):
                 status = getattr(exc, 'status_code', '')
