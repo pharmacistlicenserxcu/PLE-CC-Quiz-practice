@@ -1,25 +1,35 @@
 name: Compile quiz by bank
-run-name: "${{ inputs.bank || 'Verify all banks' }} • ${{ inputs.publish && 'Publish' || 'Check' }} • ${{ github.actor }}"
+run-name: "${{ inputs.bank || 'Verify all banks' }}${{ inputs.course && format(' ({0})', inputs.course) || '' }} • ${{ inputs.mode == 'publish' && 'Publish' || 'Check' }} • ${{ github.actor }}"
 on:
   push:
     branches: [main]
     paths: [compile_bank.py, quiz-banks.json, .github/workflows/compile_and_push_quiz.yml]
   workflow_dispatch:
     inputs:
-      bank:
-        description: 'เลือกคลังข้อสอบ'
+      mode:
+        description: 'โหมดการทำงาน (check = ตรวจเท่านั้น | publish = เผยแพร่ขึ้นเว็บจริง)'
         required: true
         type: choice
-        options: [CC1, IP1, PC1, Y1, Y2, Y3, Y4, Y5]
+        options: [check, publish]
+        default: check
+      bank:
+        description: 'เลือกคลังข้อสอบ (หรือ ALL เพื่อรันทุกคลัง)'
+        required: true
+        type: choice
+        options: [CC1, IP1, PC1, Y1, Y2, Y3, Y4, Y5, ALL]
         default: CC1
       course:
-        description: 'เว้นว่างทั้งคลัง หรือระบุรหัสวิชา (CC1 ใช้ Clinic, Product, SAP หรือคำในชื่อแท็บ)'
+        description: 'เว้นว่างทั้งคลัง หรือระบุรหัสวิชา (หลายวิชาคั่นด้วยจุลภาค เช่น 3300231,3300232; CC1 ใช้ Clinic, Product, SAP หรือคำในชื่อแท็บ)'
         type: string
         required: false
-      publish:
-        description: 'เผยแพร่ข้อสอบของคลังที่เลือกบน GitHub สาธารณะ (ไม่ติ๊ก = ตรวจเท่านั้น)'
-        type: boolean
-        default: false
+      topic:
+        description: 'กรองตรวจเฉพาะหัวข้อหลัก คอลัมน์ M (เว้นว่าง = ทุกหัวข้อ)'
+        type: string
+        required: false
+      commit_message:
+        description: 'ข้อความ Commit (ไม่บังคับ เช่น Update Y2 Physio I Midterm)'
+        type: string
+        required: false
 permissions:
   contents: read
 jobs:
@@ -28,19 +38,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
-      group: quiz-${{ inputs.publish && 'publish' || github.run_id }}
+      group: quiz-${{ inputs.mode == 'publish' && 'publish' || github.run_id }}
       cancel-in-progress: false
     permissions:
       contents: write
     env:
       BANK: ${{ inputs.bank }}
       COURSE: ${{ inputs.course }}
+      TOPIC: ${{ inputs.topic }}
+      COMMIT_MSG: ${{ inputs.commit_message }}
       PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
-          persist-credentials: ${{ inputs.publish || false }}
+          persist-credentials: ${{ inputs.mode == 'publish' }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -49,7 +61,7 @@ jobs:
       - name: Compile selected workbook
         env:
           GCP_SA_KEY: ${{ secrets.GCP_SA_KEY || secrets.COMPILE_AND_PUSH }}
-          PUBLISH: ${{ inputs.publish }}
+          PUBLISH: ${{ inputs.mode == 'publish' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -74,7 +86,11 @@ jobs:
           else
             flags=(--check)
             if [[ "$PUBLISH" == true ]]; then flags=(); fi
-            python compile_bank.py --bank "$BANK" --course="$COURSE" "${flags[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+            topic_args=()
+            if [[ -n "$TOPIC" && "$BANK" != CC1 && "$BANK" != ALL ]]; then
+              topic_args=(--topic "$TOPIC")
+            fi
+            python compile_bank.py --bank "$BANK" --course="$COURSE" "${topic_args[@]}" "${flags[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
           fi
       - name: Validate Cloudflare dist bundle
         if: github.event_name == 'workflow_dispatch'
@@ -85,19 +101,25 @@ jobs:
             python scripts/build_cloudflare_dist.py | tee -a "$GITHUB_STEP_SUMMARY"
           fi
       - name: Publish selected output only
-        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'publish'
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$BANK" == CC1 ]]; then
+          if [[ "$BANK" == ALL || "$BANK" == CC1 ]]; then
             git add -- quiz-data-offline.js battle-bank.json sw.js
             if [[ -d data/cc1 ]]; then git add -A -- data/cc1; fi
             if compgen -G 'images/qimg_*' > /dev/null; then git add -- images/qimg_*; fi
-          elif [[ -f "data/banks/$BANK.json" ]]; then
+          fi
+          if [[ "$BANK" == ALL ]]; then
+            for b in IP1 PC1 Y1 Y2 Y3 Y4 Y5; do
+              if [[ -f "data/banks/$b.json" ]]; then git add -f -- "data/banks/$b.json"; fi
+            done
+          elif [[ "$BANK" != CC1 && -f "data/banks/$BANK.json" ]]; then
             git add -f -- "data/banks/$BANK.json"
           fi
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Compile $BANK for $GITHUB_ACTOR" -m 'Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>'
+          MSG="${COMMIT_MSG:-Compile $BANK for $GITHUB_ACTOR}"
+          git commit -m "$MSG" -m 'Co-authored-by: OpenBot <335604065+openbotgit[bot]@users.noreply.github.com>'
           git push origin HEAD:${{ github.ref_name }}

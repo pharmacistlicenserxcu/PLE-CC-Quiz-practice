@@ -68,9 +68,10 @@ def assert_cloudflare_size(path):
 
 def compile_sheet(bank, course, check, root=ROOT, *, selected=None, topic=None):
     config = BANKS[bank]
+    course_tokens = {c.strip().casefold() for c in str(course or '').split(',') if c.strip()}
     tabs = {k:v for k,v in config['tabs'].items()
             if (selected is None or k in selected)
-            and (not course or course.casefold() in (k.casefold(), v.casefold()) )}
+            and (not course_tokens or k.casefold() in course_tokens or v.casefold() in course_tokens)}
     if not tabs:
         raise ValueError('Unknown course. Use a course code or full tab title.')
     api = cc.build('sheets', 'v4', credentials=cc.get_google_credentials())
@@ -225,15 +226,29 @@ if __name__ == '__main__':
         interactive()
         sys.exit(0)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--bank', choices=['CC1', *BANKS], required=True)
-    parser.add_argument('--course', default='', help='Code or tab name. CC1 accepts track or tab keyword.')
+    parser.add_argument('--bank', choices=['ALL', 'CC1', *BANKS], required=True)
+    parser.add_argument('--course', default='', help='Code or tab name (comma-separated for IP/PC/Y1-Y5). CC1 accepts track or tab keyword.')
+    parser.add_argument('--topic', default='', help='Optional Topic (Column M) filter for verification')
     parser.add_argument('--check', action='store_true', help='Validate without saving')
     args = parser.parse_args()
-    if args.bank == 'CC1':
+    topic_arg = args.topic.strip() or None
+    if args.bank == 'ALL':
+        try:
+            for bank_key in BANKS:
+                compile_sheet(bank_key, '', args.check)
+            compile_cc('', args.check)
+        except Exception as exc:
+            if os.getenv('GITHUB_ACTIONS'):
+                status = getattr(exc, 'status_code', '')
+                print(f'::error::ALL {type(exc).__name__} {status} ' +
+                      (str(exc) if type(exc) is ValueError else 'Check Sheets access and credentials'))
+                sys.exit(1)
+            raise
+    elif args.bank == 'CC1':
         compile_cc(args.course.strip(), args.check)
     else:
         try:
-            compile_sheet(args.bank, args.course.strip(), args.check)
+            compile_sheet(args.bank, args.course.strip(), args.check, topic=topic_arg)
         except Exception as exc:
             if os.getenv('GITHUB_ACTIONS'):
                 status = getattr(exc, 'status_code', '')
