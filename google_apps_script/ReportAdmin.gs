@@ -5,11 +5,14 @@ const REPORT_ADMIN_ACTIONS = [
   'reportAdminApprove',
   'reportAdminReject',
   'reportAdminMarkManual',
-  'reportAdminApply'
+  'reportAdminApply',
+  'reportAdminBatchApprove',
+  'reportAdminBatchApply'
 ];
 
 const REPORT_ADMIN_ALLOWED_USERS = ['admin', 'maxnum'];
 const REPORT_ADMIN_SUMMARY_CACHE_KEY = 'ple_report_admin_summary_v1';
+const REPORT_ADMIN_LIST_CACHE_PREFIX = 'ple_report_admin_list_v1_';
 
 const REPORT_ISSUES_FULL_HEADERS = [
   'Timestamp (เวลาไทย)',
@@ -90,6 +93,8 @@ function reportAdmin_(data) {
     if (action === 'reportAdminReject') return rejectReportAdminItem_(data, auth.user);
     if (action === 'reportAdminMarkManual') return markManualReportAdminItem_(data, auth.user);
     if (action === 'reportAdminApply') return applyReportAdminItem_(data, auth.user);
+    if (action === 'reportAdminBatchApprove') return batchApproveReportAdminItems_(data, auth.user);
+    if (action === 'reportAdminBatchApply') return batchApplyReportAdminItems_(data, auth.user);
     return { success: false, error: 'ไม่พบคำสั่งที่รองรับ' };
   } finally {
     lock.releaseLock();
@@ -112,7 +117,21 @@ function requireReportAdmin_(data) {
 
 function clearReportAdminSummaryCache_() {
   try {
-    CacheService.getScriptCache().remove(REPORT_ADMIN_SUMMARY_CACHE_KEY);
+    const cache = CacheService.getScriptCache();
+    const keys = [
+      REPORT_ADMIN_SUMMARY_CACHE_KEY,
+      REPORT_ADMIN_LIST_CACHE_PREFIX + 'CC_ALL',
+      REPORT_ADMIN_LIST_CACHE_PREFIX + 'IP_ALL',
+      REPORT_ADMIN_LIST_CACHE_PREFIX + 'PC_ALL',
+      REPORT_ADMIN_LIST_CACHE_PREFIX + 'CLASSROOM_ALL',
+      REPORT_ADMIN_LIST_CACHE_PREFIX + 'CLASSROOM_Y1',
+      REPORT_ADMIN_LIST_CACHE_PREFIX + 'CLASSROOM_Y2',
+      REPORT_ADMIN_LIST_CACHE_PREFIX + 'CLASSROOM_Y3',
+      REPORT_ADMIN_LIST_CACHE_PREFIX + 'CLASSROOM_Y4',
+      REPORT_ADMIN_LIST_CACHE_PREFIX + 'CLASSROOM_Y5'
+    ];
+    if (typeof cache.removeAll === 'function') cache.removeAll(keys);
+    else keys.forEach(k => cache.remove(k));
   } catch (_) {}
 }
 
@@ -354,11 +373,29 @@ function getReportAdminSummary_(forceRefresh) {
 
   const result = { topTags, banks, updatedAt: Utilities.formatDate(new Date(), 'Asia/Bangkok', 'dd/MM/yyyy HH:mm:ss') };
   try {
-    cache.put(REPORT_ADMIN_SUMMARY_CACHE_KEY, JSON.stringify(result), 25);
+    cache.put(REPORT_ADMIN_SUMMARY_CACHE_KEY, JSON.stringify(result), 90);
   } catch (_) {}
   return result;
 }
 
+function buildQuickChangeSummary_(r) {
+  const tags = [];
+  const pCase = String(r[8] || '').trim();
+  const pQ = String(r[9] || '').trim();
+  const pChoices = String(r[10] || '').trim();
+  const pAns = String(r[11] || '').trim();
+  const pExp = String(r[12] || '').trim();
+  const pTopic = String(r[14] || '').trim();
+  if (pCase) tags.push('สถานการณ์');
+  if (pQ) tags.push('คำถาม');
+  if (pChoices) tags.push('ตัวเลือก');
+  if (pAns) tags.push('เฉลย → ' + (/^[1-5]$/.test(pAns) ? 'ข้อ ' + pAns : pAns.slice(0, 24)));
+  if (pExp) tags.push('คำอธิบาย');
+  if (pTopic) tags.push('หัวข้อ');
+  const previewSrc = pQ || pExp || pCase || pChoices || '';
+  const proposedPreview = previewSrc.replace(/\s+/g, ' ').trim().slice(0, 140);
+  return { changeSummary: tags, proposedPreview };
+}
 function readBankReportSummaries_(def) {
   const book = openReportBook_(def);
   const sheet = book.getSheetByName('Report_Quiz_Issues');
@@ -386,6 +423,7 @@ function readBankReportSummaries_(def) {
     const ref = parseQuestionRef_(questionId, category);
     const courseCode = resolveCourseCodeForReport_(def, ref.sheetName || category, category);
     const fallbackTopic = String(r[14] || '').split(/\s*[|\/]\s*/)[0].trim();
+    const quick = buildQuickChangeSummary_(r);
 
     items.push({
       reportId,
@@ -415,6 +453,8 @@ function readBankReportSummaries_(def) {
       reviewedBy: String(r[20] || '').trim(),
       reviewedAt: String(r[21] || '').trim(),
       reviewNote: String(r[22] || '').trim(),
+      changeSummary: quick.changeSummary,
+      proposedPreview: quick.proposedPreview,
       topicM: ''
     });
   }
@@ -482,23 +522,47 @@ function listReportAdminItems_(data) {
   const limit = Math.min(50, Math.max(1, Number(data.limit) || 20));
 
   const defs = getBankDefsForScope_(topTag, subBank);
+  const scopeSubKey = topTag === 'CLASSROOM' ? subBank : 'ALL';
+  const listCacheKey = REPORT_ADMIN_LIST_CACHE_PREFIX + topTag + '_' + scopeSubKey;
+  const cache = CacheService.getScriptCache();
   const booksByBank = new Map();
-  let allItems = [];
-  const courseSet = new Set();
+  let allItems = null;
+  let coursesList = null;
 
-  for (const def of defs) {
-    const { items, book } = readBankReportSummaries_(def);
-    booksByBank.set(def.bank, book);
-    for (const item of items) {
-      allItems.push(item);
-      if (item.category) courseSet.add(item.category);
-    }
-    if (def.tabs) {
-      for (const title of Object.values(def.tabs)) courseSet.add(title);
-    }
+  if (!data.forceRefresh) {
+    try {
+      const hit = cache.get(listCacheKey);
+      if (hit) {
+        const parsed = JSON.parse(hit);
+        if (parsed && Array.isArray(parsed.items)) {
+          allItems = parsed.items;
+          coursesList = Array.isArray(parsed.courses) ? parsed.courses : [];
+        }
+      }
+    } catch (_) {}
   }
 
-  allItems.sort((a, b) => (b.tsMs - a.tsMs) || (b.rowNum - a.rowNum));
+  if (!allItems) {
+    allItems = [];
+    const courseSet = new Set();
+    for (const def of defs) {
+      const { items, book } = readBankReportSummaries_(def);
+      booksByBank.set(def.bank, book);
+      for (const item of items) {
+        allItems.push(item);
+        if (item.category) courseSet.add(item.category);
+      }
+      if (def.tabs) {
+        for (const title of Object.values(def.tabs)) courseSet.add(title);
+      }
+    }
+    allItems.sort((a, b) => (b.tsMs - a.tsMs) || (b.rowNum - a.rowNum));
+    coursesList = Array.from(courseSet).sort((a, b) => a.localeCompare(b, 'th'));
+    try {
+      const payloadStr = JSON.stringify({ items: allItems, courses: coursesList });
+      if (payloadStr.length < 95000) cache.put(listCacheKey, payloadStr, 60);
+    } catch (_) {}
+  }
 
   const scopedByCourse = courseFilter && courseFilter !== 'all'
     ? allItems.filter(item =>
@@ -540,7 +604,9 @@ function listReportAdminItems_(data) {
     delete copy.tsMs;
     return copy;
   });
-  enrichReportItemsTopicM_(pageItems, booksByBank);
+  if (booksByBank.size > 0) {
+    enrichReportItemsTopicM_(pageItems, booksByBank);
+  }
 
   const response = {
     success: true,
@@ -550,7 +616,7 @@ function listReportAdminItems_(data) {
     offset,
     limit,
     statusCounts,
-    courses: Array.from(courseSet).sort((a, b) => a.localeCompare(b, 'th')),
+    courses: coursesList,
     items: pageItems
   };
 
@@ -1289,4 +1355,81 @@ function applyReportAdminItem_(data, adminUser) {
           : { acceptedAnswers: nextShortOrTf.split('|').map(t => t.trim()).filter(Boolean) })
     }
   };
+}
+
+function batchApproveReportAdminItems_(data, adminUser) {
+  const list = Array.isArray(data.items) ? data.items.slice(0, 25) : [];
+  if (!list.length) throw Error('กรุณาเลือกรายการอย่างน้อย 1 รายการ');
+  const note = String(data.note || '').trim().slice(0, 1000);
+  const succeeded = [];
+  const skipped = [];
+  const failed = [];
+  for (const entry of list) {
+    const bank = String(entry?.bank || '').trim();
+    const reportId = String(entry?.reportId || '').trim();
+    if (!bank || !reportId) {
+      failed.push({ bank, reportId, error: 'ข้อมูลรายการไม่ครบ' });
+      continue;
+    }
+    try {
+      const res = approveReportAdminItem_({ bank, reportId, note }, adminUser);
+      if (res && res.success) succeeded.push({ bank, reportId, report: res.report });
+      else skipped.push({ bank, reportId, error: res?.error || 'ข้ามรายการ' });
+    } catch (err) {
+      const msg = String(err.message || err);
+      if (msg.includes('นำไปใช้แล้ว')) skipped.push({ bank, reportId, error: msg });
+      else failed.push({ bank, reportId, error: msg });
+    }
+  }
+  return { success: true, succeeded, skipped, failed };
+}
+
+function batchApplyReportAdminItems_(data, adminUser) {
+  const list = Array.isArray(data.items) ? data.items.slice(0, 25) : [];
+  if (!list.length) throw Error('กรุณาเลือกรายการอย่างน้อย 1 รายการ');
+  const note = String(data.note || '').trim().slice(0, 1000);
+  const succeeded = [];
+  const skipped = [];
+  const failed = [];
+  for (const entry of list) {
+    const bank = String(entry?.bank || '').trim();
+    const reportId = String(entry?.reportId || '').trim();
+    if (!bank || !reportId) {
+      failed.push({ bank, reportId, error: 'ข้อมูลรายการไม่ครบ' });
+      continue;
+    }
+    try {
+      const def = getBankDefByKey_(bank);
+      const book = openReportBook_(def);
+      const located = locateReportRowById_(book, def.bank, reportId);
+      const detail = buildReportDetailPayload_(def, book, located);
+      if (!detail?.liveQuestion?.exists) {
+        skipped.push({ bank, reportId, error: detail?.liveQuestion?.reason || 'ไม่พบข้อสอบปลายทาง' });
+        continue;
+      }
+      if (detail.liveQuestion.changedSinceReport) {
+        skipped.push({ bank, reportId, error: 'ข้อสอบถูกแก้ไขจากที่อื่นแล้ว' });
+        continue;
+      }
+      const res = applyReportAdminItem_({
+        bank,
+        reportId,
+        expectedQuestionRevision: detail.liveQuestion.revision,
+        note
+      }, adminUser);
+      if (res && res.success) {
+        succeeded.push({ bank, reportId, report: res.report, updatedQuestionPatch: res.updatedQuestionPatch });
+      } else {
+        skipped.push({ bank, reportId, error: res?.error || 'ข้ามรายการ' });
+      }
+    } catch (err) {
+      const msg = String(err.message || err);
+      if (msg.includes('ยังไม่มีข้อมูลที่เปลี่ยนแปลง') || msg.includes('นำไปใช้ในชีตข้อสอบแล้ว')) {
+        skipped.push({ bank, reportId, error: msg });
+      } else {
+        failed.push({ bank, reportId, error: msg });
+      }
+    }
+  }
+  return { success: true, succeeded, skipped, failed };
 }

@@ -26,6 +26,7 @@
     { key: 'applied', label: '🚀 นำไปใช้แล้ว' }
   ];
   const PAGE_SIZE = 20;
+  const SWR_CACHE_PREFIX = 'ple_rh_swr_v1_';
 
   const state = {
     open: false,
@@ -37,6 +38,7 @@
     search: '',
     offset: 0,
     loadingList: false,
+    syncingInBackground: false,
     loadingDetail: false,
     busyAction: false,
     error: '',
@@ -45,9 +47,34 @@
     total: 0,
     courses: [],
     statusCounts: { all: 0, pending: 0, approved: 0, rejected: 0, manual: 0, applied: 0 },
+    selectedKeys: new Set(),
     detail: null,
     summaryLoadedForUser: ''
   };
+
+  function swrKey(topTag, subBank) {
+    return SWR_CACHE_PREFIX + topTag + '_' + (topTag === 'CLASSROOM' ? (subBank || 'ALL') : 'ALL');
+  }
+
+  function readSwrCache(topTag, subBank) {
+    try {
+      const raw = localStorage.getItem(swrKey(topTag, subBank));
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) { return null; }
+  }
+
+  function writeSwrCache(topTag, subBank, payload) {
+    try {
+      localStorage.setItem(swrKey(topTag, subBank), JSON.stringify({
+        items: payload.items || [],
+        total: Number(payload.total || 0),
+        courses: payload.courses || [],
+        statusCounts: payload.statusCounts || {},
+        summary: payload.summary || null,
+        cachedAt: Date.now()
+      }));
+    } catch (_) {}
+  }
 
   let modalEl = null;
   let searchTimer = null;
@@ -183,28 +210,44 @@
     const reviewInfo = item.reviewedBy
       ? `ตรวจโดย ${escHtml(item.reviewedBy)} · ${escHtml(item.reviewedAt || '-')}${item.reviewNote ? ' · ' + escHtml(item.reviewNote) : ''}`
       : (item.appliedLog ? escHtml(item.appliedLog.split('\n').slice(-1)[0]) : 'รอตรวจสอบ');
+    const selKey = `${item.bank}::${item.reportId}`;
+    const isChecked = state.selectedKeys.has(selKey);
+    const isApplied = item.statusKey === 'applied';
+    const summaryTags = Array.isArray(item.changeSummary) ? item.changeSummary : [];
+    const diffHtml = summaryTags.length ? `
+      <div class="rh-card-diff-row">
+        <span class="rh-diff-label">จุดที่เสนอแก้:</span>
+        ${summaryTags.map(t => `<span class="rh-diff-chip">${escHtml(t)}</span>`).join('')}
+      </div>
+      ${item.proposedPreview ? `<div class="rh-card-proposed-preview">💡 ${escHtml(item.proposedPreview)}</div>` : ''}` : '';
 
     return `
-      <button type="button" class="rh-card" data-rh-open="${escHtml(item.reportId)}" data-rh-bank="${escHtml(item.bank)}">
-        <div class="rh-card-top">
-          <div class="rh-card-meta-left">
-            <span class="rh-status-badge ${meta.cls}">${escHtml(meta.label)}</span>
-            <span class="rh-badge-neutral">${escHtml(item.bankLabel || item.bank)}</span>
-            <span class="rh-badge-issue">${escHtml(item.issueType || 'ทั่วไป')}</span>
+      <div class="rh-card-wrap ${isChecked ? 'is-selected' : ''}">
+        <label class="rh-card-check-wrap" title="เลือกรายการนี้" onclick="event.stopPropagation()">
+          <input type="checkbox" class="rh-card-check" data-rh-select="${escHtml(selKey)}" ${isChecked ? 'checked' : ''} ${isApplied ? 'disabled' : ''}>
+        </label>
+        <button type="button" class="rh-card" data-rh-open="${escHtml(item.reportId)}" data-rh-bank="${escHtml(item.bank)}">
+          <div class="rh-card-top">
+            <div class="rh-card-meta-left">
+              <span class="rh-status-badge ${meta.cls}">${escHtml(meta.label)}</span>
+              <span class="rh-badge-neutral">${escHtml(item.bankLabel || item.bank)}</span>
+              <span class="rh-badge-issue">${escHtml(item.issueType || 'ทั่วไป')}</span>
+            </div>
+            <span class="rh-card-id">${escHtml(item.reportId)}</span>
           </div>
-          <span class="rh-card-id">${escHtml(item.reportId)}</span>
-        </div>
-        <div class="rh-card-subject-line">
-          <span>📚 ${escHtml(item.category || '-')}</span>
-          <span class="rh-badge-neutral rh-badge-topic">หัวข้อ (M): ${escHtml(topicText)}</span>
-          <span class="rh-badge-neutral">ข้อ: ${escHtml(item.questionId || 'General')}</span>
-        </div>
-        <div class="rh-card-detail">${escHtml(item.studentDetail || '(ไม่มีรายละเอียดเพิ่มเติม)')}</div>
-        <div class="rh-card-footer">
-          <span>🕒 ${escHtml(item.timestamp || '-')} · 👤 ${escHtml(item.user || 'Anonymous')}</span>
-          <span>${reviewInfo}</span>
-        </div>
-      </button>`;
+          <div class="rh-card-subject-line">
+            <span>📚 ${escHtml(item.category || '-')}</span>
+            <span class="rh-badge-neutral rh-badge-topic">หัวข้อ (M): ${escHtml(topicText)}</span>
+            <span class="rh-badge-neutral">ข้อ: ${escHtml(item.questionId || 'General')}</span>
+          </div>
+          <div class="rh-card-detail">${escHtml(item.studentDetail || '(ไม่มีรายละเอียดเพิ่มเติม)')}</div>
+          ${diffHtml}
+          <div class="rh-card-footer">
+            <span>🕒 ${escHtml(item.timestamp || '-')} · 👤 ${escHtml(item.user || 'Anonymous')}</span>
+            <span>${reviewInfo}</span>
+          </div>
+        </button>
+      </div>`;
   }
 
   function renderListViewHtml() {
@@ -241,10 +284,15 @@
         </button>`;
     }).join('');
 
+    const selectablePageItems = state.items.filter(i => i.statusKey !== 'applied');
+    const allPageSelected = selectablePageItems.length > 0 && selectablePageItems.every(i => state.selectedKeys.has(`${i.bank}::${i.reportId}`));
+    const selectedCount = state.selectedKeys.size;
+    const pendingCount = Number(state.statusCounts?.pending || 0);
+
     let bodyHtml = '';
-    if (state.loadingList) {
+    if (state.loadingList && !state.items.length) {
       bodyHtml = `<div class="rh-empty">⏳ กำลังโหลดประวัติรายงานจาก Google Sheets...</div>`;
-    } else if (state.error) {
+    } else if (state.error && !state.items.length) {
       bodyHtml = `
         <div class="rh-alert rh-alert-danger">
           ⚠️ ${escHtml(state.error)}
@@ -254,6 +302,22 @@
       bodyHtml = `<div class="rh-empty">ไม่พบประวัติการแจ้งปัญหาที่ตรงกับตัวกรองในขณะนี้</div>`;
     } else {
       bodyHtml = `
+        <div class="rh-bulk-bar">
+          <label class="rh-select-all-label">
+            <input type="checkbox" id="rhSelectAllPage" ${allPageSelected ? 'checked' : ''} ${selectablePageItems.length ? '' : 'disabled'}>
+            <span>เลือกหน้านี้ (${selectablePageItems.length})</span>
+          </label>
+          <div class="rh-bulk-actions">
+            ${selectedCount > 0 ? `
+              <button type="button" class="rh-btn rh-btn-approve rh-btn-sm" id="rhBatchApproveBtn" ${state.busyAction ? 'disabled' : ''}>✅ อนุมัติที่เลือก (${selectedCount})</button>
+              <button type="button" class="rh-btn rh-btn-apply rh-btn-sm" id="rhBatchApplyBtn" ${state.busyAction ? 'disabled' : ''}>🚀 อนุมัติและนำไปใช้ที่เลือก (${selectedCount})</button>
+            ` : ''}
+            ${pendingCount > 0 ? `
+              <button type="button" class="rh-btn rh-btn-secondary rh-btn-sm" id="rhApproveAllPendingBtn" ${state.busyAction ? 'disabled' : ''}>✅ อนุมัติทั้งหมดที่รออนุมัติ (${Math.min(25, pendingCount)})</button>
+            ` : ''}
+            ${state.syncingInBackground ? `<span class="rh-bg-sync-pill">🔄 กำลังอัปเดตล่าสุดด้านหลัง...</span>` : ''}
+          </div>
+        </div>
         <div class="rh-list">
           ${state.items.map(buildReportCardHtml).join('')}
         </div>
@@ -567,9 +631,24 @@
 
   async function loadList(forceRefresh = false) {
     if (!canAccessReportHistory()) return;
-    state.loadingList = true;
-    state.error = '';
-    render();
+    const isDefaultScope = state.status === 'all' && state.courseFilter === 'all' && !state.search && state.offset === 0;
+    const cached = (!forceRefresh && isDefaultScope) ? readSwrCache(state.topTag, state.subBank) : null;
+    if (cached && Array.isArray(cached.items) && cached.items.length > 0) {
+      state.items = cached.items;
+      state.total = cached.total;
+      state.courses = cached.courses;
+      state.statusCounts = cached.statusCounts || state.statusCounts;
+      if (cached.summary) updatePendingBadgesFromSummary(cached.summary);
+      state.loadingList = false;
+      state.syncingInBackground = true;
+      state.error = '';
+      render();
+    } else {
+      state.loadingList = true;
+      state.syncingInBackground = false;
+      state.error = '';
+      render();
+    }
     try {
       const res = await callReportAdminApi({
         action: 'reportAdminList',
@@ -588,10 +667,12 @@
       state.courses = res.courses || [];
       state.statusCounts = res.statusCounts || state.statusCounts;
       if (res.summary) updatePendingBadgesFromSummary(res.summary);
+      if (isDefaultScope) writeSwrCache(state.topTag, state.subBank, res);
     } catch (err) {
-      state.error = err.message || 'โหลดรายการไม่สำเร็จ';
+      if (!state.items.length) state.error = err.message || 'โหลดรายการไม่สำเร็จ';
     } finally {
       state.loadingList = false;
+      state.syncingInBackground = false;
       render();
     }
   }
@@ -814,6 +895,37 @@
       modal.querySelectorAll('[data-rh-open]').forEach(card => {
         card.addEventListener('click', () => openDetail(card.dataset.rhBank, card.dataset.rhOpen));
       });
+
+      modal.querySelectorAll('[data-rh-select]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const key = chk.dataset.rhSelect;
+          if (chk.checked) state.selectedKeys.add(key);
+          else state.selectedKeys.delete(key);
+          render();
+        });
+      });
+
+      modal.querySelector('#rhSelectAllPage')?.addEventListener('change', e => {
+        const check = e.target.checked;
+        for (const item of state.items) {
+          if (item.statusKey === 'applied') continue;
+          const k = `${item.bank}::${item.reportId}`;
+          if (check) state.selectedKeys.add(k);
+          else state.selectedKeys.delete(k);
+        }
+        render();
+      });
+
+      modal.querySelector('#rhBatchApproveBtn')?.addEventListener('click', () => runBatchAction('reportAdminBatchApprove', Array.from(state.selectedKeys)));
+      modal.querySelector('#rhBatchApplyBtn')?.addEventListener('click', () => runBatchAction('reportAdminBatchApply', Array.from(state.selectedKeys)));
+      modal.querySelector('#rhApproveAllPendingBtn')?.addEventListener('click', () => {
+        const pendingKeys = state.items.filter(i => i.statusKey === 'pending').slice(0, 25).map(i => `${i.bank}::${i.reportId}`);
+        if (!pendingKeys.length) {
+          notifyToast('ไม่มีรายการรออนุมัติในหน้านี้');
+          return;
+        }
+        runBatchAction('reportAdminBatchApprove', pendingKeys);
+      });
       return;
     }
 
@@ -903,6 +1015,39 @@
     modal.querySelector('#rhEditOwnBtn')?.addEventListener('click', openManualQuestionEditor);
   }
 
+  async function runBatchAction(action, keyList) {
+    if (state.busyAction || !keyList.length) return;
+    const isApply = action === 'reportAdminBatchApply';
+    if (isApply && !confirm(`ยืนยันอนุมัติและนำข้อเสนอแก้ไขทั้ง ${keyList.length} รายการเขียนลง Google Sheets ข้อสอบจริงหรือไม่?`)) {
+      return;
+    }
+    const items = keyList.slice(0, 25).map(k => {
+      const [bank, reportId] = String(k).split('::');
+      return { bank, reportId };
+    });
+    state.busyAction = true;
+    render();
+    try {
+      const res = await callReportAdminApi({ action, items });
+      const okCnt = (res.succeeded || []).length;
+      const skipCnt = (res.skipped || []).length;
+      const failCnt = (res.failed || []).length;
+      if (isApply && Array.isArray(res.succeeded)) {
+        for (const s of res.succeeded) {
+          if (s.updatedQuestionPatch) applyLocalQuestionPatch(s.updatedQuestionPatch.id, s.updatedQuestionPatch);
+        }
+      }
+      state.selectedKeys.clear();
+      notifyToast(`✅ ดำเนินการกลุ่มสำเร็จ ${okCnt} รายการ${skipCnt ? ` · ข้าม ${skipCnt}` : ''}${failCnt ? ` · ผิดพลาด ${failCnt}` : ''}`);
+      await loadList(true);
+    } catch (err) {
+      notifyToast('⚠️ ' + (err.message || 'ดำเนินการกลุ่มไม่สำเร็จ'));
+    } finally {
+      state.busyAction = false;
+      render();
+    }
+  }
+
   async function openAdminReportHistory(initialTopTag) {
     if (!canAccessReportHistory()) {
       notifyToast('⚠️ เฉพาะผู้ดูแลระบบ (admin / maxnum) เท่านั้น');
@@ -917,11 +1062,12 @@
     state.offset = 0;
     state.view = 'list';
     state.detail = null;
+    state.selectedKeys.clear();
     state.open = true;
 
     const modal = ensureModalElement();
     modal.classList.add('show');
-    await loadList(true);
+    await loadList(false);
   }
 
   function closeAdminReportHistory() {

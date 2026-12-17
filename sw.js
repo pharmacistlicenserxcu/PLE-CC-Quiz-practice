@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v341.15';
+const CACHE_NAME = 'ple-cc-quiz-practice-v341.16';
 const CACHE_PREFIX = 'ple-cc-quiz-practice-v';
 const APP_VERSION = CACHE_NAME.slice(CACHE_PREFIX.length);
 const MEDIA_CACHE = 'ple-cc-quiz-media-v1';
@@ -46,8 +46,8 @@ const CORE_ASSETS = [
   './assets/lobby-art/kaitun-scenes.webp',
   './assets/study-hub.css?v=341.6.2',
   './assets/study-hub.js?v=341.15',
-  './assets/report-history.css?v=341.15',
-  './assets/report-history.js?v=341.15',
+  './assets/report-history.css?v=341.16',
+  './assets/report-history.js?v=341.16',
   './assets/study-hub-manifest.json?v=340',
   './assets/pokemon-pvp.js?v=341.7',
   './assets/question-history.js?v=341.14',

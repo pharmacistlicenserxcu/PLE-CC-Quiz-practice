@@ -1103,10 +1103,12 @@ function handleQuizActivity_(data) {
       // เรียก Gemini AI วินิจฉัยข้อสอบครบทุกฟิลด์
       let aiResult = null;
       try {
-        if (!subject && !data.questionType && qId !== 'General') aiResult = callGeminiQuizResolver(targetSheetName, qId, originalQ, {
-          issueType: issueType,
-          detail: detail
-        });
+        if (qId !== 'General' && originalQ.question && !data.questionType) {
+          aiResult = callGeminiQuizResolver(targetSheetName, qId, originalQ, {
+            issueType: issueType,
+            detail: detail
+          });
+        }
       } catch (aiErr) {
         Logger.log('AI resolver call error: ' + aiErr.toString());
       }
@@ -1172,7 +1174,7 @@ function handleQuizActivity_(data) {
       return jsonResponse_({
         success: true,
         message: 'บันทึกรายงานปัญหาและ AI วิเคราะห์ครบทุกฟิลด์เรียบร้อย',
-        bank: reportBankCode, reportRow:lastRow, reportId: reportId, questionId:qId, aiResult: subject ? null : aiResult
+        bank: reportBankCode, reportRow:lastRow, reportId: reportId, questionId:qId, aiResult: aiResult
       });
     }
 
