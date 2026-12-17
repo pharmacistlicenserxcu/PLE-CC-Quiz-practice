@@ -817,8 +817,10 @@ body.pokemon-mode-active {
   --pk-surface-hud-elev: #233f6b;
   --pk-border-hud: #426294;
   --pk-accent-gold: #ffd353;
-  overflow: hidden !important;
   background: var(--pk-bg-shell) !important;
+}
+body.pokemon-mode-active:has(#quizView:not([style*="display: none"]):not([style*="display:none"])) {
+  overflow: hidden !important;
 }
 body.pokemon-mode-active #quizMainTopbar { display: none !important; }
 

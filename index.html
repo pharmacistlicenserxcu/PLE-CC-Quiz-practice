@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="333">
+  <meta name="quiz-app-version" content="341.15">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
@@ -8452,12 +8452,12 @@
     }
   </style>
 
-  <link rel="stylesheet" href="assets/pokemon-mode.css?v=311">
+  <link rel="stylesheet" href="assets/pokemon-mode.css?v=341.15">
   <link rel="stylesheet" href="assets/pokemon-menus.css?v=333">
   <link rel="stylesheet" href="assets/pokemon-pvp.css?v=341.7">
   <link rel="stylesheet" href="assets/study-hub.css?v=341.6.2">
   <link rel="stylesheet" href="assets/travel-atlas.css?v=303">
-  <link rel="stylesheet" href="assets/report-history.css?v=341.14">
+  <link rel="stylesheet" href="assets/report-history.css?v=341.15">
 <style>
 #submitExamTop[hidden], #examStarButton[hidden], #examMapButton[hidden],
 #btnOpenQuizNav[hidden], #btnReportCard[hidden] { display:none !important; }
@@ -16064,6 +16064,7 @@ function showLobby() {
   } else {
     switchTrack(currentTrack);
   }
+  if (typeof syncBattleModeUI === 'function') syncBattleModeUI();
 
 }
 
@@ -23052,6 +23053,7 @@ function switchAppMode(mode) {
   } else {
     browseRequest++;
   }
+  if (typeof syncBattleModeUI === 'function') syncBattleModeUI();
 }
 
 let browseRequest = 0, browseScope = null;
@@ -31310,8 +31312,8 @@ async function deleteAnnouncementFromList(id) {
 <script src="assets/travel-atlas.js?v=303"></script>
 <script src="assets/vfx/move-motion.js?v=306"></script>
 <script src="assets/pokemon-evolution.js?v=333"></script>
-<script defer src="assets/study-hub.js?v=341.14"></script>
-<script defer src="assets/report-history.js?v=341.14"></script>
+<script defer src="assets/study-hub.js?v=341.15"></script>
+<script defer src="assets/report-history.js?v=341.15"></script>
 <script defer src="assets/pokemon-pvp.js?v=341.7"></script>
 <script>
 let _wpTrackFilter = 'all';
@@ -34944,8 +34946,12 @@ function renderBattleModeUI() {
   const toggleBtn = document.getElementById('btnToggleBattleMode');
   const arena = document.getElementById('quizBattleArena');
   const active = !isExam && battleState.enabled;
+  const quizEl = document.getElementById('quizView');
+  const isQuizVisible = (typeof currentAppMode !== 'undefined')
+    ? (currentAppMode === 'quiz')
+    : Boolean(quizEl && quizEl.style.display !== 'none');
 
-  document.body.classList.toggle('pokemon-mode-active', active);
+  document.body.classList.toggle('pokemon-mode-active', active && isQuizVisible);
   if (toggleBtn) {
     toggleBtn.style.display = isExam ? 'none' : 'inline-flex';
     toggleBtn.classList.toggle('active', active);
