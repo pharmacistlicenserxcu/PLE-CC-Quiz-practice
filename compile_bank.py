@@ -66,25 +66,99 @@ def assert_cloudflare_size(path):
         raise ValueError(f'{path.name} exceeds Cloudflare 24 MiB limit ({size / (1024 * 1024):.2f} MiB)')
 
 
+def is_system_tab(title):
+    t = str(title or '').strip().casefold()
+    if not t:
+        return True
+    if t in {'report_quiz_issues', 'report_admin_audit', 'question history', 'announcements', 'สารบัญ', 'readme', 'template', 'sheet1'}:
+        return True
+    return t.startswith(('log_', 'report_', 'eval_', 'config_', 'user_', 'community_', 'question_history', 'question history'))
+
+
+def resolve_course_code(raw_topic, tabs_map):
+    text = str(raw_topic or '').strip()
+    if not text:
+        return None
+    cf = text.casefold()
+    for code, title in tabs_map.items():
+        if cf in (code.casefold(), title.casefold()):
+            return code
+    for code in tabs_map:
+        c_low = code.casefold()
+        for sep in (' ', '-', ':', '·', '|'):
+            if cf.startswith(c_low + sep):
+                return code
+    for code, title in tabs_map.items():
+        parts = title.split(None, 1)
+        if len(parts) == 2 and cf == parts[1].strip().casefold():
+            return code
+    return None
+
+
 def compile_sheet(bank, course, check, root=ROOT, *, selected=None, topic=None, subtopic=None):
     config = BANKS[bank]
-    course_tokens = {c.strip().casefold() for c in str(course or '').split(',') if c.strip()}
-    tabs = {k:v for k,v in config['tabs'].items()
-            if (selected is None or k in selected)
-            and (not course_tokens or k.casefold() in course_tokens or v.casefold() in course_tokens)}
-    if not tabs:
+    all_tabs = config['tabs']
+    if selected is not None:
+        selected_codes = [k for k in all_tabs if k in selected]
+    else:
+        course_tokens = [c.strip() for c in str(course or '').split(',') if c.strip()]
+        if course_tokens:
+            resolved = []
+            for tok in course_tokens:
+                code = resolve_course_code(tok, all_tabs)
+                if code and code not in resolved:
+                    resolved.append(code)
+            selected_codes = resolved
+        else:
+            selected_codes = list(all_tabs.keys())
+    if not selected_codes:
         raise ValueError('Unknown course. Use a course code or full tab title.')
+
     api = cc.build('sheets', 'v4', credentials=cc.get_google_credentials())
-    ranges = ["'" + t.replace("'", "''") + "'!A2:U" for t in tabs.values()]
+    meta = api.spreadsheets().get(
+        spreadsheetId=config['file'],
+        fields='sheets.properties.title'
+    ).execute(num_retries=3)
+    sheet_titles = [
+        s['properties']['title']
+        for s in meta.get('sheets', [])
+        if s.get('properties', {}).get('title') and not is_system_tab(s['properties']['title'])
+    ]
+    if not sheet_titles:
+        sheet_titles = list(all_tabs.values())
+
+    title_to_code = {v: k for k, v in all_tabs.items()}
+    ranges = ["'" + t.replace("'", "''") + "'!A2:U" for t in sheet_titles]
     parts = api.spreadsheets().values().batchGet(
         spreadsheetId=config['file'], ranges=ranges).execute(num_retries=3)['valueRanges']
+
+    routed = {code: [] for code in all_tabs}
+    for title, part in zip(sheet_titles, parts, strict=True):
+        is_known_tab = title in title_to_code
+        tab_code = title_to_code.get(title)
+        values = part.get('values', [])
+        try:
+            rows = parse(title, values)
+        except ValueError as err:
+            if not is_known_tab and str(err).endswith('invalid header in row 2'):
+                continue
+            raise
+        for q in rows:
+            target = resolve_course_code(q.get('topic', ''), all_tabs)
+            if not target and tab_code:
+                target = tab_code
+            if not target:
+                raise ValueError(f"{q['id']}: ไม่พบรหัสวิชาในคอลัมน์ M ({q.get('topic', '')})")
+            routed[target].append(q)
+
     path = root / 'data' / 'banks' / (bank + '.json')
     data = json.loads(path.read_text('utf8')) if path.exists() else {}
-    if not data.keys() <= config['tabs'].keys():
+    if not data.keys() <= all_tabs.keys():
         raise ValueError('Unexpected course in output')
     count = 0
-    for (code, title), part in zip(tabs.items(), parts, strict=True):
-        rows = parse(title, part.get('values', []))
+    for code in selected_codes:
+        rows = routed[code]
+        cc.post_process_cases({code: rows})
         hits = rows
         if topic:
             hits = [q for q in hits if q.get('topic') == topic]
@@ -105,7 +179,7 @@ def compile_sheet(bank, course, check, root=ROOT, *, selected=None, topic=None, 
     payload_bytes = len(payload.encode('utf-8'))
     if payload_bytes >= cc.CLOUDFLARE_SAFE_FILE_BYTES:
         raise ValueError(f'{bank}.json exceeds Cloudflare 24 MiB limit ({payload_bytes / (1024 * 1024):.2f} MiB)')
-    print(f'{bank}: {len(tabs)} tabs checked, {count} questions in selection')
+    print(f'{bank}: {len(sheet_titles)} tabs scanned, {len(selected_codes)} courses updated, {count} questions in selection')
     if not check and count:
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix('.json.tmp')
