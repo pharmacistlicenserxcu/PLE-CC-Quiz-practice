@@ -47,8 +47,17 @@ def parse(title, values):
                 raise ValueError(f'{loc}: use an HTTPS image link')
         with open(os.devnull, 'w') as sink, contextlib.redirect_stdout(sink):
             choices, answer, refs, fields = cc.parse_response(kind, key, v[4:9], ['']*5, v[9], loc)
-        if not fields and (not answer or not all(choices)):
-            raise ValueError(f'{loc}: check choices and answer')
+        if not fields:
+            kept = [
+                (i + 1, c, refs[i] if i < len(refs) else '')
+                for i, c in enumerate(choices)
+                if c or (i < len(refs) and refs[i])
+            ]
+            if len(kept) < 2 or not answer or not any(orig_i == answer for orig_i, _, _ in kept):
+                raise ValueError(f'{loc}: check choices and answer')
+            answer = next(new_i for new_i, (orig_i, _, _) in enumerate(kept, 1) if orig_i == answer)
+            choices = [c for _, c, _ in kept]
+            refs = [r for _, _, r in kept]
         q = dict(**fields, id=loc, question=v[2], choices=choices, answer=answer,
                  caseStem=v[1], questionImage=v[3], explanation=v[10],
                  answerImage=v[11], topic=v[12] or 'ไม่ระบุหัวข้อหลัก', track=v[14], subtopic=v[13],
