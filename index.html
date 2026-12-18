@@ -7,7 +7,7 @@
   <base target="_top">
 
   <meta charset="utf-8">
-  <meta name="quiz-app-version" content="341.16">
+  <meta name="quiz-app-version" content="341.17">
 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script>
@@ -8293,6 +8293,75 @@
       color: #6ee7b7;
     }
 
+    .report-sheet-details {
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .report-sheet-details summary {
+      cursor: pointer;
+      padding: 8px 12px;
+      font-size: 0.78125rem;
+      font-weight: 700;
+      color: var(--ink);
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .report-sheet-details summary::-webkit-details-marker { display: none; }
+    .report-sheet-details summary::after {
+      content: '▾';
+      font-size: 0.75rem;
+      color: var(--ink-faint);
+      transition: transform 0.15s ease;
+    }
+    .report-sheet-details[open] summary::after { transform: rotate(180deg); }
+    .report-sheet-details[open] summary { border-bottom: 1px solid var(--border); }
+    .report-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      line-height: 1.4;
+    }
+    .report-sheet-cell { min-width: 0; }
+    .report-sheet-cell.full { grid-column: 1 / -1; }
+    .report-sheet-label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--ink-faint);
+      margin-bottom: 2px;
+    }
+    .report-sheet-value {
+      color: var(--ink);
+      word-break: break-word;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .report-sheet-copy-btn {
+      border: 1px solid var(--border);
+      background: var(--card, #ffffff);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .report-sheet-copy-btn:hover { background: var(--clinic-soft, #e0f2fe); }
+    @media (max-width: 520px) {
+      .report-sheet-grid { grid-template-columns: 1fr; }
+    }
+
     .ink-size-control {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--bg); border: 1px solid var(--border);
@@ -8457,7 +8526,7 @@
   <link rel="stylesheet" href="assets/pokemon-pvp.css?v=341.7">
   <link rel="stylesheet" href="assets/study-hub.css?v=341.6.2">
   <link rel="stylesheet" href="assets/travel-atlas.css?v=303">
-  <link rel="stylesheet" href="assets/report-history.css?v=341.16">
+  <link rel="stylesheet" href="assets/report-history.css?v=341.17">
 <style>
 #submitExamTop[hidden], #examStarButton[hidden], #examMapButton[hidden],
 #btnOpenQuizNav[hidden], #btnReportCard[hidden] { display:none !important; }
@@ -11706,6 +11775,11 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
         <div style="color:var(--ink); font-style:italic; font-size:0.71875rem; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;" id="reportModalQuestion">❓ คำถาม: -</div>
 
       </div>
+
+      <details class="report-sheet-details" id="reportSheetDetailsBox" style="display:none;">
+        <summary>ℹ️ ดูรายละเอียดข้อสอบตามตาราง Google Sheet</summary>
+        <div class="report-sheet-grid" id="reportSheetDetailsGrid"></div>
+      </details>
 
       <div class="report-validate-box" id="reportModalValidateSection">
         <div class="report-validate-box-text">หากตรวจสอบแล้วว่าข้อสอบและเฉลยนี้ถูกต้อง สามารถกดยืนยันได้ทันที</div>
@@ -24358,6 +24432,78 @@ function closeGuidelineModal() { document.getElementById('guidelineModal').class
 
 
 
+let _lastReportQuestionId = '';
+
+function renderReportSheetDetails(currentQ) {
+  const box = document.getElementById('reportSheetDetailsBox');
+  const grid = document.getElementById('reportSheetDetailsGrid');
+  if (!box || !grid) return;
+  box.open = false;
+  if (!currentQ) {
+    _lastReportQuestionId = '';
+    box.style.display = 'none';
+    grid.innerHTML = '';
+    return;
+  }
+
+  const esc = v => (typeof escapeHtml === 'function'
+    ? escapeHtml(String(v ?? ''))
+    : String(v ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])));
+
+  const qId = String(currentQ.id || '').trim();
+  _lastReportQuestionId = qId;
+  const addr = typeof bankAddress === 'function' ? bankAddress(currentQ) : { bank: 'CC' };
+  const bankLabelMap = { CC: 'CC1', IP: 'IP1', PC: 'PC1' };
+  const bankLabel = bankLabelMap[addr.bank] || addr.bank || 'CC1';
+  const idParts = qId.includes('::') ? qId.split('::') : [];
+  const sheetTab = currentQ.sheetName || idParts[0] || currentQ.category || '-';
+  const rowNum = idParts[1] || currentQ.sourceRow || '-';
+  const qType = currentQ.questionType === 'tf'
+    ? 'True / False'
+    : currentQ.questionType === 'short'
+      ? 'Short Answer'
+      : `MCQ (${Array.isArray(currentQ.choices) ? currentQ.choices.length : 0} ตัวเลือก)`;
+  const examSrc = [currentQ.examType, currentQ.examYear].map(v => String(v || '').trim()).filter(Boolean).join(' · ');
+  const caseId = String(currentQ.caseGroupId || currentQ.caseId || '').trim();
+  const noteText = String(currentQ.note || '').trim();
+
+  const rows = [
+    { label: 'คลังข้อสอบ (Bank)', value: bankLabel },
+    { label: 'ตำแหน่งแถวในชีต (Row)', value: rowNum !== '-' ? `แถวที่ ${rowNum}` : '-' },
+    { label: 'แท็บ / ชีต (Sheet)', value: sheetTab, full: true },
+    {
+      label: 'รหัสข้อ (Question ID)',
+      html: `<span>${esc(qId || '-')}</span>${qId ? `<button type="button" class="report-sheet-copy-btn" onclick="copyReportQuestionId()">คัดลอก</button>` : ''}`,
+      full: true
+    }
+  ];
+  if (currentQ.track) rows.push({ label: 'สายวิชา (Track)', value: currentQ.track });
+  if (examSrc) rows.push({ label: 'แหล่งที่มา / ปีข้อสอบ', value: examSrc });
+  if (currentQ.topic) rows.push({ label: 'หัวข้อหลัก (Topic)', value: currentQ.topic });
+  if (currentQ.subtopic) rows.push({ label: 'หัวข้อย่อย (Subtopic)', value: currentQ.subtopic });
+  rows.push({ label: 'รูปแบบข้อสอบ', value: qType });
+  if (caseId) rows.push({ label: 'รหัสเคส (Case ID)', value: caseId });
+  if (noteText) rows.push({ label: 'หมายเหตุ (Note)', value: noteText, full: true });
+
+  grid.innerHTML = rows.map(r => `
+    <div class="report-sheet-cell${r.full ? ' full' : ''}">
+      <span class="report-sheet-label">${esc(r.label)}</span>
+      <div class="report-sheet-value">${r.html ? r.html : esc(r.value)}</div>
+    </div>
+  `).join('');
+  box.style.display = 'block';
+}
+
+function copyReportQuestionId() {
+  if (!_lastReportQuestionId) return;
+  const done = () => { if (typeof showToast === 'function') showToast('คัดลอกรหัสข้อแล้ว: ' + _lastReportQuestionId); };
+  if (navigator.clipboard?.writeText) {
+    navigator.clipboard.writeText(_lastReportQuestionId).then(done).catch(() => done());
+  } else {
+    done();
+  }
+}
+
 function openReportIssueModal() {
 
   document.getElementById('reportIssueDetail').value = '';
@@ -24366,6 +24512,7 @@ function openReportIssueModal() {
   if (typeof checkForQuizAppUpdate === 'function') checkForQuizAppUpdate({ fromReport: true });
 
   const currentQ = activeReportQuestion || ((activeQuizQuestions && activeQuizQuestions[currentQuestionIndex]) ? activeQuizQuestions[currentQuestionIndex] : null);
+  renderReportSheetDetails(currentQ);
 
   if (currentQ) {
 
@@ -31313,7 +31460,7 @@ async function deleteAnnouncementFromList(id) {
 <script src="assets/vfx/move-motion.js?v=306"></script>
 <script src="assets/pokemon-evolution.js?v=333"></script>
 <script defer src="assets/study-hub.js?v=341.15"></script>
-<script defer src="assets/report-history.js?v=341.16"></script>
+<script defer src="assets/report-history.js?v=341.17"></script>
 <script defer src="assets/pokemon-pvp.js?v=341.7"></script>
 <script>
 let _wpTrackFilter = 'all';
