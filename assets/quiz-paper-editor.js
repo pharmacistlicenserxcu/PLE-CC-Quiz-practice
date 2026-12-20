@@ -236,10 +236,29 @@
     buttons(editor);
   }
 
+  let plainTextMode = false;
+
+  function setPlainTextMode(enabled) {
+    plainTextMode = Boolean(enabled);
+    const modal = document.getElementById('adminPaperEditorModal');
+    if (modal) {
+      modal.classList.toggle('pe-plain-text-mode', plainTextMode);
+      modal.querySelectorAll('.fc-paper-toolbar, .qpe-toolbar').forEach(el => {
+        el.style.display = plainTextMode ? 'none' : '';
+      });
+    }
+  }
+
   function serialize(id) {
     const editor = byId(id);
     if (!editor) return '';
     if (!editor.textContent.trim()) return '';
+    if (plainTextMode) {
+      const cleanedPlain = cleanHtml(editor.innerHTML);
+      const tmp = document.createElement('div');
+      tmp.innerHTML = cleanedPlain.replace(/<br\b[^>]*>/gi, '\n').replace(/<\/(?:p|div|li)>/gi, '\n');
+      return tmp.textContent.replace(/\u00a0/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+    }
     const cleaned = cleanHtml(editor.innerHTML).replace(/\*/g, '&#42;');
     // Check if there is any formatting tag/style beyond plain text + <br>
     const hasRichFormatting = /<(?:b|strong|i|em|u|sub|sup|ol|ul|li|span|div|p)\b/i.test(cleaned);
@@ -613,6 +632,7 @@
     addRule,
     saveSettings,
     registerOnChange,
+    setPlainTextMode,
     isRichPayload,
     renderRichHtml,
     pharmacyKeywordGroups

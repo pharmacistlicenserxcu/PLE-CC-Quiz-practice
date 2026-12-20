@@ -1171,6 +1171,41 @@ function handleQuizActivity_(data) {
         if (typeof clearReportAdminSummaryCache_ === 'function') clearReportAdminSummaryCache_();
       } finally { reportLock.releaseLock(); }
 
+      // Best-effort push to Supabase (Report Quiz Supabase-first). Never fail student report if offline.
+      if (typeof pushReportRowToSupabase_ === 'function') {
+        pushReportRowToSupabase_({
+          reportId: reportId,
+          bank: reportBankCode,
+          courseCode: subject ? String(subject.code || subject.title || '') : targetSheetName,
+          sheetRow: lastRow,
+          reportedAtMs: Date.now(),
+          timestamp: thaiTimestamp,
+          user: user,
+          category: targetSheetName,
+          questionId: qId,
+          issueType: issueType,
+          detail: detail,
+          currentExamSnippet: currentExamSnippet,
+          diagnosis: aiDiagnosis,
+          proposedCaseContext: aiProposedCase,
+          proposedQuestion: aiProposedQ,
+          proposedChoices: aiProposedChoices,
+          proposedAnswer: String(aiProposedAns || ''),
+          proposedExplanation: aiProposedExp,
+          proposedTargetSheet: aiProposedTargetSheet,
+          proposedTopicSubtopic: aiProposedTopicSubtopic,
+          proposedTrack: aiProposedTrack,
+          aiJson: payloadJsonObj,
+          topicM: String(aiResult?.proposedTopic || ''),
+          subtopicN: String(aiResult?.proposedSubtopic || ''),
+          status: 'pending',
+          appliedLog: aiLogMsg,
+          reviewedBy: '',
+          reviewedAt: '',
+          reviewNote: ''
+        });
+      }
+
       return jsonResponse_({
         success: true,
         message: 'บันทึกรายงานปัญหาและ AI วิเคราะห์ครบทุกฟิลด์เรียบร้อย',

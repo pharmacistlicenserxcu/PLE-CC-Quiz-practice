@@ -27,6 +27,9 @@
   ];
   const PAGE_SIZE = 20;
   const SWR_CACHE_PREFIX = 'ple_rh_swr_v1_';
+  const REPORT_ADMIN_SB_URL = 'https://vaeobhcaqhzjedlqcidy.supabase.co/functions/v1/report-admin';
+  const REPORT_ADMIN_SB_KEY = 'sb_publishable_ink1y0gIqA5Dp52Yr73O1w_mZobP3iR';
+  const GAS_SYNC_APPLY_ACTIONS = new Set(['reportAdminApply', 'reportAdminBatchApply']);
 
   const state = {
     open: false,
@@ -49,7 +52,9 @@
     statusCounts: { all: 0, pending: 0, approved: 0, rejected: 0, manual: 0, applied: 0 },
     selectedKeys: new Set(),
     detail: null,
-    summaryLoadedForUser: ''
+    summaryLoadedForUser: '',
+    syncCounts: null,
+    dataSource: ''
   };
 
   function swrKey(topTag, subBank) {
@@ -110,11 +115,7 @@
     return true;
   }
 
-  async function callReportAdminApi(payload) {
-    if (!canAccessReportHistory()) {
-      throw new Error('เฉพาะ Admin (admin / maxnum) ที่เข้าสู่ระบบ Cloud แล้วเท่านั้น');
-    }
-    const login = pokemonCloudLogin();
+  async function callGasReportAdminApi(payload, login) {
     const endpoint = window.QUIZ_GAS_WEBAPP_URL;
     if (!endpoint || endpoint.includes('SAMPLE')) {
       throw new Error('ยังไม่ได้ตั้งค่าการเชื่อมต่อ Google Apps Script');
@@ -139,6 +140,69 @@
       throw err;
     }
     return result;
+  }
+
+  async function callSupabaseReportAdminApi(payload, login) {
+    const sbUrl = window.REPORT_ADMIN_SUPABASE_URL || REPORT_ADMIN_SB_URL;
+    const sbKey = window.REPORT_ADMIN_SUPABASE_KEY || REPORT_ADMIN_SB_KEY;
+    const response = await fetch(sbUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: sbKey
+      },
+      cache: 'no-store',
+      body: JSON.stringify({
+        ...payload,
+        username: String(login.username || '').trim().toLowerCase(),
+        token: login.token
+      })
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || !result || !result.success) {
+      const err = new Error(result?.error || result?.message || ('Supabase HTTP ' + response.status));
+      err.status = response.status;
+      err.code = result?.code;
+      throw err;
+    }
+    return result;
+  }
+
+  async function callReportAdminApi(payload) {
+    if (!canAccessReportHistory()) {
+      throw new Error('เฉพาะ Admin (admin / maxnum) ที่เข้าสู่ระบบ Cloud แล้วเท่านั้น');
+    }
+    const login = pokemonCloudLogin();
+    const action = String(payload?.action || '').trim();
+
+    // Synchronous Apply writes directly to Google Sheets for immediate REVISION_CONFLICT checks.
+    if (GAS_SYNC_APPLY_ACTIONS.has(action)) {
+      const gasRes = await callGasReportAdminApi(payload, login);
+      // Best-effort notify Supabase so list/status stays instant & in sync.
+      const appliedItems = action === 'reportAdminBatchApply'
+        ? (gasRes.succeeded || []).map(s => ({ reportId: s.reportId, appliedLog: s.appliedLog || '' }))
+        : (payload.reportId ? [{ reportId: payload.reportId, appliedLog: gasRes.report?.appliedLog || '' }] : []);
+      if (appliedItems.length) {
+        callSupabaseReportAdminApi({ action: 'reportAdminMarkApplied', items: appliedItems }, login).catch(() => {});
+      }
+      return gasRes;
+    }
+
+    // Supabase-first for fast reads/status reviews (~100-300ms); fallback to GAS if not deployed yet.
+    if (!window.__REPORT_ADMIN_SB_OFFLINE) {
+      try {
+        const sbRes = await callSupabaseReportAdminApi(payload, login);
+        if (action === 'reportAdminDetail' && sbRes.item && !sbRes.report) {
+          sbRes.report = sbRes.item;
+        }
+        return sbRes;
+      } catch (err) {
+        if (err.code === 'FORBIDDEN' || err.status === 403) throw err;
+        console.warn('[report-history] Supabase unavailable, falling back to GAS:', err.message);
+        if (err.status === 404) window.__REPORT_ADMIN_SB_OFFLINE = true;
+      }
+    }
+    return callGasReportAdminApi(payload, login);
   }
 
   function notifyToast(msg) {
@@ -560,12 +624,26 @@
         </button>`;
     }).join('');
 
+    const syncPillHtml = (() => {
+      if (state.dataSource !== 'supabase') return '';
+      const sc = state.syncCounts || { pendingPush: 0, syncing: 0, error: 0 };
+      if (sc.error > 0) {
+        return `<span class="rh-sync-pill rh-sync-error" title="มีรายการซิงก์ลง Google Sheets ไม่สำเร็จ">⚠️ ซิงก์ไม่สำเร็จ: ${sc.error}</span>`;
+      }
+      const queued = (sc.pendingPush || 0) + (sc.syncing || 0);
+      if (queued > 0) {
+        return `<span class="rh-sync-pill rh-sync-pending" title="จะซิงก์ลง Google Sheets อัตโนมัติทุก 5 นาที">⏳ รอลง Sheet: ${queued}</span>`;
+      }
+      return `<span class="rh-sync-pill rh-sync-synced" title="เชื่อมต่อ Supabase-first และซิงก์ลง Google Sheets ครบแล้ว">⚡ Supabase · ซิงก์แล้ว</span>`;
+    })();
+
     modal.innerHTML = `
       <div class="rh-modal">
         <header class="rh-header">
           <div class="rh-header-left">
             <h2 class="rh-title" id="rhModalTitle">📋 ประวัติ Report ข้อสอบ</h2>
             <span class="rh-admin-pill">Admin: ${escHtml(uname)}</span>
+            ${syncPillHtml}
           </div>
           <div class="rh-header-actions">
             <button type="button" class="rh-btn-ghost" id="rhRefreshBtn">🔄 รีเฟรช</button>
@@ -666,6 +744,8 @@
       state.total = Number(res.total || 0);
       state.courses = res.courses || [];
       state.statusCounts = res.statusCounts || state.statusCounts;
+      if (res.syncCounts) state.syncCounts = res.syncCounts;
+      if (res.source) state.dataSource = res.source;
       if (res.summary) updatePendingBadgesFromSummary(res.summary);
       if (isDefaultScope) writeSwrCache(state.topTag, state.subBank, res);
     } catch (err) {
@@ -710,7 +790,21 @@
         reportId,
         ...extraPayload
       });
-      state.detail = { report: res.report, liveQuestion: res.liveQuestion };
+      if (res.report) {
+        state.detail = { report: res.report, liveQuestion: res.liveQuestion || state.detail.liveQuestion };
+      } else if (res.status) {
+        state.detail = {
+          report: {
+            ...state.detail.report,
+            status: res.status,
+            appliedLog: res.appliedLog || state.detail.report.appliedLog,
+            reviewedBy: res.reviewedBy || state.detail.report.reviewedBy,
+            reviewedAt: res.reviewedAt || state.detail.report.reviewedAt,
+            syncState: res.syncState || 'pending_push'
+          },
+          liveQuestion: state.detail.liveQuestion
+        };
+      }
       if (res.updatedQuestionPatch) {
         applyLocalQuestionPatch(res.updatedQuestionPatch.id, res.updatedQuestionPatch);
       }
@@ -810,13 +904,12 @@
       }
     };
 
-    if (report.bank !== 'CC' || live.kind !== 'mcq') {
-      if (typeof openBankEditor === 'function') {
-        openBankEditor(qObj, { onSaved });
-      }
-    } else if (typeof loadPaperEditorQuestion === 'function') {
+    // Unified Paper Editor across all banks (CC1, IP1, PC1, Y1-Y5)
+    if (typeof loadPaperEditorQuestion === 'function') {
       window._paperEditorOnSavedCallback = onSaved;
-      loadPaperEditorQuestion(qObj);
+      loadPaperEditorQuestion(qObj, { onSaved });
+    } else if (typeof openBankEditor === 'function') {
+      openBankEditor(qObj, { onSaved });
     }
   }
 
@@ -1029,8 +1122,8 @@
     render();
     try {
       const res = await callReportAdminApi({ action, items });
-      const okCnt = (res.succeeded || []).length;
-      const skipCnt = (res.skipped || []).length;
+      const okCnt = Number.isFinite(res.approvedCount) ? res.approvedCount : (res.succeeded || []).length;
+      const skipCnt = Number.isFinite(res.skippedCount) ? res.skippedCount : (res.skipped || []).length;
       const failCnt = (res.failed || []).length;
       if (isApply && Array.isArray(res.succeeded)) {
         for (const s of res.succeeded) {

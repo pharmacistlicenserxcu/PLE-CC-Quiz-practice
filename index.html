@@ -8526,8 +8526,8 @@
   <link rel="stylesheet" href="assets/pokemon-pvp.css?v=341.7">
   <link rel="stylesheet" href="assets/study-hub.css?v=341.6.2">
   <link rel="stylesheet" href="assets/travel-atlas.css?v=303">
-  <link rel="stylesheet" href="assets/report-history.css?v=341.17">
-  <link rel="stylesheet" href="assets/weakness-profile.css?v=341.18">
+  <link rel="stylesheet" href="assets/report-history.css?v=341.19">
+  <link rel="stylesheet" href="assets/weakness-profile.css?v=341.19">
 <style>
 #submitExamTop[hidden], #examStarButton[hidden], #examMapButton[hidden],
 #btnOpenQuizNav[hidden], #btnReportCard[hidden] { display:none !important; }
@@ -12638,7 +12638,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 
       <!-- ③ CHOICES & OMR BUBBLE SECTION (ตัวเลือก ก-จ & ฝนกระดาษคำตอบ) -->
 
-      <div style="margin-bottom:22px;">
+      <div id="peChoicesSection" style="margin-bottom:22px;">
 
         <div class="paper-sec-head">
 
@@ -12649,6 +12649,10 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
         </div>
 
         <input type="hidden" id="peCorrectAnswerInput" value="1">
+        <div id="peAltAnswerWrap" style="display:none; margin-top:8px;">
+          <label id="peAltAnswerLabel" for="peAltAnswerInput" style="display:block; font-size:0.8125rem; font-weight:700; color:#334155; margin-bottom:6px;">คำตอบที่ถูกต้อง</label>
+          <input type="text" class="paper-input" id="peAltAnswerInput" placeholder="ถูก หรือ ผิด">
+        </div>
 
 
 
@@ -13231,7 +13235,7 @@ button.browse-choice-row { appearance: none; width: 100%; text-align: start; fon
 <!-- ══ SCRIPT INCLUSION & RUNTIME LOGIC ══ -->
 
 <script src="quiz-data-offline.js?v=341.14"></script>
-<script src="assets/quiz-paper-editor.js?v=308"></script>
+<script src="assets/quiz-paper-editor.js?v=341.19"></script>
 
 <script>
 
@@ -23627,7 +23631,7 @@ function renderBrowseList(reset = true) {
 
 
             <button type="button" class="btn-report-card" onclick="openReportIssueModalForBrowseQ(${idx})" title="ตรวจสอบหรือแจ้งปัญหาข้อนี้" aria-label="ตรวจสอบหรือแจ้งปัญหาข้อนี้">⚑</button>
-            ${browseScope.rows && isAdmin && browseAdminMode ? `<button class="btn-admin-edit-icon" onclick="openBankEditor(browseFilteredList[${idx}])" title="แก้ไขใน Google Sheets">✏️</button>` : ''}
+            ${browseScope.rows && isAdmin && browseAdminMode ? `<button class="btn-admin-edit-icon" onclick="loadPaperEditorQuestion(browseFilteredList[${idx}])" title="แก้ไขใน Google Sheets">✏️</button>` : ''}
             ${showAdminTools ? `<button class="btn-admin-edit-icon"  onclick="openPaperEditorModalByQuestionId('${escapeAttr(q.id)}')" title="✏️ แก้ไขข้อสอบบนแผ่นกระดาษ (Admin)">✏️</button><button class="btn-admin-del-icon" onclick="deleteBrowseQuestionById('${escapeAttr(q.id)}')" title="🗑️ ลบข้อสอบนี้ (Admin)">🗑️</button>` : ''}
 
           </div>
@@ -25697,11 +25701,118 @@ function paperEditorFieldValues() {
   return new Map(Array.from(fields, field => [field, field.type === 'checkbox' ? field.checked : field.value]));
 }
 
-function loadPaperEditorQuestion(q) {
-  if (q.sourceBank || q.questionType) return openBankEditor(q);
+let paperEditorBankContext = null;
+
+function applyPaperEditorBankModeUI(isBankMode, kind, bankLabel) {
+  const modeBadge = document.getElementById('peModeBadge');
+  if (modeBadge) {
+    modeBadge.textContent = isBankMode
+      ? ('👑 Admin Question Editor · ' + (bankLabel || 'BANK'))
+      : '👑 Admin Question Editor';
+  }
+  const btnDel = document.getElementById('btnDeletePaperQuestion');
+  if (btnDel) btnDel.style.display = isBankMode ? 'none' : 'inline-flex';
+  const catSel = document.getElementById('peCategorySelect');
+  if (catSel) catSel.disabled = Boolean(isBankMode);
+  const imgInput = document.getElementById('peQuestionImgInput');
+  const imgWrap = imgInput ? imgInput.closest('.paper-sec-block, div[style*="margin-bottom"]') : null;
+  if (imgInput && imgWrap && imgWrap.id !== 'adminPaperEditorModal') {
+    imgWrap.style.display = isBankMode ? 'none' : '';
+  }
+  const altWrap = document.getElementById('peAltAnswerWrap');
+  const altLabel = document.getElementById('peAltAnswerLabel');
+  const altInput = document.getElementById('peAltAnswerInput');
+  const showMcq = !isBankMode || kind === 'mcq';
+  for (let i = 1; i <= 5; i++) {
+    const item = document.getElementById('peChoiceItem_' + i);
+    if (item) item.style.display = showMcq ? '' : 'none';
+  }
+  if (altWrap && altLabel && altInput) {
+    if (isBankMode && (kind === 'tf' || kind === 'short')) {
+      altWrap.style.display = '';
+      altLabel.textContent = kind === 'tf' ? 'เฉลย (ถูก หรือ ผิด)' : 'คำตอบที่ยอมรับได้ (คั่นด้วย |)';
+      altInput.placeholder = kind === 'tf' ? 'ถูก หรือ ผิด' : 'เช่นคำตอบ1 | คำตอบ2';
+    } else {
+      altWrap.style.display = 'none';
+    }
+  }
+  if (window.QuizPaperEditor?.setPlainTextMode) {
+    window.QuizPaperEditor.setPlainTextMode(Boolean(isBankMode));
+  }
+}
+
+async function refreshPaperEditorBankQuestion(q, options = {}) {
+  const bank = q.sourceBank || 'CC';
+  const kind = q.questionType || 'mcq';
+  const address = { questionId: q.id, courseCode: q.courseCode || '', bank };
+  paperEditorBankContext = {
+    active: true,
+    bank,
+    courseCode: address.courseCode,
+    questionId: q.id,
+    kind,
+    revision: '',
+    originalFields: null,
+    onSaved: typeof options?.onSaved === 'function' ? options.onSaved : (window._paperEditorOnSavedCallback || null)
+  };
+  applyPaperEditorBankModeUI(true, kind, bank);
+  setPaperEditorSync('กำลังอ่านข้อมูลล่าสุดจาก Google Sheets (' + bank + ')…');
+  try {
+    const record = await sendQuestionAdminRequest({
+      ...address,
+      action: 'bankRead',
+      expectedQuestion: q.question
+    });
+    if (!record?.fields || record.bank !== bank || record.questionId !== q.id) {
+      throw new Error('ระบบหลังบ้านยังไม่รองรับคลังนี้');
+    }
+    const f = record.fields;
+    const resolvedKind = record.kind || kind;
+    paperEditorBankContext = {
+      ...paperEditorBankContext,
+      kind: resolvedKind,
+      revision: record.revision || '',
+      originalFields: { ...f }
+    };
+    const merged = {
+      ...q,
+      caseContext: f[20] ?? q.caseContext ?? '',
+      caseStem: f[20] ?? q.caseStem ?? '',
+      question: f[3] ?? q.question ?? '',
+      explanation: f[11] ?? q.explanation ?? '',
+      topic: f[13] ?? q.topic ?? '',
+      subtopic: f[14] ?? q.subtopic ?? '',
+      examType: f[17] ?? q.examType ?? '',
+      examYear: f[18] ?? q.examYear ?? ''
+    };
+    if (resolvedKind === 'mcq') {
+      merged.choices = [5, 6, 7, 8, 9].map((c, i) => f[c] ?? q.choices?.[i] ?? '');
+      merged.answer = Number(f[10]) || q.answer || 1;
+    }
+    openPaperEditorModal(merged, true);
+    applyPaperEditorBankModeUI(true, resolvedKind, bank);
+    const altInput = document.getElementById('peAltAnswerInput');
+    if (altInput && (resolvedKind === 'tf' || resolvedKind === 'short')) {
+      altInput.value = String(f[4] ?? '');
+    }
+    setPaperEditorSync('ซิงก์ข้อมูลล่าสุดแล้ว (' + bank + ' · ' + resolvedKind.toUpperCase() + ') — ระบบจะบันทึกเฉพาะช่องที่แก้ไข');
+  } catch (err) {
+    setPaperEditorSync('⚠️ อ่านข้อมูลคลัง ' + bank + ' ไม่สำเร็จ: ' + (err.message || err));
+  }
+}
+
+function loadPaperEditorQuestion(q, options = {}) {
+  if (!q) return;
   ++paperEditorLoadId;
   window._paperEditorInsertContext = null;
   document.getElementById('paperEditorConflict').hidden = true;
+  if (q.sourceBank || q.questionType) {
+    openPaperEditorModal(q);
+    refreshPaperEditorBankQuestion(q, options);
+    return;
+  }
+  paperEditorBankContext = null;
+  applyPaperEditorBankModeUI(false, 'mcq', 'CC1');
   setPaperEditorSync('กำลังตรวจข้อมูลล่าสุดจาก Google Sheets เริ่มแก้ไขได้ระหว่างรอ');
   openPaperEditorModal(q);
   refreshPaperEditorQuestion(q, paperEditorFieldValues());
@@ -25809,8 +25920,6 @@ async function previewLatestPaperQuestion() {
 }
 
 function openPaperEditorModal(q, preservePosition = false) {
-    if (q?.sourceBank || q?.questionType) return openBankEditor(q);
-
   if (!q) return;
 
   try {
@@ -26250,6 +26359,101 @@ async function savePaperEditorData() {
 
     return;
 
+  }
+
+  // Unified Paper Editor: Non-CC bank save path (diff-only bankEdit with revision check)
+  if (paperEditorBankContext?.active) {
+    const ctx = paperEditorBankContext;
+    if (!ctx.originalFields || !ctx.revision) {
+      showToast('⚠️ กรุณารอโหลดข้อมูลล่าสุดจาก Google Sheets ก่อนบันทึก');
+      return;
+    }
+    const readBankField = (id) => {
+      const el = document.getElementById(id);
+      if (!el) return '';
+      if (el.isContentEditable && window.QuizPaperEditor) return QuizPaperEditor.serialize(id).trim();
+      return String(el.value || el.textContent || '').trim();
+    };
+    const nextFields = {
+      3: readBankField('peQuestionInput'),
+      11: readBankField('peExplanationInput'),
+      13: (document.getElementById('peTopicInput')?.value || '').trim(),
+      14: (document.getElementById('peSubtopicInput')?.value || '').trim(),
+      17: (document.getElementById('peExamTypeSelect')?.value || '').trim(),
+      18: (document.getElementById('peExamYearInput')?.value || '').trim(),
+      20: readBankField('peCaseContextInput')
+    };
+    if (ctx.kind === 'tf' || ctx.kind === 'short') {
+      nextFields[4] = (document.getElementById('peAltAnswerInput')?.value || '').trim();
+    } else {
+      for (let i = 1; i <= 5; i++) {
+        nextFields[4 + i] = (document.getElementById('peChoiceInput_' + i)?.value || '').trim();
+      }
+      nextFields[10] = String(parseInt(document.getElementById('peCorrectAnswerInput')?.value || '1', 10));
+    }
+    const changes = {};
+    for (const [col, val] of Object.entries(nextFields)) {
+      if (Object.prototype.hasOwnProperty.call(ctx.originalFields, col) && String(val) !== String(ctx.originalFields[col] ?? '')) {
+        changes[col] = val;
+      }
+    }
+    if (!Object.keys(changes).length) {
+      showToast('ยังไม่มีการเปลี่ยนแปลง');
+      return;
+    }
+    const saveBtnBank = document.getElementById('btnSavePaperEditor');
+    const origHtmlBank = saveBtnBank ? saveBtnBank.innerHTML : '';
+    if (saveBtnBank) {
+      saveBtnBank.disabled = true;
+      saveBtnBank.innerHTML = '⏳ กำลังบันทึกลง Google Sheets...';
+    }
+    try {
+      const result = await sendQuestionAdminRequest({
+        action: 'bankEdit',
+        bank: ctx.bank,
+        courseCode: ctx.courseCode,
+        questionId: ctx.questionId,
+        changes,
+        revision: ctx.revision
+      });
+      if (!result || result.questionId !== ctx.questionId || result.bank !== ctx.bank || !result.revision) {
+        throw new Error('ไม่พบคำยืนยันจากชีต');
+      }
+      const v = result.fields;
+      const patch = {
+        question: v[3], explanation: v[11], topic: v[13], subtopic: v[14],
+        examType: v[17], examYear: v[18], caseStem: v[20], caseContext: v[20]
+      };
+      if (ctx.kind === 'short') {
+        patch.acceptedAnswers = String(v[4] || '').split('|').map(t => t.trim()).filter(Boolean);
+      } else if (ctx.kind === 'tf') {
+        patch.answer = /^(true|t|ถูก|จริง|1|yes|ใช่)$/i.test(String(v[4] || '')) ? 1 : 2;
+      } else {
+        patch.choices = [5, 6, 7, 8, 9].map((c, i) => v[c] ?? currentEditingQuestion?.choices?.[i] ?? '').filter((x, i) => i < 4 || x);
+        patch.answer = Number(v[10]);
+      }
+      const pool = [currentEditingQuestion, ...(activeQuizQuestions || []), ...Object.values(allQuestionsMap || {}).flat(), ...Object.values(browseScope?.rows || {}).flat()];
+      for (const x of pool) if (x?.id === ctx.questionId) Object.assign(x, patch);
+      if (window.StudyHub?.updateLoaded) window.StudyHub.updateLoaded(ctx.questionId, patch);
+      if (typeof browseUserAnswers === 'object' && browseUserAnswers) delete browseUserAnswers[ctx.questionId];
+      const cb = ctx.onSaved;
+      paperEditorBankContext = null;
+      window._paperEditorOnSavedCallback = null;
+      closePaperEditorModal();
+      if (typeof cb === 'function') await cb(result);
+      if (currentAppMode === 'browse' && typeof prepareBrowse === 'function') await prepareBrowse();
+      else if (typeof refreshAppViewsAfterQuestionEdit === 'function') refreshAppViewsAfterQuestionEdit();
+      showToast('บันทึกลงชีตแล้ว (' + ctx.bank + ') · Compile เพื่อเผยแพร่ให้ผู้ใช้อื่น');
+    } catch (err) {
+      setPaperEditorSync('⚠️ ' + (err.message || err));
+      showToast('⚠️ ' + (err.message || 'บันทึกไม่สำเร็จ'));
+    } finally {
+      if (saveBtnBank) {
+        saveBtnBank.disabled = false;
+        saveBtnBank.innerHTML = origHtmlBank;
+      }
+    }
+    return;
   }
 
 
@@ -30618,6 +30822,7 @@ updateDbTimestampUI();
     <header><div><h2 id="wpTitle">จุดที่ควรทบทวน</h2><span id="wpUserPill"></span></div>
       <button class="wp-close" aria-label="ปิดหน้าทบทวน" onclick="closeWeaknessProfileModal()">×</button>
     </header>
+    <div id="wpTopTagGroup" role="group" aria-label="เลือกคลังข้อสอบ"></div>
     <div id="wpTrackFilterGroup" role="group" aria-label="เลือกวิชา"></div>
     <div id="wpModalBody" tabindex="0" role="region" aria-label="รายการทบทวน"></div>
   </div>
@@ -31436,7 +31641,7 @@ async function deleteAnnouncementFromList(id) {
   }
 }
 </script>
-<script src="assets/question-history.js?v=341.14"></script>
+<script src="assets/question-history.js?v=341.19"></script>
 <script src="assets/pokemon-cloud.js?v=341.7"></script>
 <script src="assets/pokemon-mode.js?v=340"></script>
 <script src="assets/pokemon-feedback.js?v=334"></script>
@@ -31444,9 +31649,9 @@ async function deleteAnnouncementFromList(id) {
 <script src="assets/vfx/move-motion.js?v=306"></script>
 <script src="assets/pokemon-evolution.js?v=333"></script>
 <script defer src="assets/study-hub.js?v=341.15"></script>
-<script defer src="assets/report-history.js?v=341.17"></script>
+<script defer src="assets/report-history.js?v=341.19"></script>
 <script defer src="assets/pokemon-pvp.js?v=341.7"></script>
-<script src="assets/weakness-profile.js?v=341.18"></script>
+<script src="assets/weakness-profile.js?v=341.19"></script>
 <script>
 
 // ═══════════════════════════════════════════════════════════════
