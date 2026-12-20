@@ -1,0 +1,97 @@
+  body:has(#weaknessProfileModal[open]){overflow:hidden}
+  #weaknessProfileModal{width:min(900px,96vw);max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:22px;background:white;box-shadow:0 22px 80px #061c4540;color:#102e54;font:inherit;line-height:1.6}
+  #weaknessProfileModal::backdrop{background:#0b224b75;backdrop-filter:blur(5px)}
+  #weaknessProfileModal .wp-shell{--pad:clamp(14px,3vw,26px);display:flex;flex-direction:column;height:min(86dvh,810px);font-size:1rem;container:review / inline-size}
+  #weaknessProfileModal :is(button,select){font:inherit;font-size:.93rem;font-weight:600;cursor:pointer;border:1px solid transparent;border-radius:12px;background:transparent;color:#405878;min-height:44px;padding:8px 14px}
+  #weaknessProfileModal :is(button,select,summary):focus-visible{outline:3px solid #ef921f;outline-offset:-3px}
+  #weaknessProfileModal button:hover{background:#eaf3ff}
+  #weaknessProfileModal button[aria-pressed=true]{background:#0b50aa;color:white}
+  #weaknessProfileModal header,#weaknessProfileModal header>div,#wpTrackFilterGroup,.wp-options,.wp-options>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  #weaknessProfileModal header{justify-content:space-between;padding:16px var(--pad) 10px;flex-wrap:nowrap}
+  #weaknessProfileModal h2{font-size:1.35rem;line-height:1.5;margin:0}
+  #wpUserPill,.wp-number{background:#eaf3ff;color:#134d95;font-size:.87rem;font-weight:600;border-radius:10px;padding:4px 10px;overflow-wrap:anywhere}
+  #weaknessProfileModal .wp-close{background:#eff4fb;font-size:1.35rem;width:44px;padding:0;flex:none}
+  #wpTrackFilterGroup{padding:0 var(--pad) 14px;gap:5px;border-bottom:1px solid #dce6f2}
+  #wpModalBody{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:var(--pad);background:#f4f8fd;font-variant-numeric:tabular-nums}
+  .wp-summary{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:16px;background:linear-gradient(115deg,#082a5b,#114f9e);padding:20px;border-radius:18px;color:white}
+  .wp-ring{width:76px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#6de2cf var(--score),#ffffff35 0);display:grid;place-items:center}
+  .wp-ring strong{display:grid;place-items:center;width:calc(100% - 12px);aspect-ratio:1;border-radius:50%;background:#103969;color:white;font-size:1.14rem}
+  #wpModalBody h3{font-size:1.03rem;line-height:1.65;color:inherit;margin:2px 0}
+  #wpModalBody p{margin:0;font-size:.9rem;line-height:1.7}
+  .wp-summary p,.wp-totals{color:#d9ebff}
+  .wp-totals{display:grid;gap:6px;border-left:1px solid #ffffff45;padding-left:18px;font-size:.9rem}
+  .wp-totals span{display:flex;justify-content:space-between;gap:15px}
+  .wp-totals b{color:white}
+  #weaknessProfileModal #wpDrillAllBtn{color:#102b50;background:#ffbd60}
+  #weaknessProfileModal #wpDrillAllBtn:disabled{background:#cef4e9;cursor:default}
+  .wp-options{justify-content:space-between;margin:20px 0 10px}
+  .wp-options>div,#weaknessProfileModal .wp-options select{padding:4px;background:white;border:1px solid #dce6f2;border-radius:15px}
+  #weaknessProfileModal .wp-options select{padding:8px 12px}
+  #wpModalBody .wp-hint{color:#526781;margin-bottom:10px}
+  .wp-list{background:white;border-radius:16px;border:1px solid #dce6f2}
+  .wp-list>*+*{border-top:1px solid #dce6f2}
+  .wp-row,.wp-question{padding:16px 18px;overflow-wrap:anywhere}
+  .wp-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+  .wp-number{align-self:start;text-align:center;min-width:34px}
+  .wp-row small,.wp-question small,.wp-row p{color:#516783;font-size:.86rem}
+  .wp-row p b{color:#a83b17}
+  .wp-row:not(:has(button)) p b,.wp-answer{color:#087055}
+  #weaknessProfileModal .wp-row button,#weaknessProfileModal .wp-more{background:#eef5ff;border:1px solid #cee1fb;color:#0c4e9f}
+  #weaknessProfileModal .wp-row button:hover,#weaknessProfileModal .wp-more:hover{background:#d9eaff}
+  #weaknessProfileModal .wp-more{display:block;margin:16px auto}
+  .wp-question summary{cursor:pointer}
+  .wp-question>div{margin-top:10px}
+  .wp-question img{max-width:100%}
+  .wp-empty{padding:26px;text-align:center}
+  @container review (max-width:780px){
+    .wp-summary{grid-template-columns:auto 1fr auto}
+    #wpDrillAllBtn{grid-column:1/-1}
+  }
+  @container review (max-width:590px){
+    #wpTrackFilterGroup button:first-child:has(~ button:nth-child(4)){grid-column:1/-1}
+    #weaknessProfileModal header {padding:8px var(--pad) 4px}
+    #weaknessProfileModal h2 {font-size:1.125rem}
+    #wpModalBody .wp-options {margin:10px 0 6px;gap:5px}
+    #wpModalBody .wp-options>div {padding:2px}
+    #wpModalBody .wp-summary {gap:7px;padding:11px}
+    #wpModalBody .wp-totals span {display:flex;flex-wrap:wrap;gap:2px 4px;justify-content:start}
+    #wpModalBody .wp-row {padding:10px;gap:6px 9px}
+    #wpModalBody .wp-hint {margin-bottom:6px}
+    #wpModalBody .wp-row p {line-height:1.5}
+    #wpTrackFilterGroup{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding-bottom:8px}
+    #weaknessProfileModal #wpTrackFilterGroup button,#weaknessProfileModal .wp-options button{padding:5px 2px;font-size:.87rem}
+    .wp-summary{grid-template-columns:auto 1fr;gap:10px;padding:14px}
+    .wp-ring{width:60px}
+    .wp-ring strong{font-size:.95rem}
+    .wp-totals{grid-column:1/-1;grid-template-columns:1fr 1fr;padding:8px 0 0;border:0;border-top:1px solid #ffffff40}
+    .wp-options>div{display:grid;width:100%;grid-template-columns:repeat(3,1fr);gap:2px}
+    .wp-options select{width:100%}
+    .wp-row{grid-template-columns:auto minmax(0,1fr);padding:14px;gap:9px}
+    .wp-row button{grid-column:2}
+    .wp-row p span{display:inline-block}
+  }
+
+#weaknessProfileModal header>div,#wpModalBody,.wp-row>div {min-width:0}
+#weaknessProfileModal h2 {color:#102e54}
+#wpModalBody {scrollbar-width:thin}
+#wpModalBody .wp-question summary {font-weight:600;line-height:1.65}
+.wp-question summary small {font-weight:500;line-height:1.6}
+.wp-question summary .wp-preview {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px}
+#wpModalBody .wp-question[open] summary .wp-preview {display:block;overflow:auto}
+.wp-question img {display:block;max-height:200px;object-fit:contain;cursor:zoom-in}
+.wp-question .wp-state {color:#a83b17;white-space:nowrap}
+.wp-question .wp-state.fixed {color:#087055}
+.wp-question .katex-display,.wp-question>div {overflow-x:auto}
+.wp-question .katex {white-space:normal}
+.wp-question .wp-answer {font-weight:600}
+#wpModalBody .wp-row h3 {font-size:1.05rem}
+#wpModalBody .wp-list {overflow:hidden}
+#wpModalBody .wp-row button {justify-self:start}
+#wpModalBody .wp-row button,#wpDrillAllBtn {white-space:normal}
+#wpUserPill {max-width:100%;line-height:1.4}
+#wpModalBody .wp-row p span {white-space:normal}
+#wpModalBody .wp-summary>* {min-width:0;overflow-wrap:anywhere}
+@media(max-height:540px){
+  #weaknessProfileModal .wp-shell {overflow:auto}
+  #wpModalBody {overflow:visible;flex:none}
+}

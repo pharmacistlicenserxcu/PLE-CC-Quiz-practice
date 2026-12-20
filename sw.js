@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ple-cc-quiz-practice-v341.17';
+const CACHE_NAME = 'ple-cc-quiz-practice-v341.18';
 const CACHE_PREFIX = 'ple-cc-quiz-practice-v';
 const APP_VERSION = CACHE_NAME.slice(CACHE_PREFIX.length);
 const MEDIA_CACHE = 'ple-cc-quiz-media-v1';
@@ -7,6 +7,8 @@ const QUESTION_BANK_URL = new URL(QUESTION_BANK + '?v=' + APP_VERSION, self.regi
 const QUESTION_BANK_FALLBACK = new URL(QUESTION_BANK, self.registration.scope);
 
 const CORE_ASSETS = [
+  './assets/weakness-profile.css?v=341.18',
+  './assets/weakness-profile.js?v=341.18',
   './assets/flight.css?v=317',
   './assets/move-learn.css?v=317',
   './images/battle_bg/ref_sky.jpg',
