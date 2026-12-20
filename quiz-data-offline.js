@@ -1,12 +1,12 @@
 /** PLE-CC Quiz Practice - Offline Database (v2.3 Cloudflare Chunked)
  * Total Questions: 9198 across 35 Categories (8 chunks)
- * Build Timestamp: 2026-12-18 16:04:36 (UTC+7)
+ * Build Timestamp: 2026-12-21 00:57:19 (UTC+7)
  * Build Source: Google Sheets (Live Sync)
  */
 window.QUIZ_GOOGLE_SHEET_ID = "1CaIHXpiiAi8tFFX2IGXwXp2rXUv6JaOMiKBAiVpAV0w";
 window.QUIZ_GAS_SCRIPT_ID = "1LB8brFu49jQwb5xR3WeeyW2Su_M8e1X2XX3mxD6sxlO7yVwWpDPwG-tS";
 window.QUIZ_GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycby14F6sdMW67mOv2D6EzRW3NMP6rVnzUHKWjwr_8i10y3NWTOrQPvqmmy6p9LIITNrM/exec";
-window.QUIZ_BUILD_TIMESTAMP = "2026-12-18 16:04:36";
+window.QUIZ_BUILD_TIMESTAMP = "2026-12-21 00:57:19";
 window.QUIZ_BUILD_SOURCE = "Google Sheets (Live Sync)";
 window.QUIZ_TOTAL_QUESTIONS = 9198;
 window.QUIZ_OFFLINE_CATEGORIES = [{"name":"1. Musculoskeletal","count":494,"track":"Clinic"},{"name":"2. Cardiovascular","count":464,"track":"Clinic"},{"name":"3. Dermatologic","count":532,"track":"Clinic"},{"name":"4. Endocrine","count":369,"track":"Clinic"},{"name":"5. Gastrointestinal","count":418,"track":"Clinic"},{"name":"6. Hematologic","count":218,"track":"Clinic"},{"name":"7. Immunologic","count":300,"track":"Clinic"},{"name":"8. Infectious diseases","count":732,"track":"Clinic"},{"name":"9. Neurologic","count":370,"track":"Clinic"},{"name":"10. Psychiatric","count":283,"track":"Clinic"},{"name":"11. Pulmonary","count":259,"track":"Clinic"},{"name":"12. Gynaecologic/GU","count":260,"track":"Clinic"},{"name":"13. Eye disorder","count":152,"track":"Clinic"},{"name":"14. Oncologic","count":258,"track":"Clinic"},{"name":"15. Renal","count":196,"track":"Clinic"},{"name":"17. Medicinal Chemistry","count":276,"track":"Clinic"},{"name":"18. Clinical Nutrition","count":56,"track":"Clinic"},{"name":"19. Herbal Medicine","count":191,"track":"Clinic"},{"name":"20. Toxicology & Poisoning","count":100,"track":"Clinic"},{"name":"1. Titrations","count":128,"track":"Product"},{"name":"2. Chromatography","count":154,"track":"Product"},{"name":"3. Spectroscopy & Optics","count":122,"track":"Product"},{"name":"4. Preformulation & GMP","count":180,"track":"Product"},{"name":"5. Pharmaceutical Calc","count":254,"track":"Product"},{"name":"6. Solid Dosage Forms","count":555,"track":"Product"},{"name":"7. Liquid & Semisolids","count":444,"track":"Product"},{"name":"8. Biopharm & Drug Release","count":233,"track":"Product"},{"name":"9. Sterile & Special Forms","count":259,"track":"Product"},{"name":"10. Biotech Products","count":110,"track":"Product"},{"name":"11. Herbal Products","count":119,"track":"Product"},{"name":"12. Food Products & QA","count":16,"track":"Product"},{"name":"1. Law & Regulations Ethics","count":399,"track":"SAP"},{"name":"2. Health Systems & Policy","count":105,"track":"SAP"},{"name":"3. Pharmacoeconomics","count":56,"track":"SAP"},{"name":"4. Research & Biostats","count":136,"track":"SAP"}];
