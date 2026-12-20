@@ -246,3 +246,22 @@ function backfillAllReportsToSupabase_() {
   installReportSupabaseSyncTrigger_(REPORT_SB_SYNC_MINUTES);
   return { ok: true, totalUpserted, perBank };
 }
+
+// Public wrappers visible in the Apps Script Editor Run dropdown & Triggers UI.
+function backfillAllReportsToSupabase() {
+  const result = backfillAllReportsToSupabase_();
+  Logger.log('backfillAllReportsToSupabase result: ' + JSON.stringify(result));
+  return result;
+}
+
+function runReportSupabaseSyncNow() {
+  const result = flushReportSupabaseSync_();
+  Logger.log('runReportSupabaseSyncNow result: ' + JSON.stringify(result));
+  return result;
+}
+
+function installReportSupabaseSyncTrigger() {
+  const result = installReportSupabaseSyncTrigger_(REPORT_SB_SYNC_MINUTES);
+  Logger.log('installReportSupabaseSyncTrigger result: ' + JSON.stringify(result));
+  return result;
+}
